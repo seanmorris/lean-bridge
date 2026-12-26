@@ -53,6 +53,7 @@ jobs:
             config
             containers
             demos
+            integrations
             nix
             notices
             patches
@@ -60,6 +61,7 @@ jobs:
             schema
             scripts
             site
+            site-smgen
             src
             tests
           sparse-checkout-cone-mode: true
@@ -112,6 +114,8 @@ jobs:
             /config/
             /containers/
             /demos/
+            /integrations/adoption/
+            /integrations/guarantees/
             /nix/
             /notices/
             /patches/
@@ -119,7 +123,9 @@ jobs:
             /schema/
             /scripts/
             /site/
+            /site-smgen/.smgen.yaml
             /site-smgen/README.md
+            /site-smgen/templates/gallery.php
             /src/
             /tests/
             /docs/
@@ -193,6 +199,8 @@ jobs:
             /config/
             /containers/
             /demos/
+            /integrations/adoption/
+            /integrations/guarantees/
             /nix/
             /notices/
             /patches/
@@ -200,7 +208,9 @@ jobs:
             /schema/
             /scripts/
             /site/
+            /site-smgen/.smgen.yaml
             /site-smgen/README.md
+            /site-smgen/templates/gallery.php
             /src/
             /tests/
             /docs/

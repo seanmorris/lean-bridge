@@ -5,6 +5,9 @@
  * @file
  */
 import { compileOwnedJavaScriptWasmLayout } from "./owned-wasm-layout.mjs";
+import { javascriptParameterNames } from "./parameter-names.mjs";
+import { editorComment, editorText } from "./editor-docs.mjs";
+import { checkedInputFiles } from "./checked-inputs.mjs";
 import { canonicalizeJsonValue } from "../../binding-ir/canonical.mjs";
 
 const fail = message => { throw Object.assign(new TypeError(message), { code: "owned-javascript-projection" }); };
@@ -12,8 +15,18 @@ const reserved = new Set(("await break case catch class const continue debugger 
 	+ "Array ReadonlyArray Readonly Uint8Array Symbol Promise Object Function Boolean Number String BigInt Map Set WeakMap WeakSet undefined never unknown any boolean number string bigint symbol object").split(" "));
 const json = value => JSON.stringify(value, null, 2) + "\n";
 const named = (type, direction) => type.name + (type.kind === "resource" ? "" : type.kind === "callback" ? direction === "output" ? "Lease" : "" : direction === "input" ? "Input" : "");
-const description = value => `/** ${value.documentation.summary.replaceAll("*/", "* /").replaceAll(/\r?\n/gu, " ")} */`;
+const description = value => `/** ${editorText(value.documentation.summary)} */`;
 const inputs = declaration => [...declaration.receiver ? [{ ...declaration.receiver, name: "receiver" }] : [], ...declaration.parameters];
+// Selectors historically accepted either the slot or its IR name. Never let
+// a public alias redirect an existing selector to another owner.
+const selectorNames = declaration => {
+	const names = javascriptParameterNames(declaration);
+	const original = new Set(declaration.parameters.map(p => p.name));
+	return declaration.parameters.map(({ name }, index) => {
+		const alias = names?.[index + Number(Boolean(declaration.receiver))];
+		return alias && !original.has(alias) ? [name, alias] : [name];
+	});
+};
 const memberReserved = new Set(["constructor", "prototype", "__proto__", "then", "get", "share", "retain", "dispose", "disposed", "equals", "apply", "bind", "call", "arguments", "caller", "length", "name"]);
 
 /**
@@ -95,14 +108,14 @@ const declarations = (ir, anchored = false, ownerTypes = []) => {
 	};
 	const delivered = result => anchored && result.ownership !== "copy"
 		? owner(result.type) : value(result.type, "output");
-	const parameters = (items, direction, result = null) => items.map((item, index) => {
+	const parameters = (items, direction, result = null, names = null) => items.map((item, index) => {
 		let type = value(item.type, item.ownership === "transfer" ? "output" : direction);
 		if(anchored && direction === "input" && item.ownership !== "copy")
 		{
 			const root = owner(item.type);
 			type = item.ownership === "transfer" || result?.lifetime?.anchor === item.name ? root : `(${type} | ${root})`;
 		}
-		return `arg${index}: ${type}`;
+		return `${names?.[index] ?? "arg" + index}: ${type}`;
 	}).join(", ");
 	const lines = ["declare const leanResource: unique symbol;", ""
 		, "export interface LeanLease {", "  readonly disposed: boolean;"
@@ -113,9 +126,11 @@ const declarations = (ir, anchored = false, ownerTypes = []) => {
 		, "export interface LeanValue<T> {", "  readonly [leanValue]: T;"
 		, "  readonly disposed: boolean;", "  get(): T;", "  dispose(): boolean;"
 		, "  share(): LeanValue<T>;", "  retain(): LeanValue<T>;", "}", "");
-	const members = (type, raw = false) => ir.declarations.filter(fn => fn.owner === type.id && (!raw || (fn.receiver.ownership !== "transfer" && fn.result.lifetime?.scope !== "receiver"))).map(fn => fn.kind === "property"
-		? `  readonly ${JSON.stringify(fn.name)}: ${delivered(fn.result)};`
-		: `  ${JSON.stringify(fn.name)}(${parameters(fn.parameters, "input", fn.result)}): ${delivered(fn.result)};`);
+	const members = (type, raw = false) => ir.declarations.filter(fn => fn.owner === type.id && (!raw || (fn.receiver.ownership !== "transfer" && fn.result.lifetime?.scope !== "receiver"))).flatMap(fn => [
+		...[editorComment(ir, fn, true)].filter(Boolean).map(text => "  " + text.replaceAll("\n", "\n  "))
+		, fn.kind === "property"
+			? `  readonly ${JSON.stringify(fn.name)}: ${delivered(fn.result)};`
+			: `  ${JSON.stringify(fn.name)}(${parameters(fn.parameters, "input", fn.result, javascriptParameterNames(fn)?.slice(1))}): ${delivered(fn.result)};`]);
 	if(ownerTypes.length) lines.push("export type LeanOwner<T> = " + ownerTypes.map(id => {
 		const type = definitions.get(id); return `T extends ${named(type, "output")} ? ${type.name}Value : `;
 	}).join("") + "LeanValue<T>;", "");
@@ -153,14 +168,15 @@ const declarations = (ir, anchored = false, ownerTypes = []) => {
 			}
 		}
 	}
-	for(const declaration of ir.declarations) lines.push(description(declaration)
-		, `export function ${declaration.name}(${parameters(inputs(declaration), "input", declaration.result)}): ${delivered(declaration.result)};`, "");
+	for(const declaration of ir.declarations) lines.push(editorComment(ir, declaration) ?? description(declaration)
+		, `export function ${declaration.name}(${parameters(inputs(declaration), "input", declaration.result, javascriptParameterNames(declaration))}): ${delivered(declaration.result)};`, "");
 	if(anchored) for(const declaration of ir.declarations)
 	{
+		const selectors = selectorNames(declaration);
 		if(declaration.result.ownership !== "copy") lines.push(
 			`export function copyValue(value: ${value(declaration.result.type, "output")}, selector: Readonly<{ resultOf: ${JSON.stringify(declaration.name)} }>): ${delivered(declaration.result)};`);
 		for(const [index, parameter] of declaration.parameters.entries()) if(parameter.ownership !== "copy")
-			lines.push(`export function copyValue(value: ${value(parameter.type, "output")}, selector: Readonly<{ parameterOf: readonly [${JSON.stringify(declaration.name)}, ${index} | ${JSON.stringify(parameter.name)}] }>): ${owner(parameter.type)};`);
+			lines.push(`export function copyValue(value: ${value(parameter.type, "output")}, selector: Readonly<{ parameterOf: readonly [${JSON.stringify(declaration.name)}, ${index} | ${selectors[index].map(name => JSON.stringify(name)).join(" | ")}] }>): ${owner(parameter.type)};`);
 		if(declaration.receiver) lines.push(`export function copyValue(value: ${value(declaration.receiver.type, "output")}, selector: Readonly<{ receiverOf: ${JSON.stringify(declaration.name)} }>): ${owner(declaration.receiver.type)};`);
 	}
 	lines.push("/** Release this component and invalidate its outstanding leases. */", "export function close(): boolean;"
@@ -179,6 +195,7 @@ const copyEntry = (ir, receiverExports = false) => {
 	for(const fn of layout.native.functions)
 	{
 		const declaration = ir.declarations.find(item => item.id === fn.id);
+		const selectors = selectorNames(declaration);
 		if(owned.has(fn.result)) results[fn.name] = fn.result;
 		const names = {};
 		for(const [index, id] of fn.parameters.entries()) if(owned.has(id))
@@ -186,7 +203,8 @@ const copyEntry = (ir, receiverExports = false) => {
 			if(fn.receiver === index)
 			{ receivers[fn.name] = id; continue; }
 			const parameter = index - Number(fn.receiver === 0);
-			names[parameter] = id; names[declaration.parameters[parameter].name] = id;
+			names[parameter] = id;
+			for(const name of selectors[parameter]) names[name] = id;
 		}
 		parameters[fn.name] = names;
 	}
@@ -228,23 +246,30 @@ export const renderOwnedJavaScriptPackageLayout = model => {
 		, 'import { runtime } from "./internal/runtime.mjs";', ""];
 	for(const declaration of ir.declarations)
 	{
-		const args = inputs(declaration).map((_, index) => `arg${index}`).join(", ");
-		entry.push(description(declaration), `export function ${declaration.name}(${args}) {`
+		const args = (javascriptParameterNames(declaration) ?? inputs(declaration).map((_, index) => `arg${index}`)).join(", ");
+		entry.push(editorComment(ir, declaration) ?? description(declaration), `export function ${declaration.name}(${args}) {`
 			, `  return runtime.call(${JSON.stringify(declaration.id)}, Array.from(arguments));`, "}", "");
 	}
 	if(anchored) entry.push(copyEntry(ir, receivers));
 	entry.push("export function close() { return runtime.close(); }"
 		, "export function withRecovery(operation, recovery) { return runtime.withRecovery(operation, recovery); }"
 		, `export default Object.freeze({ ${exports.join(", ")} });`, "");
-	const paths = ["index.mjs", "index.d.ts", "README.md", "binding-manifest.json", "package.json"];
+	const checked = checkedInputFiles(ir);
+	const paths = ["index.mjs", "index.d.ts", "README.md", "binding-manifest.json", "package.json", ...Object.keys(checked)];
 	return Object.freeze({
-		"index.mjs": entry.join("\n")
+		...checked
+		, "index.mjs": entry.join("\n")
 		, "index.d.ts": declarations(ir, anchored, ownerTypes)
 		, "README.md": [`# ${ir.component.name}`, "", ir.documentation.summary, ""
 			, "Call the named exports with JavaScript values. The package loads its shared runtime automatically."
 			, "Records use source field names. Variants use kind and named payload fields. Arrays and lists use arrays."
 			, 'Options use { tag: "none" } or { tag: "some", value }. Results use { ok } or { error }.'
 			, "Nat, Int, UInt64 and Int64 use bigint. Unit uses undefined; bytes use Uint8Array."
+			, ...checked["checked.mjs"] ? [
+				"", "## Check inputs before a call", ""
+				, "Import a function from the package's /checked entry. Call fn.create(...args) to get a token or fn.tryCreate(...args) to handle a rejection."
+				, "Checking copies data without transferring resources. Call fn(token) while the owners are still valid. A token cannot extend a borrow or repeat a transfer."
+			] : []
 			, "", "## Resource lifetime", ""
 			, ...receivers ? [
 				"Named whole-value owners expose the declared methods and read-only properties. share() and retain() preserve those members."
@@ -292,7 +317,10 @@ export const renderOwnedJavaScriptPackageLayout = model => {
 			, files: paths, requiredInternalFiles: ["internal/runtime.mjs"] })
 		, "package.json": json({ version: ir.component.version
 			, type: "module", sideEffects: false, types: "./index.d.ts"
-			, exports: { ".": { types: "./index.d.ts", import: "./index.mjs", default: "./index.mjs" } }
+			, exports: { ".": { types: "./index.d.ts", import: "./index.mjs", default: "./index.mjs" }
+				, ...checked["checked.mjs"] ? {
+					"./checked": { types: "./checked.d.ts", import: "./checked.mjs", default: "./checked.mjs" }
+				} : {} }
 			, files: [...paths.filter(path => path !== "package.json"), "internal"] })
 	});
 };

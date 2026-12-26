@@ -52,6 +52,160 @@ Nat and Int use `BigInteger`. Fixed-width numbers use their corresponding C# num
 
 Null strings, arrays and records, negative Nat inputs, and oversized input copies throw before invoking the Lean function. Managed input copying has a 16 MiB accounting budget. Native copying shares a separate 16 MiB budget across inputs and outputs, including array slots and record storage. These budgets do not bound every managed allocation or Lean working memory. An oversized result throws after Lean returns. Generated code releases temporary input buffers and native results on failure. Native library hashes and runtime compatibility are checked automatically when loading. See the [author guide](../publish/nuget.md#build-an-ordinary-lean-project) for admitted signatures.
 
+### Check an interval before using it
+
+The [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)
+calculates the distance between two endpoints. You can call `Api.Width`
+directly. If you're editing a table of intervals and want to flag mistakes
+before calculating any widths, use `WidthsInput.TryCreate` instead.
+
+Use the project above with the local `intervals` package at version
+`[1.0.0]` in place of `Acme.Aurora`. Enable nullable reference types with
+`<Nullable>enable</Nullable>` in the property group. Save this as `Program.cs`:
+
+```csharp
+using System;
+using LeanBridge.Intervals;
+using LeanBridge.Intervals.Checked;
+
+Interval[][] rows = [[new Interval(3, 10)]];
+if (!WidthsInput.TryCreate(rows, out var saved, out var problem))
+{
+    Console.WriteLine(problem.Code ?? problem.Kind.ToString());
+    return;
+}
+
+rows[0][0] = new Interval(3, 20);
+Console.WriteLine($"Saved width: {saved.Call()[0][0]}"); // 7
+Console.WriteLine($"Current width: {Api.Widths(rows)[0][0]}"); // 17
+```
+
+Try reversing the original endpoints to `new Interval(10, 3)`. Lean rejects
+the interval. The reason is `interval.reversed`, and `problem.Path` is
+`[0, 0, "hi"]`: the upper endpoint in the first cell of the first row.
+Positions start at zero. A negative endpoint can't represent a Lean natural
+number, so it produces a `Conversion` issue instead. A copy over the managed
+limit produces a `Budget` issue.
+
+`TryCreate` checks the arguments without calculating widths. `Create`
+performs the same check but throws `ValidationException` with an `Issue`
+on failure. Both save a copy of the supplied data. `Call` runs the ordinary
+operation on that copy, including its input checks.
+
+Hover over `Api.Width` in a C# editor that reads XML documentation.
+The theorems about constructing an interval are separate from the theorem
+about its width. The package includes the XML next to the assembly.
+
+### Read the proof statements offline
+
+You can look up the statements behind `Api.Width` without running the
+package. In a .NET 8 console project, save this as `Program.cs`:
+
+```csharp
+using System;
+using System.IO.Compression;
+using System.Linq;
+using System.Text.Json;
+
+using var package = ZipFile.OpenRead(args[0]);
+var entry = package.GetEntry("lean-bridge/component/binding-ir.json")
+    ?? throw new InvalidOperationException("No component interface in this package.");
+using var stream = entry.Open();
+using var api = JsonDocument.Parse(stream);
+var width = api.RootElement.GetProperty("declarations").EnumerateArray()
+    .Single(d => d.GetProperty("name").GetString() == "width");
+var metadata = width.GetProperty("source").GetProperty("extensions");
+foreach (var claim in metadata.GetProperty("lean-lang.org/checked-claims").EnumerateArray())
+{
+    Console.WriteLine(claim.GetProperty("theorem").GetString());
+    Console.WriteLine(claim.GetProperty("notation").GetString());
+    var axioms = JsonSerializer.Serialize(claim.GetProperty("axioms"));
+    Console.WriteLine($"Axioms: {axioms}");
+}
+```
+
+Run it with the authenticated Intervals archive:
+
+```sh
+dotnet run -- "$LEAN_BRIDGE_NUGET/intervals.1.0.0.nupkg"
+```
+
+Read `Intervals.ordered` from left to right. The arrow means that **if**
+the constructor returns an interval, **then** its endpoints are ordered.
+`Intervals.accepts` describes when construction succeeds, `Intervals.keeps`
+checks that the endpoints are preserved, and `Intervals.distance` describes
+the calculation. Two entries list `propext`, Lean's axiom that logically
+equivalent propositions are equal. This reads the package's evidence.
+It doesn't rerun Lean.
+
+This example reads the interface for a copied component. Packages that
+call your C# classes put their interface at `lean-bridge/binding-ir.json`
+and can ship without any selected theorems.
+
+### Choose a C# input check
+
+| What you're passing | What the check does | What still waits for the call |
+|---|---|---|
+| A copied value with a generated `Checked` factory | Checks the arguments and saves a copy | Runs the operation and checks the result fits the copy limits |
+| A borrowed or transferred object | `InputChecks` checks the live owner without moving it | Checks ownership again and performs any transfer |
+| A callback with a fallback | Checks the fallback without calling your delegate | Invokes the delegate and checks its reply |
+| An application object or a stream | Use the binding or cursor directly | The object must stay usable and the binding must stay open |
+
+The ordinary methods remain available. Look for a factory on the specific
+operation. Checking an argument for one function doesn't qualify it for
+another. The [examples and installation results](../../integrations/guarantees/consumers/README.md)
+cover both authoring routes on .NET 8 for Linux x86-64.
+
+### Reserve seats
+
+The [Capacity example](../../integrations/guarantees/consumers/Capacity.lean)
+uses Lean's `UInt32`. In C# both arguments are ordinary `uint` values.
+Use the local `capacity` package at version `[1.0.0]`.
+
+```csharp
+using System;
+using LeanBridge.Capacity;
+
+uint seats = Api.Reserve(10, Api.EmptyVan());
+Console.WriteLine($"Seats reserved: {seats}");
+```
+
+Ten people want a ride in an eight-seat van, so this prints
+`Seats reserved: 8`. The documentation for `Reserve` points to
+`Capacity.fits`, which proves the reservation can't exceed the
+available seats. Any two `uint` values are valid inputs. There's
+no separate input check.
+
+### Check a table of groups
+
+The [Parties example](../../integrations/guarantees/consumers/Parties.lean)
+also uses `uint`, but each group must include a leader. Use the local
+`parties` package at version `[1.0.0]`. How many guests does each leader bring?
+
+```csharp
+using System;
+using LeanBridge.Parties.Checked;
+
+uint[][] sizes = [[4, 1], [3, 8]];
+if (RowsInput.TryCreate(sizes, out var groups, out var problem))
+{
+    uint[][] guests = groups.Call();
+    Console.WriteLine($"Guests in the last group: {guests[1][1]}");
+}
+else if (problem.Path is [int row, int column])
+{
+    Console.WriteLine($"Check row {row + 1}, column {column + 1}.");
+}
+else
+{
+    Console.WriteLine(problem.Kind);
+}
+```
+
+The last group has seven guests and one leader. Replace `8` with `0`
+and the check reports `Check row 2, column 2.` We add one to each index
+because the person reading the table counts from one.
+
 ### Call synchronous IO
 
 A NuGet release marked `native-dotnet-io-v1` exposes ordinary C# methods.
@@ -100,6 +254,10 @@ foreach (var n in Api.Sequence(4)) {
 }
 ```
 
+This prints `0` and `1`. Hover over `Sequence` in your editor. The
+tooltip explains that the cursor is single-use. To start again, call
+`Api.Sequence(limit: 4)` to open a new cursor.
+
 `break`, exhaustion, and leaving the loop through an exception close the
 cursor. Use `using var cursor = Api.Sequence(4);` if you call `MoveNext()`
 yourself. The cursor is single-pass. If its item is an owned resource,
@@ -124,13 +282,16 @@ public sealed class Meter
 
 Open the generated binding on the process main thread. These are synchronous
 calls; no event loop, handle registration, or additional runtime install is
-needed.
+needed. To try these examples, save the class above in `Meter.cs`. Start
+`Program.cs` with `using System;` and paste in one example at a time. Use
+the matching Workshop, Gauge, or Workers package. The three examples share
+a namespace and are meant for separate projects.
 
 ```csharp
 using var workshop = LeanBridge.Workshop.Api.BindHosts<Meter>();
-var meter = workshop.Make(7);      // Lean calls new Meter(7).
-workshop.Update(meter, 42);        // Lean sets the C# property.
-Console.WriteLine(meter.Level);   // 42
+var meter = workshop.Make(value: 7);
+workshop.Update(box: meter, value: 42);
+Console.WriteLine(meter.Level); // 42
 ```
 
 When Lean propagates a C# member exception unchanged, the caller receives
@@ -149,9 +310,27 @@ Use `using` on each returned record. Disposing the record releases its
 references without disposing the meters. A live record can still be read
 after the binding closes.
 
+Try changing a meter and a sample in the Gauge package:
+
+```csharp
+using var gauge = LeanBridge.Workshop.Api.BindHosts<Meter>();
+var meter = new Meter(7);
+using var pair = gauge.CreatePair(meter);
+using var flipped = gauge.Flip(pair);
+meter.Level = 42;
+flipped.Sample[0] = 99;
+Console.WriteLine(flipped.Lead.Level); // 42
+Console.WriteLine(flipped.Sample[0]);  // 7
+```
+
+`Flip` reads the meter and saves its level in the sample. You still share
+the meter, so changing its level is visible through `Lead`. Reading
+`Sample` gives you a new array each time. Editing one copy leaves the
+saved reading alone.
+
 If a package exports a function that returns another Lean function, keep the
 creating binding open while you use the result. For example, `Remember`
-captures one C# object and returns it when invoked with another:
+in Workshop captures one C# object and returns it when invoked with another:
 
 ```csharp
 using var workshop = LeanBridge.Workshop.Api.BindHosts<Meter>();
@@ -216,6 +395,16 @@ LeanRuntime.Run(async () =>
         Console.WriteLine(item.IsError ? item.Error : item.Value.ToString()); // first, then 73
 });
 ```
+
+This prints `3`, `first`, and `73`. The label `first` is an error
+**value** returned by Lean. It doesn't end the stream. To see a failure
+that stops the loop, change the call to
+`Api.Series(fail: true, paused: false, label: "first")`. The next pull
+after the label throws `DeclaredError<ushort>` with payload `413`.
+
+Hover over `Bytes` and `Series` to compare when the work starts.
+Calling `Bytes` starts the task. Calling `Series` creates a sequence,
+but Lean doesn't open the stream until the first pull.
 
 A task can be awaited more than once. Canceling its token cancels delivery
 and asks Lean to stop; a worker that ignores cancellation cannot deliver a
@@ -394,6 +583,77 @@ ordinary input and allocation failures remain recoverable. See
 returned closures. For structures containing resources, use the
 [ownership profile](#resource-containing-values).
 
+### Find a cycle in a tree
+
+A branch can contain other branches. What if a branch contains itself?
+Following its children would take you back to the same branch forever.
+In the local `recursive` package, use `TreeInput.TryCreate` to find the
+link that closes the loop before calling Lean.
+
+```csharp
+using System;
+using LeanBridge.Recursive;
+using LeanBridge.Recursive.Checked;
+
+var children = new Tree[1];
+var root = new TreeBranch(children);
+children[0] = root;
+
+if (!TreeInput.TryCreate(root, out _, out var issue))
+{
+    Console.WriteLine($"{issue.Kind}: {string.Join(" → ", issue.Path!)}");
+}
+
+children[0] = new TreeBranch([]);
+var saved = TreeInput.Create(root);
+children[0] = root;
+var copy = (TreeBranch)saved.Call();
+Console.WriteLine(((TreeBranch)copy.Children[0]).Children.Length);
+```
+
+The first line prints `Conversion: Children → 0`. The first child points
+back to its parent. We replace it with an empty branch and save the tree.
+Even after we put the loop back in the original, the saved child still has
+zero children. That's why the last line prints `0`.
+
+The check covers the input. A function that adds another branch can still
+produce a result that's too deep to copy back.
+
+### Check a rule inside a nested record
+
+In the `mutualcheckedrecords` example, an envelope can hold another
+envelope. Each has a `Mode` field. Lean uses `Fin 3`, so the only valid
+modes are 0, 1, and 2. The inner envelope below has mode 3.
+
+```csharp
+using System;
+using LeanBridge.Mutualcheckedrecords;
+using LeanBridge.Mutualcheckedrecords.Checked;
+
+var inner = new Envelope(10, 3, Option<Step>.None);
+var outer = new Envelope(40, 2, Option<Step>.Some(new StepMore(inner)));
+
+if (!FirstInput.TryCreate(outer, out _, out var issue))
+{
+    Console.WriteLine($"{issue.Code}: {issue.Path![^1]} must be below {issue.Bound}");
+}
+
+var simple = new Envelope(40, 2, Option<Step>.None);
+Console.WriteLine(FirstInput.Create(simple).Call());
+Console.WriteLine(SecondInput.Create(simple).Call());
+```
+
+The first line prints `validation.fin: mode must be below 3`. Inspect
+`issue.Path` to find which envelope failed. A negative number would fail
+earlier, while converting the C# value to a Lean natural number.
+
+Why do the next lines print `41` and `42`? The
+[Lean constructors](../../tests/fixtures/onboarding/mutual-checked-records/MutualCheckedRecords.lean)
+apply different rules to the same field. `First` accepts values below 100
+and adds one. `Second` accepts values below 90 and adds two. The saved
+input keeps the original 40. Each call starts from that number, so checking
+before calling doesn't add the adjustment twice.
+
 ### Resource-containing values
 
 Install the prepared ownership-profile NuGet package using the same local-feed
@@ -471,6 +731,18 @@ if (!original.IsClosed || Api.Serial(received) != 42 || Api.Serial(kept) != 42)
 Console.WriteLine("transferred");
 ```
 
+To find out whether you can hand over the ticket, insert this line
+immediately before `Api.RetainTicket(original)` in the example above:
+
+```csharp
+InputChecks.RetainTicket(original);
+```
+
+The check throws if you can't transfer the ticket. It doesn't move the
+ticket or run a callback. A successful check tells you the ticket is usable
+now. The actual call checks again, so closing the ticket between the two
+calls still prevents the transfer.
+
 Validation and snapshot preparation finish before the Lean call. At handoff,
 every alias sharing the input's resource lease becomes closed. Sibling resources
 from the same returned aggregate share that lease, so transferring one closes
@@ -510,6 +782,26 @@ if (!borrowed.IsClosed)
     throw new Exception("The borrowed result outlived its original owner.");
 Console.WriteLine(Api.Serial(kept.Get()));
 ```
+
+The same operation name can have a different ownership rule in a different
+package. In this one, `Api.RetainTicket` returns a borrowed view. Insert these
+lines before `original.Dispose()` to see why the independent copy matters:
+
+```csharp
+InputChecks.RetainTicket(borrowed);
+try
+{
+    InputChecks.TransferTicket(borrowed);
+}
+catch (LeanBridgeException error) when (error.Status == 1)
+{
+    Console.WriteLine("A borrowed ticket can't be transferred.");
+}
+InputChecks.TransferTicket(kept);
+```
+
+You can borrow the view again, but only an owner can transfer a ticket.
+The last check succeeds and leaves `kept` open.
 
 `Share()` adds a disposal guard for the same owner. Disposing its last guard
 expires borrowed results and their descendants. `Retain()` creates independent
@@ -883,6 +1175,69 @@ The 16 MiB per-call copy budget and 32-level acyclic type bound still apply.
 projection below. Resource-containing aggregates use the [ownership profile](#resource-containing-values). Host
 callbacks borrow the call and must finish synchronously.
 
+### Find out why a callback failed
+
+The [CallbackSubtypes example](../../tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean)
+asks a C# function for a positive number. Lean also needs a valid fallback
+so it can finish unwinding a failed call. The caller gets the error, not the
+fallback.
+
+Use the local `callbacksubtypes` package at version `[1.0.0]` with nullable
+reference types enabled. In this example, the fallback is valid, but the
+callback returns zero.
+
+```csharp
+using System;
+using System.Numerics;
+using LeanBridge.Callbacksubtypes;
+using LeanBridge.Callbacksubtypes.Checked;
+
+var handler = new WithRecovery<Func<BigInteger, BigInteger>, BigInteger>(
+    number => number - 1, Recovery: 1);
+if (!CallHostInput.TryCreate(handler, out var input, out var problem))
+{
+    Console.WriteLine(problem.Code ?? problem.Kind.ToString());
+    return;
+}
+
+try
+{
+    Console.WriteLine(input.Call());
+}
+catch (LeanBridgeException error) when (error.Issue is not null)
+{
+    Console.WriteLine(error.Issue.Code);
+}
+```
+
+Lean passes `1` to the callback. Subtracting one gives zero, so this prints
+`validation.callback.result`. Change the subtraction to addition and the
+call returns `2`. Now set `Recovery: 0`. You'll see
+`validation.callback.recovery` before the callback runs.
+
+`TryCreate` saves a copy of the data, including the fallback. It keeps the
+delegate itself, so a variable the callback reads can change between calls.
+If the callback throws, you get the original C# exception.
+
+The same package can return a Lean function. Use `using` to release it:
+
+```csharp
+using var positive = Api.MakeClosure(1);
+try
+{
+    positive.Invoke(0);
+}
+catch (ValidationException error)
+{
+    Console.WriteLine(error.Issue.Code); // validation.closure.argument
+}
+Console.WriteLine(positive.Invoke(3)); // 3
+```
+
+Run the function on the thread that created it. A rejected argument
+doesn't close the function. Calling it after disposal throws
+`ObjectDisposedException`.
+
 ### Recursive callback values
 
 Save this example as `Program.cs` in a project that references the prepared
@@ -1170,6 +1525,8 @@ The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-202610
 The [hosted value-index matrix](../evidence/checked-record-value-index-matrix-promotion-20261020.md) retains ordinary-source and reviewed NuGet packages for closed `Bool`, `String`, and `Nat` indexed records. Indices remain metadata; callers pass only generated proof-free C# records with `BigInteger` payloads.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-using-it), `Api.Widths` checks the endpoints and calculates the width in one call. Use `WidthsInput.TryCreate` to check the input now and calculate later. If you use named arguments, [compare parameter names](../lean/existing-package.md#migrate-named-arguments) before upgrading.
 
 Profiles: C#. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

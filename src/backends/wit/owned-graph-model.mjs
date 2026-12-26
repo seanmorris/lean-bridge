@@ -10,6 +10,7 @@ import { renderCopiedWitComponent } from "./copied-component.mjs";
 import { validateOrdinaryWasiSettings } from "./copied-model.mjs";
 import { witVariantMember } from "./copied-variants.mjs";
 import { createOwnedWitGraphTypes } from "./owned-graph-types.mjs";
+import { witHelp, witSlots } from "./editor.mjs";
 
 const reserved = new Set("as async bool borrow char constructor enum export f32 f64 flags from func future import include interface list option own package record resource result s8 s16 s32 s64 static stream string tuple type u8 u16 u32 u64 use variant with world".split(" "));
 const identifier = name => reserved.has(name) ? `%${name}` : name;
@@ -70,7 +71,20 @@ export const compileOwnedWitGraphModel = (ir, settings = {}, options = {}) => {
 			while(names.has(name)) name = `receiver-${++suffix}`;
 			parameters = [{ ...declaration.receiver, name }, ...parameters];
 		}
-		return fn(declaration, declaration.name, parameters, declaration.result);
+		const original = ir.declarations.find(d => d.id === declaration.id);
+		const slots = witSlots(original, reserved);
+		const entry = fn(declaration, declaration.name, slots
+			? parameters.map((site, i) => ({ ...site, name: slots[i] }))
+			: parameters, declaration.result);
+		if(slots)
+		{
+			entry.help = witHelp(ir, { ...entry, declaration: original });
+			for(const i of transfers.find(f => f.id === declaration.id)?.transfers ?? [])
+				entry.help += "  /// Once Lean receives " + slots[i] + ", its owner is consumed even if the call later fails.\n";
+			const anchor = anchors.find(f => f.id === declaration.id)?.anchor;
+			if(anchor !== undefined) entry.help += "  /// Keep the owner of " + slots[anchor] + " alive while using the result.\n";
+		}
+		return entry;
 	});
 	for(const resource of graph.resources.filter(resource => resource.node.kind === "callback"))
 	{
@@ -80,7 +94,7 @@ export const compileOwnedWitGraphModel = (ir, settings = {}, options = {}) => {
 	const types = graph.finish(), resources = graph.resources;
 	const packageName = `lean-bridge:${name}@${version}`;
 	const importName = `lean-bridge:${name}/native@${version}`, exportName = `lean-bridge:${name}/api@${version}`;
-	const signatures = functions.map(fn => `  ${identifier(fn.witName)}: func(${fn.parameters.map(parameter => `${identifier(parameter.witName)}: ${parameter.copy.wit}`).join(", ")}) -> ${fn.resultCopy.wit};`).join("\n");
+	const signatures = functions.map(fn => `${fn.help ?? ""}  ${identifier(fn.witName)}: func(${fn.parameters.map(parameter => `${identifier(parameter.witName)}: ${parameter.copy.wit}`).join(", ")}) -> ${fn.resultCopy.wit};`).join("\n");
 	const typeBody = `${resources.map(resource => `    (export "${resource.witName}" (type $resource${resource.index} (sub resource)))\n    (type $borrow${resource.index} (borrow $resource${resource.index}))\n    (type $own${resource.index} (own $resource${resource.index}))`).join("\n")}
 ${types.map(copy => copy.aliasTarget?.witName ? `    (export "${copy.witName}" (type ${copy.wat} (eq ${copy.aliasTarget.wat})))`
 	: `    (type $base${copy.index} ${watShape(copy)})\n    (export "${copy.witName}" (type ${copy.wat} (eq $base${copy.index})))`).join("\n")}

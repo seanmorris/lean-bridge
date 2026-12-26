@@ -1,6 +1,8 @@
 # Use a Lean package from Python
 
-Install the publisher's platform wheel and import its generated Python module. The wheel includes the API, native adapter, compiled Lean component, and runtime. Consumers need neither Lean nor a C compiler.
+Install the publisher's platform wheel and import its generated Python module.
+Some packages include the runtime. Others declare a matching runtime wheel
+that pip installs for you. You don't need Lean or a C compiler.
 
 ## Use a prepared release
 
@@ -65,6 +67,131 @@ Python conversion and native input/output copying each have a 16 MiB budget. Arr
 
 Calls can run on separate threads. Do not mutate inputs during conversion. The loader rejects free-threaded interpreters and calls after `fork`; start a fresh interpreter in the child process. Subinterpreters and non-CPython implementations have not been accepted. See the [installed-wheel evidence](../evidence/native-python-20260915.md) for tested versions and cases.
 
+### Choose when to check an input
+
+An ordinary call checks its arguments as it runs. If you need to report a
+problem before you run the operation, look for these names in the installed
+package:
+
+| Input | What you can check now | What still happens during the call |
+| --- | --- | --- |
+| [Copied data](#check-an-interval-before-using-it) | `checked` saves a validated copy for later use. | Each `call()` runs the operation on that copy. |
+| [Ticket](#check-before-transferring-a-ticket) | `input_checks` checks the current owner without moving it. | The call checks again because the ticket may have closed. |
+| [Synchronous callback](#find-out-why-a-callback-failed) | `checked` checks the fallback without calling your function. | Lean checks the reply when your function returns. |
+
+The stub lists the checks available for that package. A [task callback](#pass-a-callback-to-a-lean-task)
+or a [method on your class](#bind-a-python-object-that-lean-calls) can read
+changing state. These packages don't offer a saved check of a future reply.
+
+### Check an interval before using it
+
+The Intervals wheel defines a frozen Python record with two endpoints.
+You can write `Interval(10, 3)`, but Lean won't calculate its width.
+The first endpoint must be less than or equal to the second.
+
+For a single calculation, call `width(Interval(3, 10))`. If you need
+to check a list now and use it later, save a checked copy. Install the
+Intervals wheel from the [examples](../../integrations/guarantees/consumers/README.md)
+and run this as `measure.py`:
+
+```python
+from lean_intervals import Interval, checked, widths
+
+rows = [[Interval(3, 10)]]
+saved = checked.WidthsInput.create(rows=rows)
+rows[0][0] = Interval(3, 20)
+
+print("Saved width:", saved.call()[0][0])
+print("Current width:", widths(rows=rows)[0][0])
+```
+
+The saved width is 7. The current width is 17. The check saves the inputs,
+not the answer. Each call measures the saved intervals again.
+
+Use `try_create` if you want to show someone which entry needs fixing:
+
+```python
+from lean_intervals import Interval, checked
+
+result = checked.WidthsInput.try_create([[Interval(10, 3)]])
+if isinstance(result, checked.Issue):
+    print(result.code, result.path)
+else:
+    print(result.call())
+```
+
+This prints `interval.reversed (0, 0, 'hi')`. The first two zeros mean
+the first row and its first interval. The last part names the upper endpoint.
+`create` raises `checked.ValidationError` with the same information in
+`.issue`. A conversion error, such as passing `True` for an endpoint,
+or exceeding the copy budget has its own `kind` and no Lean rejection code.
+
+### Read the interval theorems offline
+
+Hover over `width` in an editor that reads Python stubs, or call
+`help(width)`. In the ordinary wheel the argument is named `value`.
+In the reviewed wheel the author chose `interval`. Use the keyword shown
+in your installed signature, or pass the interval by position.
+
+To see the full statements without importing the package, save this as
+`claims.py`. Run `python claims.py path/to/intervals.whl` with the
+verified wheel you installed:
+
+```python
+import json
+import sys
+from zipfile import ZipFile
+
+with ZipFile(sys.argv[1]) as wheel:
+    api = json.loads(wheel.read("lean_intervals/lean_bridge/component/binding-ir.json"))
+
+width = next(fn for fn in api["declarations"] if fn["name"] == "width")
+for claim in width["source"]["extensions"]["lean-lang.org/checked-claims"]:
+    print(claim["theorem"], claim["notation"])
+    print("Axioms:", claim["axioms"])
+```
+
+The first three theorems describe the constructor. An interval it returns
+is ordered, it accepts exactly the ordered pairs, and it keeps both
+endpoints. The fourth, `Intervals.distance`, says that adding the width to
+the lower endpoint gives the upper endpoint. This reads the statements
+recorded during the build. It doesn't run Lean again.
+
+### Reserve seats
+
+Use the Capacity wheel to reserve seats in an eight-seat van. The driver
+only has eight seats to offer, even if ten people ask for a ride:
+
+```python
+from lean_capacity import empty_van, reserve
+
+print(reserve(10, empty_van()))
+```
+
+The result is 8. The theorem `Capacity.fits` says the reservation never
+exceeds the available seats. The arguments are Lean `UInt32` values:
+pass integers from 0 through 4,294,967,295. Python considers `bool` a
+subclass of `int`, but the adapter rejects `True` and `False`.
+
+### Check a table of groups
+
+The Parties wheel counts the guests who accompany each group leader.
+Zero fits in a `UInt32`, but a group needs at least one person.
+
+```python
+from lean_parties import checked
+
+groups = [[2], [3, 8]]
+result = checked.RowsInput.try_create(groups)
+if isinstance(result, checked.Issue):
+    print("Check the group at", result.path)
+else:
+    print(result.call())
+```
+
+This prints `((1,), (2, 7))`. Change 8 to 0 and you'll see
+`Check the group at (1, 1)`. Both positions start at zero.
+
 ### Bind a Python object that Lean calls
 
 Some components call methods on your own objects. The meter example ships a
@@ -91,6 +218,11 @@ with lean_meter.bind_hosts(Box=Meter):
 `Box` is the name in the component's contract; your class doesn't have to
 inherit from a generated base class. The call into Lean returns the value
 from your Python method. pip installs the matching runtime automatically.
+
+Look at `lean_meter.Box.read` in your editor to see what your class must
+provide. The package expects a method that returns an unsigned 32-bit
+integer. A type checker can catch a method that returns a string. The
+binding checks the integer range when Lean reads the value.
 
 The package declares whether a host-object kind is `weak-canonical` or
 `strong-canonical`. A weak import releases its reference when Lean no
@@ -132,7 +264,7 @@ Use the component wheel that exports `Rack`. With the `Meter` class above:
 first, second = Meter(), Meter()
 with lean_meter.bind_hosts(Box=Meter):
     with lean_meter.Rack(primary=first, offset=5, backup=second) as rack:
-        result = lean_meter.reorder(rack)
+        result = lean_meter.reorder(rack=rack)
     with result:
         assert result.primary is second
         assert result.backup is first
@@ -156,7 +288,7 @@ A component can return a function instead of an object. In the
 ```python
 first, second = Meter(), Meter()
 with lean_meter.bind_hosts(Box=Meter):
-    with lean_meter.remember(first) as recall:
+    with lean_meter.remember(captured=first) as recall:
         assert recall(second) is first
     assert recall.closed
 ```
@@ -176,11 +308,17 @@ your asyncio loop. In the [worker example](../../tests/fixtures/python-host-task
 class above, use the component wheel that exports `relay`:
 
 ```python
-async def exchange():
+import asyncio
+
+async def exchange() -> None:
     first, second = Meter(), Meter()
     async with lean_meter.bind_hosts(Box=Meter):
-        answer = await lean_meter.relay(first, lambda box: second if box is first else box)
+        answer = await lean_meter.relay(
+            box=first, f=lambda box: second if box is first else box
+        )
         assert answer is second
+
+asyncio.run(exchange())
 ```
 
 Use `async with` when a task or iterator can outlive the call that created it.
@@ -212,12 +350,17 @@ For the [Counting example](../../tests/fixtures/python-sync-iterator/Counting.le
 ```python
 from lean_counting import numbers
 
-with numbers(99) as values:
+with numbers(at_error=99) as values:
     for value in values:
         print(value)
         if value == 1:
             break
 ```
+
+This prints `0` and `1`. The `numbers` example always counts from zero to
+two. Its companion, `checked`, uses `at_error` to demonstrate failures:
+`checked(0)` raises `LeanEIOError` when the cursor opens, while `checked(1)`
+yields zero and then raises `LeanStreamError` on the next pull.
 
 The first `next()` opens the cursor. Each `next()` runs one Lean pull on
 the owning main thread; there is no prefetch, event loop, or worker. A Lean
@@ -245,11 +388,15 @@ Save this as `timers.py`:
 import asyncio
 import lean_timers
 
-async def main():
-    print(await lean_timers.later(14))  # 42
+async def main() -> None:
+    print(await lean_timers.later(n=14))  # 42
 
 asyncio.run(main())
 ```
+
+Hover over `later` in a Python editor or run `help(lean_timers.later)`.
+The installed help names the Lean function (`Timers.later`) and explains
+when it starts. The type stub shows that `n` and the result are integers.
 
 Calling `later` creates a coroutine; awaiting or scheduling it starts the
 call. Lean notifies the event loop when the result is ready. Use
@@ -270,8 +417,8 @@ calls it twice on the same asyncio loop that started the task:
 import asyncio
 import lean_retained
 
-async def main():
-    result = await lean_retained.repeat_call("start", lambda s: s + "!")
+async def main() -> None:
+    result = await lean_retained.repeat_call(s="start", f=lambda s: s + "!")
     print(result)  # start!!
 
 asyncio.run(main())
@@ -308,8 +455,8 @@ The same Timers wheels export async iterators. Save this as `stream.py`:
 import asyncio
 import lean_timers
 
-async def main():
-    async with lean_timers.units(10) as ticks:
+async def main() -> None:
+    async with lean_timers.units(n=10) as ticks:
         async for tick in ticks:
             print(tick)  # None is a Unit item, not the end of the stream.
             break
@@ -407,6 +554,17 @@ Run `./.venv/bin/python arrays-records.py`. It prints `Seeds: 7, 2`.
 `reverse` returns a new record with tuple-valued counts. It leaves the input
 record and its list unchanged. Records use their declared field names and types;
 dicts and record subclasses are not interchangeable with the generated class.
+
+For a two-dimensional array of integers, you can pass mixed rows such as
+`[[1, 2], (3,)]` or a variable declared as `rows: list[list[int]]`. Python
+type checkers distinguish the two because adding a tuple to `rows` would
+break its declared type. The generated stubs for named parameters describe
+both cases with overloads. The function reads your rows without changing them.
+
+For deeper arrays, the stubs give each layer a short name instead of spelling
+out every combination of lists and tuples. The checker still inspects the
+innermost values.
+
 The [installed collection checks](../evidence/python-collections-20260922.md)
 cover all nineteen primitives, seven record types, and 24 nested array levels on
 both source paths, including offline dependency resolution and strict typing.
@@ -584,6 +742,63 @@ The [recursive wheel checks](../evidence/python-recursive-packages-20260923.md)
 exercise both source paths on CPython 3.11 and 3.12, strict typing, three-package
 runtime sharing, failed conversions, and fork rejection with a held runtime lock.
 
+### Find a cycle in a tree
+
+In the Recursive wheel, a branch can hold a list of children. What happens
+if you add the branch to its own list?
+
+```python
+from lean_recursive import Tree, TreeBranch, checked
+
+children: list[Tree] = []
+root = TreeBranch(children)
+saved = checked.TreeInput.create(root)
+children.append(root)
+
+result = checked.TreeInput.try_create(root)
+if isinstance(result, checked.Issue):
+    print(result.kind, result.path)
+
+original = saved.call()
+if isinstance(original, TreeBranch):
+    print(len(original.children))
+```
+
+The first line prints `conversion ('children', 0)`. Following the first
+child leads straight back to the parent. Python can't copy that cycle into
+a finite Lean tree. The second line prints `0`: the saved input contains
+the empty branch you checked before changing the list.
+
+### Check a rule inside a nested record
+
+The MutualCheckedRecords wheel has a record called `Envelope`. A link can
+lead to another envelope. Every envelope has a `mode` of type `Fin 3`,
+so the only valid modes are 0, 1, and 2.
+
+```python
+from lean_mutualcheckedrecords import Envelope, Some, StepMore, checked
+
+inner = Envelope(value=40, mode=3, next=None)
+outer = Envelope(value=10, mode=1, next=Some(StepMore(inner)))
+result = checked.FirstInput.try_create(outer)
+if isinstance(result, checked.Issue):
+    print(result.code, result.path, result.bound)
+
+valid = Envelope(value=40, mode=2, next=None)
+print(checked.FirstInput.create(valid).call())
+print(checked.SecondInput.create(valid).call())
+```
+
+Lean rejects the inner mode. The issue has code `validation.fin`, path
+`("next", "value", "more", "packet", "mode")`, and upper bound `"3"`.
+Follow `next` through the value inside `Some`, then open the packet in
+the `more` case to find the field.
+
+The final lines print `41` and `42`. The constructor for `first` adds one
+to values below 100. The constructor for `second` adds two to values below
+90. A saved input belongs to one operation, even when two operations take
+the same Python record. Each call starts from the original data.
+
 ### Callbacks and returned Lean closures
 
 Ordinary-source and compiler-checked reviewed wheels accept synchronous Python callables with primitive, structured, and bounded recursive arguments and results. The same nineteen primitive conversions apply inside callbacks and returned closures, including exact integers and Unicode scalars.
@@ -607,6 +822,52 @@ Invoke a closure on its creating thread. Closing from another thread waits for a
 If a callback raises, the caller receives the original Python exception after native cleanup. Later callback invocations in that call are suppressed. Nested synchronous calls are allowed, with a native re-entry limit of 64. Callback conversions share the exporting call's 16 MiB conversion budget. Async callbacks are rejected. Lean cannot retain a borrowed host callback beyond the exporting call; attempts to invoke an expired callback raise `LeanBridgeError`. An explicitly selected task can instead [retain an IO callback on its event loop](#pass-a-callback-to-a-lean-task).
 
 See the [Python callable acceptance record](../evidence/python-callables-20260918.md) for installed-wheel boundary and lifetime checks.
+
+### Find out why a callback failed
+
+In the CallbackSubtypes wheel, Lean calls your Python function with `1`
+and expects a positive integer back. A fallback lets Lean finish unwinding
+the call if your function fails. You still get the error, not the fallback.
+
+```python
+from lean_callbacksubtypes import checked, with_recovery
+
+
+def add_one(value: int) -> int:
+    return value + 1
+
+
+request = checked.CallHostInput.try_create(with_recovery(add_one, 0))
+if isinstance(request, checked.Issue):
+    print(request.code, request.path)
+
+ready = checked.CallHostInput.create(with_recovery(add_one, 1))
+print(ready.call())
+```
+
+The first check reports `validation.callback.recovery` at `("recovery",)`.
+Zero isn't positive. Neither check calls `add_one`. The last line calls it
+once and prints `2`. If it returns zero instead, `call()` raises
+`checked.ValidationError` with code `validation.callback.result` at
+`("result",)`. A Python exception passes through unchanged.
+
+A function returned by Lean can also reject an argument. Use a `with`
+block to release the function when you're done:
+
+```python
+from lean_callbacksubtypes import checked, make_closure
+
+with make_closure(seed=9) as positive:
+    try:
+        positive(0)
+    except checked.ValidationError as error:
+        print(error.issue.code, error.issue.argument)
+    print(positive(3))
+```
+
+The first call reports `validation.closure.argument` at argument `0`.
+Argument numbers and list indices start at zero. The same function still
+works after rejection: the next call prints `3`.
 
 ### Structured callback values
 
@@ -807,6 +1068,26 @@ the same returned owner. Copied fields remain Python values. Call `retain()`
 before the transfer when another part of your application needs independent
 ownership.
 
+#### Check before transferring a ticket
+
+These two examples use different wheels that both import as
+`lean_owned_aggregates`. Install them in separate environments. Look up
+`retain_ticket` in each package with `help()`: one takes ownership, and the
+other returns a borrowed view.
+
+With the Transfer wheel, insert these lines just before
+`with retain_ticket(original)` in the example below:
+
+```python
+from lean_owned_aggregates import input_checks
+
+input_checks.retain_ticket(original)
+print(serial(original))  # 42
+```
+
+The check returns `None` on success. It doesn't move the ticket. If another
+call closes the ticket, you can't transfer it even though this check passed.
+
 For the transfer acceptance wheel, save this as `owned-transfers.py`:
 
 ```python file=python/owned-transfers.py
@@ -870,6 +1151,20 @@ assert borrowed_empty.is_closed
 Run `./.venv/bin/python owned-borrows.py`. This fixture declares `retain_ticket`'s
 result as borrowed from its argument. The method `Value.retain()` instead creates
 independent ownership.
+
+Why keep a separate ticket? Try this inside the first `with` block, just
+after `independent = view.retain()`:
+
+```python
+    try:
+        api.input_checks.transfer_ticket(view)
+    except api.LeanBridgeError:
+        print("A borrowed ticket cannot be transferred.")
+    api.input_checks.transfer_ticket(independent)
+```
+
+The check rejects the borrowed view. The second check succeeds because
+`independent` owns its ticket. Neither check keeps the original ticket alive.
 
 `copy.copy(value)` shares its original owner and immutable storage. `close()`
 releases that wrapper. Resource wrappers extracted by `get()` can also share an
@@ -1225,6 +1520,8 @@ counts, remain separate work.
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-using-it), `widths` checks the endpoints and calculates the width in one call. Use `checked.WidthsInput.try_create` to check the input now and calculate later. If you use named arguments, [compare parameter names](../lean/existing-package.md#migrate-named-arguments) before upgrading.
 
 Profiles: Python. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

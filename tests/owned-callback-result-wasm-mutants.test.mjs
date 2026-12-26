@@ -8,7 +8,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
-import { processBuildRunner } from "../src/build/process-runner.mjs";
+import { prepareOwnedWasmProbe } from "./helpers/owned-wasm-semantic-probe.mjs";
 import { compileOwnedJavaScriptWasmFixture } from "./helpers/owned-javascript-wasm-native.mjs";
 import { ownedCallbackResultConfiguration, ownedCallbackResultReviewedIr, ownedCallbackResultSource } from "./helpers/owned-callback-result-fixture.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
@@ -47,14 +47,8 @@ for(const mode of ["ordinary", "reviewed"]) test(`callback result Wasm semantic 
 			, evidenceName: `wasm-callback-result-mutants-${mode}-inputs.json` }
 		, ...mode === "reviewed" ? { reviewedIr: ownedCallbackResultReviewedIr() } : {}
 	});
-	const { directory, controlSymbol, callbackKey, rebuild } = fixture.evidence, files = {};
-	for(const name of ["calls", "bindings", "values", "scalars", "registry", "borrow-registry", "callbacks"])
-	{
-		const path = `src/release/owned-wasm-${name}.mjs`;
-		files[path] = await readFile(path, "utf8"); await saveLakeFile(directory, path, files[path]);
-	}
-	for(const name of ["component-scalars", "owned-wasm-control"])
-		await saveLakeFile(directory, `src/abi/${name}.mjs`, await readFile(`src/abi/${name}.mjs`));
+	const { directory, controlSymbol, callbackKey, rebuild } = fixture.evidence;
+	const { files, run } = await prepareOwnedWasmProbe(directory);
 	files["owned-values-codec.h"] = await readFile(join(directory, "owned-values-codec.h"), "utf8");
 	const probe = await readFile("tests/fixtures/structured-types/owned-callback-result-wasm-semantic.mjs", "utf8");
 	await saveLakeFile(directory, "semantic-checks.mjs", probe);
@@ -80,7 +74,6 @@ api.failProjection = value => { failure = value; }; api.forceAnchor = value => {
 const observed = checkCallbackResultSemantics(api, process.argv[2]);
 assert.equal(runtime.close(), true); console.log(JSON.stringify(observed));
 `);
-	const run = args => processBuildRunner.capture({ command: process.execPath, args, cwd: directory, timeoutMs: 60000 });
 	const baseline = JSON.parse((await run(["semantic.mjs"])).stdout);
 	assert.deepEqual(baseline, { checks: mutations.length });
 	const observations = [];

@@ -159,7 +159,7 @@ for(const route of routes) test(`installed nested checked-record npm package rep
 	]) await saveLakeFile(output, `installed/${record}`, await readFile(join(consumer, path)));
 	const corpus = await readFile("tests/fixtures/nested-checked-record-consumers/javascript.mjs");
 	const typescript = await readFile(`tests/fixtures/nested-checked-record-consumers/${selection.resultOnly ? "result-only" : "full"}.mts`);
-	const script = `import * as api from "nestedcheckedrecords";\nimport {checkNestedCheckedRecords} from "./check.mjs";\nconsole.log(JSON.stringify(checkNestedCheckedRecords(api, {resultOnly: ${selection.resultOnly}})));\n`;
+	const script = `import * as api from "nestedcheckedrecords";\nimport {checkNestedCheckedRecords} from "./check.mjs";\nconsole.log(JSON.stringify(checkNestedCheckedRecords(api, {reviewed: ${selection.reviewed}, resultOnly: ${selection.resultOnly}})));\n`;
 	const runtimeIdentity = { node: process.version, platform: process.platform, arch: process.arch };
 	const runtimeProbe = "console.log(JSON.stringify({node:process.version"
 		+ ",platform:process.platform,arch:process.arch}))";

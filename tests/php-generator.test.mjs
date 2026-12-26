@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
@@ -200,13 +200,13 @@ test("canonical optional defaults remain parseable across PHP value projections"
 			name: "option-some"
 			, type: { kind: "apply", constructor: "option", arguments: [{ kind: "primitive", name: "uint32" }] }
 			, default: { kind: "option-some", value: { kind: "integer", value: "9" } }
-			, signature: /__construct\(int\|null \$value = 9\)/u
+			, signature: /__construct\(mixed \$value = 9\)/u
 		}
 		, {
 			name: "option-none"
 			, type: { kind: "apply", constructor: "option", arguments: [{ kind: "primitive", name: "uint32" }] }
 			, default: { kind: "option-none" }
-			, signature: /__construct\(int\|null \$value = null\)/u
+			, signature: /__construct\(mixed \$value = null\)/u
 		}
 		, {
 			name: "unit"
@@ -252,7 +252,7 @@ test("generated PHP distinguishes an omitted Option.some default from explicit n
 		constructor.parameters[0].default = { kind: "option-some", value: { kind: "integer", value: "9" } };
 		read.result.type = option;
 		const generated = generatePhpBindingPackage(ir);
-		assert.match(generated["src/Box.php"], /__construct\(int\|null \$value = 9\)/u);
+		assert.match(generated["src/Box.php"], /__construct\(mixed \$value = 9\)/u);
 		await writePackage(directory, generated);
 		await run("composer", ["dump-autoload", "--quiet", "--no-interaction"], { cwd: directory });
 		await writeFile(join(directory, "FakeTransport.php"), `<?php
@@ -337,7 +337,9 @@ test("generated PHP executes through ordinary values, functions, resources, and 
 	boxValue.optional = true;
 	boxValue.default = { kind: "integer", value: "7" };
 	const generated = generatePhpBindingPackage(ir);
-	assert.match(generated["src/Box.php"], /function __construct\(int \$value = 7\)/u);
+	assert.match(generated["src/Box.php"], /function __construct\(mixed \$value = 7\)/u);
+	assert.ok(generated["src/functions.php"].includes("@param int<0, 4294967295> $base"));
+	assert.ok(generated["stubs/lean_alpha.php"].includes("function makeAdder(int $base)"));
 	await writePackage(directory, generated);
     await run("composer", ["dump-autoload", "--quiet", "--no-interaction"], { cwd: directory });
     await writeFile(join(directory, "FakeTransport.php"), `<?php
@@ -376,6 +378,18 @@ final class FakeTransport implements Transport
     public function transformClose(Identity $self): void { $this->transformDisposals++; }
 }
 `);
+	const source = await readFile(new URL("./fixtures/php-strict-arguments.php", import.meta.url), "utf8");
+	for(const strict of [0, 1])
+	{
+		await writeFile(join(directory, "arguments.php"), source.replace("strict_types=1", "strict_types=" + strict));
+		const { stdout } = await run("php", ["-r"
+			, 'require "vendor/autoload.php"; require "FakeTransport.php"; LeanAlpha\\Internal\\Runtime::install(new Test\\FakeTransport()); echo json_encode(require "arguments.php");'
+		], { cwd: directory });
+		assert.deepEqual(JSON.parse(stdout), {
+			rejected: ["box", "enabled", "count", "label", "element", "bytes", "capture", "callback", "adder"]
+			, reused: 42
+		});
+	}
     await writeFile(join(directory, "consumer.php"), `<?php
 declare(strict_types=1);
 require __DIR__ . '/vendor/autoload.php';

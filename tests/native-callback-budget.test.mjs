@@ -49,6 +49,20 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 	assert.doesNotMatch(plain.header+plain.source+plain.entryLean,/CALLBACK_ALREADY_INVOKED|cbBudgetClaim/u);
 	assert.match(built.entryLean,/Budget.probe v0 \(cbInvoke port 1\) \(cbInvokeOnce port used2 denied 2\)/u);
 	assert.match(built.header,/CALLBACK_ALREADY_INVOKED/u);
+	if(target==="c")
+	{
+		const emit=api=>generateCTaskExports({...opts,api,onceByDeclaration});
+		const visible=emit(api);
+		assert.match(visible.header,/lbc_budget_probe_start\(uint32_t n, \w+ f, \w+ g, lbc_budget_probe_handle \*out\)/u);
+		assert.match(visible.header,/Lean can call g at most once per task/u);
+		assert.match(visible.header,/callback failures from _take/u);
+		assert.doesNotMatch(visible.header,/Await the Lean task|at most once.*\n.*at most once/u);
+		assert.equal(visible.source,built.source);
+		assert.deepEqual(visible.symbols,built.symbols);
+		const stale=structuredClone(api);
+		stale.declarations[0].parameters[1].name="other";
+		assert.throws(()=>emit(stale),/signature differs/u);
+	}
 	if(target==="wit")
 	{
 		const make=(api,selection,observed=metadata)=>compileWitTaskResources({api
@@ -103,6 +117,7 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 		const prior=reconcileHostExports({metadata,selection,component}).api;
 		const plain=await emit(prior,selection,wire());
 		assert.doesNotMatch(plain.files.get("Component.xs"),/CallbackAlreadyInvoked/u);
+		assert.match(plain.files.get("lib/LeanBridge/Budget.pm"),/The Future can report a Lean IO error\./u);
 		for(const stale of [undefined,new Map([["Budget.probe",[1]]])])
 			await assert.rejects(emit(api,checked,wire(stale)),/Perl IO wire differs/u);
 		await assert.rejects(emit(prior,selection,wire(onceByDeclaration)),/Perl IO wire differs/u);
@@ -164,7 +179,7 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 	}
 	if(target==="jvm")
 	{
-		const emit=(api,wire)=>generateJvmIO({api,wire,invoke: "budget_jvm_invoke",retire: "budget_retire",task: "budget_task",watch: "budget_watch",evidence: null});
+		const emit=(api,wire,editor=false)=>generateJvmIO({api,wire,editor,invoke: "budget_jvm_invoke",retire: "budget_retire",task: "budget_task",watch: "budget_watch",evidence: null});
 		const prior=generateSyncWire(plain.prefix,entries,{tasks: true});
 		const wire=generateSyncWire(built.prefix,entries,{tasks: true,onceByDeclaration});
 		const shifted=generateSyncWire(built.prefix,entries,{tasks: true,onceByDeclaration: new Map([[name,[1]]])});
@@ -176,6 +191,12 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 			{tasks: true,onceByDeclaration: new Map([[name,bad]])}),/Invalid one-call wire slots/u);
 		const plainSources=await emit(unbounded,prior),enabled=await emit(api,wire);
 		const java="src/main/java/org/leanbridge/budget/";
+		const current=await emit(api,wire,true);
+		// The public callback named f must not shadow the private frame lambda.
+		assert.match(current.files[java+"Api.java"],/probe\(long n, .* f, .* g\) \{ return _call0\(n, f, g\);/u);
+		assert.match(enabled.files[java+"Api.java"],/probe\(long a0,/u);
+		for(const path of [java+"Api.java","src/main/kotlin/org/leanbridge/budget/kotlin/Api.kt"])
+			assert.match(current.files[path],/Await the Lean task returned by Budget.probe\./u);
 		assert.doesNotMatch(Object.values(plainSources.files).join("\n"),/CallbackAlreadyInvokedException/u);
 		assert.match(enabled.files[java+"CallbackAlreadyInvokedException.java"],/extends IllegalStateException/u);
 		assert.match(enabled.files[java+"Api.java"],/if \(status == 16\) throw new CallbackAlreadyInvokedException\("Budget.probe"\);/u);
@@ -197,6 +218,13 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 	if(target==="cpp")
 	{
 		const header={entries,prefix: built.prefix};
+		const visible=generateCppTaskHeader({...header,api,onceByDeclaration});
+		assert.match(visible,/@param g The task may call this function at most once/u);
+		assert.match(visible,/@param f The task keeps this callback/u);
+		assert.doesNotMatch(visible,/Await the Lean task/u);
+		const stale=structuredClone(api);
+		stale.declarations[0].parameters[0].name="loop";
+		assert.throws(()=>generateCppTaskHeader({...header,api: stale,onceByDeclaration}),/signature differs/u);
 		assert.match(generateCppTaskHeader({...header,onceByDeclaration}),/throw CallbackAlreadyInvoked\{\}/u);
 		const declaration="Budget.CallbackAlreadyInvoked",id="lean:"+declaration;
 		const source={declaration,extensions: {"lean-bridge.dev/resource-identity": componentIdentity}};

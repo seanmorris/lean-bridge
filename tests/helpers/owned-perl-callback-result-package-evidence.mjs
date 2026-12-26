@@ -15,7 +15,7 @@ import { createCompiledNativeModel, generateCompiledNativeLeanAdapters } from ".
 import { nativeAllocationGuardHeader } from "../../src/build/native-allocation-guard.mjs";
 import { generateOwnedPerlPackage } from "../../src/backends/perl/owned-package.mjs";
 import { renderOwnedPerlCallbackBuild } from "../../src/backends/perl/owned-callback-build.mjs";
-import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
+import { validateBuilderIdentity, validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { compiledPackageMetadata, cpanPackageMetadata } from "../../src/analyze/package-metadata.mjs";
 import { ownedDotnetCallbackResultCombinedConfiguration, ownedDotnetCallbackResultCombinedReviewedIr
 	, ownedDotnetCallbackResultCombinedSource } from "./owned-dotnet-callback-result-fixture.mjs";
@@ -471,6 +471,7 @@ export const assertOwnedPerlCallbackPackageIdentity = async (item, model, readSo
 	assert.deepEqual(item.cli.files.map(file => file.path).sort(), [...config.files, "README.md", "package.json"].sort());
 	assert.deepEqual(item.cliInstallation, { filesVerified: config.files.length + 2, offline: true, sourceRemoved: true });
 	const generated = cliGeneratedFiles(config);
+	let recordsBuilder = false;
 	assert.ok(!config.files.some(path => Object.hasOwn(generated, path)), "generated CLI entries must not alias copied sources");
 	for(const file of item.cli.files)
 	{
@@ -480,6 +481,9 @@ export const assertOwnedPerlCallbackPackageIdentity = async (item, model, readSo
 		const source = Object.hasOwn(generated, file.path) ? generated[file.path]
 			: beforeFinRefinementSource(file.path, await readSource(file.path), file.sha256);
 		assert.equal(file.sha256, sha256(source), file.path); assert.equal(file.bytes, Buffer.byteLength(source), file.path);
+		// The authenticated CLI source, not an optional field in the report,
+		// distinguishes a historical producer from one that records its tools.
+		if(file.path === "src/build/canonical-build.mjs") recordsBuilder = source.includes("writeBuilderIdentity");
 	}
 	validatePackageSetReceipt(item.packageSetReceipt);
 	assert.deepEqual(item.independentPackageSetReceipt, item.packageSetReceipt);
@@ -522,11 +526,40 @@ export const assertOwnedPerlCallbackPackageIdentity = async (item, model, readSo
 	assert.deepEqual(item.independentArchives, packages.map((pkg, index) => ({ archive: pkg.archive
 		, original: { bytes: artifacts[index].bytes, sha256: pkg.sha256 }
 		, repeated: { bytes: artifacts[index].bytes, sha256: pkg.sha256 } })));
-	return packages;
+	return { packages, recordsBuilder };
+};
+
+/**
+ * Bind the first CLI build to the handoff and require the second build to
+ * report exactly the same tools. Tool paths are local to the producer.
+ *
+ * @param item - Validated CPAN release evidence.
+ * @param builder - First CLI build's observed host identity.
+ */
+export const callbackHostBuilder = (item, builder) => {
+	assert.ok(builder?.identity, "CLI producer must record a builder identity");
+	validateBuilderIdentity(builder.identity);
+	const { toolchain } = builder.identity;
+	assert.deepEqual(toolchain.map(entry => entry.tool), ["cc", "lean", "perl", "perl-2", "perl-3", "perl-4"]);
+	assert.equal(toolchain[1].sha256, item.input.sourceIdentity.leanCompilerSha256);
+	for(const [index, variant] of ownedPerlReceiverVariants.entries())
+	{
+		const [version, threading] = variant.split("-");
+		const description = toolchain[index + 2].version;
+		assert.ok(description.includes("(v" + version + ")"));
+		assert.equal(description.includes("-thread-multi"), threading === "threaded");
+	}
+	const routes = ["native-engine"];
+	return { mode: "host", routes
+		, run: { platform: "linux/x64", reason: "requested", requested: "host", transport: "host" }
+		, identity: { schemaVersion: 1, kind: "lean-bridge-builder-identity"
+			, mode: "host", routes, targets: ["cpan"], definition: null
+			, lakeSnapshot: null, toolchain, source: item.packageSetReceipt.source
+			, packageSetReceipt: { sha256: hash(item.packageSetReceipt) } } };
 };
 
 const assertProducer = async (item, model, readSource) => {
-	const packages = await assertOwnedPerlCallbackPackageIdentity(item, model, readSource);
+	const { packages, recordsBuilder } = await assertOwnedPerlCallbackPackageIdentity(item, model, readSource);
 	const { manifest, runtimeManifest: runtime, componentReceipt: component } = item;
 	const { glibcMinimumVersion } = manifest;
 	assert.equal(item.cliBuilds.length, 2); assert.equal(item.cliExecutions.length, 2);
@@ -554,6 +587,7 @@ const assertProducer = async (item, model, readSource) => {
 			, runtimeIdentity: manifest.runtimeIdentity
 			, ...item.mode === "reviewed" ? { reviewedBindingIrSha256: model.sourceIdentity.reviewedBindingIr.semanticSha256 } : {}
 			, schemaVersion: 1, targets: ["cpan"] };
+		if(recordsBuilder) result.builder = callbackHostBuilder(item, item.cliBuilds[0].result.builder);
 		const expected = response("build", join(root, "source"), result, perls);
 		assert.deepEqual(item.cliBuilds[index], expected);
 		assert.deepEqual(item.cliExecutions[index], {

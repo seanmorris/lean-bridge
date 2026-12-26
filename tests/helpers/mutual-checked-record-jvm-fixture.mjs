@@ -16,6 +16,11 @@ export const mutualCheckedRecordJvmMavenName
 export const mutualCheckedRecordJvmNamespace
 	= "org.leanbridge.mutualcheckedrecords";
 
+// Kotlin's own null diagnostics use the declared parameter names, not
+// the positional argument paths in the native validation messages.
+const kotlinParameters = route => route === "ordinary"
+	? { first: "value", groups: "values" }
+	: { first: "value0", groups: "value0" };
 const failure = (name, message) => ({ name, message });
 const sharedFailures = {
 	"outer-subtype": failure("IllegalArgumentException"
@@ -78,11 +83,11 @@ export const mutualCheckedRecordJvmExpected = (profile, route) => {
 	const expected = structuredClone(expectedByProfile[profile]);
 	if(profile === "kotlin")
 	{
-		const parameter = route === "ordinary" ? "arg0" : "value0";
+		const parameters = kotlinParameters(route);
 		expected.failures["null-record"].message
-			= "Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api$Companion.first, parameter " + parameter;
+			= "Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api$Companion.first, parameter " + parameters.first;
 		expected.failures["null-alias-carrier"].message
-			= "Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api$Companion.groups, parameter " + parameter;
+			= "Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api$Companion.groups, parameter " + parameters.groups;
 	}
 	return expected;
 };
@@ -144,11 +149,12 @@ export const mutualCheckedRecordJvmCaller = async (profile, route) => {
 		`tests/fixtures/mutual-checked-record-consumers/${profile}.${extension}`
 		, "utf8"
 	);
-	const count = (source.match(/__ROUTE_PARAMETER__/gu) ?? []).length;
-	assert.equal(count, profile === "kotlin" ? 2 : 0);
-	if(profile === "kotlin") source = source.replaceAll(
-		"__ROUTE_PARAMETER__", route === "ordinary" ? "arg0" : "value0"
-	);
+	for(const [method, name] of Object.entries(kotlinParameters(route)))
+	{
+		const token = "__" + method.toUpperCase() + "_PARAMETER__";
+		assert.equal(source.split(token).length, profile === "kotlin" ? 2 : 1);
+		source = source.replace(token, name);
+	}
 	return source;
 };
 

@@ -5,15 +5,15 @@
  */
 import { renderWitConversions, witConversionPrelude } from "./copied-conversions.mjs";
 import { renderCallableHostHeader, renderCallableHostSource } from "./callable-host.mjs";
+import { checkedCallbacks, checkedClient, checkedHeader, checkedLink } from "./checked.mjs";
 
 /**
  * Render the session API. Each session owns an engine and store for one thread.
  *
- * @param root0 - Admitted copied WIT model.
- * @param root0.surface - Shared C naming and function model.
- * @param root0.trackIOTraps - Provide a guarded entry for caller-owned Wasmtime stores.
+ * @param model - Admitted copied WIT model.
  */
-export const renderWitHostHeader = ({ surface, trackIOTraps = false }) => {
+export const renderWitHostHeader = model => {
+	const { surface, trackIOTraps = false } = model;
 	if(surface.callbacks.size) return renderCallableHostHeader({ surface });
 	const p = surface.prefix;
 	return `#ifndef ${p.toUpperCase()}_WASMTIME_H
@@ -23,7 +23,7 @@ export const renderWitHostHeader = ({ surface, trackIOTraps = false }) => {
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct ${p}_wasmtime ${p}_wasmtime;
+typedef struct ${p}_wasmtime ${p}_wasmtime;${model.checked ? checkedHeader(model) : ""}
 /* Open the embedded, compiled component. Output is unchanged on failure. */
 wasmtime_error_t *${p}_wasmtime_open(${p}_wasmtime **out);
 /* Add this package's native import to a caller-owned linker. */
@@ -103,7 +103,7 @@ done:
 #include <string.h>
 ${witConversionPrelude}
 ${renderWitConversions(model)}
-${callbacks}
+${callbacks}${model.checked ? checkedCallbacks(model) : ""}
 
 ${renderWitValueSession(model,componentBytes)}`;
 };
@@ -124,20 +124,32 @@ struct ${p}_wasmtime {
   wasmtime_component_t *component;
   wasmtime_store_t *store;
   wasmtime_component_linker_t *linker;
-  wasmtime_component_instance_t instance;${model.trackIOTraps ? "\n  bool borrowed_store, trapped;" : ""}
+  wasmtime_component_instance_t instance;${model.trackIOTraps ? "\n  bool borrowed_store, trapped;" : ""}${model.checked ? "\n  lb_inputs inputs;" : ""}
 };
-wasmtime_error_t *${p}_wasmtime_link(wasmtime_component_linker_t *linker) {
+${model.checked ? `static wasmtime_error_t *lb_link(wasmtime_component_linker_t *linker, lb_inputs *pool)`
+	: `wasmtime_error_t *${p}_wasmtime_link(wasmtime_component_linker_t *linker)`} {
   if (!linker) return wasmtime_error_new("Missing Wasmtime linker");
   wasmtime_component_linker_instance_t *root = wasmtime_component_linker_root(linker), *host = NULL;
   wasmtime_error_t *error = wasmtime_component_linker_instance_add_instance(root, "${model.importName}", ${model.importName.length}, &host);
   if (!error) {
 ${functions.map((fn, i) => `    if (!error) error = wasmtime_component_linker_instance_add_func(host, "${fn.witName}", ${fn.witName.length}, lb_call_${i}, NULL, NULL);`).join("\n")}
-    wasmtime_component_linker_instance_delete(host);
+${model.checked ? checkedLink(model) + "\n" : ""}    wasmtime_component_linker_instance_delete(host);
   }
   wasmtime_component_linker_instance_delete(root);
   return error;
 }
-static wasmtime_error_t *lb_refresh(${p}_wasmtime *session) {
+${model.checked ? `wasmtime_error_t *${p}_wasmtime_link(wasmtime_component_linker_t *linker) {
+  lb_inputs *pool = calloc(1, sizeof *pool);
+  if (!pool) return wasmtime_error_new("Cannot allocate WIT input table");
+  if (!lb_namespace(pool)) { free(pool); return wasmtime_error_new("Cannot assign WIT input types"); }
+  pool->pid = getpid();
+  pool->thread = pthread_self();
+  atomic_init(&pool->refs, 1);
+  wasmtime_error_t *err = lb_link(linker, pool);
+  lb_release_pool(pool);
+  return err;
+}
+` : ""}static wasmtime_error_t *lb_refresh(${p}_wasmtime *session) {
   if (session->store) wasmtime_store_delete(session->store);
   session->store = wasmtime_store_new(session->engine, NULL, NULL);
   wasmtime_error_t *error = wasmtime_component_linker_instantiate(session->linker, wasmtime_store_context(session->store), session->component, &session->instance);
@@ -145,7 +157,9 @@ static wasmtime_error_t *lb_refresh(${p}_wasmtime *session) {
   return error;
 }
 void ${p}_wasmtime_close(${p}_wasmtime *session) {
-  if (!session) return;
+  if (!session) return;${model.checked ? `
+  if (!lb_current(&session->inputs)) return;
+  while (session->inputs.head) lb_free_input(&session->inputs, session->inputs.head);` : ""}
   if (session->linker) wasmtime_component_linker_delete(session->linker);
   if (session->store) wasmtime_store_delete(session->store);
   if (session->component) wasmtime_component_delete(session->component);
@@ -155,7 +169,11 @@ void ${p}_wasmtime_close(${p}_wasmtime *session) {
 wasmtime_error_t *${p}_wasmtime_open(${p}_wasmtime **out) {
   if (!out) return wasmtime_error_new("Missing session output");
   ${p}_wasmtime *session = calloc(1, sizeof(*session));
-  if (!session) return wasmtime_error_new("Cannot allocate Wasmtime session");
+  if (!session) return wasmtime_error_new("Cannot allocate Wasmtime session");${model.checked ? `
+  session->inputs.pid = getpid();
+  if (!lb_namespace(&session->inputs)) { free(session); return wasmtime_error_new("Cannot assign WIT input types"); }
+  atomic_init(&session->inputs.refs, 0);
+  session->inputs.thread = pthread_self();` : ""}
   wasm_config_t *config = wasm_config_new();
   if (!config) { free(session); return wasmtime_error_new("Cannot allocate Wasmtime configuration"); }
   wasmtime_config_wasm_component_model_set(config, true);
@@ -163,13 +181,14 @@ wasmtime_error_t *${p}_wasmtime_open(${p}_wasmtime **out) {
   wasmtime_error_t *error = wasmtime_component_new(session->engine, lb_component, sizeof(lb_component), &session->component);
   if (!error) {
     session->linker = wasmtime_component_linker_new(session->engine);
-    error = ${p}_wasmtime_link(session->linker);
+    error = ${model.checked ? "lb_link(session->linker, &session->inputs)" : p + "_wasmtime_link(session->linker)"};
     if (!error) error = lb_refresh(session);
   }
   if (error) { ${p}_wasmtime_close(session); return error; }
   *out = session; return NULL;
 }
-wasmtime_error_t *${p}_wasmtime_call(${p}_wasmtime *session, const char *name,
+${model.checked ? `static wasmtime_error_t *lb_invoke(${p}_wasmtime *, const char *, const lb_val *, size_t, lb_val *);
+${checkedClient(model)}` : ""}wasmtime_error_t *${p}_wasmtime_call(${p}_wasmtime *session, const char *name,
     const wasmtime_component_val_t *args, size_t count, wasmtime_component_val_t *out) {
   if (!session || !session->store || !name || !out || (count && !args)) return wasmtime_error_new("Invalid WIT call arguments or unavailable session");
   /* Validate before Wasmtime copies caller buffers, including allocation bounds. */
@@ -177,7 +196,11 @@ wasmtime_error_t *${p}_wasmtime_call(${p}_wasmtime *session, const char *name,
   (void)scope; /* A package may contain only zero-argument exports. */
   bool valid = false;
 ${functions.map(fn => `  if (strcmp(name, "${fn.witName}") == 0) valid = count == ${fn.parameters.length}${fn.parameters.map((parameter, i) => ` && lb_in_${parameter.copy.index}(&args[${i}], &scope, NULL)`).join("")};`).join("\n")}
-  if (!valid) return wasmtime_error_new("Unknown export, invalid WIT input or 16 MiB conversion limit");
+  if (!valid) return wasmtime_error_new("Unknown export, invalid WIT input or 16 MiB conversion limit");${model.checked ? `
+  if (!lb_current(&session->inputs)) return wasmtime_error_new("Wrong WIT session owner");
+  return lb_invoke(session, name, args, count, out);
+}
+static wasmtime_error_t *lb_invoke(${p}_wasmtime *session, const char *name, const lb_val *args, size_t count, lb_val *out) {` : ""}
   wasmtime_context_t *context = wasmtime_store_context(session->store);
   wasmtime_component_export_index_t *api = wasmtime_component_instance_get_export_index(&session->instance, context, NULL, "${model.exportName}", ${model.exportName.length});
   if (!api) return wasmtime_error_new("Component API export is missing");

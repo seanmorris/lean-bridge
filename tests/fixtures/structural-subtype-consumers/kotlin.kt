@@ -43,7 +43,7 @@ private fun fin(path: String, bound: BigInteger) = "$path is not below its Fin $
 private fun refused(input: Any, expected: String, call: () -> Any?) {
     val before = snapshot(input); var accepted = true
     try { call() } catch (error: IllegalArgumentException) {
-        check(error.javaClass == IllegalArgumentException::class.java && error.message == expected, "exact refusal: $expected; got $error")
+        check(error.javaClass == org.leanbridge.structuralsubtypes.Api.ValidationException::class.java && error.message == expected, "exact refusal: $expected; got $error")
         accepted = false
     }
     if (accepted) throw AssertionError("accepted: $expected")

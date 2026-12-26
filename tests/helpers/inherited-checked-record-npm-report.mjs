@@ -288,8 +288,12 @@ export const checkInheritedCheckedRecordNpmReport = async (read, {
 	for(const path of buildPaths)
 		assert.deepEqual(await read(`build-0/${path}`), await read(`build-1/${path}`), path);
 	const resultOnly = selection.resultOnly;
+	// Original releases did not pass the review flag to the installed caller.
+	const legacy = sha256(original("tests/fixtures/inherited-checked-record-consumers/javascript.mjs"))
+		=== "7ee7119df916f4cc02b8a12f250d3897a970300cd05ba327512a24a31d27cf1f";
+	const flag = legacy ? "" : `reviewed: ${selection.reviewed}, `;
 	const callers = {
-		"index.mjs": `import * as api from "${inheritedCheckedRecordName}";\nimport {checkInheritedCheckedRecords} from "./check.mjs";\nconsole.log(JSON.stringify(checkInheritedCheckedRecords(api, {resultOnly: ${resultOnly}})));\n`
+		"index.mjs": `import * as api from "${inheritedCheckedRecordName}";\nimport {checkInheritedCheckedRecords} from "./check.mjs";\nconsole.log(JSON.stringify(checkInheritedCheckedRecords(api, {${flag}resultOnly: ${resultOnly}})));\n`
 		, "check.mjs": original("tests/fixtures/inherited-checked-record-consumers/javascript.mjs")
 		, "index.mts": original(`tests/fixtures/inherited-checked-record-consumers/${selection.mode}.mts`)
 	};

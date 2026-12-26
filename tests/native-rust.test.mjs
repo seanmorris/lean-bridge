@@ -22,7 +22,7 @@ import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 const enabled = process.env.LEAN_BRIDGE_NATIVE_RUST_TEST === "1";
 const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
 const cargo = process.env.LEAN_BRIDGE_CARGO ?? "cargo";
-const environment = { ...process.env, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]', RUSTC: process.env.LEAN_BRIDGE_RUSTC ?? "rustc" };
+const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]', RUSTC: process.env.LEAN_BRIDGE_RUSTC ?? "rustc" };
 const run = (command, args, cwd, env = environment) => processBuildRunner.capture({ command, args, cwd, env });
 const synthetic = () => createNativeModel({ ...nativeMetadataFixture(), component: { id: "example@1.0.0", name: "example", version: "1.0.0" } }).bindingIr;
 const scalars = [

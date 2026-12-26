@@ -1,0 +1,42 @@
+[
+  {
+    "route": "ordinary",
+    "names": [
+      "group_size",
+      "seats_left"
+    ],
+    "receiptSha256": "96cc9ae8c6b5bf03b86f0c71c2ef2ec9cd8c934351c21b85199e8d97666a1f27",
+    "archives": [
+      {
+        "bytes": 51319229,
+        "path": "archives/capacity-1.0.0-c.tar.gz",
+        "sha256": "42d98b26316fd1bb9c5ca79c04c7cf6c62bdf473f6497a11592363b933e7acfd"
+      }
+    ],
+    "bindingIrSha256": "1d5e0ab0dfcdf0dc6cdc771214b46f77b5ae14da269e57c1cc433803b2e802b1",
+    "headerSha256": "d420bcc6a3201d5762d1fa2a09e7ddf99332b700f8e21c3bd0525dd960d5361b",
+    "clientSha256": "1fcd7ac5a0bc3c35f7cbd8860aa65d7cf93b1aa8ab7c8329bbba172d6b6a0694",
+    "guideExampleSha256": "0b43e591106d77617219c0a21973664c544cc0e84451a9dae5ab80d6ffc5f6ba",
+    "output": "Seats reserved: 8"
+  },
+  {
+    "route": "reviewed",
+    "names": [
+      "requested_seats",
+      "available_seats"
+    ],
+    "receiptSha256": "d98ff85e76a9d000291db24c70c57d72eafaefcec746b2dae94973f907eaf6df",
+    "archives": [
+      {
+        "bytes": 51320231,
+        "path": "archives/capacity-1.0.0-c.tar.gz",
+        "sha256": "d6eab4becd2cc711c8a3f587e96ba3fb367a81d9c54c48168eb607afd088f48d"
+      }
+    ],
+    "bindingIrSha256": "bcecb56ba0bbc7741b8d4f899a1f88ed62130cc12d233f65fc577847bff5d9a5",
+    "headerSha256": "8e2fe1ee1903df09e88b411586fe5ff88ccc3f4c139c738e825fb5a8dc66f917",
+    "clientSha256": "1fcd7ac5a0bc3c35f7cbd8860aa65d7cf93b1aa8ab7c8329bbba172d6b6a0694",
+    "guideExampleSha256": "0b43e591106d77617219c0a21973664c544cc0e84451a9dae5ab80d6ffc5f6ba",
+    "output": "Seats reserved: 8"
+  }
+]

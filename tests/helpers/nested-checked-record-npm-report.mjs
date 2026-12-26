@@ -288,8 +288,14 @@ export const checkNestedCheckedRecordNpmReport = async (read, {
 	for(const path of buildPaths)
 		assert.deepEqual(await read(`build-0/${path}`), await read(`build-1/${path}`), path);
 	const resultOnly = selection.resultOnly;
+	// Original releases did not pass the review flag to the installed caller.
+	const legacy = [
+		"9f493c77d4187d02e6c280de584f7d21ba7c371af77fcdb343771123e9c67697"
+		, "abf9e5b9f2e2fe6622cdd39e1f594e3d14ca9a345b0bed435a50bfe8f308c751"
+	].includes(sha256(original("tests/fixtures/nested-checked-record-consumers/javascript.mjs")));
+	const flag = legacy ? "" : `reviewed: ${selection.reviewed}, `;
 	const callers = {
-		"index.mjs": `import * as api from "${nestedCheckedRecordName}";\nimport {checkNestedCheckedRecords} from "./check.mjs";\nconsole.log(JSON.stringify(checkNestedCheckedRecords(api, {resultOnly: ${resultOnly}})));\n`
+		"index.mjs": `import * as api from "${nestedCheckedRecordName}";\nimport {checkNestedCheckedRecords} from "./check.mjs";\nconsole.log(JSON.stringify(checkNestedCheckedRecords(api, {${flag}resultOnly: ${resultOnly}})));\n`
 		, "check.mjs": original("tests/fixtures/nested-checked-record-consumers/javascript.mjs")
 		, "index.mts": original(`tests/fixtures/nested-checked-record-consumers/${selection.mode}.mts`)
 	};

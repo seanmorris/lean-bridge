@@ -60,9 +60,17 @@ export const phpWasmToolchain = async (emsdkRoot, runner, signal) => {
 	const root = resolve(emsdkRoot), emcc = join(root, "upstream/emscripten/emcc"), emxx = join(root, "upstream/emscripten/em++");
 	const env = { ...process.env, EM_CONFIG: join(root, ".emscripten"), EMSDK: root };
 	const run = (command, args, options = {}) => runner.capture({ command, args, cwd: root, env, signal, ...options });
-	const sdk = await run("git", ["-C", root, "rev-parse", "HEAD"]), probe = await run(emcc, ["--version"]);
+	// A host SDK is an emsdk checkout. The locked engine's SDK is unpacked by hash from the release
+	// archive that emsdk installs, and names the emsdk commit it reproduces instead.
+	const declared = await readFile(join(root, "lean-bridge-toolchain.json"), "utf8").then(JSON.parse, error => {
+		if(error.code === "ENOENT") return null;
+		throw error;
+	});
+	const sdkCommit = declared === null ? (await run("git", ["-C", root, "rev-parse", "HEAD"])).stdout.trim()
+		: declared?.kind === "emsdk-release-archive" && declared.version === pins.emscriptenVersion ? declared.emsdkCommit : null;
+	const probe = await run(emcc, ["--version"]);
 	const version = probe.stdout.split("\n")[0];
-	if(sdk.stdout.trim() !== pins.emsdkCommit || !version.includes(` ${pins.emscriptenVersion} (${pins.emscriptenCommit})`)) throw new Error("PHP-Wasm requires its pinned Emscripten 3.1.68 toolchain, not the npm compiler");
+	if(sdkCommit !== pins.emsdkCommit || !version.includes(` ${pins.emscriptenVersion} (${pins.emscriptenCommit})`)) throw new Error("PHP-Wasm requires its pinned Emscripten 3.1.68 toolchain, not the npm compiler");
 	const files = await capture(root, phpWasmCopiedCompilerFiles);
 	return { emcc, emxx, run, compiler: { version, emsdkCommit: pins.emsdkCommit, files }, verify: () => verifyCapture(root, files) };
 };

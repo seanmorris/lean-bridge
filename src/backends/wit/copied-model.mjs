@@ -7,6 +7,8 @@ import { compilePrimitiveCSurface } from "../c/primitive-surface.mjs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { sha256 } from "../../capsule/node.mjs";
 import { renderCopiedWitComponent } from "./copied-component.mjs";
+import { witHelp, witSlots } from "./editor.mjs";
+import { inputResources } from "./checked.mjs";
 import { compileCopiedWitAliases } from "./copied-aliases.mjs";
 import { witVariantMember, witVariantPayloads } from "./copied-variants.mjs";
 
@@ -130,9 +132,11 @@ export const compileCopiedWitModel = (ir, settings = {}, { callables = false, ca
 	{
 		fn.witName = admit(labelOf(fn), fn.declaration);
 		const parameters = new Set();
+		const site = publicSites?.get(fn.declaration.id);
+		const slots = site?.parameters ?? witSlots(site?.original ?? fn.declaration, reserved);
 		for(const [index, parameter] of fn.parameters.entries())
 		{
-			const label = publicSites?.get(fn.declaration.id)?.parameters[index] ?? parameter.name;
+			const label = slots?.[index] ?? parameter.name;
 			parameter.witName = admit(label, fn.declaration, parameters); parameter.copy = value(fn.declaration.parameters[index].type);
 		}
 		fn.resultCopy = value(fn.declaration.result.type, true);
@@ -200,18 +204,28 @@ export const compileCopiedWitModel = (ir, settings = {}, { callables = false, ca
 		return `(list ${copy.scalarName === "nat" ? "u32" : "u8"})`;
 	};
 	const packageName = `lean-bridge:${name}@${version}`, exportName = `lean-bridge:${name}/api@${version}`, importName = `lean-bridge:${name}/native@${version}`;
-	const signatures = functions.map(fn => `  ${fn.witName}: func(${fn.parameters.map(parameter => `${parameter.witName}: ${parameter.copy.wit}`).join(", ")}) -> ${fn.resultCopy.wit};`).join("\n");
-	const resourceWit = resources.length ? resources.map(resource => `  resource ${resource.witName};`).join("\n") + "\n" : "";
-	const exportedTypes = [...types, ...resources];
-	const wit = `package ${packageName};\n\ninterface native {\n${types.map(copy => `  ${witType(copy)}`).join("\n")}\n${resourceWit}${signatures}\n}\n\ninterface api {\n${exportedTypes.length ? `  use native.{${exportedTypes.map(copy => copy.witName).join(", ")}};\n` : ""}${signatures}\n}\n\nworld ${name} {\n  import native;\n  export api;\n}\n`;
-	const resourceWat = resources.length ? resources.map(resource => `    (export "${resource.witName}" (type $resource${resource.index} (sub resource)))\n    (type $borrow${resource.index} (borrow $resource${resource.index}))\n    (type $own${resource.index} (own $resource${resource.index}))`).join("\n") + "\n" : "";
-	const typeBody = `    (type $limbs (list u32))\n${types.map(copy => {
+	const checked = !resources.length && !publicSites ? inputResources(ir, surface, nextIndex, names) : null;
+	const componentTypes = checked ? [...types, checked.issue] : types;
+	const handles = checked?.checks ?? resources;
+	const entries = checked ? [...functions, ...handles.flatMap(c => [c.factory, c.call])] : functions;
+	const signature = fn => `  ${fn.witName}: func(${fn.parameters.map(parameter => `${parameter.witName}: ${parameter.copy.wit}`).join(", ")}) -> ${fn.resultCopy.wit};`;
+	const signatures = entries.map(signature).join("\n");
+	const documented = entries.map(fn => {
+		const original = publicSites?.get(fn.declaration?.id)?.original;
+		const help = fn.help ? "  /// " + fn.help + "\n" : witHelp(ir, original ? { ...fn, declaration: original } : fn);
+		return help + signature(fn);
+	}).join("\n");
+	const resourceWit = handles.length ? handles.map(resource => `  resource ${resource.witName};`).join("\n") + "\n" : "";
+	const exportedTypes = [...componentTypes, ...handles];
+	const wit = `package ${packageName};\n\ninterface native {\n${componentTypes.map(copy => `  ${witType(copy)}`).join("\n")}\n${resourceWit}${signatures}\n}\n\ninterface api {\n${exportedTypes.length ? `  use native.{${exportedTypes.map(copy => copy.witName).join(", ")}};\n` : ""}${documented}\n}\n\nworld ${name} {\n  import native;\n  export api;\n}\n`;
+	const resourceWat = handles.length ? handles.map(resource => `    (export "${resource.witName}" (type $resource${resource.index} (sub resource)))\n    (type $borrow${resource.index} (borrow $resource${resource.index}))\n    (type $own${resource.index} (own $resource${resource.index}))`).join("\n") + "\n" : "";
+	const typeBody = `    (type $limbs (list u32))\n${componentTypes.map(copy => {
 		const index = copy.witIndex ?? copy.index;
 		if(copy.aliasTarget?.witName) return `    (export "${copy.witName}" (type $t${index} (eq ${copy.aliasTarget.wat})))`;
 		return `    (type $base${index} ${copy.aliasTarget?.wat ?? watType(copy)})\n    (export "${copy.witName}" (type $t${index} (eq $base${index})))`;
-	}).join("\n")}\n${resourceWat}${functions.map(fn => `    (export "${fn.witName}" (func ${fn.parameters.map(parameter => `(param "${parameter.witName}" ${parameter.copy.wat})`).join(" ")} (result ${fn.resultCopy.wat})))`).join("\n")}`;
+	}).join("\n")}\n${resourceWat}${entries.map(fn => `    (export "${fn.witName}" (func ${fn.parameters.map(parameter => `(param "${parameter.witName}" ${parameter.copy.wat})`).join(" ")} (result ${fn.resultCopy.wat})))`).join("\n")}`;
 	const variants = types.filter(copy => copy.variant && !copy.aliasTarget);
-	const wat = renderCopiedWitComponent({ surface, functions, types, resources, typeBody, importName, exportName, preserveTypes: exportTypes || !!aliasModel || variants.length > 0 });
+	const wat = renderCopiedWitComponent({ surface, functions: entries, types: componentTypes, resources: handles, typeBody, importName, exportName, preserveTypes: exportTypes || !!aliasModel || variants.length > 0 });
 	const defaultManifest = fn => defaultFunctions.filter(item => item.defaultOf === fn.declaration.id).map(item => ({ witName: item.witName
 		, suppliedParameters: item.supplied, omittedParameters: item.omitted }));
 	const manifest = {
@@ -264,7 +278,7 @@ export const compileCopiedWitModel = (ir, settings = {}, { callables = false, ca
 		manifest.backend = "ordinary-wit-native-callable-v1";
 		manifest.callables = resources.map(resource => ({ id: resource.type.id, witName: resource.witName, invoke: `invoke-${resource.witName}`, parameter: "borrow", result: "own" }));
 	}
-	return { ir, surface, functions, resources, name, version, exportName, importName, wit, wat, manifest };
+	return { ir, surface, functions, resources, checked, name, version, exportName, importName, wit, wat, manifest };
 };
 
 /**

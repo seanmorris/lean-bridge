@@ -89,6 +89,22 @@ test("C/GMP recursive callback headers and implementation compile without Lean h
 		, { ...copiedCleanEnvironment, PATH: "/usr/bin:/bin" });
 });
 
+test("C/GMP callback diagnostics are opt-in and check handles before use", () => {
+	const { ir } = structuredCallableDirectionalSubtypeIr();
+	const legacy = generateCallableCGraphPackage(ir);
+	const api = "gmp/include/structured.h", source = "gmp/src/structured_gmp.c";
+	assert.doesNotMatch(legacy.files[api], /structured_issue/u);
+	for(const d of ir.declarations)
+		d.source.extensions["lean-lang.org/parameter-names"] = d.parameters.map((_, i) => "value" + i);
+	const generated = generateCallableCGraphPackage(ir);
+	assert.match(generated.files[api], /_check\(.*\*value0, .*structured_issue \*issue/u);
+	assert.match(generated.files[api], /_result_call_checked\(/u);
+	assert.match(generated.files[source], /_validate_recovery\(/u);
+	assert.match(generated.files[source], /_callable_graph_error_location\(/u);
+	assert.match(generated.files[source], /token = \(uintptr_t\)self/u);
+	assert.doesNotMatch(generated.files[source], /self->token|self->process/u);
+});
+
 test("C/GMP callback Subtypes expose and transport typed recovery", { timeout: 180_000 }, async t => {
 	const directory = await mkdtemp(join(tmpdir(), "lean-c-callback-subtype-headers-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));

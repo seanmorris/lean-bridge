@@ -43,10 +43,13 @@ export const gmpOutput = (surface, copy, name) => `${gmpInteger(copy) ? "mpz_ptr
 
 /**
  * Render C declarations and failure-safe recursive copied-value helpers.
+ * Fixed-width checked calls need only the deep copy into the native wire type.
  *
  * @param surface - Checked private C surface.
+ * @param snapshotOnly - Generate only native-to-native copies for checked inputs.
  */
-export const renderGmpValues = surface => {
+export const renderGmpValues = (surface, snapshotOnly = false) => {
+	if(snapshotOnly && surface.copies.some(gmpInteger)) throw new TypeError("Exact integers require the GMP facade");
 	const declarations = [], definitions = [];
 	for(const copy of surface.copies)
 	{
@@ -56,7 +59,7 @@ export const renderGmpValues = surface => {
 	}
 	for(const copy of surface.copies)
 	{
-		const n = gmpName(surface, copy), id = copy.index, raw = copy.name;
+		const n = snapshotOnly ? copy.name : gmpName(surface, copy), id = copy.index, raw = copy.name;
 		const pointer = gmpInteger(copy) ? "mpz_ptr" : `${n}*`, input = gmpInteger(copy) ? "mpz_srcptr" : `${n} const*`;
 		const init = [], clear = [], swap = [], to = [], from = [], extra = [], before = [];
 		const pubChild = (child, value) => gmpAddress(child, value);
@@ -100,7 +103,7 @@ export const renderGmpValues = surface => {
 			});
 			for(const lines of [to, from]) lines.push("default: return 0;", "}");
 			declarations.push(`${surface.prefix}_gmp_status ${n}_select(${n}* value, uint32_t kind);`);
-			extra.push(`${surface.prefix}_gmp_status ${n}_select(${n}* value, uint32_t kind) {`
+			if(!snapshotOnly) extra.push(`${surface.prefix}_gmp_status ${n}_select(${n}* value, uint32_t kind) {`
 				, `  if (!value || kind >= ${copy.cases.length} || value->kind >= ${copy.cases.length}) return ${surface.prefix.toUpperCase()}_GMP_STATUS_INVALID_ARGUMENT;`
 				, `  lb_gmp_reset${id}(value, kind); return ${surface.prefix.toUpperCase()}_GMP_STATUS_OK;`, "}");
 		} else if(copy.record || copy.compound)
@@ -138,7 +141,7 @@ export const renderGmpValues = surface => {
 			swap.push(`${n} temporary = *left; *left = *right; *right = temporary;`);
 			if(element)
 			{
-				for(const direction of ["to", "from"])
+				for(const direction of snapshotOnly ? ["to"] : ["to", "from"])
 				{
 					const isTo = direction === "to", child = element.index, resultType = isTo ? raw : n, childType = isTo ? element.name : e;
 					const owner = `lb_gmp_${direction}${id}_owner`, release = `lb_gmp_${direction}${id}_release`, lines = isTo ? to : from;
@@ -172,11 +175,17 @@ export const renderGmpValues = surface => {
 			to.push("*out = *value;"); from.push("*out = *value;");
 		}
 		const functionBody = lines => lines.map(line => `  ${line}`).join("\n");
+		const snapshot = `static inline int lb_gmp_to${id}(${input} value, ${raw} *out, size_t *budget) { (void)value; (void)out; (void)budget;\n${functionBody(to)}\n  return 1;\n}`;
+		if(snapshotOnly)
+		{
+			definitions.push(...extra, snapshot);
+			continue;
+		}
 		definitions.push(...before, `static inline void lb_gmp_init${id}(${pointer} value) { (void)value;\n${functionBody(init)}\n}`
 			, `static inline void lb_gmp_clear${id}(${pointer} value) { (void)value;\n${functionBody(clear)}\n}`
 			, `static inline void lb_gmp_swap${id}(${pointer} left, ${pointer} right) { (void)left; (void)right;\n${functionBody(swap)}\n}`
 			, ...extra
-			, `static inline int lb_gmp_to${id}(${input} value, ${raw} *out, size_t *budget) { (void)value; (void)out; (void)budget;\n${functionBody(to)}\n  return 1;\n}`
+			, snapshot
 			, `static inline int lb_gmp_from${id}(${raw} const* value, ${pointer} out, size_t *budget) { (void)value; (void)out; (void)budget;\n${functionBody(from)}\n  return 1;\n}`);
 		if(copy.aggregate)
 		{

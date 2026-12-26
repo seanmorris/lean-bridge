@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { processBuildRunner } from "../../src/build/process-runner.mjs";
+import { prepareOwnedWasmProbe } from "./owned-wasm-semantic-probe.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 
 export const ownedJavaScriptBorrowMutations = [
@@ -49,14 +49,7 @@ export const ownedJavaScriptBorrowMutations = [
  */
 export const rejectOwnedJavaScriptBorrowMutants = async fixture => {
 	const { directory, controlSymbol, callbackKey, rebuild } = fixture.evidence;
-	const files = {};
-	for(const name of ["calls", "bindings", "values", "scalars", "registry", "borrow-registry", "callbacks"])
-	{
-		const path = `src/release/owned-wasm-${name}.mjs`;
-		files[path] = await readFile(path, "utf8"); await saveLakeFile(directory, path, files[path]);
-	}
-	for(const name of ["component-scalars", "owned-wasm-control"])
-		await saveLakeFile(directory, `src/abi/${name}.mjs`, await readFile(`src/abi/${name}.mjs`));
+	const { files, run } = await prepareOwnedWasmProbe(directory);
 	for(const path of ["probe.c", "owned-leases.h"]) files[path] = await readFile(join(directory, path), "utf8");
 	const probe = await readFile("tests/fixtures/structured-types/owned-javascript-borrow-semantic.mjs", "utf8");
 	await saveLakeFile(directory, "semantic-checks.mjs", probe);
@@ -82,7 +75,6 @@ api.failProjection = value => { failure = value; };
 const observed = checkBorrowSemantics(api, process.argv[2]);
 assert.equal(runtime.close(), true); console.log(JSON.stringify(observed));
 `);
-	const run = args => processBuildRunner.capture({ command: process.execPath, args, cwd: directory, timeoutMs: 60000 });
 	assert.deepEqual(JSON.parse((await run(["semantic.mjs"])).stdout), { checks: ownedJavaScriptBorrowMutations.length });
 	const observations = [];
 	for(const [name, path, before, after, label] of ownedJavaScriptBorrowMutations)

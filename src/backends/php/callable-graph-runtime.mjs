@@ -127,6 +127,7 @@ export const phpCallableGraphRuntime = String.raw`
 final class NativeCallableFrame
 {
     public ?\Throwable $failure = null;
+    public ?int $replyArgument = null;
     public array $ids = [];
     public bool $active = true;
     public function __construct(public readonly GraphScope $scope) {}
@@ -159,7 +160,7 @@ final class CallableRuntime
             if ($parameter->isPassedByReference()) throw new \TypeError('Callbacks cannot take references');
         return $callback;
     }
-	private function borrow(int $signature, \Closure $callback, NativeCallableFrame $frame, ?\FFI\CData $recovery): \FFI\CData {
+	private function borrow(int $signature, \Closure $callback, NativeCallableFrame $frame, ?\FFI\CData $recovery, int $argument): \FFI\CData {
         $cb=$this->catalog['callbacks'][$signature]; $ffi=$this->load();
         if (!isset($this->stubs[$signature])) {
             $stub=$ffi->new($cb['ctype']);
@@ -180,6 +181,7 @@ final class CallableRuntime
                     $reply=CallableTransfers::encodeReply($cb['result']['type'],$result,$frame->scope);
                     $destination=$schema->pointer($schema->ffi->cast('lb_php_graph_byte_pointer',$output),1,$node['size'],$node['alignment']);
                     \FFI::memcpy($destination,$reply,$node['size']);
+                    $frame->replyArgument=$state[3];
                     return 0;
                 } catch (\Throwable $error) { if ($state!==null) $state[2]->failure??=$error; return 6; }
             };
@@ -191,14 +193,43 @@ final class CallableRuntime
 		$input->call=$this->stubs[$signature]->call;
 		$input->context=$ffi->cast('void *',$id);
 		if ($cb['direction']==='host') $input->recovery=$recovery;
-        $frame->ids[]=$id; $this->contexts[$id]=[$signature,$callback,$frame];
+        $frame->ids[]=$id; $this->contexts[$id]=[$signature,$callback,$frame,$argument];
         return $input;
     }
-    public function call(string $name,array $arguments): mixed {
-        foreach ($this->catalog['functions'] as $fn) if ($fn['name']===$name) return $this->execute($fn,$arguments);
+    private static function reject(string $kind, int $argument, array $path, string $message): never {
+        throw new GRAPH_NAMESPACE\LeanBridgeError($message,1,null,[
+            'status'=>1, 'kind'=>'validation', 'code'=>'validation.'.$kind,
+            'argument'=>$argument, 'path'=>$path, 'parameters'=>[]
+        ]);
+    }
+    private function checkRecoveries(array $fn, array $sites, array $roots): void {
+        foreach ($sites as $argument=>$site) {
+            $cb=$this->catalog['callbacks'][$fn['parameters'][$argument]['callback']];
+            $status=$this->ffi->{$cb['check']}($roots[$site]);
+            if ($status===10) self::reject('callback.recovery',$argument,['recovery'],'Lean rejected the callback fallback');
+            $this->status($status);
+        }
+    }
+    private function closureRejection(int $arity): void {
+        $argument=$this->ffi->new('uint32_t');
+        $text=$this->ffi->{$this->catalog['prefix'].'_callable_graph_error_location'}(\FFI::addr($argument));
+        if ($text===null) return;
+        if (!is_string($text) || $argument->cdata >= $arity || strlen($text)>16384)
+            throw new GraphInvalidNative('Invalid closure rejection');
+        $path=[];
+        for ($offset=0; $offset<strlen($text); $offset+=strlen($part[0])) {
+            if (!preg_match('/\G(?:\[(\d+)\]|\?|\.([^.?\[\]]+))/u',$text,$part,0,$offset))
+                throw new GraphInvalidNative('Invalid closure rejection path');
+            $step=$part[0]==='?' ? 'value' : ($part[2]??$part[1]);
+            $path[]=preg_match('/^\d+$/D',$step) ? (int)$step : $step;
+        }
+        self::reject('closure.argument',$argument->cdata,$path,'Lean rejected a closure argument');
+    }
+    public function call(string $name,array $arguments,bool $probe=false): mixed {
+        foreach ($this->catalog['functions'] as $fn) if ($fn['name']===$name) return $this->execute($fn,$arguments,null,$probe);
         throw new \TypeError('Unknown callable export');
     }
-    private function execute(array $fn,array $arguments,?int $token=null): mixed {
+    private function execute(array $fn,array $arguments,?int $token=null,bool $probe=false): mixed {
         Lease::ensureCall();
         if (!array_is_list($arguments) || count($arguments)!==count($fn['parameters'])) throw new \ArgumentCountError('Wrong callable arity');
 		$copiedTypes=[]; $copiedValues=[]; $callbacks=[]; $rootSites=[]; $recoverySites=[];
@@ -206,7 +237,10 @@ final class CallableRuntime
 			if (isset($node['callback'])) {
 				$cb=$this->catalog['callbacks'][$node['callback']]; $value=$arguments[$index];
 				if ($cb['direction']==='host') {
-					if (!$value instanceof GRAPH_NAMESPACE\WithRecovery) throw new \TypeError('This callback requires with_recovery(function, value)');
+					if (!$value instanceof GRAPH_NAMESPACE\WithRecovery) {
+						if ($probe && is_callable($value)) self::reject('callback.recovery',$index,['recovery'],'Missing callback fallback');
+						throw new \TypeError('This callback requires with_recovery(function, value)');
+					}
 					$callbacks[$index]=self::callback($value->function); $recoverySites[$index]=count($copiedTypes);
 					$copiedTypes[]=$cb['result']['type']; $copiedValues[]=$value->recovery;
 				} else $callbacks[$index]=self::callback($value);
@@ -220,6 +254,25 @@ final class CallableRuntime
         $owned=isset($fn['result']['callback']); $resultType=$owned ? null : $fn['result']['type'];
         try {
             [$scope,$roots]=CallableTransfers::encode($copiedTypes,$copiedValues,$resultType);
+            if ($probe) {
+                if ($recoverySites) {
+                    $ffi=$this->load();
+                    $this->status($ffi->{$this->catalog['prefix'].'_graph_initialize'}());
+                    $this->checkRecoveries($fn,$recoverySites,$roots);
+                    $this->ready();
+                }
+                // Decode the private copies, not the caller's possibly aliased PHP arrays.
+                $saved=[];
+                foreach ($fn['parameters'] as $index=>$node) {
+                    if (isset($recoverySites[$index])) {
+                        $site=$recoverySites[$index];
+                        $saved[]=new GRAPH_NAMESPACE\WithRecovery($callbacks[$index],
+                            CallableTransfers::decode($copiedTypes[$site],$roots[$site],$scope));
+                    } elseif (isset($callbacks[$index])) $saved[]=$callbacks[$index];
+                    else $saved[]=CallableTransfers::decode($node['type'],$roots[$rootSites[$index]],$scope);
+                }
+                return $saved;
+            }
             $frame=new NativeCallableFrame($scope);
             $result=$owned ? null : $scope->schema->nodes[$resultType];
             $output=$scope->allocate($owned ? 8 : $result['size']);
@@ -227,7 +280,7 @@ final class CallableRuntime
 			$ffi=$this->load(); $inputs=[]; $owners=[];
 			foreach ($fn['parameters'] as $index=>$node) {
 				if (isset($node['callback'])) {
-					$owner=$this->borrow($node['callback'],$callbacks[$index],$frame,isset($recoverySites[$index]) ? $roots[$recoverySites[$index]] : null);
+					$owner=$this->borrow($node['callback'],$callbacks[$index],$frame,isset($recoverySites[$index]) ? $roots[$recoverySites[$index]] : null,$index);
 					$owners[]=$owner; $inputs[]=\FFI::addr($owner);
 				} else $inputs[]=$roots[$rootSites[$index]];
             }
@@ -235,6 +288,10 @@ final class CallableRuntime
             if ($token!==null) array_unshift($inputs,$token);
             $status=$ffi->{$fn['symbol']}(...[...$inputs,$output]);
             if ($frame->failure!==null) throw $frame->failure;
+            if ($status===10 && $frame->replyArgument!==null)
+                self::reject('callback.result',$frame->replyArgument,['result'],'Host callback result failed its Lean constructor');
+            if ($status===1 && $token!==null && $this->catalog['locations']) $this->closureRejection(count($arguments));
+            if ($status===1 && $recoverySites) $this->checkRecoveries($fn,$recoverySites,$roots);
             $this->status($status); $this->ready();
             if ($owned) {
                 $cb=$this->catalog['callbacks'][$fn['result']['callback']];

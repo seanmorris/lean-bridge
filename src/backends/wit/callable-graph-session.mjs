@@ -105,5 +105,23 @@ ${functions.map((fn, i) => `  case ${i}: valid = ${fn.parameters.map((node, n) =
 	api = replace(api, `  ${p}_wasmtime_value values[LB_MAX_ARGS] = {0}, result = {0};`,
 		`  if (!lb_buffer(args, count, sizeof(*args), _Alignof(wasmtime_component_val_t)) || !lb_buffer(out, 1, sizeof(*out), _Alignof(wasmtime_component_val_t))) return wasmtime_error_new("Invalid WIT copied argument storage");
   ${p}_wasmtime_value values[LB_MAX_ARGS] = {0}, result = {0};`);
+	if(model.checks?.enabled)
+	{
+		// A nested call can reject an input of its own. Only write the diagnostic
+		// to the caller that supplied the current frame, never to a session slot.
+		prelude = replace(prelude, "lb_entry *pending; } lb_frame;",
+			`lb_entry *pending; ${model.checks.issue} *issue; uint32_t last_callback; } lb_frame;`);
+		const params = `${p}_wasmtime *session, const char *name,
+    const ${p}_wasmtime_value *args, size_t count, ${p}_wasmtime_value *out`;
+		api = replace(api, `wasmtime_error_t *${p}_wasmtime_invoke(${params}) {`,
+			`static wasmtime_error_t *lb_graph_invoke(${params}, ${model.checks.issue} *issue) {`);
+		api = replace(api, ".thread_previous = lb_active_frame, .session = session",
+			".thread_previous = lb_active_frame, .session = session, .issue = issue");
+		api += `
+wasmtime_error_t *${p}_wasmtime_invoke(${params}) {
+  return lb_graph_invoke(session, name, args, count, out, NULL);
+}
+`;
+	}
 	return { prelude, api };
 };

@@ -1,0 +1,66 @@
+[
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "5a02f168352d7cf721f9cdb656512c66a8a9fa658453fc325cb5742c79a282ee",
+    "archive": {
+      "bytes": 50078720,
+      "path": "archives/bounds-1.0.0-x86_64-linux.gem",
+      "sha256": "5613c6dbfcc35cc3a216914855ddea4506436de8cf4d660c417273d26f5547ad"
+    },
+    "bindingIrSha256": "12fce6968aad31011c11841313f9b7693b284a22fac86ded7f6607228cb3c6ba",
+    "sourceSha256": "a0ef893dd5631342dbd5fbdc5938474c48cecf64a39817eb4b00bed531df3c2d",
+    "rbsSha256": "ec8c14b04256ed9137454917713c45d171bdd32b631f2bb160a1d548da179944",
+    "name": "bounds",
+    "route": "ordinary",
+    "args": {
+      "seat": [
+        "seats",
+        "index"
+      ],
+      "day": [
+        "weekday"
+      ],
+      "ticket": [
+        "start",
+        "seats",
+        "offset"
+      ]
+    },
+    "output": "4\n[\"validation.fin\", 1, 0]\n5",
+    "guideSha256": "c0f55bf0b323f91badbf46dbe2ca3861b3ceeb7cfb1958b99d1f447e0f1f9e5a",
+    "clientSha256": "c8de999009fedb8649fbe0a58427f471d497210afdee8721ad632ef66614d9e6"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "317b05cc45ae2627dd5d212f68edf8d1d07841aeb03536e1f510d058c8576fc9",
+    "archive": {
+      "bytes": 50080256,
+      "path": "archives/bounds-1.0.0-x86_64-linux.gem",
+      "sha256": "07b8ac5c405b1be1ed626485abf4c1e8b29d46e707f8bfd41065cee589b2b69c"
+    },
+    "bindingIrSha256": "47cf81a64664d615622a5e4e842aea162e0d735856a560a4f866f0c7da892cdf",
+    "sourceSha256": "b583a767fc9a6db469d58c6ad31c802b8ce514e61434db36b58fe2a5887ba969",
+    "rbsSha256": "e7a601098be408eb06ca14dc7669736da422975a21ebcf49d7edb6a91d204c45",
+    "name": "bounds",
+    "route": "reviewed",
+    "args": {
+      "seat": [
+        "seat_count",
+        "seat_index"
+      ],
+      "day": [
+        "day_index"
+      ],
+      "ticket": [
+        "first_seat",
+        "row_size",
+        "position"
+      ]
+    },
+    "output": "4\n[\"validation.fin\", 1, 0]\n5",
+    "guideSha256": "c0f55bf0b323f91badbf46dbe2ca3861b3ceeb7cfb1958b99d1f447e0f1f9e5a",
+    "clientSha256": "c8de999009fedb8649fbe0a58427f471d497210afdee8721ad632ef66614d9e6"
+  }
+]

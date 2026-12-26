@@ -10,6 +10,8 @@ import { compileCopiedKotlinModel, renderCopiedKotlinPackage, generateCopiedJvmK
 import { compileCopiedJvmModel } from "../src/backends/jvm/copied-model.mjs";
 import { generateCopiedJvmPackage } from "../src/backends/jvm/copied-values.mjs";
 import { jvmValue } from "../src/backends/jvm/callables.mjs";
+import { jvmHostSignature } from "../src/backends/jvm/editor.mjs";
+import { jvmIOIdentifier } from "../src/backends/jvm/sync-io.mjs";
 import { validateKotlinCompilation } from "../src/build/compile-jvm-sources.mjs";
 import { collectionReviewedIr } from "./helpers/collection-fixture.mjs";
 import { compoundReviewedIr } from "./helpers/compound-fixture.mjs";
@@ -18,6 +20,52 @@ import { nativeAliasReviewedIr } from "./helpers/native-alias-fixture.mjs";
 import { listReviewedIr } from "./helpers/list-fixture.mjs";
 import { callableReviewedIr } from "./helpers/callable-fixture.mjs";
 import { cVariantReviewedIr } from "./helpers/c-variant-fixture.mjs";
+
+test("checked JVM factories require a native validator and retain safe public names in both languages", async () => {
+	const ir = JSON.parse(await readFile("integrations/guarantees/consumers/intervals.binding-ir.json", "utf8"));
+	const java = "src/main/java/org/leanbridge/intervals/Api.java";
+	const kotlin = "src/main/kotlin/org/leanbridge/intervals/kotlin/Api.kt";
+	assert.doesNotMatch(generateCopiedJvmKotlinPackage(ir)[java], /class WidthInput/u);
+	for(const fn of ir.declarations)
+		fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(site => site.name);
+	ir.declarations[0].documentation.summary = "Measure it. /* nested */ @hidden";
+	const files = generateCopiedJvmKotlinPackage(ir);
+	for(const api of [java, kotlin])
+	{
+		assert.match(files[api], /class WidthInput/u);
+		assert.match(files[api], /interval must be accepted by Intervals\.make/u);
+		assert.doesNotMatch(files[api], /\/\* nested|@hidden/u);
+	}
+	assert.match(files[java], /width\(Interval interval\)/u);
+	assert.match(files[kotlin], /fun create\(interval:/u);
+	const plain = collectionReviewedIr();
+	for(const fn of plain.declarations)
+		fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(() => "class");
+	const api = generateCopiedJvmKotlinPackage(plain);
+	assert.match(api["src/main/java/org/leanbridge/collections/Api.java"], /class_/u);
+	assert.ok(Object.values(api).every(source => !source.includes("lb_checked_")));
+});
+
+test("JVM host signatures explain ownership and keep private frame variables out of public calls", () => {
+	const api = { types: [{ id: "host:meter.Box", kind: "resource" }], assurance: [] };
+	const declaration = {
+		source: { extensions: { "lean-bridge.dev/host-members": [] } }
+		, documentation: { summary: "Set the level." }
+		, parameters: [{ name: "box", type: { kind: "named", id: "host:meter.Box" } }
+			, { name: "class", type: { kind: "primitive", name: "uint32" } }]
+		, result: { type: { kind: "primitive", name: "unit" } }
+	};
+	const render = () => jvmHostSignature({
+		api, declaration, types: ["T0", "long"], name: "update"
+		, output: "void", entry: "_bound0", throws: true
+		, identifier: jvmIOIdentifier
+	});
+	assert.match(render(), /box is your application’s object/u);
+	assert.match(render(), /class_ must be between 0 and 4,294,967,295/u);
+	assert.match(render(), /public void update\(T0 box, long class_\) throws Exception \{ _bound0\(box, class_\);/u);
+	declaration.parameters[0].name = "class_";
+	assert.match(render(), /update\(T0 class_, long class__2\)/u);
+});
 
 test("Maven packaging rejects missing or altered Kotlin compiler metadata", () => {
 	const evidence = { namespace: "org.leanbridge.collections.kotlin"

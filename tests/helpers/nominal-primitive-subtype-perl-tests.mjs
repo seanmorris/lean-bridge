@@ -218,6 +218,8 @@ test("primitive-base Perl controls change their targets before any installed rec
 		const model = { ...native, moduleName: nominalPrimitiveSubtypePerlModule };
 		const mutations = nominalPrimitiveSubtypePerlModelMutations(mode);
 		assert.equal(mutations.length, mode === "full" ? 43 : 24);
+		const [, changeModule] = mutations.find(([label]) => label === "changed Perl module");
+		assert.equal(applyNominalPrimitiveSubtypePerlModelMutation(native, changeModule).moduleName, "LeanBridge::NominalSubtypes");
 		for(const [label, mutate] of mutations)
 		{
 			const mutated = applyNominalPrimitiveSubtypePerlModelMutation(model, mutate);

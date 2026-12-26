@@ -8,6 +8,7 @@
 import { StaticSources } from "./DemoSources";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { highlightSource } from "../../../demos/shared/proof-services.mjs";
+import { highlightScript } from "../../../demos/shared/script-highlight.mjs";
 import { assetHref } from "../urls";
 import { demoBySlug } from "./DemoIntro";
 import "./demo-frame.css";
@@ -42,14 +43,24 @@ function isLeanFunction(line: string)
 	return name !== undefined && !helpers.has(name);
 }
 
+/** Build steps for a package whose sources are not all in its demo folder. */
+export interface PackageBuild
+{
+	/** Commands that fetch the sources and build the package. */
+	commands: string;
+	/** What a reader needs to know about those commands. */
+	buildNote: string;
+}
+
 /**
  * Fetch the walkthrough only when it approaches the viewport. The interactive
  * demo never needs to wait for documentation files or source highlighting.
  *
  * @param root0 Component properties.
  * @param root0.slug Manifest slug of the demo.
+ * @param root0.build Build steps that replace the gallery's three commands.
  */
-export function DemoPackage({ slug }: { slug: string })
+export function DemoPackage({ slug, build }: { slug: string; build?: PackageBuild })
 {
 	const { module, artifactBase } = demoBySlug(slug);
 	const id = slug.replace(/^lean-/u, "");
@@ -97,16 +108,21 @@ export function DemoPackage({ slug }: { slug: string })
 			globalThis.removeEventListener("pageshow", observe);
 		};
 	}, [artifactBase, module, facts]);
-	const commands = "lean-bridge build --project demos/lean-" + id + " --target npm --output release\n"
+	const commands = build?.commands ?? "lean-bridge build --project demos/lean-" + id + " --target npm --output release\n"
 		+ "lean-bridge verify --receipt release/package-set-receipt.json\n"
 		+ "npm install ./release/packages/npm/*.tgz";
 	const pending = failed ? "This file could not be loaded. Reload the page to try again." : "Loading…";
 	const lean = useMemo(() => facts ? highlightSource(facts.core) : "", [facts]);
-	const declarations = useMemo(() => facts ? facts.types.split("\n").filter(isLeanFunction).join("\n") : "", [facts]);
+	// The three script blocks are highlighted from the same text the page already holds.
+	const script = useMemo(() => facts ? {
+		declarations: highlightScript(facts.types.split("\n").filter(isLeanFunction).join("\n"), { typescript: true })
+		, example: highlightScript(facts.example)
+		, types: highlightScript(facts.types, { typescript: true })
+	} : null, [facts]);
 	return <section ref={section} className="package-usage" id="use-it" aria-labelledby="usage-title">
 		<div className="usage-heading">
 			<h2 id="usage-title">From Lean to your application</h2>
-			<p>The application above calls {facts ? <code>{facts.name}</code> : "an npm package"}, which Lean Bridge
+			<p>The application above calls {facts ? <code data-package-name>{facts.name}</code> : "an npm package"}, which Lean Bridge
 				generated from <code>{module}.lean</code>. It imports the installed package from a bundle built for this
 				site. None of the binding code is written by hand.</p>
 		</div>
@@ -122,19 +138,25 @@ export function DemoPackage({ slug }: { slug: string })
 				<h3><span>2</span> Build the package</h3>
 				<p className="usage-file">Terminal</p>
 				<pre tabIndex={0} aria-label="Build commands">{commands}</pre>
-				<p>Run from the repository root with the Lean Bridge command-line tool. The build installs the archives from
-					disk. It uploads nothing and needs no registry credentials.</p>
+				<p>{build?.buildNote ?? <>Run from the repository root with the Lean Bridge command-line tool. The build installs the
+					archives from disk. It uploads nothing and needs no registry credentials.</>}</p>
 				<p>Lean Bridge also builds packages for {targets}. <a href={assetHref("/docs/publish/")}>Publish a package</a></p>
 			</li>
 			<li className="usage-stage">
 				<h3><span>3</span> Call it from your code</h3>
 				<p className="usage-file">Generated TypeScript, one declaration per exported Lean function</p>
-				<pre tabIndex={0} aria-label="Generated function declarations">{facts ? declarations : pending}</pre>
+				{script
+					? <pre tabIndex={0} aria-label="Generated function declarations" dangerouslySetInnerHTML={{ __html: script.declarations }} />
+					: <pre tabIndex={0} aria-label="Generated function declarations">{pending}</pre>}
 				<p className="usage-file">example.mjs</p>
-				<pre tabIndex={0} aria-label="Example caller">{facts?.example ?? pending}</pre>
+				{script
+					? <pre tabIndex={0} aria-label="Example caller" dangerouslySetInnerHTML={{ __html: script.example }} />
+					: <pre tabIndex={0} aria-label="Example caller">{pending}</pre>}
 				<details>
 					<summary>All generated declarations</summary>
-					<pre tabIndex={0} aria-label="All generated TypeScript declarations">{facts?.types ?? pending}</pre>
+					{script
+						? <pre tabIndex={0} aria-label="All generated TypeScript declarations" dangerouslySetInnerHTML={{ __html: script.types }} />
+						: <pre tabIndex={0} aria-label="All generated TypeScript declarations">{pending}</pre>}
 				</details>
 				<p><a href={assetHref("/docs/consume/javascript-typescript/")}>Use a package from JavaScript or TypeScript</a></p>
 			</li>

@@ -10,6 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
+import { hostedRouteAudit } from "./hosted-route-audit.mjs";
 import {
 	checkedRecordValueIndexHostedDigest as digestFile
 	, extractCheckedRecordValueIndexHostedArtifact as extractArtifact
@@ -164,7 +165,9 @@ export const checkOptionalParameterHostedEvidence = async (
 			, optionalParameterHostedLanes.map(item => item.key));
 		const root = await mkdtemp(join(
 			tmpdir(), "lean-optional-parameter-evidence-"));
-		const routeResults = [], artifacts = [];
+		const audit = hostedRouteAudit();
+		let routeResults;
+		const artifacts = [];
 		try
 		{
 			for(const archived of index.lanes)
@@ -206,26 +209,30 @@ export const checkOptionalParameterHostedEvidence = async (
 				{
 					assert.deepEqual(extracted.entries
 						, archived.hostedRun.artifact.members);
-					const results = [];
-					for(const route of optionalParameterMatrixRoutes.map(item =>
-						item.reportRoute)){
-						const result = replayOptionalParameterHostedRoute(
-							lane, route, extracted.root);
-						results.push(result); routeResults.push(result);
+					assert.ok(Array.isArray(archived.results));
+					assert.equal(archived.results.length, optionalParameterMatrixRoutes.length);
+					for(const [index, matrixRoute] of optionalParameterMatrixRoutes.entries())
+					{
+						const route = matrixRoute.reportRoute;
+						audit.check(lane.key, route, archived.results[index], () =>
+							replayOptionalParameterHostedRoute(lane, route, extracted.root));
 						for(const name of [
 							"run.tap", "verified.json", "report.json", "receipt.json"
 						]) {
 							const path = `hosted/output/${lane.key}/${route}/${name}`;
 							expectedPaths.push(path);
 						}
-						}
-					assert.deepEqual(results, archived.results);
+					}
 				}
 				finally
-				{ await rm(extracted.root, { recursive: true }); }
+				{
+					await rm(extracted.root, { recursive: true });
+					await rm(inputs["artifact-zip"]);
+				}
 				artifacts.push(archived.hostedRun.artifact);
 			}
 
+			routeResults = audit.finish();
 			const item = optionalParameterHostedReceipt;
 			const inputs = optionalParameterHostedInputs(root, item);
 			await mkdir(join(root, item.key));

@@ -17,7 +17,7 @@ export const ownedPythonReceiverMembers = values => {
 		if(fn.receiver !== 0) continue;
 		const node = nodes.get(fn.parameters[0]);
 		const whole = fn.anchor === 0 || fn.transfers?.includes(0);
-		const args = fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);
+		const args = fn.keywords?.slice(1) ?? fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);
 		lines.push(`def _receiver${index}(self${args.length ? ", " + args.join(", ") : ""}):`
 			, "    try:"
 			, `        return _call${index}(${[whole ? "self" : "self.get()", ...args].join(", ")})`

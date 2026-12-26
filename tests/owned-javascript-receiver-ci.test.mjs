@@ -11,7 +11,7 @@ import { assertOwnedJavaScriptReceiverCi, ownedJavaScriptReceiverReports } from 
 test("JavaScript receiver CI requires every source path, configuration and report", async () => {
 	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
 	const manifest = JSON.parse(await readFile("package.json", "utf8"));
-	assert.deepEqual(assertOwnedJavaScriptReceiverCi(workflow, manifest), { tests: 28, testFiles: 9, reports: 23, failurePropagated: true });
+	assert.deepEqual(assertOwnedJavaScriptReceiverCi(workflow, manifest), { tests: 29, testFiles: 9, reports: 23, failurePropagated: true });
 });
 
 test("JavaScript receiver CI rejects omitted gates, disabled execution and lost reports", async () => {
@@ -22,7 +22,7 @@ test("JavaScript receiver CI rejects omitted gates, disabled execution and lost 
 		, ["      - name: Verify JavaScript receiver packages\n", "      - name: Verify JavaScript receiver packages\n        if: false\n"]
 		, ["      - owned-javascript-receivers\n", ""]
 		, ["        if: needs.owned-javascript-receivers.result != 'success'", "        if: false"]
-		, ...["tests 28", "pass 28", "fail 0", "cancelled 0", "skipped 0"].map(line => [`          rg '^# ${line}$' build/owned-javascript-receivers.log\n`, ""])
+		, ...["tests 29", "pass 29", "fail 0", "cancelled 0", "skipped 0"].map(line => [`          rg '^# ${line}$' build/owned-javascript-receivers.log\n`, ""])
 		, ...ownedJavaScriptReceiverReports.map(path => ["          test -s " + path + "\n", ""])
 		, ["            build/owned-javascript-receiver-packaging/\n", ""]
 	]) {

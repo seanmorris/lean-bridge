@@ -96,3 +96,20 @@ export const assertDirectProofErasureIr = (
 	assert.ok(!document.types.some(type => type.source?.extensions?.[directProofErasureKey]));
 	return declaration;
 };
+
+/**
+ * The public name is separate from the adapter slot. Historical ordinary
+ * packages without public names exposed the slot itself.
+ *
+ * @param document - Binding IR from the retained build.
+ * @param route - Ordinary source or an independently reviewed binding.
+ */
+export const directProofErasurePublicParameter = (document, route) => {
+	assert.ok(["ordinary", "reviewed"].includes(route));
+	const declaration = assertDirectProofErasureIr(document, directProofErasureModule
+		, [route === "ordinary" ? "arg0" : "value"]);
+	const names = declaration.source.extensions["lean-lang.org/parameter-names"];
+	if(names === undefined) return declaration.parameters[0].name;
+	assert.deepEqual(names, ["value"]);
+	return names[0];
+};

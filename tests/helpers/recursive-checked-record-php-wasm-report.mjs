@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { phpWasmProducerPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { basename } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -129,7 +130,7 @@ export const checkRecursiveCheckedRecordPhpWasmReport = async (read, { route, fi
 		, "unchangedDeployment"]);
 	const { component, runtime, packageSet: set, deployment } = evidence;
 	const packaged = { settings, module: leanModule };
-	assertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, packaged, componentName, source.toString());
+	assertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, packaged, componentName, source.toString(), phpWasmProducerPins(original));
 	assert.deepEqual(component.sourceIdentity, model.sourceIdentity);
 	assert.equal(component.bindingIrSha256, model.bindingIrSha256); assert.equal(component.modelSha256, report.builds[0].modelSha256);
 	assert.deepEqual(component.exports.map(item => item.declaration).sort(), model.exports.map(item => "lean:" + item.name).sort());

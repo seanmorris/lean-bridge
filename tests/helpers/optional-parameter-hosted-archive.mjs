@@ -19,9 +19,9 @@ import {
 	validateOptionalParameterMatrixReceipt
 } from "./optional-parameter-matrix-receipt.mjs";
 import { moduleSpecifiers } from "./module-closure.mjs";
+import { optionalParameterHostedProducer } from "./hosted-matrix-producers.mjs";
 
-export const optionalParameterHostedProducer
-	= "496de9b6f22725da76e2fbe3aba9a2a1dd76ce06";
+export { optionalParameterHostedProducer };
 export const optionalParameterHostedRunId = 40891025339;
 export const optionalParameterHostedWorkflow
 	= ".github/workflows/dependent-checked-record-matrix.yml";

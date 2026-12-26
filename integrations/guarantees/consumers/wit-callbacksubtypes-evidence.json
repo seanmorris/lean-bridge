@@ -1,0 +1,48 @@
+[
+  {
+    "route": "ordinary",
+    "slot": "callback",
+    "archive": {
+      "bytes": 59318728,
+      "path": "archives/callbacksubtypes-1.0.0-wit-wasi.tar.gz",
+      "sha256": "cf926638e656d4ae0c9e60cb3d87af47c0977ae81f704f8e8331f987fb0864a4"
+    },
+    "componentSha256": "8686fda593218ea73c379f7045a7b78cabe4ee04cf924c66c6b5d111409bb679",
+    "witSha256": "dea6d4c55984975d65cf535fc37d5cf0f33d8b32ac23761400cd13f9bfcbf69c",
+    "headerSha256": "42cfde862e7a5d35f03041f8877b8f561b26588f1b2d88accae9adb07b4bc13c",
+    "consumerSha256": "821682ff677246ba69d79291857a117e7384b352572cd50d756aba0155f1ac3f",
+    "checks": 63,
+    "deployment": {
+      "handoffRemovedBeforeReplay": true,
+      "libraryClosureSha256": "ce0a718074c22f69f51a12d76e8ebbd76ef200af9d445d6eb043083e90f752e2",
+      "packageFileSetSha256": "d9f5be7c4ded3da7ad0afdeec39ab6b8c9b0014df9efbccd9590b4d2ec6b099f",
+      "relocatedReplay": true,
+      "repeatExecution": true,
+      "runtimeOnly": true,
+      "sourceFreeExecution": true
+    }
+  },
+  {
+    "route": "reviewed",
+    "slot": "handler",
+    "archive": {
+      "bytes": 59323935,
+      "path": "archives/callbacksubtypes-1.0.0-wit-wasi.tar.gz",
+      "sha256": "364520629964575580fe5c36221b606bb2b7b5faa92134400fb5827eda19f926"
+    },
+    "componentSha256": "79f0b34a86973d0bbf79f0c6f7e8fd388be31aeb469182121a295e7d4f2a54b3",
+    "witSha256": "6dbb984d725212ffeb2a2c95945662da159e8b12213413390cd2862a2b627e2f",
+    "headerSha256": "052adda6c23dd929c829d2a5fedab0c5a2ff734aa608a175e010ace87a6b74e1",
+    "consumerSha256": "821682ff677246ba69d79291857a117e7384b352572cd50d756aba0155f1ac3f",
+    "checks": 63,
+    "deployment": {
+      "handoffRemovedBeforeReplay": true,
+      "libraryClosureSha256": "a5ec24a781cd088dc3b2a4aea702e26f7767f9f8e48123d5166125be806a97c3",
+      "packageFileSetSha256": "3c15eb13fc61aa0b5753a49ef6ea6982f6e01373af26fd2b5cf3b8825679da9f",
+      "relocatedReplay": true,
+      "repeatExecution": true,
+      "runtimeOnly": true,
+      "sourceFreeExecution": true
+    }
+  }
+]

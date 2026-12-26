@@ -71,7 +71,7 @@ test("production build includes a lazy package, but rejects an omitted one", { s
 			name: "virtual-probe"
 			, resolveId: id => id === entry ? entry : null
 			, load: id => id === entry
-				? 'export { step } from "@lean-gallery/life"; export const lazy = () => import("@lean-gallery/dijkstra");'
+				? 'export { step } from "@lean-bridge/life"; export const lazy = () => import("@lean-bridge/dijkstra");'
 				: null
 		}]
 		, build: {
@@ -79,8 +79,8 @@ test("production build includes a lazy package, but rejects an omitted one", { s
 			, rollupOptions: { input: entry, external: /^node:/, preserveEntrySignatures: "strict" }
 		}
 	});
-	await assert.rejects(bundle(["@lean-gallery/life"]), /Unlisted Lean component/u);
-	const { output } = await bundle(["@lean-gallery/life", "@lean-gallery/dijkstra"]);
+	await assert.rejects(bundle(["@lean-bridge/life"]), /Unlisted Lean component/u);
+	const { output } = await bundle(["@lean-bridge/life", "@lean-bridge/dijkstra"]);
 	const binaries = output.filter(file => file.fileName.endsWith(".wasm"));
 	assert.equal(binaries.length, 3);
 	assert.equal(binaries.filter(file => file.names.includes("main.wasm")).length, 1);

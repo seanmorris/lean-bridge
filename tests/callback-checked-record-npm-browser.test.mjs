@@ -241,6 +241,32 @@ test("callback checked records install from reproducible ordinary and reviewed n
 		const relocated = join(directory, `${route}-relocated`);
 		await install(consumer, handoff, receipt);
 		await saveLakeFile(consumer, "javascript.mjs", javascript);
+		await saveLakeFile(consumer, "checked.mjs", `import assert from "node:assert/strict";
+import * as api from "callbackcheckedrecords";
+import * as checked from "callbackcheckedrecords/checked";
+const interval = { lo: 1n, hi: 2n };
+const reversed = { lo: 3n, hi: 1n };
+let calls = 0;
+const prepare = reply => checked.callHost.create(api.withRecovery(() => {
+  calls++;
+  return reply;
+}, interval));
+const bad = prepare(reversed);
+assert.equal(calls, 0);
+assert.throws(() => checked.callHost(bad), {
+  code: "validation.callback.result", argument: 0, path: ["result"], status: 5
+});
+assert.equal(calls, 1);
+assert.throws(() => checked.callHost(prepare({ lo: 1, hi: 2n })), {
+  code: "validation.callback.result", argument: 0, path: ["result", "lo"]
+});
+assert.equal(checked.callHost(prepare(interval)), 1n);
+const closure = checked.makeContainerClosure(checked.makeContainerClosure.create(1n));
+assert.throws(() => closure([{ tag: "some", value: { lo: 1n, hi: 2 } }]), {
+  code: "validation.closure.argument", argument: 0, path: [0, "value", "hi"]
+});
+assert.deepEqual(closure([{ tag: "some", value: interval }]), { tag: "none" });
+closure.dispose();`);
 		await saveLakeFile(consumer, "index.mjs"
 			, `import * as api from ${JSON.stringify(callbackCheckedRecordName)};\nimport {checkCallbackCheckedRecords} from "./javascript.mjs";\nconsole.log(JSON.stringify(checkCallbackCheckedRecords(api)));\n`);
 		await cp("tests/fixtures/callback-checked-record-consumers/types.mts"
@@ -248,6 +274,7 @@ test("callback checked records install from reproducible ordinary and reviewed n
 		for(const root of [consumer, relocated])
 		{
 			if(root === relocated) await rename(consumer, relocated);
+			await runCopied(process.execPath, ["checked.mjs"], root, clean(root));
 			for(const [name, tree] of Object.entries(trees))
 				assert.deepEqual(await fileTree(join(
 					root, "node_modules", name

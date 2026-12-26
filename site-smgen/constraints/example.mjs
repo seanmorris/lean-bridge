@@ -1,6 +1,6 @@
 /** @file Exercise the installed package before bundling the interactive guide. */
 import assert from "node:assert/strict";
-import { width, remaining, sumThree, post, allocated } from "@lean-gallery/constraints";
+import { width, remaining, sumThree, post, allocated } from "@lean-bridge/constraints";
 
 for(const [run, valid, invalid, expected] of [
 	[width, { lo: 3n, hi: 10n }, { lo: 10n, hi: 3n }, 7n]

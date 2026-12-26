@@ -5,6 +5,7 @@
  * @file
  */
 import { assertOwnedWasmSpan } from "./owned-wasm-scalars.mjs";
+import { callbackValidationFailure } from "../abi/component-callables.mjs";
 import { createOwnedWasmValueBudget, createOwnedWasmValueCodec, ownedWasmValueLimits } from "./owned-wasm-values.mjs";
 import { createOwnedWasmRegistry } from "./owned-wasm-registry.mjs";
 import { createOwnedWasmBorrowRegistry } from "./owned-wasm-borrow-registry.mjs";
@@ -89,7 +90,7 @@ export const createOwnedWasmCalls = (module, suppliedLayout, bindings, options =
 			throw error;
 		}
 	};
-	const invoke = (index, args, identity = null, existingScope = null) => {
+	const invoke = (index, args, identity = null, existingScope = null, validateOnly = false) => {
 		registry.assertOpen();
 		const signature = identity?.copy ? { parameters: [identity.type.id], result: identity.type.id }
 			: identity?.retain ? { parameters: [], result: identity.type.id } : signatures[index];
@@ -116,9 +117,12 @@ export const createOwnedWasmCalls = (module, suppliedLayout, bindings, options =
 			arena.push(pointer); return pointer;
 		};
 		frame.allocate = allocate;
+		const closure = identity && !identity.copy && !identity.retain;
 		const controls = { allocate
+			, path: callbacks || closure ? [] : null
+			, argument: null
 			, toToken: (type, value) => transferIndex >= 0 ? transfers.toToken(transferIndex, type, value)
-				: callbacks ? callbacks.toToken(type, value, frame, scope) : scope.toToken(type, value)
+				: callbacks ? callbacks.toToken(type, value, frame, scope, controls.argument, controls.path) : scope.toToken(type, value)
 			, claim: (pointer, bytes) => requireNative(native(() => bindings.claimAllocation(owner, pointer, bytes)) === 1, "allocation claim")
 			, fromToken: (type, token) => output.project(type, token)
 		};
@@ -146,7 +150,18 @@ export const createOwnedWasmCalls = (module, suppliedLayout, bindings, options =
 				}
 				if(i === 0 && identity && !identity.copy)
 					new DataView(module.HEAP8.buffer).setBigUint64(pointer, identity.token, true);
-				else codec.write(module, id, pointer, input, controls, budget);
+				else
+				{
+					controls.argument = closure ? i - 1 : i;
+					if(controls.path) controls.path.length = 0;
+					try
+					{ codec.write(module, id, pointer, input, controls, budget); }
+					catch(error)
+					{
+						if(poisoned || !closure && types.get(id).kind !== "callback") throw error;
+						throw callbackValidationFailure(error, closure ? "closure.argument" : "callback.input", controls.argument, controls.path);
+					}
+				}
 				new DataView(module.HEAP8.buffer).setUint32(argumentsPointer + i * 4, pointer, true);
 			}
 			transferIndex = -1;
@@ -174,27 +189,32 @@ export const createOwnedWasmCalls = (module, suppliedLayout, bindings, options =
 			const nativeStatus = native(() => identity?.copy
 				? bindings.copy(identity.type.index, new DataView(module.HEAP8.buffer).getUint32(argumentsPointer, true), result, owner)
 				: identity?.retain ? bindings.retain(identity.type.index, identity.token, result, owner)
-					: bindings.dispatch(index, argumentsPointer, result, owner, transferPointer, anchor?.owner ?? 0));
+					: bindings.dispatch(validateOnly ? index + 0x80000000 : index
+						, argumentsPointer, result, owner, transferPointer, anchor?.owner ?? 0));
 			if(transfers)
 			{
 				const consumed = new DataView(module.HEAP8.buffer).getUint32(transferPointer + 12, true);
-				requireNative([0, 1].includes(consumed) && (nativeStatus !== 0 || consumed === 1), "input-transfer handoff");
+				requireNative(validateOnly ? consumed === 0
+					: [0, 1].includes(consumed) && (nativeStatus !== 0 || consumed === 1), "input-transfer handoff");
 			}
 			if(frame.callbackFailed) throw frame.callbackError;
 			status(nativeStatus);
-			try
-			{ output = registry.output(owner, { independent: Boolean(identity?.retain)
-				, ...anchored ? { type: signature.result, anchor: anchor?.group ?? null } : {} }); }
-			catch(error)
+			if(!validateOnly)
 			{
-				// Adoption consumes a valid owner even if host allocation fails.
-				if(!poisoned && native(() => bindings.validOwner(owner)) === 0) owner = 0;
-				throw error;
+				try
+				{ output = registry.output(owner, { independent: Boolean(identity?.retain)
+					, ...anchored ? { type: signature.result, anchor: anchor?.group ?? null } : {} }); }
+				catch(error)
+				{
+					// Adoption consumes a valid owner even if host allocation fails.
+					if(!poisoned && native(() => bindings.validOwner(owner)) === 0) owner = 0;
+					throw error;
+				}
+				value = readNative(() => codec.read(module, signature.result, result, controls, frame.budget), frame);
+				options.afterProjection?.(value);
+				if(anchored) value = output.commit(value);
+				else output.commit();
 			}
-			value = readNative(() => codec.read(module, signature.result, result, controls, frame.budget), frame);
-			options.afterProjection?.(value);
-			if(anchored) value = output.commit(value);
-			else output.commit();
 		}
 		catch(error)
 		{ failed = true; failure = frame.callbackFailed ? frame.callbackError : error; }
@@ -240,7 +260,12 @@ export const createOwnedWasmCalls = (module, suppliedLayout, bindings, options =
 		, isPoisoned: () => poisoned
 	});
 	return Object.freeze({
-		call: (id, args) => {
+		isIdentity: value => registry.isHandle(value) || Boolean(registry.isRoot?.(value))
+		, check: (id, args) => {
+			if(!exports.has(id)) throw new TypeError(`Unknown owned Lean declaration ${id}`);
+			return invoke(exports.get(id), args, null, null, true);
+		}
+		, call: (id, args) => {
 			if(!exports.has(id)) throw new TypeError(`Unknown owned Lean declaration ${id}`);
 			return invoke(exports.get(id), args);
 		}

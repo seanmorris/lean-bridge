@@ -1,0 +1,208 @@
+[
+  {
+    "label": "c/ordinary/intervals",
+    "issues": [],
+    "archive": {
+      "bytes": 53819610,
+      "path": "archives/intervals-1.0.0-c.tar.gz",
+      "sha256": "49d414de886ee31294bd7c058b83c59c31c87381fb38261e4e33985bc0b241e1"
+    },
+    "receiptSha256": "17153137c522a19c6744656a1960e0ed65928a1d75150e167180cdd5cf9bf989",
+    "clientSha256": "5f56780cfbfba64f984fbcff6dad7a4fdd35e4a8d0e2cd6fb9c74d33f969647e",
+    "observed": [
+      {
+        "position": "width.call",
+        "file": "invalid.c",
+        "line": 2,
+        "column": 65,
+        "code": "incompatible",
+        "sourceSha256": "fb85d0c56edd6d8fd43158988b022e63b3ba64e2effbdcfc16028496e8f06432"
+      },
+      {
+        "position": "width.drop",
+        "file": "invalid.c",
+        "line": 3,
+        "column": 70,
+        "code": "pointer",
+        "sourceSha256": "4e5f2bb0c2fe279e6016727b727e03751b41a32a1864e55ae8e05e685893cd30"
+      }
+    ]
+  },
+  {
+    "label": "c/ordinary/borrow",
+    "issues": [],
+    "archive": {
+      "bytes": 53962968,
+      "path": "archives/borrow-1.0.0-c.tar.gz",
+      "sha256": "e3b9b59ccce5b9ced2cb517ad8b7fa7dcf3bf679cfdbbb250dcb5b56b3d6be32"
+    },
+    "receiptSha256": "b29cd650a13cbde9fbdcda6a90ba054568d55f5bf482d08802b5bfc23c7bccf8",
+    "clientSha256": "1f935798b436807c8ba081986de5febc2c64450c5ae3772328e94bd6080f7b25",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "invalid.c",
+        "line": 3,
+        "column": 54,
+        "code": "pointer",
+        "sourceSha256": "e86b35128dc504d555d97d28619117155fa54e9cd2bb2113e364bca7a347213f"
+      },
+      {
+        "position": "retainTicket.session",
+        "file": "invalid.c",
+        "line": 4,
+        "column": 54,
+        "code": "pointer",
+        "sourceSha256": "2209aba50017a285124bf27bb58643ad3d07f5fb3c238fd477258ea9f462a01f"
+      },
+      {
+        "position": "retainTicket.transfer",
+        "file": "invalid.c",
+        "line": 5,
+        "column": 48,
+        "code": "pointer",
+        "sourceSha256": "2b601601b09ea71cceaea2749d8e8948c56f47e36b442f4be72076d24bf449e0"
+      }
+    ]
+  },
+  {
+    "label": "c/ordinary/transfer",
+    "issues": [],
+    "archive": {
+      "bytes": 53995482,
+      "path": "archives/transfer-1.0.0-c.tar.gz",
+      "sha256": "e1e06617a53ca6e0ead3a0bdb1784c13629e905398ba4c4fe4559a867a57de43"
+    },
+    "receiptSha256": "d4f895de691f4f0cdad55e7f537b77530ae64cd774d4dc0827723ac9180da647",
+    "clientSha256": "1f935798b436807c8ba081986de5febc2c64450c5ae3772328e94bd6080f7b25",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "invalid.c",
+        "line": 3,
+        "column": 54,
+        "code": "pointer",
+        "sourceSha256": "e86b35128dc504d555d97d28619117155fa54e9cd2bb2113e364bca7a347213f"
+      },
+      {
+        "position": "retainTicket.session",
+        "file": "invalid.c",
+        "line": 4,
+        "column": 54,
+        "code": "pointer",
+        "sourceSha256": "2209aba50017a285124bf27bb58643ad3d07f5fb3c238fd477258ea9f462a01f"
+      },
+      {
+        "position": "retainTicket.transfer",
+        "file": "invalid.c",
+        "line": 5,
+        "column": 48,
+        "code": "pointer",
+        "sourceSha256": "6b74276dd19693b7064aba61efabc2a825688a53d7c3413ec76aed902f278b37"
+      }
+    ]
+  },
+  {
+    "label": "c/reviewed/intervals",
+    "issues": [],
+    "archive": {
+      "bytes": 53820280,
+      "path": "archives/intervals-1.0.0-c.tar.gz",
+      "sha256": "8d62585d9a5af5994676df414c45e04514ba0032c55303c3ae4dbc41d237a06c"
+    },
+    "receiptSha256": "5e529d0b649bde7af6cd43392f7c6a03af3e78f3b8f632689c34310f3b7bfab0",
+    "clientSha256": "5f56780cfbfba64f984fbcff6dad7a4fdd35e4a8d0e2cd6fb9c74d33f969647e",
+    "observed": [
+      {
+        "position": "width.call",
+        "file": "invalid.c",
+        "line": 2,
+        "column": 65,
+        "code": "incompatible",
+        "sourceSha256": "fb85d0c56edd6d8fd43158988b022e63b3ba64e2effbdcfc16028496e8f06432"
+      },
+      {
+        "position": "width.drop",
+        "file": "invalid.c",
+        "line": 3,
+        "column": 70,
+        "code": "pointer",
+        "sourceSha256": "4e5f2bb0c2fe279e6016727b727e03751b41a32a1864e55ae8e05e685893cd30"
+      }
+    ]
+  },
+  {
+    "label": "c/reviewed/borrow",
+    "issues": [],
+    "archive": {
+      "bytes": 53967899,
+      "path": "archives/borrow-1.0.0-c.tar.gz",
+      "sha256": "08c76e5a0e87e8e6b6f38f1a5da2639ecfa7aee91edc4e763283ca059b97eb88"
+    },
+    "receiptSha256": "420a195d4fc8dd893d3224f9d39e8fadde91c938975c65b82d967d08e06ffd09",
+    "clientSha256": "1f935798b436807c8ba081986de5febc2c64450c5ae3772328e94bd6080f7b25",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "invalid.c",
+        "line": 3,
+        "column": 54,
+        "code": "pointer",
+        "sourceSha256": "e86b35128dc504d555d97d28619117155fa54e9cd2bb2113e364bca7a347213f"
+      },
+      {
+        "position": "retainTicket.session",
+        "file": "invalid.c",
+        "line": 4,
+        "column": 54,
+        "code": "pointer",
+        "sourceSha256": "2209aba50017a285124bf27bb58643ad3d07f5fb3c238fd477258ea9f462a01f"
+      },
+      {
+        "position": "retainTicket.transfer",
+        "file": "invalid.c",
+        "line": 5,
+        "column": 48,
+        "code": "pointer",
+        "sourceSha256": "2b601601b09ea71cceaea2749d8e8948c56f47e36b442f4be72076d24bf449e0"
+      }
+    ]
+  },
+  {
+    "label": "c/reviewed/transfer",
+    "issues": [],
+    "archive": {
+      "bytes": 54003367,
+      "path": "archives/transfer-1.0.0-c.tar.gz",
+      "sha256": "0ebe93ed3008a7c2e5cbeee6eb1c2e741c2c34ae00e9a9dcae501d1fdf06bdd2"
+    },
+    "receiptSha256": "dae21a61e1d482d5736839dd988efde8e89921424db3c4954b6554ac9c3ab4fb",
+    "clientSha256": "1f935798b436807c8ba081986de5febc2c64450c5ae3772328e94bd6080f7b25",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "invalid.c",
+        "line": 3,
+        "column": 54,
+        "code": "pointer",
+        "sourceSha256": "e86b35128dc504d555d97d28619117155fa54e9cd2bb2113e364bca7a347213f"
+      },
+      {
+        "position": "retainTicket.session",
+        "file": "invalid.c",
+        "line": 4,
+        "column": 54,
+        "code": "pointer",
+        "sourceSha256": "2209aba50017a285124bf27bb58643ad3d07f5fb3c238fd477258ea9f462a01f"
+      },
+      {
+        "position": "retainTicket.transfer",
+        "file": "invalid.c",
+        "line": 5,
+        "column": 48,
+        "code": "pointer",
+        "sourceSha256": "6b74276dd19693b7064aba61efabc2a825688a53d7c3413ec76aed902f278b37"
+      }
+    ]
+  }
+]

@@ -7,6 +7,8 @@ import { generateOwnedCValues, ownedCProjectionRequiresValueCopies } from "../c/
 import { cIdentifier } from "../c/generate.mjs";
 import { pythonCompoundNames, pythonCompoundPublic } from "./compounds.mjs";
 import { ownedCallbackRecovery } from "../../build/owned-callback-carriers.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { pythonKeywords } from "./checked.mjs";
 
 const reserved = new Set("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case type list tuple str bytes bytearray int float bool object dict set frozenset len range super property staticmethod classmethod isinstance getattr setattr dataclass abs ord chr sum min max enumerate callable BaseException Exception RuntimeError TypeError ValueError MemoryError ImportError LeanBridgeError Some Option Ok Err Result WithRecovery with_recovery".split(" "));
 const primitive = {
@@ -46,6 +48,20 @@ export const generateOwnedPythonValues = (ir, { transferredInputs = false, ancho
 	};
 	const functions = c.functions.map(fn => ({ ...fn, publicName: claim(fn.cName.slice(c.prefix.length + 1))
 		, ...fn.receiver === 0 ? { receiverKind: ir.declarations.find(item => item.id === fn.id).kind } : {} }));
+	const byId = new Map(ir.declarations.map(d => [d.id, d]));
+	const keywords = new Set([...reserved, "self"]);
+	for(const fn of functions)
+	{
+		const names = pythonKeywords(byId.get(fn.id), keywords);
+		if(!names) continue;
+		if(wholeOwners && names.some((name, i) => /^arg\d+$/u.test(name)
+			&& Number(name.slice(3)) < names.length && name !== "arg" + i))
+			throw new TypeError("Python keyword conflicts with a positional copy selector: " + fn.publicName);
+		fn.keywords = names;
+		fn.inputCheck = names.length > 0;
+	}
+	const checks = functions.some(fn => fn.inputCheck);
+	if(checks) claim("input_checks");
 	for(const fn of functions.filter(fn => fn.receiver === 0))
 		if(["get", "retain", "close", "is_closed", "copy_value", "same_identity"].includes(fn.publicName))
 			throw new TypeError(`Owned Python receiver member is reserved: ${fn.publicName}`);
@@ -89,6 +105,7 @@ export const generateOwnedPythonValues = (ir, { transferredInputs = false, ancho
 	for(const node of types) visit(node);
 	const compoundModel = { surface: { copies: types.map(node => ({ compound: node.kind })) } };
 	const exports = [...pythonCompoundNames(compoundModel)
+		, ...checks ? ["input_checks"] : []
 		, ...types.filter(node => names.has(node.id)).flatMap(node => [node.publicType, ...node.cases.map(branch => branch.publicName)])
 		, ...c.native.aliases.map(alias => names.get(alias.id)), "LeanBridgeError"
 		, ...wholeOwners ? ["Value", "copy_value"] : []
@@ -112,7 +129,7 @@ export const generateOwnedPythonValues = (ir, { transferredInputs = false, ancho
 	};
 	const member = (fn, stub, whole) => {
 		const node = table.get(fn.parameters[0]);
-		const arguments_ = fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);
+		const arguments_ = fn.keywords?.slice(1) ?? fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);
 		return [...fn.receiverKind === "property" ? ["    @property"] : []
 			, `    def ${fn.publicName}(self${whole ? `: Value[${node.publicType}]` : ""}${arguments_.map((name, i) => `, ${name}: ${parameterType(fn, i + 1)}`).join("")}) -> ${resultType(fn)}:`
 			, stub ? "        ..." : forward(`_native._call${functions.indexOf(fn)}(self${arguments_.length ? ", " + arguments_.join(", ") : ""})`, ["self", ...arguments_], 8)];
@@ -243,15 +260,39 @@ export const generateOwnedPythonValues = (ir, { transferredInputs = false, ancho
 				.map(type => `WithRecovery[[${parameters}], ${type}]`).join(" | ");
 			lines.push(`_CallbackInput${node.index}: _TypeAlias = ${node.publicType}${wholeOwners ? ` | Value[${node.publicType}]` : ""}${automatic ? ` | _Callable[[${parameters}], ${reply}]` : ""} | ${recoveries}`);
 		}
+		const argumentsOf = fn => fn.keywords ?? fn.parameters.map((_, i) => `arg${i}`);
+		const signature = fn => argumentsOf(fn).map((name, i) => `${name}: ${parameterType(fn, i)}`).join(", ");
+		const docs = fn => {
+			const d = byId.get(fn.id), args = argumentsOf(fn);
+			const notes = editorOverview(ir, d, args);
+			if(!d.documentation.summary && !d.documentation.details) notes.unshift("Call " + fn.publicName + ".");
+			if(fn.anchor !== undefined) notes.push("Keep " + args[fn.anchor] + " open while using the borrowed result. Retain it for an independent owner.");
+			if(fn.transfers?.length) notes.push("Transfer " + fn.transfers.map(i => args[i]).join(", ")
+				+ " when Lean takes ownership. Validation errors leave the inputs usable. After the transfer, shared aliases close even if the call fails.");
+			if(wholeOwners && table.get(fn.result).representation !== "copied")
+				notes.push("Use the result in a with block or call close() when finished.");
+			if(fn.parameters.some((_, i) => c.hostArgument?.(fn, i)))
+				notes.push("Callback arguments are borrowed for the call. Retain them before storing them.");
+			return "    " + JSON.stringify(notes.join("\n"));
+		};
 		for(const [index, fn] of functions.entries()) lines.push(""
-			, `def ${fn.publicName}(${fn.parameters.map((_, i) => `arg${i}: ${parameterType(fn, i)}`).join(", ")}) -> ${resultType(fn)}:`
-			, ...fn.transfers?.length ? [`    """Consume resource leases in ${fn.transfers.map(i => `arg${i}`).join(", ")} at the Lean call boundary.
+			, `def ${fn.publicName}(${signature(fn)}) -> ${resultType(fn)}:`
+			, ...fn.keywords ? [docs(fn)]
+				: fn.transfers?.length ? [`    """Consume resource leases in ${fn.transfers.map(i => `arg${i}`).join(", ")} at the Lean call boundary.
 
     Shared aliases close at handoff; independently retained owners stay usable.
     Validation and preparation failures preserve ownership. Failures after
     handoff leave inputs consumed. Callback borrows must be retained first.
     """`] : []
-			, stub ? "    ..." : forward(`_native._call${index}(${fn.parameters.map((_, i) => `arg${i}`).join(", ")})`, fn.parameters.map((_, i) => `arg${i}`), 4));
+			, stub ? "    ..." : forward(`_native._call${index}(${argumentsOf(fn).join(", ")})`, argumentsOf(fn), 4));
+		if(checks)
+		{
+			lines.push("", "class input_checks:", '    """Check current arguments without calling Lean, moving owners, or extending borrows."""');
+			for(const [index, fn] of functions.entries()) if(fn.inputCheck)
+				lines.push("", "    @staticmethod", `    def ${fn.publicName}(${signature(fn)}) -> None:`
+					, `        """Check the inputs to ${fn.publicName} now. The actual call checks them again."""`
+					, stub ? "        ..." : forward(`_native._call${index}(${argumentsOf(fn).join(", ")}, _check_only=True)`, argumentsOf(fn), 8));
+		}
 		return lines.join("\n") + "\n";
 	};
 	return {

@@ -1,0 +1,67 @@
+{
+  "package": "poc/lean-alpha-php-native@0.0.0",
+  "php": "8.5.10",
+  "threadSafety": "nts",
+  "releaseSha256": "f0c0c512630a4c02a5c1e83a3cdabd0c6912324d697b6a0b2029c8539e9cb3de",
+  "bindingIrSha256": "154b11f957639e1180ec0a59d20a85bdea7af2ddfab50d670f06c5bea1d6198b",
+  "extensionSha256": "61189256506bd568f29fd21fbf61d5db61c2f288cd14d23a01e39ab9fb8fc661",
+  "runtimeSha256": "0d5f6c18b055c63363bfba8ba8592398f8ca22611debe4ceecefb0bbe19f83ef",
+  "consumerSha256": "4591be8f4d3da25fba7ecdfe9cae19c3636b145a569fe81a64083103cf6c9cde",
+  "argumentsSha256": "2e1f858d29aefa6a8db20f026c3efe3af039609bc9ab249cee229fd86a80a39a",
+  "boundariesSha256": "529c8d59ef09e8c7721a6e2d3125455d1949420231122e05cc3bd3c7a67388a3",
+  "calls": {
+    "extension": true,
+    "box": 73,
+    "identity": true,
+    "payload": [
+      true,
+      9,
+      "consumer",
+      "007fff",
+      [
+        1,
+        5,
+        13
+      ]
+    ],
+    "callback": 42,
+    "closure": 42,
+    "runtimeInitRuns": 1,
+    "componentInitRuns": 1,
+    "liveIdentities": 0,
+    "boundaryChecks": {
+      "strict": 126,
+      "weak": 126
+    },
+    "argumentChecks": {
+      "strict": {
+        "rejected": [
+          "box",
+          "enabled",
+          "count",
+          "label",
+          "element",
+          "bytes",
+          "capture",
+          "callback",
+          "adder"
+        ],
+        "reused": 42
+      },
+      "weak": {
+        "rejected": [
+          "box",
+          "enabled",
+          "count",
+          "label",
+          "element",
+          "bytes",
+          "capture",
+          "callback",
+          "adder"
+        ],
+        "reused": 42
+      }
+    }
+  }
+}

@@ -9,16 +9,25 @@ This reference runs the package declaration generator against compiler-captured 
 The [tutorial source](../../tests/fixtures/documentation/lean-author/OnboardingSmall.lean) becomes this declaration file:
 
 ```ts
-// Generated from Binding IR SHA-256 9a193d0bab543882de0a7046d52dcd744a3fa288b3df52fda44035766f8cf493.
+// Generated from Binding IR SHA-256 22b822f7bea9f00184ce9bcf704146837d08d801a7107b3b344104e99b9cebae.
 /**
  * Add two natural numbers.
+ *
+ * Related theorems (references only): OnboardingSmall.add_commutative
+ * @param left Nonnegative integer.
+ * @param right Nonnegative integer.
+ * @returns Nonnegative integer.
+ * @throws If an argument fails a boundary check.
  */
-export declare function add(arg0: bigint, arg1: bigint): bigint;
+export declare function add(left: bigint, right: bigint): bigint;
 
 /**
  * Return whether a copied UTF-8 string is empty.
+ * @param value string.
+ * @returns bool.
+ * @throws If an argument fails a boundary check.
  */
-export declare function isEmpty(arg0: string): boolean;
+export declare function isEmpty(value: string): boolean;
 
 declare const bindings: Readonly<{
   readonly add: typeof add;
@@ -43,11 +52,15 @@ The package exports the functions, not its commutativity theorem. [Proofs and as
 The [scalar fixture](../../tests/fixtures/onboarding/scalars/OnboardingScalars.lean) covers zero-argument functions, all supported primitive types, and a mixed four-argument function. Its generated declarations are:
 
 ```ts
-// Generated from Binding IR SHA-256 77664e0709528cd58af8650417ca25850cc159a038a45460f691082c59e59f92.
+// Generated from Binding IR SHA-256 e77d25217cae198e0cf2691442608a60cf2c6ece90af356c6eb6ded7e896f416.
 /**
  * Add arbitrary-precision natural numbers.
+ * @param left Nonnegative integer.
+ * @param right Nonnegative integer.
+ * @returns Nonnegative integer.
+ * @throws If an argument fails a boundary check.
  */
-export declare function add(arg0: bigint, arg1: bigint): bigint;
+export declare function add(left: bigint, right: bigint): bigint;
 
 /**
  * A zero-argument function.
@@ -56,103 +69,166 @@ export declare function answer(): bigint;
 
 /**
  * Preserve a boolean.
+ * @param value bool.
+ * @returns bool.
+ * @throws If an argument fails a boundary check.
  */
-export declare function boolean(arg0: boolean): boolean;
+export declare function boolean(value: boolean): boolean;
 
 /**
  * Copy a byte array.
+ * @param value bytes.
+ * @returns bytes.
+ * @throws If an argument fails a boundary check.
  */
-export declare function bytes(arg0: Uint8Array): Uint8Array;
+export declare function bytes(value: Uint8Array): Uint8Array;
 
 /**
  * Preserve one Unicode scalar value.
+ * @param value char.
+ * @returns char.
+ * @throws If an argument fails a boundary check.
  */
-export declare function character(arg0: string): string;
+export declare function character(value: string): string;
 
 /**
  * Preserve an IEEE single-precision value.
+ * @param value float32.
+ * @returns float32.
+ * @throws If an argument fails a boundary check.
  */
-export declare function f32(arg0: number): number;
+export declare function f32(value: number): number;
 
 /**
  * Preserve an IEEE double-precision value.
+ * @param value float64.
+ * @returns float64.
+ * @throws If an argument fails a boundary check.
  */
-export declare function f64(arg0: number): number;
+export declare function f64(value: number): number;
 
 /**
  * Preserve Int16.
+ * @param value int16.
+ * @returns int16.
+ * @throws If an argument fails a boundary check.
  */
-export declare function i16(arg0: number): number;
+export declare function i16(value: number): number;
 
 /**
  * Preserve Int32.
+ * @param value int32.
+ * @returns int32.
+ * @throws If an argument fails a boundary check.
  */
-export declare function i32(arg0: number): number;
+export declare function i32(value: number): number;
 
 /**
  * Preserve Int64.
+ * @param value int64.
+ * @returns int64.
+ * @throws If an argument fails a boundary check.
  */
-export declare function i64(arg0: bigint): bigint;
+export declare function i64(value: bigint): bigint;
 
 /**
  * Preserve Int8.
+ * @param value int8.
+ * @returns int8.
+ * @throws If an argument fails a boundary check.
  */
-export declare function i8(arg0: number): number;
+export declare function i8(value: number): number;
 
 /**
  * Preserve arbitrary-precision signed integers.
+ * @param value int.
+ * @returns int.
+ * @throws If an argument fails a boundary check.
  */
-export declare function integer(arg0: bigint): bigint;
+export declare function integer(value: bigint): bigint;
 
 /**
  * Preserve the compiled target's signed word.
+ * @param value isize.
+ * @returns isize.
+ * @throws If an argument fails a boundary check.
  */
-export declare function isize(arg0: number): number;
+export declare function isize(value: number): number;
 
 /**
  * Exercise mixed types and more than two arguments.
+ * @param enabled bool.
+ * @param count uint32.
+ * @param label string.
+ * @param value Nonnegative integer.
+ * @returns Nonnegative integer.
+ * @throws If an argument fails a boundary check.
  */
-export declare function mixed(arg0: boolean, arg1: number, arg2: string, arg3: bigint): bigint;
+export declare function mixed(enabled: boolean, count: number, label: string, value: bigint): bigint;
 
 /**
  * Negate arbitrary-precision integers.
+ * @param value int.
+ * @returns int.
+ * @throws If an argument fails a boundary check.
  */
-export declare function negate(arg0: bigint): bigint;
+export declare function negate(value: bigint): bigint;
 
 /**
  * Preserve Unicode text, including embedded NUL.
+ * @param value string.
+ * @returns string.
+ * @throws If an argument fails a boundary check.
  */
-export declare function text(arg0: string): string;
+export declare function text(value: string): string;
 
 /**
  * Preserve UInt16.
+ * @param value uint16.
+ * @returns uint16.
+ * @throws If an argument fails a boundary check.
  */
-export declare function u16(arg0: number): number;
+export declare function u16(value: number): number;
 
 /**
  * Preserve UInt32.
+ * @param value uint32.
+ * @returns uint32.
+ * @throws If an argument fails a boundary check.
  */
-export declare function u32(arg0: number): number;
+export declare function u32(value: number): number;
 
 /**
  * Preserve UInt64.
+ * @param value uint64.
+ * @returns uint64.
+ * @throws If an argument fails a boundary check.
  */
-export declare function u64(arg0: bigint): bigint;
+export declare function u64(value: bigint): bigint;
 
 /**
  * Preserve UInt8.
+ * @param value uint8.
+ * @returns uint8.
+ * @throws If an argument fails a boundary check.
  */
-export declare function u8(arg0: number): number;
+export declare function u8(value: number): number;
 
 /**
  * Preserve unit.
+ * @param value unit.
+ * @returns unit.
+ * @throws If an argument fails a boundary check.
  */
-export declare function unit(arg0: void): void;
+export declare function unit(value: void): void;
 
 /**
  * Preserve the compiled target's unsigned word.
+ * @param value usize.
+ * @returns usize.
+ * @throws If an argument fails a boundary check.
  */
-export declare function usize(arg0: number): number;
+export declare function usize(value: number): number;
 
 declare const bindings: Readonly<{
   readonly add: typeof add;

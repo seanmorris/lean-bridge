@@ -1,0 +1,4710 @@
+{
+  "gates": {
+    "ordinary/borrow": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "af6059facba052de5680872672d3d36cc732740cbf89bfeea3f544b293d851d4"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "847ab137fe9f0ff96abd36ca4b2d54cde48c16044e752138157aa10772e37e1b"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "be68e1ce59d788c61a19e3a08f9321084401a2844eba2c8b9971372b2b0d51b7"
+        },
+        "targets": [
+          "pypi"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52756596,
+                "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "d9b7b791021ef9a0857046e1484ce0f90f50fe02ec2399db34459f047bc243fe"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "borrow",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "pypi",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "05e7432e78301ef71a095dae61e549873210d68352f0b26d51d7cdf417666056",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "be68e1ce59d788c61a19e3a08f9321084401a2844eba2c8b9971372b2b0d51b7"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52756596,
+            "mode": 420,
+            "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "d9b7b791021ef9a0857046e1484ce0f90f50fe02ec2399db34459f047bc243fe"
+          },
+          {
+            "bytes": 762,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "bee1338b6da111eeccc166f963b72011e71b622dd74fb80d917cad37fcdfadf9"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "dcdcbcdbc4c9384e90cd2a192b43cc9354848746fefb0727a107669d909b8ca1"
+          },
+          {
+            "bytes": 79241,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "c293b68907c541399a1c3cfc458f3f692607d46921c81f0785927d8942c26db4"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "44d50f0559e720dffa0862eedd8c8bd77b42adc3e5056157812e0bcf2654d2ae"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "13fedf3b047412c8080d0c947089b7c2c3a1670318dbdce0f89bb37163a2d9b1"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "5db708c48a3e3edf0fd327b85282b91dec56ac34335a9ceb6f0a858e525f9c79"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "0713a93fa560a7d696103d8bafca64a183cbe2c5e6ce57f12fc36d7efe16bf74"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "a372e7829d7790f20d49fccee6c9f7f55c261812c512e9469d8d67e1178f70ef"
+          },
+          {
+            "bytes": 345221,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "38b6e0550a926ab0219f32c422a780d7c18f01c7e61bd09e786e0cdbb900140c"
+          },
+          {
+            "bytes": 22520,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "fa737b3b6b3b453d43ca14d3405c78c4b18f3b72e0a5c32e2f128209277cc8ba"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5409,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "b0fccfbac247c3c5e902f1fd8d18341bd19fd3b537bbac21e1ac83c28ec85c17"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43021,
+            "mode": 420,
+            "path": "native/owned-c-binding/include/owned_aggregates.h",
+            "sha256": "71250a9b14f94952ce8cfb2f7df89dbe3e3d75098c51a50dce528b0d0da14594"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/carriers.h",
+            "sha256": "13fedf3b047412c8080d0c947089b7c2c3a1670318dbdce0f89bb37163a2d9b1"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-values.h",
+            "sha256": "3a1a3cbd4162e55c1b07622e2c8ac833443f504efaddfbe4adfd134702833768"
+          },
+          {
+            "bytes": 795,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/python-abi.h",
+            "sha256": "d53560d01a22158cf63d54ecb120bb6c4b29ec4b6d431797e7df72d9829f4833"
+          },
+          {
+            "bytes": 241600,
+            "mode": 493,
+            "path": "native/owned-c-binding/lib/libowned_aggregates.so",
+            "sha256": "f2a6f14ba635cb67c3a6dcd0902688208be2ab2014ecf5efce952b95d25e92c8"
+          },
+          {
+            "bytes": 8770,
+            "mode": 420,
+            "path": "native/owned-c-binding/native-c-adapter.json",
+            "sha256": "53d845c4eb24177a53909b6a7b76981ea60f75e4f51b7854e363eddbd2e6d3a7"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "native/owned-c-binding/src/owned_aggregates.c",
+            "sha256": "ee011d965f81ec09e0aa5479e8bf281802e9d8270069a842713287894824d280"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1004,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "8d78c0b1d792504145174817cc9c46430cce8824ff7468ca7dcaa7687227cae0"
+          },
+          {
+            "bytes": 1132,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "847ab137fe9f0ff96abd36ca4b2d54cde48c16044e752138157aa10772e37e1b"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "88fa78ea13b40264b3f9543bdff7f5dbbadb0ec672d2955af5348e5245fbb0ba"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5409,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/source-notices.json",
+            "sha256": "b0fccfbac247c3c5e902f1fd8d18341bd19fd3b537bbac21e1ac83c28ec85c17"
+          },
+          {
+            "bytes": 4758,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/METADATA",
+            "sha256": "272dcd467943822f76c0d8e8d3edb255db945dbb8f770d29cd58c8d14e0b4e5d"
+          },
+          {
+            "bytes": 4622,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/RECORD",
+            "sha256": "c0c2991dc5a7b2cd8e981730735bbbe2abd422c6e363f11e64ac875be8df42da"
+          },
+          {
+            "bytes": 22,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/top_level.txt",
+            "sha256": "9a65d42034ace6c6d8d49722a8e4be5f09f11c42db0d72deec03b490c06eb863"
+          },
+          {
+            "bytes": 116,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/WHEEL",
+            "sha256": "c101ab6e8c2953610a782ca4487c7abc72675ad82049fb9069c42a0694a07743"
+          },
+          {
+            "bytes": 24926,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/__init__.py",
+            "sha256": "89146022e1dadcf3d6eefb405954b403a8479ae7dc8ce488fcdbf514aa887e4b"
+          },
+          {
+            "bytes": 21521,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/__init__.pyi",
+            "sha256": "a00228c3b10de2ca393d270fa8b2e77955e90eaba933baf30ad2936c6964edde"
+          },
+          {
+            "bytes": 7406,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_assets.py",
+            "sha256": "359e551ca828c811fd77980c8079d5c107de5522984734af13def8d88cce4d9b"
+          },
+          {
+            "bytes": 155706,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_native.py",
+            "sha256": "457173fbd8f1107c1d16efdab5cb58a22adedf10049e2b500c4bb0bf2d193af6"
+          },
+          {
+            "bytes": 14978,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_owned.py",
+            "sha256": "cf1212334a827c49bf7ddfd7dcf0c4ed8bc9232cacb264fbf9873f0002c7cfa4"
+          },
+          {
+            "bytes": 6411,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/binding-manifest.json",
+            "sha256": "94ba157b650dfad8c02c22ad72bfaad8c2a5d1957f866a6ba9ad5f1081881a90"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/artifacts.json",
+            "sha256": "dcdcbcdbc4c9384e90cd2a192b43cc9354848746fefb0727a107669d909b8ca1"
+          },
+          {
+            "bytes": 79241,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/binding-ir.json",
+            "sha256": "c293b68907c541399a1c3cfc458f3f692607d46921c81f0785927d8942c26db4"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/callbacks.c",
+            "sha256": "44d50f0559e720dffa0862eedd8c8bd77b42adc3e5056157812e0bcf2654d2ae"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/component.h",
+            "sha256": "13fedf3b047412c8080d0c947089b7c2c3a1670318dbdce0f89bb37163a2d9b1"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/generated.lean",
+            "sha256": "5db708c48a3e3edf0fd327b85282b91dec56ac34335a9ceb6f0a858e525f9c79"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/metadata.json",
+            "sha256": "a372e7829d7790f20d49fccee6c9f7f55c261812c512e9469d8d67e1178f70ef"
+          },
+          {
+            "bytes": 345221,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/model.json",
+            "sha256": "38b6e0550a926ab0219f32c422a780d7c18f01c7e61bd09e786e0cdbb900140c"
+          },
+          {
+            "bytes": 22520,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/native-component.json",
+            "sha256": "fa737b3b6b3b453d43ca14d3405c78c4b18f3b72e0a5c32e2f128209277cc8ba"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 43021,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/include/owned_aggregates.h",
+            "sha256": "71250a9b14f94952ce8cfb2f7df89dbe3e3d75098c51a50dce528b0d0da14594"
+          },
+          {
+            "bytes": 795,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/internal/python-abi.h",
+            "sha256": "d53560d01a22158cf63d54ecb120bb6c4b29ec4b6d431797e7df72d9829f4833"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 8770,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/native-c-adapter.json",
+            "sha256": "53d845c4eb24177a53909b6a7b76981ea60f75e4f51b7854e363eddbd2e6d3a7"
+          },
+          {
+            "bytes": 24646,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/package-receipt.json",
+            "sha256": "27231319f17e799a8e49c188e9031ed7df8d1ef75070eecf4f3d22a290fc6764"
+          },
+          {
+            "bytes": 4266,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/README.md",
+            "sha256": "06a06355a7d540d4eca622cee12e7e341f99a8901d503b36d0a5124b61386be0"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 159000,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "0713a93fa560a7d696103d8bafca64a183cbe2c5e6ce57f12fc36d7efe16bf74"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 241600,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libowned_aggregates.so",
+            "sha256": "f2a6f14ba635cb67c3a6dcd0902688208be2ab2014ecf5efce952b95d25e92c8"
+          },
+          {
+            "bytes": 0,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/py.typed",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 86,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 108912,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "847ab137fe9f0ff96abd36ca4b2d54cde48c16044e752138157aa10772e37e1b",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 86,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 110209,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "847ab137fe9f0ff96abd36ca4b2d54cde48c16044e752138157aa10772e37e1b",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "36746eb387e2ca40649a55b888e8afb01b60e136521a0c1d58957cd83f55db30",
+          "inventorySha256": "485b887719a152e374eecc0082860a2ade4dd97c266cc09218016097f55fe674"
+        },
+        "createdAt": "2026-12-23T16:27:48.698Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "da0d8dd39ce6dbad068e84e41619a4b196f6873a",
+          "tree": "a0dc2c72490da61c08e98e3c933b9ed9ae22ef24"
+        },
+        "targets": [
+          "pypi"
+        ]
+      }
+    },
+    "ordinary/callbacksubtypes": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "efa015c2b3d7f5f572ebfb92366cf822a88da8ca68e3dd1ed5d439e81eda1cc0"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "cedb9f2657ed860af5f516419ca6f1831b1079ecce088c989137d4f2a0025e16"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "2f389fece12a009a195f396dbd44e61f21522dd31b185fa563ae22446f426cda"
+        },
+        "targets": [
+          "pypi"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "callbacksubtypes@1.0.0",
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50156744,
+                "path": "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "32ce92543063b3fa903fc658a2bc3dfdb20d99e8ba8fcb5eb696a337a67740b8"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "callbacksubtypes",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "pypi",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "749e05e514ef2d39c04c3a884fb71b6e4718c3e26ae891362725b7854b89b679",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "2f389fece12a009a195f396dbd44e61f21522dd31b185fa563ae22446f426cda"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50156744,
+            "mode": 420,
+            "path": "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "32ce92543063b3fa903fc658a2bc3dfdb20d99e8ba8fcb5eb696a337a67740b8"
+          },
+          {
+            "bytes": 762,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "163465727abd24f8f16665de9149c4a232b19e2c3c624f7cd37c7f81a5bce671"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 52728,
+            "mode": 493,
+            "path": "native/c-binding/lib/libcallbacksubtypes.so",
+            "sha256": "da87da1e64f25b43fda4348f877b18e8dbb1281a6f163abedcc0c073aa2d3bcc"
+          },
+          {
+            "bytes": 1303,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "9b1f0d944d27ee33d7f7d4505e2dab5481e038ca85266d7d3eb9bb119bc8177c"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1533,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "d89ac7be5738cfc963d9df2d0bcdc4edcb74ca4e1ea54da3acd8254af562532a"
+          },
+          {
+            "bytes": 32368,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "00e7680be08feb1e7bf34d05403c6c731b54b32c6a81d68298f34dba7595e2b1"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "native/component/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "1c0cfee03f681bf04e6c25879be9680c8813cbc93474b8d9f29509b697f332b6"
+          },
+          {
+            "bytes": 77849,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "5230ddad7a93fbb598eee78b179d1ef6dbfbd652addf33ef45c126f6099b68d5"
+          },
+          {
+            "bytes": 15565,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "6f8cd0d20cf0fb7e87ec32519a9e58ef8ed0b52d1fd58a363b9c6b2b82ad687b"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 4624,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "35f2b00af72586f71fc6ec2f8f1bf79fda7f3496f2b89f5fcc7070998a3d1b68"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1027,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "debb66c01877aa340adea4a2a37d4b1829aad22dd1011387626b02c6545127ed"
+          },
+          {
+            "bytes": 1152,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "cedb9f2657ed860af5f516419ca6f1831b1079ecce088c989137d4f2a0025e16"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "41acdbaa6573ed5935e45c146257db47da538908f5f8a9e606132e1a571834eb"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 4624,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/source-notices.json",
+            "sha256": "35f2b00af72586f71fc6ec2f8f1bf79fda7f3496f2b89f5fcc7070998a3d1b68"
+          },
+          {
+            "bytes": 4002,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/METADATA",
+            "sha256": "857788a401f2085903605109e67c2a4cfddf69d6f0eb1bc0b0edd74386d72812"
+          },
+          {
+            "bytes": 3788,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/RECORD",
+            "sha256": "dd0d27c814ff6a1c63a21a55fce66f88c0edcb562b5b3088c3e6a6a39d41f480"
+          },
+          {
+            "bytes": 22,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/top_level.txt",
+            "sha256": "2c74eff329fecf9f264c5de742b87617da4d52508721b7cb9985cf1d5673bb74"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/WHEEL",
+            "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+          },
+          {
+            "bytes": 12246,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/__init__.py",
+            "sha256": "dd43a2f9aced103facd40e56b58b7acc5f99a9c43802f3a96e94334fdf32cc1c"
+          },
+          {
+            "bytes": 10428,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/__init__.pyi",
+            "sha256": "dcac761249621aaa82debc80ece4adf92575dbe31088d7f09fe678928a147ace"
+          },
+          {
+            "bytes": 3885,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/_assets.py",
+            "sha256": "ecc84b8756acf89d980e2dede66cd51ea6485af4dfe32dbd40e6a3feff4cb7d8"
+          },
+          {
+            "bytes": 46166,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/_native.py",
+            "sha256": "7e43364e8502f74ffdb73d152c2446724794a4835606e1f66aa790dfe2044923"
+          },
+          {
+            "bytes": 1706,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/binding-manifest.json",
+            "sha256": "9c6b61017a0cc09c99b136ed8e1a2395899dbd37a9efc5ba2df0798e81139978"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1533,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/artifacts.json",
+            "sha256": "d89ac7be5738cfc963d9df2d0bcdc4edcb74ca4e1ea54da3acd8254af562532a"
+          },
+          {
+            "bytes": 32368,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/binding-ir.json",
+            "sha256": "00e7680be08feb1e7bf34d05403c6c731b54b32c6a81d68298f34dba7595e2b1"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/metadata.json",
+            "sha256": "1c0cfee03f681bf04e6c25879be9680c8813cbc93474b8d9f29509b697f332b6"
+          },
+          {
+            "bytes": 77849,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/model.json",
+            "sha256": "5230ddad7a93fbb598eee78b179d1ef6dbfbd652addf33ef45c126f6099b68d5"
+          },
+          {
+            "bytes": 15565,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/native-component.json",
+            "sha256": "6f8cd0d20cf0fb7e87ec32519a9e58ef8ed0b52d1fd58a363b9c6b2b82ad687b"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 1303,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/native-c-adapter.json",
+            "sha256": "9b1f0d944d27ee33d7f7d4505e2dab5481e038ca85266d7d3eb9bb119bc8177c"
+          },
+          {
+            "bytes": 20069,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/package-receipt.json",
+            "sha256": "e8e3941311c1d422684323aa6c9fa5f39b8f9b2a25736486c8ab975aeebbf9b5"
+          },
+          {
+            "bytes": 3514,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/README.md",
+            "sha256": "276cb2b8fadebfe83b06fe2563ce5a3844b1cdf58924fef0a033af4f3a7eb4e4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 52728,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/native/linux-x64/libcallbacksubtypes.so",
+            "sha256": "da87da1e64f25b43fda4348f877b18e8dbb1281a6f163abedcc0c073aa2d3bcc"
+          },
+          {
+            "bytes": 114480,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/native/linux-x64/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 0,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/py.typed",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 66,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 54975,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "cedb9f2657ed860af5f516419ca6f1831b1079ecce088c989137d4f2a0025e16",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 66,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 54592,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "cedb9f2657ed860af5f516419ca6f1831b1079ecce088c989137d4f2a0025e16",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "7ef1bfc3bc1395d90db1f192fb16fab4a688d263612308d6d9d96b5ce97bad57",
+          "inventorySha256": "9b127e9375dd5de97914f7294a6cc4ed68188782b02fbfc76875efb1e93100aa"
+        },
+        "createdAt": "2026-12-23T16:25:55.315Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "f5450822682e2ffea1ec4a617eb39c9489751a19",
+          "tree": "27f202026224017f42992e04f9a0ed59c696ec61"
+        },
+        "targets": [
+          "pypi"
+        ]
+      }
+    },
+    "ordinary/intervals": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "42e85988a558191aa97e37aea12959028a17864cf0800fc674f8b3c6efb5a11d"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "2e68c6a945bd4cb562ff23e32ce9dec6662f0368a5789e56e91d80b841fb9ed8"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "63493e42ace6db1e25334788443605c21ce6092f6abcac8b54bafd9c7f5db0dd"
+        },
+        "targets": [
+          "pypi"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "intervals@1.0.0",
+          "name": "intervals",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50109972,
+                "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "251117d3d59da2a7910e6b313d0db5ddaee70229c8634abd1ab78fb8fd4b19fb"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "intervals",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "pypi",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "300c5d9c6358c1b4b30a1a6c0820d2eded4df3e9c756c5151fe62bc505cfd4e5",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "63493e42ace6db1e25334788443605c21ce6092f6abcac8b54bafd9c7f5db0dd"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50109972,
+            "mode": 420,
+            "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "251117d3d59da2a7910e6b313d0db5ddaee70229c8634abd1ab78fb8fd4b19fb"
+          },
+          {
+            "bytes": 762,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "5ec171aaa2292767f2caf695220f755463805a05afc0762bba82f814d3dc48b6"
+          },
+          {
+            "bytes": 559,
+            "mode": 420,
+            "path": "native/c-binding/binding-manifest.json",
+            "sha256": "2fa10faf80b718400e88a5868d131374e1ada3fb2e5db60a2457a831b7617758"
+          },
+          {
+            "bytes": 3243,
+            "mode": 420,
+            "path": "native/c-binding/include/intervals.h",
+            "sha256": "bda2b4b6a8af594d4c1e269c508905e10d7d4482ade8cd2c4750749a0a972ca7"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "native/c-binding/internal/intervals_runtime.h",
+            "sha256": "5f0a864a5a53f73659e16768ca619d4418f041fc7d4e5e9e44774f616e3b2623"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "native/c-binding/lib/libintervals.so",
+            "sha256": "fb4ef5d56e469537927004b42592e803a58c694b4e86f23aa8d7547d29096148"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "2b8586c0e2d1e50ff3fc4aaf0c0fdda7064864f6a9542b1241abd4f95e003405"
+          },
+          {
+            "bytes": 911,
+            "mode": 420,
+            "path": "native/c-binding/README.md",
+            "sha256": "95bfccd30d32145b529e3618699b9662bd207518af35b65c856c2bce3069b3b8"
+          },
+          {
+            "bytes": 5132,
+            "mode": 420,
+            "path": "native/c-binding/src/intervals.c",
+            "sha256": "33fd4237bf11350f960856ab435c111df0ae00fd2ec200d4be7589b2fd0961a7"
+          },
+          {
+            "bytes": 19603,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "56388aa273e042c1301118d296fbc536ef50eef5720b49ef90511e27607bf744"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1529,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "2b7bcab8da36fac12b4ab344759e12bcf6895e40c5f78f7bc5dad2d7fdb188f4"
+          },
+          {
+            "bytes": 15307,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "05c893e45c50f26080be1a7459f48c6c385d4b4a9d0f0377f7ca582c5900820b"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "native/component/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "7d74e274a40f56c8b94a846bcbe73d7847d8a7eed51cee011163cde9e46d4aa6"
+          },
+          {
+            "bytes": 36631,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "b78748d1d1b7c26f14d06df56c73d7122370fe7a4a7f632003588b71df6a0b93"
+          },
+          {
+            "bytes": 8911,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "6748c50d1ef534457a98334d567d618faf49f2801daae5b1c054d40d2e0b5b7f"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2625,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "81b980992d141d9f07d59c97d3538d38272f6a5568695211e3dc6b71d9a1e83a"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 992,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "d5eb5e32bb6c27455a708aa09733638edd377c3597c85b3fd0cf20cc00692f8f"
+          },
+          {
+            "bytes": 1124,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "2e68c6a945bd4cb562ff23e32ce9dec6662f0368a5789e56e91d80b841fb9ed8"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "af741398fa0304edec1f8f29cdd77ca4632568640c4f01ec99ca9fe7d4ddda5d"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2625,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/source-notices.json",
+            "sha256": "81b980992d141d9f07d59c97d3538d38272f6a5568695211e3dc6b71d9a1e83a"
+          },
+          {
+            "bytes": 4784,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/METADATA",
+            "sha256": "23a9bd90969a59c4b36b1a71df6ccc5abd58859722beef70e4b8d7f4dc341eee"
+          },
+          {
+            "bytes": 3172,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/RECORD",
+            "sha256": "789b555998c182c76d7944e8c4dde29fae48cb0064edcd3da36049d33838f768"
+          },
+          {
+            "bytes": 15,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/top_level.txt",
+            "sha256": "a0dc7aa190944e3a56db5c055cc0dcefe31d27860e37aa067712c521ea6410aa"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/WHEEL",
+            "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+          },
+          {
+            "bytes": 4187,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/__init__.py",
+            "sha256": "0bcee3a4ba2bda9d2527079182a412874e3763e0ae96590bb129dca21915f2fe"
+          },
+          {
+            "bytes": 3716,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/__init__.pyi",
+            "sha256": "535d9d3b891216616a990ed737b118276248c9c176451c04dc0cb1a2bb4a4923"
+          },
+          {
+            "bytes": 17305,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/_native.py",
+            "sha256": "1ebfcd7ebf592c9943ac9cc93143160d4925bc9cb273f953ca98d495d14688f3"
+          },
+          {
+            "bytes": 1049,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/binding-manifest.json",
+            "sha256": "83bf1c7c2b5f19295e3f02c75b7acad484204af4e211bc74f86e60ed6e03e6ab"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1529,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/artifacts.json",
+            "sha256": "2b7bcab8da36fac12b4ab344759e12bcf6895e40c5f78f7bc5dad2d7fdb188f4"
+          },
+          {
+            "bytes": 15307,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/binding-ir.json",
+            "sha256": "05c893e45c50f26080be1a7459f48c6c385d4b4a9d0f0377f7ca582c5900820b"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/metadata.json",
+            "sha256": "7d74e274a40f56c8b94a846bcbe73d7847d8a7eed51cee011163cde9e46d4aa6"
+          },
+          {
+            "bytes": 36631,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/model.json",
+            "sha256": "b78748d1d1b7c26f14d06df56c73d7122370fe7a4a7f632003588b71df6a0b93"
+          },
+          {
+            "bytes": 8911,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/native-component.json",
+            "sha256": "6748c50d1ef534457a98334d567d618faf49f2801daae5b1c054d40d2e0b5b7f"
+          },
+          {
+            "bytes": 3243,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/include/intervals.h",
+            "sha256": "bda2b4b6a8af594d4c1e269c508905e10d7d4482ade8cd2c4750749a0a972ca7"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/native-c-adapter.json",
+            "sha256": "2b8586c0e2d1e50ff3fc4aaf0c0fdda7064864f6a9542b1241abd4f95e003405"
+          },
+          {
+            "bytes": 13170,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/package-receipt.json",
+            "sha256": "4999d90215884417c2b6a3def600e6554a7b3dc10ce1a94b55917ca7203e55c2"
+          },
+          {
+            "bytes": 4348,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/README.md",
+            "sha256": "53ee47c9919acd05ee82a873c51371a06bf2eadacbb01a26666b8e23ef642311"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 36200,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/native/linux-x64/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 30632,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/native/linux-x64/libintervals.so",
+            "sha256": "fb4ef5d56e469537927004b42592e803a58c694b4e86f23aa8d7547d29096148"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 0,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/py.typed",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 65,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 185786,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "2e68c6a945bd4cb562ff23e32ce9dec6662f0368a5789e56e91d80b841fb9ed8",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 65,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 55540,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "2e68c6a945bd4cb562ff23e32ce9dec6662f0368a5789e56e91d80b841fb9ed8",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "9c855686fc2ff15b45207fa36a6eea0b7d52a7b7edf51feb3e9e88957683992c",
+          "inventorySha256": "5d81bf49df5d272bb816ecc126c06218c99d6aade6ad7d37b427ada537b85b00"
+        },
+        "createdAt": "2026-12-23T16:21:50.754Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "1fc9e698769af88f4c26ecd3fd75cc6340c2aa40",
+          "tree": "046ebbe50b2b0b0931cbeb1ec4ed634fd7bf38e3"
+        },
+        "targets": [
+          "pypi"
+        ]
+      }
+    },
+    "ordinary/transfer": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "645f8a512d4e66d01f3dca1a57557d44fd9d4ebf76a5d41bb0fb87026211fbc5"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "df28786b687242d9b712f4745dc3b5161f56001ae7ae38ceca32b53f3d360d96"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "cc85a3d80647386883e77276bfa96dfde1b5e2e58807bceaf83046ca66f80f91"
+        },
+        "targets": [
+          "pypi"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52789215,
+                "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "62f12b756f881fdea0a7d93f516cdbf372351cd1024458601bc7eb4ff2feadd0"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "transfer",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "pypi",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "2b446a18b5ad253d3d2910e3c5001e3646edb9e584f783680b5e67760aa925b7",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "cc85a3d80647386883e77276bfa96dfde1b5e2e58807bceaf83046ca66f80f91"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52789215,
+            "mode": 420,
+            "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "62f12b756f881fdea0a7d93f516cdbf372351cd1024458601bc7eb4ff2feadd0"
+          },
+          {
+            "bytes": 762,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "f9df83c7831fdf94f2240eb0f6a6d10220e77a524e5e5e9019b8d04e61335366"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "53d3af4932d1ca209c0af25c6a536f9152987ffd1cb64e94274014ef09e70bb2"
+          },
+          {
+            "bytes": 86491,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "cf982968ce2696f2770ddbc0f11fec7acb50fb0d18cac620de9014655d70bba5"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "730e0b8c8a2e66eafc405260ccd4f067e5eab510f0a16ec9ae128f684120a862"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "32f2c94c26e6d95a647f6ea9d15cffc98876bb23059b444978a173afbf781e7f"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "04261873d61f87cfc453884413af63a7258064764dc3f42065f2ef30b8d8c9b0"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "c4197947773d802931f3bfccc606066cf88d1cf7da96b2a60781d6278eb55457"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "e1b95f2948e93b116cfcd4236b1fc036dbf663e2b453e893ca791b900b8467d7"
+          },
+          {
+            "bytes": 411953,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "fe652490a5ba98aec09eacc93c6e08242c3547d48266aae9b6c39c97566b673c"
+          },
+          {
+            "bytes": 22859,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "a53cf1e4abb5f4812f327c94a5999373a76b86bedded886812ccb45ed33b6ab8"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5362,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "59cb422c755cf0316ac6632e6e918b0b52fc3c090fb08ffd0c6a531e0864e26a"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47824,
+            "mode": 420,
+            "path": "native/owned-c-binding/include/owned_aggregates.h",
+            "sha256": "4ba341fbec761beeb06a33f3be1aa10b134a000a02cd59a1828f6f2c9f89f27c"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/carriers.h",
+            "sha256": "32f2c94c26e6d95a647f6ea9d15cffc98876bb23059b444978a173afbf781e7f"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-values.h",
+            "sha256": "5950fb4a1c2b3a0ad1556de75087d7072eb823e263d4d55fb2a6f787d5a9153c"
+          },
+          {
+            "bytes": 886,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/python-abi.h",
+            "sha256": "54263f9657c5c32cb70c122902e683b953f29a47173835b682f56fc57ab12294"
+          },
+          {
+            "bytes": 301248,
+            "mode": 493,
+            "path": "native/owned-c-binding/lib/libowned_aggregates.so",
+            "sha256": "bc730f1b830eed58673d8031357b480906423c494d2cd71cfac47dff59cad27f"
+          },
+          {
+            "bytes": 8016,
+            "mode": 420,
+            "path": "native/owned-c-binding/native-c-adapter.json",
+            "sha256": "d6b8863c9cdf2d2eeaa34865bbcf26d433d6f8a1b11a5a240d69e8ccf4091d57"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "native/owned-c-binding/src/owned_aggregates.c",
+            "sha256": "0b50d24bb0393b64f46339dab331c1df889a2503f32ff03340a8f1087bfb382e"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1008,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "4fd94d372793bd378db47a80b5dd1eed3a601585f06934bb0f9518c06bcffba7"
+          },
+          {
+            "bytes": 1136,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "df28786b687242d9b712f4745dc3b5161f56001ae7ae38ceca32b53f3d360d96"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "48052d9aeb3fbddc69dc72e615ca985a0982add991444423311bbefadb921c50"
+          },
+          {
+            "bytes": 24832,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/__init__.py",
+            "sha256": "170522a3acba2f6b235d4385adf4c29d3bb5842914938bef571701746d3d2de4"
+          },
+          {
+            "bytes": 19659,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/__init__.pyi",
+            "sha256": "8c80b751df88b5a57b79eb3553e4c5e12fe495886451ad087684dccc42187af2"
+          },
+          {
+            "bytes": 6823,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_assets.py",
+            "sha256": "80332e647027b598280eef5368ad7e078b6907f5b4f94496a296ece2f769b88d"
+          },
+          {
+            "bytes": 168234,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_native.py",
+            "sha256": "04ed5e161cecce597369ffbcfaf1390b689dcf291ae159c33a34c00625e65288"
+          },
+          {
+            "bytes": 10896,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_owned.py",
+            "sha256": "ca7c65201dbb724c3f38e7906bd32df5ebfcd19874c3806ba15b549f52e35e22"
+          },
+          {
+            "bytes": 5378,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/binding-manifest.json",
+            "sha256": "a131713cd6970c93f30c49f76cceeb801beaf376a6f26dbb50907020e35bf29a"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/artifacts.json",
+            "sha256": "53d3af4932d1ca209c0af25c6a536f9152987ffd1cb64e94274014ef09e70bb2"
+          },
+          {
+            "bytes": 86491,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/binding-ir.json",
+            "sha256": "cf982968ce2696f2770ddbc0f11fec7acb50fb0d18cac620de9014655d70bba5"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/callbacks.c",
+            "sha256": "730e0b8c8a2e66eafc405260ccd4f067e5eab510f0a16ec9ae128f684120a862"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/component.h",
+            "sha256": "32f2c94c26e6d95a647f6ea9d15cffc98876bb23059b444978a173afbf781e7f"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/generated.lean",
+            "sha256": "04261873d61f87cfc453884413af63a7258064764dc3f42065f2ef30b8d8c9b0"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/metadata.json",
+            "sha256": "e1b95f2948e93b116cfcd4236b1fc036dbf663e2b453e893ca791b900b8467d7"
+          },
+          {
+            "bytes": 411953,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/model.json",
+            "sha256": "fe652490a5ba98aec09eacc93c6e08242c3547d48266aae9b6c39c97566b673c"
+          },
+          {
+            "bytes": 22859,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/native-component.json",
+            "sha256": "a53cf1e4abb5f4812f327c94a5999373a76b86bedded886812ccb45ed33b6ab8"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 47824,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/include/owned_aggregates.h",
+            "sha256": "4ba341fbec761beeb06a33f3be1aa10b134a000a02cd59a1828f6f2c9f89f27c"
+          },
+          {
+            "bytes": 886,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/internal/python-abi.h",
+            "sha256": "54263f9657c5c32cb70c122902e683b953f29a47173835b682f56fc57ab12294"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 8016,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/native-c-adapter.json",
+            "sha256": "d6b8863c9cdf2d2eeaa34865bbcf26d433d6f8a1b11a5a240d69e8ccf4091d57"
+          },
+          {
+            "bytes": 24724,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/package-receipt.json",
+            "sha256": "8e339634767b08892070e7f5d25d81be5d30b5d3096ab438e9012d65caf2392b"
+          },
+          {
+            "bytes": 3499,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/README.md",
+            "sha256": "9bc6ad3cbbbba35da532a9920beec179a234eb962707079568cbc9dc631b3a63"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 181408,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "c4197947773d802931f3bfccc606066cf88d1cf7da96b2a60781d6278eb55457"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 301248,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libowned_aggregates.so",
+            "sha256": "bc730f1b830eed58673d8031357b480906423c494d2cd71cfac47dff59cad27f"
+          },
+          {
+            "bytes": 0,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/py.typed",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5362,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/source-notices.json",
+            "sha256": "59cb422c755cf0316ac6632e6e918b0b52fc3c090fb08ffd0c6a531e0864e26a"
+          },
+          {
+            "bytes": 3993,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/METADATA",
+            "sha256": "c8b2d101b0c2c028e3147eafedbd9b5a6661cf5821c0c657736fd2f75ae2b884"
+          },
+          {
+            "bytes": 4640,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/RECORD",
+            "sha256": "c2f6257a38b9e160ed6d0002fc7a4e67817fddb1cf358a4c333ca0cdf852000d"
+          },
+          {
+            "bytes": 22,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/top_level.txt",
+            "sha256": "9a65d42034ace6c6d8d49722a8e4be5f09f11c42db0d72deec03b490c06eb863"
+          },
+          {
+            "bytes": 116,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/WHEEL",
+            "sha256": "7b40352d7a9780fdba3f3bcbc17384527ab04d8e1701adea5f32bff66f0a2de6"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 86,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 110181,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "df28786b687242d9b712f4745dc3b5161f56001ae7ae38ceca32b53f3d360d96",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 86,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 113026,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "df28786b687242d9b712f4745dc3b5161f56001ae7ae38ceca32b53f3d360d96",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "ade592647a4b5e7487953634cf8c37c1490d4b8b18de92178697f1969c2217ae",
+          "inventorySha256": "0989bd3c4d94aafe24c5abc71cade26888a11a8437df4e974bf6860b0c9ed58c"
+        },
+        "createdAt": "2026-12-23T16:31:31.326Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "2ed910ccaf4a4fe219e5c6528f0dfd7cd85e4cc0",
+          "tree": "cf5e66a461f5516a73f5a03e4ab21a6384198ca7"
+        },
+        "targets": [
+          "pypi"
+        ]
+      }
+    },
+    "reviewed/borrow": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "a29eff654de91b93eda21e9e1b039af47afc8712ccce4c903fbb1e605dc1b9ef"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "6520eeadeec5c447f2f6731278c65859ede3717ab7b16e97556163090eb59d2a"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "694c6f41ed7b8537ab36d49891f94ad20f889fcaf27e3bd11954dc828ed8952d"
+        },
+        "targets": [
+          "pypi"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52764100,
+                "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "1967a8ee77c1d28b9f7904d088eeaf697773e4e4d381ecd15385c1bd5f380d3b"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "borrow",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "pypi",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "9fe989561cda51f5a36ddfb39f1d27d31e44372c8d85d91848021a3fe0d560d0",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "694c6f41ed7b8537ab36d49891f94ad20f889fcaf27e3bd11954dc828ed8952d"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52764100,
+            "mode": 420,
+            "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "1967a8ee77c1d28b9f7904d088eeaf697773e4e4d381ecd15385c1bd5f380d3b"
+          },
+          {
+            "bytes": 762,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "d9d12ba52aef184bd533eb821545d22e3541cc79ed8f61c2508d567b4bf2f1d4"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "88d10def07b6728c47b25086648889d3b937688af577feceb628b5a60232a48b"
+          },
+          {
+            "bytes": 80177,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "b6025c338583fef91dd31e03af8bc85063f4a13437375335959199cf3c83b6a7"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "85e5be4085a3090e786f72cab0453dd393c1843c348ebca6f0a7e94aa7284090"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "3143e322632fd56f585b08bd53fa2f161eaa25fb928a4a23bded0f7bb2bf1ddc"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "6ad7c5dc620a3716e4fe22b03a90ebe0a86a73f23d828ee145e17e978784534c"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "f1e052b2d86672f84eb055afc18ae3d6a0064fe15188948c08b48fac90378407"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "ed64b80a956177e6f8bd726132ef02f8ca0d7f0ab17d7aef803f93d3e5040d25"
+          },
+          {
+            "bytes": 416122,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "dd7d1b50c1ebbfaad89830305357b99abc7b17aba4dd0c345732ef0de812570e"
+          },
+          {
+            "bytes": 92485,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "0ce34a802f102349f759886f5c33c7a1bb59a849098534acf7bf32ecabf31bc0"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1861,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "9b0c0bece6ccba07c239d4f8804586d126170a14f4f76ee7a97752bf537394fd"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43204,
+            "mode": 420,
+            "path": "native/owned-c-binding/include/owned_aggregates.h",
+            "sha256": "76b5304d64cf4eac0dd978ece75f0e632f31d204eedb2b6b1d008aa670add236"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/carriers.h",
+            "sha256": "3143e322632fd56f585b08bd53fa2f161eaa25fb928a4a23bded0f7bb2bf1ddc"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-values.h",
+            "sha256": "479ba4c8e8c6e941c3c243555b49b2fd9838c37f01ff3b456e0a2145ab05f13d"
+          },
+          {
+            "bytes": 795,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/python-abi.h",
+            "sha256": "d53560d01a22158cf63d54ecb120bb6c4b29ec4b6d431797e7df72d9829f4833"
+          },
+          {
+            "bytes": 241600,
+            "mode": 493,
+            "path": "native/owned-c-binding/lib/libowned_aggregates.so",
+            "sha256": "55f1e5fdbc803fdc15d879b191530287c79aed19879c77237c32c376e0b5a215"
+          },
+          {
+            "bytes": 8770,
+            "mode": 420,
+            "path": "native/owned-c-binding/native-c-adapter.json",
+            "sha256": "c6ab877cc3c8f24c0e9898d539eca1c0294250b334f5cb921856154391cdc40e"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "native/owned-c-binding/src/owned_aggregates.c",
+            "sha256": "12bae3a2e38386900fad6d6c9413602dc5d80f0cc1540d72e839eb50549b2748"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1101,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "e40f07d1e3509dea807137d497d9e4d190147114baeff2adb9065caddad2f72a"
+          },
+          {
+            "bytes": 1132,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "6520eeadeec5c447f2f6731278c65859ede3717ab7b16e97556163090eb59d2a"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "291c2a5a9f61ee98aaf0814fe56515453f47c3311df3655c9a4b1dd0512b92bf"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1861,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/licenses/source-notices.json",
+            "sha256": "9b0c0bece6ccba07c239d4f8804586d126170a14f4f76ee7a97752bf537394fd"
+          },
+          {
+            "bytes": 4758,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/METADATA",
+            "sha256": "272dcd467943822f76c0d8e8d3edb255db945dbb8f770d29cd58c8d14e0b4e5d"
+          },
+          {
+            "bytes": 4622,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/RECORD",
+            "sha256": "3c144cc9a1bb223606fdd180cb259ecf8939edfd10811c36b3fdd318c40f0ec2"
+          },
+          {
+            "bytes": 22,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/top_level.txt",
+            "sha256": "9a65d42034ace6c6d8d49722a8e4be5f09f11c42db0d72deec03b490c06eb863"
+          },
+          {
+            "bytes": 116,
+            "mode": 420,
+            "path": "packages/pypi/wheel/borrow-1.0.0.dist-info/WHEEL",
+            "sha256": "c101ab6e8c2953610a782ca4487c7abc72675ad82049fb9069c42a0694a07743"
+          },
+          {
+            "bytes": 25127,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/__init__.py",
+            "sha256": "ae62feaa5cca066093d9f4a59d1b27efc308a5feb5306f0d83da7bd5e09f0adf"
+          },
+          {
+            "bytes": 21708,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/__init__.pyi",
+            "sha256": "679887a42c68ca20035c7a03c9ccfef1abef6838f17dd8caa32d22b8759cd48f"
+          },
+          {
+            "bytes": 7406,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_assets.py",
+            "sha256": "76cc78a4abddf882c6d616401a261f43c149db03a91439281860e67e9c63ccba"
+          },
+          {
+            "bytes": 155713,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_native.py",
+            "sha256": "dd1363e5dad44dde7ee1be7bb944dbc4f2bb163925a058f4c96b2e38fca6b69f"
+          },
+          {
+            "bytes": 14978,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_owned.py",
+            "sha256": "cf1212334a827c49bf7ddfd7dcf0c4ed8bc9232cacb264fbf9873f0002c7cfa4"
+          },
+          {
+            "bytes": 6411,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/binding-manifest.json",
+            "sha256": "3deab475f3e4ff24fcb08f025b0a36f7855aaf33553a86484db0009ba08785a0"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/artifacts.json",
+            "sha256": "88d10def07b6728c47b25086648889d3b937688af577feceb628b5a60232a48b"
+          },
+          {
+            "bytes": 80177,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/binding-ir.json",
+            "sha256": "b6025c338583fef91dd31e03af8bc85063f4a13437375335959199cf3c83b6a7"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/callbacks.c",
+            "sha256": "85e5be4085a3090e786f72cab0453dd393c1843c348ebca6f0a7e94aa7284090"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/component.h",
+            "sha256": "3143e322632fd56f585b08bd53fa2f161eaa25fb928a4a23bded0f7bb2bf1ddc"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/generated.lean",
+            "sha256": "6ad7c5dc620a3716e4fe22b03a90ebe0a86a73f23d828ee145e17e978784534c"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/metadata.json",
+            "sha256": "ed64b80a956177e6f8bd726132ef02f8ca0d7f0ab17d7aef803f93d3e5040d25"
+          },
+          {
+            "bytes": 416122,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/model.json",
+            "sha256": "dd7d1b50c1ebbfaad89830305357b99abc7b17aba4dd0c345732ef0de812570e"
+          },
+          {
+            "bytes": 92485,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/native-component.json",
+            "sha256": "0ce34a802f102349f759886f5c33c7a1bb59a849098534acf7bf32ecabf31bc0"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 43204,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/include/owned_aggregates.h",
+            "sha256": "76b5304d64cf4eac0dd978ece75f0e632f31d204eedb2b6b1d008aa670add236"
+          },
+          {
+            "bytes": 795,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/internal/python-abi.h",
+            "sha256": "d53560d01a22158cf63d54ecb120bb6c4b29ec4b6d431797e7df72d9829f4833"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 8770,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/native-c-adapter.json",
+            "sha256": "c6ab877cc3c8f24c0e9898d539eca1c0294250b334f5cb921856154391cdc40e"
+          },
+          {
+            "bytes": 94611,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/package-receipt.json",
+            "sha256": "0256209dee6f5896939e55251485dd1a843ec73fedc04db8d94a064883ec8ce3"
+          },
+          {
+            "bytes": 4266,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/README.md",
+            "sha256": "06a06355a7d540d4eca622cee12e7e341f99a8901d503b36d0a5124b61386be0"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 159000,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "f1e052b2d86672f84eb055afc18ae3d6a0064fe15188948c08b48fac90378407"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 241600,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libowned_aggregates.so",
+            "sha256": "55f1e5fdbc803fdc15d879b191530287c79aed19879c77237c32c376e0b5a215"
+          },
+          {
+            "bytes": 0,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/py.typed",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 86,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 109605,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "6520eeadeec5c447f2f6731278c65859ede3717ab7b16e97556163090eb59d2a",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 86,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 113654,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "6520eeadeec5c447f2f6731278c65859ede3717ab7b16e97556163090eb59d2a",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "508bbfeeb50ecdaa695d8087be74a7741a93e6a739a12f81eec30276a2d4b509",
+          "inventorySha256": "0c7c885d42cd2f9bd5343a93ea68525aca8e84190fc6776e719773d09d888722"
+        },
+        "createdAt": "2026-12-23T16:39:03.612Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "c047d353e5b306b99a9b25a327c061bda772520d",
+          "tree": "ac475ebc5b714aafcb7721d4f9a7ef8fc388b6f5"
+        },
+        "targets": [
+          "pypi"
+        ]
+      }
+    },
+    "reviewed/callbacksubtypes": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "9d2849d9c0f45805a185becc43acce6217b1006f5c26798fc09dbcee3aff261e"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "81282fd7b44efa8b50853c19abc1bba76e754219e7b28302712fec8f8eba7c17"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "d3d4aad04d6b5aa008702bbb80ada79bb669548bb5f9a7b710f9a49e2c6d0e3a"
+        },
+        "targets": [
+          "pypi"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "callbacksubtypes@1.0.0",
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50161818,
+                "path": "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "c0078b3d682753565d029e54ad82be4bff44db41d921019dc568b02b0727327c"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "callbacksubtypes",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "pypi",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "183ae7307f5ad1e28e1f3bc10e3b6d2c47eb9f3e20d2831d5cdb43fa5a8debff",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "d3d4aad04d6b5aa008702bbb80ada79bb669548bb5f9a7b710f9a49e2c6d0e3a"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50161818,
+            "mode": 420,
+            "path": "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "c0078b3d682753565d029e54ad82be4bff44db41d921019dc568b02b0727327c"
+          },
+          {
+            "bytes": 762,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "be41b213d433e914122600fd518004ca791341b6f76f89e60493d2d312322561"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 52728,
+            "mode": 493,
+            "path": "native/c-binding/lib/libcallbacksubtypes.so",
+            "sha256": "da87da1e64f25b43fda4348f877b18e8dbb1281a6f163abedcc0c073aa2d3bcc"
+          },
+          {
+            "bytes": 1303,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "ac2d4c88292fecf6469ecfc9d39050ca4897cbc692b1a5c63fcf7c238f5feecf"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1534,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "f80fefd8bb036764f1c2d38e357bb757305abb443c4608ddcc79c1813630275e"
+          },
+          {
+            "bytes": 32686,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "7ed213357636b5716974249a7a6dca977a85254c4c74f635dd8514a03dc587d2"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "native/component/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "137216699c407c2c0d6768d31eda06e61616a56cd4fd3d9a639976900067a30e"
+          },
+          {
+            "bytes": 103532,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "5b12007b6d0520b43415802b5a9b4acffcb526f49d3f21ff906d97f561e2f264"
+          },
+          {
+            "bytes": 40906,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "12e1b983817ebe30bb97b8b3f6029c185545f832755017128c4681fb9f80307e"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2028,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "47c46b0eb125b4a50daca690772a3c568fcf4c57dbee54d480f890db9871ee90"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1124,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "700d315fc1748a6101bd6050a8f7136551964bc19dd9d1be12fb84840f9a129b"
+          },
+          {
+            "bytes": 1152,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "81282fd7b44efa8b50853c19abc1bba76e754219e7b28302712fec8f8eba7c17"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "3e85ec64b590bb151e1d0c7c40690e8c7e806c4fde67a3fc5f2831e10127a803"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2028,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/licenses/source-notices.json",
+            "sha256": "47c46b0eb125b4a50daca690772a3c568fcf4c57dbee54d480f890db9871ee90"
+          },
+          {
+            "bytes": 4002,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/METADATA",
+            "sha256": "857788a401f2085903605109e67c2a4cfddf69d6f0eb1bc0b0edd74386d72812"
+          },
+          {
+            "bytes": 3789,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/RECORD",
+            "sha256": "1bc94612f57c2c55522c89b6fb86d8ae2c451c9a3cce1ead12f2f94266170b7b"
+          },
+          {
+            "bytes": 22,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/top_level.txt",
+            "sha256": "2c74eff329fecf9f264c5de742b87617da4d52508721b7cb9985cf1d5673bb74"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/pypi/wheel/callbacksubtypes-1.0.0.dist-info/WHEEL",
+            "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+          },
+          {
+            "bytes": 12225,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/__init__.py",
+            "sha256": "dc5456a2b42b855e31c67796d4d343a85dce29e4fe4df67135e6e7b8dee13a30"
+          },
+          {
+            "bytes": 10416,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/__init__.pyi",
+            "sha256": "085399417f74d2b3aa175754e77677dc9f0c41447793a0e4e7d44549da5ed029"
+          },
+          {
+            "bytes": 3885,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/_assets.py",
+            "sha256": "fc06e9683f2efb3d0fbb4bc619004e75bd562858ca3c438e1955ab1261e0b792"
+          },
+          {
+            "bytes": 46166,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/_native.py",
+            "sha256": "7e43364e8502f74ffdb73d152c2446724794a4835606e1f66aa790dfe2044923"
+          },
+          {
+            "bytes": 1706,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/binding-manifest.json",
+            "sha256": "e47c83414f70a6fdf22594a266ccc026ef6d45428f52f49b6659895321042393"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1534,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/artifacts.json",
+            "sha256": "f80fefd8bb036764f1c2d38e357bb757305abb443c4608ddcc79c1813630275e"
+          },
+          {
+            "bytes": 32686,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/binding-ir.json",
+            "sha256": "7ed213357636b5716974249a7a6dca977a85254c4c74f635dd8514a03dc587d2"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/metadata.json",
+            "sha256": "137216699c407c2c0d6768d31eda06e61616a56cd4fd3d9a639976900067a30e"
+          },
+          {
+            "bytes": 103532,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/model.json",
+            "sha256": "5b12007b6d0520b43415802b5a9b4acffcb526f49d3f21ff906d97f561e2f264"
+          },
+          {
+            "bytes": 40906,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/component/native-component.json",
+            "sha256": "12e1b983817ebe30bb97b8b3f6029c185545f832755017128c4681fb9f80307e"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 1303,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/native-c-adapter.json",
+            "sha256": "ac2d4c88292fecf6469ecfc9d39050ca4897cbc692b1a5c63fcf7c238f5feecf"
+          },
+          {
+            "bytes": 45411,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/package-receipt.json",
+            "sha256": "d4042c88ed7185b88b652e59f1a06e404a7bf5e4889cc5decc58679cc3096dfa"
+          },
+          {
+            "bytes": 3514,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/README.md",
+            "sha256": "276cb2b8fadebfe83b06fe2563ce5a3844b1cdf58924fef0a033af4f3a7eb4e4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/lean_bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 52728,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/native/linux-x64/libcallbacksubtypes.so",
+            "sha256": "da87da1e64f25b43fda4348f877b18e8dbb1281a6f163abedcc0c073aa2d3bcc"
+          },
+          {
+            "bytes": 114480,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/native/linux-x64/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 0,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_callbacksubtypes/py.typed",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 66,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 55411,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "81282fd7b44efa8b50853c19abc1bba76e754219e7b28302712fec8f8eba7c17",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 66,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 53827,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "81282fd7b44efa8b50853c19abc1bba76e754219e7b28302712fec8f8eba7c17",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "a2c555e43dba7943928b3aa8f6b0041e23b844d21dbc696ce4a324228ca39dbc",
+          "inventorySha256": "9783533f0d60f13697696daa748885f2a0b53dca113f3d604516d16f94734134"
+        },
+        "createdAt": "2026-12-23T16:37:10.790Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "665495083d622a0028d88827cb1bf448276ae087",
+          "tree": "44984718aff784276968d2e20806bb2b1f48d189"
+        },
+        "targets": [
+          "pypi"
+        ]
+      }
+    },
+    "reviewed/intervals": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "fbaa849868ff4bd9b550cc0b2ce8c2819e60de6ad2ba15c583e77167f7f25e40"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "9a120f7d867c0de1d3ff3b6e8edb766c9007d3dfab5f9ff19e852bc1a84140b9"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "a5cf51d5baa8951e1878cbbf3d96ab3748b0b0b6851a1f3359c899b91414d50a"
+        },
+        "targets": [
+          "pypi"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "intervals@1.0.0",
+          "name": "intervals",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50113318,
+                "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "e9996022b22e874b15947c34d3bdae5b0ac165a63b89c01988902701eab722c6"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "intervals",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "pypi",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "a1726dde21f3ac44a64a5cf7ba917e0c31b84068d849cfb1b117810ad0fd97d5",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "a5cf51d5baa8951e1878cbbf3d96ab3748b0b0b6851a1f3359c899b91414d50a"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50113318,
+            "mode": 420,
+            "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "e9996022b22e874b15947c34d3bdae5b0ac165a63b89c01988902701eab722c6"
+          },
+          {
+            "bytes": 762,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "cc5105ed07f469a8c6b4c38e0ab659642f4e8854530074b65e598bf6b810846e"
+          },
+          {
+            "bytes": 559,
+            "mode": 420,
+            "path": "native/c-binding/binding-manifest.json",
+            "sha256": "75c9dc243d4800151adc34207d9c8fa7dd33bc0d1ee9f350977cbf3e4d7fd766"
+          },
+          {
+            "bytes": 3247,
+            "mode": 420,
+            "path": "native/c-binding/include/intervals.h",
+            "sha256": "6c0506f3889a75d20a61ac605ff8806eb2d55d0629530340cab0e3f288451c44"
+          },
+          {
+            "bytes": 763,
+            "mode": 420,
+            "path": "native/c-binding/internal/intervals_runtime.h",
+            "sha256": "900c43a4f694414886b0d92f80afb85b101ae1de6a8f36ff0fc5f1458e1f38a6"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "native/c-binding/lib/libintervals.so",
+            "sha256": "ad8950d229c235e91e0c3321723a69d273aaa630bcd83ef4bff261dc8dd0e528"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "8fe84c929fd0c8b4e3f1f3abd148d8935cfcb5b01cdeacbfe5e3e0d59217e3d8"
+          },
+          {
+            "bytes": 911,
+            "mode": 420,
+            "path": "native/c-binding/README.md",
+            "sha256": "cdc35924ef6cb0ecf202056af3167d18cdcf85611a1765e5f33faee897114008"
+          },
+          {
+            "bytes": 5144,
+            "mode": 420,
+            "path": "native/c-binding/src/intervals.c",
+            "sha256": "fdf78c3547a05945c64efd0507a3ea175cbccfa4dd500ce70712f87df2b944b0"
+          },
+          {
+            "bytes": 19635,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "207f12dcf0be48d44336ee1ef62856ad6a49f507ef466cdf5db389a745c97809"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1530,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "f0da75f3b94977851ebd13814df6c5d529866f2ec92316be935ec6c120407fe2"
+          },
+          {
+            "bytes": 15930,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "8135d85e353de554a3f41991148d2626c9edddaae6b3049cb7e27d76733c4f3f"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "native/component/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "27439d1ed0d35d10e831ef843930e6f275a3ac059f23e56aca43f0509c059e55"
+          },
+          {
+            "bytes": 45408,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "559a2455782ea10629f17f6cd5c5a67ce80a47858415fe59f2aa1ee810677e72"
+          },
+          {
+            "bytes": 17041,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "7d1529753264bbcfdc0a2ae19bb4398aed6511eee594685b14e42031f36940b9"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1859,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "19a7ad4c5e69fd0459586682df8818990df4850df22733a57048831f91ac313f"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1089,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "7d6e82c30c099b7624dc06f1b9e6eccf07d17985224865ad81177499f29e57f8"
+          },
+          {
+            "bytes": 1124,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "9a120f7d867c0de1d3ff3b6e8edb766c9007d3dfab5f9ff19e852bc1a84140b9"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "e1cdeb4efebdd4256901957fef9b00ecf44103683b05973c3995f5185e1619a4"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1859,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/licenses/source-notices.json",
+            "sha256": "19a7ad4c5e69fd0459586682df8818990df4850df22733a57048831f91ac313f"
+          },
+          {
+            "bytes": 4787,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/METADATA",
+            "sha256": "d1a966b399c74caa36d71c74296ba4b53d9941877aad47a75a47d5292705b6ed"
+          },
+          {
+            "bytes": 3173,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/RECORD",
+            "sha256": "40d1144e80adf5d14b77065ac8fbb14a76c26632a1e88a7793c237f672815f39"
+          },
+          {
+            "bytes": 15,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/top_level.txt",
+            "sha256": "a0dc7aa190944e3a56db5c055cc0dcefe31d27860e37aa067712c521ea6410aa"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/pypi/wheel/intervals-1.0.0.dist-info/WHEEL",
+            "sha256": "d391ca575dc1597f0e33751f6fe2ac710b8e64f41336cf49410762d2762c5f44"
+          },
+          {
+            "bytes": 4217,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/__init__.py",
+            "sha256": "fa83af53a69665c2a0ee0c6964b48b60a5472f2b78b55f0aefcdd8aebc1f4c99"
+          },
+          {
+            "bytes": 3737,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/__init__.pyi",
+            "sha256": "54809ee9702b2966fa3d8829772fdc3a3b68c2b35907294bf81bbc2eb48814ac"
+          },
+          {
+            "bytes": 17305,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/_native.py",
+            "sha256": "57913548ee7bfd192a15be135a0ba33c1d49db645bfa11313a28c987c1c6df9d"
+          },
+          {
+            "bytes": 1049,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/binding-manifest.json",
+            "sha256": "5635406878d85e3c2df65336c15cd3fe7a2eca9c06270e80b59734f0e4277e76"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1530,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/artifacts.json",
+            "sha256": "f0da75f3b94977851ebd13814df6c5d529866f2ec92316be935ec6c120407fe2"
+          },
+          {
+            "bytes": 15930,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/binding-ir.json",
+            "sha256": "8135d85e353de554a3f41991148d2626c9edddaae6b3049cb7e27d76733c4f3f"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/metadata.json",
+            "sha256": "27439d1ed0d35d10e831ef843930e6f275a3ac059f23e56aca43f0509c059e55"
+          },
+          {
+            "bytes": 45408,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/model.json",
+            "sha256": "559a2455782ea10629f17f6cd5c5a67ce80a47858415fe59f2aa1ee810677e72"
+          },
+          {
+            "bytes": 17041,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/component/native-component.json",
+            "sha256": "7d1529753264bbcfdc0a2ae19bb4398aed6511eee594685b14e42031f36940b9"
+          },
+          {
+            "bytes": 3247,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/include/intervals.h",
+            "sha256": "6c0506f3889a75d20a61ac605ff8806eb2d55d0629530340cab0e3f288451c44"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/native-c-adapter.json",
+            "sha256": "8fe84c929fd0c8b4e3f1f3abd148d8935cfcb5b01cdeacbfe5e3e0d59217e3d8"
+          },
+          {
+            "bytes": 21301,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/package-receipt.json",
+            "sha256": "4c92f6b917affb6d6bb10a55b79c83f0a313c23ca1190dffbc1125e0718f36b6"
+          },
+          {
+            "bytes": 4351,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/README.md",
+            "sha256": "29488ed1ed0532e97752f8203f6d0daaf1405464d1db97b65306dc8212e61e73"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/lean_bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 36200,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/native/linux-x64/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 30632,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/native/linux-x64/libintervals.so",
+            "sha256": "ad8950d229c235e91e0c3321723a69d273aaa630bcd83ef4bff261dc8dd0e528"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 0,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_intervals/py.typed",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 65,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 55448,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "9a120f7d867c0de1d3ff3b6e8edb766c9007d3dfab5f9ff19e852bc1a84140b9",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 65,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 53284,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "9a120f7d867c0de1d3ff3b6e8edb766c9007d3dfab5f9ff19e852bc1a84140b9",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "20893cd1e597c7cca95c0443981d81973b38254af0b414c8357ff43a6f553c87",
+          "inventorySha256": "ab015653ad3ff13985e61f5c5e5aaf0d2a8d1ef7a4379c0e9ad65a78566dcc9f"
+        },
+        "createdAt": "2026-12-23T16:35:18.518Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "dabe2ef6a8fe3fcdd83253b9c6df6588c342581e",
+          "tree": "4c411b8ac9bd5613341a824200fd611d10300867"
+        },
+        "targets": [
+          "pypi"
+        ]
+      }
+    },
+    "reviewed/transfer": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "1ee97fbe11e55216f97ecc6123d8cb70fee7cdb7741d52a166763a3d62bca6e7"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "e12df8025a1c9f0a4f445a20a8fec596a8b04d0af51eb18b10bfb4929924a10e"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "27de1966ab7fe17eb26b47bdb8d999c6f741221e33d662df18c67b4cd1d8573e"
+        },
+        "targets": [
+          "pypi"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52797709,
+                "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+                "sha256": "b435de1bc794b2ec28513b28640f75f2ffa8cfad88c3ca59d712b9d03a4fe284"
+              }
+            ],
+            "ecosystem": "pypi",
+            "name": "transfer",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "pypi",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "2ecfdb94af1e7fd95a40e8420f0c0111fa9c13631dca4976e9d877fadfb15605",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "27de1966ab7fe17eb26b47bdb8d999c6f741221e33d662df18c67b4cd1d8573e"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52797709,
+            "mode": 420,
+            "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "b435de1bc794b2ec28513b28640f75f2ffa8cfad88c3ca59d712b9d03a4fe284"
+          },
+          {
+            "bytes": 762,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "77622d90f5d9f1912631cdcc73b64eeb7f4bf18b8d76166a0653de3a6ec50b6f"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1669,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "eaa2483337ade3391056e8a55058ea5b854c899381040fff4cf748fe1bf60bbb"
+          },
+          {
+            "bytes": 87800,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "bf5b6b46eb93abed1ed6b6423be4c5af65b149254d2969c6af3e0cb143cc52fb"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "e2b40faad608e5191d6508496d20e80ddea1762608ee51a59a7954bbc740ffea"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "f84f4168885120b2832da6c7bcbbc7dbd2411b27e1df4aa6e746d8c8832c0a26"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "97f74b1d63624e247464848bd6e94cdffea19df84c56a132a07a2d115fb9f297"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "7b730c0330c4b5077c3f75ba03d4c5feb9f363395544bc59881c7ce4402355e7"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "6354b228f8727e5d47e11b92db7ddd47b1bea541d4cb2441e885f5c12de6a7bc"
+          },
+          {
+            "bytes": 491419,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "9b5b0d5ea083db40cd73a236daed193e3b04554abfdda45ea83e17b761a797b4"
+          },
+          {
+            "bytes": 101016,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "c38f164faf648142de97ca37657c90b4f879f5bbbbb686f185d4a3cf0ffcaa8f"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1863,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "996af43cd01fc2511b3e22fbfc367d01ff10a6d01dfaf17118b698ebb2c1ff8d"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47765,
+            "mode": 420,
+            "path": "native/owned-c-binding/include/owned_aggregates.h",
+            "sha256": "9a045be4c6aba76687e33a45b783ca90bf3469ea341c007fcdf4d3a1cbd2685a"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/carriers.h",
+            "sha256": "f84f4168885120b2832da6c7bcbbc7dbd2411b27e1df4aa6e746d8c8832c0a26"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-values.h",
+            "sha256": "c5617efa3aae1a3f3a3beeec6f43698e4613b424801ac445196e408d8e699148"
+          },
+          {
+            "bytes": 886,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/python-abi.h",
+            "sha256": "54263f9657c5c32cb70c122902e683b953f29a47173835b682f56fc57ab12294"
+          },
+          {
+            "bytes": 301248,
+            "mode": 493,
+            "path": "native/owned-c-binding/lib/libowned_aggregates.so",
+            "sha256": "63e0acdfaa9e1ea183da84558686df28398710e90abc9e87126b0fcb10d21a4b"
+          },
+          {
+            "bytes": 8016,
+            "mode": 420,
+            "path": "native/owned-c-binding/native-c-adapter.json",
+            "sha256": "564db80bea3a591a1d2389a4f05977a0798f7748315576345693dfb308908d0e"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "native/owned-c-binding/src/owned_aggregates.c",
+            "sha256": "100fe7e59410bf95a783de579dfdfbd70d368b95457845f2d659af39ddad0973"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1105,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "47fad1aa8e132571536b29576354bc88c83bb506eebfaf92c71386729777648e"
+          },
+          {
+            "bytes": 1136,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "e12df8025a1c9f0a4f445a20a8fec596a8b04d0af51eb18b10bfb4929924a10e"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "179983667f48c064f822f0f3e9cc5f31c82126d1e8cfd8dc81ae323c0e1d44e4"
+          },
+          {
+            "bytes": 24725,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/__init__.py",
+            "sha256": "a7ff95c61a3d427bafb67f9e8ad25568d011564b320902642037c4dd540e6a6a"
+          },
+          {
+            "bytes": 19666,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/__init__.pyi",
+            "sha256": "e6bfd29e69133a66faa64bbdc629b9d6a25842765721369ef102ef02e349a6b7"
+          },
+          {
+            "bytes": 6823,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_assets.py",
+            "sha256": "3747a991ecead8d3878122567525498dd916bf61c6a5e7a328a9a9776d5cebef"
+          },
+          {
+            "bytes": 168234,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_native.py",
+            "sha256": "04ed5e161cecce597369ffbcfaf1390b689dcf291ae159c33a34c00625e65288"
+          },
+          {
+            "bytes": 10896,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/_owned.py",
+            "sha256": "ca7c65201dbb724c3f38e7906bd32df5ebfcd19874c3806ba15b549f52e35e22"
+          },
+          {
+            "bytes": 5378,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/binding-manifest.json",
+            "sha256": "5ea8c1e35576b07fb860e730ca3e2aaf481212b63533e9a0a64dbf4e64391bd0"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1669,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/artifacts.json",
+            "sha256": "eaa2483337ade3391056e8a55058ea5b854c899381040fff4cf748fe1bf60bbb"
+          },
+          {
+            "bytes": 87800,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/binding-ir.json",
+            "sha256": "bf5b6b46eb93abed1ed6b6423be4c5af65b149254d2969c6af3e0cb143cc52fb"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/callbacks.c",
+            "sha256": "e2b40faad608e5191d6508496d20e80ddea1762608ee51a59a7954bbc740ffea"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/component.h",
+            "sha256": "f84f4168885120b2832da6c7bcbbc7dbd2411b27e1df4aa6e746d8c8832c0a26"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/generated.lean",
+            "sha256": "97f74b1d63624e247464848bd6e94cdffea19df84c56a132a07a2d115fb9f297"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/metadata.json",
+            "sha256": "6354b228f8727e5d47e11b92db7ddd47b1bea541d4cb2441e885f5c12de6a7bc"
+          },
+          {
+            "bytes": 491419,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/model.json",
+            "sha256": "9b5b0d5ea083db40cd73a236daed193e3b04554abfdda45ea83e17b761a797b4"
+          },
+          {
+            "bytes": 101016,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/component/native-component.json",
+            "sha256": "c38f164faf648142de97ca37657c90b4f879f5bbbbb686f185d4a3cf0ffcaa8f"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 47765,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/include/owned_aggregates.h",
+            "sha256": "9a045be4c6aba76687e33a45b783ca90bf3469ea341c007fcdf4d3a1cbd2685a"
+          },
+          {
+            "bytes": 886,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/internal/python-abi.h",
+            "sha256": "54263f9657c5c32cb70c122902e683b953f29a47173835b682f56fc57ab12294"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 8016,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/native-c-adapter.json",
+            "sha256": "564db80bea3a591a1d2389a4f05977a0798f7748315576345693dfb308908d0e"
+          },
+          {
+            "bytes": 102882,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/package-receipt.json",
+            "sha256": "959b13072fa2595ca57664ddff253b021422855328f8fcff0183c0cb9dd1a220"
+          },
+          {
+            "bytes": 3499,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/README.md",
+            "sha256": "9bc6ad3cbbbba35da532a9920beec179a234eb962707079568cbc9dc631b3a63"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/lean_bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 181408,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "7b730c0330c4b5077c3f75ba03d4c5feb9f363395544bc59881c7ce4402355e7"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 301248,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/native/linux-x64/libowned_aggregates.so",
+            "sha256": "63e0acdfaa9e1ea183da84558686df28398710e90abc9e87126b0fcb10d21a4b"
+          },
+          {
+            "bytes": 0,
+            "mode": 420,
+            "path": "packages/pypi/wheel/lean_owned_aggregates/py.typed",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1863,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/licenses/source-notices.json",
+            "sha256": "996af43cd01fc2511b3e22fbfc367d01ff10a6d01dfaf17118b698ebb2c1ff8d"
+          },
+          {
+            "bytes": 3993,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/METADATA",
+            "sha256": "c8b2d101b0c2c028e3147eafedbd9b5a6661cf5821c0c657736fd2f75ae2b884"
+          },
+          {
+            "bytes": 4642,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/RECORD",
+            "sha256": "2b1a9a05c29d67246bfbc54066851becda41949b72a61f75f6f93912effdc239"
+          },
+          {
+            "bytes": 22,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/top_level.txt",
+            "sha256": "9a65d42034ace6c6d8d49722a8e4be5f09f11c42db0d72deec03b490c06eb863"
+          },
+          {
+            "bytes": 116,
+            "mode": 420,
+            "path": "packages/pypi/wheel/transfer-1.0.0.dist-info/WHEEL",
+            "sha256": "7b40352d7a9780fdba3f3bcbc17384527ab04d8e1701adea5f32bff66f0a2de6"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 86,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 112254,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "e12df8025a1c9f0a4f445a20a8fec596a8b04d0af51eb18b10bfb4929924a10e",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 86,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 109473,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "e12df8025a1c9f0a4f445a20a8fec596a8b04d0af51eb18b10bfb4929924a10e",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "6c294c98ce92dd6f7822af39ca85b4f975baf4b6464a450342ef092a3895c064",
+          "inventorySha256": "bd3ac601a59d5012ecea75d913daaf9db3380cfc3bc46a6c222507eb06e8ec24"
+        },
+        "createdAt": "2026-12-23T16:42:51.100Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "a86e0bb57ebd292445a53aee01c112c5c6f96127",
+          "tree": "43d9106c3c10b8d6921a40ca7febfd710298c7e2"
+        },
+        "targets": [
+          "pypi"
+        ]
+      }
+    }
+  },
+  "origin": {
+    "archiveBytes": 549458480,
+    "artifact": 17684684117,
+    "bytes": 772907935,
+    "digest": "sha256:b56ab5ea12c168ff1835a67fa3f70d1ed01549acaec92ebf20751dc66cbca93c",
+    "entries": 956,
+    "job": "https://github.com/seanmorris/lean-bridge/actions/runs/51376521628/job/158738915357",
+    "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+    "run": "https://github.com/seanmorris/lean-bridge/actions/runs/51376521628",
+    "target": "pypi",
+    "workflow": "707572ff14172edbd1d42118f055a8f61a6ee9c7"
+  },
+  "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+  "target": "pypi"
+}

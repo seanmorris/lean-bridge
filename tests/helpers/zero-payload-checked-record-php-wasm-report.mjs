@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { phpWasmProducerPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { zeroPayloadPhpRoutes } from "./zero-payload-checked-record-php-fixture.mjs";
 import { execFileSync } from "node:child_process";
@@ -12,8 +13,7 @@ import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { compilerExportSelection } from "../../src/analyze/export-configuration.mjs";
 import { reviewedSourceSelection } from "../../src/analyze/reviewed-source.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
-import { copiedPhpPublicSource } from "../../src/backends/php/copied-values.mjs";
-import { compileCopiedPhpModel } from "../../src/backends/php/copied-model.mjs";
+import { phpWasmPublicApi } from "./structural-subtype-php-generators.mjs";
 import { bundledBrickMath } from "../../src/backends/php/brick-math.mjs";
 import { zeroPayloadCheckedRecordModule } from "./zero-payload-checked-record-fixture.mjs";
 import { zeroPayloadBrowserName } from "./zero-payload-checked-record-browser-fixture.mjs";
@@ -188,7 +188,7 @@ export const checkZeroPayloadPhpWasmReport = async (read, { route, producerCommi
 	assertPhpWasmRefinementPackage({ phpWasm: evidence
 		, packages: report.receipt.packages
 		, bindingIrSha256: model.bindingIrSha256, ...report.builds[0] }, fixture
-	, zeroPayloadBrowserName, text("build-0/ZeroPayloadCheckedRecords.lean"));
+	, zeroPayloadBrowserName, text("build-0/ZeroPayloadCheckedRecords.lean"), phpWasmProducerPins(original));
 	assert.deepEqual(component.sourceIdentity, model.sourceIdentity);
 	assert.equal(component.pointerBits, 32); assert.equal(runtime.pointerBits, 32);
 	assert.equal(component.bindingIrSha256, model.bindingIrSha256);
@@ -278,9 +278,7 @@ export const checkZeroPayloadPhpWasmReport = async (read, { route, producerCommi
 	const embedded = `node_modules/${fixture.settings.npm.name}/php/`;
 	for(const [path, source] of Object.entries(bundledBrickMath()))
 		assert.deepEqual(deployment[embedded + path], identity(source));
-	const generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, {
-		integerBits: 32, structuredCallables: true, lists: true, variants: true
-	}));
+	const generated = await phpWasmPublicApi(producerCommit, model.bindingIr);
 	assert.equal(unpacked.get("component").get("compiled/src/Api.php").toString(), generated);
 	assert.equal(unpacked.get("api").get("src/Api.php").toString(), generated);
 	assert.deepEqual(deployment[componentRoot + "src/Api.php"], identity(generated));

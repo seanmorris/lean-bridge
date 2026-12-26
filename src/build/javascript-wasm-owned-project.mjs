@@ -24,8 +24,9 @@ import { readVerifiedSourceNotices } from "../release/source-notices.mjs";
 import { resolveComponentRuntimeRoot } from "../release/component-runtime-root.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
+import { resolveBuildPolicy } from "./canonical-build.mjs";
 import { prepareLakeEntryIntent } from "./lake-entry-intent.mjs";
-import { verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
+import { verifyLakeSnapshotProject, verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
 
 const installedEngine = fileURLToPath(new URL("../../", import.meta.url));
 const absent = async path => {
@@ -63,10 +64,11 @@ export const usesOwnedJavaScript = async (projectRoot, signal) => {
 };
 
 /**
- * Compile with the pinned author SDK and publish one complete local handoff.
- * Explicit Nix/Docker requests cannot silently fall back to a host compiler.
+ * Compile in Docker or Nix, or with the pinned author SDK when the author asks for a
+ * host build, and publish one complete local handoff. Neither mode falls back to the other.
  *
- * @param options - Canonical source, SDK, package and output settings.
+ * @param options - Canonical source, SDK, package and output settings. `options.policy` is the
+ * request's build decision; without it the environment decides through the same policy.
  */
 export const buildOwnedJavaScriptProject = async options => {
 	const { projectRoot, outputRoot, engineRoot = installedEngine
@@ -83,7 +85,7 @@ export const buildOwnedJavaScriptProject = async options => {
 		throw new CanonicalBuildError("invalid-cache-directory", "Build cache directory must be a path or null");
 	if(cache.policy === "off" && cache.directory !== null && cache.directory !== undefined)
 		throw new CanonicalBuildError("invalid-cache-policy", "Build cache directory must be null when caching is off");
-	const isolated = environment.LEAN_BRIDGE_BUILD_BACKEND !== undefined && environment.LEAN_BRIDGE_BUILD_BACKEND !== "auto";
+	const isolated = (options.policy ?? resolveBuildPolicy({ environment, routes: ["owned-npm"] })).mode === "isolated";
 	if(!isolated && cache.directory !== null && cache.directory !== undefined)
 		throw new CanonicalBuildError("cache-directory-unsupported", "Owned JavaScript builds compile fresh and do not implement --cache-directory");
 	const record = await readExportConfiguration(project, { signal });
@@ -101,9 +103,15 @@ export const buildOwnedJavaScriptProject = async options => {
 	{
 		onProgress?.({ phase: "build", state: "info", message: `Compiling owned Lean exports with ${compiler.backend}` });
 		const componentRoot = join(staging, "javascript-wasm/component");
-		const built = await compiler.compile({ staging, componentRoot, configurationSha256: record.sha256 });
-		const packages = await buildOwnedJavaScriptNpmPackages({ componentRoot, runtimeRoot, outputRoot: join(staging, "packages/npm"), signal });
+		const packageOptions = { componentRoot, runtimeRoot, outputRoot: join(staging, "packages/npm"), signal };
+		const built = await compiler.compile({ staging, ...packageOptions, configurationSha256: record.sha256 });
+		const packages = isolated ? built.packages : await buildOwnedJavaScriptNpmPackages(packageOptions);
 		const report = await readVerifiedPackageSetReceipt({ receiptPath: join(packages.output, "package-set-receipt.json"), signal });
+		if(canonicalJson(report.receipt.component) !== canonicalJson(built.model.component)
+			|| report.receipt.source.treeSha256 !== built.receipt.sourceIdentity.sourceTreeSha256
+			|| report.receipt.profiles.length !== 1 || report.receipt.profiles[0].id !== profile
+			|| report.receipt.profiles[0].bindingIrSha256 !== built.model.bindingIrSha256)
+			throw new CanonicalBuildError("invalid-engine-output", "The npm package set does not identify the compiled component");
 		const manifest = { schemaVersion: 1, profile, backend: compiler.backend
 			, engineIdentitySha256: engineIdentity.identitySha256
 			, component: built.model.component
@@ -117,7 +125,10 @@ export const buildOwnedJavaScriptProject = async options => {
 			, ...(isolated ? { engineRequest: "javascript-wasm/engine-execution-request.json", engineReport: "javascript-wasm/engine-execution-report.json" } : {})
 			, packageSet: "packages/npm/package-set-receipt.json"
 			, packages: report.receipt.packages };
-		await verifyLakeSnapshotSourceTree({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });
+		// Whoever captured the tree rechecks all of it. With a caller's capture the checkout may be a
+		// clean one without dependency caches, so its root files are compared and the caller rechecks
+		// the tree it captured.
+		await (lakeSnapshot ? verifyLakeSnapshotProject : verifyLakeSnapshotSourceTree)({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });
 		if((await identifyBuildEngine(engineRoot)).identitySha256 !== engineIdentity.identitySha256)
 			throw new Error("Owned JavaScript build engine changed during compilation");
 		if((await readExportConfiguration(project, { signal })).sha256 !== record.sha256) throw new Error("Export configuration changed during owned JavaScript packaging");

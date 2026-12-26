@@ -42,7 +42,7 @@ For maximum edge weights up to 4095, the executable uses compressed sparse rows 
 - `benchmark.mjs` — deterministic end-to-end benchmark for the compiled API.
 - `../shared/proof-services.mjs` — shared syntax highlighting, browser-side receipt verification, and Lean checker links.
 - `generate-proof-audit.mjs` — creates the source-hash receipt after Lean accepts the proof module.
-- `runtime/` — installed `@lean-gallery/dijkstra` bundle, Wasm component, package record and proof receipt. The loader and runtime are shared with the other [package demos](../packages.md).
+- `runtime/` — installed `@lean-bridge/dijkstra` bundle, Wasm component, package record and proof receipt. The loader and runtime are shared with the other [package demos](../packages.md).
 
 The browser boundary uses compressed sparse row (CSR) arrays: `offsets` has one row boundary per vertex, while parallel `targets` and `weights` arrays describe the edges. Zero-weight edges and the full Uint32 weight range are supported. Small-weight searches and certificate checks traverse CSR directly; the large-weight heap route constructs an adjacency view. The direct certificate is proved sound for the generic graph model, and `dijkstraCsr_correct` connects both routes to the same `ShortestPath` specification.
 

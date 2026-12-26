@@ -74,7 +74,7 @@ test("managed JVM bootstrap uses the shared pinned Kotlin downloader", async () 
 	assert.ok(step);
 	const dependencies = source.split("      - name: Install dependencies for ordinary_jvm\n")[1]?.split("      - name: ")[0];
 	assert.ok(dependencies);
-	assert.ok(dependencies.includes("sudo apt-get install -y maven unzip\n"));
+	assert.ok(dependencies.includes("bash scripts/install-ci-apt.sh maven unzip\n"));
 	assert.ok(dependencies.includes("if: matrix.profile == 'jvm'\n"));
 	assert.ok(step.includes(
 		"bash scripts/download-pinned-release-asset.sh kotlin-compiler \"build/kotlin-compiler.zip\""

@@ -9,6 +9,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { compileCopiedPhpModel } from "../../src/backends/php/copied-model.mjs";
+import { phpCheckedSymbol } from "../../src/backends/php/copied-conversions.mjs";
+import { parameterNamesKey } from "../../src/binding-ir/public-parameters.mjs";
 import { buildPhpWasmCopiedComponent } from "../../src/build/php-wasm-copied-component.mjs";
 import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { buildPhpWasmCopiedPackages } from "../../src/release/php-wasm-copied-package.mjs";
@@ -81,7 +83,15 @@ export const subtypeEntryProbeSelection = (model, entries) => {
 	assert.equal(model.pointerBits, 32); assert.equal(model.exports.length, 13);
 	const projection = compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true });
 	const selected = structuredClone(entries);
-	for(const fn of projection.surface.functions) selected.push({ symbol: fn.name, kind: "public", label: fn.declaration.name });
+	// Zend dispatches refined inputs directly to the checked ABI. Unrefined
+	// controls and historical packages still enter through the plain symbol.
+	assert.equal(projection.surface.callbacks.size, 0);
+	for(const fn of projection.surface.functions)
+	{
+		const current = fn.declaration.source.extensions[parameterNamesKey];
+		const checked = current ? phpCheckedSymbol(projection, fn) : null;
+		selected.push({ symbol: checked ?? fn.name, kind: "public", label: fn.declaration.name });
+	}
 	for(const item of model.exports)
 	{
 		selected.push({ symbol: item.symbol, kind: "adapter", label: item.name });

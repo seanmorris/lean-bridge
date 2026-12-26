@@ -25,8 +25,9 @@ const diagnosticSupport = `      def graph_checked_status(status, diagnostic)
  * @param ir - Compiler-checked, concrete copied Binding IR.
  * @param options - Generated call features.
  * @param options.refinementDiagnostics - Report exact checked-refinement failures.
+ * @param options.trackPath - Record the field or index for checked Ruby inputs.
  */
-export const generateCopiedRubyGraphConversions = (ir, { refinementDiagnostics = false } = {}) => {
+export const generateCopiedRubyGraphConversions = (ir, { refinementDiagnostics = false, trackPath = false } = {}) => {
 	if(typeof refinementDiagnostics !== "boolean") throw new TypeError("Ruby graph refinement diagnostics must be explicit");
 	const model = compileCopiedRubyGraphLayout(ir), nodes = new Map(model.types.map(node => [node.id, node]));
 	const publicName = name => `::${model.namespace}::${name}`;
@@ -49,9 +50,11 @@ export const generateCopiedRubyGraphConversions = (ir, { refinementDiagnostics =
 	for(const node of nodes.values())
 	{
 		const input = [], output = [], i = node.index;
-		const childInput = (field, expression, offset) => {
+		const childInput = (field, expression, offset, part = field.sourceName) => {
 			const child = nodes.get(field.type), pointer = field.storage === "pointer";
-			return [`child = graph_input${child.index}(${expression}, scope, depth + 1, ${pointer})`
+			return [...trackPath ? [`scope.path&.push(${JSON.stringify(part)})`] : []
+				, `child = graph_input${child.index}(${expression}, scope, depth + 1, ${pointer})`
+				, ...trackPath ? ["scope.path&.pop"] : []
 				, `${pointer ? `out[${offset}, 8] = [child.to_i].pack("Q<")` : write(child, "out", offset, "child")} unless scope.check_only`];
 		};
 		const childOutput = (field, offset) => {
@@ -115,7 +118,9 @@ export const generateCopiedRubyGraphConversions = (ir, { refinementDiagnostics =
 			const child = nodes.get(node.element);
 			input.push("snapshot = graph_array(value, scope)", "length = ARRAY_LENGTH.bind_call(snapshot)", `scope.charge(:native, length, ${child.size})`
 				, `out = scope.allocate(${node.size})`, `data = scope.allocate(length * ${child.size})`, "length.times do |index|"
+				, ...trackPath ? ["  scope.path&.push(index)"] : []
 				, `  child = graph_input${child.index}(ARRAY_GET.bind_call(snapshot, index), scope, depth + 1, false)`
+				, ...trackPath ? ["  scope.path&.pop"] : []
 				, `  ${write(child, "data", `index * ${child.size}`, "child")} unless scope.check_only`, "end"
 				, 'out[16, 16] = [length == 0 ? 0 : data.to_i, length].pack("Q<Q<") unless scope.check_only', "out");
 			output.push('pointer, length = value[16, 16].unpack("Q<Q<")', `scope.charge(:native, length, ${child.size})`
@@ -147,7 +152,7 @@ export const generateCopiedRubyGraphConversions = (ir, { refinementDiagnostics =
 				input.push(`${index ? "elsif" : "if"} graph_exact?(value, ${publicName(wrapper)})`
 					, "  payload = ARRAY_GET.bind_call(DATA_FIELDS.bind_call(value), 0)", `  out = scope.allocate(${node.size})`
 					, `  out[16, 1] = [${flag}].pack("C") unless scope.check_only`
-					, ...childInput(field, "payload", field.offset).map(line => `  ${line}`), "  out");
+					, ...childInput(field, "payload", field.offset, "value").map(line => `  ${line}`), "  out");
 				output.push(`${index ? "elsif" : "if"} value[16, 1].unpack1("C") == ${flag}`, "  scope.charge(:storage, 128)", "  graph_checkpoint"
 					, `  ${publicName(wrapper)}.new(${childOutput(field, field.offset)})`);
 			});
@@ -160,7 +165,7 @@ export const generateCopiedRubyGraphConversions = (ir, { refinementDiagnostics =
 				: [`raise TypeError, "Expected exact ${node.publicType}" unless graph_exact?(value, ${publicName(node.publicType)})`
 					, ...node.fields.map((field, j) => `field${j} = FIELD.bind_call(value, :@${field.publicName})`)]
 			, `out = scope.allocate(${node.size})`
-			, ...node.fields.flatMap((field, j) => childInput(field, tuple ? `ARRAY_GET.bind_call(snapshot, ${j})` : `field${j}`, field.offset)), "out");
+			, ...node.fields.flatMap((field, j) => childInput(field, tuple ? `ARRAY_GET.bind_call(snapshot, ${j})` : `field${j}`, field.offset, tuple ? j : field.sourceName)), "out");
 			output.push(`scope.charge(:storage, ${128 + node.fields.length * 16})`, "graph_checkpoint"
 				, tuple ? `[${node.fields.map(field => childOutput(field, field.offset)).join(", ")}]`
 					: `${publicName(node.publicType)}.new(${node.fields.map(field => `${field.publicName}: ${childOutput(field, field.offset)}`).join(", ")})`);

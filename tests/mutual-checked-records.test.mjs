@@ -123,21 +123,23 @@ test("recursive Wasm diagnostics stay off the success path and name the rejected
 		exports, nominalRefinements: nominalRefinementEntries(ir.types)
 	});
 	assert.match(source, /enum \{ CRD_MESSAGE_LIMIT = 16384, CRD_KIND = UINT32_MAX \}/u);
-	assert.match(source, /return crd_reject\(" must be bigint below 3", sizeof/u);
-	assert.match(source
-		, /return crd_reject\(" was rejected by MutualCheckedRecords\.plusOne", sizeof/u);
-	assert.match(source
-		, /return crd_reject\(" was rejected by MutualCheckedRecords\.mkEnvelope", sizeof/u);
+	for(const suffix of [
+		'",null,"validation.fin",{"bound":"3"}]'
+		, '","MutualCheckedRecords.plusOne","validation.rejected",{}]'
+		, '","MutualCheckedRecords.mkEnvelope","validation.rejected",{}]'
+	]) assert.ok(source.includes(`return crd_reject(${JSON.stringify(suffix)}, sizeof`));
 	assert.match(source, /crd_text\("\.next"/u);
 	assert.match(source, /crd_text\("\.value"/u);
 	assert.match(source, /crd_text\("\.packet"/u);
+	assert.match(source, /crd_text\("\.packet", sizeof\("\.packet"\) - 1\)\) return crd_overflow\(\);/u);
+	assert.match(source, /crd_reset\(\); crd_kind = CRD_KIND; crd_argument = 0;/u);
 	const first = exports.find(item => item.sourceDeclaration.endsWith(".first"));
 	const body = source.slice(source.indexOf(`LEAN_EXPORT uint32_t ${first.symbol}(`));
 	const refinement = body.indexOf(`${first.symbol}_refinement_0(a0)`);
 	const diagnostic = body.indexOf("crd_reset();", refinement);
 	assert.ok(refinement >= 0 && diagnostic > refinement);
 	assert.ok(body.indexOf(`${first.symbol}_lean(a0)`) > diagnostic);
-	assert.match(body, /crd_text\("first\.arg0", sizeof\("first\.arg0"\) - 1\)/u);
+	assert.ok(body.includes(`crd_text(${JSON.stringify('["first.arg0","')}, sizeof`));
 	assert.match(body, /if \(status == 5\) return crd_frame_failure\(frame\)/u);
 });
 

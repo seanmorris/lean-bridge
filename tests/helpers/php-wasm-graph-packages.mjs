@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { namedPhpGraphConsumer } from "./named-php-graph-consumer.mjs";
 import { mkdir, readFile, readdir, realpath, rename, rm, statfs, symlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -306,12 +307,15 @@ export const checkPhpWasmGraphPackages = async (directory, diagnostic = () => {}
 	diagnostic("Checking the constructor guard against the actual wasm32 headers");
 	const allocationGuard = await checkAllocationGuard(directory, runtime.root, emsdkRoot);
 	const environment = { ...process.env
-		, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot
+		, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host"
+		, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix
+		, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot
 		, LEAN_BRIDGE_PHP_SOURCE: resolve(process.env.LEAN_BRIDGE_PHP_SOURCE ?? "build/php-wasm-sdk/php8.4-src")
 		, LEAN_BRIDGE_PHP_COPIED_RUNTIME: runtime.root };
 	delete environment.LEAN_BRIDGE_PHP_INPUTS;
 	const original = (await nativeRecursiveSource()).replace("value == 18446744073709551615", "value == 4294967295").replace("value == -9223372036854775808", "value == -2147483648");
-	const fixture = await readFile("tests/fixtures/structured-types/recursive-php-wasm-installed.php", "utf8"), observations = [];
+	const fixture = namedPhpGraphConsumer(await readFile("tests/fixtures/structured-types/recursive-php-wasm-installed.php", "utf8"));
+	const observations = [];
 	for(const reviewed of [false, true])
 	{
 		const root = join(directory, reviewed ? "reviewed" : "ordinary"), author = join(root, "author"), projectRoot = join(author, "project"), outputRoot = join(author, "release");

@@ -8,6 +8,9 @@ import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { generateCopiedRubyGraphValues } from "./copied-graph-values.mjs";
 import { generateCopiedRubyGraphConversions } from "./copied-graph-conversions.mjs";
 import { copiedRubyAssets, copiedRubyRuntime } from "./copied-assets.mjs";
+import { compileCopiedRubyGraphLayout } from "./copied-graph-layout.mjs";
+import { rubyGraphChecks } from "./checked.mjs";
+import { rubyGraphHelp, rubyGraphSignatures, rubyParameters } from "./editor.mjs";
 
 /**
  * Check public declarations and dependency names before compiling a gem.
@@ -39,7 +42,34 @@ void ${prefix}_ruby_graph_clear(void *value) {
 `;
 };
 
-const publicSource = model => {
+const checkedProjection = model => {
+	const layout = compileCopiedRubyGraphLayout(model.ir);
+	const nodes = new Map(layout.types.map(n => [n.id, n]));
+	const factories = new Set();
+	const functions = model.functions.map((fn, index) => {
+		const root = model.layout.roots.find(r => r.bindingId === fn.bindingId);
+		const slots = rubyParameters(fn.declaration);
+		let inputClass;
+		if(slots?.length)
+		{
+			inputClass = fn.publicName.split("_").map(s => s.charAt(0).toUpperCase() + s.slice(1)).join("") + "Input";
+			if(factories.has(inputClass)) throw new TypeError("Duplicate Ruby graph input class: " + inputClass);
+			factories.add(inputClass);
+		}
+		return { ...fn, index, slots, inputClass, trackPath: true
+			, validate: inputClass && fn.declaration.source.extensions["lean-lang.org/refinements"]?.parameters?.some(Boolean)
+			, parameters: root.parameters.map(id => ({ node: nodes.get(id) }))
+			, result: { node: nodes.get(root.result) } };
+	});
+	if(factories.size && (model.componentName === "Checked" || model.exports.includes("Checked")))
+		throw new TypeError("Ruby checked namespace collides with Checked");
+	const checks = { current: functions.some(fn => fn.slots || fn.declaration.source.extensions["lean-lang.org/source-position"])
+		, enabled: factories.size > 0, copied: true
+		, locations: functions.some(fn => fn.validate) };
+	return { ...model, functions, checks, callbacks: new Map() };
+};
+
+const publicSource = (model, projection, checked) => {
 	const names = new Map(model.ir.types.map(type => [type.id, type.name]));
 	const type = ref => ref.kind === "primitive" ? ref.name : ref.kind === "named" ? names.get(ref.id)
 		: `${ref.constructor}<${ref.arguments.map(type).join(", ")}>`;
@@ -53,19 +83,22 @@ module LeanBridge
         @status = status
       end
     end
-    module_function
-${model.functions.map((fn, index) => `${fn.parameters.map((name, i) => `    # ${name}: ${type(fn.declaration.parameters[i].type)}`).join("\n")}
+${checked.source}    module_function
+${model.functions.map((fn, index) => {
+		const call = projection.functions[index], args = call.slots ?? fn.parameters;
+		return `${rubyGraphHelp(model.ir, call)}${args.map((name, i) => `    # ${name}: ${type(fn.declaration.parameters[i].type)}`).join("\n")}
     # Returns: ${type(fn.declaration.result.type)}
-    def ${fn.publicName}(${fn.parameters.join(", ")})
-      Native.call${index}(${fn.parameters.join(", ")})
-    end`).join("\n")}
+    def ${fn.publicName}(${args.join(", ")})
+      Native.call${index}(${args.join(", ")})
+    end`;
+}).join("\n")}
   end
 end
 require_relative "${model.prefix}/native"
 `;
 };
 
-const nativeSource = (model, evidence, refinementDiagnostics) => `${generateCopiedRubyGraphConversions(model.ir, { refinementDiagnostics }).source}
+const nativeSource = (model, evidence, refinementDiagnostics, checked) => `${generateCopiedRubyGraphConversions(model.ir, { refinementDiagnostics, trackPath: !!checked.source }).source}
 require "digest"
 require "digest/sha2"
 raise LoadError, "Lean graphs require Ruby 1:1 threads; unset RUBY_MN_THREADS" unless ENV.fetch("RUBY_MN_THREADS", "0").to_i.zero?
@@ -78,6 +111,7 @@ ${copiedRubyAssets(model, evidence)}
       READY = ::Fiddle::Function.new(LIBRARY["${model.prefix}_graph_ready"], [], ::Fiddle::TYPE_INT, need_gvl: true)
       RETIRE = ::Fiddle::Function.new(LIBRARY["${model.prefix}_graph_retire"], [], ::Fiddle::TYPE_VOID, need_gvl: true)
       LIFECYCLE = [INITIALIZE, READY, RETIRE].freeze
+${checked.native}\
 ${refinementDiagnostics ? `      DIAGNOSTIC = ::Fiddle::Function.new(LIBRARY["${model.prefix}_graph_error"], [], ::Fiddle::TYPE_VOIDP, need_gvl: true)
 ` : ""}${model.functions.map((fn, index) => `      CALL${index} = ::Fiddle::Function.new(LIBRARY["${fn.name}_graph"], [${Array(fn.parameters.length + 1).fill("::Fiddle::TYPE_VOIDP").join(", ")}], ::Fiddle::TYPE_INT, need_gvl: true)
       def call${index}(${fn.parameters.join(", ")})
@@ -102,6 +136,8 @@ end
 export const generateCopiedRubyGraphPackage = (ir, evidence = null, { refinementDiagnostics = false } = {}) => {
 	if(typeof refinementDiagnostics !== "boolean") throw new TypeError("Ruby graph refinement diagnostics must be explicit");
 	const model = compileCopiedRubyGraphPackageModel(ir), entry = `lib/${model.requirePath}.rb`;
+	const projection = checkedProjection(model), checked = rubyGraphChecks(projection);
+	const rbs = rubyGraphSignatures(projection);
 	// Escaped reserved members keep their exact Lean field identity in the manifest.
 	const memberNames = model.types.flatMap(node => [
 		...(node.fields ?? []).map(field => [node.publicType, field])
@@ -110,8 +146,8 @@ export const generateCopiedRubyGraphPackage = (ir, evidence = null, { refinement
 		.map(([type, field]) => ({ type, field: field.leanName, ruby: field.publicName }));
 	const internal = `lib/${model.requirePath}/native.rb`, shared = "lib/lean_bridge/native_copied_runtime_v1.rb";
 	const files = {
-		[entry]: publicSource(model)
-		, [internal]: nativeSource(model, evidence, refinementDiagnostics)
+		[entry]: publicSource(model, projection, checked)
+		, [internal]: nativeSource(model, evidence, refinementDiagnostics, checked)
 		, [shared]: copiedRubyRuntime
 		, "README.md": `# ${model.namespace}
 
@@ -129,6 +165,8 @@ Lean fields named like reserved Ruby members gain one trailing underscore: ${mem
 ` : ""}
 ${model.functions.map(fn => `- ${model.namespace}.${fn.publicName}: ${fn.bindingId}`).join("\n")}
 ` };
+	if(rbs) files[`sig/${model.requirePath}.rbs`] = rbs;
+	if(checked.source) files["README.md"] += "\nUse Checked input classes to validate and save a copy. try_create reports the path to an invalid value. Call the saved input to run Lean on that copy.\n";
 	files["binding-manifest.json"] = `${JSON.stringify({ schemaVersion: 1
 		, generator: "ruby-copied-graph-v1"
 		, target: "ruby"
@@ -138,7 +176,7 @@ ${model.functions.map(fn => `- ${model.namespace}.${fn.publicName}: ${fn.binding
 		, publicFiles: [entry]
 		, internalFiles: [internal, shared]
 		, packageFiles: []
-		, exports: ["LeanBridgeError", ...model.exports, ...model.functions.map(fn => fn.publicName)]
+		, exports: ["LeanBridgeError", ...checked.source ? ["Checked"] : [], ...model.exports, ...model.functions.map(fn => fn.publicName)]
 		, aliases: model.aliases
 		, ...memberNames.length ? { memberNames } : {}
 		, copiedGraph: { schemaVersion: 1, layoutSha256: model.layoutSha256 }

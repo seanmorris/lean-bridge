@@ -113,7 +113,7 @@ ${anchored ? `    if (!${symbols.alive}(anchor_key) || anchor_key == key) return
     ov_input_transfers transfer = { .owners = moves.owners, .count = ${fn.transfers.length}, .consume = ${p}_moves_consume, .context = &moves };
     if (!status) status = ${fn.symbol}(&${context}, ${arguments_.join(", ")});
     status = ${p}_moves_finish(&moves, status);` : `    int status = ${fn.symbol}(&${context}, ${arguments_.join(", ")});`}
-    if (!status) ${p}_slot(key)->published = 1;
+    if (!status && !owner->validate_only) ${p}_slot(key)->published = 1;
     return status;
   }`;
 };

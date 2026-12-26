@@ -13,6 +13,13 @@ structure Request where
   graph : Graph
   initial : Array Edge
 
+-- A caller supplies the original graph and a witness, never a search trace.
+structure Proposal where
+  graph : Graph
+  pairs : Array Edge
+  left : Array UInt32
+  right : Array UInt32
+
 structure Answer where
   pairs : Array Edge
   left : Array UInt32
@@ -72,10 +79,19 @@ def rounds (es initial : List Edge) : List Edge × Array (Array Edge) := Id.run 
     trace := steps
   return (m,trace)
 
-def certified (es : List Edge) (a : Answer) : Bool :=
-  valid es a.pairs.toList &&
-    es.all (fun e => a.left.contains e.left || a.right.contains e.right) &&
-    decide (a.pairs.size = a.left.size + a.right.size)
+def covers (p : Proposal) : Bool :=
+  p.graph.edges.all (fun e => p.left.contains e.left || p.right.contains e.right)
+
+-- The same check guards both external answers and our own solver.
+def check (p : Proposal) : Except String (Array Edge) :=
+  if !valid p.graph.edges p.pairs.toList then
+    if p.pairs.any (fun e => !p.graph.edges.contains e) then
+      .error "A proposed pair is not an edge of this graph."
+    else .error "Two pairs use the same endpoint."
+  else if !covers p then .error "The cover misses an edge."
+  else if p.pairs.size != p.left.size + p.right.size then
+    .error "The pair count and the cover size differ."
+  else .ok p.pairs
 
 def solve (r : Request) : Except String Answer :=
   let es := r.graph.edges
@@ -84,6 +100,8 @@ def solve (r : Request) : Except String Answer :=
   let seen := (bfs es m).flatten
   let cover := r.graph.vertices.filter fun x => !seen.contains x
   let a : Answer := ⟨m.toArray, cover.toArray, (nbr es seen).toArray, steps⟩
-  if certified es a then .ok a else .error "No matching certificate"
+  match check ⟨r.graph, a.pairs, a.left, a.right⟩ with
+  | .ok _ => .ok a
+  | .error reason => .error reason
 
 end Matching

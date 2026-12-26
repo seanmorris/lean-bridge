@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "modules": ["Discount"],
+  "exports": [
+    "Discount.allocateDiscount",
+    "Discount.validateAllocation",
+    "Discount.calculateRefund",
+    "Discount.prepare",
+    "Discount.refundPrepared"
+  ],
+  "targets": {
+    "npm": { "name": "@lean-bridge/discount", "version": "1.0.0" },
+    "php-native": { "name": "lean-bridge/discount", "version": "1.0.0" },
+    "pypi": { "name": "lean-bridge-discount", "version": "1.0.0" }
+  },
+  "resources": ["Discount.Checkout"],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

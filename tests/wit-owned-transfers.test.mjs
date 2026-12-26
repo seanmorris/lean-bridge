@@ -174,10 +174,12 @@ size_t owned_test_exports(void) {
 	assert.equal(normalize(missing.stderr), normalize(cold.stderr));
 	const variant = generated.values.functions.find(fn => fn.name === "echoVariant");
 	const index = generated.model.functions.findIndex(fn => fn.declaration?.id === variant.id);
-	const originalCall = `  if (!status) status = ows_dispatch_${index}(active->transport, &raw0, &transfer, &returned, &result_owner->native);`;
-	assert.ok(implementation.includes(originalCall));
+	// Mutate the normal return path, never the non-consuming validation call.
+	assert.ok(generated.values.checks.has(variant.cName));
+	const originalCall = `  if (!status) status = ows_dispatch_${index}(active->transport, &raw0, &transfer, &returned, &result_owner->native, validate_only);`;
+	assert.equal(implementation.split(originalCall).length, 2);
 	await saveLakeFile(compiled.directory, "public-api.c", implementation.replace(originalCall,
-		originalCall + "\n  if (!status) returned.tag = UINT32_MAX;"));
+		originalCall + "\n  if (!status && !validate_only) returned.tag = UINT32_MAX;"));
 	const malformed = await compiled.compile("malformed-transfer-result", source, true, extra);
 	const invalid = await malformed([], { ...environment, LEAN_BRIDGE_OWNED_BAD_REPLY: "1" });
 	assert.deepEqual(JSON.parse(invalid.stdout.trim().split("\n")[0]), { badReply: true });

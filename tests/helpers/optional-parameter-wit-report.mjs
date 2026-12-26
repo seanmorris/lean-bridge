@@ -16,7 +16,7 @@ import {
 	, optionalParameterComponentFactKeys, optionalParameterNativeRecordNames
 	, optionalParameterTargetConfiguration
 } from "./optional-parameter-packages.mjs";
-import { optionalParameterWitPatterns }
+import { legacyOptionalParameterWitPatterns, optionalParameterWitPatterns }
 	from "./optional-parameter-installed-contract.mjs";
 
 const factKeys = [
@@ -116,7 +116,6 @@ export const checkOptionalParameterWitRecords = async (read, options) => {
 	};
 	const report = await json("report.json");
 	const result = validateOptionalParameterWitReport(report, options);
-	const witPatterns = optionalParameterWitPatterns(options.route);
 	const expectedConfiguration = {
 		schemaVersion: 1, modules: [optionalParameterModule]
 		, ...options.route === "ordinary"
@@ -151,6 +150,12 @@ export const checkOptionalParameterWitRecords = async (read, options) => {
 		, "package-set-receipt.json", "configuration.json", "Defaults.lean"
 	]) assert.deepEqual(await read(`build-0/${name}`)
 		, await read(`build-1/${name}`), name);
+	const { declarations } = await json("build-0/binding-ir.json");
+	const names = declarations.map(d => d.source.extensions["lean-lang.org/parameter-names"]);
+	const legacy = names.every(value => value === undefined);
+	if(!legacy) for(const slots of names) assert.deepEqual(slots, ["value0"]);
+	const witPatterns = legacy ? legacyOptionalParameterWitPatterns(options.route)
+		: optionalParameterWitPatterns(options.route);
 	const source = await read("wit-wasi/consumer.c");
 	assert.deepEqual(source, fixture(
 		"tests/fixtures/optional-parameter-consumers/wit-wasi.c"

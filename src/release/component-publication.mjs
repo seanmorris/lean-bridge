@@ -41,6 +41,17 @@ const publicationOptions = options => {
 	return value;
 };
 
+/**
+ * Only builds made in Docker or Nix are published. A report without builder modes predates them,
+ * so its provenance is unknown and it is refused as well.
+ *
+ * @param builds - The reproducibility report's build entries.
+ */
+export const assertIsolatedBuilds = builds => {
+	if(builds.some(build => build.builder?.mode !== "isolated" || !["docker", "nix"].includes(build.builder?.transport)))
+		fail("Component builds must be built in Docker or Nix; run the dry run again with the current CLI");
+};
+
 const evidenceFor = async root => {
 	const source = await readFile(join(root, "evidence/reproducibility.json"), "utf8");
 	const report = JSON.parse(source);
@@ -48,6 +59,7 @@ const evidenceFor = async root => {
 		|| report.schemaVersion !== 1 || report.result !== "passed" || report.failure !== null
 		|| report.differences.length !== 0 || report.builds.length !== 2
 		|| report.builds[0].name !== "A" || report.builds[1].name !== "B") fail("Two matching component builds are required");
+	assertIsolatedBuilds(report.builds);
 	if(typeof report.source.projectPath !== "string" || !/^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))(?!.*\\).+$/.test(report.source.projectPath)
 		|| publicRepositoryIdentity(report.source.repository) !== report.source.repository
 		|| !/^[0-9a-f]{40,64}$/.test(report.source.revision) || !/^[0-9a-f]{40,64}$/.test(report.source.tree)) fail("Component source identity is invalid or contains private information");
@@ -105,7 +117,7 @@ const copiedEvidenceFor = async (root, inventory, artifacts) => {
 	equal(bundle.component, receipt.component, "Bundle and package name different components");
 	const configBytes = inventory.get(`bundle/source/${exportConfigurationFile}`)?.bytes;
 	const configuration = configBytes ? JSON.parse(configBytes) : { schemaVersion: 1 };
-	assertExportConfigurationCapabilities(configuration, { target: "npm", fields: ["package", "modules", "exports", "generators", "specializations", "hostProjections", "contracts"], targetFields: ["name", "version"] });
+	assertExportConfigurationCapabilities(configuration, { target: "npm", fields: ["package", "modules", "exports", "arities", "generators", "specializations", "hostProjections", "contracts"], targetFields: ["name", "version"] });
 	equal(receipt.package.package, componentNpmIdentity(bundle.component, configuration.targets?.npm).coordinate,
 		"npm package coordinate differs from the bundled author configuration");
 	equal(bundle.files.map(({ path, bytes, sha256 }) => ({ path, bytes, sha256 })).sort((left, right) => left.path.localeCompare(right.path)),

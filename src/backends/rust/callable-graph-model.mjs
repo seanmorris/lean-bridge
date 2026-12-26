@@ -6,7 +6,10 @@
  */
 import { canonicalJson, sha256 } from "../../capsule/node.mjs";
 import { componentStructuredCallbackDirection } from "../../abi/component-structured-callables.mjs";
-import { createNativeCallableGraphDescriptor } from "../../build/native-callable-graph.mjs";
+import { createNativeCallableGraphDescriptor, nativeCallableGraphCarrierAbi } from "../../build/native-callable-graph.mjs";
+import { componentStructuredClosureRefusals } from "../../build/component-structured-callable-lean.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
+import { rustNames } from "./checked.mjs";
 import { compileNativeCallableGraphPayloads } from "../c/native-callable-graph-payloads.mjs";
 import { compileCopiedRustGraphPackageModel } from "./copied-graph-package.mjs";
 import { generateCopiedRustGraphConversions } from "./copied-graph-conversions.mjs";
@@ -21,10 +24,13 @@ const reserved = new Set("dispatch invoke handle token __runtime std num_bigint 
  */
 export const compileCallableRustGraphPackageModel = ir => {
 	const descriptor = createNativeCallableGraphDescriptor(ir);
+	// Older archives predate both the authenticated names and the native check-only symbols.
+	const current = ir.declarations.some(fn => fn.source.extensions[parameterNamesKey]);
 	const payloads = compileNativeCallableGraphPayloads(ir, descriptor);
 	const values = compileCopiedRustGraphPackageModel(payloads.ir);
 	const generated = generateCopiedRustGraphConversions(payloads.ir);
 	const occupied = new Set(reserved);
+	if(current) occupied.add("checked");
 	const claim = name => {
 		if(typeof name !== "string" || !/^[A-Za-z][A-Za-z0-9_]*$/.test(name) || name.includes("__") || occupied.has(name)
 			|| /^(?:Graph(?:Raw\d+|Union\d+|Case\d+_\d+)|(?:Callback|Context)\d+|(?:call|invoke|callback)\d+)$/.test(name)
@@ -71,13 +77,18 @@ export const compileCallableRustGraphPackageModel = ir => {
 		const parameters = declaration.parameters.map(parameter => ({ ...parameter, value: site(parameter.type) }));
 		const result = site(declaration.result.type);
 		return { declaration, index, name: claim(cIdentifier(declaration.name))
+			, names: rustNames(declaration, reserved) ?? parameters.map((_, i) => "arg" + i)
 			, parameters, result
 			, native: `unsafe extern "C" fn(${[...parameters.map(({ value }) => `*const ${value.signature ? `Callback${value.index}` : value.raw}`), `*mut ${result.signature ? "u64" : result.raw}`].join(", ")}) -> u32`
 			, symbol: descriptor.exports.find(entry => entry.bindingId === declaration.id).symbol + "_graph" };
 	});
+	const recovery = current && [...callbacks.values()].some(cb => cb.direction === "host");
+	const locations = current && Boolean(componentStructuredClosureRefusals(nativeCallableGraphCarrierAbi(descriptor, ir), { finDirections: true }));
 	return { ...values, ir, descriptor, payloads, generated, nodes
+		, current, recovery, locations
 		, callbacks, functions, callableGraph: true
 		, exports: ["Error", "LeanClosure"
+			, ...recovery || locations ? ["checked"] : []
 			, ...[...callbacks.values()].some(callback => callback.direction === "host") ? ["WithRecovery", "with_recovery"] : []
 			, ...values.bigint ? ["BigInt", "BigUint"] : []
 			, ...payloads.ir.types.map(type => type.name)

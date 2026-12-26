@@ -50,6 +50,25 @@ test("Ruby structured callbacks admit copied values while retaining ownership re
 	assert.match(files["binding-manifest.json"], /acyclic structured callables/);
 });
 
+test("named Ruby callbacks show both block and callable forms and the returned function", () => {
+	const ir = structuredCallableReviewedIr();
+	for(const d of ir.declarations)
+		(d.source.extensions ??= {})["lean-lang.org/parameter-names"] = d.parameters.map(p => p.name);
+	const files = generateCopiedRubyPackage(ir);
+	const source = files["lib/lean_bridge/structured.rb"];
+	const rbs = files["sig/lean_bridge/structured.rbs"];
+	assert.ok(source.includes("def call_record(value0, value1 = nil, &block)"));
+	assert.ok(rbs.includes("def self.call_record: (Payload value0, ^(Payload) -> Payload value1) -> Payload"));
+	assert.ok(rbs.includes("| (Payload value0) { (Payload) -> Payload } -> Payload"));
+	assert.ok(rbs.includes("def self.make_record: (Payload value0) -> _MakeRecordClosure"));
+	assert.ok(rbs.includes("interface _MakeRecordClosure\n      def call: (bool, Payload) -> Payload"));
+	for(const text of [source, rbs])
+	{
+		assert.ok(text.includes("Pass value1 as a callable or a block, but not both."));
+		assert.ok(text.includes("Lean can use this callback only until the call returns."));
+	}
+});
+
 test("Ruby fault records require every shape, both exception classes and every execution path", () => {
 	const shapes = ["array", "list", "option", "result", "tuple", "record", "variant", "alias"];
 	const valid = { checks: 3000, faults: 1600, clears: 2000, closes: 2000

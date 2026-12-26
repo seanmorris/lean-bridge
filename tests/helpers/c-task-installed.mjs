@@ -54,6 +54,25 @@ test("C task generation rejects unsupported carrier widths and colliding or fore
 	assert.throws(() => build([{ ...entry, hostMembers: ["Other.read"] }]), /Invalid/u);
 });
 
+test("C task headers keep checked names distinct from keywords and output slots", () => {
+	const parameters = ["class", "class_", "out", "io_error", "intptr_t"].map(name => ({ name, type: pr("uint32") }));
+	const entry = { name: "work", declaration: "Pulse.work", effect: "IO", delivery: "task", parameters, result: pr("uint64") };
+	const declaration = {
+		name: entry.name, parameters
+		, source: { declaration: entry.declaration, extensions: {} }
+		, documentation: {
+			summary: "Start work. */ /*", details: "Use a zeroed handle."
+		}
+	};
+	const api = { declarations: [declaration], assurance: [] };
+	const options = { ...base, entries: [entry], api, cCallbacks: true };
+	const generated = generateCTaskExports(options);
+	assert.match(generated.header, /uint32_t class__2, uint32_t class_, uint32_t out_, uint32_t io_error_, uint32_t intptr_t_, lbc_pulse_work_handle \*out, lbc_pulse_buffer \*io_error/u);
+	assert.match(generated.header, /Start work\. \* \/ \/ \*/u);
+	assert.match(generated.header, /Use a zeroed handle\./u);
+	assert.doesNotMatch(generateCTaskExports({ ...options, cCallbacks: false }).header, /Start work\./u);
+});
+
 test("original C task archives replay without their producer or a Lean build", {
 	skip: !process.env.LEAN_BRIDGE_C_TASK_REPLAY_DIR, timeout: 180_000
 }, async t => {

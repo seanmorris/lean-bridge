@@ -70,8 +70,9 @@ export const nativeCallableGraphCarrierAbi = (descriptor, ir) => {
  * @param abi - Authenticated typed callable carrier view.
  * @param options - Backend-specific callback-role recovery controls.
  * @param options.finDirections - Recover Fin-only callback roles from exports.
+ * @param options.nativeRecovery - Declare the copied native fallback validator.
  */
-export const nativeCallableGraphHeader = (abi, { finDirections = false } = {}) => {
+export const nativeCallableGraphHeader = (abi, { finDirections = false, nativeRecovery = false } = {}) => {
 	const lines = [];
 	if(abi.callbacks.some(signature => componentStructuredCallbackDirection(abi, signature, finDirections) === "host"))
 	{
@@ -92,6 +93,7 @@ export const nativeCallableGraphHeader = (abi, { finDirections = false } = {}) =
 		if(direction !== "host") lines.push(`lean_object *${symbol}_apply(lean_object *, ${parameters});`);
 		if(direction === "host")
 			lines.push(`lean_object *${symbol}_recovery(size_t);`
+				, ...nativeRecovery ? [`uint8_t ${symbol}_validate_recovery(lean_object *);`] : []
 				, `lean_object *${symbol}_reject(size_t, lean_object *);`);
 	}
 	for(const item of abi.exports)

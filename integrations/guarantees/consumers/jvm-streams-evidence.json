@@ -1,0 +1,171 @@
+{
+  "acceptanceSha256": "932949a42b05a4dbb03a48365ee581c46da3564902e6d45876087581bdb103b2",
+  "clients": {
+    "Bad.kt": "17f9df1b71a273b56654f66ba5b2c838d848744cf5a149286733122c93482a60",
+    "Example.java": "aceae31bd8dd6e2cc7fa6b1e28f670ec9664a7d2d426c61b74dc5182cc21ae81",
+    "Example.kt": "0d2371649ab58f30cdff81873c9c38a64cc9026dd46f16c98dd990f463f94846",
+    "ExitPending.java": "d03eae0aba83520eaff2a4d67c8437ad750dd2826e75464ea663f891896777b1",
+    "Installed.java": "bcf358010a64cf689856900484141beb66888ab4ce58b37e4660e5bec34ab9bc",
+    "Installed.kt": "4363b3be72f7e1ce203ff415d6a2b44bfeffa643dc701a3d8769ce98a9a16265",
+    "Observe.java": "8603e2919d447328ab1d34be33bc2b3e7a32f5ccf266f883ad474680fc4d9a75",
+    "settings.xml": "bc96ebbba3ebe910e99d8206eed774fd57931bda2450cd3344271d2325251439",
+    "verify.py": "93c1606cce726a12432263491830bba7f3decfba72904a3179a9ba339d8db808"
+  },
+  "peerReceiptSha256": "caa10c205097b0001cda50b1374a80fddb16be53dd839233a3b96e698e8d5441",
+  "results": [
+    {
+      "route": "ordinary",
+      "receiptSha256": "dca0a61b5bffb48f97ccdce68435e2a2fa917c1a3a276233e6e320fe1759a5ab",
+      "observed": {
+        "Example": "42\n2",
+        "ExampleKt": "42\n2",
+        "Installed/peer-first": {
+          "line": "Java: futures, cancellation, cold Flow demand, typed failures, two packages, retirement, zero native identities and descriptors at baseline",
+          "stats": {
+            "attached": 2,
+            "componentInits": 2,
+            "concurrentTasks": 32,
+            "fdDelta": 0,
+            "live": 0,
+            "readinessThreads": 1,
+            "runtimeInits": 1
+          }
+        },
+        "Installed/timers-first": {
+          "line": "Java: futures, cancellation, cold Flow demand, typed failures, two packages, retirement, zero native identities and descriptors at baseline",
+          "stats": {
+            "attached": 2,
+            "componentInits": 2,
+            "concurrentTasks": 32,
+            "fdDelta": 0,
+            "live": 0,
+            "readinessThreads": 1,
+            "runtimeInits": 1
+          }
+        },
+        "InstalledKt/peer-first": {
+          "line": "Kotlin: cancellable suspend functions, cold Flow, backpressure, early collection exit, typed errors and zero native identities",
+          "stats": {
+            "attached": 2,
+            "componentInits": 2,
+            "live": 0,
+            "runtimeInits": 1
+          }
+        },
+        "InstalledKt/timers-first": {
+          "line": "Kotlin: cancellable suspend functions, cold Flow, backpressure, early collection exit, typed errors and zero native identities",
+          "stats": {
+            "attached": 2,
+            "componentInits": 2,
+            "live": 0,
+            "runtimeInits": 1
+          }
+        },
+        "exit": "normal JVM exit with a non-cooperative pending Lean task"
+      },
+      "cancellation": [
+        {
+          "consumerSha256": "0f0f67aef03c4c3b6f827df8bf3f4f5c8fb5c883259ee6439898e62ea5663aeb",
+          "language": "Java",
+          "order": "timers-first",
+          "output": "Java timers-first: blocked cancel silent, invalid demand signals once, close before late worker, zero live owners and descriptor delta"
+        },
+        {
+          "consumerSha256": "0f0f67aef03c4c3b6f827df8bf3f4f5c8fb5c883259ee6439898e62ea5663aeb",
+          "language": "Java",
+          "order": "peer-first",
+          "output": "Java peer-first: blocked cancel silent, invalid demand signals once, close before late worker, zero live owners and descriptor delta"
+        },
+        {
+          "consumerSha256": "2941f86af3f6895e87667f77c01e5e0cb9220c781affa4bcd0f5949431864bf1",
+          "language": "Kotlin",
+          "order": "timers-first",
+          "output": "Kotlin timers-first: collecting job cancelled once, close before late worker, no emissions, zero live owners and descriptor delta"
+        },
+        {
+          "consumerSha256": "2941f86af3f6895e87667f77c01e5e0cb9220c781affa4bcd0f5949431864bf1",
+          "language": "Kotlin",
+          "order": "peer-first",
+          "output": "Kotlin peer-first: collecting job cancelled once, close before late worker, no emissions, zero live owners and descriptor delta"
+        }
+      ]
+    },
+    {
+      "route": "reviewed",
+      "receiptSha256": "6e77402a9e3e58aaecbc950368a2804d362f116d88a0d62ea77508c1d62c387a",
+      "observed": {
+        "Example": "42\n2",
+        "ExampleKt": "42\n2",
+        "Installed/peer-first": {
+          "line": "Java: futures, cancellation, cold Flow demand, typed failures, two packages, retirement, zero native identities and descriptors at baseline",
+          "stats": {
+            "attached": 2,
+            "componentInits": 2,
+            "concurrentTasks": 32,
+            "fdDelta": 0,
+            "live": 0,
+            "readinessThreads": 1,
+            "runtimeInits": 1
+          }
+        },
+        "Installed/timers-first": {
+          "line": "Java: futures, cancellation, cold Flow demand, typed failures, two packages, retirement, zero native identities and descriptors at baseline",
+          "stats": {
+            "attached": 2,
+            "componentInits": 2,
+            "concurrentTasks": 32,
+            "fdDelta": 0,
+            "live": 0,
+            "readinessThreads": 1,
+            "runtimeInits": 1
+          }
+        },
+        "InstalledKt/peer-first": {
+          "line": "Kotlin: cancellable suspend functions, cold Flow, backpressure, early collection exit, typed errors and zero native identities",
+          "stats": {
+            "attached": 2,
+            "componentInits": 2,
+            "live": 0,
+            "runtimeInits": 1
+          }
+        },
+        "InstalledKt/timers-first": {
+          "line": "Kotlin: cancellable suspend functions, cold Flow, backpressure, early collection exit, typed errors and zero native identities",
+          "stats": {
+            "attached": 2,
+            "componentInits": 2,
+            "live": 0,
+            "runtimeInits": 1
+          }
+        },
+        "exit": "normal JVM exit with a non-cooperative pending Lean task"
+      },
+      "cancellation": [
+        {
+          "consumerSha256": "0f0f67aef03c4c3b6f827df8bf3f4f5c8fb5c883259ee6439898e62ea5663aeb",
+          "language": "Java",
+          "order": "timers-first",
+          "output": "Java timers-first: blocked cancel silent, invalid demand signals once, close before late worker, zero live owners and descriptor delta"
+        },
+        {
+          "consumerSha256": "0f0f67aef03c4c3b6f827df8bf3f4f5c8fb5c883259ee6439898e62ea5663aeb",
+          "language": "Java",
+          "order": "peer-first",
+          "output": "Java peer-first: blocked cancel silent, invalid demand signals once, close before late worker, zero live owners and descriptor delta"
+        },
+        {
+          "consumerSha256": "2941f86af3f6895e87667f77c01e5e0cb9220c781affa4bcd0f5949431864bf1",
+          "language": "Kotlin",
+          "order": "timers-first",
+          "output": "Kotlin timers-first: collecting job cancelled once, close before late worker, no emissions, zero live owners and descriptor delta"
+        },
+        {
+          "consumerSha256": "2941f86af3f6895e87667f77c01e5e0cb9220c781affa4bcd0f5949431864bf1",
+          "language": "Kotlin",
+          "order": "peer-first",
+          "output": "Kotlin peer-first: collecting job cancelled once, close before late worker, no emissions, zero live owners and descriptor delta"
+        }
+      ]
+    }
+  ]
+}

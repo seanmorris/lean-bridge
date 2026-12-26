@@ -1,0 +1,74 @@
+[
+  {
+    "route": "ordinary",
+    "name": "dials",
+    "summary": "Pull elements from Dials.sequence; close on exhaustion or early exit.",
+    "receiptSha256": "f2f15ae58cf34aa3942b657ae092d930b40db603dd4e8adaf9a76389c42b2fb5",
+    "archives": [
+      {
+        "bytes": 51347037,
+        "path": "archives/dials.1.0.0.nupkg",
+        "sha256": "c7f66040972f8ca62533699ef7163c58b7309bbfd9010d53b80a74003040e390"
+      }
+    ],
+    "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+    "xmlSha256": "ac062bc7009aa36a7c38ae76ae6f9198b06e498a316a646750e2e03d9b27b4b4",
+    "guideExampleSha256": "4715c08adab2e025bee4a9af070872fa2ff445c213c8ff5c57a5a074854d3c0f",
+    "clientSha256": "7b57810b38e5ff02a125d3581565bbebebf87649d5639b70207d48ce00cc1ca8",
+    "output": "0\n1"
+  },
+  {
+    "route": "ordinary",
+    "name": "pulse",
+    "summary": "Pull elements from Pulse.series; close on exhaustion or early exit.",
+    "receiptSha256": "96549fd8c084448fd35accbf20e6ac20950d807edd61ce961ca9c7875f68483e",
+    "archives": [
+      {
+        "bytes": 51370703,
+        "path": "archives/pulse.1.0.0.nupkg",
+        "sha256": "8b220eba2a43d7061236a96a39687e78a035aa22d649de57d52b6c07af71e016"
+      }
+    ],
+    "bindingIrSha256": "c3d949a9273dedc5f38155a919b55371792f4af784419876906e00be16d5a56d",
+    "xmlSha256": "3ca3ae161d5b2fc6ef22f3c51eaa49b29273a3f01b92e11d94cc852a0c691722",
+    "guideExampleSha256": "f3a1020e862fea6d0804359602bbdb486ebde2a878b9a5010981bb4589cc62b4",
+    "clientSha256": "ccb47b7f352ec1228545c38755560bf8ba5add99e9bfdbe3a7d39d1056c46f23",
+    "output": "3\nfirst\n73"
+  },
+  {
+    "route": "reviewed",
+    "name": "dials",
+    "summary": "Count from zero up to, but not including, the limit.",
+    "receiptSha256": "b2ce55468ac1e13d7523f48a8fe6b51518e8856571e11844251d24a30cdc9564",
+    "archives": [
+      {
+        "bytes": 51347148,
+        "path": "archives/dials.1.0.0.nupkg",
+        "sha256": "eb20911a68435396e2405810ffc6e9a005efb0374f2d6028dbf2a8eb91535e92"
+      }
+    ],
+    "bindingIrSha256": "5a39435d63e45b72d20cb60e8df35995b9f0f7f6cfe21da3eb58a38678c1006b",
+    "xmlSha256": "7bbbf882cfdecb256b4e174ee2aac65b7b02ea4d81cefbba086c96a6e8044dda",
+    "guideExampleSha256": "4715c08adab2e025bee4a9af070872fa2ff445c213c8ff5c57a5a074854d3c0f",
+    "clientSha256": "7b57810b38e5ff02a125d3581565bbebebf87649d5639b70207d48ce00cc1ca8",
+    "output": "0\n1"
+  },
+  {
+    "route": "reviewed",
+    "name": "pulse",
+    "summary": "Read the label first. The next pull returns 73 or reports a stream error.",
+    "receiptSha256": "7476fffe83845151eeaaa1835642d5d6d70f05b1c2827cccda2b06d0153b8a2b",
+    "archives": [
+      {
+        "bytes": 51370762,
+        "path": "archives/pulse.1.0.0.nupkg",
+        "sha256": "bb2882a7efcc206c6d250e992be6d1b0c7a8c085767344e6dff79991da518079"
+      }
+    ],
+    "bindingIrSha256": "991b10c2331bf9025e543d0235291f857b8313b02c68e603c3bfaf9a3f007b6c",
+    "xmlSha256": "d315b9944b884abd0f1ad0a668aaebd23b0a7b79bf19e858f8492f5390b6c712",
+    "guideExampleSha256": "f3a1020e862fea6d0804359602bbdb486ebde2a878b9a5010981bb4589cc62b4",
+    "clientSha256": "ccb47b7f352ec1228545c38755560bf8ba5add99e9bfdbe3a7d39d1056c46f23",
+    "output": "3\nfirst\n73"
+  }
+]

@@ -56,7 +56,8 @@ test("scalar JVM exit repair preserves exact historical producers and support cl
 	));
 	const pin = currentInventory.evidence.find(entry => entry.id === "jvm-fin-installed").files
 		.find(file => file.path === "tests/jvm-fin.test.mjs");
-	assert.equal(pin.sha256, sha256(await readFile(pin.path)));
+	const producer = beforeFinRefinementSource(pin.path, await readFile(pin.path, "utf8"), pin.sha256);
+	assert.equal(pin.sha256, sha256(producer));
 	pin.sha256 = sha256(original(pin.path));
 	assert.deepEqual(currentInventory, inventory, "only the exact producer source pin changes");
 });

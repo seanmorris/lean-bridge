@@ -9,6 +9,7 @@ import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { compileCallableGraphPackageModel } from "../c/callable-graph-model.mjs";
 import { compileCopiedWitGraphModel } from "./copied-graph-model.mjs";
 import { compileCopiedWitModel } from "./copied-model.mjs";
+import { callableChecks } from "../c/checked-callable.mjs";
 
 /**
  * Preserve each original callback identity while lowering its copied payloads.
@@ -38,7 +39,9 @@ export const compileCallableWitGraphModel = (input, settings = {}) => {
 	// Distinct aliases and callback contracts can lower to identical structural
 	// payloads. Their resource names must retain nominal identity, not coalesce.
 	const callableResourceNames = new Map([...native.callbacks.keys()].map(id => [id, `function-${sha256(id).slice(0, 24)}`]));
-	const wire = compileCopiedWitModel(wireIr, settings, { callables: true, callableResourceNames });
+	const publicSites = new Map(ir.declarations.map(d => [d.id, { original: d }]));
+	const wire = compileCopiedWitModel(wireIr, settings, { callables: true, callableResourceNames, publicSites });
+	const checks = callableChecks(ir, native, native.prefix + "_wasmtime_issue");
 	for(const node of graph.nodes)
 	{
 		node.referenceCopy = wire.surface.copy(node.referenceRef);
@@ -76,7 +79,19 @@ export const compileCallableWitGraphModel = (input, settings = {}) => {
 		}))
 		, native: { descriptorSha256: sha256(canonicalJson(native.descriptor)), layoutSha256: native.layoutSha256 }
 		, deferred: ["resource-containing-aggregates", "retained-host-callbacks", "asynchronous-callables"] };
-	return { ...graph, ir, native, callbacks, functions, wireIr, wire, manifest
-		, prefix: native.prefix, layoutSha256: native.layoutSha256
-		, wit: wire.wit, wat: wire.wat };
+	return {
+		...graph
+		, ir
+		, native
+		, callbacks
+		, functions
+		, wireIr
+		, wire
+		, manifest
+		, checks
+		, prefix: native.prefix
+		, layoutSha256: native.layoutSha256
+		, wit: wire.wit
+		, wat: wire.wat
+	};
 };

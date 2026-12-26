@@ -18,9 +18,29 @@ import { auditManagedBindingPackage } from '../src/backends/managed/package-audi
 import { nativeRecursiveCallableReviewedIr } from './helpers/native-recursive-callable-fixture.mjs';
 import { nativeRecursiveReviewedIr } from './helpers/native-recursive-reviewed.mjs';
 import { callableReviewedIr } from './helpers/callable-fixture.mjs';
-import { structuredCallableReviewedIr } from './helpers/structured-callable-fixture.mjs';
+import { structuredCallableDirectionalSubtypeIr, structuredCallableReviewedIr } from './helpers/structured-callable-fixture.mjs';
+import { parameterNamesKey } from '../src/binding-ir/public-parameters.mjs';
 import { jvmRecursiveMixedFixture } from './helpers/jvm-recursive-callable-mixed.mjs';
 import { instrumentJvmRecursiveCallbacks } from './helpers/jvm-recursive-callable-instrument.mjs';
+
+test('checked JVM callback factories retain ordinary calls and track only authenticated binders', () => {
+	const { ir } = structuredCallableDirectionalSubtypeIr();
+	const source = (files, suffix) => Object.entries(files).find(([path]) => path.endsWith(suffix))[1];
+	const legacy = generateCallableJvmGraphPackage(ir);
+	assert.doesNotMatch(source(legacy, '/Api.java'), /class CallArrayInput/u);
+	ir.declarations.find(fn => fn.name === 'callArray').source.extensions[parameterNamesKey] = ['values', 'handler'];
+	const files = generateCallableJvmGraphPackage(ir);
+	for(const suffix of ['/Api.java', '/kotlin/Api.kt'])
+	{
+		assert.match(source(files, suffix), /class CallArrayInput/u);
+		assert.match(source(files, suffix), /callArray.*handler/u);
+	}
+	const runtime = source(files, '/_CallableGraphRuntime.java');
+	assert.match(runtime, /validate\(links\.validators\(\)\[\d+\], 1, bytes1\)/u);
+	assert.match(runtime, /refused\(links.location\(\), scope,/u);
+	assert.match(runtime, /new Api.CallbackResultException\(argument\)/u);
+	auditManagedBindingPackage(ir, files, 'jvm');
+});
 
 const assets = (model, evidence) => jvmGraphAssets(model, evidence, true);
 

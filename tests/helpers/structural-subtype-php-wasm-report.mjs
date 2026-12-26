@@ -3,12 +3,13 @@
  *
  * @file
  */
+import { phpWasmProducerPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { basename } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
-import { structuralSubtypePhpGenerators } from "./structural-subtype-php-generators.mjs";
+import { phpWasmPublicApi } from "./structural-subtype-php-generators.mjs";
 import { bundledBrickMath } from "../../src/backends/php/brick-math.mjs";
 import { validateBrickMathInstall } from "./brick-math.mjs";
 import { structuralSubtypePhpWasmSettings, structuralSubtypePhpWasmExpected, adaptStructuralSubtypePhpWasm, structuralSubtypePhpWasmRequest, checkStructuralSubtypePhpWasmExecutions } from "./structural-subtype-php-wasm-fixture.mjs";
@@ -130,7 +131,7 @@ export const checkStructuralSubtypePhpWasmReport = async (read, { route, produce
 	assertPhpWasmRefinementPackage({ phpWasm: evidence
 		, packages: report.receipt.packages
 		, bindingIrSha256: model.bindingIrSha256
-		, ...report.builds[0] }, fixture, "structuralsubtypes", text("build-0/StructuralSubtypes.lean"));
+		, ...report.builds[0] }, fixture, "structuralsubtypes", text("build-0/StructuralSubtypes.lean"), phpWasmProducerPins(original));
 	assert.deepEqual(component.sourceIdentity, model.sourceIdentity);
 	assert.equal(component.pointerBits, 32); assert.equal(runtime.pointerBits, 32);
 	assert.equal(component.bindingIrSha256, model.bindingIrSha256); assert.equal(component.modelSha256, report.builds[0].modelSha256);
@@ -180,8 +181,7 @@ export const checkStructuralSubtypePhpWasmReport = async (read, { route, produce
 	validateBrickMathInstall(evidence.composer, deployment);
 	const embedded = `node_modules/${fixture.settings.npm.name}/php/`;
 	for(const [path, source] of Object.entries(bundledBrickMath())) assert.deepEqual(deployment[embedded + path], identity(source));
-	const { copiedPhpPublicSource, compileCopiedPhpModel } = await structuralSubtypePhpGenerators(producerCommit);
-	const generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));
+	const generated = await phpWasmPublicApi(producerCommit, model.bindingIr);
 	assert.deepEqual(deployment[componentRoot + "src/Api.php"], identity(generated), "Public API must match its recorded producer");
 	assert.deepEqual(deployment[`vendor/${fixture.settings.composer.name}/src/Api.php`], deployment[componentRoot + "src/Api.php"]);
 	checkStructuralSubtypePhpWasmExecutions(evidence);

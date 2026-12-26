@@ -17,6 +17,9 @@ import { verifiedRubyAssets } from "../src/backends/ruby/verified-assets.mjs";
 import { buildNativeGmp } from "../src/build/native-gmp.mjs";
 import { readVerifiedNativeRuntime } from "../src/build/native-artifacts.mjs";
 import { ownedCppCompositionReviewedIr } from "./helpers/owned-cpp-composition-fixture.mjs";
+import { ownedRustBorrowReviewedIr } from "./helpers/owned-rust-borrow-fixture.mjs";
+import { ownedRubyReceiverReviewedIr } from "./helpers/owned-ruby-receiver-fixture.mjs";
+import { ownedRustTransferReviewedIr } from "./helpers/owned-rust-transfer-fixture.mjs";
 import { compileOwnedAggregateFixture } from "./helpers/owned-aggregate-native.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { runCopied } from "./helpers/copied-fixture-install.mjs";
@@ -37,6 +40,38 @@ test("owned Ruby package sources preserve the public API and enforce private lay
 	assert.equal(verifiedRubyAssets({ ...evidence, libraries: Object.fromEntries(entries) }), verifiedRubyAssets({ ...evidence, libraries: Object.fromEntries([...entries].reverse()) }));
 	for(const libraries of [{ "../escape.so": "0".repeat(64) }, { "libgmp.so.10": "0".repeat(64) }])
 		assert.throws(() => verifiedRubyAssets({ runtimeIdentity: "0".repeat(64), componentId: "test@1", library: "libtest.so", libraries }), /Invalid authenticated/u);
+});
+
+test("Ruby signatures keep record fields separate from operations on owners", () => {
+	const ir = ownedRubyReceiverReviewedIr();
+	for(const d of ir.declarations.filter(item => item.receiver))
+		d.source.extensions["lean-lang.org/parameter-names"] = ["receiver", ...d.parameters.map(p => p.name)];
+	const model = generateOwnedRubyPackage(ir, null, { anchoredResults: true, transferredInputs: true, receiverExports: true });
+	const rbs = model.files["sig/" + model.requirePath + ".rbs"];
+	assert.ok(rbs.split("class Value[T]")[1].split("\n    end")[0].includes("def payload: () -> Payload"));
+	const record = rbs.split("class Bundle\n")[1].split("\n    end")[0];
+	assert.ok(record.includes("attr_reader payload: Payload") && !record.includes("def payload:"));
+	assert.ok(model.valuesSource.includes("def mixed_ticket(owner1)"));
+});
+
+for(const anchoredResults of [true, false]) test(`Ruby checks preserve ${anchoredResults ? "borrow" : "transfer"} inputs`, () => {
+	const ir = anchoredResults ? ownedRustBorrowReviewedIr() : ownedRustTransferReviewedIr();
+	const options = { transferredInputs: true, anchoredResults };
+	const legacy = generateOwnedRubyPackage(ir, null, options);
+	assert.ok(!legacy.exports.includes("InputChecks"));
+	const declaration = ir.declarations.find(d => d.name === "retainTicket");
+	declaration.source.extensions["lean-lang.org/parameter-names"] = ["passHolder"];
+	const model = generateOwnedRubyPackage(ir, null, options);
+	const type = anchoredResults ? "Value[Ticket]" : "Ticket";
+	const signature = "def self.retain_ticket: (" + type + " pass_holder) -> ";
+	const [api, checks] = model.files["sig/" + model.requirePath + ".rbs"].split("module InputChecks");
+	assert.ok(api.includes(signature + type) && checks.includes(signature + "nil"));
+	assert.equal(model.functions.filter(fn => fn.inputCheck).length, 1);
+	assert.match(model.valuesSource, /def self\.retain_ticket\(pass_holder\); Native\.call\d+\(pass_holder, check_only: true\)/u);
+	assert.ok(model.cSource.includes("owned_aggregates_retain_ticket_check(session,"));
+	assert.ok(model.cSource.includes(anchoredResults ? "result *anchor0" : "result *input_owner0"));
+	assert.ok(model.source.includes(anchoredResults ? "owner0.owner(state)" : "moves.owners.fetch(0).slot.value"));
+	assert.ok(model.source.includes("if check_only"));
 });
 
 for(const reviewed of [false, true]) test(`owned Ruby package sources load compiled Lean without the producer (${reviewed ? "reviewed" : "ordinary"})`, {

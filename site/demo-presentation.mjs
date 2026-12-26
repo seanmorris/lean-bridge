@@ -7,7 +7,8 @@
 
 /** Gallery sections in display order. */
 export const demoGroups = Object.freeze([
-	'Graphs and routing'
+	'Business rules'
+	, 'Graphs and routing'
 	, 'Systems'
 	, 'Text and sequences'
 	, 'Geometry and simulation'
@@ -18,7 +19,23 @@ export const demoGroups = Object.freeze([
  * sentences "In the application: …" and "In Lean: …".
  */
 export const demoPresentation = Object.freeze({
-	'lean-dijkstra': {
+	'lean-discount': {
+		algorithm: 'Proportional allocation'
+		, scenario: 'Discounts and partial refunds'
+		, group: 'Business rules'
+		, guarantee: 'The discount adds up exactly. A return can never refund more than the customer paid for the item.'
+		, application: 'Records the order and how many units have already been returned.'
+		, lean: 'Splits the coupon, checks the allocation, and calculates the refund due for each new return count.'
+	}
+	, 'lean-policy': {
+		algorithm: 'Role inheritance'
+		, scenario: 'Role permissions'
+		, group: 'Business rules'
+		, guarantee: 'A denial overrides every grant, even when the user inherits the denial through a cycle.'
+		, application: 'Identifies the user, supplies the roles and rules, and enforces the decision.'
+		, lean: 'Finds every inherited role and lists the grants and denials for the requested action.'
+	}
+	, 'lean-dijkstra': {
 		algorithm: 'Dijkstra shortest path'
 		, scenario: 'Routes on a grid'
 		, group: 'Graphs and routing'
@@ -79,8 +96,8 @@ export const demoPresentation = Object.freeze({
 		, scenario: 'Airport gate assignment'
 		, group: 'Graphs and routing'
 		, guarantee: 'Results contain compatible, disjoint pairs and a vertex cover of the same size, so no larger matching exists.'
-		, application: 'Draws the board, applies the compatibility rules, and makes the first-free-gate assignment.'
-		, lean: 'Enlarges the assignment as far as it can go and returns the cover that proves it.'
+		, application: 'Builds the graph of compatible gates. A separate JavaScript scheduler can propose an assignment and a cover.'
+		, lean: 'Checks the proposed pairs and cover against the original graph, or searches for an assignment itself.'
 	}
 	, 'lean-token-bucket': {
 		algorithm: 'Token-bucket rate limiter'
@@ -137,6 +154,14 @@ export const demoPresentation = Object.freeze({
 		, guarantee: 'Replaying the script produces the target, and no script of insertions and deletions is shorter.'
 		, application: 'Splits the text into lines or characters and gives each distinct token a number.'
 		, lean: 'Compares the two number sequences and returns the edit script.'
+	}
+	, 'lean-yaml': {
+		algorithm: 'YAML parsing with L4YAML'
+		, scenario: 'Configuration files'
+		, group: 'Text and sequences'
+		, guarantee: 'Upstream proves that parsing the canonical emitter’s text gives back one document with the same scalar text, item order, and structure. This package does not compile that proof.'
+		, application: 'Sends the text you type to the package in a worker and draws the values, the text, or the error it returns.'
+		, lean: 'Checks the document against fixed size limits, parses it with L4YAML, and returns typed values, block YAML, or canonical YAML.'
 	}
 	, 'lean-sweep-and-prune': {
 		algorithm: 'Sweep-and-prune collision pairs'
@@ -195,7 +220,7 @@ export function wordingFor(slug, table = demoPresentation)
 
 /** Demos shown on the home page, in order. */
 export const featuredDemos = Object.freeze([
-	'lean-backoff'
+	'lean-discount'
 	, 'lean-matching'
 	, 'lean-myers'
 	, 'lean-ring'

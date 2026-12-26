@@ -58,7 +58,7 @@ const failure = () => { throw new Error("Component recursive call failed (5)"); 
 const positive = value => value > 0n ? value : failure();
 const option = (value, make) => value.tag === "none" ? { tag: "none" } : { tag: "some", value: make(value.value) };
 const group = (values, normalize = false) => values.map(value => option(value, n => positive(n) + (normalize ? 1n : 0n)));
-const mockedApi = () => ({
+const mockedApi = (parameter = "values") => ({
 	scalar: positive
 	, arrays: values => values.map(positive)
 	, lists: values => values.map(positive)
@@ -69,21 +69,30 @@ const mockedApi = () => ({
 	, byteBranches: values => values.map(value => option(value, ([byte, nat]) => [byte ? byte : failure(), positive(nat)]))
 	, nested: values => {
 		const leaves = values.flat().filter(value => value.tag === "some").map(value => value.value);
-		if(leaves.some(([, fin]) => fin >= 184467440737095516170n)) throw new Error("nested.arg0[2][0].value[1] must be bigint below 184467440737095516170");
+		if(leaves.some(([, fin]) => fin >= 184467440737095516170n)) throw new Error(`nested.${parameter}[2][0].value[1] must be bigint below 184467440737095516170`);
 		leaves.forEach(([value]) => positive(value));
 		return BigInt(values.length);
 	}
 	, aliasPair: ([left, right]) => [group(left), group(right, true)]
 	, aliasArguments: (left, right) => [...group(left), ...group(right, true)]
 	, plainFin: values => {
-		if(values.some(value => value.tag === "some" && value.value >= 10n)) throw new Error("plainFin.arg0[0].value must be bigint below 10");
+		if(values.some(value => value.tag === "some" && value.value >= 10n)) throw new Error(`plainFin.${parameter}[0].value must be bigint below 10`);
 		return BigInt(values.length);
 	}
 });
 
 test("the structural npm caller detects skipped checks, wrong constructors, NUL loss and input mutation", () => {
 	const original = mockedApi();
-	assert.deepEqual(checkStructuralSubtypes(original), { checks: 3028, rejections: 1020 });
+	for(const [route, parameter, other] of [["ordinary", "values", "value0"], ["reviewed", "value0", "values"]])
+	{
+		const api = mockedApi(parameter);
+		assert.deepEqual(checkStructuralSubtypes(api, route), { checks: 3028, rejections: 1020 });
+		for(const wrong of [other, "arg0"])
+		{
+			assert.throws(() => checkStructuralSubtypes(mockedApi(wrong), route), /wrong rejection: mixed Fin/u);
+			assert.throws(() => checkStructuralSubtypes({ ...api, plainFin: mockedApi(wrong).plainFin }, route), /wrong rejection: Fin-only/u);
+		}
+	}
 	const mutations = [
 		{ arrays: values => values }
 		, { lists: values => values.map(value => positive(value) + 1n) }
@@ -96,7 +105,7 @@ test("the structural npm caller detects skipped checks, wrong constructors, NUL 
 		, { byteBranches: values => original.byteBranches(values).map(value => value.tag === "none" ? value : { tag: "some", value: [String(value.value[0]), value.value[1]] }) }
 		, { nested: values => { values.flat().forEach(value => { if(value.tag === "some") positive(value.value[0]); }); return BigInt(values.length); } }
 		, { plainFin: values => {
-			if(values.some(value => value.tag === "some" && value.value >= 10n)) throw new Error("plainFin.arg0[1].value must be bigint below 10");
+			if(values.some(value => value.tag === "some" && value.value >= 10n)) throw new Error("plainFin.values[1].value must be bigint below 10");
 			return original.plainFin(values);
 		} }
 		, { aliasArguments: (left, right) => {
@@ -105,7 +114,7 @@ test("the structural npm caller detects skipped checks, wrong constructors, NUL 
 			return original.aliasArguments(left, right);
 		} }
 	];
-	for(const mutation of mutations) assert.throws(() => checkStructuralSubtypes({ ...mockedApi(), ...mutation }), /accepted:|failed:|wrong rejection:/u);
+	for(const mutation of mutations) assert.throws(() => checkStructuralSubtypes({ ...mockedApi(), ...mutation }, "ordinary"), /accepted:|failed:|wrong rejection:/u);
 });
 
 test("strict TypeScript represents structural Subtypes as their exact erased containers", async t => {

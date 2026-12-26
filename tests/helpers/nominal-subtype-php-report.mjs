@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { nominalSubtypePhpRoutes, nominalSubtypePhpModes, nominalSubtypePhpCounts, parseNominalSubtypePhpResult } from "./nominal-subtype-php-fixture.mjs";
+import { nominalSubtypePhpRoutes, nominalSubtypePhpModes, nominalSubtypePhpCounts, parseNominalSubtypePhpResult, reviewedNominalPhpCaller } from "./nominal-subtype-php-fixture.mjs";
 import { nominalSubtypePhpOriginal } from "./nominal-subtype-php-generators.mjs";
 import { checkNominalSubtypePhpModels } from "./nominal-subtype-php-model-records.mjs";
 import { checkNominalSubtypePhpPackageRecords } from "./nominal-subtype-php-package-records.mjs";
@@ -73,7 +73,7 @@ export const checkNominalSubtypePhpReport = async (read, { route, mode, producer
 	let caller = nominalSubtypePhpOriginal(producerCommit, "tests/fixtures/nominal-subtype-consumers/php-native.php").toString();
 	assert.equal((caller.match(/const NOMINAL_RESULT_ONLY = false;/gu) ?? []).length, 1);
 	if(mode === "result-only") caller = caller.replace("const NOMINAL_RESULT_ONLY = false;", "const NOMINAL_RESULT_ONLY = true;");
-	if(route === "reviewed") caller = caller.replaceAll(/arg([01])/gu, "value$1");
+	if(route === "reviewed") caller = reviewedNominalPhpCaller(caller);
 	assert.equal((await read("consumer.php")).toString(), caller);
 	const environment = await json("environment.json");
 	const closure = await checkNominalSubtypePhpEnvironmentRecords({ read, json, environment, packaged, receipt, tools, caller });

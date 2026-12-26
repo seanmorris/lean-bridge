@@ -4,9 +4,12 @@
  * @file
  */
 import { cIdentifier, cVariantTag } from "./generate.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
+import { publicSlots, publicComment } from "./editor.mjs";
 import { compilePrimitiveCSurface, rejectPrimitiveSurface } from "./primitive-surface.mjs";
 import { gmpAddress, gmpInput, gmpInteger, gmpName, gmpOutput, renderGmpValues } from "./gmp-values.mjs";
 import { generateCallableBorrowViews } from "./native-callables.mjs";
+import { checkedGmp } from "./checked-gmp.mjs";
 
 const gmpIntegerLiteral = (value, name) => {
 	const number = BigInt(value), match = /^(u?)int(8|16|32|64)$/u.exec(name);
@@ -113,6 +116,8 @@ export const generateGmpProjection = ir => {
 	const surface = compilePrimitiveCSurface(ir, { callables: true, structuredCallables: true, compounds: true, lists: true, variants: true }), p = surface.prefix, g = `${p}_gmp`, m = p.toUpperCase(), gm = g.toUpperCase();
 	validateGmpSurface(surface);
 	const copied = renderGmpValues(surface), functions = [], implementations = [], callbacks = [];
+	const entries = new Map(surface.functions.map(fn => [g + "_" + fn.field, fn.declaration]));
+	const hasNames = ir.declarations.some(d => d.source.extensions[parameterNamesKey]);
 	const site = ref => surface.callbacks.get(ref.id) ?? surface.copy(ref);
 	const callable = copy => Boolean(copy.type?.callable), unit = copy => copy.scalarName === "unit";
 	const owned = copy => `${p}_owned_${copy.field}`, publicOwned = copy => `${g}_owned_${copy.field}`;
@@ -120,6 +125,7 @@ export const generateGmpProjection = ir => {
 	const output = (copy, name) => callable(copy) ? `${publicOwned(copy)}** ${name}` : gmpOutput(surface, copy, name);
 	const defaultWrappers = fn => {
 		const declaration = fn.declaration;
+		const slots = publicSlots(declaration, p);
 		const first = declaration.parameters.findIndex(parameter =>
 			parameter.optional);
 		if(first < 0) return [];
@@ -140,11 +146,11 @@ export const generateGmpProjection = ir => {
 					, `${fn.name}_default_${supplied}_${index}`, state));
 			const parameters = declaration.parameters.slice(0, supplied)
 				.map((parameter, index) => input(
-					parameterCopies[index], `_lb_arg${index}`));
+					parameterCopies[index], slots?.[index] ?? `_lb_arg${index}`));
 			if(!unit(result)) parameters.push(output(result, "out"));
 			parameters.push(`${p}_error* error`);
 			const args = declaration.parameters.slice(0, supplied)
-				.map((parameter, index) => `_lb_arg${index}`);
+				.map((parameter, index) => slots?.[index] ?? `_lb_arg${index}`);
 			args.push(...defaults.map(item => item.argument));
 			if(!unit(result)) args.push("out");
 			args.push("error");
@@ -281,8 +287,26 @@ export const generateGmpProjection = ir => {
 			aliases.push(`static inline void ${alias.name}_${action}(${gmpInteger(alias.copy) ? "mpz_ptr" : `${alias.name}*`} value) { ${alias.copy.name}_${action}(value); }`);
 	}
 	for(const callback of converters) for(const [raw, name] of [[callback.name, gmpName(surface, callback)], [`${callback.name}_fn`, `${gmpName(surface, callback)}_fn`], [owned(callback), publicOwned(callback)]]) aliases.push(`typedef ${name} ${raw};`);
-	for(const fn of functions) aliases.push(`static inline ${fn.result.replace(`${g}_`, `${p}_`)} ${fn.name.replace(`${g}_`, `${p}_`)}(${fn.parameters.join(", ").replaceAll(`${g}_`, `${p}_`)}) { ${fn.result === "void" ? "" : "return "}${fn.name}(${fn.args.join(", ")}); }`);
+	for(const fn of functions)
+	{
+		const declaration = entries.get(fn.name);
+		const slots = declaration && publicSlots(declaration, p);
+		if(slots || (declaration && !declaration.parameters.length && hasNames))
+			aliases.push(publicComment(ir, declaration, slots ?? []));
+		const parameters = fn.parameters.map((param, i) => {
+			const publicType = param.replaceAll(g + "_", p + "_");
+			return slots?.[i] ? publicType.slice(0, -fn.args[i].length) + slots[i] : publicType;
+		});
+		const args = fn.args.map((name, i) => slots?.[i] ?? name);
+		aliases.push(`static inline ${fn.result.replace(`${g}_`, `${p}_`)} ${fn.name.replace(`${g}_`, `${p}_`)}(${parameters.join(", ")}) { ${fn.result === "void" ? "" : "return "}${fn.name}(${args.join(", ")}); }`);
+	}
 	aliases.push(...surface.functions.flatMap(defaultWrappers));
+	const checked = checkedGmp(ir, surface, publicSlots);
+	if(checked)
+	{
+		aliases.push(checked.aliases);
+		implementations.push(checked.source);
+	}
 	const header = `#pragma once
 #include <stdbool.h>
 #include <stddef.h>
@@ -297,7 +321,7 @@ typedef struct { ${g}_error_code code; const char* message; size_t message_lengt
 ${copied.declarations}
 ${callbacks.join("\n")}
 ${functions.map(fn => `${fn.result} ${fn.name}(${fn.parameters.join(", ")});`).join("\n")}
-#ifdef __cplusplus
+${checked ? checked.prototypes + "\n" : ""}#ifdef __cplusplus
 }
 #endif
 `;
@@ -305,7 +329,7 @@ ${functions.map(fn => `${fn.result} ${fn.name}(${fn.parameters.join(", ")});`).j
 		, files: {
 			[`include/detail/${g}.h`]: header
 			, [`include/${p}.h`]: `#pragma once\n#include "detail/${g}.h"\n${aliases.join("\n")}\n`
-			, [`src/${g}.c`]: `#include "${p}.h"
+			, [`src/${g}.c`]: `${checked ? "#ifndef _GNU_SOURCE\n#define _GNU_SOURCE\n#endif\n" : ""}#include "${p}.h"
 #include "detail/${g}.h"
 #include <stdlib.h>
 #include <string.h>

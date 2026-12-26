@@ -9,6 +9,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { createMetadataRequest, identifyLeanInterface, validateElaboratedMetadata } from "../src/analyze/elaborated-metadata.mjs";
 import { projectElaboratedMetadata } from "../src/analyze/project-elaborated.mjs";
+import { generateJavaScriptPackage } from "../src/backends/javascript/generate.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
 import { prepareLakeEntryIntent } from "../src/build/lake-entry-intent.mjs";
 import { resolveLakeBuildWorkspace } from "../src/build/lake-build-workspace.mjs";
@@ -114,6 +115,34 @@ test("compiler metadata erases an exact closed True proof parameter without chan
 	}
 });
 
+test("runtime names skip proof slots and survive optional arguments without renaming IR anchors", async () => {
+	const { request, report } = sample();
+	const declaration = report.modules[0].declarations[0];
+	const first = declaration.parameters[0];
+	first.anonymous = false;
+	declaration.parameters.push({ ...first, name: "h", typeExpression: "True" }
+		, { ...first, name: "unused", anonymous: true }, { ...first, name: "result" });
+	const projection = declaration.projection;
+	projection.erasedProofs = [{ sourceIndex: 1, name: "h", proposition: "True", witness: "True.intro" }];
+	const { type } = projection.parameters[0];
+	projection.parameters.push({ name: "unused", type }
+		, { name: "result", type, optional: true, default: { kind: "integer", value: "7" } });
+	await assertJsonSchema("elaborated-export-metadata", report);
+	const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain };
+	const lower = () => projectElaboratedMetadata({ project, inputs: [], sourceTreeSha256: "e".repeat(64) }
+		, [{ module: "Sample", path: "Sample.lean" }], { request, metadata: report }).bindingIr.document;
+	const ir = lower();
+	assert.deepEqual(ir.declarations[0].parameters.map(p => p.name), ["arg0", "arg1", "arg2"]);
+	const files = generateJavaScriptPackage(ir);
+	assert.match(files["index.mjs"], /function keep\(value, arg1, _result\)/);
+	assert.match(files["index.d.ts"], /keep\(value: number, arg1: number, _result\?: number\)/);
+	assert.match(files["index.mjs"], /arguments.length <= 2\) _result = 7;/);
+	request.contracts = { "Sample.keep": { parameterNames: [null, "units", "limit"] } };
+	assert.match(generateJavaScriptPackage(lower())["index.mjs"], /function keep\(value, units, limit\)/);
+	request.contracts["Sample.keep"].parameterNames.pop();
+	assert.throws(lower, /contract/);
+});
+
 test("compiler-owned optional defaults remain typed and distinct from no default", async () => {
 	const { request, report } = sample();
 	const parameter = report.modules[0].declarations[0].projection.parameters[0];
@@ -186,6 +215,49 @@ const inspect = async (context, runner = processBuildRunner, signal) => {
 	finally
 	{ await workspace.dispose(); }
 };
+
+test("Lean binds selected claims to the exact application and keeps hypotheses", { skip: !enabled }, async t => {
+	const context = await lakeWorkspaceFixture(t);
+	const source = `namespace Shop
+def keep {α : Type} (x : α) := x
+def other (x : Nat) := x
+def PreservesZero (f : Nat → Nat) : Prop := ∀ n, n = 0 → f n = 0
+theorem keeps : PreservesZero (@keep Nat) := by intro n h; exact h
+theorem unrelated : PreservesZero other := by intro n h; exact h
+theorem mentions (n : Nat) : keep n = keep n := rfl
+theorem unfinished : PreservesZero (@keep Nat) := by sorry
+end Shop
+`;
+	await saveLakeFile(context.root, "Shop.lean", source);
+	const select = async (theorem, pin = {}) => {
+		const claim = { theorem: "Shop." + theorem
+			, specification: "Shop.PreservesZero", ...pin };
+		const config = { schemaVersion: 1, modules: ["Shop"]
+			, exports: ["Shop.keepNat"]
+			, specializations: [{ name: "Shop.keepNat", declaration: "Shop.keep", types: ["Nat"] }]
+			, contracts: { "Shop.keepNat": { claims: [claim] } } };
+		await saveLakeFile(context.root, "lean-bridge.exports.json", canonicalJson(config));
+		return inspect(context);
+	};
+	const report = await select("keeps");
+	await assertJsonSchema("elaborated-export-metadata", report.elaboration.metadata);
+	const symbol = report.bindingIr.document.declarations[0];
+	const [claim] = symbol.source.extensions["lean-lang.org/checked-claims"];
+	assert.equal(claim.subject, "Shop.keep");
+	assert.equal(claim.export, "Shop.keepNat");
+	assert.deepEqual(claim.specialization.types, ["Nat"]);
+	assert.match(claim.statement, /→/u);
+	assert.match(claim.notation, /\(n = 0\) →/u);
+	assert.doesNotMatch(claim.notation, /✝/u);
+	assert.equal(claim.parameter, null);
+	assert.deepEqual(claim.axioms, []);
+	assert.match(claim.evidenceSha256, /^[a-f0-9]{64}$/u);
+	for(const [name, reason] of [["unrelated", "expected"], ["mentions", "expected"], ["unfinished", "sorryAx"]])
+		await t.test(name, () => assert.rejects(() => select(name),
+			error => error.code === "lean-metadata-extractor-failed" && JSON.stringify(error.details).includes(reason)));
+	await saveLakeFile(context.root, "Shop.lean", source.replace("n = 0 → f n = 0", "n = 1 → f n = 1"));
+	await assert.rejects(() => select("keeps", { evidenceSha256: claim.evidenceSha256 }), /evidence has changed/u);
+});
 
 test("Lean accepts checked recursion but rejects partial and foreign callees", { skip: !enabled }, async t => {
 	const context = await lakeWorkspaceFixture(t);
@@ -371,6 +443,20 @@ test("Lean-produced checked records retain refined fields without weakening inpu
 			, predicate: { kind: "checked-record", constructor: "Sample.mkPacket" }
 		};
 		assert.equal(validateElaboratedMetadata(report, request), true);
+		const item = report.modules[0].declarations[0];
+		const label = { constructor: "Sample.mkPacket", code: "packet.invalid", field: "payload" };
+		item.rejections = [label];
+		assert.equal(validateElaboratedMetadata(report, request), true);
+		for(const invalid of [
+			[], [label, label], [{ ...label, field: "proof" }]
+			, [{ ...label, constructor: "Sample.notSelected" }]
+			, [{ ...label, code: "validation.fin" }], [{ ...label, field: "__proto__" }]
+			, [{ ...label, parameters: { raw: "secret" } }]
+		]) {
+			item.rejections = invalid;
+			assert.throws(() => validateElaboratedMetadata(report, request)
+				, { code: "invalid-elaborated-metadata" });
+		}
 	}
 	{
 		const { request, report } = sample();
@@ -907,6 +993,10 @@ end Shop
 	assert.deepEqual(words.result.type, words.parameters[0].type);
 	assert.deepEqual(definitions.find(item => item.name === "firstWord").parameters.map(item => item.type.name), ["uint32", "string"]);
 	const keep = definitions.find(item => item.name === "keepWord");
+	const names = name => definitions.find(item => item.name === name).source.extensions["lean-lang.org/parameter-names"];
+	assert.deepEqual(names("keepWord"), ["value"]);
+	assert.deepEqual(names("firstWord"), ["a", "_b"]);
+	assert.deepEqual(names("pickWord"), ["useValue", "value"]);
 	assert.equal(keep.source.declaration, "Shop.keep");
 	assert.deepEqual(keep.source.extensions["lean-lang.org/theorem-references"], ["Shop.keep_eq"]);
 	assert.deepEqual(keep.assurance, []);

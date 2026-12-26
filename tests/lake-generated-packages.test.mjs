@@ -23,6 +23,7 @@ import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { buildComponentNpmPackages } from "../src/release/component-npm-package.mjs";
 import { verifyComponentPackageReceipt } from "../src/release/component-package-receipt.mjs";
 import { runComponentReproducibilityGate } from "../src/release/component-reproducibility-gate.mjs";
+import { npmEngineRunner } from "./helpers/npm-packaging.mjs";
 import { verifyPublishManifest } from "../src/release/publish-manifest.mjs";
 import { stageCpanPackage, archiveCpanPackage } from "../src/release/cpan-package.mjs";
 import { installCpanArchive } from "../scripts/test-perl-package-consumer.mjs";
@@ -268,6 +269,7 @@ for(const drift of [false, true]) test(`generated ${profile} npm publication dry
 	const check = () => runComponentReproducibilityGate({ projectRoot: context.root
 		, outputRoot, engineRoot, targets: ["npm"]
 		, environment: { LEAN_BRIDGE_BUILD_BACKEND: "nix", LEAN_BRIDGE_RUNTIME_ROOT: resolve(runtimeRoot) }
+		, runner: npmEngineRunner
 		, build: options => buildCanonicalProject({ ...options, runner }) });
 	if(drift)
 	{

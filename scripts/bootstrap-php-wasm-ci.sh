@@ -34,12 +34,8 @@ fi
 
 mkdir -p "$LEAN_BRIDGE_PROJECT_ROOT/.toolchains" "$LEAN_BRIDGE_PHP_WASM_SDK"
 
-if [[ ! -d "$LEAN_BRIDGE_PHP_WASM_EMSDK/.git" ]]; then
-  git clone --filter=blob:none --no-checkout \
-    https://github.com/emscripten-core/emsdk.git \
-    "$LEAN_BRIDGE_PHP_WASM_EMSDK"
-fi
-git -C "$LEAN_BRIDGE_PHP_WASM_EMSDK" fetch --depth 1 origin "$LEAN_BRIDGE_EMSDK_COMMIT"
+fetch_source="$LEAN_BRIDGE_PROJECT_ROOT/scripts/fetch-pinned-source.sh"
+bash "$fetch_source" "$LEAN_BRIDGE_PHP_WASM_EMSDK" https://github.com/emscripten-core/emsdk.git "$LEAN_BRIDGE_EMSDK_COMMIT"
 git -C "$LEAN_BRIDGE_PHP_WASM_EMSDK" checkout --detach "$LEAN_BRIDGE_EMSDK_COMMIT"
 "$LEAN_BRIDGE_PHP_WASM_EMSDK/emsdk" install "$LEAN_BRIDGE_EMSDK_VERSION"
 "$LEAN_BRIDGE_PHP_WASM_EMSDK/emsdk" activate "$LEAN_BRIDGE_EMSDK_VERSION"
@@ -56,12 +52,7 @@ if [[ "$LEAN_BRIDGE_EMCC_VERSION" != *" $LEAN_BRIDGE_EMSDK_VERSION ($LEAN_BRIDGE
   exit 1
 fi
 
-if [[ ! -d "$LEAN_BRIDGE_PHP_WASM_SOURCE/.git" ]]; then
-  git clone --filter=blob:none --no-checkout \
-    https://github.com/seanmorris/php-wasm.git \
-    "$LEAN_BRIDGE_PHP_WASM_SOURCE"
-fi
-git -C "$LEAN_BRIDGE_PHP_WASM_SOURCE" fetch --depth 1 origin "$LEAN_BRIDGE_PHP_WASM_COMMIT"
+bash "$fetch_source" "$LEAN_BRIDGE_PHP_WASM_SOURCE" https://github.com/seanmorris/php-wasm.git "$LEAN_BRIDGE_PHP_WASM_COMMIT"
 git -C "$LEAN_BRIDGE_PHP_WASM_SOURCE" checkout --detach "$LEAN_BRIDGE_PHP_WASM_COMMIT"
 
 LEAN_BRIDGE_PHP_MARKER="$LEAN_BRIDGE_PHP_SOURCE/.lean-bridge-configured"
@@ -69,12 +60,7 @@ LEAN_BRIDGE_PHP_MARKER_VALUE="$LEAN_BRIDGE_PHP_COMMIT:$LEAN_BRIDGE_PHP_WASM_COMM
 if [[ ! -f "$LEAN_BRIDGE_PHP_MARKER" ]] || \
   [[ "$(<"$LEAN_BRIDGE_PHP_MARKER")" != "$LEAN_BRIDGE_PHP_MARKER_VALUE" ]] || \
   [[ ! -f "$LEAN_BRIDGE_PHP_SOURCE/main/php_config.h" ]]; then
-  if [[ ! -d "$LEAN_BRIDGE_PHP_SOURCE/.git" ]]; then
-    git clone --filter=blob:none --no-checkout \
-      https://github.com/php/php-src.git \
-      "$LEAN_BRIDGE_PHP_SOURCE"
-  fi
-  git -C "$LEAN_BRIDGE_PHP_SOURCE" fetch --depth 1 origin "$LEAN_BRIDGE_PHP_COMMIT"
+  bash "$fetch_source" "$LEAN_BRIDGE_PHP_SOURCE" https://github.com/php/php-src.git "$LEAN_BRIDGE_PHP_COMMIT"
   git -C "$LEAN_BRIDGE_PHP_SOURCE" checkout --detach --force "$LEAN_BRIDGE_PHP_COMMIT"
   git -C "$LEAN_BRIDGE_PHP_SOURCE" clean -ffdx
   git -C "$LEAN_BRIDGE_PROJECT_ROOT" apply --no-index -p2 \

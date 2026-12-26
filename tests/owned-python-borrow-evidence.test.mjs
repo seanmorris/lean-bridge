@@ -119,13 +119,13 @@ test("Python borrow evidence rejects missing observations, forged lifetimes and 
 	}
 });
 
-test("Python borrow CI requires eight enabled tests and all runtime and package reports", async () => {
+test("Python borrow CI requires nine enabled tests and all runtime and package reports", async () => {
 	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
 	const manifest = JSON.parse(await readFile("package.json", "utf8"));
 	assertOwnedPythonBorrowCi(workflow, manifest);
 	for(const line of [
 		"          npm run test:owned-python-borrows > build/owned-python-borrows.log 2>&1"
-		, "          rg '^# pass 8$' build/owned-python-borrows.log"
+		, "          rg '^# pass 9$' build/owned-python-borrows.log"
 		, "          rg '^# fail 0$' build/owned-python-borrows.log"
 		, "          rg '^# skipped 0$' build/owned-python-borrows.log"
 		, "          test -s build/owned-python-borrows/ordinary.json"

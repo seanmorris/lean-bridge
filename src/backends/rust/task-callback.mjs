@@ -19,7 +19,7 @@ export const rustRetainedEntry = options => {
 	const value = shape(e.result), error = e.effect === "EIO" && shape(e.error);
 	const type = x => x.c ? x.c.input : `impl Fn(${x.input.host})->Result<${x.reply.host},CallbackError>+'static`;
 	const out = `Result<CallbackTask<${value.host}${error ? "," + error.host : ""}>,Error>`, decl = JSON.stringify(e.declaration);
-	pub.push(`/// Lean declaration: \`${e.declaration}\`. Starts without blocking the owner; factory failures arrive on await.
+	pub.push(`${options.docs ?? `/// Lean declaration: \`${e.declaration}\`. Starts without blocking the owner; factory failures arrive on await.`}
 pub fn ${name}(${ps.map(x => x.name + ":" + type(x)).join(",")})->${out}{native::call${i}(${ps.map(x => x.name).join(",")})}`);
 	const base = prefix + "_" + e.name + "_";
 	const start = sym(base + "start", [...args.map(x => x.c.arg), "*mut Handle"]);

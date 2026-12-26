@@ -1,5 +1,5 @@
 /** @file Amanatides–Woo traversal with the installed package. */
-import * as api from "@lean-gallery/voxel";
+import * as api from "@lean-bridge/voxel";
 
 for(const cell of api.trace(0, 0, 0, 8, 5, 2))
 {

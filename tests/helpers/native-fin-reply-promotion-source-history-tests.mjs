@@ -12,7 +12,7 @@ import test from "node:test";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { nativeFinReplyPromotionObservation, nativeFinReplyPromotionObservationIds } from "./native-fin-reply-promotion-references.mjs";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
-import { beforeNodeConsumerBudgetSource } from "./node-consumer-budget-source-history.mjs";
+import { nativeReplyInventory } from "./native-reply-inventory.mjs";
 import { beforeNativeFinReplyPromotionSource, nativeFinReplyPromotionChangedPaths, nativeFinReplyPromotionHistoryPath, reverseNativeFinReplyPromotionUpdate } from "./native-fin-reply-promotion-source-history.mjs";
 
 test("Native Fin reply promotion integration authenticates each exact source predecessor", async () => {
@@ -35,21 +35,9 @@ test("Native Fin reply promotion integration authenticates each exact source pre
 });
 
 test("Native Fin reply promotion preserves older evidence claims and all but the two reconciled observations", async () => {
-	const path = "docs/type-surface.v1.json", text = beforeNodeConsumerBudgetSource(path, await readFile(path, "utf8"));
-	const document = JSON.parse(text), previous = JSON.parse(beforeNativeFinReplyPromotionSource(path, text));
-	const record = JSON.parse(await readFile(nativeFinReplyPromotionHistoryPath, "utf8"));
-	const byPath = new Map(record.updates.map(update => [update.path, update]));
-	let refreshed = 0;
-	for(const evidence of previous.evidence) for(const file of evidence.files)
-	{
-		const update = byPath.get(file.path);
-		if(update && update.previousSha256 === file.sha256)
-		{
-			assert.equal(sha256(beforeNodeConsumerBudgetSource(file.path, await readFile(file.path, "utf8"))), update.currentSha256);
-			file.sha256 = update.currentSha256; refreshed++;
-		}
-	}
-	assert.ok(refreshed > 0);
+	const { document, previous } = await nativeReplyInventory(
+		nativeFinReplyPromotionHistoryPath, reverseNativeFinReplyPromotionUpdate
+	);
 	assert.deepEqual(document.evidence.slice(0, previous.evidence.length), previous.evidence);
 	assert.equal(document.evidence.length, previous.evidence.length + 1);
 	assert.deepEqual(document.observations, previous.observations.map(item =>

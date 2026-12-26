@@ -23,14 +23,24 @@ for(const reviewed of [false, true]) test(`public ${reviewed ? "reviewed" : "ord
 	const compilerEnvironment = { ...process.env
 		, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk")
-		, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3-browser") };
+		, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser") };
 	const runner = { capture: async request => {
 		if(request.command === "unavailable-docker") throw Object.assign(new Error("Test Docker is unavailable"), { code: "ENOENT" });
 		assert.equal(request.command, "test-nix");
 		if(request.args[0] === "--version") return { stdout: "nix (Nix) 2.24.11", stderr: "", code: 0 };
 		const arg = key => request.args[request.args.indexOf(key) + 1];
 		const document = JSON.parse(await readFile(arg("--request"), "utf8"));
-		assert.equal(document.schemaVersion, 4); assert.equal(document.cache.policy, "refresh");
+		if(invocations.length === 0)
+		{
+			assert.equal(document.schemaVersion, 4);
+			assert.equal(document.cache.policy, "refresh");
+		}
+		else
+		{
+			assert.equal(document.kind, "lean-bridge-npm-pack");
+			assert.equal(document.profile, "owned");
+			assert.equal(document.engine, invocations[0].engine.identitySha256);
+		}
 		assert.ok(request.args.includes("--refresh"));
 		invocations.push(document);
 		await executeComponentEngineRequest({ requestPath: arg("--request")
@@ -50,7 +60,7 @@ for(const reviewed of [false, true]) test(`public ${reviewed ? "reviewed" : "ord
 			, LEAN_BRIDGE_JS_EMSDK: "/absent/author-emsdk"
 			, LEAN_BRIDGE_JS_INPUTS: "/absent/author-headers"
 			, LEAN_BRIDGE_RUNTIME_ROOT: resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy") } });
-	assert.equal(invocations.length, 1); assert.equal(result.backend, "native-nix");
+	assert.equal(invocations.length, 2); assert.equal(result.backend, "native-nix");
 	assert.equal(result.engineRequest, "javascript-wasm/engine-execution-request.json");
 	assert.deepEqual(JSON.parse(await readFile(join(output, result.engineRequest), "utf8")), invocations[0]);
 	const report = JSON.parse(await readFile(join(output, result.engineReport), "utf8"));
@@ -81,7 +91,8 @@ const callback=api.dispatch(value);assert.deepEqual(callback(input=>input),value
 resource.dispose();assert.equal(api.close(),true);console.log("owned engine consumer passed");
 `);
 	assert.equal((await run(process.execPath, ["call.mjs"])).stdout, "owned engine consumer passed\n");
-	t.diagnostic(JSON.stringify({ reviewed, engineInvocations: 1
+	t.diagnostic(JSON.stringify({ reviewed, engineInvocations: invocations.length
+		, compilerInvocations: 1, packingInvocations: 1
 		, ignoredHostSdk: true, installedNode: true, producerRemoved: true
 		, requestSchema: 4, injectedTransport: true, nixIsolation: false }));
 });

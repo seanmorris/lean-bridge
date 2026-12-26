@@ -146,7 +146,10 @@ test("WIT reads the accessor once, only after a refusing closure's invalid statu
 	const accessor = `${native.layout.prefix}_callable_graph_error`;
 	const wit = renderWitGraphCallableHostSource(compileCallableWitGraphModel(ir), new Uint8Array([0]));
 	assert.equal(occurrences(wit, `${accessor}()`), 1);
-	assert.match(wit, new RegExp(`if \\(status\\) \\{ const char \\*refusal = status == 1 \\? ${accessor}\\(\\) : NULL;\\n {6}if \\(refusal\\) lb_record_text\\(session, refusal, strlen\\(refusal\\)\\);\\n {6}else lb_record_text\\(session, "Native Lean closure call failed"`, "u"));
+	assert.ok(wit.includes(`if (status) {
+      const char *refusal = status == 1 ? ${accessor}() : NULL;
+      if (refusal) lb_record_text(session, refusal, strlen(refusal));
+      else lb_record_text(session, "Native Lean closure call failed", sizeof("Native Lean closure call failed") - 1); }`));
 	const plain = renderWitGraphCallableHostSource(compileCallableWitGraphModel(structuredCallableReviewedIr()), new Uint8Array([0]));
 	assert.doesNotMatch(plain, /callable_graph_error/u);
 	for(const [path, text] of Object.entries(generateCallableCGraphPackage(ir).files))

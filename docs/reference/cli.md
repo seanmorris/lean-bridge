@@ -16,6 +16,14 @@ Commands:
   build                Build the canonical artifact set
   publish              Verify and publish configured package projections
   verify               Check a local package handoff or authenticate a signed archive
+  inspect              Read the rules and theorem statements for a package function offline
+
+Inspection:
+  --package <path>      Installed npm package directory or npm release directory
+  --symbol <name>       Exported function, for example width
+  --receipt <path>      Compare installed files with the original npm archives
+  --evidence <path>     Optional editor evidence map; requires --evidence-sha256
+  --evidence-sha256 <id> Independently recorded SHA-256 of that map
 
 Common options:
   --format human|json  Final result format, defaults to human
@@ -83,6 +91,25 @@ An explicit `--output` writes the version-2 analysis report, available Binding I
 
 The parser also accepts `--bundle` and `--authorization`, but both `publish` modes return `blocked` when either is supplied: `publish` consumes one manifest, and `publish --dry-run` builds its own candidate. [Release Lean Bridge](../contributing/production-release.md) describes the universal release procedure.
 
+## Inspect an npm function
+
+With an [installed CLI](../consume/receive-package.md), you can [read a function’s guarantees](../concepts/auditable-claims.md#inspect-an-installed-function) without importing the package. Use the exported TypeScript name. For example, set `release` to the directory containing the original npm archives and receipt:
+
+```sh
+release=/absolute/path/to/release/packages/npm
+lean-bridge inspect --package "$release" --symbol width
+lean-bridge inspect --package node_modules/intervals --symbol width \
+  --receipt "$release/package-set-receipt.json" --json
+```
+
+The first command reads the archives directly. Keep the receipt’s `.sha256` file next to it. For older releases containing only `component-package-receipt.json`, use that receipt instead. The second command also compares the files in both installed packages with their archives. It expects a flat npm installation with the shared runtime in the same `node_modules` tree. Symlinks, extra files, and missing files fail comparison.
+
+With a package-set receipt, `inspect` checks the binding metadata against the npm component’s compiled profile. It also checks the shared runtime’s identity file and package metadata against that profile. A matching receipt checksum alone can’t catch a profile copied from a different build.
+
+An installed directory without `--receipt` reports metadata only. The CLI checks the binding manifest against the recorded declarations, but has no original archive to compare. The inspector reads generated npm packages with version 3 or 4 binding metadata. It expects regular files and limits each package to 64 MiB and 4,096 entries.
+
+In JSON, `result.claims` keeps the theorem statements, source locations, and axioms. `result.related` lists references separately. The optional [editor evidence map](../../integrations/guarantees/README.md) requires both `--evidence` and `--evidence-sha256`. `result.integrity.receiptSha256` is null without a receipt. Inspection never authenticates a publisher. Use signed archive verification for that.
+
 ## Defaults and configuration
 
 For `lean-bridge build` with no CLI configuration or environment overrides and no interactive terminal, the parser returns:
@@ -120,7 +147,7 @@ The [result schema](../../schema/cli-result.schema.json) requires these fields:
 | Required JSON field | Schema |
 | --- | --- |
 | `schemaVersion` | `2` |
-| `command` | `[{"enum":["analyze","build","publish","verify"]},{"type":"null"}]` |
+| `command` | `[{"enum":["analyze","build","publish","verify","inspect"]},{"type":"null"}]` |
 | `mode` | `[{"enum":["execute","dry-run"]},{"type":"null"}]` |
 | `status` | `["ok","blocked","needs-input","failed","cancelled"]` |
 | `exitCode` | `[0,1,2,64,130]` |

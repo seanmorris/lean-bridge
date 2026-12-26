@@ -1,5 +1,5 @@
 /** @file Exercise the installed myers package. */
-import { prepare, solve } from "@lean-gallery/myers";
+import { prepare, solve } from "@lean-bridge/myers";
 
 // Pack small unsigned words in little-endian order.
 const words = (...values) => Uint8Array.from(values.flatMap(n => [n, 0, 0, 0]));

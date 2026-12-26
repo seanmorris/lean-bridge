@@ -25,8 +25,8 @@ import {
 	, retainDirectProofErasurePhpComponents
 } from "./helpers/direct-proof-erasure-packages.mjs";
 import {
-	directProofErasurePhpConsumerSource, directProofErasurePhpParameter
-	, directProofErasurePhpProfiles, directProofErasurePhpReturnType
+	assertDirectProofErasurePhpApi, directProofErasurePhpConsumerSource
+	, directProofErasurePhpProfiles
 } from "./helpers/direct-proof-erasure-php-report.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import {
@@ -48,18 +48,12 @@ const outputFor = route => resolve((
 ).replace("{route}", route));
 const apiPath = (root, profile) => join(root, "vendor/example"
 	, `${profile === "php-wasm" ? "directprooferasure-php-wasm" : "directprooferasure"}/src/Api.php`);
-const phpInvalid = (route, profile) => `try {
-    \\LeanDirectprooferasure\\keep(_before: true, ${directProofErasurePhpParameter(route)}: ${profile === "php-native" ? "0" : "\\Brick\\Math\\BigInteger::of(0)"}, _after: true);
+const phpInvalid = profile => `try {
+    \\LeanDirectprooferasure\\keep(_before: true, value: ${profile === "php-native" ? "0" : "\\Brick\\Math\\BigInteger::of(0)"}, _after: true);
     throw new \\RuntimeException('Proof arguments were accepted');
 } catch (\\Error $error) {
     if (!str_contains($error->getMessage(), 'Unknown named parameter $_before')) throw $error;
 }`;
-const assertApi = (source, route, profile) => {
-	assert.ok(source.includes(
-		`function keep(mixed $${directProofErasurePhpParameter(route)}): ${directProofErasurePhpReturnType(profile)}`
-	));
-	assert.doesNotMatch(source, /(?:\bTrue\b|\bproof\b|_before|_after)/iu);
-};
 
 for(const route of routes) test(
 	`installed direct proof-erasure PHP packages reproduce and relocate ${route}`
@@ -141,10 +135,10 @@ for(const route of routes) test(
 			"tests/fixtures/direct-proof-erasure-consumers/php.php", "utf8"
 		);
 		const nativeSource = directProofErasurePhpConsumerSource(fixtureSource, {
-			route, profile: "php-native"
+			route, profile: "php-native", version: 2
 		});
 		const wasmFixtureSource = directProofErasurePhpConsumerSource(fixtureSource, {
-			route, profile: "php-wasm"
+			route, profile: "php-wasm", version: 2
 		});
 		const consumer = join(suite, "consumers"), observations = [];
 
@@ -162,7 +156,7 @@ for(const route of routes) test(
 		});
 		const nativeRoot = join(consumer, "php-native");
 		const nativeApi = await readFile(apiPath(nativeRoot, "php-native"));
-		assertApi(nativeApi.toString(), route, "php-native");
+		assertDirectProofErasurePhpApi(nativeApi.toString(), "php-native");
 		const relocatedNative = join(consumer, "php-native-relocated");
 		await rename(nativeRoot, relocatedNative);
 		await assert.rejects(access(nativeRoot), { code: "ENOENT" });
@@ -190,7 +184,7 @@ for(const route of routes) test(
 			, executions: nativeExecutions
 			, negativeProofArgument: {
 				rejected: true
-				, namedArguments: `_before,${directProofErasurePhpParameter(route)},_after`
+				, namedArguments: "_before,value,_after"
 				, attempts: 4
 			}
 		});
@@ -204,14 +198,14 @@ for(const route of routes) test(
 			, environment
 			, fixture: {
 				source: () => wasmFixtureSource, success: "direct-proof-php"
-				, phpInvalid: phpInvalid(route, "php-wasm"), removeHandoff: true
+				, phpInvalid: phpInvalid("php-wasm"), removeHandoff: true
 			}
 		});
 		await assert.rejects(access(handoff), { code: "ENOENT" });
 		const wasmRoot = join(consumer, "php-wasm");
 		const wasmSource = await readFile(join(wasmRoot, "weak.php"));
 		const wasmApi = await readFile(apiPath(wasmRoot, "php-wasm"));
-		assertApi(wasmApi.toString(), route, "php-wasm");
+		assertDirectProofErasurePhpApi(wasmApi.toString(), "php-wasm");
 		const driver = await readFile(join(wasmRoot, "driver.mjs"));
 		await saveLakeFile(records, "php-wasm/consumer.php", wasmSource);
 		await saveLakeFile(records, "php-wasm/Api.php", wasmApi);
@@ -226,12 +220,12 @@ for(const route of routes) test(
 			, browserVersion: wasm.browserVersion, executions: wasm.executions
 			, negativeProofArgument: {
 				rejected: true
-				, namedArguments: `_before,${directProofErasurePhpParameter(route)},_after`
+				, namedArguments: "_before,value,_after"
 				, attempts: 24
 			}
 		});
 		const report = {
-			schemaVersion: 1, route, profiles: directProofErasurePhpProfiles
+			schemaVersion: 2, route, profiles: directProofErasurePhpProfiles
 			, producerCommit, builds, receipt, observations
 			, reproducible: true, independentBuilds: 2
 			, authorInputsUnchanged: true, sourceRemovedBeforeInstallation: true

@@ -1455,6 +1455,7 @@ def describeScalarSignature (request : Request) (type : Expr) : MetaM (Array Jso
       let binder ← argument.fvarId!.getDecl
       let text ← expression binder.type
       parameters := parameters.push <| obj [("name", str binder.userName.toString),
+        ("anonymous", toJson (binder.userName.isAnonymous || binder.userName.hasMacroScopes)),
         ("binderInfo", str (binderName binder.binderInfo)), ("typeExpression", str text)]
       let proof ← isProp binder.type
       let reason := if binder.binderInfo == .instImplicit then some "instance-parameter"
@@ -1637,6 +1638,9 @@ partial def contractProblem (contract projection : Json) (owned : Bool := false)
     (depth : Nat := 0) : Option String := Id.run do
   let parameters := (projection.getObjValAs? (Array Json) "parameters").toOption.getD #[]
   let receiverKind := (contract.getObjValAs? String "receiver").toOption
+  if let .ok names := contract.getObjValAs? (Array Json) "parameterNames" then
+    if names.size != parameters.size then
+      return some "parameterNames must cover the exact runtime argument count"
   if let some kind := receiverKind then
     if !owned then return some "receiver exports require the explicit ownership-aware profile"
     let receiver := (parameters[0]?.bind fun p => (p.getObjVal? "type").toOption).getD Json.null
@@ -1905,6 +1909,121 @@ def loadBuiltinIndex {α β σ : Type} [Inhabited σ]
   let state ← extension.addImportedFn entries { env := env, opts := {} }
   return extension.setState env state
 
+/- Only a theorem of the form `Specification subject` can be selected.
+   Checking the application structurally keeps a mention, or even an equal
+   but differently named implementation, from becoming a claim. -/
+def claimSource (context : MetadataContext) (name : Name) : MetaM Json := do
+  let env ← getEnv
+  let some index := env.getModuleIdxFor? name | throwError "no source module for {name}"
+  let moduleName := env.header.moduleNames[index.toNat]!.toString
+  let some source := context.modules.find? (·.name == moduleName)
+    | throwError "{name} is outside the captured modules"
+  let some ranges ← findDeclarationRanges? name | throwError "missing source range for {name}"
+  if isPrivateName name || isProtected env name then throwError "claims require public declarations: {name}"
+  return obj [("path", str source.sourcePath), ("sha256", str source.sourceSha256),
+    ("line", toJson ranges.range.pos.line)]
+
+-- A second rendering for readers. Only replace known, fully applied operators.
+-- Leave every other expression to Lean, and retain the original statement too.
+partial def claimNotation (e : Expr) : MetaM String := do
+  let e := e.consumeMData
+  if let .forallE name domain body bi := e then
+    let lhs ← claimNotation domain
+    if !body.hasLooseBVar 0 && (← isProp domain) then
+      return s!"({lhs} → {← claimNotation (body.instantiate1 (mkConst ``True))})"
+    let fresh := (← getLCtx).getUnusedName name.eraseMacroScopes
+    return ← withLocalDecl fresh bi domain fun x => do
+      return s!"∀ ({← ppExpr x} : {lhs}), {← claimNotation (body.instantiate1 x)}"
+  let args := e.getAppArgs
+  let op := match e.getAppFn.constName?, args.size with
+    | some ``Eq, 3 => some "="
+    | some ``Iff, 2 => some "↔"
+    | some ``And, 2 => some "∧"
+    | some ``LE.le, 4 => some "≤"
+    | some ``HAdd.hAdd, 6 => some "+"
+    | _, _ => none
+  if let some symbol := op then
+    let lhs ← claimNotation args[args.size - 2]!
+    let rhs ← claimNotation args[args.size - 1]!
+    return s!"({lhs} {symbol} {rhs})"
+  return (← ppExpr e).pretty
+
+private partial def checkedConstructors (value : Json) : List String :=
+  match value with
+  | .obj fields =>
+    if (value.getObjValAs? String "kind").toOption == some "checked-record" then
+      (value.getObjValAs? String "constructor").toOption.toList
+    else fields.toList.flatMap fun (_, child) => checkedConstructors child
+  | .arr children => children.toList.flatMap checkedConstructors
+  | _ => []
+
+/-- A constructor may label its sole rejection with two string literals. Never
+evaluate user code, read values, or expose the record's erased proof fields. -/
+def attachRejections (item : Json) : MetaM Json := do
+  unless (item.getObjValAs? Bool "selected").toOption == some true do return item
+  let projection ← ofExcept <| item.getObjVal? "projection"
+  let mut reasons := #[]
+  for constructor in (checkedConstructors projection).eraseDups do
+    let name := constructor.toName ++ `rejection
+    let some info := (← getEnv).find? name | continue
+    let some value := info.value? | throwError "{name} must be a literal pair"
+    unless value.isAppOfArity ``Prod.mk 4 do throwError "{name} must be a literal pair"
+    let .lit (.strVal code) := value.getAppArgs[2]! | throwError "{name} needs a literal code"
+    let .lit (.strVal field) := value.getAppArgs[3]! | throwError "{name} needs a literal field"
+    let ctor ← getConstInfo constructor.toName
+    forallTelescopeReducing ctor.type fun args _ => do
+      unless ← args.anyM (fun arg => do return (← arg.fvarId!.getDecl).userName.toString == field) do
+        throwError "{name} must name a public constructor input"
+    reasons := reasons.push <| obj [("constructor", str constructor), ("code", str code), ("field", str field)]
+  return if reasons.isEmpty then item else item.setObjVal! "rejections" (toJson reasons)
+
+def attachClaims (request : Request) (context : MetadataContext) (item : Json) : MetaM Json := do
+  let identity ← ofExcept <| item.getObjValAs? String "identity"
+  let some selection := request.contracts.bind (fun contracts =>
+      (contracts.getObjVal? identity).toOption.bind fun contract =>
+        (contract.getObjVal? "claims").toOption) | return item
+  let claims ← ofExcept <| selection.getArr?
+  let specialization := (request.specializations.getD #[]).find? (·.name == identity)
+  let application ← match specialization with
+    | some chosen => specialize chosen
+    | none => pure (mkConst identity.toName)
+  let projection ← ofExcept <| item.getObjVal? "projection"
+  let parameters ← ofExcept <| projection.getObjValAs? (Array Json) "parameters"
+  let mut results := #[]
+  for row in claims do
+    let theoremName := (← ofExcept <| row.getObjValAs? String "theorem").toName
+    let spec := (← ofExcept <| row.getObjValAs? String "specification").toName
+    let mut subject := application
+    if let .ok index := row.getObjValAs? Nat "parameter" then
+      let some site := parameters[index]? | throwError "no runtime parameter {index} for {identity}"
+      let type ← ofExcept <| site.getObjVal? "type"
+      unless (type.getObjValAs? String "kind").toOption == some "refinement" do
+        throwError "claim requires a directly checked parameter at {identity}[{index}]"
+      let predicate ← ofExcept <| type.getObjVal? "predicate"
+      let ctor ← ofExcept <| predicate.getObjValAs? String "constructor"
+      subject := mkConst ctor.toName
+    let .thmInfo proof ← getConstInfo theoremName | throwError "{theoremName} is not a theorem"
+    let .defnInfo definition ← getConstInfo spec | throwError "{spec} is not a definition"
+    let expected := mkApp (mkConst spec) subject
+    unless proof.levelParams.isEmpty && definition.levelParams.isEmpty &&
+        proof.type.consumeMData == expected do
+      throwError "expected {theoremName} to prove {expected}, got {proof.type}"
+    let .lam _ _ body _ := definition.value.consumeMData | throwError "{spec} must take a function"
+    unless body.hasLooseBVar 0 do throwError "{spec} ignores its subject"
+    let statement := body.instantiate1 subject
+    let axioms := (← collectAxioms theoremName).map (·.toString) |>.qsort (· < ·)
+    for ax in axioms do
+      unless ["propext", "Classical.choice", "Quot.sound"].contains ax do
+        throwError "{theoremName} depends on unsupported axiom {ax}"
+    let subjectName := subject.getAppFn.constName!
+    results := results.push <| obj [
+      ("theorem", str theoremName.toString), ("specification", str spec.toString),
+      ("subject", str subjectName.toString), ("statement", str (← expression statement)),
+      ("notation", str (← claimNotation statement)),
+      ("theoremSource", ← claimSource context theoremName), ("specificationSource", ← claimSource context spec),
+      ("subjectSource", ← claimSource context subjectName), ("axioms", toJson axioms)]
+  return item.setObjVal! "claims" (toJson results)
+
 def extractMetadata (request : Request) (parentAliases : Option (IO.Ref ParentAliasCache) := none) : MetaM Json := do
   let some context := request.metadata | throwError "metadata context is required"
   let profile := request.profile.getD "component-scalars-v1"
@@ -2005,6 +2124,9 @@ def extractMetadata (request : Request) (parentAliases : Option (IO.Ref ParentAl
         if (item.getObjVal? "source").toOption == some Json.null then
           diagnostics := diagnostics.push <| diagnostic "extractor-failure" "missing-source-position"
             s!"Lean supplied no source range for {selection.declaration}" source.name (some selection.name)
+    if request.contracts.isSome then
+      items ← items.mapM attachRejections
+      items ← items.mapM (attachClaims request context)
     let imports := env.header.moduleData[moduleIndex.toNat]!.imports.map (·.module.toString)
       |>.toList |>.mergeSort (· < ·) |>.eraseDups |>.toArray
     modules := modules.push <| obj [("name", str source.name), ("sourcePath", str source.sourcePath),

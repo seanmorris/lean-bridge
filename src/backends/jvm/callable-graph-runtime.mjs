@@ -3,7 +3,12 @@
  *
  * @file
  */
-export const state = `
+/**
+ * Generate exception handling for the package’s callback contract.
+ *
+ * @param recovery - Whether checked callbacks report their position.
+ */
+export const state = recovery => `
     static final class ProcessGuard {
         private static final java.lang.invoke.MethodHandle PID = java.lang.foreign.Linker.nativeLinker().downcallHandle(
             java.lang.foreign.Linker.nativeLinker().defaultLookup().find("getpid").orElseThrow(), java.lang.foreign.FunctionDescriptor.of(java.lang.foreign.ValueLayout.JAVA_INT));
@@ -31,7 +36,7 @@ export const state = `
     }
     static void leaveCall() { int depth = DEPTH.get() - 1; if (depth == 0) DEPTH.remove(); else DEPTH.set(depth); }
     static final class CallbackFrame implements java.lang.AutoCloseable {
-        private volatile Throwable failure;
+        private volatile Throwable failure;${recovery ? "\n        private int argument;" : ""}
         private final java.lang.Thread thread = java.lang.Thread.currentThread();
         final _GraphTypes.Catalog catalog;
         final _GraphRuntime.Scope replies;
@@ -50,7 +55,7 @@ export const state = `
 		void finish(int status) {
 			if (failure != null) throw rethrow(failure);
 			if (status == 6) throw new LeanBridgeException(6, "Host callback failed", null);
-			if (status == 10) throw new LeanBridgeException(1, "Host callback result failed its Lean constructor", null);
+			if (status == 10) throw new ${recovery ? "Api.CallbackResultException(argument)" : 'LeanBridgeException(1, "Host callback result failed its Lean constructor", null)'};
 			_GraphRuntime.status(status);
         }
         @Override public void close() { java.lang.ref.Reference.reachabilityFence(roots); roots.clear(); }

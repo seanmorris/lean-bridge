@@ -21,6 +21,25 @@ test("C factories have site-typed calls and release without exposing a Lean poin
 	assert.match(pub.header,/demo_remember_drop\(demo_remember_closure \*fn\)/u);
 	assert.ok(!pub.symbols.some(s=>!s.startsWith("demo_")));
 	assert.doesNotMatch(pub.header,/dn_closure|lean_object|dispatch|\.fn\b/u);
+	const api={
+		declarations: [{
+			name: entry.name, parameters: entry.parameters, result: {type: {id: "fn"}}
+			, source: {declaration: entry.declaration, extensions: {}}
+			, documentation: {summary: "Remember this box. */", details: ""}
+		}]
+		, types: [{id: "fn", callable: {parameters: [{name: "value"}]}}]
+		, assurance: []
+	};
+	const render=()=>cHostFacade({...o,api,model,name: "demo",prefix: wire.prefix});
+	const documented=render();
+	assert.equal(documented.source,pub.source);
+	assert.deepEqual(documented.symbols,pub.symbols);
+	assert.ok(documented.header.includes("Remember this box. * /"));
+	assert.ok(documented.header.includes("demo_remember(demo_binding binding, demo_box box,"));
+	assert.ok(documented.header.includes("demo_remember_call(const demo_remember_closure *fn, uint32_t value_,"));
+	assert.ok(documented.header.includes("Closing the binding or dropping an alias makes this handle stale."));
+	api.declarations[0].parameters=[{name: "other",type: box}];
+	assert.throws(render,/C host signature differs/u);
 	for(const e of [{...entry,effect: "EIO"},{...entry,delivery: "task"},{...entry,parameters: [{name: "f",type: result}]}])
 		assert.throws(()=>emitWordHostExports({...o,entries: [e]},members,"c"),/closure|factory/u);
 });

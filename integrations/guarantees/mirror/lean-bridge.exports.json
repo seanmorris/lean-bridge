@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "DependentFin"
+  ],
+  "exports": [
+    "DependentFin.mirror"
+  ],
+  "targets": {
+    "npm": {
+      "name": "dependentfin",
+      "version": "1.0.0"
+    }
+  }
+}

@@ -9,6 +9,27 @@ import { ownedCallbackRecovery } from "../../build/owned-callback-carriers.mjs";
 import { ownedCppInputTransfers } from "./owned-transfers.mjs";
 import { ownedCppAnchoredTransfers, ownedCppValueCopies } from "./owned-borrows.mjs";
 import { ownedCppHostRecords } from "./owned-host-records.mjs";
+import { publicSlots, cComment } from "../c/editor.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+
+// An owned argument is only valid for as long as its underlying lease.
+// Describe the real handoff separately from the non-consuming inspection.
+const ownedHelp = (ir, declaration, names, item, sig, result) => {
+	const lines = editorOverview(ir, declaration, names);
+	for(const [i, name] of names.entries())
+	{
+		const note = item.transfers?.includes(i) ? "Transfers ownership when Lean receives the input, even if the call later fails."
+			: item.anchor === i ? "Keep this owner alive while using the borrowed result."
+				: sig.host[i] || sig.records[i] ? "Lean may call back during this operation. Callback arguments expire when it returns."
+					: "Read during the call.";
+		lines.push("@param " + name + " " + note);
+	}
+	if(result !== "void") lines.push(item.anchor === undefined ? "@return A value owned by the caller."
+		: "@return A view borrowed from " + names[item.anchor] + ".");
+	lines.push("@throws Error for an expired owner, an invalid input, or a native failure.");
+	if(sig.host.some(Boolean) || sig.records.some(Boolean)) lines.push("Exceptions from the callback propagate to the caller.");
+	return cComment(lines);
+};
 
 /**
  * Generate ordinary exports, callable resource operations and host adapters.
@@ -96,7 +117,8 @@ export const generateOwnedCppCallables = (ir, { transferredInputs = false, ancho
 			, `      owned_check${result.index}(${recovery}, 0, call.budget, call.state);`, "  }", "}");
 	}
 	const all = [...c.functions, ...c.callbacks, ...c.retains, ...c.hostFieldCalls];
-	const signature = (item, offset = 0, qualified = "") => {
+	const signature = (item, offset = 0, qualified = "", names = null, inspect = false) => {
+		const name = i => names?.[i] ?? "a" + i;
 		const params = item.parameters.map(id => nodes.get(id));
 		const wrapped = params.map((_, index) => wholeOwners && (item.anchor === index || item.transfers?.includes(index)));
 		const descriptors = params.map((_, index) => index >= offset && Boolean(c.hostArgument?.(item, index)));
@@ -111,9 +133,9 @@ export const generateOwnedCppCallables = (ir, { transferredInputs = false, ancho
 				, `requires (${constraints.join(" && ")})`] : []
 			, parameters: params.slice(offset).map((node, index) => {
 				const hostType = wrapped[index + offset] ? `Value<${node.hostName}>` : node.hostName;
-				return `${host[index + offset] || records[index + offset] ? `F${index + offset}&&` : item.transfers?.includes(index + offset) ? `${hostType}&&` : `const ${hostType}&`} a${index + offset}`;
+				return `${host[index + offset] || records[index + offset] ? `F${index + offset}&&` : !inspect && item.transfers?.includes(index + offset) ? `${hostType}&&` : `const ${hostType}&`} ${name(index + offset)}`;
 			}).join(", ")
-			, arguments: params.slice(offset).map((_, index) => host[index + offset] || records[index + offset] ? `std::forward<F${index + offset}>(a${index + offset})` : item.transfers?.includes(index + offset) ? `std::move(a${index + offset})` : `a${index + offset}`).join(", ") };
+			, arguments: params.slice(offset).map((_, index) => host[index + offset] || records[index + offset] ? `std::forward<F${index + offset}>(${name(index + offset)})` : !inspect && item.transfers?.includes(index + offset) ? `std::move(${name(index + offset)})` : name(index + offset)).join(", ") };
 	};
 	all.forEach((item, index) => {
 		const result = nodes.get(item.result), sig = signature(item);
@@ -128,19 +150,26 @@ export const generateOwnedCppCallables = (ir, { transferredInputs = false, ancho
 				return [`  ${node.cName} moved${parameter}{};`
 					, `  checked(${copy.cName}(call.state->require(), ${node.leaf ? "" : "&"}view${parameter}.value, &moved${parameter}, moves.owner(${group})));`];
 			})
-			, "  auto *session = call.state->require();", "  moves.arm();"] : [];
-		calls.push(...sig.prefix, `inline ${callResult(item)} owned_invoke${index}(${sig.parameters}) {`
-			, "  OwnedCall call(current_state());"
+			, "  auto *session = call.state->require();"] : [];
+		const views = ["  OwnedCall call(current_state());"
 			, ...sig.params.map((param, i) => sig.records[i] ? `  OwnedRecordView${param.index}<std::remove_reference_t<F${i}>>::check(a${i}, call);`
 				: `  ${sig.descriptors[i] ? `owned_check_callback${param.index}(${argument(i)}, call);` : `owned_check${param.index}(${argument(i)}, 0, call.budget, call.state);`}`)
 			, ...sig.params.map((param, i) => sig.records[i] ? `  auto view${i} = std::make_unique<OwnedRecordView${param.index}<std::remove_reference_t<F${i}>>>(a${i}, call);`
-				: `  ${sig.descriptors[i] ? `OwnedCallbackView${param.index}<${sig.wrapped[i] ? `const ${param.hostName}` : `std::remove_reference_t<F${i}>`}> view${i}(${argument(i)}, call);` : `OwnedView${param.index} view${i}(${argument(i)}, call.state);`}`)
+				: `  ${sig.descriptors[i] ? `OwnedCallbackView${param.index}<${sig.wrapped[i] ? `const ${param.hostName}` : `std::remove_reference_t<F${i}>`}> view${i}(${argument(i)}, call);` : `OwnedView${param.index} view${i}(${argument(i)}, call.state);`}`)];
+		const anchor = item.anchor !== undefined ? [`  auto *anchor = ValueAccess::lease(a${item.anchor}, call.state)->owner(call.state);`] : [];
+		const inputs = inspect => (moving.length ? "session" : "call.state->require()") + sig.params.map((param, i) => {
+			if(!moving.includes(i))
+				return `, ${sig.descriptors[i] || !param.leaf ? "&" : ""}view${i}${sig.records[i] ? "->" : "."}value${item.anchor === i ? ", anchor" : ""}`;
+			const slot = `moves.owner(${moving.indexOf(i)})`;
+			const owner = !inspect ? slot : wholeOwners ? `ValueAccess::lease(a${i}, call.state)->owner(call.state)` : "*" + slot;
+			return `, ${param.leaf ? "" : "&"}${wholeOwners ? `view${i}.value` : `moved${i}`}, ${owner}`;
+		}).join("");
+		calls.push(...sig.prefix, `inline ${callResult(item)} owned_invoke${index}(${sig.parameters}) {`
+			, ...views
 			, `  ${result.cName} returned{}; OwnedOutput output(call.state);`
-			, ...item.anchor !== undefined ? [`  auto *anchor = ValueAccess::lease(a${item.anchor}, call.state)->owner(call.state);`, "  output.anchored_result = true;"] : []
-			, ...prepare
-			, `  const auto status = ${item.cName}(${moving.length ? "session" : "call.state->require()"}${sig.params.map((param, i) => moving.includes(i)
-				? `, ${param.leaf ? "" : "&"}${wholeOwners ? `view${i}.value` : `moved${i}`}, moves.owner(${moving.indexOf(i)})`
-				: `, ${sig.descriptors[i] || !param.leaf ? "&" : ""}view${i}${sig.records[i] ? "->" : "."}value${item.anchor === i ? ", anchor" : ""}`).join("")}, &returned, &output.owner.value);`
+			, ...anchor, ...anchor.length ? ["  output.anchored_result = true;"] : []
+			, ...prepare, ...moving.length ? ["  moves.arm();"] : []
+			, `  const auto status = ${item.cName}(${inputs(false)}, &returned, &output.owner.value);`
 			, ...moving.length ? ["  moves.finish();"] : []
 			, "  if (call.error) std::rethrow_exception(call.error);", "  checked(status);"
 			, ...wrappedResult(item) ? [`  auto converted = owned_from${result.index}(returned, 0, call.budget, output);`
@@ -148,10 +177,29 @@ export const generateOwnedCppCallables = (ir, { transferredInputs = false, ancho
 				: [`  ${unit(result) ? "(void)" : "return "}owned_from${result.index}(returned, 0, call.budget, output);`], "}");
 		if(c.functions.includes(item) || item.hostRecordSlots)
 		{
-			const pub = signature(item, 0, "detail::").prefix;
 			const entry = item.hostRecordSlots ? c.functions.find(fn => fn.id === item.id) : item;
-			exports.push(...pub, `inline ${callResult(item)} ${entry.cName.slice(p.length + 1)}(${sig.parameters}) {`
-				, `  return detail::owned_invoke${index}(${sig.arguments});`, "}");
+			const name = entry.cName.slice(p.length + 1);
+			const declaration = ir.declarations.find(d => d.id === entry.id);
+			const names = publicSlots(declaration, p, true, ["detail", "checked", "std", "boost", "intptr_t", "uintptr_t"]);
+			const pub = signature(item, 0, "detail::", names);
+			if(names) exports.push(ownedHelp(ir, declaration, names, item, sig, callResult(item)));
+			exports.push(...pub.prefix, `inline ${callResult(item)} ${name}(${pub.parameters}) {`
+				, `  return detail::owned_invoke${index}(${pub.arguments});`, "}");
+			if(!c.checks?.has(item.cName)) return;
+			const probe = signature(item, 0, "", null, true);
+			calls.push(...probe.prefix, `inline ${p}_status owned_probe${index}(${probe.parameters}) {`
+				, ...views, ...anchor, ...prepare
+				, `  return ${item.cName}_check(${inputs(true)});`, "}");
+			const check = signature(item, 0, "detail::", names, true);
+			exports.push("namespace checked {"
+				, "/** Check inputs without running the operation, calling a callback, or moving an owner."
+				, " * A successful check does not extend a borrow. The operation checks again. */"
+				, ...check.prefix, `[[nodiscard]] inline ${p}_status check_${name}(${check.parameters}) noexcept {`
+				, `  try { return detail::owned_probe${index}(${check.arguments}); }`
+				, "  catch (const Error& error) { return error.status; }"
+				, `  catch (const std::bad_alloc&) { return ${m}_ALLOCATION_FAILED; }`
+				, `  catch (const std::length_error&) { return ${m}_LIMIT; }`
+				, `  catch (...) { return ${m}_RUNTIME_UNAVAILABLE; }`, "}", "}");
 		}
 	});
 	for(const node of nodes.values()) if(node.identity)

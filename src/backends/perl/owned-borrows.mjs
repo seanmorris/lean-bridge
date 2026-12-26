@@ -160,15 +160,16 @@ sub copy_value {
  * @param name - Public Perl method name.
  * @param fn - Checked C call descriptor.
  * @param model - Canonical Perl value projection.
+ * @param check - Validate without transferring an owner or invoking the operation.
  */
-export const ownedPerlAnchoredCall = (name, fn, model) => {
+export const ownedPerlAnchoredCall = (name, fn, model, check = false) => {
 	const nodes = new Map(model.types.map(node => [node.id, node]));
 	const inputs = fn.parameters.map(id => nodes.get(id)), result = nodes.get(fn.result);
 	const moving = fn.transfers ?? [], wraps = index => moving.includes(index) || fn.anchor === index;
 	const whole = result.representation !== "copied" && !fn.retain && !fn.copy;
 	const args = inputs.flatMap((node, index) => [
 		`${model.c.hostArgument?.(fn, index) || !node.leaf ? "&" : ""}input${index}`
-		, ...moving.includes(index) ? [`&input_owner${index}->result`] : []
+		, ...moving.includes(index) ? [`${check ? "" : "&"}input_owner${index}->result`] : []
 		, ...fn.anchor === index ? [`input_owner${index}->result`] : []
 	]);
 	return `void
@@ -192,16 +193,16 @@ ${inputs.map((node, index) => [
     if (lpo_state.closed) lpo_status(aTHX_ 4);
 ${fn.anchor !== undefined ? `    if (!lpo_owner_open(input_owner${fn.anchor})) lpo_status(aTHX_ 4);\n` : ""}\
 ${moving.length ? "    lpo_arm_inputs(aTHX_ moves);\n" : ""}\
-    ${result.cName} returned = {0};
-    uint32_t status = ${fn.cName}(lpo_state.session, ${args.concat(["&returned", "&owner->result"]).join(", ")});
+    ${check ? "(void)owner;" : `${result.cName} returned = {0};`}
+    uint32_t status = ${fn.cName}${check ? "_check" : ""}(lpo_state.session, ${args.concat(check ? [] : ["&returned", "&owner->result"]).join(", ")});
 ${moving.length ? "    lpo_finish_inputs(aTHX_ moves);\n" : ""}\
-    lpo_finish_frame(aTHX_ frame, status);
+    lpo_finish_frame(aTHX_ frame, status);${check ? "\n    LEAVE;\n    XSRETURN_EMPTY;" : `
 ${fn.anchor !== undefined ? `    lpo_anchor_owner(aTHX_ owner, input_owner${fn.anchor});\n` : ""}\
     SV *out = lpo_write${result.index}(aTHX_ scope, owner, &returned, 0, 1);
 ${whole ? `    out = lpo_wrap_value(aTHX_ scope, owner, out, ${result.index}, "${result.ownerType ?? model.moduleName + "::Value"}");\n` : ""}\
     lpo_publish(aTHX_ owner);
     LEAVE;
-    SPAGAIN; SP = PL_stack_base + ax - 1; EXTEND(SP, 1); XPUSHs(out);
+    SPAGAIN; SP = PL_stack_base + ax - 1; EXTEND(SP, 1); XPUSHs(out);`}
 `;
 };
 

@@ -405,6 +405,104 @@ reproduce across two builds and install offline after author/build deletion.
 These runs do not establish browser or reviewed inheritance, other native hosts,
 or configured generic function specializations over inherited records.
 
+### Name a rejected input
+
+The [interval example](../../integrations/guarantees/intervals/Intervals.lean) rejects an interval when its upper endpoint is smaller than its lower endpoint. A form can highlight the upper endpoint if it knows which field to mark.
+
+Add a definition named after the checked constructor, followed by `.rejection`:
+
+```lean
+def make.rejection : String × String := ("interval.reversed", "hi")
+```
+
+The first string is a stable code for the application. The second names a public input to `make`. Use two string literals. You can’t name an erased proof such as `ordered`. Reserve codes beginning with `validation.` for Lean Bridge.
+
+This label applies to **every** `none` from that constructor. If several checks can fail, choose a code that describes them all or leave out the definition. New npm builds report `validation.rejected` for an unlabeled checked record. The label is the author’s explanation, not a theorem about why the check failed.
+
+[Handle a rejected interval in JavaScript](../javascript-typescript.md#find-the-rejected-field).
+
+### Connect a theorem to an export
+
+Start with the [interval bug](../concepts/dependent-types.md#the-constructor-keeps-both-endpoints). Checking the endpoints and measuring the width are two different jobs. A theorem about one does not establish that the other works.
+
+In the [worked example](../../integrations/guarantees/intervals/Intervals.lean), the author first defines what a correct measurement means. If the lower endpoint is 3 and the upper endpoint is 10, adding the width to 3 should give 10. Lean writes “for every interval” as `∀ i`.
+
+```lean
+def MeasuresDistance (measure : Interval → Nat) : Prop :=
+  ∀ i, i.lo + measure i = i.hi
+
+theorem distance : MeasuresDistance width := by
+  intro i
+  exact Nat.add_sub_of_le i.ordered
+```
+
+`MeasuresDistance` is a **specification**: a statement about a function. Read `Interval → Nat` as “takes an interval and returns a natural number.” The `Prop` at the end means the definition states something we can prove.
+
+The theorem `distance` says that `width` meets this specification. Here’s how to read its proof:
+
+1. `intro i` picks an arbitrary interval. We don’t get to choose convenient endpoints.
+2. `i.ordered` gives us the fact that the lower endpoint is at most the upper one.
+3. `Nat.add_sub_of_le` uses that fact to show that adding the difference back to the lower endpoint gives the upper one. For our example, that’s `3 + (10 - 3) = 10`. The word `exact` tells Lean that this is precisely what we needed to show.
+
+Add `claims` to the export’s contract. Here are two selections from the [complete configuration](../../integrations/guarantees/intervals/lean-bridge.exports.json):
+
+```json
+{
+  "claims": [
+    { "theorem": "Intervals.distance", "specification": "Intervals.MeasuresDistance" },
+    { "theorem": "Intervals.keeps", "specification": "Intervals.KeepsEndpoints", "parameter": 0 }
+  ]
+}
+```
+
+The first selection names the operation. The second uses `parameter: 0` to select the checked constructor for the first argument, `Intervals.make`. That proof says the constructor preserves the supplied endpoints. It says nothing about subtraction.
+
+Use a public Lean definition that takes the function as its argument and returns a proposition. State the theorem as that definition applied to the selected function. Put any assumptions inside the proposition. For a specialization, apply the specification to that exact specialization. The extractor rejects a theorem about another implementation, a mere mention of the function, and a proof that uses `sorry`.
+
+For a reviewed API, put selections in the declaration’s `lean-lang.org/claim-selection` source extension. Copy each `evidenceSha256` from the corresponding `lean-lang.org/checked-claims` record in the compiler-generated Binding IR. The reviewer pins the evidence, not a handwritten explanation. A changed statement or source requires a new review.
+
+### Name the arguments in an npm package
+
+The npm generator uses Lean’s runtime binders for function signatures in JavaScript and TypeScript. A reviewed API supplies its own names. To change the public spelling for an ordinary export without renaming a Lean binder, add `parameterNames` to that export’s contract. For example, `def query (p : Prepared) (action : UInt32)` can appear as `query(policy, action)`:
+
+```json
+{
+  "contracts": {
+    "Policy.query": { "parameterNames": ["policy", null] }
+  }
+}
+```
+
+List one entry per runtime input, including a receiver. Omit erased proofs and type arguments fixed by specialization. Use `null` to keep a binder. Explicit names must be distinct, start with an ASCII letter or underscore, and contain only ASCII letters, digits, and underscores. The limit is 128 characters per name.
+
+Anonymous inputs fall back to `arg0`, `arg1`, and so on. The generator escapes punctuation and non-ASCII characters, prefixes reserved names with an underscore, and resolves collisions with suffixes such as `_2`. Check the generated `index.d.ts` before publishing.
+
+JavaScript calls are positional. When upgrading from a package with indexed names, regenerate declarations and update examples. Keep lifetime anchors positional in the export configuration. For languages with named arguments, changing a public parameter name can break calls. Compare installed signatures and migrate keyword callers before replacing a package.
+
+To check two installed npm versions from a Lean Bridge checkout, run:
+
+```sh
+node scripts/compare-npm-signatures.mjs previous/index.d.ts candidate/index.d.ts
+```
+
+The command reads the declarations without loading either package. It prints each changed exported function’s previous and current argument names in order. A nonzero exit status flags a difference or an unreadable declaration file. Review types, methods, and ownership rules separately.
+
+### Migrate named arguments
+
+If a caller spells out an argument name, renaming it can break the call even when the type stays the same. For example, the PHP addition example used to take `$arg0` and `$arg1`. The new names are `$left` and `$right`. In a call, change `add(arg0: $a, arg1: $b)` to `add(left: $a, right: $b)`. The positional call `add($a, $b)` works with either signature.
+
+Here are the names in the [installed examples](../../integrations/guarantees/consumers/README.md). The ordinary and reviewed packages are alternatives, not successive releases. A reviewed API can choose different public names.
+
+| Example and argument | Ordinary | Reviewed |
+| --- | --- | --- |
+| Interval passed to `width` in PHP, Python, and Kotlin, or `Width` in C# | `value` | `interval` |
+| Borrowed ticket passed to `retain_ticket` in Python or `RetainTicket` in C# | `ticket` | `owner0` |
+| Ticket passed to `transfer_ticket` in the PHP borrowing example or `transferTicket` in Kotlin | `value` | `owner0` |
+| Ticket passed to the transfer example’s `retain_ticket`, `retainTicket`, or `RetainTicket` | `ticket` | `arg0` |
+| Callback passed to `call_host` in PHP or `callHost` in Kotlin | `callback` | `handler` |
+
+For example, switch from `width(value=span)` to `width(interval=span)` in Python. In Kotlin, use `Api.width(interval = span)`. The field names `lo` and `hi` stay the same. The Java, JavaScript, TypeScript, C, C++, Perl, Ruby, and Rust examples pass arguments by position. Check their order and ownership rules even when no call needs renaming.
+
 ### Declare export contracts
 
 Use `contracts` to require specific ownership, lifetimes, refinement policies, or boundary effects. Each key names an exact exported declaration or configured specialization. Lean checks the decisions against the compiled signature and the selected adapter. A mismatch stops the build before linking.
@@ -429,7 +527,7 @@ For the `Library.echo` definition above, this configuration requires a copied `U
 }
 ```
 
-Each contract needs at least one of `parameters`, `result`, `effects`, or `receiver`. Omitted decisions keep the adapter's existing rules. If supplied, `parameters` covers every runtime argument in order, including a selected receiver, after specialization and configured closure arity. The file accepts at most 128 contracts. When `exports` is present, every contract key must appear there; otherwise it must name an export discovered by Lean.
+Each contract needs at least one of `claims`, `parameterNames`, `parameters`, `result`, `effects`, or `receiver`. Omitted decisions keep the adapter's existing rules. If supplied, `parameters` covers every runtime argument in order, including a selected receiver, after specialization and configured closure arity. The file accepts at most 128 contracts. When `exports` is present, every contract key must appear there; otherwise it must name an export discovered by Lean.
 
 | Value at the boundary | Supported ownership and lifetime |
 | --- | --- |

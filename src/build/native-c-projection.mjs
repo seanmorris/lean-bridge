@@ -8,6 +8,8 @@ import { compileCallablePhpGraphPackageModel } from "../backends/php/callable-gr
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { generateCBindingPackage } from "../backends/c/generate.mjs";
+import { fixedWidthHelp } from "../backends/c/editor.mjs";
+import { checkedFixedWidth } from "../backends/c/checked-gmp.mjs";
 import { generateCppBindingPackage } from "../backends/cpp/generate.mjs";
 import { boostSources } from "../backends/cpp/boost.mjs";
 import { generateGmpProjection } from "../backends/c/gmp-projection.mjs";
@@ -77,10 +79,14 @@ export const projectNativeCFamily = async ({ working, nativeRoot, runtimeRoot, l
 		, ...targets.includes("cpp") ? generateCallableCppGraphPackage(model.bindingIr).files : {}
 	} : null;
 	const refinementDiagnostics = !graph?.callableGraph && nativeGraphRefinementDiagnostics(model);
+	const fixedWidth = targets.includes("c") && !graph && !surface.copies.some(copy => ["nat", "int"].includes(copy.scalarName));
+	const checked = fixedWidth ? checkedFixedWidth(model.bindingIr, surface, fixedWidthHelp) : null;
 	const files = graph ? { ...graph.callableGraph ? callableFiles
 		: cGraphTargets.length ? generateCopiedGraphPackage(model.bindingIr, cGraphTargets
 			, { refinementDiagnostics }).files : {} }
-		: { ...generateCBindingPackage(model.bindingIr), "src/native.c": generateNativePrimitiveC(model, receipt) };
+		: { ...generateCBindingPackage(model.bindingIr, fixedWidth ? fixedWidthHelp : undefined, checked)
+			, ...checked ? { "src/checked-inputs.c": checked.source } : {}
+			, "src/native.c": generateNativePrimitiveC(model, receipt) };
 	if(graph)
 	{
 		Object.assign(files, nativeGraphProjectionSources(model, receipt));
@@ -109,6 +115,7 @@ export const projectNativeCFamily = async ({ working, nativeRoot, runtimeRoot, l
 		, `-ffile-prefix-map=${working}=/build/native-c`
 		, ...includes, ...graph ? [] : [join(root, surface.paths.implementation)]
 		, join(root, "src/native.c")
+		, ...checked ? [join(root, "src/checked-inputs.c")] : []
 		, ...graph && targets.includes("rubygems") ? [join(root, "src/ruby-graph-clear.c")] : []
 		, ...graph && targets.includes("maven") ? [join(root, "src/jvm-graph-clear.c")] : []
 		, ...graph && targets.includes("php-native") ? [join(root, "src/php-graph-clear.c")] : []

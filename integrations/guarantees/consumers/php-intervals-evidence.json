@@ -1,0 +1,152 @@
+[
+  {
+    "package": "example/intervals",
+    "version": "1.0.0",
+    "archive": {
+      "bytes": 51358739,
+      "path": "archives/example-intervals-1.0.0-linux-x86_64.zip",
+      "sha256": "fdc664c653ba0915b421a5dcf4c6ee1373637c4618cdba783740e756dc535a3c"
+    },
+    "route": "ordinary",
+    "receiptSha256": "88913ff20a5a8c354aeb32d6fbcc14b288a9eefa9c0b6753cc89119c429ef477",
+    "apiSha256": "0d603e49cd6e7f7250a1e6c0bfd91dfa361ac193c57ee5e9c36bf83ea981da79",
+    "profiles": [
+      {
+        "bindingIrSha256": "098540288929d855ec2eaa20d37c8aadaa24858f985f28436a0f0d28fc0e4fa4",
+        "id": "native-library-v1",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0"
+      }
+    ],
+    "calls": [
+      {
+        "strict": 0,
+        "clientSha256": "83617cca306d46a26291c8d58c3feaf3cbd35e89aa143d02c8cac5e4d951f782",
+        "php": "8.2.36",
+        "parameter": "value",
+        "issue": {
+          "status": 1,
+          "kind": "validation",
+          "code": "interval.reversed",
+          "argument": 0,
+          "path": [
+            1,
+            2,
+            "hi"
+          ],
+          "parameters": []
+        },
+        "width": "7",
+        "rows": [
+          [],
+          [
+            "0",
+            "0",
+            "7"
+          ]
+        ]
+      },
+      {
+        "strict": 1,
+        "clientSha256": "484a52494ea483dabbf4a0e27391896366a122106408afdac0bad342819c00a7",
+        "php": "8.2.36",
+        "parameter": "value",
+        "issue": {
+          "status": 1,
+          "kind": "validation",
+          "code": "interval.reversed",
+          "argument": 0,
+          "path": [
+            1,
+            2,
+            "hi"
+          ],
+          "parameters": []
+        },
+        "width": "7",
+        "rows": [
+          [],
+          [
+            "0",
+            "0",
+            "7"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "package": "example/intervals",
+    "version": "1.0.0",
+    "archive": {
+      "bytes": 51362008,
+      "path": "archives/example-intervals-1.0.0-linux-x86_64.zip",
+      "sha256": "c2bbb90a01952e992399464c3a5100a98b6ddbbb6f044fd0c33a4ed403699d51"
+    },
+    "route": "reviewed",
+    "receiptSha256": "b12535803d19a4a542c53dbb75f20172e410b0297fd1b560ba1effaf27ddd0dd",
+    "apiSha256": "0a3472d4316b0551c56a980630fb03cb857f10676fa3fd3f6ca8e0ead0613c47",
+    "profiles": [
+      {
+        "bindingIrSha256": "9aaf0f6a07f06375e072910832ae8d32e8a4f190f8f50b1cfda263bfc4a5dc34",
+        "id": "native-library-v1",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0"
+      }
+    ],
+    "calls": [
+      {
+        "strict": 0,
+        "clientSha256": "83617cca306d46a26291c8d58c3feaf3cbd35e89aa143d02c8cac5e4d951f782",
+        "php": "8.2.36",
+        "parameter": "interval",
+        "issue": {
+          "status": 1,
+          "kind": "validation",
+          "code": "interval.reversed",
+          "argument": 0,
+          "path": [
+            1,
+            2,
+            "hi"
+          ],
+          "parameters": []
+        },
+        "width": "7",
+        "rows": [
+          [],
+          [
+            "0",
+            "0",
+            "7"
+          ]
+        ]
+      },
+      {
+        "strict": 1,
+        "clientSha256": "484a52494ea483dabbf4a0e27391896366a122106408afdac0bad342819c00a7",
+        "php": "8.2.36",
+        "parameter": "interval",
+        "issue": {
+          "status": 1,
+          "kind": "validation",
+          "code": "interval.reversed",
+          "argument": 0,
+          "path": [
+            1,
+            2,
+            "hi"
+          ],
+          "parameters": []
+        },
+        "width": "7",
+        "rows": [
+          [],
+          [
+            "0",
+            "0",
+            "7"
+          ]
+        ]
+      }
+    ]
+  }
+]

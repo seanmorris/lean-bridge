@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "component": "@lean-bridge/discount",
+  "receiptSha256": "d0d6db0cc2f6c48aad6400b58a06d713774fbde412f05eb56e08eca3ab2aed46",
+  "artifacts": {
+    "@lean-bridge/discount": {
+      "version": "1.0.0",
+      "archive": "bdf44aed0e30a5d86be1d719b2721cb5b9ec3e48bb8bea62e2e626f5c43e5aec",
+      "tree": "b0b895c1a63b8a0de1f07f018db3c422bf49a7e5cd059e413acc74922db6e631"
+    },
+    "@lean-bridge/runtime": {
+      "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
+      "archive": "7dc3ed447eb881ae73115133e3f1122c12235be09db57cb483f60107df9f784f",
+      "tree": "e0afe60733edf193537fb8d8b053ef2b2fbc2cbd9b654def375473c547aa972f"
+    }
+  },
+  "checker": "Lean v4.32.2",
+  "sources": {
+    "Discount.lean": {
+      "bytes": 3468,
+      "sha256": "42e1864232a0a962cc41a7b8333ca1769e1ee2fa8fb09d73296f04e8de65d60b"
+    },
+    "Proof.lean": {
+      "bytes": 6762,
+      "sha256": "8059e44a890173dee6e80cccfee67cc5109dbfda566d2b1d8dd5d6c7b2f0308e"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "allocateDiscount",
+      "lean": "Discount.allocateDiscount",
+      "theorem": "Discount.allocation_exact",
+      "assumes": "The allocation returned ok for this order.",
+      "summary": "Line discounts sum to the coupon. Paid amounts plus the coupon equal the gross total.",
+      "checks": "Ascending unique IDs, positive quantities, and a coupon within the eligible total.",
+      "statement": "Discount.allocation_exact (o : Discount.Order) (a : Discount.Allocation)\n  (ok : Discount.allocateDiscount o = Except.ok a) :\n  a.currency = o.currency ∧\n    Discount.Spec o.discount (Discount.eligibleTotal o) o.items.toList a.lines.toList ∧\n      (List.map Discount.Line.discount a.lines.toList).sum = o.discount ∧\n        (List.map Discount.Line.paid a.lines.toList).sum + o.discount = (List.map Discount.gross o.items.toList).sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "conjectureHypotheses": [],
+      "proof": "https://github.com/seanmorris/lean-bridge/blob/56f82a4757ec7d0f3f7f8ce838592f7d53468629/demos/lean-discount/Proof.lean#L46",
+      "implementation": "https://github.com/seanmorris/lean-bridge/blob/56f82a4757ec7d0f3f7f8ce838592f7d53468629/demos/lean-discount/Discount.lean#L63"
+    },
+    {
+      "symbol": "validateAllocation",
+      "lean": "Discount.validateAllocation",
+      "theorem": "Discount.validate_iff",
+      "assumes": "No extra hypothesis on Lean orders and allocations.",
+      "summary": "Returns true exactly when allocation succeeds with the supplied receipt.",
+      "checks": "Recomputes the split and compares the full allocation, including line order.",
+      "statement": "Discount.validate_iff (o : Discount.Order) (a : Discount.Allocation) :\n  Discount.validateAllocation o a = true ↔ Discount.allocateDiscount o = Except.ok a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "conjectureHypotheses": [],
+      "proof": "https://github.com/seanmorris/lean-bridge/blob/56f82a4757ec7d0f3f7f8ce838592f7d53468629/demos/lean-discount/Proof.lean#L69",
+      "implementation": "https://github.com/seanmorris/lean-bridge/blob/56f82a4757ec7d0f3f7f8ce838592f7d53468629/demos/lean-discount/Discount.lean#L70"
+    },
+    {
+      "symbol": "calculateRefund",
+      "lean": "Discount.calculateRefund",
+      "theorem": "Discount.refund_checked",
+      "assumes": "The refund returned ok. The application supplies the prior count.",
+      "summary": "The allocation matches the order and cumulative credit is bounded by the line paid.",
+      "checks": "Matching allocation, known item, and counts within the purchased quantity.",
+      "statement": "Discount.refund_checked (o : Discount.Order) (a : Discount.Allocation) (r : Discount.ReturnRequest)\n  (f : Discount.Refund) (ok : Discount.calculateRefund o a r = Except.ok f) :\n  Discount.allocateDiscount o = Except.ok a ∧\n    ∃ l,\n      List.find? (fun l => l.id == r.id) a.lines.toList = some l ∧\n        f = Discount.advance l r.previous r.target ∧\n          f.returned ≤ l.quantity ∧ Discount.entitlement l r.previous + f.amount = f.cumulative ∧ f.cumulative ≤ l.paid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "conjectureHypotheses": [],
+      "proof": "https://github.com/seanmorris/lean-bridge/blob/56f82a4757ec7d0f3f7f8ce838592f7d53468629/demos/lean-discount/Proof.lean#L109",
+      "implementation": "https://github.com/seanmorris/lean-bridge/blob/56f82a4757ec7d0f3f7f8ce838592f7d53468629/demos/lean-discount/Discount.lean#L98"
+    }
+  ]
+}

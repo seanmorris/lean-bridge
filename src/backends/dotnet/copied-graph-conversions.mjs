@@ -73,7 +73,8 @@ export const generateCopiedDotnetGraphConversions = ir => {
 		const i = node.index, raw = node.raw, type = publicType(node.id), input = [], output = [];
 		const inputField = (field, source, destination) => {
 			const child = nodes.get(field.type), expression = `Write${child.index}(${source}, scope, depth + 1, ${field.storage === "pointer" ? "true" : "false"})`;
-			return `${destination} = ${field.storage === "pointer" ? `scope.Store(${expression})` : expression};`;
+			const property = source.split(".").at(-1);
+			return `scope.Trace?.Set(depth, "${property}"); ${destination} = ${field.storage === "pointer" ? `scope.Store(${expression})` : expression};`;
 		};
 		const outputField = (field, source) => {
 			const child = nodes.get(field.type);
@@ -94,6 +95,7 @@ export const generateCopiedDotnetGraphConversions = ir => {
 				, `scope.Native((nuint)value.Length, (nuint)sizeof(${child.raw}));`
 				, `var data = scope.Allocate<${child.raw}>((nuint)value.Length);`
 				, "for (int index = 0; index < value.Length; index++)", "{"
+				, "    scope.Trace?.Set(depth, null, index);"
 				, `    var child = Write${child.index}(value[index], scope, depth + 1, false);`
 				, `    if (!scope.CheckOnly) ((${child.raw}*)data)[index] = child;`, "}"
 				, `return new ${raw} { Data = data, Length = (nuint)value.Length };`);

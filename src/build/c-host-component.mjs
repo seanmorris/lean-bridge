@@ -126,8 +126,8 @@ export const compileCHostComponent=async o=>{
 	}
 	const base=gen("0".repeat(64));
 	const ownerPrefix="lb_cs_"+domainId+"_";
-	const facadeFor=(identity,prefix)=>rust?{header: "",source: "",symbols: [prefix+"_call",prefix+"_clear"]}:cHostFacade({ir,entries: direct,model,name: cpp?"lb_cpp_detail_"+identity:o.name,identity,prefix,cpp,wit,...publicWorkers?{domainId,workerWire: kernel.wire,workerEntries: checked.entries.filter(e=>e.delivery)}:{}});
-	const wrapper=(identity,facade)=>cppHostFacade({ir,entries: direct,model,name: o.name,identity,facade,ownerPrefix,abi,...publicWorkers?{workerEntries: checked.entries.filter(e=>e.delivery)}:{}});
+	const facadeFor=(identity,prefix)=>rust?{header: "",source: "",symbols: [prefix+"_call",prefix+"_clear"]}:cHostFacade({ir,...target==="c"?{api: checked.api}:{},entries: direct,model,name: cpp?"lb_cpp_detail_"+identity:o.name,identity,prefix,cpp,wit,...publicWorkers?{domainId,workerWire: kernel.wire,workerEntries: checked.entries.filter(e=>e.delivery)}:{}});
+	const wrapper=(identity,facade)=>cppHostFacade({ir,api: checked.api,entries: direct,model,name: o.name,identity,facade,ownerPrefix,abi,...publicWorkers?{workerEntries: checked.entries.filter(e=>e.delivery)}:{}});
 	const publicBase=facadeFor("0".repeat(64),base.prefix);
 	const identity=sha256(canonicalJson({
 		domainId

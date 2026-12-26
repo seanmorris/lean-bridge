@@ -25,7 +25,7 @@ export const assertOwnedRustReceiverCi = (workflow, manifest) => {
 	for(const line of [
 		"npm run test:owned-rust-receivers > build/owned-rust-receivers.log 2>&1"
 		, "cat build/owned-rust-receivers.log"
-		, ...["tests 10", "pass 10", "fail 0", "cancelled 0", "skipped 0"].map(value => `rg '^# ${value}$' build/owned-rust-receivers.log`)
+		, ...["tests 11", "pass 11", "fail 0", "cancelled 0", "skipped 0"].map(value => `rg '^# ${value}$' build/owned-rust-receivers.log`)
 		, ...ownedRustReceiverReports.map(path => "test -s " + path)
 	]) assert.ok(step.split("\n").includes("          " + line), line);
 	const upload = workflow.split("      - name: Upload installed Rust corpus observations\n")[1]?.split("      - name: ")[0];

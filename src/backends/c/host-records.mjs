@@ -1,5 +1,7 @@
 /** @file Generate C11 owners for records containing actual, separately leased application objects. */
 import {cIdentifier} from "./generate.mjs";
+import {cComment, hostSlots} from "./editor.mjs";
+import {editorText} from "../../binding-ir/editor-docs.mjs";
 import {canonicalJson, sha256} from "../../capsule/node.mjs";
 
 const raw = v => "(lb_cr_ref){(" + v + ")._private[0],(" + v + ")._private[1]}";
@@ -29,8 +31,9 @@ const copyField = (c, dest, src, fail) => {
  * @param o.code - Private implementation sink.
  * @param o.reserve - Reject conflicting C symbols.
  * @param o.add - Emit one public function and its implementation.
+ * @param o.api - Checked declarations and reviewed field documentation for C clients.
  */
-export const cHostRecords = ({entries, p, byRef, defs, code, reserve, add}) => {
+export const cHostRecords = ({entries, p, byRef, defs, code, reserve, add, api}) => {
 	const records = new Map();
 	for(const e of entries) for(const t of [...e.parameters.map(v => v.type), e.result])
 	{
@@ -50,7 +53,16 @@ export const cHostRecords = ({entries, p, byRef, defs, code, reserve, add}) => {
 		code.push("typedef struct { " + fs.map(({c}, i) => c.type + " f" + i + ";").join(" ") + " } " + row + ";"
 			+ "\nstatic void " + destroy + "(void *data) { " + row + " *r=data; " + fs.map(({c}, i) => c.clear("r->f" + i)).join(" ") + " free(r); }");
 		const lookup = (v, dst, bad) => "void *" + dst + "_data=NULL; { int rc=LB_CR(get)(" + key + "," + raw(v) + ",&" + dst + "_data); if(rc){ " + bad("rc") + " } } const " + row + " *" + dst + "=" + dst + "_data;";
-		const symbol = (label, args, body) => add(suffix + "_" + label, p + "status", args.join(", "), body.replaceAll("LB_RECORD_LIMIT", p + "LIMIT"));
+		const record = api?.types.find(r => r.id === "lean:" + t.declaration);
+		if(api && (record?.fields?.length !== fs.length || record.fields.some((f, i) => cIdentifier(f.name) !== fs[i].name)))
+			throw new TypeError("C host record fields differ from " + t.declaration);
+		const slots = record && hostSlots(p.slice(0, -1), record.fields);
+		const symbol = (label, args, body) => {
+			const publicArgs = slots && label === "make" ? [...fs.map(({c}, i) => c.arg + " " + slots[i]), name + " *out"] : args;
+			add(suffix + "_" + label, p + "status", args.join(", "), body.replaceAll("LB_RECORD_LIMIT", p + "LIMIT"), publicArgs.join(", "));
+		};
+		if(record) defs.push(cComment(["Keep your inputs. The record holds its own references and copies scalar data."
+			, "Start with a zeroed output. Use " + name + "_drop to release the record."]));
 		const input = fs.map(({c}, i) => c.arg + " v" + i);
 		symbol("make", [...input, name + " *out"],
 			"if(!out || !" + fresh("*out") + ") return " + p + "INVALID;\n    size_t budget=0; uint64_t w[3]={0};"
@@ -62,10 +74,18 @@ export const cHostRecords = ({entries, p, byRef, defs, code, reserve, add}) => {
 		symbol("drop", [name + " *r"], "if(!r)return " + p + "INVALID; if(" + fresh("*r") + ")return " + p + "OK; lb_cr_ref h=" + raw("*r") + "; int rc=LB_CR(drop)(" + key + ",&h); if(!rc)*r=(" + name + "){0}; return lb_status(rc);");
 		symbol("clone", [name + " r", name + " *out"], "if(!out || !" + fresh("*out") + ")return " + p + "INVALID; lb_cr_ref h={0}; int rc=LB_CR(clone)(" + key + "," + raw("r") + ",&h); if(!rc)*out=(" + name + "){{h.domain,h.ticket}};return lb_status(rc);");
 		for(const [i, {name: field, c}] of fs.entries())
+		{
+			if(record)
+			{
+				const doc = record.fields[i].documentation;
+				defs.push(cComment([...[doc.summary, doc.details].filter(Boolean).map(editorText)
+					, c.nominal ? "Drop the returned handle separately." : "The output is an independent copy."]));
+			}
 			symbol("get_" + field, [name + " r", c.type + " *out"],
 				"if(!out || !" + c.empty("*out") + ")return " + p + "INVALID; "
 				+ lookup("r", "v", rc => "return lb_status(" + rc + ");")
 				+ copyField(c, "*out", "v->f" + i, rc => "return " + rc + ";") + "return " + p + "OK;");
+		}
 		records.set(t.declaration, {
 			arg: name, type: name, count: fs.length, empty: fresh, record: true
 			, packAt: (v, offset, bad) => {

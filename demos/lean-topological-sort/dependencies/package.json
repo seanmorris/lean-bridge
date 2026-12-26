@@ -1,0 +1,15 @@
+{
+  "name": "@lean-bridge/dependencies",
+  "version": "1.0.0",
+  "description": "Install orders, cycle witnesses, and strongly connected components for resolved dependency graphs.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./lean-topological-sort/graph.mjs" }
+  },
+  "dependencies": {
+    "@lean-bridge/topological-sort": "1.0.0",
+    "@lean-bridge/tarjan": "1.0.0"
+  }
+}

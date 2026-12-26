@@ -11,6 +11,7 @@ import { sha256 } from "./source-history-digest.mjs";
 export const installedReleaseHistoryPath = "docs/evidence/installed-release-source-history-20261215.json";
 export const replayHistoryPath = "docs/evidence/installed-release-replay-history-20261215.json";
 export const nativeCiHistoryPath = "docs/evidence/native-ci-scope-history-20261221.json";
+export const buildIsolationHistoryPath = "docs/evidence/build-isolation-source-history-20261222.json";
 let index;
 const transitions = () => {
 	if(index) return index;
@@ -31,10 +32,18 @@ const transitions = () => {
 	// Rewind only the exact CI, site, guide, and inventory edits. Keep the
 	// earlier receipts and their source hashes intact for historical readers.
 	const ciBytes = readFileSync(new URL("../../" + nativeCiHistoryPath, import.meta.url));
-	assert.equal(sha256(ciBytes), "22ea8b197d9e9a637f15aff4fc111594ed2bb00ab6388bab879a1f4bdfd34739");
+	assert.equal(sha256(ciBytes), "c670e18cd3c1c4ab38a8b1b8d31017f3e9553402fe1df1b7bb1d6b338b5d5f2e");
 	const ci = JSON.parse(ciBytes);
 	assert.equal(ci.schemaVersion, 1);
 	for(const update of ci.updates)
+		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
+	// #2511 builds ordinary releases only in Docker or native Nix. Rewind exactly its edits, and
+	// the base edits it found unrecorded, newest first, so older receipts restore their sources.
+	const isolationBytes = readFileSync(new URL("../../" + buildIsolationHistoryPath, import.meta.url));
+	assert.equal(sha256(isolationBytes), "beb22a193ce8351278c9ae3562dfedec93a6bfc7c86e8139e59730e57917ff08");
+	const isolation = JSON.parse(isolationBytes);
+	assert.equal(isolation.schemaVersion, 1);
+	for(const update of [...isolation.updates].reverse())
 		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
 	for(const [path, chain] of grouped)
 		for(let i = 1; i < chain.length; ++i)

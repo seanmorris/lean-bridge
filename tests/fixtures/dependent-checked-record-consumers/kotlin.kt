@@ -55,7 +55,7 @@ private fun refuse(value: Dependent, label: String) {
     var refused = false
     try { Api.dependentTotal(value) }
     catch (error: IllegalArgumentException) {
-        check(error::class.java == IllegalArgumentException::class.java
+        check(error::class.java == org.leanbridge.dependentrecords.Api.ValidationException::class.java
             && error.message == "$PREFIX was rejected by DependentRecords.mkDependent"
             , "$label exact checked-record refusal")
         check(true, "$label refuses invalid input")

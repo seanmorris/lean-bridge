@@ -8,6 +8,7 @@ import { ownedPhpRuntime } from "./owned-runtime.mjs";
 import { ownedPhpCallRuntime } from "./owned-call-runtime.mjs";
 import { ownedCallbackRecovery } from "../../build/owned-callback-carriers.mjs";
 import { phpCallableLiteral as literal } from "./callable-graph-calls.mjs";
+import { phpOwnedOverview } from "./copied-names.mjs";
 import { phpHostRecords } from "./owned-host-records.mjs";
 
 /**
@@ -140,7 +141,7 @@ export const generateOwnedPhpCalls = (ir, options = {}) => {
 		.map(fn => [fn.publicName, nodes.get(fn.result).index]));
 	const parameters = Object.fromEntries(exports.flatMap(fn => fn.parameters.flatMap((id, index) => nodes.get(id).representation === "copied" ? [] : [
 		[`${fn.publicName}/${index}`, nodes.get(id).index]
-		, [`${fn.publicName}/${fn.receiver === 0 && index === 0 ? fn.publicParameters[0] : fn.declaration.parameters[index - (fn.receiver === 0 ? 1 : 0)].name}`, nodes.get(id).index]
+		, [`${fn.publicName}/${fn.publicParameters[index]}`, nodes.get(id).index]
 	])));
 	const definitions = model.definitions + "\n" + extra.join("\n") + "\nvoid lean_bridge_native_runtime_retire(void);\n";
 	const publicFunctions = exports.map(fn => {
@@ -149,7 +150,7 @@ export const generateOwnedPhpCalls = (ir, options = {}) => {
 		const view = i => fn.hostRecordSlots?.some(s => s.index===i) ? records.views.get(fn.parameters[i]) : null;
 		const formal = (name,i) => (view(i) ? view(i).name+"|"+view(i).record : "mixed")+" $"+name;
 		return `/**
-${parameters.map((node, index) => ` * @param ${view(index) ? view(index).name+"|"+node.docType : wholeOwners && (fn.anchor === index || fn.transfers?.includes(index)) ? node.ownerType ?? `Value<${node.docType}>` : hostCallbacks && node.kind === "callback" && !fn.transfers?.includes(index) ? `callable|${node.docType}|WithRecovery` : node.docType} $${fn.publicParameters[index]}`).join("\n")}${fn.transfers?.length ? `\n * Consumes ${wholeOwners ? "original whole owners" : "resource leases"} in ${fn.transfers.map(index => "$" + fn.publicParameters[index]).join(", ")} at the Lean call boundary.` : ""}
+${phpOwnedOverview(ir, fn.declaration, fn)}${parameters.map((node, index) => ` * @param ${view(index) ? view(index).name+"|"+node.docType : wholeOwners && (fn.anchor === index || fn.transfers?.includes(index)) ? node.ownerType ?? `Value<${node.docType}>` : hostCallbacks && node.kind === "callback" && !fn.transfers?.includes(index) ? `callable|${node.docType}|WithRecovery` : node.docType} $${fn.publicParameters[index]}`).join("\n")}${fn.transfers?.length ? `\n * Consumes ${wholeOwners ? "original whole owners" : "resource leases"} in ${fn.transfers.map(index => "$" + fn.publicParameters[index]).join(", ")} at the Lean call boundary.` : ""}
  * @return ${whole ? result.ownerType ?? `Value<${result.docType}>` : result.docType}
  */
 function ${fn.publicName}(${fn.publicParameters.map(formal).join(", ")}): ${whole ? result.ownerType ?? "Value" : result.publicType} {

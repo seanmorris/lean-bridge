@@ -118,6 +118,7 @@ const edit = async (page, name) => {
 			await page.locator("#cycle-preset").click();
 			await page.locator("#task-name").fill("React release");
 			await page.locator("#task-name").press("Tab");
+			await page.locator("#schedule .schedule-step.cycle").filter({ hasText: "React release" }).waitFor();
 			break;
 		case "aho-corasick":
 			await page.locator("#patterns").fill("aba\nba\nλ");

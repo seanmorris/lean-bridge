@@ -46,24 +46,30 @@ test("combined Maven CI selects the pinned Kotlin compiler instead of the runner
 
 test("combined package CI keeps independent npm checks running and mandatory after failures", async () => {
 	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
-	const steps = workflow.split("\n  node-consumers:\n")[1].split("\n  reviewed-fin-wasm-entry:\n")[0].split("\n      - name: ");
+	const steps = workflow.split("\n  node-consumers:\n")[1].split(/^ {2}[\w-]+:\n/mu)[0].split("\n      - name: ");
 	const step = prefix => {
 		const matches = steps.filter(body => body.startsWith(prefix));
 		assert.equal(matches.length, 1, prefix);
 		assert.doesNotMatch(matches[0], /^ {8}continue-on-error:/mu);
 		return matches[0];
 	};
-	assert.match(step("Build one captured API for npm,"), /node --test tests\/multi-profile-project\.test\.mjs/u);
+	const projection = workflow.split("\n  combined-native-projection:\n")[1].split(/^ {2}[\w-]+:\n/mu)[0];
+	assert.match(projection, /node --test tests\/multi-profile-project\.test\.mjs/u);
+	assert.doesNotMatch(projection, /^ {4}(?:if|continue-on-error):|^ {8}continue-on-error:/mu);
+	assert.match(projection, /^ {4}needs: \[type-surface-authentication, projection-runtime\]$/mu);
+	assert.doesNotMatch(steps.join("\n"), /actions\/temurin|setup-dotnet|setup-ruby|multi-profile-project/u);
 	assert.match(step("Prepare shared npm package acceptance inputs"), /\n {8}id: npm_package_inputs\n/u);
 	assert.match(step("Prepare the standalone CLI archive"), /\n {8}id: cli_archive\n/u);
 	assert.match(step("Install the disposable npm registry"), /\n {8}id: registry_tools\n/u);
 	for(const [name, prerequisite] of [
 		["Check documentation API captures", "npm_package_inputs"]
 		, ["Build and consume a Lean project", "cli_archive"]
-		, ["Install the disposable npm registry", "cli_archive"]
-		, ["Publish through the installed CLI", "registry_tools"]
 	])
 		assert.ok(step(name).includes("        if: ${{ !cancelled() && steps." + prerequisite + ".outcome == 'success' }}\n"), name);
+	assert.ok(steps.indexOf(step("Install the disposable npm registry"))
+		< steps.findIndex(text => text.startsWith("Package and execute clean Node consumers")));
+	assert.ok(step("Publish through the installed CLI").includes(
+		"        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' && steps.registry_tools.outcome == 'success' }}\n"));
 });
 
 test("multi-profile API agreement rejects different sources, meaning, contracts and compiler evidence", () => {
@@ -161,6 +167,33 @@ test("failed and cancelled combined builds leave no output or profile staging", 
 	});
 });
 
+test("an isolated combined build hands its native members to the supplied native builder", async t => {
+	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-multi-native-builder-"));
+	t.after(() => rm(directory, { recursive: true, force: true }));
+	const root = join(directory, "project"), runtime = join(directory, "runtime");
+	await cp("tests/fixtures/documentation/lean-author", root, { recursive: true });
+	await saveLakeFile(runtime, "main.mjs", ""); await saveLakeFile(runtime, "main.wasm", "");
+	const before = await lakeInputState(root);
+	const nativeCalls = [];
+	// The host compiler is missing, so only the supplied builder can produce the native profile.
+	await assert.rejects(() => buildMultiProfileProject({
+		projectRoot: root, engineRoot
+		, outputRoot: join(directory, "release")
+		, nativeTargets: ["pypi", "cpan"]
+		, environment: { ...environment, LEAN_BRIDGE_RUNTIME_ROOT: runtime, LEAN_BRIDGE_LEAN_PREFIX: join(directory, "missing-compiler") }
+		, buildWasm: async options => { await saveLakeFile(options.outputRoot, "incomplete", "not a valid build"); }
+		, buildNative: async options => {
+			nativeCalls.push(options);
+			throw Object.assign(new Error("native engine stopped by the test"), { code: "test-stop" });
+		}
+	}), { code: "test-stop" });
+	assert.equal(nativeCalls.length, 1);
+	assert.deepEqual(nativeCalls[0].targets, ["pypi", "cpan"]);
+	assert.match(nativeCalls[0].outputRoot, /\.lean-bridge-multi-profile-[^/]+\/profiles\/native$/u);
+	assert.deepEqual((await readdir(directory)).sort(), ["project", "runtime"], "the staging is removed");
+	assert.deepEqual(await lakeInputState(root), before);
+});
+
 test("a late PHP-Wasm failure removes the completed npm profile and preserves sources", async t => {
 	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-php-multi-failure-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));
@@ -191,6 +224,29 @@ const runSdkConsumer = async (install, root, moduleName, source, cpp = false) =>
 	return run(join(deployed, "bin/consumer"), [], install, { PATH: "/no-tools" });
 };
 
+// Check the selected flake output independently of the request. The injected
+// transport uses this job's tools, so it must supply the same native profile.
+const combinedProfile = (output, kind) => {
+	if(output === "component-build-engine")
+	{
+		assert.ok(["lean-bridge-engine-execution", "lean-bridge-npm-pack"].includes(kind));
+		return null;
+	}
+	assert.equal(kind, "lean-bridge-native-build-request");
+	assert.ok(["native-build-engine", "native-build-engine-full"].includes(output), `Unexpected engine output ${output}`);
+	return output === "native-build-engine" ? "base" : "full";
+};
+
+test("combined builds keep component and native requests on their own engines", () => {
+	const wasm = "lean-bridge-engine-execution", native = "lean-bridge-native-build-request";
+	assert.equal(combinedProfile("component-build-engine", wasm), null);
+	assert.equal(combinedProfile("native-build-engine", native), "base");
+	assert.equal(combinedProfile("native-build-engine-full", native), "full");
+	assert.throws(() => combinedProfile("component-build-engine", native), assert.AssertionError);
+	assert.throws(() => combinedProfile("native-build-engine-full", wasm), assert.AssertionError);
+	assert.throws(() => combinedProfile("unknown", native), /Unexpected engine output/u);
+});
+
 for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages agree after relocation and run without their source trees`, { skip: !enabled, timeout: 900000 }, async t => {
 	const context = await lakeWorkspaceFixture(t, variant);
 	const path = await customLakeRoot(context);
@@ -211,13 +267,24 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 	const builds = [], before = await lakeInputState(context.workspace), movedBefore = await lakeInputState(moved);
 	for(const [index, projectRoot] of [context.root, join(moved, "project")].entries())
 	{
-		let wasmCalls = 0, nativeCalls = 0;
+		const engineCalls = [];
 		const runner = { capture: async command => {
 			if(command.command === "docker") throw new Error("Docker is absent in the injected transport");
 			if(command.args[0] === "--version") return { stdout: "nix (Nix) 2.24.11", stderr: "", code: 0 };
 			assert.ok(command.args.includes("--request"));
 			const arg = flag => command.args[command.args.indexOf(flag) + 1];
-			wasmCalls++;
+			const output = command.args[command.args.indexOf("--") - 1].split("#").at(-1);
+			const { kind } = await json(arg("--request"));
+			const profile = combinedProfile(output, kind);
+			engineCalls.push(kind === "lean-bridge-npm-pack" ? "npm-pack" : output);
+			if(profile !== null)
+				return processBuildRunner.capture({
+					command: process.execPath
+					, args: [join(engineRoot, "scripts/run-perl-engine.mjs"), ...command.args.slice(command.args.indexOf("--") + 1)]
+					, cwd: engineRoot
+					, env: { ...environment, LEAN_BRIDGE_NATIVE_ENGINE_PROFILE: profile }
+					, timeoutMs: command.timeoutMs
+				});
 			const options = { requestPath: arg("--request"), inputRoot: arg("--component"), outputRoot: arg("--output"), engineRoot: arg("--engine"), backend: "native-nix" };
 			if(process.env.LEAN_BRIDGE_LAKE_ENGINE)
 				await processBuildRunner.capture({ command: resolve(process.env.LEAN_BRIDGE_LAKE_ENGINE), args: ["--request", options.requestPath, "--component", options.inputRoot, "--output", options.outputRoot, "--backend", "native-nix"], timeoutMs: 240000 });
@@ -228,9 +295,9 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 			projectRoot, engineRoot, environment, runner
 			, outputRoot: join(context.directory, `release-${index}`)
 			, targets: [...(index ? ["cpan", "npm"] : ["npm", "perl"]), ...nativeTargets.slice(1)]
-			, onProgress: event => { if(event.message === "Compiling checked native Lean exports") nativeCalls++; } })
+		})
 			.catch(error => { throw new Error(`${error.message}\n${JSON.stringify(error.details ?? {})}`, { cause: error }); });
-		assert.equal(wasmCalls, 1); assert.equal(nativeCalls, 1);
+		assert.deepEqual(engineCalls.sort(), ["component-build-engine", variant === "shop" ? "native-build-engine-full" : "native-build-engine", "npm-pack"]);
 		assert.deepEqual(result.targets, ["npm", ...nativeTargets]);
 		builds.push(result);
 	}

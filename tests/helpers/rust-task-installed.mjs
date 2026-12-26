@@ -65,6 +65,22 @@ test("Cargo packages all retained-task templates and does not opt an unspecified
 			, leanVersion: "4.32.2"
 			, entries: [{ ...entry, module: "Lab", hostMembers: [] }] } };
 	const api = reconcileHostExports(facts).api;
+	const optionsWithDocs = { api, prefix: gen.prefix, entries: [entry]
+		, evidence: { library: "liblbc_lab.so", runtimeIdentity: id, libraries: { "liblbc_lab.so": id } } };
+	const current = await generateRustTaskSources(optionsWithDocs);
+	assert.equal(current["src/native.rs"], sources["src/native.rs"]);
+	assert.equal(current["src/assets.rs"], sources["src/assets.rs"]);
+	const docs = current["src/lib.rs"];
+	assert.match(docs, /Callbacks run on the main thread/u);
+	assert.match(docs, /receive the error on await/u);
+	assert.match(docs, /Lean: Lab.twice\./u);
+	assert.doesNotMatch(docs, /at most once|Await the Lean task returned/u);
+	const once = await generateRustTaskSources({ ...optionsWithDocs
+		, onceByDeclaration: new Map([[entry.declaration, [0]]]), onceStatus: 12 });
+	assert.match(once["src/lib.rs"], /call f at most once per task/u);
+	const wrong = structuredClone(api);
+	wrong.declarations[0].parameters[0].name = "other";
+	await assert.rejects(generateRustTaskSources({ ...optionsWithDocs, api: wrong }), /signature differs/u);
 	assert.deepEqual(api.declarations[0].failure.errors, ["error:TaskIO.Error", "error:RustCallbackError"]);
 	assert.throws(() => reconcileHostExports({ ...facts, selection: { ...selection, rustTaskCallbacks: false } }), /Unverified/u);
 	assert.throws(() => reconcileHostExports({ ...facts, selection: { ...selection, rustTaskCallbacks: false, pythonTaskCallbacks: true }

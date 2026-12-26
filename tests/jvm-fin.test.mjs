@@ -19,7 +19,7 @@ import { supportsNativeRefinementTargets } from "../src/build/native-project.mjs
 import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
-import { reviewedScalarHostIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
+import { checkMirrorComment, reviewedScalarHostIr, scalarFinEditorIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
 import { corpusReviewedIr } from "./helpers/type-corpus-reviewed-ir.mjs";
 import { nativeFinAdapterSymbol, nativeFinDispatchExpected, nativeFinDispatchSteps, nativeFinDispatchSymbols, readNativeFinDispatch } from "./helpers/native-fin-dispatch.mjs";
 import { nativeFinGdbExit, nativeFinGdbRecord, readNativeFinGdbRecord } from "./helpers/native-fin-dispatch-gdb.mjs";
@@ -674,7 +674,22 @@ test("JVM packages are checked Fin consumers beside C, C++, Python, Rust, Ruby a
 	assert.equal(supportsNativeRefinementTargets(["maven", "cpan"]), true);
 });
 
+const checkInstalledFinDocs = (docs, reviewed) => {
+	const value = reviewed ? "arg0" : "value";
+	const type = "java.math.BigInteger";
+	const signature = "public static " + type + " mirror(" + type + " " + value + ")";
+	checkMirrorComment(docs, signature, value);
+};
+
 test("generated JVM bound docs come only from checked refinement metadata", () => {
+	for(const reviewed of [false, true])
+	{
+		const files = renderCopiedJvmPackage(compileCopiedJvmModel(scalarFinEditorIr(reviewed)));
+		const docs = Object.entries(files).filter(([path]) => path.endsWith("/Api.java"))
+			.map(([, body]) => body).join("\n");
+		checkInstalledFinDocs(docs, reviewed);
+		assert.throws(() => checkInstalledFinDocs(docs, !reviewed), assert.AssertionError);
+	}
 	const ir = corpusReviewedIr({ id: "fins" }, [
 		{ name: "Fins.label", parameters: ["nat", "nat", "string"], result: "string" }
 		, { name: "Fins.plain", parameters: ["nat"], result: "nat" }]);
@@ -746,7 +761,7 @@ const checkInstalledJvmFin = async (t, reviewed = false) => {
 		assert.ok(shared.includes("libnative_fin.so"), JSON.stringify({ maven: packageLibraries, c: cLibraries }));
 		for(const name of shared) assert.equal(packageLibraries[name], cLibraries[name], name);
 		const docs = (await Promise.all((await readdir(jar, { recursive: true })).filter(path => path.endsWith("Api.java")).map(path => readFile(join(jar, path), "utf8")))).join("\n");
-		assert.match(docs, /Checked Lean Fin bounds: arg0 &lt; 10; result &lt; 10\./);
+		checkInstalledFinDocs(docs, reviewed);
 		// Java and Kotlin each compile against the one installed JAR, without producer files or Lean/C compilers.
 		// The counted adapters are the model's own exports for this component identity.
 		assert.equal(model.component.id, "native-fin@1.0.0");

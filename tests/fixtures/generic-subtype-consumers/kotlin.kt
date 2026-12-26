@@ -22,7 +22,7 @@ private fun <T> refused(name: String, input: GenericNat, action: (GenericNat) ->
     val before = snapshot(input); val expected = "arg0.value was rejected by NominalSubtypes.$constructor"
     try { action(input); error("accepted: $expected") }
     catch (error: IllegalArgumentException) {
-        checkCase(error.javaClass == IllegalArgumentException::class.java && error.message == expected, "$name exact refusal")
+        checkCase(error.javaClass == org.leanbridge.nominalsubtypes.Api.ValidationException::class.java && error.message == expected, "$name exact refusal")
     }
     checkCase(snapshot(input) == before, "$name rejected input unchanged"); ++rejections
 }

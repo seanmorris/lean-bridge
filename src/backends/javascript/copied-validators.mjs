@@ -68,15 +68,21 @@ export const emitCopiedValidators = (ir, typeMap, validatorName) => {
 	const wrappers = ir.types.filter(type => type.kind === "callback" && (constraints.size || callbackDefinitionRefinement(type, ir.types))).map(type => {
 		const refinement = callbackDefinitionRefinement(type, ir.types), call = type.callable;
 		const checks = call.parameters.flatMap((parameter, index) => [
-			`    ${reference(parameter.type)}(args[${index}], path + ".arg${index}");`
+			`    index = ${index}; ${reference(parameter.type)}(args[${index}], path + ".arg${index}");`
 			, ...refinement?.parameters[index] ? [`    assertNestedFin(args[${index}], ${JSON.stringify(refinement.parameters[index])}, path + ".arg${index}");`] : []
 		]);
-		return [`export const wrap${type.name} = (value, path) => new Proxy(value, {`
+		return [`export const wrap${type.name} = (value, path, position) => new Proxy(value, {`
 			, "  apply(target, receiver, args) {"
+			, "    let index = null;"
+			, "    try {"
 			, `    if (args.length !== ${call.parameters.length}) throw new TypeError(path + " expects ${call.parameters.length} arguments");`
-			, ...checks, "    const result = Reflect.apply(target, receiver, args);"
+			, ...checks
+			, '    } catch (error) { throw callbackFailure(error, path + ".arg" + index, position, index, false); }'
+			, "    const result = Reflect.apply(target, receiver, args);"
+			, "    try {"
 			, `    ${reference(call.result.type)}(result, path + ".result");`
 			, ...refinement?.result ? [`    assertNestedFin(result, ${JSON.stringify(refinement.result)}, path + ".result");`] : []
+			, '    } catch (error) { throw callbackFailure(error, path + ".result", position, null, true); }'
 			, "    return result;", "  }", "});"].join("\n");
 	});
 	const check = constraints.size ? "for (const refinement of frame.checks ?? []) assertNestedFin(frame.value, refinement, frame.path); " : "";
@@ -151,6 +157,16 @@ const copiedValue = (root, input, path) => {
 };
 ${[...table.keys()].map(name => `export const ${name} = (value, path) => copiedValue(${JSON.stringify(name)}, value, path);`).join("\n")}
 ${ir.types.filter(type => type.kind === "callback").map(type => `export const assert${type.name} = (value, path) => { if (typeof value !== "function") invalid(path, "function"); return value; };`).join("\n")}
-${wrappers.length ? wrappers.join("\n") + "\n" : ""}\
+${wrappers.length ? `const callbackFailure = (error, base, position, index, result) => {
+  if (!(error instanceof TypeError || error instanceof RangeError) || error.kind === "validation") return error;
+  const path = result ? ["result"] : [];
+  const location = invalidPaths.get(error);
+  if (location?.startsWith(base)) for (const part of location.slice(base.length).split(/[.\\[\\]]+/).filter(Boolean))
+    path.push(/^\\d+$/.test(part) ? Number(part) : part);
+  const boundary = position === null ? "closure" : "callback";
+  const code = "validation." + boundary + (result ? ".result" : ".argument");
+  return Object.assign(error, { kind: "validation", code, argument: position ?? index, path: Object.freeze(path) });
+};
+` + wrappers.join("\n") + "\n" : ""}\
 `;
 };

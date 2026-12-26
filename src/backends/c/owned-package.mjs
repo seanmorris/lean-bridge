@@ -24,7 +24,7 @@ import { ownedCInputTransfers } from "./owned-transfers.mjs";
  * @param backend - Internal transport implementation over the same native layout.
  */
 export const generateOwnedCPackage = (options, backend = null) => {
-	const generated = generateOwnedNativeValueAdapters(options);
+	const generated = generateOwnedNativeValueAdapters({ ...options, cInputChecks: !backend || backend.inputChecks === true });
 	const hasTransfers = generated.layout.functions.some(item => item.transfers?.length);
 	const hasExportAnchors = generated.layout.functions.some(item => item.anchor !== undefined);
 	const hasCallbackAnchors = generated.layout.callbacks.some(item => item.anchor !== undefined);
@@ -49,6 +49,7 @@ export const generateOwnedCPackage = (options, backend = null) => {
 		, receiverExports: options.receiverExports
 		, callbackResultAnchors: options.callbackResultAnchors
 		, identityEquality: options.identityEquality
+		, inputChecks: generated.inputChecks
 	});
 	const p = values.prefix;
 	const hasViews = hasAnchors || values.callbackArgumentViews === true;
@@ -189,7 +190,13 @@ export const generateOwnedCPackage = (options, backend = null) => {
 		const context = !local && transport ? "active->transport" : "&active->native";
 		const borrows = options.hostCallbacks ? params.flatMap((node, i) => values.hostArgument(item, i) ? [{ node, index: i }] : []) : [];
 		const fields=stageHostRecordInputs(item.hostRecordSlots??[],nodes);
-		source.push(values.signature(item) + " {"
+		const check = values.checks?.has(item.cName);
+		const mode = check ? "validate_only" : "0";
+		const dispatch = "oc_run_" + item.cName;
+		const signature = check
+			? "static " + values.signature({ ...item, cName: dispatch }).slice(0, -1) + ", int validate_only)"
+			: values.signature(item);
+		source.push(signature + " {"
 			, `  if (!oc_outputs(out, sizeof(*out), _Alignof(${result.cName}), owner) || *owner) return (${p}_status)LB_OWNED_INVALID;`
 			, "  oc_session *active = NULL; int status = oc_session_get(session, &active);"
 			, `  if (status) return (${p}_status)status;`
@@ -218,10 +225,10 @@ export const generateOwnedCPackage = (options, backend = null) => {
 				: borrows.some(borrow => borrow.index === i)
 					? `  if (!status) status = oc_host_v${node.index}_begin(&borrow${i}, a${i}, active, &budget, &raw${i});`
 					: `  if (!status) status = ${walker(node)}_to(${node.leaf ? "&" : ""}a${i}, &raw${i}, 0, &input);`)
-			, `  if (!status) status = ${symbol}(${context}, ${[...params.map((_, i) => `&raw${i}`), ...transfers.length ? ["&transfer"] : [], ...item.anchor !== undefined ? ["&anchor"] : [], "&returned", "&result_owner->native"].join(", ")});`
+			, `  if (!status) status = ${symbol}(${context}, ${[...params.map((_, i) => `&raw${i}`), ...transfers.length ? ["&transfer"] : [], ...item.anchor !== undefined ? ["&anchor"] : [], "&returned", "&result_owner->native", ...generated.inputChecks && !local ? [mode] : []].join(", ")});`
 			, ...borrows.map(({ node, index }) => `  { int cleanup = oc_host_v${node.index}_end(&borrow${index}); if (!status) status = cleanup; }`)
 			, ...fields.release
-			, "  if (!status) {"
+			, check ? "  if (!status && !validate_only) {" : "  if (!status) {"
 			, ...hasAnchors ? [
 				"    output.views = &result_owner->views;"
 				, "    if (result_owner->native.batch.borrowed) output.view_batch = &result_owner->native.batch;"
@@ -230,14 +237,30 @@ export const generateOwnedCPackage = (options, backend = null) => {
 			, "    if (status == LB_OWNED_INVALID) status = OV_RESULT;", "  }"
 			, "  oc_release(input.head);"
 			, ...transfers.length ? ["  status = oc_transfer_finish(&transfer_frame, status);"] : []
-			, "  status = oc_result_finish(result_owner, &output, status, owner);"
-			, "  if (!status) *out = converted;", `  return (${p}_status)status;`, "}");
+			, `  status = oc_result_finish(result_owner, &output, status, ${check ? "validate_only ? NULL : owner" : "owner"});`
+			, check ? "  if (!status && !validate_only) *out = converted;" : "  if (!status) *out = converted;"
+			, `  return (${p}_status)status;`, "}");
+		if(check)
+		{
+			const args = only => params.flatMap((_, i) => [
+				"a" + i
+				, ...transfers.includes(i) ? [(only ? "&" : "") + "a" + i + "_owner"] : []
+				, ...item.anchor === i ? ["a" + i + "_owner"] : []
+			]).join(", ");
+			source.push(values.signature(item) + " {"
+				, `  return ${dispatch}(session, ${args(false)}, out, owner, 0);`, "}"
+				, values.signature(item, [], true) + " {"
+				, `  ${result.cName} out = {0}; ${p}_result *owner = NULL;`
+				, `  return ${dispatch}(session, ${args(true)}, &out, &owner, 1);`, "}");
+		}
 	}
 	const code = source.join("\n") + "\n";
 	return { ...generated, values, publicHeader: values.header, source: code
 		, files: { [`include/${p}.h`]: values.header
 			, "internal/owned-values.h": generated.typesHeader
-			, "internal/owned-leases.h": hasAnchors ? ownedAggregateTransferRuntime({ anchoredResults: true }) : hasTransfers ? ownedAggregateTransferLeaseSource : ownedAggregateLeaseSource
+			, "internal/owned-leases.h": hasAnchors || (hasTransfers && generated.inputChecks)
+				? ownedAggregateTransferRuntime({ anchoredResults: hasAnchors, inputChecks: generated.inputChecks })
+				: hasTransfers ? ownedAggregateTransferLeaseSource : ownedAggregateLeaseSource
 			, "internal/carriers.h": generated.carriers.header
 			, [`src/${p}.c`]: code } };
 };

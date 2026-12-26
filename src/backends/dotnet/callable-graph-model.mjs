@@ -9,6 +9,8 @@ import { createNativeCallableGraphDescriptor } from "../../build/native-callable
 import { compileNativeCallableGraphPayloads } from "../c/native-callable-graph-payloads.mjs";
 import { compileCopiedDotnetGraphPackageModel } from "./copied-graph-package.mjs";
 import { cIdentifier } from "../c/generate.mjs";
+import { dotnetParameter } from "./checked.mjs";
+import { publicParameterNames } from "../../binding-ir/public-parameters.mjs";
 
 /**
  * Preserve public signatures while sharing the copied-value converter catalog.
@@ -40,7 +42,7 @@ export const compileCallableDotnetGraphPackageModel = ir => {
 		const publicName = cIdentifier(fn.name).split("_").filter(Boolean).map(part => part[0].toUpperCase() + part.slice(1)).join("");
 		if(!/^[A-Za-z][A-Za-z0-9_]*$/.test(publicName) || functionNames.has(publicName)) throw new TypeError("Reserved or duplicate C# function: " + publicName);
 		functionNames.add(publicName);
-		const parameterNames = fn.parameters.map(site => site.name);
+		const parameterNames = publicParameterNames(fn, dotnetParameter) ?? fn.parameters.map(site => site.name);
 		if(parameterNames.some(name => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) || new Set(parameterNames).size !== parameterNames.length)
 			throw new TypeError("C# parameters require distinct ASCII identifiers");
 		return { index, definition: fn, publicName, parameterNames

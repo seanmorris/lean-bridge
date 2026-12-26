@@ -926,6 +926,7 @@ for(const [label, change] of [
 	, ["unbound probe", run => { run.php.composerProbeSha256 = "0".repeat(64); }]
 	, ["changed request", run => { run.php.requestSha256 = "0".repeat(64); }]
 	, ["changed source", run => { run.php.consumerSources.strict = "0".repeat(64); }]
+	, ["archived calls relabeled as named", run => { run.php.signature = "named"; }]
 	, ["wrong binding IR", run => { run.php.bindingIrSha256 = "0".repeat(64); }]
 	, ["wrong archive", run => { run.php.archiveSha256 = "0".repeat(64); }]
 	, ["ambient INI", run => { run.php.runtimeOptions.shift(); }]
@@ -977,6 +978,33 @@ test("native PHP corpus accepts the PHP 8.4 boolean NTS constant", () => {
 	}
 });
 
+test("PHP-Wasm corpus distinguishes typed UInt32 rejections from converter errors", () => {
+	for(const library of catalog.libraries)
+	{
+		const run = validationFixture("php-wasm", library.id);
+		const cases = catalog.cases.filter(entry => entry.library === library.id);
+		const check = path => validateCorpusObservation(library, cases, run.oracle, run.observation, path);
+		const failure = run.observation.results.find(entry => entry.id === library.id + "/bool-as-number");
+		const [method, parameter] = library.id === "shop" ? ["LeanShop\\quote_units", "units"] : ["LeanTelemetry\\measure_tick", "tick"];
+		check();
+		assert.throws(() => check("ordinary-source"), /bool-as-number/u);
+		for(const route of ["ordinary-source", "reviewed-ir"])
+		{
+			const name = route === "ordinary-source" ? parameter : "value0";
+			const message = `${method}(): Argument #1 ($${name}) must be of type Brick\\Math\\BigInteger, true given, called in consumer.php on line 1`;
+			failure.message = message;
+			check(route);
+			assert.throws(() => check(), /bool-as-number/u);
+			assert.throws(() => check(route === "ordinary-source" ? "reviewed-ir" : "ordinary-source"), /bool-as-number/u);
+			for(const wrong of ["bool", "false", "int"])
+			{
+				failure.message = message.replace("true given", wrong + " given");
+				assert.throws(() => check(route), /bool-as-number/u);
+			}
+		}
+	}
+});
+
 test("PHP-Wasm corpus requires all installed loading routes and 32-bit callers", () => {
 	const runs = catalog.libraries.map(library => validationFixture("php-wasm", library.id));
 	assert.equal(corpusCoverage(inventory, catalog, runs).filter(cell => cell.status === "observed").length, 41);
@@ -1015,6 +1043,7 @@ for(const [label, change] of [
 	, ["wrong API location", run => { run.observation.apiLocation = "/author/Api.php"; }]
 	, ["foreign PHP include", run => { run.observation.includedFiles["evil.php"] = "f".repeat(64); }]
 	, ["changed caller", run => { run.phpWasm.consumerSources.strict = "0".repeat(64); }]
+	, ["archived calls relabeled as named", run => { run.phpWasm.signature = "named"; }]
 	, ["changed request", run => { run.phpWasm.requests.embedded = "0".repeat(64); }]
 	, ["missing route", run => { run.phpWasm.executions.pop(); }]
 	, ["duplicate route", run => { run.phpWasm.executions[11] = structuredClone(run.phpWasm.executions[10]); }]

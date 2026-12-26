@@ -19,5 +19,5 @@ export const executeCorpus = (request, api) => {
 	if(!["ordinary", "reviewed"].includes(request.route))
 		throw new Error("Wrong mutual checked-record author route");
 	return { module: request.module, route: request.route
-		, ...checkMutualCheckedRecords(api) };
+		, ...checkMutualCheckedRecords(api, request.route) };
 };

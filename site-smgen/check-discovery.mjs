@@ -38,7 +38,9 @@ export async function checkStaticPages(page, root, base)
 					, retired: retired.map(a => a.getAttribute('href'))
 					, example: text('[aria-label="Example caller"]')
 					, types: text('[aria-label="All generated TypeScript declarations"]')
+					// A library page has no proof file of its own. It quotes its upstream theorem in numbered lines.
 					, proof: text('#proof-code')
+						?? Array.from(doc.querySelectorAll('.library-proof .proof-code .line-source'), line => line.textContent).join('\n')
 					, related: doc.querySelector('.algorithm-notes a:last-child')?.getAttribute('href')
 				};
 			}, { html, route, legacy, base });
@@ -150,6 +152,8 @@ export async function checkMetadata(page, dates)
 			if(!/^https?:$/.test(link.protocol) || link.hasAttribute('download')) return false;
 			const local = link.origin === globalThis.location.origin || link.origin === 'https://seanmorris.github.io';
 			const filename = link.pathname.split('/').pop();
+			if(local && link.hasAttribute('data-lightbox') && link.querySelector('img')?.src === link.href)
+				return Boolean(link.target) || link.getAttribute('aria-haspopup') !== 'dialog';
 			if(local && (!filename.includes('.') || /\.html?$/i.test(filename)))
 				return link.target === '_blank';
 			return link.target !== '_blank' || !link.relList.contains('noreferrer');

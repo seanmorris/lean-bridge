@@ -11,7 +11,12 @@ import { createMetadataRequest } from "../../src/analyze/elaborated-metadata.mjs
 import { callbackCompilerInputAtBaseline } from "./callback-compiler-identity.mjs";
 import { unpackOwnedCallbackReports } from "./owned-callback-result-evidence.mjs";
 
-test("callback evidence rebases only authenticated extractor invocation identities", async () => {
+const parameters = input => input.metadata.modules.flatMap(module => module.declarations.flatMap(d => d.parameters));
+const annotate = input => {
+	for(const parameter of parameters(input)) parameter.anonymous = parameter.name.includes("._hyg.");
+};
+
+test("callback evidence authenticates the invocation and validates every anonymous binder", async () => {
 	const receipt = JSON.parse(await readFile("docs/evidence/owned-jvm-callback-results-20261003.json", "utf8"));
 	const reports = unpackOwnedCallbackReports(receipt.archive);
 	const extractor = sha256(await readFile("src/analyze/NativeExports.lean"));
@@ -21,6 +26,7 @@ test("callback evidence rebases only authenticated extractor invocation identiti
 		if(!name.endsWith("-runtime.json")) continue;
 		const original = report.input, input = structuredClone(original), identity = input.sourceIdentity;
 		assert.deepEqual(await callbackCompilerInputAtBaseline(original), original);
+		annotate(input);
 		identity.extractorSha256 = extractor;
 		const selection = structuredClone(identity.request); delete selection.metadata;
 		identity.request = createMetadataRequest(selection, {
@@ -40,7 +46,10 @@ test("callback evidence rebases only authenticated extractor invocation identiti
 		assert.deepEqual(await callbackCompilerInputAtBaseline(input), original);
 		assert.deepEqual(input, unchanged, "normalization must not mutate observed evidence");
 		for(const mutate of [
-			item => { item.sourceIdentity.extractorSha256 = "0".repeat(64); }
+			item => { parameters(item).find(p => p.anonymous).anonymous = false; }
+			, item => { parameters(item).find(p => !p.anonymous).anonymous = true; }
+			, item => { for(const p of parameters(item)) delete p.anonymous; }
+			, item => { item.sourceIdentity.extractorSha256 = "0".repeat(64); }
 			, item => { item.metadata.producer.invocationIdentitySha256 = "0".repeat(64); }
 			, item => { item.sourceIdentity.request.metadata.invocationIdentitySha256 = "0".repeat(64); }
 			, item => { item.sourceIdentity.modules[0].interface.interfaceSha256 = "0".repeat(64); }
@@ -61,6 +70,7 @@ test("historical callback validators normalize through the injected source reade
 	const pins = { metadata: sha256(canonicalJson(original.metadata)), identity: sha256(canonicalJson(original.sourceIdentity)) };
 	const fresh = (mutate = () => {}) => {
 		const input = structuredClone(original), identity = input.sourceIdentity;
+		annotate(input);
 		mutate(input);
 		identity.extractorSha256 = extractor;
 		const selection = structuredClone(identity.request); delete selection.metadata;

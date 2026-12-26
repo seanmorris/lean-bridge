@@ -129,13 +129,21 @@ public interface ${name} {
  * @param options.parameters - Binding IR argument sites.
  * @param options.result - Binding IR result site.
  * @param options.closure - Invoke an existing owned lease.
+ * @param options.labels - Allowed code and field pairs for the checked ABI.
+ * @param options.probe - Return private copies of validated inputs without executing the operation.
  */
-export const jvmNativeCall = (model, { name, native, parameters, result, closure = false }) => {
+export const jvmNativeCall = (model, { name, native, parameters, result, closure = false, labels = "", probe = false }) => {
 	const inputs = parameters.map(site => jvmValue(model, site.type)), output = jvmValue(model, result.type);
 	const owner = model.callableRuntime ? `${model.callableRuntime}.` : "";
 	const hasCallbacks = inputs.some(callable), scope = hasCallbacks || inputs.some(value => value.aggregate);
 	const args = [...closure ? ["MemorySegment.ofAddress(token)"] : [], ...inputs.map((_, i) => `input${i}`), ...unit(output) ? [] : ["output"], "error"];
-	return `    static ${jvmResult(model, output)} ${name}(${[...closure ? ["ClosureLease lease"] : [], ...inputs.map((value, i) => `${model.publicType(value)} arg${i}`)].join(", ")}) {
+	if(labels)
+	{
+		args.unshift("MemorySegment.NULL");
+		args.push(probe ? "1" : "0", "issue");
+	}
+	const snapshot = () => inputs.map((value, i) => `from${value.index}(input${i})`).join(", ");
+	return `    static ${probe ? "Object[]" : jvmResult(model, output)} ${name}(${[...closure ? ["ClosureLease lease"] : [], ...inputs.map((value, i) => `${model.publicType(value)} arg${i}`)].join(", ")}) {
         NativeAssets.ensureProcess();
         ${model.surface.callbacks.size ? `${owner}ProcessGuard.${hasCallbacks || closure || callable(output) ? "platformThread" : "ensure"}();` : ""}
         ${closure ? "long token = lease.enter();" : ""}
@@ -144,12 +152,12 @@ export const jvmNativeCall = (model, { name, native, parameters, result, closure
             ${hasCallbacks ? `var callbacks = new ${owner}CallbackFrame();` : ""}
 ${inputs.map((value, i) => `            ${value.nativeType} input${i} = ${callable(value) ? `${owner}borrow${value.index}(arg${i}, scope, callbacks)` : `to${value.index}(arg${i}${value.aggregate ? ", scope" : ""})`};`).join("\n")}
             ${unit(output) ? "" : `var output = arena.allocate(${output.size}, ${output.alignment});`}
-            var error = arena.allocate(24, 8);
+            var error = arena.allocate(24, 8);${labels ? "\n            var issue = arena.allocate(ADDRESS);" : ""}
             try {
                 int status = (int)${native}.invokeExact(${args.join(", ")});
                 ${hasCallbacks ? "callbacks.check();" : ""}
-                check(status, error);
-                ${unit(output) ? "" : `return ${callable(output) ? `${owner}own${output.index}(output)` : `from${output.index}(${output.aggregate ? "output" : readJvmValue(output, "output")})`};`}
+                check(status, error${labels ? `, issue, ${inputs.length}, ${labels}` : ""});
+                ${probe ? `return new Object[] { ${snapshot()} };` : unit(output) ? "" : `return ${callable(output) ? `${owner}own${output.index}(output)` : `from${output.index}(${output.aggregate ? "output" : readJvmValue(output, "output")})`};`}
             } finally { ${callable(output) ? `${owner}DROP${output.index}.invokeExact(output);` : output.aggregate ? `CLEAR${output.index}.invokeExact(output);` : ""} }
         } catch (Throwable error) { throw ${model.surface.callbacks.size ? `${owner}rethrow` : "propagate"}(error); }
         ${closure ? "finally { lease.leave(); }" : ""}

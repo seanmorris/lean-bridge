@@ -5,6 +5,7 @@
  * @file
  */
 import { assertOwnedWasmSpan } from "./owned-wasm-scalars.mjs";
+import { assertSynchronousCallback, callbackValidationFailure } from "../abi/component-callables.mjs";
 
 const recoveries = new WeakMap();
 
@@ -16,7 +17,7 @@ const recoveries = new WeakMap();
  * @param recovery - Value of the callback's declared result type.
  */
 export const withOwnedWasmRecovery = (operation, recovery) => {
-	if(typeof operation !== "function") throw new TypeError("Expected a synchronous callback");
+	assertSynchronousCallback(operation);
 	const callback = (...args) => Reflect.apply(operation, undefined, args);
 	recoveries.set(callback, recovery); return Object.freeze(callback);
 };
@@ -68,12 +69,12 @@ export const createOwnedWasmCallbacks = (module, layout, bindings, controls) => 
 		for(const pointer of state.allocations.reverse()) if(!isPoisoned()) cleanup(() => native(() => module._free(pointer)));
 		if(failed) throw failure;
 	};
-	const register = (type, value, frame, scope) => {
+	const register = (type, value, frame, scope, argument, path) => {
 		registry.assertOpen();
-		if(typeof value !== "function") throw new TypeError("Expected a synchronous callback");
+		assertSynchronousCallback(value);
 		if(callbacks.size === 4096 || next === 0xffffffff || building === 64)
 			throw new RangeError("Owned wasm32 host callback limit exceeded");
-		const entry = { id: ++next, type, value, frame, owner: 0, begun: false };
+		const entry = { id: ++next, type, value, frame, owner: 0, begun: false, argument, path: [...path] };
 		callbacks.set(entry.id, entry); frame.callbacks.push(entry.id); building++;
 		try
 		{
@@ -99,9 +100,9 @@ export const createOwnedWasmCallbacks = (module, layout, bindings, controls) => 
 		finally
 		{ building--; }
 	};
-	const toToken = (type, value, frame, scope) => {
+	const toToken = (type, value, frame, scope, argument = null, path = []) => {
 		if(type.kind !== "callback" || registry.isHandle(value)) return scope.toToken(type, value);
-		return register(type, value, frame, scope);
+		return register(type, value, frame, scope, argument, path);
 	};
 	const dispatch = (key, id, typeIndex, owner, argumentsPointer, reply) => {
 		const frame = frames.at(-1), callback = callbacks.get(id);
@@ -128,12 +129,21 @@ export const createOwnedWasmCallbacks = (module, layout, bindings, controls) => 
 			let result = Reflect.apply(callback.value, undefined, args);
 			registry.assertOpen();
 			if(frame.callbackFailed || callback.frame.callbackFailed) return 10;
-			if(callback.type.callable.result.ownership === "borrow")
-				result = state.scope.unwrap(callback.type.callable.result.type, result);
-			codec.write(module, callback.type.callable.result.type, reply, result, {
-				allocate: bytes => frame.allocate(bytes, state.allocations)
-				, toToken: (type, value) => toToken(type, value, frame, state.scope)
-			}, frame.budget);
+			const path = [], prefix = [...callback.path, "result"];
+			try
+			{
+				if(callback.type.callable.result.ownership === "borrow")
+					result = state.scope.unwrap(callback.type.callable.result.type, result);
+				codec.write(module, callback.type.callable.result.type, reply, result, {
+					path, allocate: bytes => frame.allocate(bytes, state.allocations)
+					, toToken: (type, value) => toToken(type, value, frame, state.scope, callback.argument, [...prefix, ...path])
+				}, frame.budget);
+			}
+			catch(error)
+			{
+				if(isPoisoned()) throw error;
+				throw callbackValidationFailure(error, "callback.result", callback.argument, [...prefix, ...path]);
+			}
 			return 0;
 		}
 		catch(error)

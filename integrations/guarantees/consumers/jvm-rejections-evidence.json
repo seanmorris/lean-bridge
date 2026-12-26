@@ -1,0 +1,912 @@
+[
+  {
+    "label": "java/ordinary/intervals",
+    "issues": [],
+    "observed": [
+      {
+        "position": "width.argument",
+        "file": "Reject.java",
+        "line": 3,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "c64318a99336053cd08310249611495015536a3d576cd6eea4eca5f9aad312f1"
+      },
+      {
+        "position": "width.constructor",
+        "file": "Reject.java",
+        "line": 4,
+        "column": 15,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "70c4a0d6ff795b2fc3d14e0592e670059d08dbb83bbdcca57f91710bc9909e31"
+      },
+      {
+        "position": "width.private",
+        "file": "Reject.java",
+        "line": 5,
+        "column": 1,
+        "code": "compiler.err.report.access",
+        "sourceSha256": "ce704efe7f74df7a6c0ee3e5deb71ab703eddf3fdbaa90b757bb3dffd859a168"
+      }
+    ],
+    "report": {
+      "language": "java",
+      "route": "ordinary",
+      "parameter": "value",
+      "receiptSha256": "70341bbd0d9d9b7f0a16885e0d07fb1e740f8ea048a50ced0e71fedca82e98eb",
+      "archives": [
+        {
+          "bytes": 51407013,
+          "path": "archives/intervals-1.0.0.jar",
+          "sha256": "1b5b0561935257c9fe6ac4949998667cb3f044dddfdd3a18dfc1a799eacd1dac"
+        },
+        {
+          "bytes": 619,
+          "path": "archives/intervals-1.0.0.pom",
+          "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+        }
+      ],
+      "bindingIrSha256": "446c9b07929c240f17e0f2e8a23dca9a637abc014baaa3b8f632d1d062403fd7",
+      "sourcesSha256": "236177c1a0ef6efc90c6924e44b5eeb86d51c5f10b97dd1ef06185783d0b029f",
+      "apiSha256": "3fc990a00e5b56fd83a13637e69da29818143c3cc02619dda0716f72db4c4acb",
+      "clientSha256": "ef9fb26a5c77d1acf409c92e951895c7a4ee7dbfaf55868bf672c748f5da54ac",
+      "rejected": [
+        "compiler.err.cant.apply.symbol",
+        "compiler.err.report.access"
+      ],
+      "output": "interval.reversed [hi]\ninterval.reversed [hi]\ninterval.reversed [1, 2, hi]\ninterval.reversed [1, 2, hi]\nwidth=7 snapshot=7"
+    }
+  },
+  {
+    "label": "kotlin/ordinary/intervals",
+    "issues": [],
+    "observed": [
+      {
+        "position": "width.argument",
+        "file": "Reject.kt",
+        "line": 3,
+        "column": 11,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "f4b6cf2802c04ba37ae790ebed8102224a5a6bc331de42938deb67a7b48d1e42"
+      },
+      {
+        "position": "width.null",
+        "file": "Reject.kt",
+        "line": 4,
+        "column": 19,
+        "code": "NULL_FOR_NONNULL_TYPE",
+        "sourceSha256": "faf53bf7737d5081c2db90f1259bdbcbe266dcceb1ed474a2e4e5dc2150bf692"
+      },
+      {
+        "position": "width.otherRoute",
+        "file": "Reject.kt",
+        "line": 5,
+        "column": 27,
+        "code": "NAMED_PARAMETER_NOT_FOUND",
+        "sourceSha256": "fcf2b2f42665198ecb87b234e88776ecbeb8beac5082e933b14ab24fc20e6ef8"
+      },
+      {
+        "position": "width.constructor",
+        "file": "Reject.kt",
+        "line": 6,
+        "column": 23,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "b4cac339e20cb414b0f26340d34b89f0340f5cdb23faf4c85050a1a6b73e3c22"
+      },
+      {
+        "position": "width.private",
+        "file": "Reject.kt",
+        "line": 7,
+        "column": 5,
+        "code": "INVISIBLE_REFERENCE",
+        "sourceSha256": "d4191e8e69b338157e031e13931c21c00cecc2a872289e1906bf753939c78e44"
+      }
+    ],
+    "report": {
+      "language": "kotlin",
+      "route": "ordinary",
+      "parameter": "value",
+      "receiptSha256": "70341bbd0d9d9b7f0a16885e0d07fb1e740f8ea048a50ced0e71fedca82e98eb",
+      "archives": [
+        {
+          "bytes": 51407013,
+          "path": "archives/intervals-1.0.0.jar",
+          "sha256": "1b5b0561935257c9fe6ac4949998667cb3f044dddfdd3a18dfc1a799eacd1dac"
+        },
+        {
+          "bytes": 619,
+          "path": "archives/intervals-1.0.0.pom",
+          "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+        }
+      ],
+      "bindingIrSha256": "446c9b07929c240f17e0f2e8a23dca9a637abc014baaa3b8f632d1d062403fd7",
+      "sourcesSha256": "236177c1a0ef6efc90c6924e44b5eeb86d51c5f10b97dd1ef06185783d0b029f",
+      "apiSha256": "00bd5c3eec4f15a37cfe902fbd5c25a8a9f2c23e02b6e3d526adb20148721a35",
+      "clientSha256": "0c926e1942df93cf9514a3d436ae61abf86c1c734b45cf74023f5a544618fa94",
+      "rejected": [
+        "NULL_FOR_NONNULL_TYPE",
+        "ARGUMENT_TYPE_MISMATCH",
+        "INVISIBLE_REFERENCE"
+      ],
+      "output": "interval.reversed [hi]\ninterval.reversed [hi]\ninterval.reversed [1, 2, hi]\ninterval.reversed [1, 2, hi]\nwidth=7 snapshot=7"
+    }
+  },
+  {
+    "label": "java/reviewed/intervals",
+    "issues": [],
+    "observed": [
+      {
+        "position": "width.argument",
+        "file": "Reject.java",
+        "line": 3,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "c64318a99336053cd08310249611495015536a3d576cd6eea4eca5f9aad312f1"
+      },
+      {
+        "position": "width.constructor",
+        "file": "Reject.java",
+        "line": 4,
+        "column": 15,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "70c4a0d6ff795b2fc3d14e0592e670059d08dbb83bbdcca57f91710bc9909e31"
+      },
+      {
+        "position": "width.private",
+        "file": "Reject.java",
+        "line": 5,
+        "column": 1,
+        "code": "compiler.err.report.access",
+        "sourceSha256": "ce704efe7f74df7a6c0ee3e5deb71ab703eddf3fdbaa90b757bb3dffd859a168"
+      }
+    ],
+    "report": {
+      "language": "java",
+      "route": "reviewed",
+      "parameter": "interval",
+      "receiptSha256": "f4874e00b30d37aa08b156be8ecf687c0a5527344fce2fba2e3c71fada57a267",
+      "archives": [
+        {
+          "bytes": 51410311,
+          "path": "archives/intervals-1.0.0.jar",
+          "sha256": "d50ae8f6fa80dd8dd4bd1efa99183fa173065df51e21655c397f6c0200b9eacc"
+        },
+        {
+          "bytes": 619,
+          "path": "archives/intervals-1.0.0.pom",
+          "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+        }
+      ],
+      "bindingIrSha256": "fd80278ff86a2859adafacb54852ad45a4122bf8a005c82eb5abd227c6dfe9c9",
+      "sourcesSha256": "503a9506881eb2bc67e17a4b3e227dac4d5061f3e188b4e68a79fd1223e3c80a",
+      "apiSha256": "1e96d19d7ce129000d87f7868171c2d8c4d2528031b0909241176bd12d41707d",
+      "clientSha256": "ef9fb26a5c77d1acf409c92e951895c7a4ee7dbfaf55868bf672c748f5da54ac",
+      "rejected": [
+        "compiler.err.cant.apply.symbol",
+        "compiler.err.report.access"
+      ],
+      "output": "interval.reversed [hi]\ninterval.reversed [hi]\ninterval.reversed [1, 2, hi]\ninterval.reversed [1, 2, hi]\nwidth=7 snapshot=7"
+    }
+  },
+  {
+    "label": "kotlin/reviewed/intervals",
+    "issues": [],
+    "observed": [
+      {
+        "position": "width.argument",
+        "file": "Reject.kt",
+        "line": 3,
+        "column": 11,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "f4b6cf2802c04ba37ae790ebed8102224a5a6bc331de42938deb67a7b48d1e42"
+      },
+      {
+        "position": "width.null",
+        "file": "Reject.kt",
+        "line": 4,
+        "column": 22,
+        "code": "NULL_FOR_NONNULL_TYPE",
+        "sourceSha256": "f8d32f2644dd06df69455cb95def45f02aa4cc6ab64732a335ed0f61fd01aefc"
+      },
+      {
+        "position": "width.otherRoute",
+        "file": "Reject.kt",
+        "line": 5,
+        "column": 30,
+        "code": "NAMED_PARAMETER_NOT_FOUND",
+        "sourceSha256": "8a2e4202fbea651f124cb1fd0deddc9343aa94437e3659432b5f8882d7edc335"
+      },
+      {
+        "position": "width.constructor",
+        "file": "Reject.kt",
+        "line": 6,
+        "column": 23,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "b4cac339e20cb414b0f26340d34b89f0340f5cdb23faf4c85050a1a6b73e3c22"
+      },
+      {
+        "position": "width.private",
+        "file": "Reject.kt",
+        "line": 7,
+        "column": 5,
+        "code": "INVISIBLE_REFERENCE",
+        "sourceSha256": "d4191e8e69b338157e031e13931c21c00cecc2a872289e1906bf753939c78e44"
+      }
+    ],
+    "report": {
+      "language": "kotlin",
+      "route": "reviewed",
+      "parameter": "interval",
+      "receiptSha256": "f4874e00b30d37aa08b156be8ecf687c0a5527344fce2fba2e3c71fada57a267",
+      "archives": [
+        {
+          "bytes": 51410311,
+          "path": "archives/intervals-1.0.0.jar",
+          "sha256": "d50ae8f6fa80dd8dd4bd1efa99183fa173065df51e21655c397f6c0200b9eacc"
+        },
+        {
+          "bytes": 619,
+          "path": "archives/intervals-1.0.0.pom",
+          "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+        }
+      ],
+      "bindingIrSha256": "fd80278ff86a2859adafacb54852ad45a4122bf8a005c82eb5abd227c6dfe9c9",
+      "sourcesSha256": "503a9506881eb2bc67e17a4b3e227dac4d5061f3e188b4e68a79fd1223e3c80a",
+      "apiSha256": "964192a42aa7450d70b68dae69f3b7633ecf200380cacabc31d45fe3081d34f2",
+      "clientSha256": "08ba15166ec027b5f0e5bad051b7c3e020fff1163bc675e1d8f0d5f2faae1147",
+      "rejected": [
+        "NULL_FOR_NONNULL_TYPE",
+        "ARGUMENT_TYPE_MISMATCH",
+        "INVISIBLE_REFERENCE"
+      ],
+      "output": "interval.reversed [hi]\ninterval.reversed [hi]\ninterval.reversed [1, 2, hi]\ninterval.reversed [1, 2, hi]\nwidth=7 snapshot=7"
+    }
+  },
+  {
+    "label": "java/ordinary/borrow",
+    "issues": [],
+    "observed": [
+      {
+        "position": "transferTicket.argument",
+        "file": "Reject.java",
+        "line": 3,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "baa9acc050cd3c42b699b5a5f413872bde33010ba9319b9b538c82ea405e7297"
+      },
+      {
+        "position": "serial.ticket",
+        "file": "Reject.java",
+        "line": 4,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "2f8f3473e2f988023c4b5dcd1c838ddc3dd674a39d729a6d205ba3c292c08896"
+      }
+    ],
+    "report": {
+      "language": "java",
+      "route": "ordinary",
+      "parameter": "value",
+      "receiptSha256": "9701c9b972601ae8b91fc3d8935ee020f434f607e44dffd1ad7f4aca5872e43b",
+      "archives": [
+        {
+          "bytes": 54375667,
+          "path": "archives/borrow-1.0.0.jar",
+          "sha256": "96d55f784cdefd90a238dc4ed37a4f916044dfa495314eacfab70b38609ef9d5"
+        },
+        {
+          "bytes": 616,
+          "path": "archives/borrow-1.0.0.pom",
+          "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+        }
+      ],
+      "bindingIrSha256": "84eb31d6ad633e1c6979aff0dcf01d023c644b21a3154f22533c3990daca029c",
+      "sourcesSha256": "941f659352ebdff04fd62b652d4f95cd9f242cc99b944ccdbece38a48e82af24",
+      "apiSha256": "ba24285c164e0aa7882a3a9a6cc1dd678b2f3348db833e59e96e24ee8450b632",
+      "clientSha256": "2e8e9f98a1c1c165930cb9c56708ffb3c092c1d723afc250cff0fe9f0bf0dff2",
+      "rejected": [],
+      "output": "rejected=1 expired=4 retained=42"
+    }
+  },
+  {
+    "label": "kotlin/ordinary/borrow",
+    "issues": [],
+    "observed": [
+      {
+        "position": "transferTicket.argument",
+        "file": "Reject.kt",
+        "line": 3,
+        "column": 20,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "a7f8fdc369eff5d44bc3cfda43b74d7508bd53c1760be2ab4b4a958528b00799"
+      },
+      {
+        "position": "transferTicket.null",
+        "file": "Reject.kt",
+        "line": 4,
+        "column": 28,
+        "code": "NULL_FOR_NONNULL_TYPE",
+        "sourceSha256": "dcbcff7f4a3b368948f3dd35ea02ba7843a889f6a23d678148b427ba97d8f890"
+      },
+      {
+        "position": "transferTicket.otherRoute",
+        "file": "Reject.kt",
+        "line": 5,
+        "column": 36,
+        "code": "NAMED_PARAMETER_NOT_FOUND",
+        "sourceSha256": "3db32fa6f11e2252c60cff1fa65c2dedbb6955fe4c0c74c7fd5b062e8c592274"
+      },
+      {
+        "position": "serial.ticket",
+        "file": "Reject.kt",
+        "line": 6,
+        "column": 12,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "4dae192e79468e3097ebd19c74d079f7e0efffa37df4394e1b201c98489fb585"
+      }
+    ],
+    "report": {
+      "language": "kotlin",
+      "route": "ordinary",
+      "parameter": "value",
+      "receiptSha256": "9701c9b972601ae8b91fc3d8935ee020f434f607e44dffd1ad7f4aca5872e43b",
+      "archives": [
+        {
+          "bytes": 54375667,
+          "path": "archives/borrow-1.0.0.jar",
+          "sha256": "96d55f784cdefd90a238dc4ed37a4f916044dfa495314eacfab70b38609ef9d5"
+        },
+        {
+          "bytes": 616,
+          "path": "archives/borrow-1.0.0.pom",
+          "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+        }
+      ],
+      "bindingIrSha256": "84eb31d6ad633e1c6979aff0dcf01d023c644b21a3154f22533c3990daca029c",
+      "sourcesSha256": "941f659352ebdff04fd62b652d4f95cd9f242cc99b944ccdbece38a48e82af24",
+      "apiSha256": "b4ed1a216a59fc9311daf27608159447faa728e43f44f2e939fa45972a20da58",
+      "clientSha256": "8ad75cb966776f66b9c597df74cf231a2e8286ea1ef3e48e131a6db023319415",
+      "rejected": [],
+      "output": "rejected=1 expired=4 retained=42"
+    }
+  },
+  {
+    "label": "java/reviewed/borrow",
+    "issues": [],
+    "observed": [
+      {
+        "position": "transferTicket.argument",
+        "file": "Reject.java",
+        "line": 3,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "baa9acc050cd3c42b699b5a5f413872bde33010ba9319b9b538c82ea405e7297"
+      },
+      {
+        "position": "serial.ticket",
+        "file": "Reject.java",
+        "line": 4,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "2f8f3473e2f988023c4b5dcd1c838ddc3dd674a39d729a6d205ba3c292c08896"
+      }
+    ],
+    "report": {
+      "language": "java",
+      "route": "reviewed",
+      "parameter": "owner0",
+      "receiptSha256": "f42d80bac77c66dda9fe798d882d24eba1bb07a432c2e62cd16869d72412c6f7",
+      "archives": [
+        {
+          "bytes": 54382764,
+          "path": "archives/borrow-1.0.0.jar",
+          "sha256": "8b0424d639043e6bb3e570c0a2e35758e4c311f5b715838ab0f14fb5a61d2cf5"
+        },
+        {
+          "bytes": 616,
+          "path": "archives/borrow-1.0.0.pom",
+          "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+        }
+      ],
+      "bindingIrSha256": "27f7eca8c0b1dda5209425b03e9d6a60a491891c6e7abac8cb4bffdc26f90055",
+      "sourcesSha256": "d84fcdb58f9959c4ef641e07fc07bb0864d84f79a00fc57f2edfc206059968ff",
+      "apiSha256": "edc14e51026acb406428f3b217d6d0eb3cc12653eb250e7068d6dc3ce9e8a196",
+      "clientSha256": "2e8e9f98a1c1c165930cb9c56708ffb3c092c1d723afc250cff0fe9f0bf0dff2",
+      "rejected": [],
+      "output": "rejected=1 expired=4 retained=42"
+    }
+  },
+  {
+    "label": "kotlin/reviewed/borrow",
+    "issues": [],
+    "observed": [
+      {
+        "position": "transferTicket.argument",
+        "file": "Reject.kt",
+        "line": 3,
+        "column": 20,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "a7f8fdc369eff5d44bc3cfda43b74d7508bd53c1760be2ab4b4a958528b00799"
+      },
+      {
+        "position": "transferTicket.null",
+        "file": "Reject.kt",
+        "line": 4,
+        "column": 29,
+        "code": "NULL_FOR_NONNULL_TYPE",
+        "sourceSha256": "95e7c197ce7383da733577e4551733b70e213ad7aef37e9ce704a14bf212bbe0"
+      },
+      {
+        "position": "transferTicket.otherRoute",
+        "file": "Reject.kt",
+        "line": 5,
+        "column": 37,
+        "code": "NAMED_PARAMETER_NOT_FOUND",
+        "sourceSha256": "a0d607869573dc8b3ac6c699ac18c3c8ec79b7735cb894c347b6d1ff4c1e352d"
+      },
+      {
+        "position": "serial.ticket",
+        "file": "Reject.kt",
+        "line": 6,
+        "column": 12,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "4dae192e79468e3097ebd19c74d079f7e0efffa37df4394e1b201c98489fb585"
+      }
+    ],
+    "report": {
+      "language": "kotlin",
+      "route": "reviewed",
+      "parameter": "owner0",
+      "receiptSha256": "f42d80bac77c66dda9fe798d882d24eba1bb07a432c2e62cd16869d72412c6f7",
+      "archives": [
+        {
+          "bytes": 54382764,
+          "path": "archives/borrow-1.0.0.jar",
+          "sha256": "8b0424d639043e6bb3e570c0a2e35758e4c311f5b715838ab0f14fb5a61d2cf5"
+        },
+        {
+          "bytes": 616,
+          "path": "archives/borrow-1.0.0.pom",
+          "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+        }
+      ],
+      "bindingIrSha256": "27f7eca8c0b1dda5209425b03e9d6a60a491891c6e7abac8cb4bffdc26f90055",
+      "sourcesSha256": "d84fcdb58f9959c4ef641e07fc07bb0864d84f79a00fc57f2edfc206059968ff",
+      "apiSha256": "509bdef870a1b04451705e4ed555b9dbb8a3fc743dfd3058a582d66103fb2d71",
+      "clientSha256": "c5c9cfe1571d7a6948940b6c13292a74f73f817e708a8baff6d321ccc15732e9",
+      "rejected": [],
+      "output": "rejected=1 expired=4 retained=42"
+    }
+  },
+  {
+    "label": "java/ordinary/transfer",
+    "issues": [],
+    "observed": [
+      {
+        "position": "retainTicket.argument",
+        "file": "Reject.java",
+        "line": 3,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "796994e9d9627489509f9c270cd30d0f06c21e1a35585840a38d7cae85d0cfe5"
+      },
+      {
+        "position": "serial.ticket",
+        "file": "Reject.java",
+        "line": 4,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "2f8f3473e2f988023c4b5dcd1c838ddc3dd674a39d729a6d205ba3c292c08896"
+      }
+    ],
+    "report": {
+      "language": "java",
+      "route": "ordinary",
+      "parameter": "ticket",
+      "receiptSha256": "d923a87610ebcff425af19ed94fe56d9fa1dfc5080b8b89672f6507ce8d18255",
+      "archives": [
+        {
+          "bytes": 54421265,
+          "path": "archives/transfer-1.0.0.jar",
+          "sha256": "77fee43c8e4c61f35991dde31ec8f57cddbea3ec4d195da5eb6ad508e092eb9b"
+        },
+        {
+          "bytes": 618,
+          "path": "archives/transfer-1.0.0.pom",
+          "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+        }
+      ],
+      "bindingIrSha256": "db7da55dcba1e9fb340cef35833ffac19e895d27a88366f907471784715be0af",
+      "sourcesSha256": "f03969134e34cf44abea836b7c5a9f807b56b1ca68042be368c2d3c788fc7078",
+      "apiSha256": "05b3802b55cae72afcdced18e48716ad92390b1798cc243fd004679908fd8aa3",
+      "clientSha256": "bf53648022bd9ec7ebe6461f0c868fd3966c7259fce30ba399f8c713c055b321",
+      "rejected": [],
+      "output": "rejected=1 expired=4 retained=42"
+    }
+  },
+  {
+    "label": "kotlin/ordinary/transfer",
+    "issues": [],
+    "observed": [
+      {
+        "position": "retainTicket.argument",
+        "file": "Reject.kt",
+        "line": 3,
+        "column": 18,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "029d15102ebf1f1534ed495de8553713506dad9e793d25749d415674a8bf7cbd"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "Reject.kt",
+        "line": 4,
+        "column": 27,
+        "code": "NULL_FOR_NONNULL_TYPE",
+        "sourceSha256": "9f3bdf74096388b6375eb2f86af2fdcc247f8c49b530b28c8fbf3e3525a02b36"
+      },
+      {
+        "position": "retainTicket.otherRoute",
+        "file": "Reject.kt",
+        "line": 5,
+        "column": 35,
+        "code": "NAMED_PARAMETER_NOT_FOUND",
+        "sourceSha256": "91e91c818b8ffc8e6fbb428a3391dec011769b87bce9a4dc86c89a514ab4d2e8"
+      },
+      {
+        "position": "serial.ticket",
+        "file": "Reject.kt",
+        "line": 6,
+        "column": 12,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "4dae192e79468e3097ebd19c74d079f7e0efffa37df4394e1b201c98489fb585"
+      }
+    ],
+    "report": {
+      "language": "kotlin",
+      "route": "ordinary",
+      "parameter": "ticket",
+      "receiptSha256": "d923a87610ebcff425af19ed94fe56d9fa1dfc5080b8b89672f6507ce8d18255",
+      "archives": [
+        {
+          "bytes": 54421265,
+          "path": "archives/transfer-1.0.0.jar",
+          "sha256": "77fee43c8e4c61f35991dde31ec8f57cddbea3ec4d195da5eb6ad508e092eb9b"
+        },
+        {
+          "bytes": 618,
+          "path": "archives/transfer-1.0.0.pom",
+          "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+        }
+      ],
+      "bindingIrSha256": "db7da55dcba1e9fb340cef35833ffac19e895d27a88366f907471784715be0af",
+      "sourcesSha256": "f03969134e34cf44abea836b7c5a9f807b56b1ca68042be368c2d3c788fc7078",
+      "apiSha256": "18d637f1f3a8f53e23e3c6e6b06e12c5054c83ac41287fb8efca3de45ed23f7d",
+      "clientSha256": "fa57e00fd56d32217d0d4f7d331598eeb60a94165ba070eea6bfd4f807171f52",
+      "rejected": [],
+      "output": "rejected=1 expired=4 retained=42"
+    }
+  },
+  {
+    "label": "java/reviewed/transfer",
+    "issues": [],
+    "observed": [
+      {
+        "position": "retainTicket.argument",
+        "file": "Reject.java",
+        "line": 3,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "796994e9d9627489509f9c270cd30d0f06c21e1a35585840a38d7cae85d0cfe5"
+      },
+      {
+        "position": "serial.ticket",
+        "file": "Reject.java",
+        "line": 4,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "2f8f3473e2f988023c4b5dcd1c838ddc3dd674a39d729a6d205ba3c292c08896"
+      }
+    ],
+    "report": {
+      "language": "java",
+      "route": "reviewed",
+      "parameter": "arg0",
+      "receiptSha256": "f31397701ce0fbd4b7fc481b221138108e928b0b8743e3bd8f335e6e35335458",
+      "archives": [
+        {
+          "bytes": 54429490,
+          "path": "archives/transfer-1.0.0.jar",
+          "sha256": "b1f4e3106a95453cf2733b07b01d0caf65116b94f19f1b00c370cc86f7f22956"
+        },
+        {
+          "bytes": 618,
+          "path": "archives/transfer-1.0.0.pom",
+          "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+        }
+      ],
+      "bindingIrSha256": "efc5cde81e24948a50f965ae1123f72b647638c1074b3dd835f8e64e698ebd3d",
+      "sourcesSha256": "e05a877317860621bb69cd21f1defbd84873642de34277a18c7da2b22aea7752",
+      "apiSha256": "b99dd0000b3ca1e119496230694a89c6350403fc48f24d81a0185931c9fcfb65",
+      "clientSha256": "bf53648022bd9ec7ebe6461f0c868fd3966c7259fce30ba399f8c713c055b321",
+      "rejected": [],
+      "output": "rejected=1 expired=4 retained=42"
+    }
+  },
+  {
+    "label": "kotlin/reviewed/transfer",
+    "issues": [],
+    "observed": [
+      {
+        "position": "retainTicket.argument",
+        "file": "Reject.kt",
+        "line": 3,
+        "column": 18,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "029d15102ebf1f1534ed495de8553713506dad9e793d25749d415674a8bf7cbd"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "Reject.kt",
+        "line": 4,
+        "column": 25,
+        "code": "NULL_FOR_NONNULL_TYPE",
+        "sourceSha256": "6e7df73b0efe1d71459cf80ab66b5ddc225d7117da2726ba2c7d6ed12758ced4"
+      },
+      {
+        "position": "retainTicket.otherRoute",
+        "file": "Reject.kt",
+        "line": 5,
+        "column": 33,
+        "code": "NAMED_PARAMETER_NOT_FOUND",
+        "sourceSha256": "c412c131c735a52584c17b21a235d4e0b195c3f0086120b7272d79b0071dc2eb"
+      },
+      {
+        "position": "serial.ticket",
+        "file": "Reject.kt",
+        "line": 6,
+        "column": 12,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "4dae192e79468e3097ebd19c74d079f7e0efffa37df4394e1b201c98489fb585"
+      }
+    ],
+    "report": {
+      "language": "kotlin",
+      "route": "reviewed",
+      "parameter": "arg0",
+      "receiptSha256": "f31397701ce0fbd4b7fc481b221138108e928b0b8743e3bd8f335e6e35335458",
+      "archives": [
+        {
+          "bytes": 54429490,
+          "path": "archives/transfer-1.0.0.jar",
+          "sha256": "b1f4e3106a95453cf2733b07b01d0caf65116b94f19f1b00c370cc86f7f22956"
+        },
+        {
+          "bytes": 618,
+          "path": "archives/transfer-1.0.0.pom",
+          "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+        }
+      ],
+      "bindingIrSha256": "efc5cde81e24948a50f965ae1123f72b647638c1074b3dd835f8e64e698ebd3d",
+      "sourcesSha256": "e05a877317860621bb69cd21f1defbd84873642de34277a18c7da2b22aea7752",
+      "apiSha256": "3674e216b384eda19ab3e7436aba0c8fd20fdf2837ad2d502f3d882ee17c9e45",
+      "clientSha256": "8eabbd2c49d345008fa5cd5c9d715ba656f7460f551f9bb1f9dfe50fed706121",
+      "rejected": [],
+      "output": "rejected=1 expired=4 retained=42"
+    }
+  },
+  {
+    "label": "java/ordinary/callbacksubtypes",
+    "issues": [],
+    "observed": [
+      {
+        "position": "callHost.argument",
+        "file": "Reject.java",
+        "line": 3,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "9d04d1f8d0f84853f89f843668f75dc75c4e588a59a3b88ffdbdc02491851684"
+      },
+      {
+        "position": "callHost.constructor",
+        "file": "Reject.java",
+        "line": 4,
+        "column": 18,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "8ad9bb5b93b0305a586e558cf5f1a76d623aa12cd02d1aed1c2087e60a10d204"
+      }
+    ],
+    "report": {
+      "language": "java",
+      "route": "ordinary",
+      "parameter": "callback",
+      "receiptSha256": "d47a4c1754815a59a023ce8839ebdf8dae207a98e3868cb04086be7c611303e2",
+      "archives": [
+        {
+          "bytes": 51580056,
+          "path": "archives/callbacksubtypes-1.0.0.jar",
+          "sha256": "d84a92de73a28681fa4ad3b69ad63d4a524886f6c9d5b0de66946da511ab64ad"
+        },
+        {
+          "bytes": 626,
+          "path": "archives/callbacksubtypes-1.0.0.pom",
+          "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+        }
+      ],
+      "bindingIrSha256": "02882721c7998f5fbe648cc4c302b76f7b71c18e173d72e1b83a9d40645d3714",
+      "sourcesSha256": "c3b4600bb6492384e7ce27c02bc547483fefd8a1f114fabeff34533c26da3b71",
+      "apiSha256": "b2b63b2e3c8ba64457e1d83c7ed20ea06ca23d09c142401f8d10d5ab18ebaf4a",
+      "clientSha256": "a35059e5c23309c2a3f2613d4fbc24caa215f1f7e253ce37cabbd544619a7546",
+      "rejected": [],
+      "output": "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+    }
+  },
+  {
+    "label": "kotlin/ordinary/callbacksubtypes",
+    "issues": [],
+    "observed": [
+      {
+        "position": "callHost.argument",
+        "file": "Reject.kt",
+        "line": 3,
+        "column": 14,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "1edb9aa6a119cebaa65db64795f8e5741073ae422920280efda7498275d79af4"
+      },
+      {
+        "position": "callHost.null",
+        "file": "Reject.kt",
+        "line": 4,
+        "column": 25,
+        "code": "NULL_FOR_NONNULL_TYPE",
+        "sourceSha256": "53bad1a8d133c4af1cd9544d702ed584304f75786f07f2bd58c22b41f241061e"
+      },
+      {
+        "position": "callHost.otherRoute",
+        "file": "Reject.kt",
+        "line": 5,
+        "column": 33,
+        "code": "NAMED_PARAMETER_NOT_FOUND",
+        "sourceSha256": "68f6df3297f99e3b8e40ab9779afeb9051313eb5556d211f1703609c78c977e7"
+      },
+      {
+        "position": "callHost.constructor",
+        "file": "Reject.kt",
+        "line": 6,
+        "column": 26,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "f5a782aeadf601832001bd7ed317452de3b02ef2a3d75580d177d98d2ae855a2"
+      }
+    ],
+    "report": {
+      "language": "kotlin",
+      "route": "ordinary",
+      "parameter": "callback",
+      "receiptSha256": "d47a4c1754815a59a023ce8839ebdf8dae207a98e3868cb04086be7c611303e2",
+      "archives": [
+        {
+          "bytes": 51580056,
+          "path": "archives/callbacksubtypes-1.0.0.jar",
+          "sha256": "d84a92de73a28681fa4ad3b69ad63d4a524886f6c9d5b0de66946da511ab64ad"
+        },
+        {
+          "bytes": 626,
+          "path": "archives/callbacksubtypes-1.0.0.pom",
+          "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+        }
+      ],
+      "bindingIrSha256": "02882721c7998f5fbe648cc4c302b76f7b71c18e173d72e1b83a9d40645d3714",
+      "sourcesSha256": "c3b4600bb6492384e7ce27c02bc547483fefd8a1f114fabeff34533c26da3b71",
+      "apiSha256": "2a4f38369375f4d630989efbaac95e3e3518e9b5b86933196968dd1a7bf74762",
+      "clientSha256": "8766cf4ebb5dce90eef31e0d23eb0e68f1186d8a0f94f9e0bc536e38167e2352",
+      "rejected": [],
+      "output": "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+    }
+  },
+  {
+    "label": "java/reviewed/callbacksubtypes",
+    "issues": [],
+    "observed": [
+      {
+        "position": "callHost.argument",
+        "file": "Reject.java",
+        "line": 3,
+        "column": 4,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "9d04d1f8d0f84853f89f843668f75dc75c4e588a59a3b88ffdbdc02491851684"
+      },
+      {
+        "position": "callHost.constructor",
+        "file": "Reject.java",
+        "line": 4,
+        "column": 18,
+        "code": "compiler.err.cant.apply.symbol",
+        "sourceSha256": "8ad9bb5b93b0305a586e558cf5f1a76d623aa12cd02d1aed1c2087e60a10d204"
+      }
+    ],
+    "report": {
+      "language": "java",
+      "route": "reviewed",
+      "parameter": "handler",
+      "receiptSha256": "446b24701b886601bc90384ef574865944e7fa00aa26ecec65e087f8ccd888de",
+      "archives": [
+        {
+          "bytes": 51584984,
+          "path": "archives/callbacksubtypes-1.0.0.jar",
+          "sha256": "b5e68d6b3f97d428c1d656a085f4960cd4adc47f7d36684c660c0dd9219a316e"
+        },
+        {
+          "bytes": 626,
+          "path": "archives/callbacksubtypes-1.0.0.pom",
+          "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+        }
+      ],
+      "bindingIrSha256": "e32eb9276f9057a59e975ebc4adcc9fa3e63145ddd91fcc17c307b0a74f21981",
+      "sourcesSha256": "4261ebf21d751d2c19ad82a28478c16300c6e6ddf293470d06d6aa589944164c",
+      "apiSha256": "9b57d00e67589c921f36026f573cad40145c4dd811b36fb15a452cc232175b7e",
+      "clientSha256": "a35059e5c23309c2a3f2613d4fbc24caa215f1f7e253ce37cabbd544619a7546",
+      "rejected": [],
+      "output": "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+    }
+  },
+  {
+    "label": "kotlin/reviewed/callbacksubtypes",
+    "issues": [],
+    "observed": [
+      {
+        "position": "callHost.argument",
+        "file": "Reject.kt",
+        "line": 3,
+        "column": 14,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "1edb9aa6a119cebaa65db64795f8e5741073ae422920280efda7498275d79af4"
+      },
+      {
+        "position": "callHost.null",
+        "file": "Reject.kt",
+        "line": 4,
+        "column": 24,
+        "code": "NULL_FOR_NONNULL_TYPE",
+        "sourceSha256": "cc9a989ee8fd5df771077557a9cc27b74a254c69042cf875babdf67e6adc9864"
+      },
+      {
+        "position": "callHost.otherRoute",
+        "file": "Reject.kt",
+        "line": 5,
+        "column": 32,
+        "code": "NAMED_PARAMETER_NOT_FOUND",
+        "sourceSha256": "04b7d66014e1b7150ccd69222a9c7a2e24b010cc0c893a0e028a1976727f84c2"
+      },
+      {
+        "position": "callHost.constructor",
+        "file": "Reject.kt",
+        "line": 6,
+        "column": 26,
+        "code": "ARGUMENT_TYPE_MISMATCH",
+        "sourceSha256": "f5a782aeadf601832001bd7ed317452de3b02ef2a3d75580d177d98d2ae855a2"
+      }
+    ],
+    "report": {
+      "language": "kotlin",
+      "route": "reviewed",
+      "parameter": "handler",
+      "receiptSha256": "446b24701b886601bc90384ef574865944e7fa00aa26ecec65e087f8ccd888de",
+      "archives": [
+        {
+          "bytes": 51584984,
+          "path": "archives/callbacksubtypes-1.0.0.jar",
+          "sha256": "b5e68d6b3f97d428c1d656a085f4960cd4adc47f7d36684c660c0dd9219a316e"
+        },
+        {
+          "bytes": 626,
+          "path": "archives/callbacksubtypes-1.0.0.pom",
+          "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+        }
+      ],
+      "bindingIrSha256": "e32eb9276f9057a59e975ebc4adcc9fa3e63145ddd91fcc17c307b0a74f21981",
+      "sourcesSha256": "4261ebf21d751d2c19ad82a28478c16300c6e6ddf293470d06d6aa589944164c",
+      "apiSha256": "61377ea3284abd0a1107afac094308964bfa73f099d193afef20fcc53d362733",
+      "clientSha256": "2d65b15a94dc43f47d212838cdeefab614ed08befed1fc0913f856519558a292",
+      "rejected": [],
+      "output": "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+    }
+  }
+]

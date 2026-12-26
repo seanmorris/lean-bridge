@@ -1,0 +1,128 @@
+[
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "36a245039c50efe6191269ff7b527d12cb86abdd36098566eb423a1cdf93e529",
+    "archive": {
+      "bytes": 50078720,
+      "path": "archives/counting-1.0.0-x86_64-linux.gem",
+      "sha256": "e42a5ff9b9989df832188f2b0716301929edde9c7f95f461e7b91e057ab46066"
+    },
+    "bindingIrSha256": "d7f1161a1f99795f46536ec88e3d266eb3e77b142c9211939ea6d449c4bea11c",
+    "sourceSha256": "e2f5c8a33762352acd0c02b8a392d8a5efa4589159ba28543b0887188a1ab9eb",
+    "rbsSha256": "927ce95a126cbca798a19d41aaeb4391440b2674d793af2be40705c72bcc47dc",
+    "name": "counting",
+    "route": "ordinary",
+    "method": "numbers",
+    "params": "at_error",
+    "result": "Cursor[::Integer]",
+    "output": "0\n1\nstep",
+    "guideSha256": "fd9e7b81885889f4bb25cdbdaff7b54d1a3cdbc4e5f7fdf49d13399efa0f77ee",
+    "clientSha256": "06fb1e22312ff803373dc422394ffda76d53b3e8c529320b104871592d4fa75f"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "18119cc769dd8865fe6c394b309878c1ebe35a73361fde294993d70251e6e05e",
+    "archive": {
+      "bytes": 50102784,
+      "path": "archives/timers-1.0.0-x86_64-linux.gem",
+      "sha256": "b58de54895ce9a45f094e40ac3b714c1b8effd20905f0b0a7d2ffa11f5fdcdb1"
+    },
+    "bindingIrSha256": "368dc2780d4d5c35c2ad66c11f89b7ab5996b9c2ec27bd80d0f123b8528c8c23",
+    "sourceSha256": "bd9ff84cc4726255ee9178e1e63fa75fa38b81b748e0dcecb706f3e4e11dd7e8",
+    "rbsSha256": "2b5a9667fc485b6829dced1a18c04529001ccacdc4f21e804ee4abae30895e80",
+    "name": "timers",
+    "route": "ordinary",
+    "method": "later",
+    "params": "n",
+    "result": "Task[::Integer]",
+    "output": "42",
+    "guideSha256": "d95ec3d6553e26e522f1a7e45c8bc0649b3e999fb0e52576087e5b064b259bfb",
+    "clientSha256": "094d3569c2b2428afd147beb44a6e09ba3d3c0fa59fb64e5ea5f2f44b2c7c6cf"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "a25a99c500d695e4db1718b8038d4c42db7b1167e38b897f7fed39004afd4d07",
+    "archive": {
+      "bytes": 50131456,
+      "path": "archives/retained-1.0.0-x86_64-linux.gem",
+      "sha256": "90f36692954b7e5814ccd7013c0855c55b803c74fa8c139ffb7d0107e35adf56"
+    },
+    "bindingIrSha256": "126cec52805856ea705afddda7c0d836fdca9249899e2a40780bd3b50babc40b",
+    "sourceSha256": "d3cb1a4edd9b465857de7c98786b42d36a2ea2dc42e6d837ab502b977f63f5d5",
+    "rbsSha256": "9136b3b55efd5e7ab117d7a80f939d38d67bdcf70e7dc9290bd03b0df8d2317a",
+    "name": "retained",
+    "route": "ordinary",
+    "method": "repeat_call",
+    "params": "s, f = nil, &block",
+    "result": "Task[::String]",
+    "output": "go!!",
+    "guideSha256": "b185d7c13880d0403c4273d641bdd75aba6646e143148b354daef9f6b3f67109",
+    "clientSha256": "fe23c69ae1800bfd917f4006e8130435d86a8cfa6c61b702e0f5596e75dd8646"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "0d10724c8d1512c90db0b8998aae50832a3b6d8ce53be84bf05ee21f1a834ace",
+    "archive": {
+      "bytes": 50078208,
+      "path": "archives/counting-1.0.0-x86_64-linux.gem",
+      "sha256": "67085f0977ce61e2c375822da250c843207a29271c51490081079e4ce6d58f95"
+    },
+    "bindingIrSha256": "aeebb152e34beede4400ca6fa341d9e8e0b13c8b0d8d0d3afbe067db3c8dfefa",
+    "sourceSha256": "fd771cbb4f68d09ed6b244cde2804822789e3627c676f0ffdea481a9ef46ba28",
+    "rbsSha256": "3118f91c0322d2209921d7e21e266fe1781333b2fd4478b50cbdf4f47ca7ae63",
+    "name": "counting",
+    "route": "reviewed",
+    "method": "numbers",
+    "params": "at_error",
+    "result": "Cursor[::Integer]",
+    "output": "0\n1\nstep",
+    "guideSha256": "fd9e7b81885889f4bb25cdbdaff7b54d1a3cdbc4e5f7fdf49d13399efa0f77ee",
+    "clientSha256": "06fb1e22312ff803373dc422394ffda76d53b3e8c529320b104871592d4fa75f"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "91f6556adad259e7d6de26114afe6aebd957044ccfa87ed0de1eb65e928d8820",
+    "archive": {
+      "bytes": 50103296,
+      "path": "archives/timers-1.0.0-x86_64-linux.gem",
+      "sha256": "77a7270c26d6fbd39ac6b40f6ea7cb1669f261b4ad0de844c23ae77350b66785"
+    },
+    "bindingIrSha256": "5afc31c169341b587f0553500098dcee0d5d8ef0c7e3463b03afc42edaf91bfa",
+    "sourceSha256": "f13fd1fd48f8a976f3d14918d9b4842707aee8874bbbb37f2e9a8fda9652f1d7",
+    "rbsSha256": "ab08441a260f9fb5f42d29d1b35ef9674f93b239f94898c7b687b7e6c3dc3917",
+    "name": "timers",
+    "route": "reviewed",
+    "method": "later",
+    "params": "n",
+    "result": "Task[::Integer]",
+    "output": "42",
+    "guideSha256": "d95ec3d6553e26e522f1a7e45c8bc0649b3e999fb0e52576087e5b064b259bfb",
+    "clientSha256": "094d3569c2b2428afd147beb44a6e09ba3d3c0fa59fb64e5ea5f2f44b2c7c6cf"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "31e68c281e51125a9d9da1ba5c767161d0adb79e1ff19dea50b9d28e34e899d7",
+    "archive": {
+      "bytes": 50131456,
+      "path": "archives/retained-1.0.0-x86_64-linux.gem",
+      "sha256": "e4f3120864cfff7a6bb3430ccaf02b263559f2b0324805503d4b285baf914523"
+    },
+    "bindingIrSha256": "a628ace551be371d27e7e300464457fa6ddd0e8168aa3eb5cb236ffae2c3bd11",
+    "sourceSha256": "94d7784f9a270db1fb98636cbdb381259ac0ae4441d49e694192dab9a18dbe82",
+    "rbsSha256": "654a652c547e244abcb3a8d7803876d55fed34c2a14aa2260f31f36a699bcd0c",
+    "name": "retained",
+    "route": "reviewed",
+    "method": "repeat_call",
+    "params": "s, f = nil, &block",
+    "result": "Task[::String]",
+    "output": "go!!",
+    "guideSha256": "b185d7c13880d0403c4273d641bdd75aba6646e143148b354daef9f6b3f67109",
+    "clientSha256": "fe23c69ae1800bfd917f4006e8130435d86a8cfa6c61b702e0f5596e75dd8646"
+  }
+]

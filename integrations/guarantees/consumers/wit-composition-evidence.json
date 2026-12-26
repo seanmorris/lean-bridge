@@ -1,0 +1,58 @@
+[
+  {
+    "route": "ordinary",
+    "archives": [
+      {
+        "bytes": 59231629,
+        "path": "archives/intervals-1.0.0-wit-wasi.tar.gz",
+        "sha256": "2ee06fdc0f2f74742ecc9b4695c7aa9f5c0eedd73caf240bd45ac59750195e45"
+      },
+      {
+        "bytes": 59221809,
+        "path": "archives/bounds-1.0.0-wit-wasi.tar.gz",
+        "sha256": "1faa186603ac9fc69deecb7a16392b0744be2e294c90adcc8691a79638565ece"
+      }
+    ],
+    "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+    "libraries": [
+      "libwasmtime.so",
+      "libleanshared.so",
+      "liblean_bridge_native.so",
+      "libintervals_wasmtime.so",
+      "libbounds_wasmtime.so"
+    ],
+    "sourceSha256": "612ce5215e392de12719c2db1eb7e1f2c9a17f6589573e50f159ef02b74b45b8",
+    "wrongTypeRejected": true,
+    "wrongKeyRejected": true,
+    "symlinkRejected": true,
+    "output": "Seat 7"
+  },
+  {
+    "route": "reviewed",
+    "archives": [
+      {
+        "bytes": 59232273,
+        "path": "archives/intervals-1.0.0-wit-wasi.tar.gz",
+        "sha256": "4d340426c88865222ed4272ad1b1888d0c5aa5ccd5cde136be7955c133143f6f"
+      },
+      {
+        "bytes": 59224217,
+        "path": "archives/bounds-1.0.0-wit-wasi.tar.gz",
+        "sha256": "d550b5c51bef9aadf318d4f8c8321fa2225af14c2f2295c64596200fb58e48fe"
+      }
+    ],
+    "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+    "libraries": [
+      "libwasmtime.so",
+      "libleanshared.so",
+      "liblean_bridge_native.so",
+      "libintervals_wasmtime.so",
+      "libbounds_wasmtime.so"
+    ],
+    "sourceSha256": "612ce5215e392de12719c2db1eb7e1f2c9a17f6589573e50f159ef02b74b45b8",
+    "wrongTypeRejected": true,
+    "wrongKeyRejected": true,
+    "symlinkRejected": true,
+    "output": "Seat 7"
+  }
+]

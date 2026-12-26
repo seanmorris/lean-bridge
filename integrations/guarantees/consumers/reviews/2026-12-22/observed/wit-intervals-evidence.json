@@ -1,0 +1,216 @@
+[
+  {
+    "route": "ordinary",
+    "slot": "value",
+    "archive": {
+      "bytes": 59231629,
+      "path": "archives/intervals-1.0.0-wit-wasi.tar.gz",
+      "sha256": "2ee06fdc0f2f74742ecc9b4695c7aa9f5c0eedd73caf240bd45ac59750195e45"
+    },
+    "componentSha256": "21d369a6fb8bf81f14c54aeaae8e565621df6b943adda6b9659ee6c898ad5601",
+    "receiptSha256": "7355e890ded7900b35c56130f8c3a92199bbd3a1e157ce7062a979a2fe43ef6c",
+    "bindingIrSha256": "f9a156a63eec3367a7ace96007332b62652c9ba5a0b0ac82b5f3895f27380ee4",
+    "witSha256": "fd440f0ca0da1e60b7f7a628582ca6d15de14ae876d3872667c2617ca017957c",
+    "consumerSha256": "95d0602c3ac97aabadb813ce65a69f01c549ddf26c6b147da4883c704aac7ff7",
+    "checks": 86,
+    "deployment": {
+      "installed": {
+        "providers": {
+          "libintervals_wasmtime.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
+            "sha256": "27787f4de943eed232f17c66dfc35c647b251839f16b49a88d823a9e88ecc03f"
+          },
+          "libwasmtime.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libintervals.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libintervals.so",
+            "sha256": "460d84893cf1886023f56db98f7d55187ce25ad7d686e547ea9d3dd1896accaf"
+          },
+          "libcomponent_125ea9647be354c45560.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libcomponent_125ea9647be354c45560.so",
+            "sha256": "0d4d0bd2ccd322385873736567d05c688efa86863fe179087cb28accbe00d3f1"
+          },
+          "liblean_bridge_native.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
+      },
+      "moved": {
+        "providers": {
+          "libintervals_wasmtime.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
+            "sha256": "27787f4de943eed232f17c66dfc35c647b251839f16b49a88d823a9e88ecc03f"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libintervals.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals.so",
+            "sha256": "460d84893cf1886023f56db98f7d55187ce25ad7d686e547ea9d3dd1896accaf"
+          },
+          "libcomponent_125ea9647be354c45560.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libcomponent_125ea9647be354c45560.so",
+            "sha256": "0d4d0bd2ccd322385873736567d05c688efa86863fe179087cb28accbe00d3f1"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
+      },
+      "reoccupied": {
+        "providers": {
+          "libintervals_wasmtime.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
+            "sha256": "27787f4de943eed232f17c66dfc35c647b251839f16b49a88d823a9e88ecc03f"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libintervals.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals.so",
+            "sha256": "460d84893cf1886023f56db98f7d55187ce25ad7d686e547ea9d3dd1896accaf"
+          },
+          "libcomponent_125ea9647be354c45560.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libcomponent_125ea9647be354c45560.so",
+            "sha256": "0d4d0bd2ccd322385873736567d05c688efa86863fe179087cb28accbe00d3f1"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
+      }
+    }
+  },
+  {
+    "route": "reviewed",
+    "slot": "interval",
+    "archive": {
+      "bytes": 59232273,
+      "path": "archives/intervals-1.0.0-wit-wasi.tar.gz",
+      "sha256": "4d340426c88865222ed4272ad1b1888d0c5aa5ccd5cde136be7955c133143f6f"
+    },
+    "componentSha256": "8660ea07629203342fd3362a9b7e137d3637f8a6cb8769b7a95e0125de78daa5",
+    "receiptSha256": "55169b023b1e5b79aca681914d78aa6dd681bcd7a2fa54e215484f9550f702d1",
+    "bindingIrSha256": "3def03e298ba4f57423caeec8d43fb3e7f8aa0b252aebdcaf2f4d0af9009436c",
+    "witSha256": "213741ce213bf445b2e3e7fa9c731b55af673197f4e98276c01365968bb04300",
+    "consumerSha256": "95d0602c3ac97aabadb813ce65a69f01c549ddf26c6b147da4883c704aac7ff7",
+    "checks": 86,
+    "deployment": {
+      "installed": {
+        "providers": {
+          "libintervals_wasmtime.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
+            "sha256": "5316c3b7546a99ebd4a01e7c49aeba7087e32d6449e3cb78a0f29c7a2167aa8a"
+          },
+          "libwasmtime.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libintervals.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libintervals.so",
+            "sha256": "f891532dedc28d236a7a46741aa135c6a07fe07f427f54e07c5c1da8ba68f99b"
+          },
+          "libcomponent_125ea9647be354c45560.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libcomponent_125ea9647be354c45560.so",
+            "sha256": "0d4d0bd2ccd322385873736567d05c688efa86863fe179087cb28accbe00d3f1"
+          },
+          "liblean_bridge_native.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
+      },
+      "moved": {
+        "providers": {
+          "libintervals_wasmtime.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
+            "sha256": "5316c3b7546a99ebd4a01e7c49aeba7087e32d6449e3cb78a0f29c7a2167aa8a"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libintervals.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals.so",
+            "sha256": "f891532dedc28d236a7a46741aa135c6a07fe07f427f54e07c5c1da8ba68f99b"
+          },
+          "libcomponent_125ea9647be354c45560.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libcomponent_125ea9647be354c45560.so",
+            "sha256": "0d4d0bd2ccd322385873736567d05c688efa86863fe179087cb28accbe00d3f1"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
+      },
+      "reoccupied": {
+        "providers": {
+          "libintervals_wasmtime.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
+            "sha256": "5316c3b7546a99ebd4a01e7c49aeba7087e32d6449e3cb78a0f29c7a2167aa8a"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libintervals.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals.so",
+            "sha256": "f891532dedc28d236a7a46741aa135c6a07fe07f427f54e07c5c1da8ba68f99b"
+          },
+          "libcomponent_125ea9647be354c45560.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libcomponent_125ea9647be354c45560.so",
+            "sha256": "0d4d0bd2ccd322385873736567d05c688efa86863fe179087cb28accbe00d3f1"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/intervals-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
+      }
+    }
+  }
+]

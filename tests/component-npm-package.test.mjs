@@ -68,8 +68,19 @@ test("sealed npm settings and export selection reach the exact installed public 
 	t.after(() => rm(scratch, { recursive: true, force: true }));
 	const projectRoot = join(scratch, "source");
 	await cp("tests/fixtures/onboarding/small", projectRoot, { recursive: true });
+	// Exercise the Wasm32 list terminator and the shared libm import through
+	// installed exports without adding another compilation to this job.
+	await writeFile(join(projectRoot, "OnboardingSmall.lean"), `
+namespace OnboardingSmall
+def tail (s : String) : String := String.ofList (s.toList.drop 2)
+def power (x y : Float) : Float := Float.pow x y
+end OnboardingSmall
+`, { flag: "a" });
 	await writeFile(join(projectRoot, "lean-bridge.exports.json"), JSON.stringify({
-		schemaVersion: 1, exports: ["OnboardingSmall.add"]
+		schemaVersion: 1
+		, exports: [
+			"OnboardingSmall.add", "OnboardingSmall.tail", "OnboardingSmall.power"
+		]
 		, package: { ...packageMetadataFixture("small"), license: "MIT", licenseFiles: ["TERMS.txt"] }
 		, targets: { npm: { name: "@example/_math", version: "2.3.4-beta.1" } }
 	}));
@@ -129,6 +140,11 @@ await buildComponentNpmPackages(${JSON.stringify({ bundleRoot, runtimeRoot: reso
 		, prepared.runtimeArchive, prepared.componentArchive], { cwd: consumer });
 	await writeFile(join(consumer, "index.mjs"), [
 		'import * as library from "@example/_math";'
+		, 'import assert from "node:assert/strict";'
+		, 'for (const s of ["!!int", "!!int", "!!", "", "λ🌍abc", "!!a\\0b\\0"]) assert.equal(library.tail(s), [...s].slice(2).join(""));'
+		, 'assert.equal(library.power(10, -2), 0.01);'
+		, 'assert.equal(library.power(-2, 3), -8);'
+		, 'assert.equal(library.power(9, 0.5), 3);'
 		, 'console.log(library.add(100n, 23n).toString());'
 		, 'console.log(Object.hasOwn(library, "isEmpty"));'
 	].join("\n"));

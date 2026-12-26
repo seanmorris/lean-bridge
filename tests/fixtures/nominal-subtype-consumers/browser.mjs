@@ -22,5 +22,5 @@ export const executeCorpus = (request, api) => {
 		|| request.resultOnly !== (request.mode === "result-only")) throw new Error("Wrong nominal API mode");
 	return { module: request.module, route: request.route, mode: request.mode
 		, resultOnly: request.resultOnly
-		, ...checkNominalSubtypes(api, { resultOnly: request.resultOnly }) };
+		, ...checkNominalSubtypes(api, { resultOnly: request.resultOnly, route: request.route }) };
 };

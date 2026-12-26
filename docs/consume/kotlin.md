@@ -35,6 +35,38 @@ UInt8 and UInt16 use `Int`, UInt32 uses `Long`, and UInt64/Nat/Int use `java.mat
 
 Unit arguments use the generated Java enum. Import it with an alias, such as `import org.leanbridge.maple.Unit as LeanUnit`, then pass `LeanUnit.INSTANCE`. A Lean Unit result returns Kotlin `Unit`. The Kotlin API has non-nullable signatures; foreign JVM calls also encounter runtime null checks. Native loading, copying, limits, and cleanup follow the [Java rules](java.md#call-an-ordinary-lean-package).
 
+### Check an interval before calculating its width
+
+Install the [Intervals example](../../integrations/guarantees/consumers/README.md#check-intervals-in-java-and-kotlin).
+Use the Kotlin `Api` for named arguments. Both languages catch the same
+exception, so import `ValidationException` from the Java API.
+
+```kotlin
+import java.math.BigInteger
+import org.leanbridge.intervals.Api.ValidationException
+import org.leanbridge.intervals.kotlin.Api
+import org.leanbridge.intervals.kotlin.Interval
+
+fun main() {
+    val range = Interval(lo = BigInteger.valueOf(3), hi = BigInteger.TEN)
+    try {
+        val checked = Api.WidthInput.create(value = range)
+        println(checked.run()) // 7
+    } catch (error: ValidationException) {
+        println("${error.code()} ${error.path()}")
+    }
+}
+```
+
+Use `Api.width(value = range)` to check and calculate in one call. Both
+forms report `interval.reversed [hi]` if you swap the endpoints. Kotlin
+rejects `null` at compile time. Lean checks the endpoint order at runtime.
+
+The ordinary package calls the argument `value`. The reviewed example names
+it `interval`, so use `Api.width(interval = range)` there. Attach the matching
+[Maven sources](../publish/maven.md#attach-editor-sources) to see the KDoc
+for the version you installed.
+
 ### Bind an application-owned class
 
 The Kotlin API accepts a class reference. For the Workshop package, a Kotlin
@@ -82,9 +114,10 @@ Api.bindHosts(Meter::class).use { api ->
 Closing the function releases its capture. Closing its binding revokes every
 function it returned, without closing your meter.
 
-If the package exports workers with application objects, its Kotlin
-binding exposes suspending functions and cold flows. In a suspending
-function, the Workshop worker package can be used like this:
+In the synchronous Workshop package, `bindHosts` returns a Java object.
+Kotlin calls its methods by position, even when the editor shows the
+argument names. The worker package adds a Kotlin wrapper. It supports
+named arguments, suspending functions, and cold flows:
 
 ```kotlin
 import kotlinx.coroutines.flow.first
@@ -92,11 +125,15 @@ import kotlinx.coroutines.flow.first
 suspend fun exampleWorker() {
     Api.bindHosts(Meter::class).use { api ->
         val meter = api.make(21)
-        check(api.echo(meter) === meter)
-        check(api.boxes(meter, false).first() === meter)
+        check(api.echo(box = meter) === meter)
+        check(api.boxes(box = meter, fail = false).first() === meter)
     }
 }
 ```
+
+The [Workshop client](../../integrations/guarantees/consumers/Workshop.kt)
+also passes a callback by name: `api.relay(box = meter, visit = { it })`.
+The task keeps the callback until it finishes or is canceled.
 
 Canceling the coroutine cancels its task; `first()` stops the cursor after
 one item. Leaving `use` closes the binding, including work that is still
@@ -217,6 +254,11 @@ fun main() = runBlocking {
 ```
 
 Canceling the awaiting coroutine also cancels its underlying Lean task. A non-cooperative worker may finish later; its result is discarded. A collector requests one item at a time, after the previous emission returns. Operators such as `take(1)` close the cursor early. The generated POM declares `kotlinx-coroutines-core-jvm` 1.8.0, which Maven and Gradle resolve. If you compile with `kotlinc` directly, add that JAR to the compile and run classpaths; Kotlin 2.2.0 ships it in its `lib/` directory. Synchronous companions need no coroutine.
+
+For a named call, write `Api.immediate(n = BigInteger.valueOf(41))`.
+The [matching source JAR](../publish/maven.md#attach-editor-sources)
+explains why `n` must be nonnegative. The [installed client](../../integrations/guarantees/consumers/Timers.kt)
+tries a negative value, then calls the same function with zero.
 
 Catch a declared exception around the suspend call or around collection.
 A returned `Result.Err` is data, not an exception.
@@ -625,6 +667,27 @@ before invocation and remain usable after rejection. The
 [remaining-host workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-remaining.yml)
 runs the ordinary and reviewed Kotlin packages beside their Java projections.
 
+#### Which value did Lean reject?
+
+The callback example expects a positive number. This fallback passes,
+but the callback itself returns zero:
+
+```kotlin
+val input = Api.CallHostInput.create(
+    callback = WithRecovery(FnNatToNatHost { ZERO }, ONE))
+input.run() // Lean rejects the reply, not the fallback.
+```
+
+Here `ZERO` and `ONE` are `java.math.BigInteger` constants. The factory
+checks the fallback without running the callback. A bad fallback stops
+the call at `create()`. A bad reply stops it at `run()`.
+
+The [Kotlin client](../../integrations/guarantees/consumers/Callbacks.kt)
+imports `ValidationIssue` from the package’s Java `Api`. Its
+[rejection codes](java.md#which-value-did-lean-reject) identify which
+value failed. The client also uses `use` to keep a returned function open
+while it corrects a rejected argument and tries again.
+
 ### Owned resources and aggregates
 
 Import the companion `.kotlin` API and value types from the prepared owned-value
@@ -699,10 +762,19 @@ to Kotlin. `use` can close an already consumed wrapper safely.
 
 #### Borrowed results and whole owners
 
-Packages with parameter-anchored results return `Value<T>` for resource-bearing
-values. `get()` checks the owner; `share()` adds a guard on the same owner;
-`retain()` creates an independent owner. Closing the last shared guard or
-transferring that owner expires its borrowed descendants, including empty values.
+If a result borrows from an argument, the package returns a `Value<T>`.
+Its KDoc names the argument that keeps it alive. Read the result with
+`get()` inside the owner’s `use` block.
+
+Use `share()` for another handle to the same owner. The borrowed result
+stays usable until the last shared handle closes or you transfer the
+owner. To keep using the result after that, call `retain()` first and
+close the independent handle in its own `use` block.
+
+The [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership)
+show how two packages can give `retainTicket` different contracts. One
+borrows the ticket. The other consumes it. The KDoc explains which
+handles you can still use after the call.
 
 For the owned-aggregates package with `retainTicket` anchored to its input, save
 `OwnedBorrowExample.kt`:
@@ -1150,6 +1222,8 @@ rebuilds all four selections on Ubuntu 24.04 with the glibc 2.38 floor.
 The [hosted value-index matrix](../evidence/checked-record-value-index-matrix-promotion-20261020.md) retains ordinary-source and reviewed Maven packages for closed `Bool`, `String`, and `Nat` indexed records. Indices remain metadata; callers pass only generated proof-free Kotlin records with `BigInteger` payloads.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-calculating-its-width), `Api.width` checks the endpoints and calculates the width in one call. Use `Api.WidthInput.create` to check the input now and calculate later. If you use named arguments, [compare parameter names](../lean/existing-package.md#migrate-named-arguments) before upgrading.
 
 Profiles: Kotlin. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

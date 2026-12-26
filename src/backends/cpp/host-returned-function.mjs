@@ -8,7 +8,7 @@
  * @param o - Reconciled factory, generated C prefix and checked C++ codecs.
  */
 export const cppHostReturnedFunction=o=>{
-	const {e,p,name,id,ref,async}=o, cls="Returned_"+name,T=p+name+"_closure";
+	const {e,p,name,id,ref,async,tip}=o, cls="Returned_"+name,T=p+name+"_closure";
 	const inputs=e.parameters.map(t=>ref(t.type,name+"_arg")),a=ref(e.result.argument,name+"_argument"),r=ref(e.result.reply,name+"_reply");
 	const type=r.n==="unit"?"void":r.type,decl=JSON.stringify(e.declaration);
 	const dispose=async?"if(v->loop.local())v->deliver();else if(v->loop.same_process())v->loop.post(*v);":"hd::retire(v);";
@@ -34,12 +34,13 @@ export const cppHostReturnedFunction=o=>{
     public:
         ${cls}(const ${cls}&)=delete; ${cls}& operator=(const ${cls}&)=delete;
         ${cls}(${cls}&&) noexcept=default; ${cls}& operator=(${cls}&&) noexcept=default;
-        ${type} operator()(const ${a.type}& arg) const {
+        /** Call on the main thread. A closed function or binding throws Closed. */
+        ${type} operator()(const ${a.type}& ${tip.argument}) const {
             hd::drain(); if(!record) throw sv::Closed{};
             if(record->pid!=getpid()) throw sv::WrongContext{};
             auto h=record->owner.lock(); if(!h || !h->open) throw sv::Closed{}; ${guard}
             auto raw=record->raw; ${frame}
-            ${a.input("arg","input")}
+            ${a.input(tip.argument,"input")}
             ${r.raw} value{}; ${r.clear("value")?"hd::Finally value_end([&]{ "+r.clear("value")+" });":""}
             auto rc=${p}${name}_call(&raw,input,&value,&d); ${errors}
             ${type==="void"?"return;":"return "+r.read("value")+";"}
@@ -56,9 +57,9 @@ export const cppHostReturnedFunction=o=>{
             v->armed=false;
         }
     };
-    ${cls} ${id(name)}(${inputs.map((k,i)=>"const "+k.type+"& v"+i).join(",")}) const {
+    ${tip.comment}${cls} ${id(name)}(${inputs.map((k,i)=>"const "+k.type+"& "+tip.slots[i]).join(",")}) const {
         auto h=require(); ${frame}
-        ${inputs.map((k,i)=>k.input("v"+i,"a"+i)).join("\n        ")}
+        ${inputs.map((k,i)=>k.input(tip.slots[i],"a"+i)).join("\n        ")}
         ${cls} fn(h);
         auto rc=${p}${name}(${["h->binding",...inputs.map((_,i)=>"a"+i),"&fn.record->raw","&d"].join(",")}); ${errors}
         fn.record->armed=true; return fn;

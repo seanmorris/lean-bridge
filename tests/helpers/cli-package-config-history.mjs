@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { sha256 } from "./source-history-digest.mjs";
+import { beforeInstalledReleaseSource } from "./installed-release-source-history.mjs";
 import { beforeCliImportRepairSource, cliImportRepairHistoryPath, reverseCliImportRepairUpdate } from "./cli-import-repair-history.mjs";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
 import { beforeFinDistributionSource, finDistributionHistoryPath } from "./fin-distribution-source-history.mjs";
@@ -37,6 +38,8 @@ export const authenticatedCliPackageConfigs = async (readSource = readFile) => {
 	const releaseHistory = await readFile("docs/evidence/vo1224-cli-configuration-source-history-20261215.json", "utf8");
 	assert.equal(sha256(releaseHistory), "e939d3e01094d2f95fe4f84068616f3c3b0d7f5bf9325677d6a99ca76e55fdc1");
 	const { repairUpdate, candidateUpdate } = JSON.parse(releaseHistory);
+	text = beforeInstalledReleaseSource(cliPackageConfigPath, text, repairUpdate.currentSha256);
+	candidates.set(sha256(text), text);
 	assert.equal(repairUpdate.previousSha256, candidateUpdate.currentSha256);
 	for(const update of [repairUpdate, candidateUpdate])
 	{

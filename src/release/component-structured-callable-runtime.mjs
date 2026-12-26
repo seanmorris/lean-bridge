@@ -5,7 +5,7 @@
  *
  * @file
  */
-import { componentCallableDepth } from "../abi/component-callables.mjs";
+import { componentCallableDepth, callbackValidationFailure } from "../abi/component-callables.mjs";
 import { assertComponentStructuredCallableAbi, componentStructuredCallableRecoveryStatus } from "../abi/component-structured-callables.mjs";
 import { componentRecursiveAbi } from "../abi/component-recursive-abi.mjs";
 import { createComponentRecursiveBudget } from "../abi/component-recursive.mjs";
@@ -21,6 +21,10 @@ const budgetFailure = error => error instanceof RangeError && [
 ].includes(error.message);
 const failure = status => status === 4 ? new RangeError("Component copy budget exceeded")
 	: new Error(`Component structured callable call failed (${status})`);
+const rejected = (code, argument, path) => Object.assign(failure(5), {
+	kind: "validation", code: "validation." + code, argument
+	, path: Object.freeze(path), status: 5
+});
 
 /**
  * Compile codecs bound to one authenticated descriptor and one shared registry.
@@ -57,11 +61,11 @@ export const createComponentStructuredCallableProtocol = (module, controls, abi)
 	const inputSpans = () => controls.frames.flatMap(scope => scope.spans);
 	const emptyResult = frame => !view().getUint32(frame + 16, true) && !view().getUint32(frame + 20, true)
 		&& view().getBigUint64(frame + 24, true) === 0n;
-	const call = (operation, signature, args) => {
+	const call = (operation, signature, args, validateOnly = false) => {
 		controls.requireOpen();
 		if(!Array.isArray(args) || args.length !== signature.parameters.length) throw new TypeError(`Expected ${signature.parameters.length} arguments`);
 		if(controls.frames.length >= componentCallableDepth) throw new RangeError("Component callable reentry limit (64) exceeded");
-		const scope = { failed: false, error: undefined, budget: createComponentRecursiveBudget(), callbacks: [], allocations: [], spans: [] };
+		const scope = { validateOnly, failed: false, error: undefined, budget: createComponentRecursiveBudget(), callbacks: [], allocations: [], spans: [] };
 		const allocate = size => {
 			controls.requireOpen();
 			if(!Number.isSafeInteger(size) || size < 0 || size > scalarCopyLimit) throw new RangeError("Component copy budget exceeded");
@@ -95,11 +99,19 @@ export const createComponentStructuredCallableProtocol = (module, controls, abi)
 		{
 			const size = scalarFrameHeaderBytes + scalarSlotBytes * args.length;
 			frame = allocate(size); module.HEAP8.fill(0, frame, frame + size);
-			view().setUint32(frame, componentRecursiveAbi, true); view().setUint32(frame + 4, size, true); view().setUint32(frame + 12, args.length, true);
+			view().setUint32(frame, validateOnly ? componentRecursiveAbi | 0x80000000 : componentRecursiveAbi, true);
+			view().setUint32(frame + 4, size, true); view().setUint32(frame + 12, args.length, true);
 			for(const [index, type] of signature.parameters.entries())
 			{
-				const value = identity(type) ? controls.register(args[index], types.get(type.id), scope, protocol) : args[index];
-				payloads[index].write(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, value, allocate, scope.budget);
+				const value = identity(type) ? controls.register(args[index], types.get(type.id), scope, index, protocol) : args[index];
+				const path = signature.bindingId ? null : [];
+				try
+				{ payloads[index].write(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, value, allocate, scope.budget, path); }
+				catch(error)
+				{
+					if(!path || controls.isPoisoned()) throw error;
+					throw callbackValidationFailure(error, "closure.argument", index, path);
+				}
 			}
 			controls.requireOpen();
 			let status;
@@ -108,6 +120,7 @@ export const createComponentStructuredCallableProtocol = (module, controls, abi)
 			catch(error)
 			{ controls.poison(); throw error; }
 			controls.requireOpen();
+			if(validateOnly) controls.checkedFrame(frame, size, args.length, componentRecursiveAbi, status);
 			protectedNative(() => {
 				header(frame, args.length);
 				if(!Number.isInteger(status) || view().getUint32(frame + 8, true) !== status) throw new TypeError("Invalid structured callable result status");
@@ -115,7 +128,23 @@ export const createComponentStructuredCallableProtocol = (module, controls, abi)
 			if(status)
 			{
 				if(![4, 5, 9].includes(status) || !emptyResult(frame)) controls.poison();
+				if(status === 5 && !controls.isPoisoned())
+				{
+					if(scope.recoveryArgument !== undefined)
+						throw rejected("callback.recovery", scope.recoveryArgument, ["recovery"]);
+					if(!signature.bindingId)
+					{
+						// A single native status cannot distinguish multiple predicates.
+						const positions = signature.refinements?.parameters.flatMap((rule, i) => rule ? [i] : []) ?? [];
+						throw rejected("closure.argument", positions.length === 1 ? positions[0] : null, []);
+					}
+				}
 				throw failure(status);
+			}
+			if(validateOnly)
+			{
+				if(scope.failed) throw scope.error;
+				return;
 			}
 			if(identity(signature.result)) pendingLease = protectedNative(() => readComponentScalarSlot(module, frame + 16, "uint32"));
 			const result = protectedNative(() => {
@@ -149,8 +178,18 @@ export const createComponentStructuredCallableProtocol = (module, controls, abi)
 		{
 			if(!emptyResult(frame))
 			{ controls.poison(); throw new TypeError("Invalid callback recovery frame"); }
-			if(!callback.hasRecovery) throw new TypeError("A checked callback result requires withRecovery(callback, value)");
-			payloads.at(-1).write(module, frame + 16, callback.recovery, current.allocate, current.budget);
+			current.recoveryArgument = callback.argument;
+			const path = [];
+			try
+			{
+				if(!callback.hasRecovery) throw new TypeError("A checked callback result requires withRecovery(callback, value)");
+				payloads.at(-1).write(module, frame + 16, callback.recovery, current.allocate, current.budget, path);
+			}
+			catch(error)
+			{
+				if(controls.isPoisoned()) throw error;
+				throw callbackValidationFailure(error, "callback.recovery", callback.argument, ["recovery", ...path]);
+			}
 			view().setUint32(frame + 8, 0, true);
 			return 0;
 		}
@@ -159,8 +198,11 @@ export const createComponentStructuredCallableProtocol = (module, controls, abi)
 			// Encoding and reply-validation failures report a status without a
 			// second host invocation. Partial native arguments need only ledger cleanup.
 			if(![4, 5].includes(status)) controls.poison();
+			if(status === 5) throw rejected("callback.result", callback.argument, ["result"]);
 			throw failure(status);
 		}
+		if(current.validateOnly || callback.scope.validateOnly) throw new TypeError("Unexpected callback during input validation");
+		current.recoveryArgument = undefined;
 		const args = protectedNative(() => {
 			if(module._bridge_recursive_frame_validate(frame, signature.parameters.length)) throw new TypeError("Invalid structured callback frame");
 			const receipt = recursiveOutputReceipt(module, frame, [...inputSpans(), { pointer: frame, bytes: size }]);
@@ -173,7 +215,14 @@ export const createComponentStructuredCallableProtocol = (module, controls, abi)
 		if(current.failed || callback.scope.failed) return 8;
 		// Reply allocations stay with the enclosing call even when conversion is
 		// interrupted. Native cleanup never interprets them as its own allocations.
-		payloads.at(-1).write(module, frame + 16, result, current.allocate, current.budget);
+		const path = [];
+		try
+		{ payloads.at(-1).write(module, frame + 16, result, current.allocate, current.budget, path); }
+		catch(error)
+		{
+			if(controls.isPoisoned()) throw error;
+			throw callbackValidationFailure(error, "callback.result", callback.argument, ["result", ...path]);
+		}
 		return 0;
 	};
 	const protocol = Object.freeze({ call, dispatch });

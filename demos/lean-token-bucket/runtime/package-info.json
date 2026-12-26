@@ -1,17 +1,45 @@
 {
-  "name": "@lean-gallery/token-bucket",
+  "name": "@lean-bridge/token-bucket",
   "digests": {
     "lean-token-bucket/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
     "lean-token-bucket/RateLimit.lean": "a7f7a8951cad62b70b99123d8276e1e255db23e9b244d99bcdd27c7461464fb5",
     "lean-token-bucket/TokenBucketCore.lean": "10721b20dedb649e81cb4a2d754f75743327d11b221e5ee827ffd4f1b3c19674",
     "lean-token-bucket/lakefile.toml": "a285da927ee22a1f1bfed2ab45c8b5621c6d1f88cfc632d7ccb1ec27f5cc9569",
-    "lean-token-bucket/lean-bridge.exports.json": "0dcda8cad55ee59a1d6b4705ab8b11625d7690c5e60913189e0ac57cecb3a156",
+    "lean-token-bucket/lean-bridge.exports.json": "fb6c7068948126ef56b708c5a238547016cdcbc59678c7f0919830d8de7d23a1",
     "lean-token-bucket/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-token-bucket/runtime/lean-token-bucket.mjs": "839b858769b14bb3cad735cbc3452550f4c8c35e7a861d2644c45d0c6c881fbb",
-    "lean-token-bucket/runtime/lean-token-bucket.wasm": "33df6763c38b391c6e386ba03bdcf874d9f523217be7ad1c0fa5b24a2fce499f",
-    "shared/gallery-C1T0Xxxh.mjs": "1eda85ebf585f960c503eb9e8e838bc29042f96e9e3e16fe0e0ed2b4b3c95ae1",
-    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485"
+    "lean-token-bucket/runtime/lean-token-bucket.mjs": "14d5d761d0ea1e1b210e57b2da1720669910f92be2db0b8cb80342b093738919",
+    "lean-token-bucket/runtime/lean-token-bucket.wasm": "dc8fa12bedfe65c25e35d1d700486d8af86c67219a68be870c3de9e15f7b79df",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
+    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
   },
-  "receipt": "715386c1022312a2efc2dec27c0a40e912f458e3e65ff0b699e3bcaf06e0eb14",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RateLimit.Session. */\nexport interface Session extends LeanLease {\n  readonly [leanResource]: \"lean:RateLimit.Session\";\n}\n\n/** Checked Lean RateLimit.Trace. */\nexport interface Trace extends LeanLease {\n  readonly [leanResource]: \"lean:RateLimit.Trace\";\n}\n\n/** Call RateLimit.applyTrace. */\nexport function applyTrace(arg0: Session, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Session }>);\n\n/** Call RateLimit.create. */\nexport function create(arg0: number, arg1: number, arg2: number): Session;\n\n/** Call RateLimit.evaluate. */\nexport function evaluate(arg0: Trace): Session;\n\n/** Call RateLimit.outcome. */\nexport function outcome(arg0: Session): Uint8Array;\n\n/** For traces whose result is larger than the package's 16 MiB copy limit.  */\nexport function page(arg0: Session, arg1: number): Uint8Array;\n\n/** Call RateLimit.prepare. */\nexport function prepare(arg0: number, arg1: number, arg2: number, arg3: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Trace }>);\n\n/** Call RateLimit.replay. */\nexport function replay(arg0: Trace): Uint8Array;\n\n/** Call RateLimit.request. */\nexport function request(arg0: Session, arg1: number, arg2: number): Session;\n\n/** Call RateLimit.snapshot. */\nexport function snapshot(arg0: Session): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  applyTrace: typeof applyTrace;\n  create: typeof create;\n  evaluate: typeof evaluate;\n  outcome: typeof outcome;\n  page: typeof page;\n  prepare: typeof prepare;\n  replay: typeof replay;\n  request: typeof request;\n  snapshot: typeof snapshot;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "76cc950ea7b0c8b1df9d49cd07d6ac0ac7b3b3a6957618d61506395a99e1c25a",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "7ce768573dffbe657c51a18c84f87af3c0af206cd2068b98c0a448c6acd5912b"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "f7865922148521f3b4449bac4330ac594743ee568b7d77b1c652a6ee55eb781a"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "ad92da60ee5944abec3670408dedc49d10241872eb5ee89528986bef3f114fef"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RateLimit.Session. */\nexport interface Session extends LeanLease {\n  readonly [leanResource]: \"lean:RateLimit.Session\";\n}\n\n/** Checked Lean RateLimit.Trace. */\nexport interface Trace extends LeanLease {\n  readonly [leanResource]: \"lean:RateLimit.Trace\";\n}\n\n/**\n * Call RateLimit.applyTrace.\n *\n * Lean: RateLimit.applyTrace (RateLimit.lean:27). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param s {@link Session}. Borrowed for the call.\n * @param bytes bytes.\n * @returns option of {@link Session}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function applyTrace(s: Session, bytes: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Session }>);\n\n/**\n * Call RateLimit.create.\n *\n * Lean: RateLimit.create (RateLimit.lean:21). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param capacity uint32.\n * @param rate uint32.\n * @param now uint32.\n * @returns {@link Session}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function create(capacity: number, rate: number, now: number): Session;\n\n/**\n * Call RateLimit.evaluate.\n *\n * Lean: RateLimit.evaluate (RateLimit.lean:45). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param trace {@link Trace}. Borrowed for the call.\n * @returns {@link Session}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function evaluate(trace: Trace): Session;\n\n/**\n * Call RateLimit.outcome.\n *\n * Lean: RateLimit.outcome (RateLimit.lean:34). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param s {@link Session}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function outcome(s: Session): Uint8Array;\n\n/**\n * For traces whose result is larger than the package's 16 MiB copy limit.\n *\n * Lean: RateLimit.page (RateLimit.lean:37). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param s {@link Session}. Borrowed for the call.\n * @param start uint32.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function page(s: Session, start: number): Uint8Array;\n\n/**\n * Call RateLimit.prepare.\n *\n * Lean: RateLimit.prepare (RateLimit.lean:41). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param capacity uint32.\n * @param rate uint32.\n * @param now uint32.\n * @param bytes bytes.\n * @returns option of {@link Trace}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function prepare(capacity: number, rate: number, now: number, bytes: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Trace }>);\n\n/**\n * Call RateLimit.replay.\n *\n * Lean: RateLimit.replay (RateLimit.lean:48). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param trace {@link Trace}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function replay(trace: Trace): Uint8Array;\n\n/**\n * Call RateLimit.request.\n *\n * Lean: RateLimit.request (RateLimit.lean:24). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param s {@link Session}. Borrowed for the call.\n * @param now uint32.\n * @param cost uint32.\n * @returns {@link Session}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function request(s: Session, now: number, cost: number): Session;\n\n/**\n * Call RateLimit.snapshot.\n *\n * Lean: RateLimit.snapshot (RateLimit.lean:31). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param s {@link Session}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function snapshot(s: Session): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  applyTrace: typeof applyTrace;\n  create: typeof create;\n  evaluate: typeof evaluate;\n  outcome: typeof outcome;\n  page: typeof page;\n  prepare: typeof prepare;\n  replay: typeof replay;\n  request: typeof request;\n  snapshot: typeof snapshot;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

@@ -1,0 +1,389 @@
+{
+  "reports": [
+    {
+      "bindingIrSha256": "1aa12cd9ef253df010ec816070cf1c716b7154b42c07835fa18f4909e654d5e8",
+      "checks": 10207,
+      "compilerFreePath": true,
+      "consumerSha256": "6326378d4806070281cbd1f2dd412b35ca78ae2d2eef7882fcc5d0fd86ed0f99",
+      "faults": {
+        "consumerSha256": "77f790b6b52a49295c243f136d2e445219c2f7b51a45041fe9c20825a68116ea",
+        "executableSha256": "7858b84394459d97dc8e71f54b48afa7a3bcfbfa40f04a0157b1bbd2158e898c",
+        "rejectedMutations": [
+          {
+            "name": "argument-arena",
+            "sourceSha256": "8ac64d6a64aebca27537d435b4518e1a0de9ef981e4a09c2cbbb487f888377e1"
+          },
+          {
+            "name": "reply-owner",
+            "sourceSha256": "5473fa3752df1de14c339bcd3d2a3ded4d5654f1cf48a1296b6044baf4838826"
+          }
+        ],
+        "result": {
+          "acceptedDepths": 64,
+          "activeDisposals": 2,
+          "aliases": 2,
+          "callbacks": 5284,
+          "checks": 215529,
+          "edgeRejections": 52,
+          "faults": [
+            {
+              "gmpCases": 60,
+              "gmpFailures": 353,
+              "nativeCases": 60,
+              "nativeFailures": 133,
+              "shape": "array"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 375,
+              "nativeCases": 60,
+              "nativeFailures": 147,
+              "shape": "list"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 36,
+              "nativeCases": 60,
+              "nativeFailures": 0,
+              "shape": "option"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 174,
+              "nativeCases": 60,
+              "nativeFailures": 56,
+              "shape": "result"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 440,
+              "nativeCases": 60,
+              "nativeFailures": 168,
+              "shape": "tuple"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 702,
+              "nativeCases": 60,
+              "nativeFailures": 266,
+              "shape": "record"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 307,
+              "nativeCases": 60,
+              "nativeFailures": 91,
+              "shape": "variant"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 702,
+              "nativeCases": 60,
+              "nativeFailures": 266,
+              "shape": "alias"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 471,
+              "nativeCases": 60,
+              "nativeFailures": 119,
+              "shape": "recursive"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 818,
+              "nativeCases": 60,
+              "nativeFailures": 364,
+              "shape": "nested-alias"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 818,
+              "nativeCases": 60,
+              "nativeFailures": 364,
+              "shape": "nested-plain"
+            }
+          ],
+          "nestedResultCases": 7,
+          "optionCases": 7,
+          "resultCases": 15,
+          "shapes": 9,
+          "wrongProcesses": 1,
+          "wrongThreads": 17
+        },
+        "sanitizers": [
+          "address",
+          "leak",
+          "undefined"
+        ],
+        "sources": [
+          {
+            "instrumentedSha256": "54c9d4162b2fbec986d1d8ce5981cae1b898a93ec135dd6020e431195d9c9456",
+            "layer": "native",
+            "sourceSha256": "63af79f0d8fc238dc7b002c11204f16ed0f8e7d373e17e07e4978ac273956ba6"
+          },
+          {
+            "instrumentedSha256": "28fa6a55227b85eb0da07ee3524bcfd2c4492b343bd1e2b6aa588e91c04fcbd8",
+            "layer": "gmp",
+            "sourceSha256": "7a31720ab39755a6c4f1314d4df0972f83ed0e520c987f428c2709a4f3164cdb"
+          }
+        ],
+        "startupLeakBaselineUnchanged": true,
+        "startupLeakReport": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<release>/native/runtime/lib/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n",
+        "trackedAllocationsRestoredAfterEveryCheckpoint": true,
+        "trackedLiveAllocationsAtExit": 0
+      },
+      "modelSha256": "90a38dca797a6631a53a323cd6cd8e855554c5b5472dc9412a10ebc3bacf96e2",
+      "offlineInstall": true,
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54011964,
+              "path": "archives/structured-1.0.0-c.tar.gz",
+              "sha256": "dc8490dee689cd7477cc4cfc079deed1eb2abbc8ceb10795a3cd9b7b2967302f"
+            }
+          ],
+          "ecosystem": "c",
+          "name": "structured",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "target": "c",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "ordinary-source",
+      "profile": "c",
+      "relocatedBeforeInstallation": true,
+      "result": {
+        "acceptedDepths": 64,
+        "activeDisposals": 0,
+        "aliases": 2,
+        "callbacks": 708,
+        "checks": 10207,
+        "edgeRejections": 52,
+        "nestedResultCases": 7,
+        "optionCases": 7,
+        "resultCases": 15,
+        "shapes": 9,
+        "wrongProcesses": 1,
+        "wrongThreads": 17
+      },
+      "safety": {
+        "archivesRemoved": true,
+        "compilerFreeExecution": true,
+        "executableSha256": "99e9369030ca35f60cc518070bcde7e181eba30dc6f5fe4086c518ab9210a040",
+        "sanitizers": [
+          "address",
+          "leak",
+          "undefined"
+        ],
+        "sourceFreeExecution": true,
+        "startupLeakBaseline": {
+          "allocations": 12,
+          "bytes": 128,
+          "report": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<libraries>/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n",
+          "unchangedAfterConversions": true
+        }
+      },
+      "sourceRemovedBeforeInstallation": true,
+      "sourceTreeSha256": "d5792c567c066501ec5606658d970975420b5c67b67b5f6055344d5b9d39d3f4"
+    },
+    {
+      "bindingIrSha256": "c2dc42f76e892f01adf92c91513b5c73a486e9b79a10c657b0af459bf7d8a89e",
+      "checks": 10207,
+      "compilerFreePath": true,
+      "consumerSha256": "6326378d4806070281cbd1f2dd412b35ca78ae2d2eef7882fcc5d0fd86ed0f99",
+      "faults": {
+        "consumerSha256": "77f790b6b52a49295c243f136d2e445219c2f7b51a45041fe9c20825a68116ea",
+        "executableSha256": "3f91e72f59d23ddc3ca4739937b3a77132f9df9b9361ce724475be1633eae70c",
+        "rejectedMutations": [
+          {
+            "name": "argument-arena",
+            "sourceSha256": "8ac64d6a64aebca27537d435b4518e1a0de9ef981e4a09c2cbbb487f888377e1"
+          },
+          {
+            "name": "reply-owner",
+            "sourceSha256": "5473fa3752df1de14c339bcd3d2a3ded4d5654f1cf48a1296b6044baf4838826"
+          }
+        ],
+        "result": {
+          "acceptedDepths": 64,
+          "activeDisposals": 2,
+          "aliases": 2,
+          "callbacks": 5284,
+          "checks": 215529,
+          "edgeRejections": 52,
+          "faults": [
+            {
+              "gmpCases": 60,
+              "gmpFailures": 353,
+              "nativeCases": 60,
+              "nativeFailures": 133,
+              "shape": "array"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 375,
+              "nativeCases": 60,
+              "nativeFailures": 147,
+              "shape": "list"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 36,
+              "nativeCases": 60,
+              "nativeFailures": 0,
+              "shape": "option"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 174,
+              "nativeCases": 60,
+              "nativeFailures": 56,
+              "shape": "result"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 440,
+              "nativeCases": 60,
+              "nativeFailures": 168,
+              "shape": "tuple"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 702,
+              "nativeCases": 60,
+              "nativeFailures": 266,
+              "shape": "record"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 307,
+              "nativeCases": 60,
+              "nativeFailures": 91,
+              "shape": "variant"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 702,
+              "nativeCases": 60,
+              "nativeFailures": 266,
+              "shape": "alias"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 471,
+              "nativeCases": 60,
+              "nativeFailures": 119,
+              "shape": "recursive"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 818,
+              "nativeCases": 60,
+              "nativeFailures": 364,
+              "shape": "nested-alias"
+            },
+            {
+              "gmpCases": 60,
+              "gmpFailures": 818,
+              "nativeCases": 60,
+              "nativeFailures": 364,
+              "shape": "nested-plain"
+            }
+          ],
+          "nestedResultCases": 7,
+          "optionCases": 7,
+          "resultCases": 15,
+          "shapes": 9,
+          "wrongProcesses": 1,
+          "wrongThreads": 17
+        },
+        "sanitizers": [
+          "address",
+          "leak",
+          "undefined"
+        ],
+        "sources": [
+          {
+            "instrumentedSha256": "54c9d4162b2fbec986d1d8ce5981cae1b898a93ec135dd6020e431195d9c9456",
+            "layer": "native",
+            "sourceSha256": "63af79f0d8fc238dc7b002c11204f16ed0f8e7d373e17e07e4978ac273956ba6"
+          },
+          {
+            "instrumentedSha256": "28fa6a55227b85eb0da07ee3524bcfd2c4492b343bd1e2b6aa588e91c04fcbd8",
+            "layer": "gmp",
+            "sourceSha256": "7a31720ab39755a6c4f1314d4df0972f83ed0e520c987f428c2709a4f3164cdb"
+          }
+        ],
+        "startupLeakBaselineUnchanged": true,
+        "startupLeakReport": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<release>/native/runtime/lib/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n",
+        "trackedAllocationsRestoredAfterEveryCheckpoint": true,
+        "trackedLiveAllocationsAtExit": 0
+      },
+      "modelSha256": "4d1c973debce16aeec9dd3ec7761a0ca4418e4b40c1029aa3e0ac8ea0c7a98e6",
+      "offlineInstall": true,
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54018765,
+              "path": "archives/structured-1.0.0-c.tar.gz",
+              "sha256": "f467863deeda42c80e7506fd7120a465c15382fd6cc42ce09790b50c93e6c045"
+            }
+          ],
+          "ecosystem": "c",
+          "name": "structured",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "target": "c",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "reviewed-ir",
+      "profile": "c",
+      "relocatedBeforeInstallation": true,
+      "result": {
+        "acceptedDepths": 64,
+        "activeDisposals": 0,
+        "aliases": 2,
+        "callbacks": 708,
+        "checks": 10207,
+        "edgeRejections": 52,
+        "nestedResultCases": 7,
+        "optionCases": 7,
+        "resultCases": 15,
+        "shapes": 9,
+        "wrongProcesses": 1,
+        "wrongThreads": 17
+      },
+      "safety": {
+        "archivesRemoved": true,
+        "compilerFreeExecution": true,
+        "executableSha256": "dc1ea6871cc01ea06b93c0ea6cc843796e0787294ad8538e744b2de570bd1b28",
+        "sanitizers": [
+          "address",
+          "leak",
+          "undefined"
+        ],
+        "sourceFreeExecution": true,
+        "startupLeakBaseline": {
+          "allocations": 12,
+          "bytes": 128,
+          "report": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<libraries>/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n",
+          "unchangedAfterConversions": true
+        }
+      },
+      "sourceRemovedBeforeInstallation": true,
+      "sourceTreeSha256": "b65ae1f376b21bfa586cdf74824b33f8080ac78a442e3ac5370534cc2d6f2286"
+    }
+  ],
+  "schemaVersion": 1
+}

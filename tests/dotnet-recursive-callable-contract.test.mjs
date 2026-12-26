@@ -43,6 +43,20 @@ test("private payload catalogs cannot bypass public C# name validation", () => {
 	assert.throws(() => compileCallableDotnetGraphPackageModel(parameters), /bindingIr\.declarations\[0\]\.parameters contains duplicate value0/);
 });
 
+test("C# callable XML uses the same normalized names as the installed signature", () => {
+	const ir = nativeRecursiveCallableReviewedIr();
+	const fn = ir.declarations.find(item => item.name === "callRecursive");
+	fn.source.extensions["lean-lang.org/parameter-names"] = ["class", "class"];
+	fn.documentation.summary = "Call f(x) <once> & keep the answer.\n</summary><see/>";
+	const files = generateCallableDotnetGraphPackage(ir);
+	const api = files["src/LeanBridge.Structured/Api.cs"];
+	assert.match(api, /CallRecursive\(_V.Tree @class, .* @class_2\) => Interop.GraphCalls.Call\d+\(@class, @class_2\)/u);
+	assert.ok(api.includes('<param name="class_2">Called synchronously.'));
+	assert.doesNotMatch(api, /<see\/>|<once>/u);
+	assert.equal(files["src/LeanBridge.Structured/Checked.cs"], undefined);
+	assert.doesNotMatch(files["src/LeanBridge.Structured/Calls.cs"], /_validate_recovery/u);
+});
+
 test("C# keyword parameter names are escaped without changing the contract", () => {
 	const ir = nativeRecursiveCallableReviewedIr();
 	ir.declarations.find(fn => fn.name === "callRecursive").parameters[0].name = "class";

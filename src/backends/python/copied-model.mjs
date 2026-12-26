@@ -4,6 +4,7 @@
  * @file
  */
 import { compilePrimitiveCSurface } from "../c/primitive-surface.mjs";
+import { pythonKeywords } from "./checked.mjs";
 
 const reserved = new Set("False None None_ True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case type list tuple str bytes bytearray int float bool object len range super property staticmethod classmethod isinstance getattr setattr dataclass abs ord chr sum min max enumerate callable BaseException Exception RuntimeError TypeError ValueError MemoryError ImportError LeanBridgeError LeanClosure Some Option Ok Err Result invoke dispatch handle token".split(" "));
 const primitive = { char: ["str", "c_uint32"], unit: ["None", "c_uint8"], bool: ["bool", "c_bool"], uint8: ["int", "c_uint8"], uint16: ["int", "c_uint16"], uint32: ["int", "c_uint32"], uint64: ["int", "c_uint64"], int8: ["int", "c_int8"], int16: ["int", "c_int16"], int32: ["int", "c_int32"], int64: ["int", "c_int64"], float32: ["float", "c_float"], float64: ["float", "c_double"], nat: ["int"], int: ["int"], string: ["str"], bytes: ["bytes"] };
@@ -118,6 +119,12 @@ export const compileCopiedPythonModel = ir => {
 	{
 		if(names.has(fn.field)) fail(fn.declaration, `Python function name is reserved or duplicated: ${fn.field}`);
 		names.add(fn.field);
+		const keywords = pythonKeywords(fn.declaration, reserved);
+		if(keywords)
+		{
+			fn.keywords = keywords;
+			fn.parameters = fn.parameters.map((p, i) => ({ ...p, name: keywords[i] }));
+		}
 		for(const parameter of fn.parameters) if(reserved.has(parameter.name)) fail(fn.declaration, `Python parameter name is reserved: ${parameter.name}`);
 	}
 	for(const alias of surface.aliases)

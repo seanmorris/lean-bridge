@@ -5,13 +5,13 @@
  */
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { chmod, cp, lstat, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
+import { chmod, cp, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
 import { deflateSync, inflateSync } from "node:zlib";
-import { prepareLakeDependencySnapshot, readLakeDependencySnapshot, validateLakeDependencySnapshotDocument, verifyLakeDependencySnapshot, verifyLakeSnapshotProject, verifyLakeSnapshotSourceTree, writeLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
+import { openStagedLakeCapture, prepareLakeDependencySnapshot, readLakeDependencySnapshot, stagedLakeCaptureName, validateLakeDependencySnapshotDocument, verifyLakeDependencySnapshot, verifyLakeSnapshotProject, verifyLakeSnapshotSourceTree, writeLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
 
@@ -88,6 +88,53 @@ test("live source verification detects dependency drift that root-only verificat
 		if(variant !== "unlocked") assert.equal(await verifyLakeSnapshotProject({ snapshot, projectRoot }), true);
 		await assert.rejects(() => verifyLakeSnapshotSourceTree({ snapshot, projectRoot }), error => ["lake-source-drift", "lake-git-drift"].includes(error.code));
 	});
+});
+
+test("a transported capture rechecks its own root against the transported bytes", async t => {
+	const context = await fixture(t, { withGit: true });
+	const original = await context.capture({ includeProject: true });
+	const transport = join(context.directory, "transport", "lake");
+	await mkdir(dirname(transport));
+	await writeLakeDependencySnapshot({ snapshot: original, outputRoot: transport });
+	const transported = await readLakeDependencySnapshot({ snapshotRoot: transport, expectedSha256: original.sha256 });
+	// The capture's root has no dependency caches, so it cannot be recaptured. Its source is the transported bytes.
+	await assert.rejects(lstat(join(transport, "root/.lake")), error => error.code === "ENOENT");
+	assert.equal(await verifyLakeSnapshotSourceTree({ snapshot: transported, projectRoot: join(transport, "root") }), true);
+	// The author's tree is still rechecked in full, by the original capture and by the transported one.
+	assert.equal(await verifyLakeSnapshotSourceTree({ snapshot: original, projectRoot: context.root }), true);
+	assert.equal(await verifyLakeSnapshotSourceTree({ snapshot: transported, projectRoot: context.root }), true);
+	await save(transport, "packages/Remote/Remote.lean", "def Remote.changed := 99\n");
+	await assert.rejects(() => verifyLakeSnapshotSourceTree({ snapshot: transported, projectRoot: join(transport, "root") }), error => error.code === "lake-snapshot-drift");
+	assert.equal(await verifyLakeSnapshotSourceTree({ snapshot: transported, projectRoot: context.root }), true, "the author's tree did not change");
+});
+
+test("a locked engine opens the staged capture for a clean checkout without dependency caches", async t => {
+	const context = await fixture(t, { withGit: true });
+	const snapshot = await context.capture({ includeProject: true });
+	const request = join(context.directory, "request"), requestPath = join(request, "native-build-request.json");
+	await mkdir(request);
+	await writeLakeDependencySnapshot({ snapshot, outputRoot: join(request, stagedLakeCaptureName) });
+	// A clean checkout holds the root files. It has no `.lake` and no path dependency beside it.
+	const checkout = join(context.directory, "checkout");
+	await cp(context.root, checkout, { recursive: true, filter: source => !source.includes("/.lake") });
+	await assert.rejects(() => prepareLakeDependencySnapshot({ projectRoot: checkout, includeProject: true }), error => error.code === "ENOENT");
+	const opened = await openStagedLakeCapture({ requestPath, expectedSha256: snapshot.sha256, componentRoot: checkout });
+	assert.equal(opened.snapshot.sha256, snapshot.sha256);
+	assert.equal(opened.projectRoot, join(await realpath(request), "lake", "root"));
+	for(const [staged, original] of [["packages/Remote/Remote.lean", join(context.cached, "Remote.lean")], ["packages/Local/native/value.c", join(context.local, "native/value.c")], ["root/Project.lean", join(context.root, "Project.lean")]])
+		assert.equal(await readFile(join(request, "lake", staged), "utf8"), await readFile(original, "utf8"), staged);
+	assert.equal(await verifyLakeSnapshotSourceTree({ snapshot: opened.snapshot, projectRoot: opened.projectRoot }), true);
+	// A checkout whose root files differ from the capture is refused before anything is built.
+	await save(checkout, "Project.lean", "def Project.value : Nat := 43\n");
+	await assert.rejects(() => openStagedLakeCapture({ requestPath, expectedSha256: snapshot.sha256, componentRoot: checkout }), error => error.code === "lake-source-drift");
+	// So are a digest the capture does not have, changed dependency bytes, and a request with no capture.
+	await assert.rejects(() => openStagedLakeCapture({ requestPath, expectedSha256: "0".repeat(64), componentRoot: context.root }), error => error.code === "lake-snapshot-drift");
+	await save(request, "lake/packages/Remote/Remote.lean", "def Remote.changed := 99\n");
+	await assert.rejects(() => openStagedLakeCapture({ requestPath, expectedSha256: snapshot.sha256, componentRoot: context.root }), error => error.code === "lake-snapshot-drift");
+	const bare = join(context.directory, "bare");
+	await mkdir(bare);
+	for(const path of [join(bare, "request.json"), join(context.directory, "absent", "request.json")])
+		await assert.rejects(() => openStagedLakeCapture({ requestPath: path, expectedSha256: snapshot.sha256, componentRoot: context.root }), error => error.code === "missing-lake-capture");
 });
 
 const inputState = async root => {

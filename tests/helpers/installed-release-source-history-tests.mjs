@@ -5,6 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
@@ -12,20 +13,72 @@ import test from "node:test";
 import { installedReleaseStyle } from "../../scripts/lib/installed-release-style.mjs";
 import { resolveDotnetHost, runNativeTool } from "./native-effect-consumers.mjs";
 import { beforeFinRefinementSource, finRefinementNormalizationPaths } from "./fin-refinement-source-history.mjs";
-import { beforeInstalledReleaseSource, installedReleaseHistoryPath, nativeCiHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
+import { beforeInstalledReleaseSource, buildIsolationHistoryPath, installedReleaseHistoryPath, nativeCiHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
 import { sha256, withInventoryDigest } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
-test("CI scope, timeout, and shared input replay accepts only the recorded changes", async () => {
-	const { updates } = JSON.parse(await readFile(nativeCiHistoryPath, "utf8"));
-	for(const { path, currentSha256, previousSha256 } of updates)
+/**
+ * Read a ledger path as this checkout holds it. A sparse checkout leaves some tracked files out of
+ * the working tree, and those are read from HEAD. Any other missing path still fails.
+ *
+ * @param path - Repository path named by a ledger.
+ */
+const liveSource = async path => {
+	try
+	{ return await readFile(path, "utf8"); }
+	catch(error)
 	{
-		const live = await readFile(path, "utf8");
+		if(error.code !== "ENOENT") throw error;
+		const listed = execFileSync("git", ["ls-files", "-t", "--", path], { encoding: "utf8" });
+		assert.equal(listed, `S ${path}\n`, `${path} is missing, and the sparse checkout did not leave it out`);
+		return execFileSync("git", ["show", `HEAD:${path}`], { encoding: "utf8", maxBuffer: 1 << 29 });
+	}
+};
+// A file as an older layer left it: newer recorded edits, such as #2511's, are rewound first.
+const asRecorded = async (path, digest) => beforeInstalledReleaseSource(path, await liveSource(path), digest);
+
+test("the build isolation ledger rewinds exactly its recorded edits and the base edit it found unrecorded", async () => {
+	const { baseline, release, updates } = JSON.parse(await readFile(buildIsolationHistoryPath, "utf8"));
+	assert.match(baseline, /^[a-f0-9]{40}$/u);
+	assert.match(release, /^[a-f0-9]{40}$/u);
+	const newest = new Map();
+	for(const update of updates) if(!newest.has(update.path)) newest.set(update.path, update);
+	assert.ok(newest.size > 0);
+	for(const [path, { currentSha256, previousSha256 }] of newest)
+	{
+		const live = await liveSource(path);
 		assert.equal(sha256(live), currentSha256, path);
 		assert.equal(sha256(beforeInstalledReleaseSource(path, live, previousSha256)), previousSha256, path);
 		const drift = live + "\n";
 		assert.equal(beforeInstalledReleaseSource(path, drift, previousSha256), drift, path);
+		assert.ok(finRefinementNormalizationPaths.includes(path), path);
 	}
+	// Both files also changed on the base without a ledger. Replay past that second edit.
+	for(const path of ["docs/lean/setup.md", "scripts/generate-site-content.mjs"])
+	{
+		const chain = updates.filter(update => update.path === path);
+		assert.equal(chain.length, 2, path);
+		assert.equal(chain[0].previousSha256, chain[1].currentSha256, path);
+		assert.equal(sha256(await asRecorded(path, chain[1].previousSha256)), chain[1].previousSha256, path);
+	}
+});
+test("CI scope, timeout, and shared input replay accepts only the recorded changes", async () => {
+	const { updates } = JSON.parse(await readFile(nativeCiHistoryPath, "utf8"));
+	const failures = [];
+	for(const { path, currentSha256, previousSha256 } of updates)
+	{
+		try
+		{
+			const live = await asRecorded(path, currentSha256);
+			assert.equal(sha256(live), currentSha256, path);
+			assert.equal(sha256(beforeInstalledReleaseSource(path, live, previousSha256)), previousSha256, path);
+			const drift = live + "\n";
+			assert.equal(beforeInstalledReleaseSource(path, drift, previousSha256), drift, path);
+		}
+		catch(error)
+		{ failures.push({ path, currentSha256, message: error.message }); }
+	}
+	assert.deepEqual(failures, []);
 });
 
 test("old receipt path filters see every installed release and replay transition", async () => {
@@ -105,7 +158,9 @@ test("release style pins cover only exact reviewed bytes and never mask correctn
 	assert.ok(files.length > 0);
 	for(const path of files)
 	{
-		assert.match(path, /^(?:src|tests\/fixtures)\/[\w./-]+\.(?:mjs|mts|ts)$/u);
+		if(path.startsWith("integrations/"))
+			assert.match(path, /^integrations\/guarantees\/consumers\/(?:borrow|callbacksubtypes|intervals|transfer|worker)\.mts$/u);
+		else assert.match(path, /^(?:src|tests\/fixtures)\/[\w./-]+\.(?:mjs|mts|ts)$/u);
 		const original = await readFile(path, "utf8");
 		assert.deepEqual(lint(resolve(path), original), errors, path);
 		assert.deepEqual(lint(resolve(path), original + "\n"), messages, path);
@@ -137,11 +192,12 @@ test("relocated SDK consumers preserve the earlier compiler invocations only for
 	assert.equal(callers.length, 16);
 	for(const { path, currentSha256, previousSha256 } of callers)
 	{
-		const source = await readFile(path, "utf8");
+		const checkout = await readFile(path, "utf8");
+		const source = beforeInstalledReleaseSource(path, checkout, currentSha256);
 		assert.equal(sha256(source), currentSha256, path);
-		assert.equal(sha256(beforeFinRefinementSource(path, source, previousSha256)), previousSha256, path);
-		const drift = source.replace("join(sdkBin,", "join(wrongBin,");
-		assert.notEqual(drift, source, path);
+		assert.equal(sha256(beforeFinRefinementSource(path, checkout, previousSha256)), previousSha256, path);
+		const drift = checkout.replace("join(sdkBin,", "join(wrongBin,");
+		assert.notEqual(drift, checkout, path);
 		assert.equal(beforeFinRefinementSource(path, drift, previousSha256), drift, path);
 	}
 });
@@ -190,7 +246,7 @@ test("pre-Fin graph readers can reverse release-only changes before applying the
 		, "tests/helpers/python-wheel-install.mjs"
 	]) {
 		const chain = history.updates.filter(row => row.path === path);
-		const source = await readFile(path, "utf8");
+		const source = await asRecorded(path, chain[0].currentSha256);
 		assert.equal(sha256(source), chain[0].currentSha256, path);
 		assert.equal(sha256(beforeFinRefinementSource(path, source)), chain.at(-1).previousSha256, path);
 		assert.equal(beforeFinRefinementSource(path, source, sha256(source)), source, path);
@@ -208,12 +264,13 @@ test("relocated Perl and PHP-Wasm replays recover only the authenticated install
 	]);
 	assert.equal(updates[0].previousSha256, "6806ae14f02d5b539d98d4b29fbc6c5214da2c5ad19298916e08cae2c1900354");
 	assert.equal(updates[1].previousSha256, "dd62b60c7df0fd47ca26d7b2edc90d2d4be66a602799bc4f75774850551fea70");
-	const visited = new Set();
 	for(const { path, currentSha256, previousSha256 } of updates)
 	{
 		const checkout = await readFile(path, "utf8");
-		const source = visited.has(path) ? beforeInstalledReleaseSource(path, checkout, currentSha256) : checkout;
-		visited.add(path);
+		// Even the first replay entry can sit below a newer build-isolation edit.
+		const source = beforeInstalledReleaseSource(path, checkout, currentSha256);
+		const drift = checkout + "\n";
+		assert.equal(beforeInstalledReleaseSource(path, drift, currentSha256), drift);
 		assert.equal(sha256(beforeInstalledReleaseSource(path, checkout, previousSha256)), previousSha256, path);
 		assert.equal(sha256(source), currentSha256, path);
 		assert.equal(beforeInstalledReleaseSource(path, source, currentSha256), source);

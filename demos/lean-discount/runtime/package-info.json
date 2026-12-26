@@ -1,0 +1,43 @@
+{
+  "name": "@lean-bridge/discount",
+  "digests": {
+    "lean-discount/Discount.lean": "42e1864232a0a962cc41a7b8333ca1769e1ee2fa8fb09d73296f04e8de65d60b",
+    "lean-discount/lakefile.toml": "c954b5af589f7bac9a4159b9bb0a57e25a51026cb973f418aba15e47d6499767",
+    "lean-discount/lean-bridge.exports.json": "6cbba6b04c093ce015d622e75546a333e453703e6936bf176de90f43981f3b03",
+    "lean-discount/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-discount/runtime/lean-discount.mjs": "eb8bc8f3f80eb10c117d2f6e7b47b3c09f1287e8572eaeba6aac4ddfecea6f59",
+    "lean-discount/runtime/lean-discount.wasm": "0aa1604b8e18debff58d69088fe81f1901f154a4a11861a3986cbf65ed186d47",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
+    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
+  },
+  "receipt": "d0d6db0cc2f6c48aad6400b58a06d713774fbde412f05eb56e08eca3ab2aed46",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "b3f2a2c6f3846bd739b7f0febda0cd5b49b243540fa1bcec7661fe238199d02c"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "f763580c6103b11001be65c79d33be763f88fa8b28976ac6fc8c5445b829e07d"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "0e7a3acd9c9f7297e07dd891a878566e7f54d31ec43004a97d0580dbb5f840bf"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Discount.Allocation. */\nexport interface AllocationInput {\n  readonly \"currency\": string;\n  readonly \"lines\": ReadonlyArray<LineInput>;\n}\n\nexport interface Allocation {\n  readonly \"currency\": string;\n  readonly \"lines\": ReadonlyArray<Line>;\n}\n\n/** Checked Lean Discount.Checkout. */\nexport interface Checkout extends LeanLease {\n  readonly [leanResource]: \"lean:Discount.Checkout\";\n}\n\n/** Checked Lean Discount.Item. */\nexport interface ItemInput {\n  readonly \"id\": number;\n  readonly \"price\": bigint;\n  readonly \"quantity\": bigint;\n  readonly \"eligible\": boolean;\n}\n\nexport interface Item {\n  readonly \"id\": number;\n  readonly \"price\": bigint;\n  readonly \"quantity\": bigint;\n  readonly \"eligible\": boolean;\n}\n\n/** Checked Lean Discount.Line. */\nexport interface LineInput {\n  readonly \"id\": number;\n  readonly \"quantity\": bigint;\n  readonly \"discount\": bigint;\n  readonly \"paid\": bigint;\n}\n\nexport interface Line {\n  readonly \"id\": number;\n  readonly \"quantity\": bigint;\n  readonly \"discount\": bigint;\n  readonly \"paid\": bigint;\n}\n\n/** Checked Lean Discount.Order. */\nexport interface OrderInput {\n  readonly \"currency\": string;\n  readonly \"items\": ReadonlyArray<ItemInput>;\n  readonly \"discount\": bigint;\n}\n\nexport interface Order {\n  readonly \"currency\": string;\n  readonly \"items\": ReadonlyArray<Item>;\n  readonly \"discount\": bigint;\n}\n\n/** Checked Lean Discount.Refund. */\nexport interface RefundInput {\n  readonly \"returned\": bigint;\n  readonly \"amount\": bigint;\n  readonly \"cumulative\": bigint;\n}\n\nexport interface Refund {\n  readonly \"returned\": bigint;\n  readonly \"amount\": bigint;\n  readonly \"cumulative\": bigint;\n}\n\n/** Checked Lean Discount.ReturnRequest. */\nexport interface ReturnRequestInput {\n  readonly \"id\": number;\n  readonly \"previous\": bigint;\n  readonly \"target\": bigint;\n}\n\nexport interface ReturnRequest {\n  readonly \"id\": number;\n  readonly \"previous\": bigint;\n  readonly \"target\": bigint;\n}\n\n/**\n * Call Discount.allocateDiscount.\n *\n * Lean: Discount.allocateDiscount (Discount.lean:63). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param o {@link OrderInput}.\n * @returns An ok value ({@link Allocation}) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport function allocateDiscount(o: OrderInput): (Readonly<{ ok: Allocation }> | Readonly<{ error: string }>);\n\n/**\n * Call Discount.calculateRefund.\n *\n * Lean: Discount.calculateRefund (Discount.lean:98). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param o {@link OrderInput}.\n * @param a {@link AllocationInput}.\n * @param r {@link ReturnRequestInput}.\n * @returns An ok value ({@link Refund}) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport function calculateRefund(o: OrderInput, a: AllocationInput, r: ReturnRequestInput): (Readonly<{ ok: Refund }> | Readonly<{ error: string }>);\n\n/**\n * Call Discount.prepare.\n *\n * Lean: Discount.prepare (Discount.lean:88). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param o {@link OrderInput}.\n * @param a {@link AllocationInput}.\n * @returns An ok value ({@link Checkout}) or an error (string). Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function prepare(o: OrderInput, a: AllocationInput): (Readonly<{ ok: Checkout }> | Readonly<{ error: string }>);\n\n/**\n * Call Discount.refundPrepared.\n *\n * Lean: Discount.refundPrepared (Discount.lean:91). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param c {@link Checkout}. Borrowed for the call.\n * @param r {@link ReturnRequestInput}.\n * @returns An ok value ({@link Refund}) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport function refundPrepared(c: Checkout, r: ReturnRequestInput): (Readonly<{ ok: Refund }> | Readonly<{ error: string }>);\n\n/**\n * Call Discount.validateAllocation.\n *\n * Lean: Discount.validateAllocation (Discount.lean:70). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param o {@link OrderInput}.\n * @param a {@link AllocationInput}.\n * @returns bool.\n * @throws If an argument fails a boundary check.\n */\nexport function validateAllocation(o: OrderInput, a: AllocationInput): boolean;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  allocateDiscount: typeof allocateDiscount;\n  calculateRefund: typeof calculateRefund;\n  prepare: typeof prepare;\n  refundPrepared: typeof refundPrepared;\n  validateAllocation: typeof validateAllocation;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

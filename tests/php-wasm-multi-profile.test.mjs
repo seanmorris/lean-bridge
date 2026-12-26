@@ -55,20 +55,40 @@ test(`${reviewed ? "Reviewed" : "Ordinary"} PHP-Wasm combines atomically with ei
 		, LEAN_BRIDGE_RUNTIME_ROOT: resolve(process.env.LEAN_BRIDGE_LAKE_RUNTIME_ROOT ?? "build/lean-link-spike/lazy")
 		, LEAN_BRIDGE_PHP_INPUTS: compilerInputs.directory };
 	for(const name of ["LEAN_BRIDGE_PHP_SOURCE", "LEAN_BRIDGE_PHP_COPIED_RUNTIME", "LEAN_BRIDGE_PHP_LEAN_RUNTIME"]) delete environment[name];
+	// The PHP-Wasm engine takes its SDK and Lean from its environment and its inputs only from the request.
+	const phpEngineEnvironment = { ...environment, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot
+		, LEAN_BRIDGE_LEAN_PREFIX: process.env.LEAN_BRIDGE_LEAN_PREFIX ?? (await run("lean", ["--print-prefix"], engineRoot)).stdout.trim() };
+	delete phpEngineEnvironment.LEAN_BRIDGE_PHP_INPUTS;
 	const selections = [["npm", "php-native", "php-wasm"], ["php-wasm", "php-native", "npm"], ["php-native", "php-wasm"], ["php-wasm", "npm"]];
 	const builds = [];
 	for(const [index, targets] of selections.entries())
 	{
-		let wasmCalls = 0, nativeCalls = 0, phpCalls = 0;
+		// The set builds in Nix, each member in its own engine. Only the transport is injected:
+		// the component engine runs in-process, and the native and PHP-Wasm engines run their own
+		// entry scripts with this job's pinned tools, as the flake runs them with its own.
+		const engineCalls = [];
 		const runner = { capture: async command => {
 			if(command.command === "docker") throw new Error("Docker is absent in the injected transport");
 			if(command.args[0] === "--version") return { stdout: "nix (Nix) 2.24.11", stderr: "", code: 0 };
-			assert.ok(command.args.includes("--request")); wasmCalls++;
+			assert.ok(command.args.includes("--request"));
 			const arg = flag => command.args[command.args.indexOf(flag) + 1];
-			const options = { requestPath: arg("--request"), inputRoot: arg("--component"), outputRoot: arg("--output"), engineRoot: arg("--engine"), backend: "native-nix" };
-			if(process.env.LEAN_BRIDGE_LAKE_ENGINE)
-				await run(resolve(process.env.LEAN_BRIDGE_LAKE_ENGINE), ["--request", options.requestPath, "--component", options.inputRoot, "--output", options.outputRoot, "--backend", "native-nix"]);
-			else await executeComponentEngineRequest(options);
+			const output = command.args.find(value => value.includes("#")).split("#").at(-1);
+			const packing = JSON.parse(await readFile(arg("--request"), "utf8")).kind === "lean-bridge-npm-pack";
+			if(packing) assert.equal(output, "component-build-engine");
+			engineCalls.push(packing ? "npm-pack" : output);
+			const request = ["--request", arg("--request"), "--component", arg("--component"), "--output", arg("--output"), "--engine", arg("--engine")];
+			if(output === "component-build-engine")
+			{
+				const options = { requestPath: arg("--request"), inputRoot: arg("--component"), outputRoot: arg("--output"), engineRoot: arg("--engine"), backend: "native-nix" };
+				if(process.env.LEAN_BRIDGE_LAKE_ENGINE)
+					await run(resolve(process.env.LEAN_BRIDGE_LAKE_ENGINE), [...request.slice(0, 6), "--backend", "native-nix"]);
+				else await executeComponentEngineRequest(options);
+			}
+			else if(output.startsWith("native-build-engine"))
+				await run(process.execPath, [join(engineRoot, "scripts/run-perl-engine.mjs"), ...request], engineRoot, { ...process.env, LEAN_BRIDGE_NATIVE_ENGINE_PROFILE: output.replace(/^native-build-engine-?/u, "") || "base" });
+			else if(output === "php-wasm-build-engine")
+				await run(process.execPath, [join(engineRoot, "scripts/run-php-wasm-engine.mjs"), ...request], engineRoot, phpEngineEnvironment);
+			else throw new Error(`Unexpected engine output ${output}`);
 			return { stdout: "", stderr: "", code: 0 };
 		} };
 		const built = await buildCanonicalProject({
@@ -76,12 +96,20 @@ test(`${reviewed ? "Reviewed" : "Ordinary"} PHP-Wasm combines atomically with ei
 			, outputRoot: join(context.directory, `release-${index}`)
 			, engineRoot, runner, targets
 			, environment: { ...environment, ...(!targets.includes("npm") ? { LEAN_BRIDGE_RUNTIME_ROOT: "/unused-js-runtime" } : {}) }
-			, onProgress: event => {
-				if(event.message === "Compiling checked native Lean exports") nativeCalls++;
-				if(event.message === "Compiling checked PHP-Wasm Lean exports") phpCalls++;
-			}
 		});
-		assert.equal(wasmCalls, Number(targets.includes("npm"))); assert.equal(nativeCalls, Number(targets.includes("php-native"))); assert.equal(phpCalls, 1);
+		const calls = name => engineCalls.filter(output => output === name).length;
+		assert.equal(calls("component-build-engine"), Number(targets.includes("npm")));
+		assert.equal(calls("native-build-engine-managed"), Number(targets.includes("php-native")));
+		assert.equal(calls("php-wasm-build-engine"), 1);
+		assert.equal(calls("npm-pack"), Number(targets.includes("npm")));
+		assert.equal(engineCalls.length, targets.length + calls("npm-pack"), "one compilation per member and one packing call for npm");
+		// Each member keeps the transport its engine ran through, and the set carries the compiler
+		// inputs its PHP-Wasm member used, so the reproducibility gate has both to compare.
+		assert.equal(built.builder.run.transport, "nix");
+		assert.deepEqual(built.builder.run.members.map(member => member.transport), targets.map(() => "nix"));
+		assert.deepEqual(built.builder.run.members.flatMap(member => member.targets).sort(), [...targets].sort());
+		assert.match(built.phpWasmInputs.identity, /^[a-f0-9]{64}$/u);
+		assert.deepEqual(built.members.find(member => member.targets.includes("php-wasm")).phpWasmInputs, built.phpWasmInputs);
 		assert.equal(built.schemaVersion, 2); assert.deepEqual([...built.targets].sort(), [...targets].sort());
 		assert.equal(built.reviewedBindingIrSha256, review ? hashBindingIr(review) : undefined);
 		assert.equal(built.profiles.length, targets.length); assert.equal(built.packages.length, targets.length);

@@ -9,14 +9,18 @@ import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
-import { sourceAtHistoryMilestone, withHistorySourcePins } from "./source-history-test-source.mjs";
-import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
-import { beforeCliImportRepairSource
-	, cliImportRepairHistoryPath
-} from "./cli-import-repair-history.mjs";
-import { beforeComponentEngineClosureSource, componentEngineClosureChangedPaths, componentEngineClosureHistoryPath, componentEngineClosurePredecessor, reverseComponentEngineClosureUpdate } from "./component-engine-closure-history.mjs";
 
 test("component engine closure history authenticates exact changes without changing support claims", async t => {
+	// Node loads test modules before applying --test-name-pattern. The filtered
+	// engine checks run in sparse checkouts without the release history ledgers.
+	const { beforeFinRefinementSource } = await import("./fin-refinement-source-history.mjs");
+	const { sourceAtHistoryMilestone, withHistorySourcePins } = await import("./source-history-test-source.mjs");
+	const { beforeCliImportRepairSource, cliImportRepairHistoryPath } = await import("./cli-import-repair-history.mjs");
+	const {
+		beforeComponentEngineClosureSource, componentEngineClosureChangedPaths
+		, componentEngineClosureHistoryPath, componentEngineClosurePredecessor
+		, reverseComponentEngineClosureUpdate
+	} = await import("./component-engine-closure-history.mjs");
 	const record = JSON.parse(await readFile(componentEngineClosureHistoryPath));
 	assert.equal(record.schemaVersion, 1); assert.equal(record.milestone, "component-engine-closure-source-v1");
 	assert.equal(record.predecessorCommit, componentEngineClosurePredecessor);

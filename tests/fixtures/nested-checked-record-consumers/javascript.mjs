@@ -67,9 +67,12 @@ export const nestedCheckedRecordConstructorRefusal = (
  *
  * @param api - Installed package exports.
  * @param root0 - Explicit package-selection options.
+ * @param root0.reviewed - Use the reviewed API's positional public names.
  * @param root0.resultOnly - Whether only Lean-produced results are exported.
  */
-export const checkNestedCheckedRecords = (api, { resultOnly = false } = {}) => {
+export const checkNestedCheckedRecords = (api, { resultOnly = false, reviewed = false } = {}) => {
+	if(typeof reviewed !== "boolean") throw new TypeError("Expected the author route");
+	const valueName = reviewed ? "value0" : "value";
 	if(typeof resultOnly !== "boolean") throw new TypeError("Expected an explicit result-only boolean");
 	let checks = 0, rejections = 0, calls = 0, snapshots = 0, recoveries = 0;
 	const check = (condition, label) => { if(!condition) throw new Error(`failed: ${label}`); checks++; };
@@ -142,17 +145,17 @@ export const checkNestedCheckedRecords = (api, { resultOnly = false } = {}) => {
 	invoke("echoArray", [[first, packet(1n, huge)]], [first, packet(1n, huge)]);
 	refused("first", [packet(0n, 0n)], rejected.firstWord);
 	refused("first", [packet(4n, 2n)], rejected.firstPacket);
-	refused("first", [packet(10n, 12n)], /^first\.(?:arg0|value0)\.digit must be bigint below 10$/u);
+	refused("first", [packet(10n, 12n)], new RegExp(`^first\\.${valueName}\\.digit must be bigint below 10$`, "u"));
 	refused("pair", [packet(4n, 2n), second], rejected.pairPacket);
-	refused("pair", [first, packet(10n, 0n)], /^pair\.(?:arg1|value1)\.digit must be bigint below 10$/u);
+	refused("pair", [first, packet(10n, 0n)], new RegExp(`^pair\\.${reviewed ? "value1" : "right"}\\.digit must be bigint below 10$`, "u"));
 	refused("inArray", [[first, packet(1n, 0n)]], rejected.arrayWord);
 	refused("inArray", [[first, packet(5n, 2n)]], rejected.arrayPacket);
-	refused("inArray", [[first, packet(10n, 12n)]], /^inArray\.(?:arg0|value0)\.1\.digit must be bigint below 10$/u);
+	refused("inArray", [[first, packet(10n, 12n)]], new RegExp(`^inArray\\.${reviewed ? "value0" : "values"}\\.1\\.digit must be bigint below 10$`, "u"));
 	refused("inOption", [some(packet(5n, 2n))], rejected.optionPacket);
-	refused("inProduct", [[first, packet(10n, 0n)]], /^inProduct\.(?:arg0|value0)\.1\.digit must be bigint below 10$/u);
-	refused("inExcept", [{ ok: packet(10n, 0n) }], /^inExcept\.(?:arg0|value0)\.ok\.digit must be bigint below 10$/u);
+	refused("inProduct", [[first, packet(10n, 0n)]], new RegExp(`^inProduct\\.${valueName}\\.1\\.digit must be bigint below 10$`, "u"));
+	refused("inExcept", [{ ok: packet(10n, 0n) }], new RegExp(`^inExcept\\.${valueName}\\.ok\\.digit must be bigint below 10$`, "u"));
 	refused("inExcept", [{ error: packet(3n, 1n) }], rejected.exceptPacket);
-	refused("inHolder", [{ packet: packet(10n, 0n), tag: 9n }], /^inHolder\.(?:arg0|value0)\.packet\.digit must be bigint below 10$/u);
+	refused("inHolder", [{ packet: packet(10n, 0n), tag: 9n }], new RegExp(`^inHolder\\.${valueName}\\.packet\\.digit must be bigint below 10$`, "u"));
 	refused("inChoice", [{ kind: "packet", value: packet(3n, 1n) }], rejected.choicePacket);
 	const shape = /does not match the declared copied fields/u;
 	refused("first", [{ digit: 2n, word: 3n, linked: true }], shape);

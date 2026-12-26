@@ -20,6 +20,7 @@ import { compileLeanComponentSources } from "../src/build/lean-component-compile
 import { linkComponentSideModule } from "../src/build/component-side-linker.mjs";
 import { buildCanonicalProject, processBuildRunner } from "../src/build/canonical-build.mjs";
 import { runComponentReproducibilityGate } from "../src/release/component-reproducibility-gate.mjs";
+import { npmEngineRunner } from "./helpers/npm-packaging.mjs";
 import { verifyPublishManifest } from "../src/release/publish-manifest.mjs";
 import { buildComponentNpmPackages } from "../src/release/component-npm-package.mjs";
 import { verifyComponentPackageReceipt } from "../src/release/component-package-receipt.mjs";
@@ -295,6 +296,7 @@ for(const drift of [false, true]) test(`locked release dry run ${drift ? "reject
 	const run = () => runComponentReproducibilityGate({ projectRoot: context.root
 		, outputRoot, engineRoot, targets: ["npm"]
 		, environment: { LEAN_BRIDGE_BUILD_BACKEND: "nix", LEAN_BRIDGE_RUNTIME_ROOT: resolve(runtimeRoot) }
+		, runner: npmEngineRunner
 		, build: options => buildCanonicalProject({ ...options, runner }) });
 	if(drift)
 	{

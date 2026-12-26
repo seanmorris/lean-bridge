@@ -71,7 +71,7 @@ test("installed CLI ships consuming npm packages for Node, TypeScript, browsers,
 	const root = await mkdtemp(join(tmpdir(), "lean-owned-js-transfer-installed-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const inputs = await buildJavaScriptWasmCompilerInputs({ outputRoot: join(root, "inputs")
-		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3-browser") });
+		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser") });
 	const candidate = await buildCliNpmPackage({ outputRoot: join(root, "candidate")
 		, javascriptWasmInputsRoot: inputs.directory
 		, runtimeRoot: resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy") });
@@ -80,7 +80,9 @@ test("installed CLI ships consuming npm packages for Node, TypeScript, browsers,
 	await saveLakeFile(author, "package.json", '{"name":"isolated-transfer-author","private":true,"version":"1.0.0"}\n');
 	await saveLakeFile(author, "cli.tgz", await readFile(candidate.archive));
 	await rm(candidate.output, { recursive: true }); await rm(inputs.output, { recursive: true });
-	const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: "auto"
+	// These installed-CLI builds use this host's emsdk, so they ask for a host build.
+	// An explicit outer choice, such as a CI job's, still wins.
+	const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host"
 		, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk") };
 	for(const key of ["LEAN_BRIDGE_RUNTIME_ROOT", "LEAN_BRIDGE_JS_INPUTS", "LEAN_BRIDGE_JS_TARGET_RUNTIME", "NODE_PATH", "NODE_OPTIONS"]) delete environment[key];
@@ -141,6 +143,59 @@ test("installed CLI ships consuming npm packages for Node, TypeScript, browsers,
 		assert.ok(Object.keys(inventory).length > 50);
 		await saveLakeFile(consumer, "probe.mjs", probe);
 		await saveLakeFile(consumer, "call.mjs", `import api from ${JSON.stringify(component.name)};\nimport {runTransfers} from "./probe.mjs";\nconsole.log(JSON.stringify(runTransfers(api)));\nif(!api.close() || api.close()) throw new Error("Component close failed");\n`);
+		await saveLakeFile(consumer, "checked.mjs", `import assert from "node:assert/strict";
+import api from ${JSON.stringify(component.name)};
+import * as checked from ${JSON.stringify(component.name + "/checked")};
+const first = api.newTicket(42n, "transfer");
+const input = {primary:first,spare:{tag:"none"},peers:[first],history:[],payload:{count:1n,bytes:Uint8Array.of(7)}};
+assert.equal(checked.bundle.tryCreate(first,input.spare,input.peers,[],input.payload).ok,false);
+assert.equal(checked.echoRecord.tryCreate({...input,payload:{count:1,bytes:input.payload.bytes}}).ok,false);
+assert.equal(api.serial(first),42n);
+const transfer = checked.echoRecord.create(input);
+assert.equal(api.serial(first),42n);
+input.payload.bytes[0]=9;
+input.peers.length=0;
+const output = checked.echoRecord(transfer);
+assert.equal(first.disposed,true);
+assert.equal(output.payload.bytes[0],7);
+assert.equal(output.primary,output.peers[0]);
+assert.equal(api.serial(output.primary),42n);
+assert.throws(()=>checked.echoRecord(transfer));
+output.primary.dispose();
+function bundle() {
+  const primary = api.newTicket(42n, "transfer");
+  return { primary, spare: { tag: "none" }, peers: [primary], history: [], payload: { count: 1n, bytes: Uint8Array.of(7) } };
+}
+const callbackInput = bundle();
+const closure = api.newRecordCallback();
+const invalid = {...callbackInput,payload:{count:1,bytes:Uint8Array.of(7)}};
+assert.throws(()=>closure(invalid),{code:"validation.closure.argument",argument:0,path:["payload","count"]});
+const bad = checked.callbackRecord.tryCreate(callbackInput, async value => value);
+assert.equal(bad.ok,false);
+assert.equal(bad.error.code,"validation.callback.input");
+let calls = 0;
+const pending = checked.callbackRecord.create(callbackInput,value=>{
+  calls++;
+  assert.equal(api.serial(value.primary),42n);
+  return {...value,payload:{count:1,bytes:value.payload.bytes}};
+});
+assert.equal(calls,0);
+assert.throws(()=>checked.callbackRecord(pending),{code:"validation.callback.result",argument:1,path:["result","payload","count"]});
+assert.equal(calls,1);
+assert.ok(callbackInput.primary.disposed);
+const failure = new TypeError("application");
+const throwing = checked.callbackRecord.create(bundle(),()=>{throw failure;});
+assert.throws(()=>checked.callbackRecord(throwing),error=>error===failure);
+const token = checked.transferCallback.create(closure);
+const transferred = checked.transferCallback(token);
+assert.equal(closure.disposed,true);
+assert.throws(()=>checked.transferCallback(token));
+const good = checked.callbackRecord.create(bundle(),transferred);
+const result = checked.callbackRecord(good);
+assert.equal(api.serial(result.primary),42n);
+result.primary.dispose();transferred.dispose();
+api.close();`);
+		await consume(process.execPath, ["checked.mjs"]);
 		const observed = JSON.parse((await consume(process.execPath, ["call.mjs"])).stdout);
 		assert.equal(observed.exports, 26); assert.equal(observed.checks, 130);
 		assert.equal(observed.transferredInputs, true);
@@ -148,7 +203,12 @@ test("installed CLI ships consuming npm packages for Node, TypeScript, browsers,
 		const documentation = (await consume(process.execPath, ["docs.mjs"])).stdout;
 		assert.equal(documentation, "true\n42n\n42n\n");
 		await saveLakeFile(consumer, "consumer.mts", `import api, {type Bundle} from ${JSON.stringify(component.name)};
+import * as checked from ${JSON.stringify(component.name + "/checked")};
 const ticket = api.newTicket(42n, "typed");
+const transfer = checked.retainTicket.create(ticket);
+const transferred: typeof ticket = checked.retainTicket(transfer);
+// @ts-expect-error Creating a token requires a live resource, not a serial number.
+checked.retainTicket.create(42n);
 const input: Bundle = {primary:ticket,spare:{tag:"none"},peers:[ticket],history:[],payload:{count:0n,bytes:new Uint8Array()}};
 const result: Bundle = api.echoRecord(input);
 api.callbackRecord(result, value => value);

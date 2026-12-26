@@ -81,6 +81,14 @@ The engine validates the report against its own request and checks source, compi
 
 Native compilation produces fresh interfaces and C together. The native receipt binds the report at `metadata.json`, source and complete interface identities, compiler, extractor, selection, generated adapters, and library. The build rechecks its inputs after extraction, adapter compilation and linking, and re-extracts the report after adapter compilation to check exact agreement before linking. Native calls, types, record constructors and projections use absolute names. The C compiler compares generated prototypes against Lean's emitted definitions. CPAN staging reconstructs the native model from the retained report and rejects a mismatched model, metadata hash, or source identity. It does not invoke Lean during package installation.
 
+## Explicit theorem selections
+
+Unlike a discovered reference, an [author selection](../lean/existing-package.md#connect-a-theorem-to-an-export) binds a theorem to a particular operation or directly checked argument. The extractor compares the theorem’s type to a public proposition definition applied to that exact Lean constant or specialized application. The definition must use its argument. Two functions that compute the same result are not interchangeable here. The extractor rejects axioms other than `propext`, `Classical.choice`, and `Quot.sound`, including `sorryAx`.
+
+Version 1 of `lean-lang.org/checked-claims` records the selected subject, parameter index or operation, specialization, Lean toolchain, and source locations and digests for the theorem, specification, and subject. Its statement comes from applying the specification to the subject. Quantifiers and hypotheses remain in the statement. The record includes the axiom dependencies and a digest over the canonical record before the digest field is added.
+
+A reviewed declaration can select a theorem and pin that digest, but cannot supply the evidence itself. A changed source or proposition invalidates the pin. A successful check establishes the stated proposition, not whether it is useful, whether the specification matches the reader’s intent, or whether the compiler and foreign bindings implement it correctly.
+
 ## Diagnostics and theorem references
 
 Report diagnostics distinguish `unsupported-meaning`, `extractor-failure`, and `stale-metadata`. Unsupported declarations require an author decision. Extraction faults and stale metadata prevent Binding IR release. Failed extractor execution and malformed JSON produce `lean-metadata-extractor-failed`; target record mismatch produces `lean-entry-elaboration-drift`. These errors retain their compiler context and clean up owned staging.

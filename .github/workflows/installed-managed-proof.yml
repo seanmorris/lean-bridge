@@ -35,6 +35,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/actions/temurin/
             /src/
             /scripts/
             /tests/helpers/
@@ -61,10 +62,11 @@ jobs:
           cache: npm
           cache-dependency-path: candidate/package-lock.json
       - uses: ./candidate/.github/actions/bounded-apt
-      - uses: actions/setup-java@v4
+      - uses: ./verifier/.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - uses: actions/setup-dotnet@v5
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/managed-proof-dotnet

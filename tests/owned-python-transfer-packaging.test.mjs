@@ -150,17 +150,19 @@ for(const mode of ["ordinary", "reviewed"]) test(`installed Python inputs preser
 	const source = await readFile("tests/fixtures/structured-types/owned-installed-python-transfers.py", "utf8");
 	const documented = await readFile("tests/fixtures/documentation/consumers/python/owned-transfers.py", "utf8");
 	const observations = [], deployments = [];
+	// The loader probe also executes consumer.py via runpy, preserving argv[1:].
+	const consumerArgs = script => ["-I", "-B", script, mode];
 	const checker = resolve(process.env.LEAN_BRIDGE_COLLECTION_MYPY_PYTHON ?? "build/python-collection-typecheck/bin/python");
 	for(const [name, python, typingVersion] of [["3.11-minimum", interpreters[0], "4.6.0"], ["3.11-current", interpreters[0], "4.16.0"], ["3.12-standard", interpreters[1], null]])
 	{
 		const root = join(consumer, name);
 		const { command, ...installation } = await installPythonWheel({ root, archive, python, typingVersion });
 		await saveLakeFile(root, "consumer.py", source);
-		const executed = await runCopied(command, ["-I", "-B", "consumer.py"], root);
+		const executed = await runCopied(command, consumerArgs("consumer.py"), root);
 		assert.equal(executed.stderr, ""); const result = JSON.parse(executed.stdout);
 		assert.equal(result.ordinaryImport, true); assert.ok(result.checks > 100);
 		await saveLakeFile(root, "loader-probe.py", ownedPythonInstalledProbe);
-		const probe = await runCopied(command, ["-I", "-B", "loader-probe.py"], root);
+		const probe = await runCopied(command, consumerArgs("loader-probe.py"), root);
 		assert.equal(probe.stderr, ""); const loader = JSON.parse(probe.stdout);
 		assert.deepEqual(loader.consumer, result); assert.equal(loader.liveIdentities, 0);
 		assert.equal(loader.runtimeInitializations, 1); assert.equal(loader.componentInitializations, 1);
@@ -188,7 +190,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`installed Python inputs preser
 	{
 		const root = join(relocated, deployment.name); await rename(deployment.root, root);
 		await assert.rejects(access(deployment.root), { code: "ENOENT" });
-		const moved = await runCopied(join(root, "venv/bin/python"), ["-I", "-B", "consumer.py"], root);
+		const moved = await runCopied(join(root, "venv/bin/python"), consumerArgs("consumer.py"), root);
 		assert.equal(moved.stderr, ""); assert.deepEqual(JSON.parse(moved.stdout), deployment.result);
 		observations.find(item => item.name === deployment.name).relocatedChecks = deployment.result.checks;
 	}

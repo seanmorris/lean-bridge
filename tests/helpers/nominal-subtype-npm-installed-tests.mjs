@@ -130,7 +130,7 @@ for(const route of routes) for(const mode of modes) test(`installed npm nominal 
 		, join(handoff, receipt.package.archive)];
 	const install = await runCopied(process.execPath, installArgs, consumer, clean(consumer));
 	await saveLakeFile(output, "install.json", canonicalJson(install));
-	const callers = { "index.mjs": `import * as api from "${nominalSubtypeName}";\nimport {checkNominalSubtypes} from "./fixtures/nominal-subtype-consumers/javascript.mjs";\nconsole.log(JSON.stringify(checkNominalSubtypes(api, {resultOnly: ${resultOnly}})));\n` };
+	const callers = { "index.mjs": `import * as api from "${nominalSubtypeName}";\nimport {checkNominalSubtypes} from "./fixtures/nominal-subtype-consumers/javascript.mjs";\nconsole.log(JSON.stringify(checkNominalSubtypes(api, {route: "${route}", resultOnly: ${resultOnly}})));\n` };
 	for(const path of ["nominal-subtype-consumers/javascript.mjs", "structural-subtype-consumers/javascript.mjs"])
 		callers[`fixtures/${path}`] = await readFile(`tests/fixtures/${path}`, "utf8");
 	for(const name of resultOnly ? ["results.mts"] : ["index.mts", "results.mts"])

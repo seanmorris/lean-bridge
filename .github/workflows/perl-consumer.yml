@@ -51,6 +51,44 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
+      - &warm-attributes
+        name: Prefetch Git attributes for sparse checkout
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          # Before checkout there are no local actions. Only seed Git objects,
+          # never configuration, hooks, refs, or the shallow boundary.
+          set -euo pipefail
+          # Non-cone actions/checkout writes info/sparse-checkout directly,
+          # even when there are no attributes or the prefetch falls back.
+          mkdir -p "$RUNNER_TEMP/attribute-template/info"
+          seed=$(mktemp -d "$RUNNER_TEMP/attributes.XXXXXXXX")
+          git init -q --bare "$seed"
+          cd "$seed"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          fetch() {
+            local attempt
+            for attempt in 1 2 3; do
+              if timeout -k 3 30 git -c http.version=HTTP/1.1 fetch --no-tags --no-recurse-submodules \
+                --filter=blob:none --depth=1 origin "$@"; then return 0; fi
+              if (( attempt < 3 )); then sleep "$((attempt * 2))"; fi
+            done
+            return 1
+          }
+          if ! fetch "$GITHUB_SHA"; then
+            echo "::warning::Attribute discovery failed; using the normal sparse checkout"
+            exit 0
+          fi
+          git ls-tree -r "$GITHUB_SHA" | awk '$2 == "blob" && $0 ~ /[\/\t]\.gitattributes$/ {print $3}' | sort -u > ids
+          mapfile -t attrs < ids
+          if (( ${#attrs[@]} == 0 )); then exit 0; fi
+          if ! fetch "${attrs[@]}"; then
+            echo "::warning::Attribute prefetch failed; using the normal sparse checkout"
+            exit 0
+          fi
+          dest="$RUNNER_TEMP/attribute-template/objects/pack"
+          mkdir -p "$dest"
+          GIT_NO_LAZY_FETCH=1 git pack-objects "$dest/pack" < ids
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
@@ -60,6 +98,8 @@ jobs:
             /*
             !/docs/evidence/
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
@@ -105,6 +145,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
+      - *warm-attributes
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
@@ -112,6 +153,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:
@@ -190,6 +233,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
+      - *warm-attributes
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
@@ -197,6 +241,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:
@@ -233,6 +279,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
+      - *warm-attributes
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
@@ -240,6 +287,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:
@@ -318,6 +367,7 @@ jobs:
           - 5.38.2-threaded
           - 5.38.2-unthreaded
     steps:
+      - *warm-attributes
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
@@ -325,6 +375,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:
@@ -492,6 +544,8 @@ jobs:
           test -s build/recursive/perl-documentation.json
       - name: Verify owned Perl values and installed CPAN archives
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           CORPUS_PERL_CONFIGURATION: ${{ matrix.configuration }}
         run: |
           export LEAN_BRIDGE_CORPUS_PERL="$PWD/.toolchains/perl/$CORPUS_PERL_CONFIGURATION/bin/perl"
@@ -619,6 +673,7 @@ jobs:
           - 5.38.2-threaded
           - 5.38.2-unthreaded
     steps:
+      - *warm-attributes
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
@@ -626,6 +681,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:
@@ -703,6 +760,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - *warm-attributes
       - uses: actions/checkout@v6
         with:
           fetch-depth: 1
@@ -710,6 +768,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_PERL_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:

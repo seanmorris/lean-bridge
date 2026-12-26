@@ -5,6 +5,8 @@ import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { auditChecks } from '../site/audit-checks.mjs';
 import { openBrowser } from './browser.mjs';
+import { scenarios } from './l4yaml/scenarios.mjs';
+import { checkKeys } from '../integrations/l4yaml/check-keys.mjs';
 import { docPages, demos, demoGroups } from '../site/registry.mjs';
 import { featuredDemos } from '../site/demo-presentation.mjs';
 import { startPreview } from './serve.mjs';
@@ -70,6 +72,7 @@ try
 		await page.setViewportSize({ width: 390, height: 900 });
 		await page.mouse.move(200, 100);
 		assert(!await hero.isVisible());
+		assert(!await page.locator('.hero-quote').isVisible());
 		await page.setViewportSize({ width: 1600, height: 900 });
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.mouse.move(1000, 300);
@@ -82,12 +85,63 @@ try
 		await metadata();
 		assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
 		assert.equal(await page.locator('section.home-steps .value-steps > li').count(), 3);
+		const caption = page.locator('.hero-quote summary');
+		const steps = page.locator('.home-steps');
+		const top = () => steps.evaluate(node => node.getBoundingClientRect().top + globalThis.scrollY);
+		const before = await top();
+		await caption.click();
+		assert(await page.locator('.hero-quote p').isVisible());
+		assert.equal(await top(), before);
+		await caption.click();
+		assert.match(await page.locator('.value-example').innerText(), /callNat\(1n << 100n/u);
+		const shot = page.locator('.home-proofs + .editor-example .editor-shot:visible');
+		assert.equal(await page.locator('.editor-example .concept-links a:last-child').evaluate(link => link.href),
+			url('/docs/consume/') + '#choose-your-language');
+		assert.equal(await shot.getAttribute('aria-haspopup'), 'dialog');
+		await shot.scrollIntoViewIfNeeded();
+		const dimensions = await shot.locator('img').evaluate(async image => {
+			await image.decode();
+			return [image.naturalWidth, image.naturalHeight, image.currentSrc === image.parentElement.href];
+		});
+		assert.deepEqual(dimensions, [1380, 696, true]);
+		for(const theme of ['light', 'dark'])
+		{
+			await page.emulateMedia({ colorScheme: theme });
+			await page.locator('.editor-shot[data-shot="' + theme + '"]').waitFor();
+			assert.equal(await shot.count(), 1);
+			assert(await shot.locator('img').evaluate(async image => {
+				await image.decode();
+				return image.naturalWidth === 1380 && image.currentSrc === image.parentElement.href;
+			}));
+			await shot.focus();
+			await page.keyboard.press('Enter');
+			const dialog = page.getByRole('dialog', { name: 'Full-size image' });
+			await dialog.waitFor();
+			assert.equal(await dialog.locator('img').getAttribute('src'), await shot.evaluate(link => link.href));
+			await dialog.getByRole('button', { name: 'Actual size' }).click();
+			assert.equal(await dialog.locator('img').evaluate(image => image.width), 1380);
+			if(theme === 'light') await page.keyboard.press('Escape');
+			else await dialog.getByRole('button', { name: 'Close image' }).click();
+			await dialog.waitFor({ state: 'hidden' });
+			assert(await shot.evaluate(link => link === globalThis.document.activeElement));
+		}
 		const example = page.locator('.interval-example');
 		assert.equal(await example.locator('a').evaluate(link => link.href), url('/docs/concepts/dependent-types/'));
 		assert.match(await example.innerText(), /ordered : lo ≤ hi/);
 		assert.match(await example.innerText(), /width\(\{ lo: 3n, hi: 10n \}\)/);
 		for(const id of ['start-title', 'gallery-title'])
 			assert.equal(await page.locator('section[aria-labelledby="' + id + '"] h2#' + id).count(), 1);
+	});
+	await check('Documentation image viewer', async () => {
+		await page.goto(url('/docs/consume/javascript-typescript/'));
+		const link = page.locator('article a[data-lightbox]').first();
+		await link.click();
+		const dialog = page.getByRole('dialog', { name: 'Full-size image' });
+		await dialog.waitFor();
+		assert.equal(await dialog.locator('img').getAttribute('alt'), await link.locator('img').getAttribute('alt'));
+		await page.mouse.click(2, 2);
+		await dialog.waitFor({ state: 'hidden' });
+		assert.equal(await page.context().pages().length, 1);
 	});
 	await check('404', async () => {
 		await page.goto(url('/404/'));
@@ -116,6 +170,13 @@ try
 		await page.locator('.gallery-search input').fill('Dijkstra shortest path');
 		assert.equal(await page.locator('.demo-card:visible').count(), 1);
 		assert.equal(await page.locator('.demo-group:visible').count(), 1);
+		assert.equal(await page.locator('.gallery-example:visible').count(), 0);
+		await page.locator('.gallery-search input').fill('YAML');
+		assert.equal(await page.locator('.empty-gallery:visible').count(), 0);
+		assert.equal(await page.locator('.gallery-example:visible a').evaluate(a => a.href),
+			url('/docs/concepts/adoption/') + '#try-l4yaml');
+		// The search also finds the YAML demo, the one card that matches.
+		assert.equal(await page.locator('.demo-card:visible a').evaluate(a => a.href), url('/demos/lean-yaml/'));
 	});
 	const evidence = docPages.find(guide => guide.source === typeEvidencePath);
 	const targets = new Set();
@@ -212,6 +273,49 @@ try
 		await plain.close();
 	});
 	await check('Page errors', () => assert.deepEqual(errors.splice(0), []));
+	await check('L4YAML', async () => {
+		const lab = await browser.newPage({ viewport: { width: 320, height: 800 } });
+		try
+		{
+			const binaries = [];
+			lab.on('request', r => { if(r.url().endsWith('.wasm')) binaries.push(r.url()); });
+			await lab.goto(url('/docs/concepts/adoption/') + '#try-l4yaml');
+			assert.match(await lab.locator('article').innerText(), /from "@lean-bridge\/l4yaml"/);
+			const panel = lab.locator('.yaml-lab');
+			await panel.locator('.yaml-start').waitFor();
+			assert.deepEqual(binaries, []);
+			await panel.locator('.yaml-start').click();
+			const answers = JSON.parse(await readFile(new URL('./l4yaml/expected.json', import.meta.url)));
+			for(const { title, variants } of scenarios)
+			{
+				await panel.getByRole('button', { name: title, exact: true }).click();
+				for(const [label, input] of variants)
+				{
+					const [state, value] = answers.shift();
+					await panel.getByRole('button', { name: label, exact: true }).click();
+					await lab.locator('.yaml-lab[data-state="' + state + '"]').waitFor();
+					assert.equal(await panel.locator('pre').first().textContent(), input);
+					assert.equal(await panel.locator('pre').last().textContent(), value);
+					assert(await lab.evaluate(() => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth));
+				}
+			}
+			assert.equal(answers.length, 0);
+			const moduleUrl = url('/assets/constraints/lean-yaml-pilot/runtime/lean-yaml-pilot.mjs');
+			await checkKeys(input => lab.evaluate(async ({ path, text }) => {
+				const { normalize } = await import(path);
+				return normalize(text);
+			}, { path: moduleUrl, text: input }));
+			assert.equal(new Set(binaries).size, 2);
+			await lab.route('**/lean-yaml-pilot.mjs', route => route.abort());
+			await lab.reload();
+			await panel.locator('.yaml-start').click();
+			await panel.getByText('Unavailable', { exact: true }).waitFor();
+			assert.equal(await panel.locator('pre').last().textContent(), '');
+		} finally
+		{
+			await lab.close();
+		}
+	});
 	await check('Checked inputs', async () => {
 		const lab = await browser.newPage({ viewport: { width: 390, height: 844 } });
 		try
@@ -262,7 +366,7 @@ try
 			await retry.close();
 		}
 	});
-	for(const { slug, canonicalPage, packageAdapter } of demos)
+	for(const { slug, canonicalPage, packageAdapter, library } of demos)
 	{
 		await check(slug, async () => {
 			requests.length = 0;
@@ -285,16 +389,34 @@ try
 				const started = globalThis.document.head.querySelectorAll('link[rel=preload][type="application/wasm"]');
 				return [...pending, ...started].map(link => new URL(link.getAttribute('href'), globalThis.location.href).href);
 			});
-			assert.equal(preloads.length, slug === 'lean-backoff' ? 0 : 2, slug);
+			// Backoff and YAML load their packages in a worker, so the page preloads no Wasm for them.
+			assert.equal(preloads.length, slug === 'lean-backoff' || slug === 'lean-yaml' ? 0 : 2, slug);
 			for(const binary of preloads)
 				assert.equal(requests.filter(path => path === binary).length, 1, slug + ': load once: ' + binary);
 			assert(!requests.some(path => path.endsWith('.lean')), slug + ': sources stay offscreen until requested');
 			await page.locator('#use-it').scrollIntoViewIfNeeded();
 			await page.locator('#use-it .usage-receipt').waitFor();
 			assert.match(await page.locator('#use-it [aria-label="Generated function declarations"]').innerText(), /\w+\(/);
-			if(!packageAdapter || slug === 'lean-dijkstra') await checkLab(page, slug);
-			await page.locator('#audit-status').scrollIntoViewIfNeeded();
-			await page.locator('#audit-status.verified').waitFor({ timeout: 15000 });
+			if(!packageAdapter || slug === 'lean-dijkstra' || slug === 'lean-topological-sort') await checkLab(page, slug);
+			if(library)
+			{
+				const record = new URL('../demos/' + slug + '/runtime/package-info.json', import.meta.url);
+				const { name } = JSON.parse(await readFile(record, 'utf8'));
+				assert.equal(await page.locator('#use-it [data-package-name]').innerText(), name, slug);
+				// A library's theorem is quoted from upstream at the pinned commit. The page has no audit to wait for.
+				const proof = page.locator('.library-proof');
+				await proof.scrollIntoViewIfNeeded();
+				const theorem = await proof.locator('.proof-theorems code').innerText();
+				assert(await proof.locator('.proof-code').first().innerText().then(source => source.includes(theorem)), slug);
+				assert((await proof.locator('.source-toolbar a').first().getAttribute('href'))
+					.startsWith(library.repository + '/blob/' + library.commit + '/'), slug);
+				assert.equal(await page.locator('#audit-status, .browser-benchmark').count(), 0, slug);
+			}
+			else
+			{
+				await page.locator('#audit-status').scrollIntoViewIfNeeded();
+				await page.locator('#audit-status.verified').waitFor({ timeout: 15000 });
+			}
 			assert(requests.some(path => path.includes(slug + '.wasm')), slug);
 			console.log('Verified workbench and proof:', slug);
 		});

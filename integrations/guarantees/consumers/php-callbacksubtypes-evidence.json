@@ -1,0 +1,252 @@
+[
+  {
+    "package": "example/callbacksubtypes",
+    "version": "1.0.0",
+    "archive": {
+      "bytes": 51422543,
+      "path": "archives/example-callbacksubtypes-1.0.0-linux-x86_64.zip",
+      "sha256": "ce176c1e80539d7f145b30fed7166dbe09345b039a8306a057a402ca39eeed16"
+    },
+    "route": "ordinary",
+    "receiptSha256": "e7357e3de7956e02f482c73f76739d8614f5fa2ee51c22699fbefa1e58997780",
+    "apiSha256": "2dbfdaa2aa9c87c3c7c974a33902601608640f48cf9897765cab36ef8e4bab51",
+    "profiles": [
+      {
+        "bindingIrSha256": "d406bf477652c489de46a62d31c09882e2cbe550c30d0f756be9230f87081ce6",
+        "id": "native-library-v1",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0"
+      }
+    ],
+    "calls": [
+      {
+        "strict": 0,
+        "clientSha256": "5e1e3017988793d2ad4daa376ccd27748040dd8b525ebb1d81d3052461ef1225",
+        "php": "8.2.36",
+        "parameter": "callback",
+        "issues": [
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.callback.recovery",
+            "argument": 0,
+            "path": [
+              "recovery"
+            ],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.callback.result",
+            "argument": 0,
+            "path": [
+              "result"
+            ],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.closure.argument",
+            "argument": 1,
+            "path": [],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.closure.argument",
+            "argument": 0,
+            "path": [
+              1,
+              "value"
+            ],
+            "parameters": []
+          }
+        ],
+        "calls": 1,
+        "compatibility": {
+          "clientSha256": "4a01ad71d981726fd85bf843fa5014d878ce5ef69a7929eab444b49abfb5c005",
+          "checks": 14
+        }
+      },
+      {
+        "strict": 1,
+        "clientSha256": "75e285763b2e3230e8973c32e0c9c328fb3487ffb057be6c4f74cbeab5976426",
+        "php": "8.2.36",
+        "parameter": "callback",
+        "issues": [
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.callback.recovery",
+            "argument": 0,
+            "path": [
+              "recovery"
+            ],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.callback.result",
+            "argument": 0,
+            "path": [
+              "result"
+            ],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.closure.argument",
+            "argument": 1,
+            "path": [],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.closure.argument",
+            "argument": 0,
+            "path": [
+              1,
+              "value"
+            ],
+            "parameters": []
+          }
+        ],
+        "calls": 1,
+        "compatibility": {
+          "clientSha256": "c10b280d27303df1971670076c3be1f75db494ab800af03e3e0cfe9b1c5f3e95",
+          "checks": 14
+        }
+      }
+    ]
+  },
+  {
+    "package": "example/callbacksubtypes",
+    "version": "1.0.0",
+    "archive": {
+      "bytes": 51427445,
+      "path": "archives/example-callbacksubtypes-1.0.0-linux-x86_64.zip",
+      "sha256": "395935b2dc2dd11f14bff5f8066a8d52405b289d13a21c7192a40bb7dc4010f6"
+    },
+    "route": "reviewed",
+    "receiptSha256": "a06eb6446ccf9299c33af8dad862fc7c50c7b4ba9fedd46177d1b4f3fbbd695a",
+    "apiSha256": "ecc7e874ff5e02258eecbace7dd9d23d15bb0bc1aa262ddb50fc9bf70ca2c47d",
+    "profiles": [
+      {
+        "bindingIrSha256": "294f97ea3c98200005fbfeb2d19aedaeffeb80fed3d5166f5ad56e5c31c27b30",
+        "id": "native-library-v1",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0"
+      }
+    ],
+    "calls": [
+      {
+        "strict": 0,
+        "clientSha256": "5e1e3017988793d2ad4daa376ccd27748040dd8b525ebb1d81d3052461ef1225",
+        "php": "8.2.36",
+        "parameter": "handler",
+        "issues": [
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.callback.recovery",
+            "argument": 0,
+            "path": [
+              "recovery"
+            ],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.callback.result",
+            "argument": 0,
+            "path": [
+              "result"
+            ],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.closure.argument",
+            "argument": 1,
+            "path": [],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.closure.argument",
+            "argument": 0,
+            "path": [
+              1,
+              "value"
+            ],
+            "parameters": []
+          }
+        ],
+        "calls": 1,
+        "compatibility": {
+          "clientSha256": "4a01ad71d981726fd85bf843fa5014d878ce5ef69a7929eab444b49abfb5c005",
+          "checks": 14
+        }
+      },
+      {
+        "strict": 1,
+        "clientSha256": "75e285763b2e3230e8973c32e0c9c328fb3487ffb057be6c4f74cbeab5976426",
+        "php": "8.2.36",
+        "parameter": "handler",
+        "issues": [
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.callback.recovery",
+            "argument": 0,
+            "path": [
+              "recovery"
+            ],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.callback.result",
+            "argument": 0,
+            "path": [
+              "result"
+            ],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.closure.argument",
+            "argument": 1,
+            "path": [],
+            "parameters": []
+          },
+          {
+            "status": 1,
+            "kind": "validation",
+            "code": "validation.closure.argument",
+            "argument": 0,
+            "path": [
+              1,
+              "value"
+            ],
+            "parameters": []
+          }
+        ],
+        "calls": 1,
+        "compatibility": {
+          "clientSha256": "c10b280d27303df1971670076c3be1f75db494ab800af03e3e0cfe9b1c5f3e95",
+          "checks": 14
+        }
+      }
+    ]
+  }
+]

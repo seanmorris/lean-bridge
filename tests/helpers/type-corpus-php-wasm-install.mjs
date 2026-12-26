@@ -16,6 +16,7 @@ import { createDeterministicTarGz } from "../../src/release/deterministic-archiv
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { composerProbe } from "./type-corpus-php.mjs";
 import { corpusPhpRequestJson, corpusPhpSource, corpusPhpWasmSettings } from "./type-corpus-php-source.mjs";
+import { currentPhpConsumer } from "./current-php-consumer.mjs";
 import { browserPhpWasmCorpus } from "./type-corpus-php-wasm-browser.mjs";
 import { brickMathRepository } from "./brick-math.mjs";
 
@@ -200,7 +201,8 @@ const composerInstall = async ({ project, handoff, pkg, environment, clean }) =>
  */
 export const installedPhpWasmCorpus = async options => {
 	const { t, library, consumer, handoff, receipt, packageSet, environment, clean, sourcePath = "ordinary-source", fixture } = options;
-	const source = mode => fixture ? fixture.source(mode, sourcePath) : corpusPhpSource(mode, "php-wasm", sourcePath);
+	const source = mode => fixture ? currentPhpConsumer(fixture.source(mode, sourcePath), library.id)
+		: corpusPhpSource(mode, "php-wasm", sourcePath, "named");
 	const request = arrangement => fixture ? fixture.request(arrangement, sourcePath) : corpusPhpRequestJson(library, "php-wasm", arrangement);
 	const project = join(consumer, "project"), deployment = join(consumer, "relocated");
 	const bin = join(project, "bin"), cache = join(project, "npm-cache");
@@ -286,6 +288,7 @@ export const installedPhpWasmCorpus = async options => {
 		, offlineInstall: true, emptyCaches: true, lockedInstall: true
 		, relocated: true, publicApiOnly: true, repeatExecution: true
 		, unchangedDeployment: true, compilerFreeExecution: true
+		, ...fixture ? {} : { signature: "named" }
 		, consumerSources: Object.fromEntries(["weak", "strict"].map(mode => [mode, sha256(source(mode))]))
 		, requests: Object.fromEntries(["embedded", "composer"].map(arrangement => [arrangement, sha256(request(arrangement))]))
 		, deployment: await phpWasmInventory(deployment), executions: [] };

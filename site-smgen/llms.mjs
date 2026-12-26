@@ -1,7 +1,7 @@
 /** @file Assemble the public guides as Markdown without transforming examples. */
 import { createProcessor } from '@mdx-js/mdx';
 import remarkGfm from 'remark-gfm';
-import { rewriteDocumentationLink } from '../scripts/generate-site-content.mjs';
+import { documentationImage, rewriteDocumentationLink } from '../scripts/generate-site-content.mjs';
 
 const markdown = createProcessor({ format: 'md', remarkPlugins: [remarkGfm] });
 
@@ -25,6 +25,14 @@ export function fullGuide(source, guide, options)
 	 */
 	function visit(node)
 	{
+		if(node.type === 'image')
+		{
+			const { start, end } = node.position;
+			const { src } = documentationImage(node.url, guide);
+			parts.push(source.slice(cursor, start.offset), '![' + node.alt + '](' + new URL(src, url).href + ')');
+			cursor = end.offset;
+			return;
+		}
 		if(node.type === 'link' || node.type === 'definition')
 		{
 			if(/^(?:https?:|mailto:)/i.test(node.url)) return;

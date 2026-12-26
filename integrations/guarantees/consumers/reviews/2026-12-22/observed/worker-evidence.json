@@ -1,0 +1,408 @@
+{
+  "runtimeSha256": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a",
+  "checksSha256": "3cf192fa39fc80677f35af3d8cd5c720d7b00508968c7b7405226b9e62506468",
+  "runs": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "clients": [
+        {
+          "route": "ordinary",
+          "coordinate": "intervals",
+          "componentSha256": "86ef7a84e40c1aab8cef21831c597669e4e948fdf850ee37d4f8e0f87aae6ccc",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "07d2f4a329364a70cd9caef2591857e89625b57a70b24f3e0e68b587430a1432",
+            "reportSha256": "63b82fa707c4d858f8c38daa7c93592ba8cf35f211f77b251b81ce6a15cd1549"
+          },
+          "rejection": "interval.reversed",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "8bf4cebdab4cfa7c59b42c9dae93a147f9b04e1dddde20e2deea85e8cda28463",
+          "workerModules": 2
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "88cca364def190490a8110d8213746c85009f5686878105f5d8e9477858e69dc",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "f2da04f4160bb435e2ebe935adff129924ce93ac8d45d12b039d3355bbbf2d17",
+            "reportSha256": "7fb659654c417fd4f8c4f080e0e08ddc91fb445feea088c6f54529b7d4862e3a"
+          },
+          "rejection": "validation.callback.recovery",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "cc1fa683bea7703f7ea5d9c5f16f5f8d88499608ebc9918989006db8e65544b5",
+          "workerModules": 2
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "1f49c1dcf025609fce465b108fc97c0fa3e4fcb1fb189d56f1b3055cc18f59dd",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "c5c5b9a9f4ecf565987863216b42ff46536f7523d1633e487edc77e5132c66be",
+            "reportSha256": "fd1c57554710d6e0bd343ed1a54e953adb0f161128b5dfbce373eee23a4e8441"
+          },
+          "rejection": 1,
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "35307866e9d0e23bcee8ac1d7835d9ba8e32a419e2178db19c4c5b06c476faee",
+          "workerModules": 2
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "fe5ae6d7e1314d0ddb51e337e856ee7f5f11d437faf41a056e6775aa4be9f64d",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "144cf10aec96cd7a7fe89f8afbf6af7d9cce0b37adad314ddf5930c29719509b",
+            "reportSha256": "9c3a0751a6ae2ace09a16382968348609d00f7a3d896e61749b388b3bbfb6017"
+          },
+          "rejection": "TypeError",
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "f2bbb161e57bc2aaa46058fd3e7a9ba6a4c07393e676e9dcedc40a588489226d",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "intervals",
+          "componentSha256": "68867f0dd416332418efde32f171d1d541f5f6f5dd36a253e57532e470a7cd89",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "9b8e14ac4c52e38efb0c6ccce978e7561e03ceade03a0aafce3e37a3c5f6619e",
+            "reportSha256": "3a6e0e31f473410cf3a90999d8c9cb2fb70e2d7de3fbfc94433bfbb42fa1266a"
+          },
+          "rejection": "interval.reversed",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "8bf4cebdab4cfa7c59b42c9dae93a147f9b04e1dddde20e2deea85e8cda28463",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "6ab03d01118b40b08f78ebc3b3c6293611a61012a5ab88c25ba4174919a000a6",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "4d46468a514e648919c89bbb8707c834284520aab14a63d123528715384cc774",
+            "reportSha256": "5daf45c11d7a42a17077f55e6a54dc248dcd42a5f65fbc9409cb243788a179f3"
+          },
+          "rejection": "validation.callback.recovery",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "cc1fa683bea7703f7ea5d9c5f16f5f8d88499608ebc9918989006db8e65544b5",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "72c155d573fc5daaaa39999c26fd4edd81e0a5f0814b925db2d65967a3ad2607",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "4e57d60265ce97e49d8f432be4b471c9946c24ce6b985e6797fa098f7d6ff0fa",
+            "reportSha256": "9cdac59afd0658b7604f46b6f4a8cff3ef1d490f25d371f9448336ce4f77750f"
+          },
+          "rejection": 1,
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "35307866e9d0e23bcee8ac1d7835d9ba8e32a419e2178db19c4c5b06c476faee",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "1e140a8e1733ff4bb5f322ca2a0e954b04b14ae70a0606a6ba4e6fe17cc7f066",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "e8bce81469da4f8716a04fb6ae91a56ce53b7ac6f426f60c91ca81f5daf544a0",
+            "reportSha256": "aaf7147d3a208a02f0a807cfd1f88e0887b810f94cf6f96d10929c53c7a62706"
+          },
+          "rejection": "TypeError",
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "f2bbb161e57bc2aaa46058fd3e7a9ba6a4c07393e676e9dcedc40a588489226d",
+          "workerModules": 2
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "clients": [
+        {
+          "route": "ordinary",
+          "coordinate": "intervals",
+          "componentSha256": "86ef7a84e40c1aab8cef21831c597669e4e948fdf850ee37d4f8e0f87aae6ccc",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "07d2f4a329364a70cd9caef2591857e89625b57a70b24f3e0e68b587430a1432",
+            "reportSha256": "63b82fa707c4d858f8c38daa7c93592ba8cf35f211f77b251b81ce6a15cd1549"
+          },
+          "rejection": "interval.reversed",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "8bf4cebdab4cfa7c59b42c9dae93a147f9b04e1dddde20e2deea85e8cda28463",
+          "workerModules": 2
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "88cca364def190490a8110d8213746c85009f5686878105f5d8e9477858e69dc",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "f2da04f4160bb435e2ebe935adff129924ce93ac8d45d12b039d3355bbbf2d17",
+            "reportSha256": "7fb659654c417fd4f8c4f080e0e08ddc91fb445feea088c6f54529b7d4862e3a"
+          },
+          "rejection": "validation.callback.recovery",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "cc1fa683bea7703f7ea5d9c5f16f5f8d88499608ebc9918989006db8e65544b5",
+          "workerModules": 2
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "1f49c1dcf025609fce465b108fc97c0fa3e4fcb1fb189d56f1b3055cc18f59dd",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "c5c5b9a9f4ecf565987863216b42ff46536f7523d1633e487edc77e5132c66be",
+            "reportSha256": "fd1c57554710d6e0bd343ed1a54e953adb0f161128b5dfbce373eee23a4e8441"
+          },
+          "rejection": 1,
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "35307866e9d0e23bcee8ac1d7835d9ba8e32a419e2178db19c4c5b06c476faee",
+          "workerModules": 2
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "fe5ae6d7e1314d0ddb51e337e856ee7f5f11d437faf41a056e6775aa4be9f64d",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "144cf10aec96cd7a7fe89f8afbf6af7d9cce0b37adad314ddf5930c29719509b",
+            "reportSha256": "9c3a0751a6ae2ace09a16382968348609d00f7a3d896e61749b388b3bbfb6017"
+          },
+          "rejection": "TypeError",
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "f2bbb161e57bc2aaa46058fd3e7a9ba6a4c07393e676e9dcedc40a588489226d",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "intervals",
+          "componentSha256": "68867f0dd416332418efde32f171d1d541f5f6f5dd36a253e57532e470a7cd89",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "9b8e14ac4c52e38efb0c6ccce978e7561e03ceade03a0aafce3e37a3c5f6619e",
+            "reportSha256": "3a6e0e31f473410cf3a90999d8c9cb2fb70e2d7de3fbfc94433bfbb42fa1266a"
+          },
+          "rejection": "interval.reversed",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "8bf4cebdab4cfa7c59b42c9dae93a147f9b04e1dddde20e2deea85e8cda28463",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "6ab03d01118b40b08f78ebc3b3c6293611a61012a5ab88c25ba4174919a000a6",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "4d46468a514e648919c89bbb8707c834284520aab14a63d123528715384cc774",
+            "reportSha256": "5daf45c11d7a42a17077f55e6a54dc248dcd42a5f65fbc9409cb243788a179f3"
+          },
+          "rejection": "validation.callback.recovery",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "cc1fa683bea7703f7ea5d9c5f16f5f8d88499608ebc9918989006db8e65544b5",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "72c155d573fc5daaaa39999c26fd4edd81e0a5f0814b925db2d65967a3ad2607",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "4e57d60265ce97e49d8f432be4b471c9946c24ce6b985e6797fa098f7d6ff0fa",
+            "reportSha256": "9cdac59afd0658b7604f46b6f4a8cff3ef1d490f25d371f9448336ce4f77750f"
+          },
+          "rejection": 1,
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "35307866e9d0e23bcee8ac1d7835d9ba8e32a419e2178db19c4c5b06c476faee",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "1e140a8e1733ff4bb5f322ca2a0e954b04b14ae70a0606a6ba4e6fe17cc7f066",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "e8bce81469da4f8716a04fb6ae91a56ce53b7ac6f426f60c91ca81f5daf544a0",
+            "reportSha256": "aaf7147d3a208a02f0a807cfd1f88e0887b810f94cf6f96d10929c53c7a62706"
+          },
+          "rejection": "TypeError",
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "f2bbb161e57bc2aaa46058fd3e7a9ba6a4c07393e676e9dcedc40a588489226d",
+          "workerModules": 2
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "clients": [
+        {
+          "route": "ordinary",
+          "coordinate": "intervals",
+          "componentSha256": "86ef7a84e40c1aab8cef21831c597669e4e948fdf850ee37d4f8e0f87aae6ccc",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "07d2f4a329364a70cd9caef2591857e89625b57a70b24f3e0e68b587430a1432",
+            "reportSha256": "63b82fa707c4d858f8c38daa7c93592ba8cf35f211f77b251b81ce6a15cd1549"
+          },
+          "rejection": "interval.reversed",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "8bf4cebdab4cfa7c59b42c9dae93a147f9b04e1dddde20e2deea85e8cda28463",
+          "workerModules": 2
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "88cca364def190490a8110d8213746c85009f5686878105f5d8e9477858e69dc",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "f2da04f4160bb435e2ebe935adff129924ce93ac8d45d12b039d3355bbbf2d17",
+            "reportSha256": "7fb659654c417fd4f8c4f080e0e08ddc91fb445feea088c6f54529b7d4862e3a"
+          },
+          "rejection": "validation.callback.recovery",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "cc1fa683bea7703f7ea5d9c5f16f5f8d88499608ebc9918989006db8e65544b5",
+          "workerModules": 2
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "1f49c1dcf025609fce465b108fc97c0fa3e4fcb1fb189d56f1b3055cc18f59dd",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "c5c5b9a9f4ecf565987863216b42ff46536f7523d1633e487edc77e5132c66be",
+            "reportSha256": "fd1c57554710d6e0bd343ed1a54e953adb0f161128b5dfbce373eee23a4e8441"
+          },
+          "rejection": 1,
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "35307866e9d0e23bcee8ac1d7835d9ba8e32a419e2178db19c4c5b06c476faee",
+          "workerModules": 2
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "fe5ae6d7e1314d0ddb51e337e856ee7f5f11d437faf41a056e6775aa4be9f64d",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "144cf10aec96cd7a7fe89f8afbf6af7d9cce0b37adad314ddf5930c29719509b",
+            "reportSha256": "9c3a0751a6ae2ace09a16382968348609d00f7a3d896e61749b388b3bbfb6017"
+          },
+          "rejection": "TypeError",
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "f2bbb161e57bc2aaa46058fd3e7a9ba6a4c07393e676e9dcedc40a588489226d",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "intervals",
+          "componentSha256": "68867f0dd416332418efde32f171d1d541f5f6f5dd36a253e57532e470a7cd89",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "9b8e14ac4c52e38efb0c6ccce978e7561e03ceade03a0aafce3e37a3c5f6619e",
+            "reportSha256": "3a6e0e31f473410cf3a90999d8c9cb2fb70e2d7de3fbfc94433bfbb42fa1266a"
+          },
+          "rejection": "interval.reversed",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "8bf4cebdab4cfa7c59b42c9dae93a147f9b04e1dddde20e2deea85e8cda28463",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "6ab03d01118b40b08f78ebc3b3c6293611a61012a5ab88c25ba4174919a000a6",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "4d46468a514e648919c89bbb8707c834284520aab14a63d123528715384cc774",
+            "reportSha256": "5daf45c11d7a42a17077f55e6a54dc248dcd42a5f65fbc9409cb243788a179f3"
+          },
+          "rejection": "validation.callback.recovery",
+          "foreignToken": "rejected",
+          "ticket": null,
+          "workers": 2,
+          "workerSha256": "cc1fa683bea7703f7ea5d9c5f16f5f8d88499608ebc9918989006db8e65544b5",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "72c155d573fc5daaaa39999c26fd4edd81e0a5f0814b925db2d65967a3ad2607",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "4e57d60265ce97e49d8f432be4b471c9946c24ce6b985e6797fa098f7d6ff0fa",
+            "reportSha256": "9cdac59afd0658b7604f46b6f4a8cff3ef1d490f25d371f9448336ce4f77750f"
+          },
+          "rejection": 1,
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "35307866e9d0e23bcee8ac1d7835d9ba8e32a419e2178db19c4c5b06c476faee",
+          "workerModules": 2
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "1e140a8e1733ff4bb5f322ca2a0e954b04b14ae70a0606a6ba4e6fe17cc7f066",
+          "gate": {
+            "revision": "335315c18aeaf6d471c7435299faaf54a4456c83",
+            "candidateId": "e8bce81469da4f8716a04fb6ae91a56ce53b7ac6f426f60c91ca81f5daf544a0",
+            "reportSha256": "aaf7147d3a208a02f0a807cfd1f88e0887b810f94cf6f96d10929c53c7a62706"
+          },
+          "rejection": "TypeError",
+          "foreignToken": "rejected",
+          "ticket": "rejected",
+          "workers": 2,
+          "workerSha256": "f2bbb161e57bc2aaa46058fd3e7a9ba6a4c07393e676e9dcedc40a588489226d",
+          "workerModules": 2
+        }
+      ]
+    }
+  ]
+}

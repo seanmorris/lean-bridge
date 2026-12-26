@@ -204,12 +204,19 @@ export const ownedPythonAnchoredCall = (model, all, c) => {
 	const copy = all.find(item => (item.copy || item.retain) && item.id === result.id);
 	const copied = result.representation === "copied";
 	const copyName = copy ? `_${copy.copy ? "copy" : "retain"}${result.index}` : "None";
+	const checkArgs = ["state.require()"
+		, ...parameters.flatMap((node, i) => [
+			host[i] || !node.leaf ? `_c.byref(input${i})` : `input${i}`
+			, ...moving.includes(i) ? [`owner${i}.slot.value`] : []
+			, ...anchored === i ? [`owner${i}.owner(state)`] : []
+		])
+	];
 	const arguments_ = ["session"
 		, ...parameters.flatMap((node, i) => [host[i] || !node.leaf ? `_c.byref(input${i})` : `input${i}`
 			, ...moving.includes(i) ? [`moves.slot(${moving.indexOf(i)})`] : []
 			, ...anchored === i ? ["anchor"] : []])
 		, "_c.byref(raw)", "_c.byref(owner.value)"];
-	return [`def ${name}(${[...parameters.map((_, i) => `arg${i}`), ...helper ? ["*, _whole=False"] : []].join(", ")}):`
+	return [`def ${name}(${[...parameters.map((_, i) => `arg${i}`), ...helper ? ["*, _whole=False"] : model.inputCheck ? ["*, _check_only=False"] : []].join(", ")}):`
 		, "    if _runtime is None: raise RuntimeError('Build the native adapter before calling this API')"
 		, "    state = _runtime.current_state()"
 		, "    checked = _OwnedScope(state, True)"
@@ -225,6 +232,9 @@ export const ownedPythonAnchoredCall = (model, all, c) => {
 		, ...moving.length ? [`        moves = _OwnedInputTransfers(state, ${moving.length}, scope)`
 			, ...moving.map((parameter, group) => `        moves.add(owner${parameter}, ${group})`)] : []
 		, ...parameters.map((node, i) => `        input${i} = ${input(node, i, false)}`)
+		, ...model.inputCheck ? ["        if _check_only:"
+			, `            frame.finish(${native}_check(${checkArgs.join(", ")}))`
+			, "            return"] : []
 		, `        raw = scope.value(${result.raw})`
 		, "        with _R._OwnedNativeOwner(state) as owner:"
 		, "            session = state.require()"
@@ -269,7 +279,8 @@ export const ownedPythonValueCopies = (values, models) => {
 		, "}"
 		, "_value_parameters = {"
 		, ...values.functions.flatMap(fn => fn.parameters.flatMap((id, i) => nodes.get(id).representation === "copied" ? []
-			: [`    (_V.${fn.publicName}, "arg${i}"): ${copy(nodes.get(id))},`]))
+			: [...new Set([`arg${i}`, fn.keywords?.[i]])].filter(Boolean)
+				.map(label => `    (_V.${fn.publicName}, "${label}"): ${copy(nodes.get(id))},`)))
 		, "}"
 		, "", "def _copy_value(value, *, result_of=None, parameter_of=None):"
 		, "    if result_of is not None and parameter_of is not None:"

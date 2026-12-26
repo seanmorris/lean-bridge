@@ -22,6 +22,24 @@ import { nativeFixtureEnvironment, runCopied } from "./helpers/copied-fixture-in
 import { assertPythonGraphSourceUpdate } from "./helpers/native-python-graph-regression.mjs";
 import { assertCargoGraphRegressions } from "./helpers/native-cargo-graph-regression.mjs";
 
+test("recursive Rust signatures use public names without changing private graph conversions", () => {
+	const ir = nativeRecursiveReviewedIr(), legacy = generateCopiedRustGraphPackage(ir);
+	const join = ir.declarations.find(d => d.name === "joinTrees");
+	join.source.extensions["lean-lang.org/parameter-names"] = ["type", "type_"];
+	join.source.extensions["lean-lang.org/source-position"] = {path: "Recursive.lean", startLine: 65};
+	join.documentation = { summary: "Join two trees.", details: "Keeps both inputs." };
+	const files = generateCopiedRustGraphPackage(ir), source = files["src/lib.rs"];
+	assert.match(source, /pub fn join_trees\(type_: &Tree, type__2: &Tree\)/u);
+	assert.ok(source.includes("/// Join two trees.\n/// Keeps both inputs."));
+	assert.equal(source.match(/Lean: Recursive\.joinTrees/gu)?.length, 1);
+	assert.ok(source.includes("Lean: Recursive.joinTrees (Recursive.lean:65)."));
+	assert.ok(source.includes("/// This call borrows type\\_."));
+	assert.ok(source.includes("Lean: Recursive.empty."));
+	assert.equal(files["src/__runtime.rs"], legacy["src/__runtime.rs"]);
+	join.source.extensions["lean-lang.org/parameter-names"] = [null, "arg0"];
+	assert.match(generateCopiedRustGraphPackage(ir)["src/lib.rs"], /join_trees\(arg0_2: &Tree, arg0: &Tree\)/u);
+});
+
 test("recursive Cargo APIs borrow containers, preserve aliases and hide native loading", () => {
 	const ir = nativeRecursiveReviewedIr(), before = structuredClone(ir);
 	const files = generateCopiedRustGraphPackage(ir), model = compileCopiedRustGraphPackageModel(ir);

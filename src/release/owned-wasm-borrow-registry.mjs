@@ -321,6 +321,7 @@ export const createOwnedWasmBorrowRegistry = (layout, native, options = {}) => {
 	return Object.freeze({
 		assertOpen, pin: () => pin(), borrowPin: () => pin(false), poison
 		, isHandle: value => identityHandles.has(value)
+		, isRoot: value => roots.has(value)
 		, output: (owner, options) => transaction(owner, false, options)
 		, borrow: owner => transaction(owner, true)
 		, close: () => {

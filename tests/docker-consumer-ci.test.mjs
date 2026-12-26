@@ -6,11 +6,12 @@
 
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { access, chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { access, chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
+import "./helpers/ci-provisioning-tests.mjs";
 import { consumerMatrixSortedNixJobs as expectedNixJobs }
 	from "./helpers/consumer-matrix-live-topology.mjs";
 
@@ -33,6 +34,15 @@ fi
 if [[ "$LEAN_BRIDGE_RETRY_MODE" == "permanent" ]]; then
   echo 'ordinary consumer failure' >&2
   exit 7
+fi
+if [[ "$LEAN_BRIDGE_RETRY_MODE" == "persistent" ]]; then
+  echo 'build> error: /build/lean/src/Init/Data/List/MinMaxIdx.lean:308:8: \`simp\` made no progress' >&2
+  exit 9
+fi
+if [[ "$LEAN_BRIDGE_RETRY_MODE" == "unrelated" ]]; then
+  echo 'Built Init/Data/List/MinMaxIdx.lean'
+  echo 'error: Other.lean:297:12: \`simp\` made no progress' >&2
+  exit 3
 fi
 echo 'consumer passed'
 `;
@@ -112,7 +122,7 @@ test("Docker consumer CI does not retry an unrelated failure", async () => {
 	assert.doesNotMatch(result.stderr, /Retrying/);
 });
 
-test("standalone Nix bootstrap retry accepts only the exact transient diagnostic", async () => {
+test("Lean bootstrap retries only a matching diagnostic and preserves a second failure", async () => {
 	const transient = await runStandaloneRetryFixture("transient");
 	assert.equal(transient.code, 0);
 	assert.equal(transient.attempts, 2);
@@ -121,6 +131,55 @@ test("standalone Nix bootstrap retry accepts only the exact transient diagnostic
 	assert.equal(permanent.code, 7);
 	assert.equal(permanent.attempts, 1);
 	assert.doesNotMatch(permanent.stderr, /Retrying/);
+	const unrelated = await runStandaloneRetryFixture("unrelated");
+	assert.equal(unrelated.code, 3);
+	assert.equal(unrelated.attempts, 1);
+	const persistent = await runStandaloneRetryFixture("persistent");
+	assert.equal(persistent.code, 9);
+	assert.equal(persistent.attempts, 2);
+	assert.equal(persistent.stdout.match(/MinMaxIdx\.lean:308:8/gu)?.length, 2);
+});
+
+test("Wasm runtime builds retry only make Init under GitHub Actions", async t => {
+	const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-init-retry-"));
+	t.after(() => rm(scratch, { recursive: true, force: true }));
+	const env = {
+		...process.env, PATH: scratch + ":" + process.env.PATH
+		, LEAN_WASM_PROJECT_ROOT: process.cwd(), LEAN_WASM_HOST_LEAN_PREFIX: scratch
+		, LEAN_WASM_RUNTIME_CACHE: scratch, LEAN_WASM_LEAN_SOURCE: scratch
+		, LEAN_WASM_EMSDK: scratch, LEAN_WASM_RUNTIME_FACET: "full"
+	};
+	// Prepare the same cached source and runtime identities the script checks
+	// before it can run make. No Lean, CMake, or network access is needed.
+	const config = [
+		"source scripts/lean-runtime-config.sh"
+		, 'echo "$LEAN_WASM_RUNTIME_BUILD_ID" "$LEAN_WASM_LEAN_COMMIT" "$LEAN_WASM_PATCH_SET_SHA" "$LEAN_WASM_RUNTIME_PROFILE" "$LEAN_WASM_LIBUV_COMMIT"'
+	].join("\n");
+	const { stdout } = await execute("bash", ["-c", config], { env });
+	const [id, lean, patches, profile, uv] = stdout.trim().split(" ");
+	const root = join(scratch, id), libuv = join(root, "cmake/libuv/src/libuv");
+	for(const dir of [libuv, join(root, "source"), join(root, "cmake/lib/lean")])
+		await mkdir(dir, { recursive: true });
+	await writeFile(join(scratch, ".lean-wasm-source-commit"), lean);
+	await writeFile(join(root, "source/.lean-wasm-patched"), [lean, patches, profile].join(" "));
+	await writeFile(join(libuv, ".lean-wasm-source-commit"), uv);
+	await writeFile(join(root, "cmake/lib/lean/libleanrt.a"), "fixture");
+	for(const name of ["emcmake", "cmake"]) await symlink("/bin/true", join(scratch, name));
+	await writeFile(join(scratch, "make"), `#!/usr/bin/env bash
+echo "$*" >> "$LEAN_BRIDGE_INIT_TRACE"
+echo 'error: Init/Data/List/MinMaxIdx.lean:297:12: \`simp\` made no progress' >&2
+exit 9
+`, { mode: 0o755 });
+	for(const actions of ["true", "false"])
+	{
+		const trace = join(scratch, "trace-" + actions);
+		await assert.rejects(execute("bash", ["scripts/build-lean-runtime.sh"], {
+			env: { ...env, GITHUB_ACTIONS: actions, LEAN_BRIDGE_INIT_TRACE: trace }
+		}), { code: 9 });
+		const calls = (await readFile(trace, "utf8")).trim().split("\n");
+		assert.match(calls[0], / Init .* LAKE_EXTRA_ARGS=Init:static$/u);
+		assert.deepEqual(calls, actions === "true" ? [calls[0], calls[0]] : [calls[0]]);
+	}
 });
 
 test("every direct universal-core CI build uses the exact transient retry", async () => {
@@ -192,7 +251,9 @@ const workflowJobs = source => {
 
 const metadataSparsePatterns = [
 	"/*", "!/*/", "/.github/", "/acceptance/", "/config/"
-	, "/containers/", "/demos/", "/nix/", "/notices/", "/patches/"
+	, "/containers/", "/demos/"
+	, "/integrations/guarantees/consumers/intervals.binding-ir.json"
+	, "/nix/", "/notices/", "/patches/"
 	, "/poc/", "/schema/", "/scripts/", "/site/", "/src/", "/tests/"
 	, "/docs/", "!/docs/evidence/*", "/docs/evidence/*.json"
 	, "/docs/evidence/*.md", "/docs/evidence/*.xml"
@@ -248,7 +309,9 @@ const assertNixSourceClosures = source => {
 		!["docker-engine", "nix-cache"].includes(item))) {
 		const job = jobs.get(name);
 		assert.ok(job, name);
-		assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);
+		if(["combined-native-projection", "reviewed-fin-wasm-entry"].includes(name))
+			assert.match(job, /^ {4}needs: \[type-surface-authentication, projection-runtime\]$/mu, name);
+		else assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);
 		assert.match(job
 			, /^ {10}sparse-checkout: \$\{\{ env\.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT \}\}$/mu
 			, name);
@@ -272,6 +335,14 @@ test("every downstream Nix job has one bounded metadata-only source closure"
 		const source = await readFile(workflowPath, "utf8");
 		assertNixSourceClosures(source);
 		const jobs = workflowJobs(source);
+		// Each wheel must use the selected interpreter. An isolated engine would
+		// use its own Python for both runs and overwrite the first ABI's evidence.
+		const python = jobs.get("native-consumers")
+			.split("        id: python_host_imports\n")[1].split("\n      - name:")[0];
+		assert.match(python, /^ {10}LEAN_BRIDGE_BUILD_BACKEND: host$/mu);
+		assert.match(python, /^ {10}LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"$/mu);
+		assert.ok(python.includes('for interpreter in "$HOST_PYTHON_311" "$HOST_PYTHON_312"'));
+		assert.ok(python.includes('LEAN_BRIDGE_HOST_PYTHON="$interpreter"'));
 		for(const name of ["browser-consumer", "node-consumers"
 			, "native-consumers"]) {
 			const job = jobs.get(name);

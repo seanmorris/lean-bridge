@@ -4,7 +4,7 @@
   "platform": "linux/amd64",
   "sourceDateEpoch": 1786261809,
   "image": {
-    "localTag": "lean-bridge-builder:1740e1c12b9ec3eb",
+    "localTag": "lean-bridge-builder:54e4b348b8fd33c1",
     "configSha256": "f1fafe58e820cc3eb6af3c09a7f86b3280bfb0ec11b8a90c81092a31f17d5257",
     "publishedReference": null,
     "publicationStatus": "local-reproducible"
@@ -32,14 +32,14 @@
     },
     {
       "path": "entrypoint.sh",
-      "sha256": "dfc6d7102aff9de74ffcc36b9ff05622928ca8ab458f71caf55f9ffe314a3fe1"
+      "sha256": "f9dcf107f59886655dcd78484de055ee0697d9e01015358a1eb2731172a8c5c7"
     },
     {
       "path": "nix.conf",
       "sha256": "b17d03bcbb0824a40e19a3802d105e4931d0c0f51d226767c2ff4708ec741406"
     }
   ],
-  "definitionSha256": "1740e1c12b9ec3ebb03105066af5039cd5d6a5bb36fb7539d175ea34c86d28ce",
+  "definitionSha256": "54e4b348b8fd33c13954841d3cf007498715d6850ea386687d22db5dd8687b18",
   "execution": {
     "user": "root",
     "uid": 0,
@@ -54,6 +54,14 @@
   "flakeOutputs": [
     "universal-release-bundle",
     "release-rehearsal",
-    "component-build-engine"
+    "component-build-engine",
+    "native-build-engine",
+    "native-build-engine-managed",
+    "native-build-engine-jvm",
+    "native-build-engine-rust",
+    "native-build-engine-wit",
+    "native-build-engine-full",
+    "npm-effects-build-engine",
+    "php-wasm-build-engine"
   ]
 }

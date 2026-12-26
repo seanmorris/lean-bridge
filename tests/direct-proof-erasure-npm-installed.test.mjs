@@ -186,8 +186,7 @@ for(const route of routes) test(
 			, "@lean-bridge/runtime": await tree(runtimePackageRoot)
 		};
 		const declarations = await readFile(join(componentRoot, "index.d.ts"), "utf8");
-		const parameter = route === "ordinary" ? "arg0" : "value";
-		assertDirectProofErasureNpmDeclarationSurface(declarations, parameter);
+		assertDirectProofErasureNpmDeclarationSurface(declarations, "value");
 		await saveLakeFile(records, "index.mjs", caller);
 		await saveLakeFile(records, "check.mjs", await readFile(
 			"tests/fixtures/direct-proof-erasure-consumers/javascript.mjs"

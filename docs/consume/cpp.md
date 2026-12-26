@@ -88,6 +88,117 @@ Expected output:
 Box: 42; payload: 42; callback: 44; closure: 42
 ```
 
+## Check an interval before using it
+
+The [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)
+expects two natural numbers in order. If you need the width immediately,
+call `api::width({3, 10})`. If you want to check an entry on a form and
+calculate later, use `try_new`. You get either a private copy of the inputs
+or an issue you can show the user.
+
+```cpp
+#include <intervals.hpp>
+#include <iostream>
+
+namespace api = lean_bridge::intervals;
+using Width = api::checked::width_input;
+
+int main() {
+    api::Interval range{3, 10};
+    auto result = Width::try_new(range);
+    if (auto* issue = std::get_if<api::checked::Issue>(&result)) {
+        if (issue->code == "interval.reversed")
+            std::cerr << "The upper endpoint is below the lower endpoint.\n";
+        return 1;
+    }
+    auto saved = std::get<Width>(std::move(result));
+    range.hi = 20;
+    std::cout << "Saved width: " << saved.call() << '\n';
+    std::cout << "Current width: " << api::width(range) << '\n';
+}
+```
+
+The program prints `Saved width: 7` and `Current width: 17`. Move a checked
+input to give it to another part of your program. You can’t copy it.
+Calling `call()` on the old object after a move throws `std::logic_error`.
+The new owner releases the copy automatically, even when an exception
+leaves the function. The operation still runs its normal input checks.
+
+Try `{10, 3}`. The constructor rejects the pair before calculating a width.
+The issue identifies argument zero, code `interval.reversed`, and field
+`hi`. For `api::checked::widths_input`, a path of `[1, 2, "hi"]` means the
+upper endpoint in the second row, third column. Use `std::get_if<size_t>`
+for an index and `std::get_if<std::string>` for a field.
+
+Only `Kind::rejected` means a Lean predicate failed. A negative natural
+number fails conversion first. If you prefer exceptions, `Width::make(range)`
+throws `api::checked::Failure` with the same `issue` on failure.
+Look above `width` in `intervals.hpp` for the theorems about building an
+interval and the separate theorem about calculating its width.
+
+To inspect a C++ package offline, open the installed `.hpp` file and
+look up the function name. The comments list the selected theorems.
+The package's `binding-ir.json` records their statements and assumptions.
+The `lean-bridge inspect` command currently reads npm packages.
+
+Use a saved input for copied data. A [borrowed value](#borrowed-results)
+still needs its owner, and checking a callback's fallback can't predict
+what your code will return. The adapter checks each reply when it arrives.
+
+## Use fixed-width integers
+
+These examples use Lean’s `UInt32`. You pass ordinary `uint32_t` values.
+Neither package needs Boost.Multiprecision or GMP.
+
+### Reserve seats
+
+A group of ten wants a ride in an eight-seat van. The
+[Capacity package](../../integrations/guarantees/consumers/Capacity.lean)
+takes the smaller of the group size and the available seats.
+
+```cpp
+#include <capacity.hpp>
+#include <iostream>
+
+namespace api = lean_bridge::capacity;
+
+int main() {
+    auto seats = api::reserve(10, api::empty_van());
+    std::cout << "Seats reserved: " << seats << '\n';
+}
+```
+
+This prints `Seats reserved: 8`. In `capacity.hpp`, the comment above
+`reserve` names `Capacity.fits`, which proves the result never exceeds
+the available seats. Both inputs can be any `UInt32`, so there’s no
+separate input check.
+
+### Check a table of groups
+
+The [Parties package](../../integrations/guarantees/consumers/Parties.lean)
+requires at least one person per group. The leader takes one seat. How
+many guests does each group bring?
+
+```cpp
+#include <parties.hpp>
+#include <iostream>
+
+namespace api = lean_bridge::parties;
+
+int main() {
+    std::vector<std::vector<uint32_t>> bookings{{4, 1}, {3, 8}};
+    auto saved = api::checked::rows_input::make(bookings);
+    auto guests = saved.call();
+    std::cout << "Guests in the last group: " << guests[1][1] << '\n';
+}
+```
+
+The last group brings seven guests. Change `8` to `0` and `make` throws
+`api::checked::Failure`. Its issue has the code `validation.rejected` and
+path `[1, 1]`. Use `try_new` instead to handle it without an exception.
+If the table is too large, the issue has kind `budget` and no rejection
+code. Split the table into smaller batches before trying again.
+
 ## Call synchronous IO
 
 A `native-cpp-io-v1` function runs on the process main thread and finishes
@@ -116,6 +227,10 @@ for (auto value : lean_bridge::lbc_dials::sequence(10)) {
     if (value == 2) break;
 }
 ```
+
+The parameter `limit` in `sequence(limit)` is the first number to leave
+out. With a limit of 10, the range would produce 0 through 9. Here the
+loop stops at 2, so it never asks Lean for 3.
 
 The temporary range closes at loop exit. If you keep the range in a
 variable, you can resume it or call `close()`. Its `next()` returns
@@ -146,7 +261,11 @@ assert(same.get() == meter.get() && workshop.read(same) == 41);
 
 An independently built package using the same host contract can use that
 same `shared_ptr`. A returned object preserves its control block as well as
-its address. A member exception that Lean lets escape is rethrown as the
+its address. Here, `meter` and `same` both point to the meter you created.
+You can still use that meter after `workshop.close()`, but you can't call
+`workshop.read()` again.
+
+A member exception that Lean lets escape is rethrown as the
 original C++ exception. If Lean maps it to `EIO String`, catch
 `lean_bridge::sync_v1::DeclaredError<std::string>` instead. A returned
 `Except` remains a value.
@@ -160,6 +279,7 @@ auto answer = read_plus(2);  // 42; reads the captured meter now
 read_plus.close();           // destruction also releases the callable
 ```
 
+Unlike the meter itself, `read_plus` needs the binding to run Lean code.
 Call it on the original process’s main thread. It does not keep its binding
 open. After the binding closes, invoking a saved callable throws
 `lean_bridge::sync_v1::Closed`. If the last owner is destroyed from
@@ -206,9 +326,21 @@ See the [complete C++ client and installed results](../evidence/cpp-host-record-
 
 When the package exports a task on its binding, pass your `shared_ptr` as
 usual. Await the result in a coroutine, or call `.get()` on the main thread.
-In the [two-package example](../../tests/fixtures/static-host-workers/consumer.cpp),
-`auto same = co_await workshop.echo(meter);` returns the same meter and control
-block. A retained callback takes and returns ordinary C++ values. It runs on
+The [two-package example](../../tests/fixtures/static-host-workers/consumer.cpp)
+binds two application classes, `Meter` and `Dial`. The task returns the
+original meter, even if you release your own pointer before waiting:
+
+```cpp
+lean_bridge::workshop::Binding<Meter, Dial> workshop;
+auto meter = std::make_shared<Meter>(12);
+std::weak_ptr<Meter> original = meter;
+auto pending = workshop.echo(meter);
+meter.reset();
+auto same = pending.get();
+assert(same == original.lock() && same->read() == 12);
+```
+
+A retained callback takes and returns ordinary C++ values. It runs on
 the binding thread and may call a peer binding. If Lean propagates a callback's
 `std::exception`, the future rethrows the original exception, not a copy of its
 message. A nonstandard thrown object retires the runtime.
@@ -239,6 +371,13 @@ pulse::Routine<unsigned> count_items() {
 
 int main() { return count_items().get() == 2 ? 0 : 1; }
 ```
+
+The signature `series(fail, paused, label)` explains the two switches.
+With both off, the first item holds the label and the second holds 73.
+The loop counts both items, even though the label comes back in the
+`Err` branch. Set `fail` to `true` to see the difference: the second
+pull throws `StepError` instead of delivering an item. Leave `paused`
+off unless another part of your program calls `release()`.
 
 A task starts at the call. Await its `Future<T>`, or call `.get()` if a blocking
 wait is appropriate. A stream waits for `.next()` before requesting an item;
@@ -306,6 +445,11 @@ inline std::string guide_example() {
     return repeat_call("hello", [](std::string s) { return s + "!"; }).get();
 }
 ```
+
+The first call turns `"hello"` into `"hello!"`. Lean sends that string
+back through the same lambda, so `.get()` returns `"hello!!"`. Check the
+parameter description in the header before reusing this pattern. A
+callback marked for a single call can't run twice.
 
 The future owns the callable, including a move-only capture. For early
 revocation, pass a `RetainedCallback<R(A)>` and call its `.close()`. A call
@@ -504,6 +648,52 @@ Use the archive's CMake target or pkg-config flags to compile it. Callback resul
 
 The [installed structured checks](../evidence/cpp-structured-callables-20260924.md) cover all eight acyclic shapes on both source paths, nested empty and nonempty constructors, allocation failures, and compiler-free deployment. These signatures allow acyclic copied types up to 32 levels deep and share the 16 MiB native conversion budget. Recursive callback values use the graph API below. This structured-callable profile does not place callback identities inside copied values or make calls asynchronous. Values that carry resources use the [resource-containing values](#resource-containing-values) API, and tasks have [their own section](#await-a-task-or-pull-a-stream).
 
+### Find out why a callback failed
+
+The [positive number example](../../tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean)
+asks your C++ function for a number greater than zero. Both the reply
+and the fallback must meet that rule. The fallback lets Lean finish
+cleanup after an error. You never receive it as a successful reply.
+
+```cpp
+#include <callbacksubtypes.hpp>
+#include <iostream>
+
+namespace api = lean_bridge::callbacksubtypes;
+
+int main() {
+    auto handler = api::with_recovery(
+        [](const api::Nat&) { return api::Nat(0); }, api::Nat(1));
+    if (auto issue = api::checked::check_call_host(handler)) {
+        std::cout << issue->code << '\n';
+        return 1;
+    }
+    try {
+        std::cout << api::call_host(handler) << '\n';
+    } catch (const api::Error& error) {
+        if (!error.issue) throw;
+        std::cout << error.issue->code << '\n';
+    }
+}
+```
+
+The check accepts the fallback of one without calling your function.
+The call prints `validation.callback.result` because the function
+returns zero. Change its reply to `api::Nat(2)` and the call prints
+`2`. Change the fallback to zero and the check reports
+`validation.callback.recovery` before the call.
+
+For a function returned by Lean, `validation.closure.argument` tells
+you which input failed. Both the argument number and list positions
+start at zero. For example, pass `{std::nullopt, api::Nat(0)}` to
+the function returned by `api::make_container_closure(1)`. Argument
+zero has the path `[1, "value"]`: the second entry contains zero.
+Each path step holds either a `size_t` index or a `std::string` field.
+
+A closed function or a value that C++ can't convert raises `api::Error`
+without a validation issue. If your callback throws, you get your
+original exception back.
+
 ### Recursive callbacks
 
 Recursive callbacks use the same named variants and owned containers as ordinary
@@ -598,7 +788,10 @@ containers, and `Box<T>` where a recursive field needs indirection. Copying a bo
 duplicates its contents. Variant constructors remain named types; inspect their
 `value` member with `std::get`, `std::holds_alternative`, or `std::visit`.
 
-For the recursive acceptance package:
+The [recursive example package](../../integrations/guarantees/consumers/cpp-graph.mjs)
+includes a chain called `Spine`. A link (`SpineNext`) points to the rest
+of the chain. The last link (`SpineLeaf`) holds a number. This example
+passes a two-link chain to Lean and reads the number from the returned copy:
 
 ```cpp
 #include <recursive.hpp>
@@ -614,8 +807,10 @@ int main() {
 ```
 
 The package loads its shared Lean runtime automatically. Results own independent
-copies, including exact Boost integers. Required empty boxes reject; nested
-options preserve `None` versus `Some(None)`.
+copies, including exact Boost integers. In `recursive.hpp`, the comment
+above `spine` names the Lean input and explains who owns the result.
+Pass `api::SpineNext{}` without a next link and the call throws
+`api::Error`. Nested options preserve `None` versus `Some(None)`.
 
 Calls share limits of 128 levels, 262,144 visited nodes, and 16 MiB native copied
 storage across inputs and result. C++ conversion storage has a separate 16 MiB
@@ -730,6 +925,18 @@ Compile it with the package's CMake target or pkg-config flags. `retain_ticket`
 is this example's transfer-enabled Lean export; the wrapper's `retain()` method
 always creates an independent owner without consuming its input.
 
+Use `checked::check_retain_ticket(input)` to check the ticket without
+giving it up. Pass the ticket by reference, without `std::move`. The check
+returns a status and does not run the operation or any callback. The
+operation checks again when you call it.
+
+Try inserting these lines before `auto output`:
+
+```cpp
+    assert(api::checked::check_retain_ticket(input) == OWNED_AGGREGATES_OK);
+    assert(api::serial(input) == 41);
+```
+
 A host-assembled record or container may contain resources from several leases.
 The call consumes each submitted lease as a whole, including sibling resources
 outside the submitted value. Two transferred arguments cannot share a lease.
@@ -765,6 +972,18 @@ int main() {
     assert(borrowed.is_closed());
     std::cout << api::serial(kept) << '\n';
 }
+```
+
+Checking the borrowed ticket doesn't extend its lifetime. After the
+owner closes, the check reports `OWNED_AGGREGATES_CLOSED`. The independent
+copy in `kept` still prints `42`.
+
+Replace `owner.close();` with these lines to see the change:
+
+```cpp
+    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_OK);
+    owner.close();
+    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_CLOSED);
 ```
 
 Copying `Value<T>` shares its immutable storage and owner. `close()` releases that
@@ -935,6 +1154,8 @@ The table below records general C++ conversion coverage; its unaudited async
 row does not describe the separate `native-cpp-task-v1` package.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-using-it), `api::width` checks the endpoints and calculates the width in one call. Use `Width::try_new` to check the input now and calculate later.
 
 Profiles: C++. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

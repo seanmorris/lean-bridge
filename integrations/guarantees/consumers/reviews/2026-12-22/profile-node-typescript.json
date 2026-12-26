@@ -1,0 +1,231 @@
+{
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e.tgz",
+          "intervals-1.0.0.tgz"
+        ],
+        "id": "npm/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "ec60c0ad4fd68840617372aac23888c7c3efb95ede8f69f6be47edf734af272b",
+        "component": "86ef7a84e40c1aab8cef21831c597669e4e948fdf850ee37d4f8e0f87aae6ccc",
+        "receipt": "461f87a3b399ee2d9b3a46c62d9f418d60a41dcd854a5c822a0eb2ee48beaf70",
+        "receiptKind": "component",
+        "runtime": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a"
+      },
+      "label": "node-typescript/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "ec60c0ad4fd68840617372aac23888c7c3efb95ede8f69f6be47edf734af272b",
+        "label": "node-typescript/ordinary/intervals",
+        "receiptKind": "component",
+        "receiptSha256": "ecea078a9be086ffdaf9b61dc65e25c9ffa330d0732b6fca9d9e8be3e032238c",
+        "runtimeIdentity": "51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e",
+        "sourceTree": "2f526f2038e317e4c9209e297525887ba47d8b3c3ad75f60cd87a98b1c67f4c4",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e.tgz",
+          "callbacksubtypes-1.0.0.tgz"
+        ],
+        "id": "npm/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "85774b52e33c41a497ca236609b32d60153d75a547baef47d16a2f93d2160954",
+        "component": "88cca364def190490a8110d8213746c85009f5686878105f5d8e9477858e69dc",
+        "receipt": "24bef159866bf317b9a4bdd22fc073bd4a4d696a72020196a3a71b51289b3efa",
+        "receiptKind": "component",
+        "runtime": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a"
+      },
+      "label": "node-typescript/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "85774b52e33c41a497ca236609b32d60153d75a547baef47d16a2f93d2160954",
+        "label": "node-typescript/ordinary/callbacksubtypes",
+        "receiptKind": "component",
+        "receiptSha256": "76b1ae282466b902f06e3ecdcbce56658551ed3f1cc55afdd07ca82fea53b538",
+        "runtimeIdentity": "51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e",
+        "sourceTree": "d01f3ec69629d82fab61d07866bba0def6539b178f7805b98aa8e7aeb50137bf",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e.tgz",
+          "@owned-borrow-1.0.1.tgz"
+        ],
+        "id": "npm/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "cefd4395ff1b5a0b0c1dbab654303c05148f4efa601c112df4f97199fde15aaf",
+        "component": "1f49c1dcf025609fce465b108fc97c0fa3e4fcb1fb189d56f1b3055cc18f59dd",
+        "receipt": "edf0f0bc2d0ad0296bdf357b9a3e3a7a6c7d588f9bebd5f13123e68c6b300909",
+        "receiptKind": "set",
+        "runtime": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a"
+      },
+      "label": "node-typescript/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "cefd4395ff1b5a0b0c1dbab654303c05148f4efa601c112df4f97199fde15aaf",
+        "label": "node-typescript/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "edf0f0bc2d0ad0296bdf357b9a3e3a7a6c7d588f9bebd5f13123e68c6b300909",
+        "runtimeIdentity": "51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e",
+        "sourceTree": "8b984bb62baba2b28376bfc5e555d50a00a91a43ec31ace77b8dc504f2ba5890",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e.tgz",
+          "@owned-transfer-1.0.1.tgz"
+        ],
+        "id": "npm/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "460d329666a1eca3ec0587dcab3f623fe4cc298b03fd68d941f06a32353f6b6f",
+        "component": "fe5ae6d7e1314d0ddb51e337e856ee7f5f11d437faf41a056e6775aa4be9f64d",
+        "receipt": "feda5d103d869179b1e4479557169634ae825d7fc38e783469fdf0a08718d912",
+        "receiptKind": "set",
+        "runtime": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a"
+      },
+      "label": "node-typescript/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "460d329666a1eca3ec0587dcab3f623fe4cc298b03fd68d941f06a32353f6b6f",
+        "label": "node-typescript/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "feda5d103d869179b1e4479557169634ae825d7fc38e783469fdf0a08718d912",
+        "runtimeIdentity": "51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e",
+        "sourceTree": "f35c9705f307717bfc762a650f7e980179052ffedcf6f1cdee1fc7fdfce44106",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e.tgz",
+          "intervals-1.0.0.tgz"
+        ],
+        "id": "npm/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "74f04d2c26353d11f1155fb8352dab3854c518b47af3baf6bdf440de3b11ca00",
+        "component": "68867f0dd416332418efde32f171d1d541f5f6f5dd36a253e57532e470a7cd89",
+        "receipt": "54f3a9a90659fa79c19df9eea4614b3a90b89dffa32558fe2325c637b5a921d9",
+        "receiptKind": "component",
+        "runtime": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a"
+      },
+      "label": "node-typescript/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "74f04d2c26353d11f1155fb8352dab3854c518b47af3baf6bdf440de3b11ca00",
+        "label": "node-typescript/reviewed/intervals",
+        "receiptKind": "component",
+        "receiptSha256": "667f2f5f3cdf497fb370bdca5af2e5878e7f062f35a5f9ddae29bc2fd44869bd",
+        "runtimeIdentity": "51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e",
+        "sourceTree": "16566100a7e3a7747691c55c8dc3f2e43ef2d0e18172609fe9827606255ba4c4",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e.tgz",
+          "callbacksubtypes-1.0.0.tgz"
+        ],
+        "id": "npm/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "409869c24f32ac8d13c75d54095940031a89b64b4648198b64e3eaeac603fca1",
+        "component": "6ab03d01118b40b08f78ebc3b3c6293611a61012a5ab88c25ba4174919a000a6",
+        "receipt": "86a6eb865c968e31e03859e0a2db08ffbf8ebf8f133e57bb83a0c7cdab699b4a",
+        "receiptKind": "component",
+        "runtime": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a"
+      },
+      "label": "node-typescript/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "409869c24f32ac8d13c75d54095940031a89b64b4648198b64e3eaeac603fca1",
+        "label": "node-typescript/reviewed/callbacksubtypes",
+        "receiptKind": "component",
+        "receiptSha256": "49e5537653dc9e61d8bff477eeef12bc7bcc061459b25168493c7be5cf374e07",
+        "runtimeIdentity": "51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e",
+        "sourceTree": "f8a50f827b288b7027083f8f522299d7bce2d9b6c2345ce2ce30904980b6a439",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e.tgz",
+          "@owned-borrow-1.0.1.tgz"
+        ],
+        "id": "npm/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "6facca041146941715ac54bafb9226b1241034a3502c667d17c5789a83986690",
+        "component": "72c155d573fc5daaaa39999c26fd4edd81e0a5f0814b925db2d65967a3ad2607",
+        "receipt": "ec0f83fc7505301614301fb4b809ba4e0bf7b4d3f531844a18ea83798cf0eda1",
+        "receiptKind": "set",
+        "runtime": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a"
+      },
+      "label": "node-typescript/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "6facca041146941715ac54bafb9226b1241034a3502c667d17c5789a83986690",
+        "label": "node-typescript/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "ec0f83fc7505301614301fb4b809ba4e0bf7b4d3f531844a18ea83798cf0eda1",
+        "runtimeIdentity": "51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e",
+        "sourceTree": "65806ba9c1a28740ce77242b324dd6cd8683c366111665ca65989c38ca4db653",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e.tgz",
+          "@owned-transfer-1.0.1.tgz"
+        ],
+        "id": "npm/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "3834a3fbd650e7724a4df31a540eb553e754e48f78a9c2c5d3891910ff1de761",
+        "component": "1e140a8e1733ff4bb5f322ca2a0e954b04b14ae70a0606a6ba4e6fe17cc7f066",
+        "receipt": "2fd502e691b14509cfce4cc24bd78750ef831efcbc97940c8cc2304569112c36",
+        "receiptKind": "set",
+        "runtime": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a"
+      },
+      "label": "node-typescript/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "3834a3fbd650e7724a4df31a540eb553e754e48f78a9c2c5d3891910ff1de761",
+        "label": "node-typescript/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "2fd502e691b14509cfce4cc24bd78750ef831efcbc97940c8cc2304569112c36",
+        "runtimeIdentity": "51b54b3efe2ae31a0234196bb2b12f8bf20f51b92670dfcaa5a073185e0b957e",
+        "sourceTree": "34851e6e60f66beecac9c5c1d918f6c3c8592af42e297b4a8694784c284d2343",
+        "target": "npm"
+      }
+    }
+  ],
+  "profile": "node-typescript",
+  "schemaVersion": 1,
+  "scope": "supplied-reports"
+}

@@ -81,6 +81,32 @@ const fixture = (options = {}) => {
 		, counts: () => ({ poisoned, closed, calls, frees, mallocs }) };
 };
 
+test("checking an owned call releases scratch storage without adopting a result or consuming inputs", () => {
+	const f = fixture(), other = fixture(), dispatch = f.bindings.dispatch;
+	const index = layout.native.functions.findIndex(fn => fn.name === "serial");
+	const check = value => f.runtime.check(layout.native.functions[index].id, [value]);
+	const original = f.call("newTicket", 42n, "original");
+	const foreign = other.call("newTicket", 42n, "foreign");
+	let validations = 0;
+	f.bindings.dispatch = (operation, args, out, owner) => {
+		assert.equal(operation, index + 0x80000000);
+		assert.ok(f.owners.has(owner));
+		return ++validations === 1 ? 3 : 0;
+	};
+	assert.throws(() => check(foreign), TypeError);
+	assert.throws(() => check(original), error => error.status === 3);
+	assert.equal(check(original), undefined);
+	assert.equal(f.allocations.size, 0);
+	assert.equal(f.owners.size, 1);
+	f.bindings.dispatch = dispatch;
+	assert.equal(f.call("serial", original), 42n);
+	original.dispose();
+	assert.throws(() => check(original));
+	assert.equal(validations, 2);
+	assert.equal(f.owners.size, 0);
+	foreign.dispose(); other.runtime.close(); f.runtime.close();
+});
+
 test("typed calls free input arenas, release copied results and publish only opaque identities", () => {
 	const f = fixture(), first = f.call("newTicket", 42n, "first");
 	assert.equal(f.allocations.size, 0); assert.equal(f.owners.size, 1);

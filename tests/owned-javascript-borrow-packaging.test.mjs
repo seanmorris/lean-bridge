@@ -73,14 +73,16 @@ test("installed borrowed-result archives execute in Node, TypeScript and all bro
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const runtimeRoot = resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy");
 	const inputs = await buildJavaScriptWasmCompilerInputs({ outputRoot: join(root, "inputs")
-		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3-browser") });
+		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser") });
 	const candidate = await buildCliNpmPackage({ outputRoot: join(root, "candidate"), javascriptWasmInputsRoot: inputs.directory, runtimeRoot });
 	assert.equal(candidate.report.javascriptWasmInputsIncluded, true);
 	const author = join(root, "author");
 	await saveLakeFile(author, "package.json", '{"name":"isolated-borrow-author","private":true,"version":"1.0.0"}\n');
 	await saveLakeFile(author, "cli.tgz", await readFile(candidate.archive));
 	await rm(candidate.output, { recursive: true }); await rm(inputs.output, { recursive: true });
-	const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: "auto"
+	// These installed-CLI builds use this host's emsdk, so they ask for a host build.
+	// An explicit outer choice, such as a CI job's, still wins.
+	const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host"
 		, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk") };
 	for(const key of ["LEAN_BRIDGE_RUNTIME_ROOT", "LEAN_BRIDGE_JS_INPUTS", "LEAN_BRIDGE_JS_TARGET_RUNTIME", "NODE_PATH", "NODE_OPTIONS"]) delete environment[key];
@@ -148,13 +150,66 @@ test("installed borrowed-result archives execute in Node, TypeScript and all bro
 		assert.ok(Object.keys(inventory).length > 50);
 		await saveLakeFile(consumer, "probe.mjs", probe);
 		await saveLakeFile(consumer, "call.mjs", `import api from ${JSON.stringify(component.name)};\nimport { runBorrows } from "./probe.mjs";\nconsole.log(JSON.stringify(runBorrows(api)));\nif(!api.close() || api.close()) throw new Error("Component close failed");\n`);
+		await saveLakeFile(consumer, "checked.mjs", `import assert from 'node:assert/strict';
+import api from ${JSON.stringify(component.name)};
+import * as checked from ${JSON.stringify(component.name + "/checked")};
+const root = api.newTicket(42n, "input");
+const borrowed = checked.retainTicket(checked.retainTicket.create(root));
+const view = borrowed.get();
+const saved = borrowed.retain();
+const read = checked.serial.create(view);
+assert.equal(checked.serial(read), 42n);
+assert.equal(checked.retainTicket.tryCreate(view).ok, false);
+assert.equal(checked.mixedTicket.tryCreate(root, root).ok, false);
+const move = checked.transferTicket.create(root);
+assert.equal(api.serial(root), 42n);
+const result = checked.transferTicket(move);
+assert.equal(root.disposed, true);
+assert.throws(() => checked.transferTicket(move));
+assert.throws(() => checked.serial(read));
+assert.equal(checked.serial.tryCreate(view).ok, false);
+assert.equal(api.serial(result), 42n);
+assert.equal(api.serial(saved), 42n);
+const pending = checked.serial.create(saved);
+saved.dispose();
+assert.throws(() => checked.serial(pending));
+result.dispose();
+const inputRoot = api.newTicket(7n, "borrowed");
+const record = api.copyValue({
+  primary: inputRoot.get(), spare: { tag: "none" }, peers: [], history: [],
+  payload: { count: 0n, bytes: new Uint8Array() }
+}, { resultOf: "echoRecord" });
+let calls = 0, escaped;
+const token = checked.callbackRecord.create(record, value => {
+  calls++;
+  escaped = value.primary;
+  assert.equal(api.serial(escaped), 7n);
+  return value;
+});
+assert.equal(calls, 0);
+const observed = checked.callbackRecord(token);
+assert.equal(calls, 1);
+assert.throws(() => api.serial(escaped));
+assert.equal(api.serial(observed.get().primary), 7n);
+record.dispose();
+assert.throws(() => checked.callbackRecord(token));
+assert.equal(calls, 1);
+assert.throws(() => observed.get());
+inputRoot.dispose();
+api.close();`);
+		await consume(process.execPath, ["checked.mjs"]);
 		const observed = JSON.parse((await consume(process.execPath, ["call.mjs"])).stdout);
 		assert.equal(observed.exports, 26); assert.ok(observed.checks >= 200); assert.equal(observed.borrowedResults, true);
 		await saveLakeFile(consumer, "docs.mjs", `import api from ${JSON.stringify(component.name)};\n${example}\napi.close();\n`);
 		const documentation = (await consume(process.execPath, ["docs.mjs"])).stdout;
 		assert.equal(documentation, "42n\nexpired\n42n\n");
 		await saveLakeFile(consumer, "consumer.mts", `import api, { type LeanValue, type Ticket, type Bundle } from ${JSON.stringify(component.name)};
+import * as checked from ${JSON.stringify(component.name + "/checked")};
 const root: LeanValue<Ticket> = api.newTicket(42n, "typed");
+const validated = checked.serial.create(root);
+const number: bigint = checked.serial(validated);
+// @ts-expect-error A token for serial cannot authorize a transfer.
+checked.transferTicket(validated);
 const borrowed: LeanValue<Ticket> = api.retainTicket(root);
 const array = api.copyValue([root.get()], { resultOf: "echoArray" });
 const record: LeanValue<Bundle> = api.copyValue({primary:root.get(),spare:{tag:"none"},peers:[],history:[],payload:{count:0n,bytes:new Uint8Array()}}, {resultOf:"echoRecord"});

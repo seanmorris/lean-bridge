@@ -3,7 +3,9 @@
  *
  * @file
  */
+import { phpWasmProducerPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
+import { phpWasmPublicApi } from "./structural-subtype-php-generators.mjs";
 import { basename } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
@@ -129,7 +131,7 @@ export const checkNominalPrimitiveSubtypePhpWasmReport = async (read, { route, m
 		, "unchangedDeployment"]);
 	const { component, runtime, packageSet: set, deployment } = evidence;
 	const fixture = { settings: nominalPrimitiveSubtypePhpWasmSettings, module: nominalPrimitiveSubtypeModule };
-	assertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, "nominalprimitivesubtypes", source.toString());
+	assertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, "nominalprimitivesubtypes", source.toString(), phpWasmProducerPins(original));
 	assert.deepEqual(component.sourceIdentity, model.sourceIdentity);
 	assert.equal(component.bindingIrSha256, model.bindingIrSha256); assert.equal(component.modelSha256, report.builds[0].modelSha256);
 	assert.deepEqual(component.exports.map(item => item.declaration).sort(), model.exports.map(item => "lean:" + item.name).sort());
@@ -192,10 +194,10 @@ export const checkNominalPrimitiveSubtypePhpWasmReport = async (read, { route, m
 		assert.equal(evidence.requests[arrangement], sha256(request));
 	}
 	validateBrickMathInstall(evidence.composer, deployment);
-	const { copiedPhpPublicSource, compileCopiedPhpModel, bundledBrickMath } = await nominalPrimitiveSubtypePhpWasmGenerators(producerCommit);
+	const { bundledBrickMath } = await nominalPrimitiveSubtypePhpWasmGenerators(producerCommit);
 	const embedded = `node_modules/${fixture.settings.npm.name}/php/`;
 	for(const [path, content] of Object.entries(bundledBrickMath())) assert.deepEqual(deployment[embedded + path], identity(content));
-	const generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));
+	const generated = await phpWasmPublicApi(producerCommit, model.bindingIr);
 	assert.equal(unpacked.get("component").get("compiled/src/Api.php").toString(), generated);
 	assert.equal(unpacked.get("api").get("src/Api.php").toString(), generated);
 	assert.deepEqual(deployment[componentRoot + "src/Api.php"], identity(generated));

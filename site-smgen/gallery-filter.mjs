@@ -1,6 +1,6 @@
 /** @file Filter the demo gallery by text and group. */
 const tools = globalThis.document.querySelector('.gallery-tools');
-const cards = Array.from(globalThis.document.querySelectorAll('.demo-card'));
+const cards = Array.from(globalThis.document.querySelectorAll('.demo-card, .gallery-example'));
 const groups = Array.from(globalThis.document.querySelectorAll('.demo-group'));
 const filters = Array.from(tools.querySelectorAll('[data-filter]'));
 const input = tools.querySelector('input');

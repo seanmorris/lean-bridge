@@ -4,7 +4,19 @@
  * @file
  */
 import { phpValue, phpFfiType, phpCallableDefinitions } from "./callables.mjs";
+import { checkedCallSymbol } from "../c/fin-diagnostic.mjs";
+import { nativeFinRefinements } from "../native/fin-refinements.mjs";
 import { phpVariantDefinition, phpVariantChecks, phpVariantConversions } from "./copied-variants.mjs";
+
+/**
+ * A probe can only validate an entire call made up of copied values.
+ *
+ * @param model Native PHP projection.
+ * @param fn Function on the C surface.
+ */
+export const phpCheckedSymbol = (model, fn) =>
+	[...fn.declaration.parameters, fn.declaration.result].some(site => model.surface.callbacks.has(site.type.id))
+		? null : checkedCallSymbol(fn, nativeFinRefinements(fn.declaration, model.ir.types));
 
 /**
  * Declare C layouts and calls without preprocessing or Lean layout assumptions.
@@ -16,7 +28,22 @@ export const copiedPhpDefinitions = model => {
 	return ["typedef struct { int code; void *message; size_t message_length; } BridgeError;"
 		, ...surface.copies.filter(copy => copy.aggregate).map(copy => copy.variant ? phpVariantDefinition(copy) : `typedef struct { ${["host-null", "option"].includes(copy.compound) ? "uint8_t has_value; " : copy.compound === "result" ? "uint8_t is_ok; " : ""}${copy.record || copy.compound ? copy.fields.length ? copy.fields.map(field => `${phpFfiType(field.type)} ${field.name};`).join(" ") : "uint8_t empty;" : `void *data; size_t length; void *owner; void (*release)(void *);${copy.scalarName === "int" ? " uint8_t negative;" : ""}`} } ${copy.ctype};\nvoid ${copy.name}_clear(${copy.ctype} *);`)
 		, ...surface.callbacks.size ? [phpCallableDefinitions(model)] : []
-		, ...surface.functions.map(fn => { const result = phpValue(model, fn.declaration.result.type); return `int ${fn.name}(${fn.declaration.parameters.map(site => { const copy = phpValue(model, site.type); return phpFfiType(copy) + (copy.aggregate || copy.type?.callable ? " *" : ""); }).concat(fn.resultType === "void" ? [] : [result.type?.callable ? `${result.ownedType} **` : `${phpFfiType(result)} *`]).concat("BridgeError *").join(", ")});`; })
+		, ...surface.functions.map(fn => {
+			const result = phpValue(model, fn.declaration.result.type);
+			const checked = phpCheckedSymbol(model, fn);
+			const args = fn.declaration.parameters.map(site => {
+				const copy = phpValue(model, site.type);
+				return phpFfiType(copy) + (copy.aggregate || copy.type?.callable ? " *" : "");
+			});
+			if(fn.resultType !== "void") args.push(result.type?.callable ? result.ownedType + " **" : phpFfiType(result) + " *");
+			args.push("BridgeError *");
+			if(checked)
+			{
+				args.unshift("void *");
+				args.push("int", "const char **");
+			}
+			return `int ${checked || fn.name}(${args.join(", ")});`;
+		})
 	].join("\n");
 };
 

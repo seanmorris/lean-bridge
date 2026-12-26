@@ -1,0 +1,74 @@
+[
+  {
+    "route": "ordinary",
+    "name": "capacity",
+    "param": "groupSize",
+    "receiptSha256": "06ef6408e22ae0870a5156bed6002d7dee48c0b637defa5d1cfb74c569318066",
+    "archives": [
+      {
+        "bytes": 51345794,
+        "path": "archives/capacity.1.0.0.nupkg",
+        "sha256": "4225c063f954bea774263ba210ab12f3b6dd27e0a9443bd4e593ff59a2a86218"
+      }
+    ],
+    "bindingIrSha256": "3cf993e42015e84dfcbc9326dea71ec0c1af4fde93a82f89f9f26275aa26840a",
+    "xmlSha256": "8be857ee130815fb2f9a52cd2d53ee607a6b1c216711d93238ef04cc0ee0ae85",
+    "guideExampleSha256": "70b74315e3cacd1942d4cc27ec9630b629aec7adae8274e3764cd6aada50e9ab",
+    "clientSha256": "a60b1f09aa6855c589ce75d8a95209de08aff49ca98e01be2d290b7c26fa364c",
+    "output": "Seats reserved: 8"
+  },
+  {
+    "route": "ordinary",
+    "name": "parties",
+    "param": "groupSize",
+    "receiptSha256": "6f0042b7f70b70d63949282fe3803b84cca82839486f9082afaf38c604376860",
+    "archives": [
+      {
+        "bytes": 51363588,
+        "path": "archives/parties.1.0.0.nupkg",
+        "sha256": "0175534a27c7df3cc6f7342ee42f4ddad0bc80f951ba2aa1fa63edc9e5dcc282"
+      }
+    ],
+    "bindingIrSha256": "1f178eeddb3f66d738f0978295c1dec65c82c69fd84db3914a8a246511c3eecd",
+    "xmlSha256": "e2f4636dbd8318f9381d87a676fd60f7e07fab4af2ded090c57d3537ba0aab68",
+    "guideExampleSha256": "591a92beab9b7c9d6649c22985402d0469b100e05816113c188c7029ace2a603",
+    "clientSha256": "a7c8deb174a09cd4462c762c9a88569e14a3c9a4563a7399e73fc438f15e8aae",
+    "output": "Guests in the last group: 7"
+  },
+  {
+    "route": "reviewed",
+    "name": "capacity",
+    "param": "requestedSeats",
+    "receiptSha256": "36e2e52f9454f01b49026a562247375b7f8d6d273ee2c578034a593e27177769",
+    "archives": [
+      {
+        "bytes": 51348184,
+        "path": "archives/capacity.1.0.0.nupkg",
+        "sha256": "c3fc72adf5afe415488a1064d782fa0f13e02b70a6248c4dd61377a37dfc41dd"
+      }
+    ],
+    "bindingIrSha256": "daece092156d3c126d9e56995a8cfbd27f61b556fb2f1e31aa03bb6597fbfc72",
+    "xmlSha256": "1cbae7e386458be8b55b095fd73d812821e44ec9faafbed7f3eed72a237c2cf3",
+    "guideExampleSha256": "70b74315e3cacd1942d4cc27ec9630b629aec7adae8274e3764cd6aada50e9ab",
+    "clientSha256": "aa35ec95765d4d69cd77a08ada27852c719d10e372b3a0ea900b65c53fc11a57",
+    "output": "Seats reserved: 8"
+  },
+  {
+    "route": "reviewed",
+    "name": "parties",
+    "param": "headCount",
+    "receiptSha256": "d16c24d109e78d623c17dd8ccc41da19c4e7c5588bff746a592f0a299bced533",
+    "archives": [
+      {
+        "bytes": 51365918,
+        "path": "archives/parties.1.0.0.nupkg",
+        "sha256": "92ea98b39d8c172c6b5ad013ef9efef02126b1544d0891489c68a1b6c44b284f"
+      }
+    ],
+    "bindingIrSha256": "e909dbd3a2dd65e17c2a97f4d4abffd21f6b9f01c577c4b5ae11b9b119cf379d",
+    "xmlSha256": "36b2d460a03cdc4bfcbeb8a61eb374bcbb28dc6d105338e7f361f1b668e8a861",
+    "guideExampleSha256": "591a92beab9b7c9d6649c22985402d0469b100e05816113c188c7029ace2a603",
+    "clientSha256": "d0efe5191482683554cd0947e683be08513635d83d74fd02c00e393107192c66",
+    "output": "Guests in the last group: 7"
+  }
+]

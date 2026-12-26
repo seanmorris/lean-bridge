@@ -1,0 +1,274 @@
+{
+  "assurance": [],
+  "capabilities": [],
+  "component": {
+    "id": "intervals@1.0.0",
+    "name": "intervals",
+    "version": "1.0.0"
+  },
+  "declarations": [
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Return the distance between the endpoints. Equal endpoints give zero."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Intervals.width",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "width",
+      "overloadKey": "Intervals.width",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "interval",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:Intervals.Interval",
+            "kind": "named"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Intervals.width",
+        "extensions": {
+          "lean-lang.org/refinements": {
+            "parameters": [
+              {
+                "constructor": "Intervals.make",
+                "kind": "checked-record"
+              }
+            ],
+            "result": null
+          },
+          "lean-lang.org/claim-selection": [
+            {
+              "theorem": "Intervals.ordered",
+              "specification": "Intervals.Ordered",
+              "parameter": 0,
+              "evidenceSha256": "3ab8357f9de12e6d67f95b793464a6d8b5cd7042634f6f28ccd320e8445ee9df"
+            },
+            {
+              "theorem": "Intervals.accepts",
+              "specification": "Intervals.AcceptsExactly",
+              "parameter": 0,
+              "evidenceSha256": "ff3cf4add7cabaa13987f1896fa12bda21fdfb40f6411ede117be74225ade30a"
+            },
+            {
+              "theorem": "Intervals.keeps",
+              "specification": "Intervals.KeepsEndpoints",
+              "parameter": 0,
+              "evidenceSha256": "351cce1aa30a436ecea7e6aaccb3f0182a785e5c01eaa36d34c625c4145e6a43"
+            },
+            {
+              "theorem": "Intervals.distance",
+              "specification": "Intervals.MeasuresDistance",
+              "evidenceSha256": "510f5515c08cff00fc04843430c3be4556d76965e286a749347a21f0f9e49b9b"
+            }
+          ]
+        },
+        "producer": "review"
+      },
+      "typeParameters": []
+    },
+    {
+      "assurance": [],
+      "capabilities": [],
+      "documentation": {
+        "details": "",
+        "summary": "Measure each interval, keeping the rows in their original order."
+      },
+      "effects": [],
+      "failure": {
+        "errors": [],
+        "mode": "none",
+        "unexpected": "poison-runtime"
+      },
+      "id": "lean:Intervals.widths",
+      "kind": "function",
+      "mutability": "immutable",
+      "name": "widths",
+      "overloadKey": "Intervals.widths",
+      "owner": null,
+      "parameters": [
+        {
+          "default": null,
+          "lifetime": null,
+          "mutability": "immutable",
+          "name": "rows",
+          "optional": false,
+          "ownership": "copy",
+          "type": {
+            "arguments": [
+              {
+                "arguments": [
+                  {
+                    "id": "lean:Intervals.Interval",
+                    "kind": "named"
+                  }
+                ],
+                "constructor": "array",
+                "kind": "apply"
+              }
+            ],
+            "constructor": "array",
+            "kind": "apply"
+          }
+        }
+      ],
+      "receiver": null,
+      "result": {
+        "lifetime": null,
+        "ownership": "copy",
+        "type": {
+          "arguments": [
+            {
+              "arguments": [
+                {
+                  "kind": "primitive",
+                  "name": "nat"
+                }
+              ],
+              "constructor": "array",
+              "kind": "apply"
+            }
+          ],
+          "constructor": "array",
+          "kind": "apply"
+        }
+      },
+      "resultMode": "value",
+      "source": {
+        "declaration": "Intervals.widths",
+        "extensions": {
+          "lean-lang.org/refinements": {
+            "parameters": [
+              {
+                "arguments": [
+                  {
+                    "arguments": [
+                      {
+                        "constructor": "Intervals.make",
+                        "fields": [
+                          {
+                            "name": "lo",
+                            "refinement": null
+                          },
+                          {
+                            "name": "hi",
+                            "refinement": null
+                          }
+                        ],
+                        "kind": "checked-record",
+                        "name": "Intervals.Interval"
+                      }
+                    ],
+                    "kind": "array"
+                  }
+                ],
+                "kind": "array"
+              }
+            ],
+            "result": null
+          }
+        },
+        "producer": "review"
+      },
+      "typeParameters": []
+    }
+  ],
+  "documentation": {
+    "details": "",
+    "summary": "Compiler-checked exports for intervals."
+  },
+  "errors": [],
+  "producers": [
+    {
+      "id": "review",
+      "adapter": "interval-contract-review",
+      "adapterVersion": 1,
+      "tool": "Lean Bridge interval example",
+      "toolVersion": "1",
+      "extensions": {}
+    }
+  ],
+  "schemaVersion": 3,
+  "types": [
+    {
+      "assurance": [],
+      "callable": null,
+      "cases": [],
+      "documentation": {
+        "details": "",
+        "summary": "Checked Lean Intervals.Interval."
+      },
+      "fields": [
+        {
+          "documentation": {
+            "details": "",
+            "summary": "lo"
+          },
+          "mutability": "immutable",
+          "name": "lo",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        {
+          "documentation": {
+            "details": "",
+            "summary": "hi"
+          },
+          "mutability": "immutable",
+          "name": "hi",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        }
+      ],
+      "host": null,
+      "id": "lean:Intervals.Interval",
+      "kind": "record",
+      "mutability": "immutable",
+      "name": "Interval",
+      "representation": "copied",
+      "resource": null,
+      "source": {
+        "declaration": "Intervals.Interval",
+        "extensions": {
+          "lean-lang.org/erased-proofs": {
+            "fields": [
+              "ordered"
+            ]
+          }
+        },
+        "producer": "review"
+      },
+      "target": null,
+      "typeParameters": []
+    }
+  ]
+}

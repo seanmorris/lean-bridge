@@ -94,7 +94,7 @@ export const checkInstalledFinFixture = async (t, spec, profiles, reviewed = fal
 			t.diagnostic(`installing and checking ${profile}`);
 			const target = spec.targets[profile][0];
 			const packages = receipt.packages.filter(pkg => pkg.target === target);
-			const { command, ...observation } = await spec.install({ profile, consumer, handoff, packages, dependencies, environment });
+			const { command, ...observation } = await spec.install({ profile, consumer, handoff, packages, dependencies, environment, reviewed });
 			void command;
 			const observed = spec.observe ? await spec.observe({ profile, consumer, packages, environment }) : {};
 			reports.push({ profile, ...observation, packages

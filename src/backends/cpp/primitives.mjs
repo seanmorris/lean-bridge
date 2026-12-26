@@ -7,16 +7,23 @@ import { compilePrimitiveCSurface } from "../c/primitive-surface.mjs";
 import { copiedCppType, cppCopiedNamespace, renderCppCopiedValues } from "./copied-values.mjs";
 import { cppCallable, cppCallableHelpers, cppCallablePublic, cppClosureReturn, cppResult, cppSite, cppUnit } from "./callables.mjs";
 import { renderCppDefault } from "./default-value.mjs";
+import { checkedCpp, cppHelp, cppSlots } from "./checked.mjs";
 
 const wrapper = (surface, fn) => {
 	const p = surface.prefix, result = cppSite(surface, fn.declaration.result.type);
 	const unit = cppUnit(result), closure = cppCallable(result);
-	const parameters = fn.parameters.map((parameter, i) => ({ ...parameter, copy: cppSite(surface, fn.declaration.parameters[i].type), index: i }));
+	const names = cppSlots(surface, fn);
+	const parameters = fn.parameters.map((parameter, i) => ({
+		...parameter, name: names?.[i] ?? parameter.name
+		, copy: cppSite(surface, fn.declaration.parameters[i].type), index: i
+	}));
 	const first = fn.declaration.parameters.findIndex(parameter => parameter.optional);
 	if(first >= 0 && fn.declaration.parameters.slice(first).some(parameter => !parameter.optional))
 		throw new TypeError(`${fn.declaration.id} has a default before a required positional parameter`);
 	const callbacks = parameters.filter(({ copy }) => cppCallable(copy));
 	const lines = [];
+	const help = cppHelp(surface, fn, names);
+	if(help) lines.push(help);
 	if(callbacks.length) lines.push(`template<${callbacks.map(({ index }) => `class Function${index}`).join(", ")}>`
 		, `requires (${callbacks.map(({ copy, index }) => `detail::Accepts${copy.cppIndex}<Function${index}>`).join(" && ")})`);
 	lines.push(`inline ${cppResult(surface, result)} ${fn.field}(${parameters.map(({ name, copy, index }) => `${cppCallable(copy) ? `Function${index}&&` : `${copiedCppType(copy, cppCopiedNamespace(surface))}${copy.aggregate ? " const&" : ""}`} ${name}${fn.declaration.parameters[index].optional ? ` = ${renderCppDefault(fn.declaration.parameters[index].default, fn.declaration.parameters[index].type, surface)}` : ""}`).join(", ")}) {`
@@ -95,7 +102,8 @@ export const compilePrimitiveCppModel = ir => {
  */
 export const renderPrimitiveCppPackage = ({ surface }) => {
 	const p = surface.prefix;
-	const values = renderCppCopiedValues(surface);
+	const checked = checkedCpp(surface);
+	const values = renderCppCopiedValues(surface, Boolean(checked));
 	const callbacks = cppCallableHelpers(surface);
 	const bigint = surface.copies.some(copy => ["nat", "int"].includes(copy.scalarName));
 	const header = `#pragma once
@@ -106,7 +114,11 @@ export const renderPrimitiveCppPackage = ({ surface }) => {
 #include <variant>
 #include <optional>
 #include <vector>
-#include <utility>
+#include <utility>${checked ? `
+#include <charconv>
+#include <initializer_list>
+#include <string_view>
+#include <tuple>` : ""}
 ${surface.callbacks.size ? `#include <concepts>
 #include <exception>
 #include <functional>
@@ -146,7 +158,7 @@ template<class T, void (*Clear)(T*)> struct Owned {
 }
 ${cppCallablePublic(surface)}
 ${callbacks ? `namespace detail {\n${callbacks}\n}` : ""}
-${surface.functions.map(fn => wrapper(surface, fn)).join("\n")}}
+${surface.functions.map(fn => wrapper(surface, fn)).join("\n")}${checked}}
 `;
 	const files = { [`include/${p}.hpp`]: header
 		, [`src/${p}.cpp`]: `#include "${p}.hpp"\n`

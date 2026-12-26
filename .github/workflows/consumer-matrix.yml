@@ -46,6 +46,7 @@ env:
     /config/
     /containers/
     /demos/
+    /integrations/guarantees/consumers/intervals.binding-ir.json
     /nix/
     /notices/
     /patches/
@@ -72,6 +73,9 @@ env:
     /config/
     /containers/
     /demos/
+    /integrations/adoption/
+    /integrations/guarantees/
+    /integrations/l4yaml/
     /nix/
     /notices/
     /patches/
@@ -117,11 +121,51 @@ jobs:
     outputs:
       sha256: ${{ steps.pack.outputs.sha256 }}
     steps:
+      - &warm-attributes
+        name: Prefetch Git attributes for sparse checkout
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          # Before checkout there are no local actions. Only seed Git objects,
+          # never configuration, hooks, refs, or the shallow boundary.
+          set -euo pipefail
+          # Non-cone actions/checkout writes info/sparse-checkout directly,
+          # even when there are no attributes or the prefetch falls back.
+          mkdir -p "$RUNNER_TEMP/attribute-template/info"
+          seed=$(mktemp -d "$RUNNER_TEMP/attributes.XXXXXXXX")
+          git init -q --bare "$seed"
+          cd "$seed"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          fetch() {
+            local attempt
+            for attempt in 1 2 3; do
+              if timeout -k 3 30 git -c http.version=HTTP/1.1 fetch --no-tags --no-recurse-submodules \
+                --filter=blob:none --depth=1 origin "$@"; then return 0; fi
+              if (( attempt < 3 )); then sleep "$((attempt * 2))"; fi
+            done
+            return 1
+          }
+          if ! fetch "$GITHUB_SHA"; then
+            echo "::warning::Attribute discovery failed; using the normal sparse checkout"
+            exit 0
+          fi
+          git ls-tree -r "$GITHUB_SHA" | awk '$2 == "blob" && $0 ~ /[\/\t]\.gitattributes$/ {print $3}' | sort -u > ids
+          mapfile -t attrs < ids
+          if (( ${#attrs[@]} == 0 )); then exit 0; fi
+          if ! fetch "${attrs[@]}"; then
+            echo "::warning::Attribute prefetch failed; using the normal sparse checkout"
+            exit 0
+          fi
+          dest="$RUNNER_TEMP/attribute-template/objects/pack"
+          mkdir -p "$dest"
+          GIT_NO_LAZY_FETCH=1 git pack-objects "$dest/pack" < ids
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -163,6 +207,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -170,6 +215,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -179,6 +226,8 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Check live checkout and package routing before consumer builds
         run: |
+          node scripts/audit-ci-provisioning.mjs
+          node --test tests/helpers/ci-provisioning-tests.mjs
           node --test tests/helpers/perl-history-checkout-tests.mjs
           node --test --test-name-pattern='^Perl receiver CI ' tests/owned-perl-receiver-ci.test.mjs
           node --test --test-name-pattern='^combined .* CI ' tests/multi-profile-project.test.mjs
@@ -203,6 +252,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -210,6 +260,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:
@@ -245,6 +297,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -273,6 +326,8 @@ jobs:
             !/tests/*
             /tests/nix-publication.test.mjs
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -296,6 +351,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -304,6 +360,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:
@@ -332,6 +390,9 @@ jobs:
       - name: Check documentation and the versioned support contract
         if: ${{ !cancelled() }}
         run: npm run test:docs
+      - name: Check installed example reports and offline controls
+        if: ${{ !cancelled() }}
+        run: node --test --test-concurrency=1 integrations/guarantees/consumers/*.test.mjs
 
   owned-javascript-wasm:
     name: Owned JavaScript and production Wasm runtime
@@ -354,6 +415,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -362,6 +424,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Require source history before owned JavaScript builds
         shell: bash
         run: |
@@ -371,7 +435,8 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          # Owned npm publication reconstructs the runtime, including its packing identity.
+          node-version-file: config/npm-packing.node-version
           cache: npm
       - uses: ./.github/actions/consumer-toolchains
         with:
@@ -403,6 +468,9 @@ jobs:
       - name: Exercise application-owned record fields in five installed npm clients
         shell: bash
         timeout-minutes: 20
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -437,6 +505,9 @@ jobs:
           rg '^# skipped 0$' build/owned-javascript-wasm/execution.log
       - name: Build and install owned npm packages through the standalone CLI
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -489,6 +560,9 @@ jobs:
           test -s build/owned-javascript-transfer-packaging/report.json
       - name: Verify owner-anchored JavaScript results
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -604,6 +678,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -611,6 +686,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -643,12 +720,15 @@ jobs:
           test -s build/lean-link-spike/lazy/main.wasm
       - name: Verify JavaScript receiver packages
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
           npm run test:owned-javascript-receivers 2>&1 | tee build/owned-javascript-receivers.log
-          rg '^# tests 28$' build/owned-javascript-receivers.log
-          rg '^# pass 28$' build/owned-javascript-receivers.log
+          rg '^# tests 29$' build/owned-javascript-receivers.log
+          rg '^# pass 29$' build/owned-javascript-receivers.log
           rg '^# fail 0$' build/owned-javascript-receivers.log
           rg '^# cancelled 0$' build/owned-javascript-receivers.log
           rg '^# skipped 0$' build/owned-javascript-receivers.log
@@ -701,6 +781,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -708,6 +789,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -762,6 +845,8 @@ jobs:
       - name: Verify .NET callback-result lifetimes
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.callback_python311.outputs.python-path }}", "${{ steps.callback_python312.outputs.python-path }}"]'
         run: |
@@ -841,6 +926,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -848,6 +934,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -859,10 +947,11 @@ jobs:
           rust: 'true'
           kotlin: 'true'
       - name: Select Java 22
-        uses: actions/setup-java@v4
+        uses: ./.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Select Python 3.11 for backported type aliases
         id: perl_callback_python311
         uses: actions/setup-python@v7
@@ -887,8 +976,7 @@ jobs:
       - name: Install apt dependencies for Install native tools, Maven, Lean and Kotlin
         timeout-minutes: 20
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd
+          bash scripts/install-ci-apt.sh build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd
       - name: Install native tools, Maven, Lean and Kotlin
         shell: bash
         run: |
@@ -929,6 +1017,8 @@ jobs:
       - name: Verify Perl callback-result lifetimes and installed consumers
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.perl_callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.perl_callback_python311.outputs.python-path }}", "${{ steps.perl_callback_python312.outputs.python-path }}"]'
         run: |
@@ -986,6 +1076,9 @@ jobs:
       - name: Exercise application-owned record fields in four installed Perl ABIs
         timeout-minutes: 30
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -1025,6 +1118,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1032,6 +1126,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1043,10 +1139,11 @@ jobs:
           rust: 'true'
           kotlin: 'true'
       - name: Select Java 22
-        uses: actions/setup-java@v4
+        uses: ./.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Select Python 3.11 for backported type aliases
         id: jvm_callback_python311
         uses: actions/setup-python@v7
@@ -1071,8 +1168,7 @@ jobs:
       - name: Install apt dependencies for Install native tools, Maven, Lean and Kotlin
         timeout-minutes: 20
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd
+          bash scripts/install-ci-apt.sh build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd
       - name: Install native tools, Maven, Lean and Kotlin
         shell: bash
         run: |
@@ -1100,6 +1196,8 @@ jobs:
       - name: Verify JVM callback-result lifetimes and installed consumers
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.jvm_callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.jvm_callback_python311.outputs.python-path }}", "${{ steps.jvm_callback_python312.outputs.python-path }}"]'
         run: |
@@ -1184,6 +1282,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1191,6 +1290,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1241,6 +1342,8 @@ jobs:
       - name: Verify Ruby callback-result lifetimes
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.callback_python311.outputs.python-path }}", "${{ steps.callback_python312.outputs.python-path }}"]'
         run: |
@@ -1293,6 +1396,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1300,6 +1404,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1346,6 +1452,8 @@ jobs:
       - name: Verify Python callback-result lifetimes
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.callback_python311.outputs.python-path }}", "${{ steps.callback_python312.outputs.python-path }}"]'
         run: |
@@ -1399,6 +1507,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1406,6 +1515,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1437,6 +1548,9 @@ jobs:
           sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify Rust callback-result lifetimes
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -1483,6 +1597,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1490,6 +1605,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1519,6 +1636,9 @@ jobs:
           sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify C++ callback-result lifetimes
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -1565,6 +1685,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1572,6 +1693,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1601,6 +1724,9 @@ jobs:
           sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify callback-result lifetimes
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -1663,6 +1789,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1671,6 +1798,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -1685,10 +1814,6 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-      - uses: ./.github/actions/consumer-toolchains
-        with:
-          rust: 'true'
-          kotlin: 'true'
       - name: Install Nix
         uses: cachix/install-nix-action@v31
       - name: Install dependencies without lifecycle scripts
@@ -1696,12 +1821,19 @@ jobs:
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
+      - name: Install the disposable npm registry
+        id: registry_tools
+        timeout-minutes: 5
+        run: npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund verdaccio@6.2.0
       - name: Install documentation browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
       - name: Install archive acceptance tools
         timeout-minutes: 20
         run: sudo apt-get update && sudo apt-get install -y xz-utils zstd ripgrep
+      - name: Prepare Lean before the Node package suite
+        timeout-minutes: 20
+        run: bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Package and execute clean Node consumers
         id: consumer
         continue-on-error: true
@@ -1933,7 +2065,6 @@ jobs:
           LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy
           LEAN_BRIDGE_TYPE_CORPUS_BROWSERS: chromium,firefox,webkit
         run: |
-          bash scripts/bootstrap-toolchains.sh --lean-only
           npm run test:type-corpus:npm
           npm run test:type-corpus:reviewed-npm
           node --test tests/component-char.test.mjs
@@ -2008,70 +2139,14 @@ jobs:
             build/recursive/npm/
           if-no-files-found: error
           retention-days: 30
-      - name: Install C# for the combined native projection
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '8.0.424'
-      - name: Install Java for the combined native projection
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '22.0.2'
-      - name: Install Ruby for the combined native projection
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3.12'
-      - name: Install dependencies for Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations
-        timeout-minutes: 20
-        run: |
-          sudo apt-get update && sudo apt-get install -y build-essential libperl-dev pkg-config python3-venv php-cli php-common composer zstd m4 unzip
-      - name: Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations
-        env:
-          LEAN_BRIDGE_MULTI_PROFILE_TEST: "1"
-          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
-          LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy
-        run: |
-          bash scripts/bootstrap-toolchains.sh --lean-only
-          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
-          bash scripts/bootstrap-rust-ci.sh
-          export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
-          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo"
-          (
-            set -euo pipefail
-            test "$(uname -sm)" = 'Linux x86_64'
-            mkdir -p build
-            test ! -e build/wasmtime-c-api && test ! -L build/wasmtime-c-api
-            WASMTIME_CAPI_STAGING=$(mktemp -d build/wasmtime-c-api.XXXXXX)
-            trap 'rm -rf -- "$WASMTIME_CAPI_STAGING"' EXIT
-            bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$WASMTIME_CAPI_STAGING/wasmtime.tar.xz"
-            mkdir "$WASMTIME_CAPI_STAGING/unpacked"
-            tar -xJf "$WASMTIME_CAPI_STAGING/wasmtime.tar.xz" --strip-components=1 -C "$WASMTIME_CAPI_STAGING/unpacked"
-            test -s "$WASMTIME_CAPI_STAGING/unpacked/include/wasmtime.h"
-            test -s "$WASMTIME_CAPI_STAGING/unpacked/include/wasm.h"
-            test -s "$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.so"
-            test -s "$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.a"
-            mv -T "$WASMTIME_CAPI_STAGING/unpacked" build/wasmtime-c-api
-          )
-          export LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api"
-          bash scripts/download-pinned-release-asset.sh kotlin-compiler "build/combined-kotlin-compiler.zip"
-          unzip -q build/combined-kotlin-compiler.zip -d build/combined-kotlin-tools
-          export LEAN_BRIDGE_JAVAC="$JAVA_HOME/bin/javac"
-          export LEAN_BRIDGE_JAVA="$JAVA_HOME/bin/java"
-          export LEAN_BRIDGE_KOTLINC="$PWD/build/combined-kotlin-tools/kotlinc/bin/kotlinc"
-          source scripts/env.sh
-          node --test tests/multi-profile-project.test.mjs
       - name: Check documentation API captures through compiler-backed public analysis
         if: ${{ !cancelled() && steps.npm_package_inputs.outcome == 'success' }}
         run: LEAN_BRIDGE_BUILD_BACKEND=nix node scripts/capture-reference-apis.mjs
       - name: Build and consume a Lean project through the tarball-installed CLI
         if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' }}
         run: npm run acceptance:cli-package -- --candidate build/cli-package --runtime build/consumer-ci-runtime/lazy --output build/cli-package-acceptance --backend nix
-      - name: Install the disposable npm registry
-        id: registry_tools
-        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' }}
-        run: npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund verdaccio@6.2.0
       - name: Publish through the installed CLI and consume only the component
-        if: ${{ !cancelled() && steps.registry_tools.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' && steps.registry_tools.outcome == 'success' }}
         run: >-
           node scripts/check-local-npm-release.mjs
           --verdaccio build/registry-tools/node_modules/.bin/verdaccio
@@ -2119,9 +2194,173 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+  projection-runtime:
+    name: Prepare the locked runtime for Fin and combined installations
+    needs: type-surface-authentication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - name: Free hosted runner disk before Nix-backed builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - *warm-attributes
+      - name: Check out the exact revision
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
+          sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
+      - name: Confirm the Nix consumer source closure is sparse and bounded
+        run: bash scripts/check-consumer-source-closure.sh
+      - name: Restore the authenticated type-surface receipt
+        uses: actions/download-artifact@v8
+        with:
+          name: consumer-type-surface-${{ github.sha }}
+          path: build/consumer-type-surface
+      - name: Bind the authenticated type-surface receipt
+        run: echo "LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=$GITHUB_WORKSPACE/build/consumer-type-surface/receipt.json" >> "$GITHUB_ENV"
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+      - name: Build and seal the prepared runtime
+        id: pack
+        run: |
+          mkdir -p build
+          bash scripts/retry-lean-bootstrap-ci.sh nix build .#universal-core-artifacts --out-link build/consumer-ci-runtime
+          bash .github/actions/projection-runtime/archive.sh pack
+      - name: Retain this revision's runtime for independent retries
+        uses: actions/upload-artifact@v7
+        with:
+          name: projection-runtime-${{ github.sha }}
+          path: ${{ runner.temp }}/projection-runtime/runtime.tar.gz
+          compression-level: 0
+          retention-days: 7
+          overwrite: true
+          if-no-files-found: error
+
+  combined-native-projection:
+    name: Install one captured API across package ecosystems
+    needs: [type-surface-authentication, projection-runtime]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Free hosted runner disk before Nix-backed builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - *warm-attributes
+      - name: Check out the exact revision
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
+          sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
+      - name: Confirm the Nix consumer source closure is sparse and bounded
+        run: bash scripts/check-consumer-source-closure.sh
+      - name: Restore the authenticated type-surface receipt
+        uses: actions/download-artifact@v8
+        with:
+          name: consumer-type-surface-${{ github.sha }}
+          path: build/consumer-type-surface
+      - name: Bind the authenticated type-surface receipt
+        run: echo "LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=$GITHUB_WORKSPACE/build/consumer-type-surface/receipt.json" >> "$GITHUB_ENV"
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install C# for the combined native projection
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.424'
+      - name: Install Java for the combined native projection
+        uses: ./.github/actions/temurin
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
+      - name: Install Ruby for the combined native projection
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          rust: 'true'
+          kotlin: 'true'
+          wasmtime: 'true'
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+      - name: Install dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Bound apt network waits
+        uses: ./.github/actions/bounded-apt
+        timeout-minutes: 1
+      - name: Install dependencies for Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations
+        timeout-minutes: 20
+        run: |
+          bash scripts/install-ci-apt.sh build-essential libperl-dev pkg-config python3-venv php-cli php-common composer maven xz-utils ripgrep zstd m4 unzip
+      - name: Restore the verified prepared runtime
+        uses: ./.github/actions/projection-runtime
+        with:
+          sha256: ${{ needs.projection-runtime.outputs.sha256 }}
+      - name: Build the locked engine
+        run: nix build .#component-build-engine --out-link build/locked-lake-engine
+      - name: Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations
+        env:
+          LEAN_BRIDGE_MULTI_PROFILE_TEST: "1"
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+          LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy
+        run: |
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+          bash scripts/bootstrap-rust-ci.sh
+          export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
+          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo"
+          (
+            set -euo pipefail
+            test "$(uname -sm)" = 'Linux x86_64'
+            mkdir -p build
+            test ! -e build/wasmtime-c-api && test ! -L build/wasmtime-c-api
+            WASMTIME_CAPI_STAGING=$(mktemp -d build/wasmtime-c-api.XXXXXX)
+            trap 'rm -rf -- "$WASMTIME_CAPI_STAGING"' EXIT
+            bash scripts/download-pinned-release-asset.sh wasmtime-c-api "$WASMTIME_CAPI_STAGING/wasmtime.tar.xz"
+            mkdir "$WASMTIME_CAPI_STAGING/unpacked"
+            tar -xJf "$WASMTIME_CAPI_STAGING/wasmtime.tar.xz" --strip-components=1 -C "$WASMTIME_CAPI_STAGING/unpacked"
+            test -s "$WASMTIME_CAPI_STAGING/unpacked/include/wasmtime.h"
+            test -s "$WASMTIME_CAPI_STAGING/unpacked/include/wasm.h"
+            test -s "$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.so"
+            test -s "$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.a"
+            mv -T "$WASMTIME_CAPI_STAGING/unpacked" build/wasmtime-c-api
+          )
+          export LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api"
+          bash scripts/download-pinned-release-asset.sh kotlin-compiler "build/combined-kotlin-compiler.zip"
+          unzip -q build/combined-kotlin-compiler.zip -d build/combined-kotlin-tools
+          export LEAN_BRIDGE_JAVAC="$JAVA_HOME/bin/javac"
+          export LEAN_BRIDGE_JAVA="$JAVA_HOME/bin/java"
+          export LEAN_BRIDGE_KOTLINC="$PWD/build/combined-kotlin-tools/kotlinc/bin/kotlinc"
+          source scripts/env.sh
+          node --test tests/multi-profile-project.test.mjs
+
   reviewed-fin-wasm-entry:
     name: Reviewed Fin Wasm entry (${{ matrix.mode }})
-    needs: type-surface-authentication
+    needs: [type-surface-authentication, projection-runtime]
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -2136,12 +2375,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2166,10 +2408,12 @@ jobs:
       - name: Install browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Build the locked engine and prepared runtime
-        run: |
-          bash scripts/retry-lean-bootstrap-ci.sh nix build .#universal-core-artifacts --out-link build/consumer-ci-runtime
-          nix build .#component-build-engine --out-link build/locked-lake-engine
+      - name: Restore the verified prepared runtime
+        uses: ./.github/actions/projection-runtime
+        with:
+          sha256: ${{ needs.projection-runtime.outputs.sha256 }}
+      - name: Build the locked engine
+        run: nix build .#component-build-engine --out-link build/locked-lake-engine
       - name: Account installed Wasm adapter and Lean source entry in Node and every browser context
         shell: bash
         env:
@@ -2205,12 +2449,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2234,7 +2481,7 @@ jobs:
         timeout-minutes: 20
         run: |
           npm ci --ignore-scripts
-          npx playwright install --with-deps chromium
+          bash scripts/install-playwright-browsers.sh chromium
       - name: Install the npm archive and execute real Lean in Chromium
         id: consumer
         continue-on-error: true
@@ -2269,6 +2516,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -2277,6 +2525,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -2318,6 +2568,9 @@ jobs:
           done
       - name: Build and install all six native Composer package configurations
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           LEAN_BRIDGE_PHP="$(command -v php)"
@@ -2371,6 +2624,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -2378,6 +2632,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -2455,12 +2711,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2505,7 +2764,7 @@ jobs:
       - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host
         timeout-minutes: 20
         run: |
-          npx playwright install --with-deps chromium
+          bash scripts/install-playwright-browsers.sh chromium
       - name: Build the pinned PHP-Wasm runtime and browser host
         run: |
           bash scripts/bootstrap-php-wasm-ci.sh
@@ -2516,6 +2775,8 @@ jobs:
           node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/php-wasm-receiver-input");'
       - name: Verify PHP-Wasm receivers and installed npm and Composer packages
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME: build/php-wasm-receiver-input/php-wasm-runtime
         run: |
           source scripts/env.sh
@@ -2567,12 +2828,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2626,7 +2890,7 @@ jobs:
       - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host
         timeout-minutes: 20
         run: |
-          npx playwright install --with-deps chromium
+          bash scripts/install-playwright-browsers.sh chromium
       - name: Build the pinned PHP-Wasm runtime and browser host
         run: |
           bash scripts/bootstrap-php-wasm-ci.sh
@@ -2637,6 +2901,8 @@ jobs:
           node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/php-wasm-callback-result-input");'
       - name: Verify callback-result owners and installed packages
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME: build/php-wasm-callback-result-input/php-wasm-runtime
         run: |
           source scripts/env.sh
@@ -2678,6 +2944,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -2686,6 +2953,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2733,6 +3002,8 @@ jobs:
         id: ordinary_php
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_NATIVE_PHP_TEST: "1"
         run: |
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -2744,6 +3015,8 @@ jobs:
       - name: Compare weak and strict installed Composer callers with fresh Lean
         id: type_corpus_php_native
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           LEAN_BRIDGE_PHP="$(command -v php)"
           export LEAN_BRIDGE_PHP
@@ -3005,6 +3278,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -3013,6 +3287,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -3056,6 +3332,10 @@ jobs:
             sudo phpdismod -s cli xdebug
           fi
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
+      - name: Install dependencies for ordinary_php_wasm
+        timeout-minutes: 20
+        run: |
+          bash scripts/install-playwright-browsers.sh chromium
       - name: Build twice, install, and execute the PHP-Wasm transport
         id: consumer
         continue-on-error: true
@@ -3068,14 +3348,11 @@ jobs:
         run: |
           bash scripts/bootstrap-php-wasm-ci.sh
           node --test tests/php-copied-zend.test.mjs
-      - name: Install dependencies for ordinary_php_wasm
-        timeout-minutes: 20
-        run: |
-          npx playwright install --with-deps chromium
       - name: Compile ordinary Lean APIs and execute installed PHP-Wasm packages
         id: ordinary_php_wasm
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
           LEAN_BRIDGE_PHP_WASM_ORDINARY_TEST: "1"
           LEAN_BRIDGE_PHP_WASM_BROWSER_TEST: "1"
           LEAN_WASM_RUNTIME_PROFILE: browser
@@ -3115,6 +3392,9 @@ jobs:
       - name: Execute owned PHP-Wasm values and installed CLI releases
         id: owned_php_wasm
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           source scripts/env.sh
           LEAN_BRIDGE_OWNED_PHP_WASM_VALUES_TEST=1 node --test --test-name-pattern='32-bit PHP-Wasm' tests/owned-php-values.test.mjs
@@ -3233,6 +3513,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -3241,6 +3522,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Materialize the bounded PHP-Wasm generic-record replay archive
@@ -3298,7 +3581,7 @@ jobs:
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
       - name: Install Chromium for installed corpus checks
         timeout-minutes: 20
-        run: npx playwright install --with-deps chromium
+        run: bash scripts/install-playwright-browsers.sh chromium
       - name: Build the pinned PHP-Wasm runtime and host
         timeout-minutes: 100
         env:
@@ -3529,6 +3812,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - *warm-attributes
       - name: Check out the support reporter
         uses: actions/checkout@v6
         with:
@@ -3540,6 +3824,8 @@ jobs:
             /src/adoption/consumer-support.mjs
             /docs/consumer-support.v1.json
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -3594,6 +3880,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -3602,6 +3889,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -3670,6 +3959,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -3678,6 +3968,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -3754,7 +4046,7 @@ jobs:
           test -s build/owned-transfer-packaging/ordinary.json
           test -s build/owned-transfer-packaging/reviewed.json
           npm run test:owned-borrows > build/owned-borrows-runtime.log 2>&1
-          rg '^# pass 8$' build/owned-borrows-runtime.log
+          rg '^# pass 9$' build/owned-borrows-runtime.log
           rg '^# fail 0$' build/owned-borrows-runtime.log
           rg '^# skipped 0$' build/owned-borrows-runtime.log
           npm run test:owned-borrow-packages > build/owned-borrows-installed.log 2>&1
@@ -3936,6 +4228,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -3944,6 +4237,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -3960,6 +4255,18 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - name: Select Python 3.11 for backported type aliases
+        id: collection_python311
+        if: matrix.profile == 'python'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Select Python 3.12 for standard-library type aliases
+        id: collection_python312
+        if: matrix.profile == 'python'
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
       - uses: ./.github/actions/consumer-toolchains
         with:
           rust: ${{ matrix.profile != 'c-family' }}
@@ -3967,10 +4274,6 @@ jobs:
         uses: cachix/install-nix-action@v31
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
-      - name: Install every package and execute real Lean
-        id: consumer
-        continue-on-error: true
-        run: npm run test:consumer:native
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
@@ -3981,12 +4284,41 @@ jobs:
       - name: Prepare native compiler for this shard
         run: |
           bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Install the TAP log verifier
+        timeout-minutes: 20
+        run: sudo apt-get install -y ripgrep
+      - name: Install dependencies for ordinary_python
+        timeout-minutes: 20
+        if: matrix.profile == 'python'
+        run: |
+          sudo apt-get update && sudo apt-get install -y python3-venv
+      - name: Prepare both Python type checkers and pinned typing wheels
+        if: matrix.profile == 'python'
+        timeout-minutes: 10
+        run: |
+          source scripts/env.sh
+          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.6.0 typing_extensions==4.6.0
+          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0
+          python3 -m venv build/python-collection-typecheck
+          build/python-collection-typecheck/bin/python -m pip install --no-cache-dir mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2
+          python3 -m venv build/python-alias-typecheck
+          build/python-alias-typecheck/bin/python -m pip install --no-cache-dir mypy==1.17.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1
+      - name: Prepare Rust for the selected native profile
+        if: matrix.profile != 'c-family'
+        timeout-minutes: 20
+        run: bash scripts/bootstrap-rust-ci.sh
+      - name: Install every package and execute real Lean
+        id: consumer
+        continue-on-error: true
+        run: npm run test:consumer:native
       - name: Exercise installed Lean tasks and pull streams through C11
         id: c_tasks
         if: matrix.profile == 'c-family'
         continue-on-error: true
         timeout-minutes: 12
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_C_TASK_TEST: "1"
           LEAN_BRIDGE_C_TASK_EVIDENCE_DIR: build/consumer-ci/c-tasks
           LEAN_NUM_THREADS: "1"
@@ -4008,6 +4340,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_CPP_TASK_TEST: "1"
           LEAN_BRIDGE_CPP_TASK_EVIDENCE_DIR: build/consumer-ci/cpp-tasks
           LEAN_NUM_THREADS: "1"
@@ -4029,6 +4363,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 35
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_TASK_INTEGER_TEST: "1"
           LEAN_BRIDGE_TASK_INTEGER_EVIDENCE: build/consumer-ci/task-integers
           LEAN_NUM_THREADS: "1"
@@ -4050,6 +4386,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 35
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_TASK_RESOURCE_TEST: "1"
           LEAN_BRIDGE_TASK_RESOURCE_EVIDENCE: build/consumer-ci/task-resources
           LEAN_BRIDGE_C_ERROR_OWNER_OUTPUT: build/consumer-ci/task-resources/c11-sync-error
@@ -4103,9 +4441,6 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 30
-      - name: Install the TAP log verifier
-        timeout-minutes: 20
-        run: sudo apt-get install -y ripgrep
       - name: Compile ordinary Lean APIs once for relocated C and C++ consumers
         id: ordinary_c
         if: matrix.profile == 'c-family'
@@ -4232,23 +4567,6 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 30
-      - name: Select Python 3.11 for backported type aliases
-        id: collection_python311
-        if: matrix.profile == 'python'
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
-      - name: Select Python 3.12 for standard-library type aliases
-        id: collection_python312
-        if: matrix.profile == 'python'
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - name: Install dependencies for ordinary_python
-        timeout-minutes: 20
-        if: matrix.profile == 'python'
-        run: |
-          sudo apt-get update && sudo apt-get install -y python3-venv
       - name: Build ordinary Lean APIs and install relocated Python wheels
         id: ordinary_python
         if: matrix.profile == 'python'
@@ -4263,14 +4581,11 @@ jobs:
         if: matrix.profile == 'python'
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
           LEAN_BRIDGE_PYTHON: ${{ steps.collection_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.collection_python311.outputs.python-path }}", "${{ steps.collection_python312.outputs.python-path }}"]'
         run: |
           source scripts/env.sh
-          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.6.0 typing_extensions==4.6.0
-          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0
-          python3 -m venv build/python-collection-typecheck
-          build/python-collection-typecheck/bin/python -m pip install --no-cache-dir mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2
           LEAN_BRIDGE_PYTHON_WHEEL_INSTALL_TEST=1 node --test tests/python-wheel-install.test.mjs
           npm run test:type-corpus:python && LEAN_BRIDGE_REVIEWED_NATIVE_PROFILES=python node --test tests/type-corpus-reviewed-native.test.mjs
           LEAN_BRIDGE_CHAR_PROFILES=python node --test tests/native-char.test.mjs
@@ -4285,8 +4600,6 @@ jobs:
           test -s build/compounds/python.json
           LEAN_BRIDGE_PYTHON_LIST_TEST=1 node --test tests/python-lists.test.mjs
           test -s build/lists/python.json
-          python3 -m venv build/python-alias-typecheck
-          build/python-alias-typecheck/bin/python -m pip install --no-cache-dir mypy==1.17.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1
           LEAN_BRIDGE_PYTHON_ALIAS_TEST=1 node --test tests/python-aliases.test.mjs
           test -s build/aliases/python.json
           LEAN_BRIDGE_PYTHON_FIN_TEST=1 node --test tests/python-fin.test.mjs
@@ -4382,7 +4695,7 @@ jobs:
           test -s build/owned-python-transfer-packaging/reviewed.json
           npm run test:owned-python-borrows > build/owned-python-borrows.log 2>&1
           cat build/owned-python-borrows.log
-          rg '^# pass 8$' build/owned-python-borrows.log
+          rg '^# pass 9$' build/owned-python-borrows.log
           rg '^# fail 0$' build/owned-python-borrows.log
           rg '^# skipped 0$' build/owned-python-borrows.log
           test -s build/owned-python-borrows/ordinary.json
@@ -4526,6 +4839,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 35
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_RUST_TASK_TEST: "1"
           LEAN_BRIDGE_RUST_TASK_EVIDENCE: build/consumer-ci/rust-tasks
           LEAN_BRIDGE_RUST_HOST_RECORD_OUTPUT: build/consumer-ci/rust-tasks/host-record
@@ -4552,6 +4867,8 @@ jobs:
         id: type_corpus_rust
         if: matrix.profile == 'rust'
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           bash scripts/bootstrap-rust-ci.sh
           export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
@@ -4583,7 +4900,7 @@ jobs:
           test -s build/owned-rust-transfer-packaging/reviewed.json
           npm run test:owned-rust-borrows > build/owned-rust-borrows.log 2>&1
           cat build/owned-rust-borrows.log
-          rg '^# pass 6$' build/owned-rust-borrows.log
+          rg '^# pass 7$' build/owned-rust-borrows.log
           rg '^# fail 0$' build/owned-rust-borrows.log
           rg '^# skipped 0$' build/owned-rust-borrows.log
           test -s build/owned-rust-borrows/ordinary.json
@@ -4592,8 +4909,8 @@ jobs:
           test -s build/owned-rust-borrow-packaging/reviewed.json
           npm run test:owned-rust-receivers > build/owned-rust-receivers.log 2>&1
           cat build/owned-rust-receivers.log
-          rg '^# tests 10$' build/owned-rust-receivers.log
-          rg '^# pass 10$' build/owned-rust-receivers.log
+          rg '^# tests 11$' build/owned-rust-receivers.log
+          rg '^# pass 11$' build/owned-rust-receivers.log
           rg '^# fail 0$' build/owned-rust-receivers.log
           rg '^# cancelled 0$' build/owned-rust-receivers.log
           rg '^# skipped 0$' build/owned-rust-receivers.log
@@ -4907,6 +5224,8 @@ jobs:
         if: ${{ !cancelled() && matrix.profile == 'python' && steps.collection_python311.outcome == 'success' && steps.collection_python312.outcome == 'success' }}
         timeout-minutes: 25
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_HOST_OBJECT_TEST: "1"
           LEAN_BRIDGE_HOST_OBJECT_EVIDENCE_DIR: build/consumer-ci/python-host-imports
           HOST_PYTHON_311: ${{ steps.collection_python311.outputs.python-path }}
@@ -4929,6 +5248,8 @@ jobs:
         if: ${{ !cancelled() && matrix.profile == 'python' && steps.collection_python311.outcome == 'success' && steps.collection_python312.outcome == 'success' }}
         timeout-minutes: 20
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           HOST_PYTHON_311: ${{ steps.collection_python311.outputs.python-path }}
           HOST_PYTHON_312: ${{ steps.collection_python312.outputs.python-path }}
         run: |
@@ -4979,6 +5300,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -4987,6 +5309,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -5003,6 +5327,46 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - name: Install the ordinary Java compiler
+        if: matrix.profile == 'jvm'
+        uses: ./.github/actions/temurin
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
+      - name: Install C# for the combined Maven receiver build
+        if: matrix.profile == 'jvm'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.424'
+      - name: Install Ruby for the combined Maven receiver build
+        if: matrix.profile == 'jvm'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - name: Install the isolated nominal C# SDK
+        if: matrix.profile == 'dotnet'
+        timeout-minutes: 20
+        uses: actions/setup-dotnet@v6
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424
+        with:
+          dotnet-version: '8.0.424'
+      - name: Install the ordinary C# compiler
+        if: matrix.profile == 'dotnet'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.424'
+      - name: Install Ruby for the combined NuGet transfer build
+        if: matrix.profile == 'dotnet'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - name: Install the ordinary Ruby runtime
+        if: matrix.profile == 'ruby'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
       - uses: ./.github/actions/consumer-toolchains
         with:
           rust: 'true'
@@ -5014,10 +5378,6 @@ jobs:
       - name: Verify Maven plugin inputs for the shared managed registry check
         uses: ./.github/actions/consumer-maven
         timeout-minutes: 12
-      - name: Restore packages and execute real Lean
-        id: consumer
-        continue-on-error: true
-        run: npm run test:consumer:managed
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
@@ -5031,28 +5391,6 @@ jobs:
       - name: Install the TAP log verifier
         timeout-minutes: 20
         run: sudo apt-get install -y ripgrep
-      - name: Install the ordinary C# compiler
-        if: matrix.profile == 'dotnet'
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '8.0.424'
-      - name: Install Ruby for the combined NuGet transfer build
-        if: matrix.profile == 'dotnet'
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3.12'
-      - name: Compile ordinary Lean APIs and install relocated NuGet releases
-        if: matrix.profile == 'dotnet'
-        id: ordinary_dotnet
-        continue-on-error: true
-        env:
-          LEAN_BRIDGE_NATIVE_DOTNET_TEST: "1"
-        run: |
-          source scripts/env.sh
-          status=0
-          node --test tests/native-dotnet.test.mjs || status=1
-          npm run test:dotnet-host-records || status=1
-          exit "$status"
       - name: Install dependencies for type_corpus_dotnet
         timeout-minutes: 20
         if: matrix.profile == 'dotnet'
@@ -5062,10 +5400,56 @@ jobs:
           test -x /usr/bin/gdb
           /usr/bin/gdb --version
           cat /proc/sys/kernel/yama/ptrace_scope
+      - name: Install dependencies for ordinary_jvm
+        timeout-minutes: 20
+        if: matrix.profile == 'jvm'
+        run: |
+          bash scripts/install-ci-apt.sh maven unzip
+      - name: Install dependencies for type_corpus_jvm
+        timeout-minutes: 20
+        if: matrix.profile == 'jvm'
+        run: |
+          sudo apt-get install -y python3-venv pkg-config gdb
+          # Installed JVM Fin entry counters run each probe as GDB's own child; record the debugger and ptrace policy.
+          test -x /usr/bin/gdb
+          /usr/bin/gdb --version
+          cat /proc/sys/kernel/yama/ptrace_scope
+      - name: Install dependencies for type_corpus_ruby
+        timeout-minutes: 20
+        if: matrix.profile == 'ruby'
+        run: |
+          sudo apt-get install -y python3-venv pkg-config gdb
+          # Installed Ruby Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.
+          test -x /usr/bin/gdb
+          /usr/bin/gdb --version
+          cat /proc/sys/kernel/yama/ptrace_scope
+      - name: Prepare Rust for managed package builds
+        timeout-minutes: 20
+        run: bash scripts/bootstrap-rust-ci.sh
+      - name: Restore packages and execute real Lean
+        id: consumer
+        continue-on-error: true
+        run: npm run test:consumer:managed
+      - name: Compile ordinary Lean APIs and install relocated NuGet releases
+        if: matrix.profile == 'dotnet'
+        id: ordinary_dotnet
+        continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
+          LEAN_BRIDGE_NATIVE_DOTNET_TEST: "1"
+        run: |
+          source scripts/env.sh
+          status=0
+          node --test tests/native-dotnet.test.mjs || status=1
+          npm run test:dotnet-host-records || status=1
+          exit "$status"
       - name: Compare installed NuGet corpus packages with fresh Lean results
         if: matrix.profile == 'dotnet'
         id: type_corpus_dotnet
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           bash scripts/bootstrap-rust-ci.sh
           export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
@@ -5194,14 +5578,6 @@ jobs:
           test -s build/recursive/dotnet-conflicts.json
           test -s build/type-corpus/dotnet.json
           test -s build/type-corpus/reviewed-native-dotnet.json
-      - name: Install the isolated nominal C# SDK
-        if: matrix.profile == 'dotnet'
-        timeout-minutes: 20
-        uses: actions/setup-dotnet@v6
-        env:
-          DOTNET_INSTALL_DIR: ${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424
-        with:
-          dotnet-version: '8.0.424'
       - name: Require nominal C# packages on the pinned SDK
         if: matrix.profile == 'dotnet'
         timeout-minutes: 45
@@ -5290,32 +5666,13 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 30
-      - name: Install C# for the combined Maven receiver build
-        if: matrix.profile == 'jvm'
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '8.0.424'
-      - name: Install Ruby for the combined Maven receiver build
-        if: matrix.profile == 'jvm'
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3.12'
-      - name: Install the ordinary Java compiler
-        if: matrix.profile == 'jvm'
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '22.0.2'
-      - name: Install dependencies for ordinary_jvm
-        timeout-minutes: 20
-        if: matrix.profile == 'jvm'
-        run: |
-          sudo apt-get install -y maven unzip
       - name: Compile ordinary Lean APIs and install Maven packages in Java and Kotlin
         if: matrix.profile == 'jvm'
         id: ordinary_jvm
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_NATIVE_JVM_TEST: "1"
         run: |
           mkdir -p build
@@ -5332,19 +5689,12 @@ jobs:
           export LEAN_BRIDGE_JVM_IO_M2_SEED="$RUNNER_TEMP/jvm-record-m2"
           node scripts/seed-candidate-jvm-maven.mjs "$LEAN_BRIDGE_CONSUMER_MAVEN_FEED" "$LEAN_BRIDGE_JVM_IO_M2_SEED"
           npm run test:jvm-host-records
-      - name: Install dependencies for type_corpus_jvm
-        timeout-minutes: 20
-        if: matrix.profile == 'jvm'
-        run: |
-          sudo apt-get install -y python3-venv pkg-config gdb
-          # Installed JVM Fin entry counters run each probe as GDB's own child; record the debugger and ptrace policy.
-          test -x /usr/bin/gdb
-          /usr/bin/gdb --version
-          cat /proc/sys/kernel/yama/ptrace_scope
       - name: Compare isolated Java and Kotlin corpus consumers with fresh Lean
         if: matrix.profile == 'jvm'
         id: type_corpus_jvm
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           bash scripts/bootstrap-rust-ci.sh
           export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
@@ -5517,11 +5867,6 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 30
-      - name: Install the ordinary Ruby runtime
-        if: matrix.profile == 'ruby'
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3.12'
       - name: Build ordinary Lean APIs and install relocated RubyGems releases
         if: matrix.profile == 'ruby'
         id: ordinary_ruby
@@ -5537,6 +5882,9 @@ jobs:
       - name: Verify installed Ruby worker bindings and host-object record fields
         if: ${{ !cancelled() && matrix.profile == 'ruby' && steps.ordinary_ruby.outcome == 'success' }}
         timeout-minutes: 25
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           LEAN_BRIDGE_RUBY="$(command -v ruby)"
           export LEAN_BRIDGE_RUBY
@@ -5547,19 +5895,12 @@ jobs:
           npm run test:ruby-host-workers || status=1
           npm run test:ruby-host-records || status=1
           exit "$status"
-      - name: Install dependencies for type_corpus_ruby
-        timeout-minutes: 20
-        if: matrix.profile == 'ruby'
-        run: |
-          sudo apt-get install -y python3-venv pkg-config gdb
-          # Installed Ruby Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.
-          test -x /usr/bin/gdb
-          /usr/bin/gdb --version
-          cat /proc/sys/kernel/yama/ptrace_scope
       - name: Compare installed Ruby corpus packages with fresh Lean results
         if: matrix.profile == 'ruby'
         id: type_corpus_ruby
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           bash scripts/bootstrap-rust-ci.sh
           export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
@@ -5983,6 +6324,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -5991,6 +6333,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -6005,6 +6349,20 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - name: Install the ordinary Java compiler
+        uses: ./.github/actions/temurin
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
+      - name: Install C# for the combined Maven receiver build
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.424'
+      - name: Install Ruby for the combined Maven receiver build
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
       - uses: ./.github/actions/consumer-toolchains
         with:
           rust: 'true'
@@ -6026,23 +6384,10 @@ jobs:
       - name: Install the TAP log verifier
         timeout-minutes: 20
         run: sudo apt-get install -y ripgrep
-      - name: Install C# for the combined Maven receiver build
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '8.0.424'
-      - name: Install Ruby for the combined Maven receiver build
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.3.12'
-      - name: Install the ordinary Java compiler
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '22.0.2'
       - name: Install Maven and the corpus helper packages
         timeout-minutes: 20
         run: |
-          sudo apt-get install -y maven unzip python3-venv pkg-config
+          bash scripts/install-ci-apt.sh maven unzip python3-venv pkg-config
       - name: Install the pinned Kotlin compiler
         run: |
           mkdir -p build
@@ -6083,7 +6428,7 @@ jobs:
           test -s build/owned-jvm-transfer-packaging/reviewed.json
           npm run test:owned-jvm-borrows > build/owned-jvm-borrows.log 2>&1
           cat build/owned-jvm-borrows.log
-          rg '^# pass 8$' build/owned-jvm-borrows.log
+          rg '^# pass 9$' build/owned-jvm-borrows.log
           rg '^# fail 0$' build/owned-jvm-borrows.log
           rg '^# skipped 0$' build/owned-jvm-borrows.log
           test -s build/owned-jvm-borrows/ordinary.json
@@ -6184,12 +6529,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -6276,12 +6624,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -6402,6 +6753,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -6410,6 +6762,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -6430,10 +6784,6 @@ jobs:
         uses: cachix/install-nix-action@v31
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
-      - name: Install the archive and invoke the component through Wasmtime
-        id: consumer
-        continue-on-error: true
-        run: npm run test:consumer:wasi
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
@@ -6441,14 +6791,26 @@ jobs:
         timeout-minutes: 20
         run: |
           sudo apt-get update && sudo apt-get install -y build-essential cmake pkg-config zstd ripgrep
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          wasmtime: 'true'
+      - name: Prepare Lean and Wasm tools before installing the WASI consumer
+        timeout-minutes: 20
+        run: |
+          bash scripts/bootstrap-toolchains.sh --lean-only
+          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
+      - name: Install the archive and invoke the component through Wasmtime
+        id: consumer
+        continue-on-error: true
+        run: npm run test:consumer:wasi
       - name: Compile ordinary Lean APIs and consume relocated WIT packages
         id: ordinary_wit
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_NATIVE_WIT_TEST: "1"
         run: |
-          bash scripts/bootstrap-toolchains.sh --lean-only
-          bash scripts/bootstrap-toolchains.sh --wasm-tools-only
           (
             set -euo pipefail
             test "$(uname -sm)" = 'Linux x86_64'
@@ -6556,6 +6918,9 @@ jobs:
       - name: Execute recursive WIT callbacks and owned closures
         id: recursive_wit
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           export LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api"
           source scripts/env.sh
@@ -6699,8 +7064,8 @@ jobs:
           export LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api"
           source scripts/env.sh
           npm run test:owned-wit-borrows 2>&1 | tee build/wit-owned-borrows.log
-          rg '^# tests 8$' build/wit-owned-borrows.log
-          rg '^# pass 8$' build/wit-owned-borrows.log
+          rg '^# tests 9$' build/wit-owned-borrows.log
+          rg '^# pass 9$' build/wit-owned-borrows.log
           rg '^# fail 0$' build/wit-owned-borrows.log
           rg '^# cancelled 0$' build/wit-owned-borrows.log
           rg '^# skipped 0$' build/wit-owned-borrows.log
@@ -6738,6 +7103,8 @@ jobs:
       - name: Record WIT and WASI observations
         if: always()
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           test_result="${{ steps.consumer.outcome == 'success' && steps.ordinary_wit.outcome == 'success' && steps.structured_wit.outcome == 'success' && steps.recursive_wit.outcome == 'success' && steps.type_corpus_wit.outcome == 'success' && steps.owned_wit_projection.outcome == 'success' && steps.owned_wit_native.outcome == 'success' && steps.owned_wit_session.outcome == 'success' && steps.owned_wit_package.outcome == 'success' && steps.owned_wit_callback_packages.outcome == 'success' && steps.owned_wit_transfers.outcome == 'success' && steps.owned_wit_borrows.outcome == 'success' && 'passed' || 'failed' }}"
           executed="${{ steps.consumer.outcome == 'success' && steps.ordinary_wit.outcome == 'success' && steps.structured_wit.outcome == 'success' && steps.recursive_wit.outcome == 'success' && steps.type_corpus_wit.outcome == 'success' && steps.owned_wit_projection.outcome == 'success' && steps.owned_wit_native.outcome == 'success' && steps.owned_wit_session.outcome == 'success' && steps.owned_wit_package.outcome == 'success' && steps.owned_wit_callback_packages.outcome == 'success' && steps.owned_wit_transfers.outcome == 'success' && steps.owned_wit_borrows.outcome == 'success' && 'true' || 'false' }}"
@@ -6842,6 +7209,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -6867,6 +7235,8 @@ jobs:
             /src/
             /tests/
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Docker source closure is sparse and bounded
         shell: bash
         run: |
@@ -6923,6 +7293,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -6931,6 +7302,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -7045,6 +7418,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - *warm-attributes
       - name: Check out the exact observation writer
         uses: actions/checkout@v6
         with:
@@ -7052,6 +7426,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -7102,6 +7478,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - *warm-attributes
       - name: Check out the exact receipt verifier
         uses: actions/checkout@v6
         with:
@@ -7109,6 +7486,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -7144,6 +7523,8 @@ jobs:
     needs:
       - callback-runtime
       - type-surface-authentication
+      - projection-runtime
+      - combined-native-projection
       - host-null-systems
       - wasi-qualifications
       - documentation
@@ -7183,6 +7564,7 @@ jobs:
       - optional-parameter-matrix
     runs-on: ubuntu-24.04
     steps:
+      - *warm-attributes
       - name: Require both C and C++ acceptance jobs
         if: needs.native-consumers.result != 'success' || needs.native-c-family-values.result != 'success'
         run: exit 1
@@ -7194,6 +7576,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         if: always()
         uses: actions/setup-node@v6
@@ -7220,6 +7604,9 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 30
+      - name: Enforce the combined native projection
+        if: needs.projection-runtime.result != 'success' || needs.combined-native-projection.result != 'success'
+        run: exit 1
       - name: Enforce owned JavaScript and Wasm execution
         if: needs.owned-javascript-wasm.result != 'success'
         run: exit 1

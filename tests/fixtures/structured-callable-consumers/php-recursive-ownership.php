@@ -50,11 +50,11 @@ foreach(cases(2) as $shape=>[$value,$other]) {
     $outputScope=new GraphScope($schema);$output=$outputScope->allocate($schema->nodes[$type]['size']);
     $replyScope=new GraphScope($schema);$frame=new NativeCallableFrame($replyScope);$invoked=0;
     $callback=static function($input) use (&$invoked,$value) {++$invoked;return $value;};
-    // This probe exercises a valid callback result, so it has no recovery value.
-    $descriptor=$borrow->invoke($runtime,$signature,$callback,$frame,null);
+    // The callback is parameter 1, after the input. Its valid result needs no recovery value.
+    $descriptor=$borrow->invoke($runtime,$signature,$callback,$frame,null,1);
     try {
         ensure($forward->php_recursive_forward(\FFI::addr($descriptor),$roots[0],$output)===0);
-        ensure($frame->failure===null && $invoked===1);
+        ensure($frame->failure===null && $invoked===1 && $frame->replyArgument===1);
         // Check every root and child span against live owners before reading it.
         if(!owned($type,$output)) {
             ensure($mutant,'reply owner expired in baseline');$errors[]=$shape;

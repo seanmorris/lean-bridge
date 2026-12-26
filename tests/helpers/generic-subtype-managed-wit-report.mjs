@@ -132,7 +132,7 @@ export const checkGenericSubtypeManagedWitReport = async (read, selected) => {
 		for(const consumer of report.consumers)
 		{
 			assert.equal((await read(`consumer.${consumer.profile === "java" ? "java" : "kt"}`)).toString()
-				, await genericSubtypeManagedWitCaller(host, route, consumer.profile));
+				, await genericSubtypeManagedWitCaller(host, route, consumer.profile, producerCommit));
 			assert.equal(consumer.observations.length, 3);
 			for(const observation of consumer.observations) assertObservation(observation);
 			executions += consumer.observations.length;
@@ -141,7 +141,7 @@ export const checkGenericSubtypeManagedWitReport = async (read, selected) => {
 	else
 	{
 		const extension = { dotnet: "cs", php: "php", wit: "c" }[host];
-		assert.equal((await read(`consumer.${extension}`)).toString(), await genericSubtypeManagedWitCaller(host, route));
+		assert.equal((await read(`consumer.${extension}`)).toString(), await genericSubtypeManagedWitCaller(host, route, null, producerCommit));
 		assert.equal(report.observations.length, host === "dotnet" ? 3 : host === "php" ? 4 : 2);
 		for(const observation of report.observations) assertObservation(observation);
 		executions = report.observations.length;

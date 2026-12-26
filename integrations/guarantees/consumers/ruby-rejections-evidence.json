@@ -1,0 +1,354 @@
+[
+  {
+    "label": "ruby/ordinary/intervals",
+    "issues": [],
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "589c907701d7763b4a01be06625e1bc508e0a3d4413d5480b53c1a1392dc42ff",
+    "archive": {
+      "bytes": 50092032,
+      "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+      "sha256": "be9eda482f3018ee85aca11ea9871ed10584dd355c51d1d76c73fd75c7ac9152"
+    },
+    "bindingIrSha256": "e6238134bc40eddc5784a7e2c75f64e87bd26f0e8d20033d356620a0d42ec12f",
+    "sourceSha256": "5e4e62a3c8ac8c8f4223265a9ef2899c45deb5ea07b5bfa41d83e9c9ff87bd3b",
+    "rbsSha256": "c40203a109f0a44b4a56ec54c56cb3be42ff56ab0895dbe9370121fa98818569",
+    "parameter": "value",
+    "clientSha256": "e9a7a4913d1df4e5434869de0dc881b3b8118a71d85b5781eba01526e8522546",
+    "probeSha256": "388e97b73c3d02088f1780650af22573867e1f7884d3d756b3e0c67072ef7f4e",
+    "observed": [
+      [
+        "width.parameter",
+        "value"
+      ],
+      [
+        "width.ordinary",
+        7
+      ],
+      [
+        "width.order",
+        "RangeError"
+      ],
+      [
+        "width.equal",
+        0
+      ],
+      [
+        "width.boolean",
+        "conversion"
+      ],
+      [
+        "widths.endpoint",
+        [
+          "interval.reversed",
+          0,
+          [
+            1,
+            0,
+            "hi"
+          ]
+        ]
+      ],
+      [
+        "width.forged",
+        "TypeError"
+      ],
+      [
+        "width.recovery",
+        7
+      ]
+    ]
+  },
+  {
+    "label": "ruby/ordinary/borrow",
+    "issues": [],
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "10f85eb84e83d8c185b5205b20d1385e847baba114a7747f1375b261033d360b",
+    "archive": {
+      "bytes": 52794880,
+      "path": "archives/borrow-1.0.0-x86_64-linux.gem",
+      "sha256": "bd7ece38353d63061b29010b546c8d01d605390b869342b1d7b40ccdd2cb4ff1"
+    },
+    "bindingIrSha256": "ef886adf7425f06d7e6858db1d4b265b59f04e8fa91631fac08f0f75da2bedd7",
+    "sourceSha256": "9836073b97105807043118e952b1d162256bfd128a070134a8d896787ad12c92",
+    "rbsSha256": "475663bca5150da8116dd10e22b738b28fb7214c408c48ed0b8cfe337fb694d0",
+    "parameter": "ticket",
+    "clientSha256": "d82d75db621d36b55bf9efc5166e25ef7419e6637c98235c5cff86dc659d49b7",
+    "probeSha256": "1e8b20b118348ef9aeebce77cc368755afd164de51503900b956667e7e6d8997",
+    "observed": [
+      [
+        "retain_ticket.parameter",
+        "ticket"
+      ],
+      [
+        "retain_ticket.type",
+        "TypeError"
+      ],
+      [
+        "retain_ticket.check",
+        null
+      ],
+      [
+        "transfer.alias",
+        [
+          "LeanBridgeError",
+          1
+        ]
+      ],
+      [
+        "transfer.recovery",
+        42
+      ],
+      [
+        "transfer.moved",
+        42
+      ],
+      [
+        "retain_ticket.expired",
+        [
+          "LeanBridgeError",
+          4
+        ]
+      ],
+      [
+        "retain_ticket.copy",
+        42
+      ]
+    ]
+  },
+  {
+    "label": "ruby/ordinary/transfer",
+    "issues": [],
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "d80e55f470fc1b9350ecc8feaa6074cac6cfc8c5f786d07dbaa219a9bf496e1c",
+    "archive": {
+      "bytes": 52838400,
+      "path": "archives/transfer-1.0.0-x86_64-linux.gem",
+      "sha256": "e452db68e0ab6a4bf9b2c59b5f5bea2f116f10cc5af6d602028b6220664811dd"
+    },
+    "bindingIrSha256": "3d22a667ffda24fd794089527607fedbe89de32256746c484f03bbc31d73fea3",
+    "sourceSha256": "15efe0c391e2d8d1e08a65eb835901efc3847ca9f73e24becd0acab7e9d69911",
+    "rbsSha256": "894e0d00c59e3f49b077cbc644dfe97f09bf2ffc357fb9dcb8b6bad5edd12df3",
+    "parameter": "ticket",
+    "clientSha256": "d82d75db621d36b55bf9efc5166e25ef7419e6637c98235c5cff86dc659d49b7",
+    "probeSha256": "1e8b20b118348ef9aeebce77cc368755afd164de51503900b956667e7e6d8997",
+    "observed": [
+      [
+        "retain_ticket.parameter",
+        "ticket"
+      ],
+      [
+        "retain_ticket.type",
+        "TypeError"
+      ],
+      [
+        "retain_ticket.check",
+        null
+      ],
+      [
+        "transfer.alias",
+        [
+          "LeanBridgeError",
+          1
+        ]
+      ],
+      [
+        "transfer.recovery",
+        42
+      ],
+      [
+        "transfer.moved",
+        42
+      ],
+      [
+        "retain_ticket.expired",
+        [
+          "LeanBridgeError",
+          4
+        ]
+      ],
+      [
+        "retain_ticket.copy",
+        42
+      ]
+    ]
+  },
+  {
+    "label": "ruby/reviewed/intervals",
+    "issues": [],
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "831bd299b42f58878e281415d5626bc59af8d747b06699d9052007a46ccad0ea",
+    "archive": {
+      "bytes": 50095616,
+      "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+      "sha256": "3ae5c3e7539efb42540b1e5b925aeca0ed4e03ede0dd3a37e8385b498bb632ab"
+    },
+    "bindingIrSha256": "7e3f08fde3c28e9ab95c894eaf223811d185789cec7a063f9cc6c94e8a09d309",
+    "sourceSha256": "b6f2ca55a09bf451c89454f9125883bb2a1e2da8896f32841821084cd89cc62e",
+    "rbsSha256": "05dd2c430d7ecf558bf6aa3caadf9c1205dbd6048de43b29c6c87dc954bf7c23",
+    "parameter": "interval",
+    "clientSha256": "e9a7a4913d1df4e5434869de0dc881b3b8118a71d85b5781eba01526e8522546",
+    "probeSha256": "388e97b73c3d02088f1780650af22573867e1f7884d3d756b3e0c67072ef7f4e",
+    "observed": [
+      [
+        "width.parameter",
+        "interval"
+      ],
+      [
+        "width.ordinary",
+        7
+      ],
+      [
+        "width.order",
+        "RangeError"
+      ],
+      [
+        "width.equal",
+        0
+      ],
+      [
+        "width.boolean",
+        "conversion"
+      ],
+      [
+        "widths.endpoint",
+        [
+          "interval.reversed",
+          0,
+          [
+            1,
+            0,
+            "hi"
+          ]
+        ]
+      ],
+      [
+        "width.forged",
+        "TypeError"
+      ],
+      [
+        "width.recovery",
+        7
+      ]
+    ]
+  },
+  {
+    "label": "ruby/reviewed/borrow",
+    "issues": [],
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "0ce941ba508b71f8997d5db597c872844a236dc0a462608805fb02fff61892b9",
+    "archive": {
+      "bytes": 52802560,
+      "path": "archives/borrow-1.0.0-x86_64-linux.gem",
+      "sha256": "295b16ca995bc57aea33b3017c13d837e668cd4b83242fb4b2c30ba58b1314f3"
+    },
+    "bindingIrSha256": "3a43e3f6f8cc9009ede69f5d8c588aec3508f1190a62cc556bed815f7617aeb6",
+    "sourceSha256": "efd1df3cd1e70d3b219a77d872868cd22e0d9c2242d076d34f4c7d39906d62db",
+    "rbsSha256": "3aecaad05f57c12fda076fb89f5496dffa24c77bef18e046926bdadb543b96b0",
+    "parameter": "owner0",
+    "clientSha256": "d82d75db621d36b55bf9efc5166e25ef7419e6637c98235c5cff86dc659d49b7",
+    "probeSha256": "1e8b20b118348ef9aeebce77cc368755afd164de51503900b956667e7e6d8997",
+    "observed": [
+      [
+        "retain_ticket.parameter",
+        "owner0"
+      ],
+      [
+        "retain_ticket.type",
+        "TypeError"
+      ],
+      [
+        "retain_ticket.check",
+        null
+      ],
+      [
+        "transfer.alias",
+        [
+          "LeanBridgeError",
+          1
+        ]
+      ],
+      [
+        "transfer.recovery",
+        42
+      ],
+      [
+        "transfer.moved",
+        42
+      ],
+      [
+        "retain_ticket.expired",
+        [
+          "LeanBridgeError",
+          4
+        ]
+      ],
+      [
+        "retain_ticket.copy",
+        42
+      ]
+    ]
+  },
+  {
+    "label": "ruby/reviewed/transfer",
+    "issues": [],
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "9040565a7c7f482987080aae36a60c510876baeb3d94f91be472dbdd806fbcc6",
+    "archive": {
+      "bytes": 52847104,
+      "path": "archives/transfer-1.0.0-x86_64-linux.gem",
+      "sha256": "6f9c3d817e5319dc2b68f9919029128fdc50d102de77dcc9bc0b01075c7cba61"
+    },
+    "bindingIrSha256": "a9cdd6ac4a9a5ed7dc9828e1322e5bad7933cf87558a92d0005b777dc2b7ac7a",
+    "sourceSha256": "ecd64c97704c2e78b0f56afd84a124948cb03e79f7ce09e6d7a85eee24a59afa",
+    "rbsSha256": "dcfc4be418d7c321aa021a7ce70c54cc523502b025691224fc97df5919e99047",
+    "parameter": "arg0",
+    "clientSha256": "d82d75db621d36b55bf9efc5166e25ef7419e6637c98235c5cff86dc659d49b7",
+    "probeSha256": "1e8b20b118348ef9aeebce77cc368755afd164de51503900b956667e7e6d8997",
+    "observed": [
+      [
+        "retain_ticket.parameter",
+        "arg0"
+      ],
+      [
+        "retain_ticket.type",
+        "TypeError"
+      ],
+      [
+        "retain_ticket.check",
+        null
+      ],
+      [
+        "transfer.alias",
+        [
+          "LeanBridgeError",
+          1
+        ]
+      ],
+      [
+        "transfer.recovery",
+        42
+      ],
+      [
+        "transfer.moved",
+        42
+      ],
+      [
+        "retain_ticket.expired",
+        [
+          "LeanBridgeError",
+          4
+        ]
+      ],
+      [
+        "retain_ticket.copy",
+        42
+      ]
+    ]
+  }
+]

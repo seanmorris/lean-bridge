@@ -30,6 +30,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/actions/temurin/
             /src/
             /scripts/
             /tests/helpers/
@@ -59,10 +60,11 @@ jobs:
           cache: npm
           cache-dependency-path: candidate/package-lock.json
       - uses: ./candidate/.github/actions/bounded-apt
-      - uses: actions/setup-java@v4
+      - uses: ./verifier/.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       # The original fixed-bound publisher picked the highest 8.0 SDK (.428).
       # Its downstream callers still require .424, as do the other two publishers.
       - name: Isolate the original fixed-bound publisher SDKs

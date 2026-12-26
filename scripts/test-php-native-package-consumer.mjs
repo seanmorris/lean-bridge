@@ -96,17 +96,28 @@ echo json_encode($result, JSON_THROW_ON_ERROR);
 
 	const extension = join(packageRoot, "lib/php/lean_alpha.so");
 	const boundarySource = await readFile(new URL("../tests/fixtures/php-uint32-boundaries.php", import.meta.url), "utf8");
+	const argumentSource = await readFile(new URL("../tests/fixtures/php-strict-arguments.php", import.meta.url), "utf8");
+	const argumentChecks = {};
 	const boundaryChecks = {};
 	for(const [mode, strict] of [["strict", 1], ["weak", 0]])
 	{
-		const boundaryFile = join(consumer, `uint32-${mode}.php`);
-		await writeFile(boundaryFile, boundarySource.replace("strict_types=1", `strict_types=${strict}`));
-		const { stdout, stderr } = await run("php", [
-			"-n", "-d", `extension=${extension}`, "-r"
-			, `require ${JSON.stringify(join(composerPackage, "vendor/autoload.php"))}; echo json_encode(require ${JSON.stringify(boundaryFile)}, JSON_THROW_ON_ERROR);`
-		]);
-		assert.equal(stderr, "");
-		const report = JSON.parse(stdout);
+		const probe = async (name, source) => {
+			const file = join(consumer, `${name}-${mode}.php`);
+			assert.ok(source.includes("declare(strict_types=1);"));
+			await writeFile(file, source.replace("strict_types=1", `strict_types=${strict}`));
+			const { stdout, stderr } = await run("php", [
+				"-n", "-d", `extension=${extension}`, "-r"
+				, `require ${JSON.stringify(join(composerPackage, "vendor/autoload.php"))}; echo json_encode(require ${JSON.stringify(file)}, JSON_THROW_ON_ERROR);`
+			]);
+			assert.equal(stderr, "");
+			return JSON.parse(stdout);
+		};
+		argumentChecks[mode] = await probe("arguments", argumentSource);
+		assert.deepEqual(argumentChecks[mode], {
+			rejected: ["box", "enabled", "count", "label", "element", "bytes", "capture", "callback", "adder"]
+			, reused: 42
+		});
+		const report = await probe("uint32", boundarySource);
 		assert.equal(report.integerBytes, 8);
 		assert.deepEqual(report.values, ["0", "2147483647", "2147483648", "4294967295"]);
 		assert.equal(report.liveIdentities, 0);
@@ -154,7 +165,7 @@ echo json_encode($result, JSON_THROW_ON_ERROR);
 		, iterations: performance.iterations
 		, durationNanoseconds: performance.durationNanoseconds
 	});
-	process.stdout.write(`${JSON.stringify({ ...result, boundaryChecks }, null, 2)}\n`);
+	process.stdout.write(`${JSON.stringify({ ...result, boundaryChecks, argumentChecks }, null, 2)}\n`);
 } finally
 {
 	await rm(consumer, { recursive: true, force: true });

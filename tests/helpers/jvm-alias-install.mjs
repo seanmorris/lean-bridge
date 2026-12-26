@@ -36,8 +36,10 @@ const targets = {
  * @param options - Exact prepared package.
  * @param options.jar - Absolute archive path.
  * @param options.consumer - Private working directory.
+ * @param options.path - Ordinary Lean or reviewed binding IR.
  */
-export const checkJvmAliasPackage = async ({ jar, consumer }) => {
+export const checkJvmAliasPackage = async ({ jar, consumer, path }) => {
+	assert.ok(["ordinary-source", "reviewed-ir"].includes(path));
 	const contents = async path => (await runCopied("/usr/bin/unzip", ["-p", jar, path], consumer)).stdout;
 	const receipt = JSON.parse(await contents("META-INF/lean-bridge/package-receipt.json")), prefix = "META-INF/lean-bridge/jvm/";
 	const paths = ["binding-manifest.json", "README.md", ...["Api", "Scalars", "Packet"].map(name => `src/main/java/org/leanbridge/aliases/${name}.java`)];
@@ -56,7 +58,8 @@ export const checkJvmAliasPackage = async ({ jar, consumer }) => {
 		assert.ok(files["src/main/java/org/leanbridge/aliases/Api.java"].includes(`<code>${alias.name}</code>`));
 		assert.ok(files["README.md"].includes(`| \`${alias.name}\` |`));
 	}
-	for(const [name, pattern] of [["Api", /@param arg0 Contract type: <code>Count<\/code>/], ["Scalars", /@param vNat Contract type: <code>ANat<\/code>/], ["Packet", /@param rows Contract type: <code>Rows<\/code>/]])
+	const count = path === "ordinary-source" ? /@param value Contract type: <code>Count<\/code>/ : /@param value0 Contract type: <code>Count<\/code>/;
+	for(const [name, pattern] of [["Api", count], ["Scalars", /@param vNat Contract type: <code>ANat<\/code>/], ["Packet", /@param rows Contract type: <code>Rows<\/code>/]])
 		assert.match(files[`src/main/java/org/leanbridge/aliases/${name}.java`], pattern);
 	return { aliases: sort(aliases)
 		, files: Object.fromEntries(Object.entries(files).map(([path, source]) => [path, sha256(source)]))

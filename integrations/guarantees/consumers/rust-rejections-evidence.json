@@ -1,0 +1,488 @@
+[
+  {
+    "label": "rust/ordinary/intervals",
+    "issues": [],
+    "observed": [
+      {
+        "position": "width.privateConstructor",
+        "file": "src/main.rs",
+        "line": 4,
+        "column": 9,
+        "code": "E0423",
+        "sourceSha256": "9b21420dc52e55b9c31c4436fe30f992ff0d317ffe59c2058bc342abd393d111"
+      },
+      {
+        "position": "width.wrongArgument",
+        "file": "src/main.rs",
+        "line": 4,
+        "column": 29,
+        "code": "E0308",
+        "sourceSha256": "e59eaf1f9cca566eb1197deaf8580e96252e53157b131ee1250693695e11eeeb"
+      },
+      {
+        "position": "width.mutateBorrow",
+        "file": "src/main.rs",
+        "line": 4,
+        "column": 43,
+        "code": "E0506",
+        "sourceSha256": "5e92611308715f95ad52c262c9fb26b7e6536ea072247115dcef953a492040f3"
+      },
+      {
+        "position": "width.moveBorrow",
+        "file": "src/main.rs",
+        "line": 4,
+        "column": 48,
+        "code": "E0505",
+        "sourceSha256": "97c2de26de7db65ed269eafc18e0079e5abf38bb41153f2605c85f65ea382d92"
+      }
+    ],
+    "report": {
+      "route": "ordinary",
+      "parameter": "value",
+      "receiptSha256": "ac245e51108db676ce6331532c46810e6231afc4fd918a126953a7c3a3a703c5",
+      "archives": [
+        {
+          "bytes": 51346608,
+          "path": "archives/intervals-1.0.0.crate",
+          "sha256": "2e80f2799934d641d14f558744117e62e0af799d50614f74423db5d136246d0f"
+        }
+      ],
+      "bindingIrSha256": "61ac0c1c6eed6aa5a04d68eabbb4548716731a2c2681b4d115103154e2ac04da",
+      "apiSha256": "a4cfe27bbe7d9a19201d63fdb8d0d45fcadb424ff9170bb11e70cae052751db0",
+      "clientSha256": "73c5bdcad23e21c01d2f104cb0049bd54819856220a38540789afba9ce293ac0",
+      "guideExampleSha256": "f3e8d06f9f2b83644b3419f58d5ba9713119ab6e2b2b9de0cd02aa8607f143de",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "rejected": [
+        "E0423",
+        "E0308",
+        "E0506",
+        "E0505"
+      ],
+      "output": "interval.reversed [1, 2, hi] recovered=7,0,2"
+    }
+  },
+  {
+    "label": "rust/reviewed/intervals",
+    "issues": [],
+    "observed": [
+      {
+        "position": "width.privateConstructor",
+        "file": "src/main.rs",
+        "line": 4,
+        "column": 9,
+        "code": "E0423",
+        "sourceSha256": "9b21420dc52e55b9c31c4436fe30f992ff0d317ffe59c2058bc342abd393d111"
+      },
+      {
+        "position": "width.wrongArgument",
+        "file": "src/main.rs",
+        "line": 4,
+        "column": 29,
+        "code": "E0308",
+        "sourceSha256": "e59eaf1f9cca566eb1197deaf8580e96252e53157b131ee1250693695e11eeeb"
+      },
+      {
+        "position": "width.mutateBorrow",
+        "file": "src/main.rs",
+        "line": 4,
+        "column": 43,
+        "code": "E0506",
+        "sourceSha256": "5e92611308715f95ad52c262c9fb26b7e6536ea072247115dcef953a492040f3"
+      },
+      {
+        "position": "width.moveBorrow",
+        "file": "src/main.rs",
+        "line": 4,
+        "column": 48,
+        "code": "E0505",
+        "sourceSha256": "97c2de26de7db65ed269eafc18e0079e5abf38bb41153f2605c85f65ea382d92"
+      }
+    ],
+    "report": {
+      "route": "reviewed",
+      "parameter": "interval",
+      "receiptSha256": "2a5c178445d44f3d8c22177fecf2e177f2034f68b4faf8cf547d2eb31efb9a12",
+      "archives": [
+        {
+          "bytes": 51349465,
+          "path": "archives/intervals-1.0.0.crate",
+          "sha256": "5e34822011d8ee864a72116db8df889e942d4caca2a86c6af4a00393524c99b4"
+        }
+      ],
+      "bindingIrSha256": "af0d8f60eb52cd97f4f8d9c0ad567ff5ab5228cfd3d06e864860cffab77ed115",
+      "apiSha256": "5f322c03d9e386a903d539e75d8a6cbb45001f636f67ffee4636bd257c6c2e50",
+      "clientSha256": "73c5bdcad23e21c01d2f104cb0049bd54819856220a38540789afba9ce293ac0",
+      "guideExampleSha256": "f3e8d06f9f2b83644b3419f58d5ba9713119ab6e2b2b9de0cd02aa8607f143de",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "rejected": [
+        "E0423",
+        "E0308",
+        "E0506",
+        "E0505"
+      ],
+      "output": "interval.reversed [1, 2, hi] recovered=7,0,2"
+    }
+  },
+  {
+    "label": "rust/ordinary/borrow",
+    "issues": [],
+    "observed": [
+      {
+        "position": "transfer_ticket.useAfterMove",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 17,
+        "code": "E0382",
+        "sourceSha256": "af703fc8743eb7ea1403bc80087771edcf0134ccb1bda2a526faeb482171d86e"
+      },
+      {
+        "position": "transfer_ticket.immutableTicket",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 33,
+        "code": "E0308",
+        "sourceSha256": "85968e18e9046fe26f007f486a6a13a121d185ec1df7d0e85b91cea5ace57296"
+      },
+      {
+        "position": "transfer_ticket.sendTicket.storage",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`Rc<borrow::OwnedValueStorage<Resource<OwnedIdentity>>>` cannot be sent between threads safely",
+        "sourceSha256": "26f790eacb4ac1b78223a9c005466b60e5984a6cb4597d26e9523363d3049721"
+      }
+    ],
+    "report": {
+      "route": "ordinary",
+      "parameter": "value",
+      "receiptSha256": "35ed0b2c0d2c1c920405de12487731b4860d4bdf3380af10b865be96aa0bdaa8",
+      "archives": [
+        {
+          "bytes": 53960461,
+          "path": "archives/borrow-1.0.0.crate",
+          "sha256": "625795486efa61fa4f57ecb9e5d91651f7052dd1709b6a90b26c6196794bb6f1"
+        }
+      ],
+      "bindingIrSha256": "b14b4dcc6027bd950bb8c30d012e521f354c6a9c2b98fe15b4207ae809806ee6",
+      "apiSha256": "d41bf43bd006b4d685a21fd52f8907066ab707a6bd28dd368f86c5e148afb367",
+      "clientSha256": "ab05c0b9bc2c32b44b62910221171d8c26483b57de5f2c48b68889e6a385914d",
+      "name": "borrow",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "rejected": [
+        "E0382",
+        "E0308",
+        "E0277"
+      ],
+      "output": "rejected=borrow,ancestor expired=true retained=42 closure=42"
+    }
+  },
+  {
+    "label": "rust/reviewed/borrow",
+    "issues": [],
+    "observed": [
+      {
+        "position": "transfer_ticket.useAfterMove",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 17,
+        "code": "E0382",
+        "sourceSha256": "af703fc8743eb7ea1403bc80087771edcf0134ccb1bda2a526faeb482171d86e"
+      },
+      {
+        "position": "transfer_ticket.immutableTicket",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 33,
+        "code": "E0308",
+        "sourceSha256": "85968e18e9046fe26f007f486a6a13a121d185ec1df7d0e85b91cea5ace57296"
+      },
+      {
+        "position": "transfer_ticket.sendTicket.storage",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`Rc<borrow::OwnedValueStorage<Resource<OwnedIdentity>>>` cannot be sent between threads safely",
+        "sourceSha256": "26f790eacb4ac1b78223a9c005466b60e5984a6cb4597d26e9523363d3049721"
+      }
+    ],
+    "report": {
+      "route": "reviewed",
+      "parameter": "owner0",
+      "receiptSha256": "d4c2c264d630e099b4a7e2df368ecebd395ed1e4e3c8b4a9034c29e3f788f9c0",
+      "archives": [
+        {
+          "bytes": 53968583,
+          "path": "archives/borrow-1.0.0.crate",
+          "sha256": "32f3c69aa9d06ae071ccc9118964a79bad8e4687b01940a80bcef5854f66486e"
+        }
+      ],
+      "bindingIrSha256": "64ca9f89f6b37d18721404802751715b70ad57a44d8f8f8f1d4521c55c4a06ba",
+      "apiSha256": "b0053baf1a484013a96dc974542ea561ddc60c30bed3c97f59537ac5dcafbac0",
+      "clientSha256": "ab05c0b9bc2c32b44b62910221171d8c26483b57de5f2c48b68889e6a385914d",
+      "name": "borrow",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "rejected": [
+        "E0382",
+        "E0308",
+        "E0277"
+      ],
+      "output": "rejected=borrow,ancestor expired=true retained=42 closure=42"
+    }
+  },
+  {
+    "label": "rust/ordinary/transfer",
+    "issues": [],
+    "observed": [
+      {
+        "position": "retain_ticket.useAfterMove",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 17,
+        "code": "E0382",
+        "sourceSha256": "af703fc8743eb7ea1403bc80087771edcf0134ccb1bda2a526faeb482171d86e"
+      },
+      {
+        "position": "retain_ticket.immutableTicket",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 33,
+        "code": "E0308",
+        "sourceSha256": "26acba547f5279d13ae941057b967d986f65ba84312c1e1f44b33f73797dce20"
+      },
+      {
+        "position": "retain_ticket.sendTicket.pointer",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`*mut c_void` cannot be sent between threads safely",
+        "sourceSha256": "26f790eacb4ac1b78223a9c005466b60e5984a6cb4597d26e9523363d3049721"
+      },
+      {
+        "position": "retain_ticket.sendTicket.lease",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`Rc<transfer::owned_runtime::Lease>` cannot be sent between threads safely",
+        "sourceSha256": "26f790eacb4ac1b78223a9c005466b60e5984a6cb4597d26e9523363d3049721"
+      }
+    ],
+    "report": {
+      "route": "ordinary",
+      "parameter": "ticket",
+      "receiptSha256": "82c958325dfef9e0e00b84b0fbf7d40565275e86dba6f986bd6c68017d375208",
+      "archives": [
+        {
+          "bytes": 53990529,
+          "path": "archives/transfer-1.0.0.crate",
+          "sha256": "c76e47c815cd97c30cbde8022d91832ead366bcfc9752975d98254c2e7f6481f"
+        }
+      ],
+      "bindingIrSha256": "cbdbe748d7fee2cb7d314c367d7077a1658f2a090ee2c30affeefe06cad2a9c0",
+      "apiSha256": "6ae9955e62d338a1c97d4530a7d251da2e6110db5fe6a0a2db3c185e38905240",
+      "clientSha256": "ccabf00eb5ccdc342481a58444bf5c877e7dd9f7d2be227057536677513229c0",
+      "name": "transfer",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "rejected": [
+        "E0382",
+        "E0308",
+        "E0277"
+      ],
+      "output": "rejected=duplicate expired=true retained=42 callbacks=1"
+    }
+  },
+  {
+    "label": "rust/reviewed/transfer",
+    "issues": [],
+    "observed": [
+      {
+        "position": "retain_ticket.useAfterMove",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 17,
+        "code": "E0382",
+        "sourceSha256": "af703fc8743eb7ea1403bc80087771edcf0134ccb1bda2a526faeb482171d86e"
+      },
+      {
+        "position": "retain_ticket.immutableTicket",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 33,
+        "code": "E0308",
+        "sourceSha256": "26acba547f5279d13ae941057b967d986f65ba84312c1e1f44b33f73797dce20"
+      },
+      {
+        "position": "retain_ticket.sendTicket.pointer",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`*mut c_void` cannot be sent between threads safely",
+        "sourceSha256": "26f790eacb4ac1b78223a9c005466b60e5984a6cb4597d26e9523363d3049721"
+      },
+      {
+        "position": "retain_ticket.sendTicket.lease",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`Rc<transfer::owned_runtime::Lease>` cannot be sent between threads safely",
+        "sourceSha256": "26f790eacb4ac1b78223a9c005466b60e5984a6cb4597d26e9523363d3049721"
+      }
+    ],
+    "report": {
+      "route": "reviewed",
+      "parameter": "arg0",
+      "receiptSha256": "dac41ba329c8356349de42ea14310317bdb9ff7146d1932d63f0bde4dc912272",
+      "archives": [
+        {
+          "bytes": 54004310,
+          "path": "archives/transfer-1.0.0.crate",
+          "sha256": "a9f273fe4d97b421d17b8c59113c56f89c0bbecb1d5665090132385e1fe9fbff"
+        }
+      ],
+      "bindingIrSha256": "fa8e309dca5f10a4b1e310414aa29b3a98d8d5e1f6944e04f58cdef76f4cd2cc",
+      "apiSha256": "78f27237dcf59768191fdccd8f831a68b64be708f128d94c6d27be11c74e7822",
+      "clientSha256": "ccabf00eb5ccdc342481a58444bf5c877e7dd9f7d2be227057536677513229c0",
+      "name": "transfer",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "rejected": [
+        "E0382",
+        "E0308",
+        "E0277"
+      ],
+      "output": "rejected=duplicate expired=true retained=42 callbacks=1"
+    }
+  },
+  {
+    "label": "rust/ordinary/callbacksubtypes",
+    "issues": [],
+    "observed": [
+      {
+        "position": "closure.sendClosure.pointer",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`*const ()` cannot be sent between threads safely",
+        "sourceSha256": "bea103e6984978ac96ad03041d7c0d142eff78c161471055c22140d7bec8406b"
+      },
+      {
+        "position": "closure.sendClosure.marker",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`Rc<()>` cannot be sent between threads safely",
+        "sourceSha256": "bea103e6984978ac96ad03041d7c0d142eff78c161471055c22140d7bec8406b"
+      },
+      {
+        "position": "closure.wrongArgument",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 24,
+        "code": "E0308",
+        "sourceSha256": "85731435b1499402869ea5f90a9fb6abe3e9c61a63124ab468d0ed83844c4b12"
+      },
+      {
+        "position": "closure.useAfterMove",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 21,
+        "code": "E0382",
+        "sourceSha256": "8c7fbadfb6dd3df067bb224f1bcc46a9fa361b3e54a4bd7ca59e9d7d490e19f4"
+      }
+    ],
+    "report": {
+      "route": "ordinary",
+      "parameter": "callback",
+      "receiptSha256": "b046d6dde7325e3d3551561d8ba069739acd907a9a1841234f718eebb53bbc24",
+      "archives": [
+        {
+          "bytes": 51393465,
+          "path": "archives/callbacksubtypes-1.0.0.crate",
+          "sha256": "b98e67c48556d39916002361e4fd5d4ec879b3dbfdc7cb4a50a83f164975f149"
+        }
+      ],
+      "bindingIrSha256": "cfb95da61a3a08edf24f1aaaa945271f89d3256ccf08160237d7440b2c4497c5",
+      "apiSha256": "8670ff44b329299f4689c313efd46920c12e4f7ad391c7094424855016be4d74",
+      "clientSha256": "1885deb4b3124802f045bbfdf11fb282e10d9bcd3e47c0ec9f684e7a95a5aee5",
+      "name": "callbacksubtypes",
+      "guideExampleSha256": "2faee24ca5cda555295d9fa4ceeec5708460e87c58d8b6147a0f61b91a50f776",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "rejected": [
+        "E0277",
+        "E0308",
+        "E0382"
+      ],
+      "output": "fallback=0 replies=2 path=[1, value] recovered=1 closed=true"
+    }
+  },
+  {
+    "label": "rust/reviewed/callbacksubtypes",
+    "issues": [],
+    "observed": [
+      {
+        "position": "closure.sendClosure.pointer",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`*const ()` cannot be sent between threads safely",
+        "sourceSha256": "bea103e6984978ac96ad03041d7c0d142eff78c161471055c22140d7bec8406b"
+      },
+      {
+        "position": "closure.sendClosure.marker",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 20,
+        "code": "E0277",
+        "reason": "`Rc<()>` cannot be sent between threads safely",
+        "sourceSha256": "bea103e6984978ac96ad03041d7c0d142eff78c161471055c22140d7bec8406b"
+      },
+      {
+        "position": "closure.wrongArgument",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 24,
+        "code": "E0308",
+        "sourceSha256": "85731435b1499402869ea5f90a9fb6abe3e9c61a63124ab468d0ed83844c4b12"
+      },
+      {
+        "position": "closure.useAfterMove",
+        "file": "src/main.rs",
+        "line": 3,
+        "column": 21,
+        "code": "E0382",
+        "sourceSha256": "8c7fbadfb6dd3df067bb224f1bcc46a9fa361b3e54a4bd7ca59e9d7d490e19f4"
+      }
+    ],
+    "report": {
+      "route": "reviewed",
+      "parameter": "handler",
+      "receiptSha256": "e3bccbe07bfaaf39960c207e44477c8cb024432d2a20b9a6666b109a6389f0f3",
+      "archives": [
+        {
+          "bytes": 51398754,
+          "path": "archives/callbacksubtypes-1.0.0.crate",
+          "sha256": "f0f5e56ce7fb8239704a67ae0da9256957c3f8a758eedcdebec9b3cca91ec4b1"
+        }
+      ],
+      "bindingIrSha256": "3a642c97776879a509c0c5646d7325abdeef2b923aa29b717708e1cb81d2bfca",
+      "apiSha256": "1cdf04caeeebaf477013c696abdd0f3da7da4f5a24465de265275cad20ce599e",
+      "clientSha256": "1885deb4b3124802f045bbfdf11fb282e10d9bcd3e47c0ec9f684e7a95a5aee5",
+      "name": "callbacksubtypes",
+      "guideExampleSha256": "2faee24ca5cda555295d9fa4ceeec5708460e87c58d8b6147a0f61b91a50f776",
+      "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+      "rejected": [
+        "E0277",
+        "E0308",
+        "E0382"
+      ],
+      "output": "fallback=0 replies=2 path=[1, value] recovered=1 closed=true"
+    }
+  }
+]

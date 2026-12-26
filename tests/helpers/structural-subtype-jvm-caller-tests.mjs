@@ -8,7 +8,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import { generateCopiedJvmKotlinPackage } from "../../src/backends/jvm/copied-kotlin.mjs";
+import { checkedJvmFixtureFiles } from "./jvm-checked-caller-fixture.mjs";
 import { compileJvmSources } from "../../src/build/compile-jvm-sources.mjs";
 import { structuralSubtypeReview } from "./structural-subtype-installed-fixture.mjs";
 import { structuralSubtypeJvmCaller } from "./structural-subtype-jvm-fixture.mjs";
@@ -22,7 +22,7 @@ test("independent structural Java and Kotlin callers compile against both genera
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-structural-jvm-callers-"));
 	t.after(() => rm(root, { recursive: true }));
 	const environment = nativeFixtureEnvironment(["java", "kotlin"]);
-	const files = generateCopiedJvmKotlinPackage(structuralSubtypeReview());
+	const files = checkedJvmFixtureFiles(structuralSubtypeReview());
 	for(const [path, source] of Object.entries(files)) await saveLakeFile(root, path, source);
 	await compileJvmSources({ root, files, environment });
 	for(const profile of ["java", "kotlin"])

@@ -144,6 +144,9 @@ test("scoped npm producer rejects narrowed execution and widened triggers", asyn
 		, ["  contents: read", "  contents: write"]
 		, ["  cancel-in-progress: false", "  cancel-in-progress: true"]
 		, [ownedCheckedRecordNpmGuard, "true"]
+		, ["&warm-attributes", "*warm-attributes"]
+		, ["GIT_NO_LAZY_FETCH=1", "GIT_NO_LAZY_FETCH=0"]
+		, ["GIT_TEMPLATE_DIR:", "OTHER_DIR:"]
 		, ["    timeout-minutes: 150", "    timeout-minutes: 1"]
 		, ['      LEAN_BRIDGE_OWNED_CHECKED_RECORD_BROWSER_TEST: "1"'
 			, '      LEAN_BRIDGE_OWNED_CHECKED_RECORD_BROWSER_TEST: "0"']

@@ -10,6 +10,7 @@ sdk="$LEAN_WASM_PROJECT_ROOT/build/lean-runtime/$LEAN_WASM_RUNTIME_BUILD_ID"
 spike="$LEAN_WASM_LINK_SPIKE_DIR"
 out="$LEAN_WASM_PROJECT_ROOT/build/gallery/runtime"
 mkdir -p "$out"
+[[ "$(<"$sdk/source/.lean-wasm-patched")" == "$LEAN_WASM_LEAN_COMMIT $LEAN_WASM_PATCH_SET_SHA browser" ]]
 if [[ ! -f "$spike/lazy/main.o" ]]; then
   bash scripts/build-lean-link-spike.sh --link-only
 fi
@@ -31,3 +32,5 @@ em++ "$spike/lazy/main.o" "$spike/lazy/runtime_lifecycle.o" \
   -sMAIN_MODULE=2 -sMODULARIZE=1 -sEXPORT_ES6=1 -sENVIRONMENT=web,worker,node \
   -sALLOW_MEMORY_GROWTH=1 -sEXPORTED_RUNTIME_METHODS=loadDynamicLibrary,HEAP8,FS \
   -sEXPORTED_FUNCTIONS=@"$spike/audit/main-exports.json" -Wl,--no-entry -o "$out/main.mjs"
+# This runtime is an input to the component builds, including those run in Docker.
+(cd "$out" && sha256sum main.mjs main.wasm > "$LEAN_WASM_RUNTIME_BUILD_ID.sha256")

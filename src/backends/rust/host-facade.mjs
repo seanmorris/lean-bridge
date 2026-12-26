@@ -3,6 +3,9 @@ import { hostDeclarationName } from "../../abi/host-member-names.mjs";
 import { cIdentifier } from "../c/generate.mjs";
 import { rustHostWorkers } from "./host-worker-api.mjs";
 import { rustHostRecords } from "./host-records.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
+import { rustNames } from "./checked.mjs";
+import { rustEntryDocs } from "./task-crate.mjs";
 
 const reserved = new Set("as async await box break const continue dyn else enum extern false fn for gen if impl in let loop match mod move mut pub ref return static struct trait true type unsafe use where while yield abstract become do final macro override priv try typeof unsized virtual".split(" "));
 const ident = s => {
@@ -10,6 +13,22 @@ const ident = s => {
 	return ["Self","self","super","crate"].includes(s) ? s + "_" : reserved.has(s) ? "r#" + s : s;
 };
 const ints = n => /^(u?)int(8|16|32|64)$/u.exec(n);
+const parameterKeywords = new Set([...reserved, "self", "Self", "crate", "gen"]);
+
+// Keep the native code positional. Bind every slot together so that even a
+// signature such as (v1, v0) cannot overwrite another argument during setup.
+const hostSignature = (api, declarations, entry) => {
+	const slots = entry.parameters.map((_, i) => "v" + i);
+	if(!api) return { names: slots, docs: "", bind: "" };
+	const d = declarations.get(entry.declaration);
+	if(!d || d.receiver) throw new TypeError("Missing Rust host function: " + entry.declaration);
+	const names = rustNames({ ...d, source: { extensions: {
+		[parameterNamesKey]: d.parameters.map(p => p.name)
+	} } }, parameterKeywords);
+	const docs = rustEntryDocs({ api, hostObjects: true }, d, entry, names) + "\n";
+	const bind = slots.length ? "let (" + slots.join(",") + ",)=(" + names.join(",") + ",);" : "";
+	return { names, docs, bind };
+};
 const isBig = n => n === "int" || n === "nat";
 const primitive = n => {
 	const i = ints(n);
@@ -48,6 +67,8 @@ const encode = (n,v,s,reply) => {
  */
 export const rustHostFacade = pkg => {
 	const {ir,model,entries,domainId,prefix}=pkg;
+	const declarations = new Map(pkg.api?.declarations.map(d => [d.source.declaration, d]));
+	const signature = entry => hostSignature(pkg.api, declarations, entry);
 	if(!/^[a-f0-9]{64}$/u.test(domainId) || !/^lb_rust_host_[a-f0-9]{64}$/u.test(prefix)) throw new TypeError("Invalid Rust native host identity");
 	const nominal=n=>typeof n==="number", ref=t=>{
 		if(t.kind==="primitive") return t.name;
@@ -98,7 +119,7 @@ export const rustHostFacade = pkg => {
 		, "bool", "char", "str", "usize", "isize", "u8", "u16", "u32", "u64"
 		, "i8", "i16", "i32", "i64", "f32", "f64"
 	]);
-	const {records,definitions}=rustHostRecords(sync,{ident,ref,track,subject,encode,readScalar,typeNames});
+	const {records,definitions}=rustHostRecords(sync,{ident,ref,track,subject,encode,readScalar,typeNames,api: pkg.api});
 	const parameter=v=>nominal(v)?"&impl AsHost<H::Object"+v+">":v==="string"?"&str":v==="bytes"?"&[u8]":(isBig(v)?"&":"")+primitive(v);
 	const input=(v,i,port)=>nominal(v)?port+".input("+v+",v"+i+",&mut scratch)?":encode(v,"v"+i,"scratch",false);
 	const scratch=vs=>vs.some(v=>nominal(v)||["string","bytes","int","nat"].includes(v))?"let mut scratch=Scratch::default();":"";
@@ -106,13 +127,14 @@ export const rustHostFacade = pkg => {
 	{
 		const n=ident(cIdentifier(e.name)),args=e.parameters.map(p=>records.get(p.type.declaration)??track(ref(p.type)));
 		if(names.has(n)) throw new TypeError("Reserved Rust host binding entry: "+n); names.add(n);
-		const ps=args.map((v,i)=>"v"+i+":"+(v?.ty?"&"+v.ty:parameter(v)));
+		const { names: params, docs, bind } = signature(e);
+		const ps=args.map((v,i)=>params[i]+":"+(v?.ty?"&"+v.ty:parameter(v)));
 		const ws=args.flatMap((v,i)=>v?.ty?v.input("v"+i):[input(v,i,"self.port")]);
-		const prepare=args.some(v=>v?.ty)?"let mut scratch=Scratch::default();":scratch(args);
+		const prepare=bind+(args.some(v=>v?.ty)?"let mut scratch=Scratch::default();":scratch(args));
 		const record=records.get(e.result.declaration);
 		if(record)
 		{
-			exports.push("pub fn "+n+"(&self"+(ps.length?","+ps.join(","):"")+")->Result<"+record.ty+",HostCallError>{"+prepare+"let ws=["+ws.join(",")+"];"
+			exports.push(docs+"pub fn "+n+"(&self"+(ps.length?","+ps.join(","):"")+")->Result<"+record.ty+",HostCallError>{"+prepare+"let ws=["+ws.join(",")+"];"
 				+"let o=unsafe{self.port.execute_record("+j+",&ws,"+JSON.stringify(e.declaration)+")?};Ok("+record.result+")}");
 			continue;
 		}
@@ -123,26 +145,29 @@ export const rustHostFacade = pkg => {
 			if(typeNames.has(cls) || cls==="ReturnedOwner") throw new TypeError("Reserved Rust returned-function type: "+cls);typeNames.add(cls);
 			const a=track(ref(e.result.argument)),r=decode(e.result.reply,0,"h.port"),decl=JSON.stringify(e.declaration);
 			returned.push("pub struct "+cls+"<H:Host>{owner:std::rc::Weak<ReturnedOwner>,ticket:std::cell::Cell<u64>,_types:PhantomData<H>} impl<H:Host> "+cls+"<H>{"
-				+"pub fn call(&self,v0:"+parameter(a)+")->Result<"+r.ty+",HostCallError>{"
+				+(pkg.api ? "\n/// Call this function on the binding thread while the binding is open.\n" : "")
+				+"pub fn call(&self,"+(pkg.api ? "value" : "v0")+":"+parameter(a)+")->Result<"+r.ty+",HostCallError>{"
+				+(pkg.api ? "let v0=value;" : "")
 				+"let h=self.owner.upgrade().ok_or(Fault::Closed)?;let id=self.ticket.get();if id==0{return Err(Fault::Closed.into())}"
 				+scratch([a])+"let ws=[[id,0,0],"+input(a,0,"h.port")+"];let (o,failed)=unsafe{h.port.execute("+(sync.length+j)+",&ws,"+decl+")?};"
 				+"if failed{return Err(Fault::Protocol.into())}Ok("+r.expr+")}"
+				+(pkg.api ? "\n/// Release the captured values. After close succeeds, calling again returns HostCallError::Boundary(Fault::Closed).\n" : "")
 				+"pub fn close(&self)->Result<(),Fault>{let Some(h)=self.owner.upgrade()else{return Ok(())};lean_bridge_host_runtime::owner::check_context()?;"
 				+"let id=self.ticket.replace(0);if id==0{return Ok(())}match unsafe{h.port.execute::<Infallible>("+(2*sync.length+j)+",&[[id,0,0]],"+decl+")}{"
 				+"Ok((_,false))|Err(HostCallError::Boundary(Fault::Closed))=>Ok(()),Err(HostCallError::Boundary(e))=>{self.ticket.set(id);Err(e)},_=>Err(Fault::Protocol)}}}"
 				+"impl<H:Host> Drop for "+cls+"<H>{fn drop(&mut self){let _=self.close();}}");
-			exports.push("pub fn "+n+"(&self"+(ps.length?","+ps.join(","):"")+")->Result<"+cls+"<H>,HostCallError>{"+prepare+"let ws=["+ws.join(",")+"];"
+			exports.push(docs+"pub fn "+n+"(&self"+(ps.length?","+ps.join(","):"")+")->Result<"+cls+"<H>,HostCallError>{"+prepare+"let ws=["+ws.join(",")+"];"
 				+"let (o,failed)=unsafe{self.port.execute("+j+",&ws,"+decl+")?};let id=p::single(o.word(),u64::MAX)?;if failed || id==0{return Err(Fault::Protocol.into())}"
 				+"Ok("+cls+"{owner:Rc::downgrade(&self.owner),ticket:std::cell::Cell::new(id),_types:PhantomData})}");
 			continue;
 		}
 		const ret=decode(e.result),err=e.effect==="EIO"?decode(e.error):null;
-		exports.push("pub fn "+n+"(&self"+(ps.length?","+ps.join(","):"")+")->Result<"+ret.ty+",HostCallError<"+(err?err.ty:"Infallible")+">>{"
+		exports.push(docs+"pub fn "+n+"(&self"+(ps.length?","+ps.join(","):"")+")->Result<"+ret.ty+",HostCallError<"+(err?err.ty:"Infallible")+">>{"
 			+prepare+"let ws=["+ws.join(",")+"];"
 			+"let (o,failed)=unsafe{self.port.execute("+j+",&ws,"+JSON.stringify(e.declaration)+")?};if failed {"
 			+(err?"return Err(HostCallError::Declared{declaration:"+JSON.stringify(e.declaration)+",payload:"+err.expr+"});":"return Err(Fault::Protocol.into());")+"} Ok("+ret.expr+")}");
 	}
-	const workers=pkg.wire?rustHostWorkers(pkg,{track,ref,subject,readScalar,encode,primitive,isBig,names,name: s=>ident(cIdentifier(s))}):null;
+	const workers=pkg.wire?rustHostWorkers(pkg,{signature,track,ref,subject,readScalar,encode,primitive,isBig,names,name: s=>ident(cIdentifier(s))}):null;
 	if(!workers && entries.some(e=>e.delivery)) throw new TypeError("Missing Rust host worker wire");
 	return [
 		...pkg.embedded?["extern crate lean_bridge_task_runtime as lean_bridge_host_runtime; mod assets;"]:[]

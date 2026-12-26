@@ -1,0 +1,4782 @@
+{
+  "gates": {
+    "ordinary/borrow": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "b575f2217696d2e90c2768923af193b4e9af8d218ee259e1bd7cd3788a0d2703"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "6535e0d0ee0035b4e1f0adf9b1961fb8232f9b97eeac56a93fe02dbfddd37f0c"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "30bd4395fad9ebfeb118621a93cad42b6786ea733fa7ebd4d4087c02d51bbaeb"
+        },
+        "targets": [
+          "rubygems"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52800000,
+                "path": "archives/borrow-1.0.0-x86_64-linux.gem",
+                "sha256": "41bbd97834fda8eafba82e40e021245c400ab8c8c9ebb9ad2717f45f727c2fc4"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "borrow",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "bce3b5db0423e43d531d600ad08a4bd1d06dbe019905d7d7832490dcf23f5601",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "30bd4395fad9ebfeb118621a93cad42b6786ea733fa7ebd4d4087c02d51bbaeb"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52800000,
+            "mode": 420,
+            "path": "archives/borrow-1.0.0-x86_64-linux.gem",
+            "sha256": "41bbd97834fda8eafba82e40e021245c400ab8c8c9ebb9ad2717f45f727c2fc4"
+          },
+          {
+            "bytes": 774,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "a1ac36efdf1202628ece43aeee96350a59f5f1c9bcfa1409908a1ddddd00dd84"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "41faec8dcbe1a73e4383dd0e99cba9d4b1d0b1b7c3dd56396875f04132001ac3"
+          },
+          {
+            "bytes": 79241,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "c93da54dffe58e13c84ca85a455834b97eea4aa66dbd15affaabc7fa0e408c82"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "ab0cfa4c69cc0191f24c14b00ad6fc3e3b2f9a8df2162742e1ce72e399c7aeb0"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "27c6d700fd3c3d4c3ba9230378bd5fc5d915887a9ac4c58d2d878b62fc62db22"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "0605d4c804942e7f1a7047a35ba84fb6d134489db9a43c8d8c8d96ca514760ff"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "cc69ce49517365750d8b21d298fe2342245fc6687c740f3595dcb639d5912d06"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "a372e7829d7790f20d49fccee6c9f7f55c261812c512e9469d8d67e1178f70ef"
+          },
+          {
+            "bytes": 345225,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "73b7d75d6ba8bdd874bcbeaab7d87c229eff7d39dffde5f072164e14fcf872d7"
+          },
+          {
+            "bytes": 22524,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "35487adb8bbc9d6fb3e6cce0b3d683fa3cac7f9e40d94392650aa885929bcd02"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5413,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "14e9f6bba5429e430ba9948a469612c3ad377df70a4349fa395a7b11c5ba64cb"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/lib/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43021,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/include/owned_aggregates.h",
+            "sha256": "71250a9b14f94952ce8cfb2f7df89dbe3e3d75098c51a50dce528b0d0da14594"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/carriers.h",
+            "sha256": "27c6d700fd3c3d4c3ba9230378bd5fc5d915887a9ac4c58d2d878b62fc62db22"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/owned-values.h",
+            "sha256": "216141a19d02d92fd5e34349d98760b50e87e5d013e6234ca678c9eff5167389"
+          },
+          {
+            "bytes": 16251,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/ruby-abi.h",
+            "sha256": "278673b607ba3538a95fa3b0014eeedfece391e8d22942d1d393c0f066b732d6"
+          },
+          {
+            "bytes": 272488,
+            "mode": 493,
+            "path": "native/owned-ruby-binding/lib/libowned_aggregates_ruby.so",
+            "sha256": "18e437f931f4e583432b4c6350b36473edabb94041978c6ab303c9870ae7fc21"
+          },
+          {
+            "bytes": 9061,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/native-ruby-adapter.json",
+            "sha256": "85202869adf1da47d710dd1869cfe0c55f94d085c81bd06a04bf583f812ee1e2"
+          },
+          {
+            "bytes": 439772,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/src/owned_aggregates-ruby.c",
+            "sha256": "219e1ecc4a4d9699be2480d5fd30b9044200e882b24a7f3976596fd4bbb0795c"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/src/owned_aggregates.c",
+            "sha256": "36539d030c02c8a47e5437bdc1d6d5e7f099b7fa1160a0fcb4610516e3adc87d"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 995,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "9e642e78bfa63af535881b505ad78dca1f063da672c79321fa3f42fdbd1fdfb5"
+          },
+          {
+            "bytes": 1122,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "6535e0d0ee0035b4e1f0adf9b1961fb8232f9b97eeac56a93fe02dbfddd37f0c"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "bcab344be9d606bc5b049ce15c41eae7996150c9ed0f21ff917852ea68565554"
+          },
+          {
+            "bytes": 7070,
+            "mode": 420,
+            "path": "packages/rubygems/package/binding-manifest.json",
+            "sha256": "9dfbfc8d3105421b3c70e78c6add6def8f852b4231da61857bc1c3d2774b298c"
+          },
+          {
+            "bytes": 52800000,
+            "mode": 420,
+            "path": "packages/rubygems/package/borrow-1.0.0-x86_64-linux.gem",
+            "sha256": "41bbd97834fda8eafba82e40e021245c400ab8c8c9ebb9ad2717f45f727c2fc4"
+          },
+          {
+            "bytes": 2756,
+            "mode": 420,
+            "path": "packages/rubygems/package/borrow.gemspec",
+            "sha256": "b94c6fa4cdaeac643083abd7d6d785f086d91e5dac3462de1d2a4faa3951833f"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43021,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/include/owned_aggregates.h",
+            "sha256": "71250a9b14f94952ce8cfb2f7df89dbe3e3d75098c51a50dce528b0d0da14594"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/carriers.h",
+            "sha256": "27c6d700fd3c3d4c3ba9230378bd5fc5d915887a9ac4c58d2d878b62fc62db22"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/owned-values.h",
+            "sha256": "216141a19d02d92fd5e34349d98760b50e87e5d013e6234ca678c9eff5167389"
+          },
+          {
+            "bytes": 16251,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/ruby-abi.h",
+            "sha256": "278673b607ba3538a95fa3b0014eeedfece391e8d22942d1d393c0f066b732d6"
+          },
+          {
+            "bytes": 439772,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/src/owned_aggregates-ruby.c",
+            "sha256": "219e1ecc4a4d9699be2480d5fd30b9044200e882b24a7f3976596fd4bbb0795c"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/src/owned_aggregates.c",
+            "sha256": "36539d030c02c8a47e5437bdc1d6d5e7f099b7fa1160a0fcb4610516e3adc87d"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/artifacts.json",
+            "sha256": "41faec8dcbe1a73e4383dd0e99cba9d4b1d0b1b7c3dd56396875f04132001ac3"
+          },
+          {
+            "bytes": 79241,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/binding-ir.json",
+            "sha256": "c93da54dffe58e13c84ca85a455834b97eea4aa66dbd15affaabc7fa0e408c82"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/callbacks.c",
+            "sha256": "ab0cfa4c69cc0191f24c14b00ad6fc3e3b2f9a8df2162742e1ce72e399c7aeb0"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/component.h",
+            "sha256": "27c6d700fd3c3d4c3ba9230378bd5fc5d915887a9ac4c58d2d878b62fc62db22"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/generated.lean",
+            "sha256": "0605d4c804942e7f1a7047a35ba84fb6d134489db9a43c8d8c8d96ca514760ff"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/metadata.json",
+            "sha256": "a372e7829d7790f20d49fccee6c9f7f55c261812c512e9469d8d67e1178f70ef"
+          },
+          {
+            "bytes": 345225,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/model.json",
+            "sha256": "73b7d75d6ba8bdd874bcbeaab7d87c229eff7d39dffde5f072164e14fcf872d7"
+          },
+          {
+            "bytes": 22524,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/native-component.json",
+            "sha256": "35487adb8bbc9d6fb3e6cce0b3d683fa3cac7f9e40d94392650aa885929bcd02"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5413,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices.json",
+            "sha256": "14e9f6bba5429e430ba9948a469612c3ad377df70a4349fa395a7b11c5ba64cb"
+          },
+          {
+            "bytes": 9061,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/native-ruby-adapter.json",
+            "sha256": "85202869adf1da47d710dd1869cfe0c55f94d085c81bd06a04bf583f812ee1e2"
+          },
+          {
+            "bytes": 24831,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/package-receipt.json",
+            "sha256": "761a45508a8ef4283eeaf5e4f8b0e5e6c90b7bb49b51ea4fb073204291e89751"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/platform.json",
+            "sha256": "8c4425d8d6a11ed7a8561d8a7bca6a4e38c779e24b0da42f211e5cb0eb4f49cb"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 483,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/native_copied_runtime_v1.rb",
+            "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+          },
+          {
+            "bytes": 159000,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "cc69ce49517365750d8b21d298fe2342245fc6687c740f3595dcb639d5912d06"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 272488,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libowned_aggregates_ruby.so",
+            "sha256": "18e437f931f4e583432b4c6350b36473edabb94041978c6ab303c9870ae7fc21"
+          },
+          {
+            "bytes": 182189,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native.rb",
+            "sha256": "58ae6c0ba7a94252269e1e1c0138591f31fade5bfd4a33f07a456b0136496894"
+          },
+          {
+            "bytes": 16845,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/owned.rb",
+            "sha256": "722ce433bd79808b6a0fa7ee5f4f15c393c5048c6a9f90a1b306aa2c87840b68"
+          },
+          {
+            "bytes": 18669,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates.rb",
+            "sha256": "9836073b97105807043118e952b1d162256bfd128a070134a8d896787ad12c92"
+          },
+          {
+            "bytes": 3808,
+            "mode": 420,
+            "path": "packages/rubygems/package/README.md",
+            "sha256": "c98ccefcf86868f89908c6a4329f35997a8083496a455233c4c29b603c821cd3"
+          },
+          {
+            "bytes": 12962,
+            "mode": 420,
+            "path": "packages/rubygems/package/sig/lean_bridge/owned_aggregates.rbs",
+            "sha256": "475663bca5150da8116dd10e22b738b28fb7214c408c48ed0b8cfe337fb694d0"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 90,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 149350,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "6535e0d0ee0035b4e1f0adf9b1961fb8232f9b97eeac56a93fe02dbfddd37f0c",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 90,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 149463,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "6535e0d0ee0035b4e1f0adf9b1961fb8232f9b97eeac56a93fe02dbfddd37f0c",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "f92f09b21a72b4eae2e3c11dfeb2143a6791ace760b5855da2044b61dc4af252",
+          "inventorySha256": "328509d5767a8bd071384a7b3f94846af7fdfde01614d9d87d78649aca57efbb"
+        },
+        "createdAt": "2026-12-23T17:31:55.958Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "3f02eb98af63e2d3ae1989dae920c87ebe0d74a2",
+          "tree": "5a68ca8606b513670bf4704665d1f87baf4e5563"
+        },
+        "targets": [
+          "rubygems"
+        ]
+      }
+    },
+    "ordinary/callbacksubtypes": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "335955bb4b12d8cf129013a1b6cafd8067cc0b69d2f74e92b7994c85fd6cff80"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "1eb10ddec543f9c0aa2770992270277f4a1cd3bc6226edfdf63bce1d270e5593"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "f39faf95a551773336315023893820b3dd4b05c86ea5a21e7dafe8b59fd574ed"
+        },
+        "targets": [
+          "rubygems"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "callbacksubtypes@1.0.0",
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50140672,
+                "path": "archives/callbacksubtypes-1.0.0-x86_64-linux.gem",
+                "sha256": "84e780b8582ff4066769a0b35ba1eca898d54e7d7b078ef584abbb9e577cd7fa"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "callbacksubtypes",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "d946c2548ebaf88105249c99bdcc246ff38ae7698897436ecbd36abe708bbcaf",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "f39faf95a551773336315023893820b3dd4b05c86ea5a21e7dafe8b59fd574ed"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50140672,
+            "mode": 420,
+            "path": "archives/callbacksubtypes-1.0.0-x86_64-linux.gem",
+            "sha256": "84e780b8582ff4066769a0b35ba1eca898d54e7d7b078ef584abbb9e577cd7fa"
+          },
+          {
+            "bytes": 774,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "8eb2600bc82918b6a3edc052050a2ad38814a05aeb8a942431690e5199806629"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 61024,
+            "mode": 493,
+            "path": "native/c-binding/lib/libcallbacksubtypes.so",
+            "sha256": "5d5a4498cf0faf09d636b9b22eba00c9f0e867ecb25a6e5f818caeeb64ddcf86"
+          },
+          {
+            "bytes": 1445,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "4a9c981011e4aace0c7dd787eae94f09ee69c5fce29635ad909027bcfb9d1ddb"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 307,
+            "mode": 420,
+            "path": "native/c-binding/src/ruby-graph-clear.c",
+            "sha256": "25925c82fed45cd1271aba31989ec317fbed07641bacc228a9091764c64bab78"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1533,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "a5a2e43c574b76c8ec4b50072e9b0d2d93ca0d92a1ef07818cce8438c46ecb6f"
+          },
+          {
+            "bytes": 32368,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "1865cc072a2d19dae4f7b4591d4e9d80332d34d53657c22e0c16377619577787"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "native/component/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "1c0cfee03f681bf04e6c25879be9680c8813cbc93474b8d9f29509b697f332b6"
+          },
+          {
+            "bytes": 77853,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "fc7cf098d4f48a632e8b10125a09866b6cc0fe67f38246e4a1055af9fa4eb589"
+          },
+          {
+            "bytes": 15569,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "caee5f6a99bebefd0faee31aaf78e0a10645b771e7662c7a2c29a7c1e51551f3"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 4628,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "476725f55965f1eaee03868dca72558ee3047ee7f556a6d36ae6128bd8417a1c"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 970,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "0ccfb5c6bf5b86cf322bdb68ed5882e1dedf7a580009cac6c9a4e2df27b7a600"
+          },
+          {
+            "bytes": 1142,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "1eb10ddec543f9c0aa2770992270277f4a1cd3bc6226edfdf63bce1d270e5593"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "3a3334dd20ae9bbe51ad9b11aa0bd67d2a99ccf9980e7a75a27157580d979be2"
+          },
+          {
+            "bytes": 1649,
+            "mode": 420,
+            "path": "packages/rubygems/package/binding-manifest.json",
+            "sha256": "b7612d99c5f1329aa2d0301f44eeee653120e52705b63c60e063f6403d03f903"
+          },
+          {
+            "bytes": 50140672,
+            "mode": 420,
+            "path": "packages/rubygems/package/callbacksubtypes-1.0.0-x86_64-linux.gem",
+            "sha256": "84e780b8582ff4066769a0b35ba1eca898d54e7d7b078ef584abbb9e577cd7fa"
+          },
+          {
+            "bytes": 2050,
+            "mode": 420,
+            "path": "packages/rubygems/package/callbacksubtypes.gemspec",
+            "sha256": "ecd3c06659b8890971bad87adf1c152198b289323cb816424fa6203e4d6d11a9"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1533,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/artifacts.json",
+            "sha256": "a5a2e43c574b76c8ec4b50072e9b0d2d93ca0d92a1ef07818cce8438c46ecb6f"
+          },
+          {
+            "bytes": 32368,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/binding-ir.json",
+            "sha256": "1865cc072a2d19dae4f7b4591d4e9d80332d34d53657c22e0c16377619577787"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/metadata.json",
+            "sha256": "1c0cfee03f681bf04e6c25879be9680c8813cbc93474b8d9f29509b697f332b6"
+          },
+          {
+            "bytes": 77853,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/model.json",
+            "sha256": "fc7cf098d4f48a632e8b10125a09866b6cc0fe67f38246e4a1055af9fa4eb589"
+          },
+          {
+            "bytes": 15569,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/native-component.json",
+            "sha256": "caee5f6a99bebefd0faee31aaf78e0a10645b771e7662c7a2c29a7c1e51551f3"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 4628,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices.json",
+            "sha256": "476725f55965f1eaee03868dca72558ee3047ee7f556a6d36ae6128bd8417a1c"
+          },
+          {
+            "bytes": 1445,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/native-c-adapter.json",
+            "sha256": "4a9c981011e4aace0c7dd787eae94f09ee69c5fce29635ad909027bcfb9d1ddb"
+          },
+          {
+            "bytes": 19364,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/package-receipt.json",
+            "sha256": "2a26debf73d2e0554ab40a5e9d1b665c50081a7bb0920b48167e2b2db7dabe2c"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/platform.json",
+            "sha256": "8c4425d8d6a11ed7a8561d8a7bca6a4e38c779e24b0da42f211e5cb0eb4f49cb"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 307,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/src/ruby-graph-clear.c",
+            "sha256": "25925c82fed45cd1271aba31989ec317fbed07641bacc228a9091764c64bab78"
+          },
+          {
+            "bytes": 61024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native/linux-x64/libcallbacksubtypes.so",
+            "sha256": "5d5a4498cf0faf09d636b9b22eba00c9f0e867ecb25a6e5f818caeeb64ddcf86"
+          },
+          {
+            "bytes": 114480,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native/linux-x64/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 60725,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native.rb",
+            "sha256": "4b255a639577c98c9396e44b325646cb597a0e9318827da8d3bb3194539d27d0"
+          },
+          {
+            "bytes": 7467,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes.rb",
+            "sha256": "db20fc9d199d37f6c8a72366fad1a896d553ca2c382987ab94cf3e24fe86e6de"
+          },
+          {
+            "bytes": 483,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/native_copied_runtime_v1.rb",
+            "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+          },
+          {
+            "bytes": 3211,
+            "mode": 420,
+            "path": "packages/rubygems/package/README.md",
+            "sha256": "63a1adcf0a5ffe0dd6a817366f56d2a3f92c794c61c9b6692a7b505cee4b5555"
+          },
+          {
+            "bytes": 5742,
+            "mode": 420,
+            "path": "packages/rubygems/package/sig/lean_bridge/callbacksubtypes.rbs",
+            "sha256": "59705a320183ae6ed21eae38190abad705d592fec848ac1db5e4e360bf8b9e56"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 66,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 70344,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "1eb10ddec543f9c0aa2770992270277f4a1cd3bc6226edfdf63bce1d270e5593",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 66,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 70376,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "1eb10ddec543f9c0aa2770992270277f4a1cd3bc6226edfdf63bce1d270e5593",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "acd5da0194350238da511736f3092db46f2c30f1e46fbad54423f3341f37583b",
+          "inventorySha256": "657152b609a1f15da2657e041ab1dec8ee2794dd5392825d16f65763f07269c9"
+        },
+        "createdAt": "2026-12-23T17:29:31.280Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "e73e1e05b60ff29e5f734cdb98b206e5e29f4274",
+          "tree": "467794d6256d6aa77f5a7dc39f6711f1f4aa6238"
+        },
+        "targets": [
+          "rubygems"
+        ]
+      }
+    },
+    "ordinary/intervals": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "a25cc604eaa28bdd8f564b607bcd04849b8a1cb289206e0ddb3666a62b1a36ff"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "279c7bf702b5ad435e102b8c7eebcae1f939fff77be958828ff8298b7e2a5c29"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "ee7e6c07cf2ec327477dfba581430b69493b1411d76026b7e46bc0047739d4fc"
+        },
+        "targets": [
+          "rubygems"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "intervals@1.0.0",
+          "name": "intervals",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50095616,
+                "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+                "sha256": "85297bc1067b376ac95250fe2f7f61e1ef24dcfb6ef4e0e682e6722cdceab29f"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "intervals",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "f2b1a9b47fe6c18dd426b817a5fa1fdd814c8366f212a24e70487d7a1571d691",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "ee7e6c07cf2ec327477dfba581430b69493b1411d76026b7e46bc0047739d4fc"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50095616,
+            "mode": 420,
+            "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+            "sha256": "85297bc1067b376ac95250fe2f7f61e1ef24dcfb6ef4e0e682e6722cdceab29f"
+          },
+          {
+            "bytes": 774,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "cf907a59e23100a5fc1e3fe3e1e2ad74f0b27b733698d6f0e0847b2362769a7f"
+          },
+          {
+            "bytes": 559,
+            "mode": 420,
+            "path": "native/c-binding/binding-manifest.json",
+            "sha256": "e5eca30bf8f5975f8d5db971a5353efc1511ffbbd858734aec3e3e1110cec3eb"
+          },
+          {
+            "bytes": 3243,
+            "mode": 420,
+            "path": "native/c-binding/include/intervals.h",
+            "sha256": "1c42af8f4911e88624b955727bd2975cca40fabda5abbc165de9197f6725de03"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "native/c-binding/internal/intervals_runtime.h",
+            "sha256": "5f0a864a5a53f73659e16768ca619d4418f041fc7d4e5e9e44774f616e3b2623"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "native/c-binding/lib/libintervals.so",
+            "sha256": "fb4ef5d56e469537927004b42592e803a58c694b4e86f23aa8d7547d29096148"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "b24b89b8077b41bd20867927f7dd3f222c6b13ced9aa712c0d5302a9266336ee"
+          },
+          {
+            "bytes": 911,
+            "mode": 420,
+            "path": "native/c-binding/README.md",
+            "sha256": "fabdfe6d49525a1cf2daa25a80b227adb77f23b273f3330fbc35aebdac3d2628"
+          },
+          {
+            "bytes": 5132,
+            "mode": 420,
+            "path": "native/c-binding/src/intervals.c",
+            "sha256": "33fd4237bf11350f960856ab435c111df0ae00fd2ec200d4be7589b2fd0961a7"
+          },
+          {
+            "bytes": 19603,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "56388aa273e042c1301118d296fbc536ef50eef5720b49ef90511e27607bf744"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1529,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "670ed91f8cd3f9e2278ed317e9d3e4fa4f98bafcb6f201c14a15226ecfc9f093"
+          },
+          {
+            "bytes": 15307,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "e4db1e6f582c3883663bcd2f3e6cf0e7e44d227940212b3979daea3977f872b1"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "native/component/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "7d74e274a40f56c8b94a846bcbe73d7847d8a7eed51cee011163cde9e46d4aa6"
+          },
+          {
+            "bytes": 36635,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "21b19bbdb2db423abb16348f0376695c804701cee8e5bed2a9ad5c6854c45bf0"
+          },
+          {
+            "bytes": 8915,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "7c55af66565b3882f0b29b9b9713f159750c09e0ff3ad0322afd8d18715f2e7f"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2629,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "d4095cb8a3d3a9591f73ad535f1674c6f389e2d8f34387e7df2218ca175d91fd"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 935,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "c39481274f1dc80cb5540d849659477199768e3936202d7411d5f2482355a9a7"
+          },
+          {
+            "bytes": 1114,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "279c7bf702b5ad435e102b8c7eebcae1f939fff77be958828ff8298b7e2a5c29"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "3f0d0ea42486651ecf8ab765c8ef277abe242fe3c925f0fb2d0dce136df17009"
+          },
+          {
+            "bytes": 1158,
+            "mode": 420,
+            "path": "packages/rubygems/package/binding-manifest.json",
+            "sha256": "2bc169f090bcac1ac0338eb4c2bbe5e2e4fdb5593ea09c3cc384008ce564ee67"
+          },
+          {
+            "bytes": 50095616,
+            "mode": 420,
+            "path": "packages/rubygems/package/intervals-1.0.0-x86_64-linux.gem",
+            "sha256": "85297bc1067b376ac95250fe2f7f61e1ef24dcfb6ef4e0e682e6722cdceab29f"
+          },
+          {
+            "bytes": 1784,
+            "mode": 420,
+            "path": "packages/rubygems/package/intervals.gemspec",
+            "sha256": "cd9a91bca961443846425b9f98220984e4c5189499dd1aea4efefd986ae88f50"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1529,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/artifacts.json",
+            "sha256": "670ed91f8cd3f9e2278ed317e9d3e4fa4f98bafcb6f201c14a15226ecfc9f093"
+          },
+          {
+            "bytes": 15307,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/binding-ir.json",
+            "sha256": "e4db1e6f582c3883663bcd2f3e6cf0e7e44d227940212b3979daea3977f872b1"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/metadata.json",
+            "sha256": "7d74e274a40f56c8b94a846bcbe73d7847d8a7eed51cee011163cde9e46d4aa6"
+          },
+          {
+            "bytes": 36635,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/model.json",
+            "sha256": "21b19bbdb2db423abb16348f0376695c804701cee8e5bed2a9ad5c6854c45bf0"
+          },
+          {
+            "bytes": 8915,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/native-component.json",
+            "sha256": "7c55af66565b3882f0b29b9b9713f159750c09e0ff3ad0322afd8d18715f2e7f"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2629,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices.json",
+            "sha256": "d4095cb8a3d3a9591f73ad535f1674c6f389e2d8f34387e7df2218ca175d91fd"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/native-c-adapter.json",
+            "sha256": "b24b89b8077b41bd20867927f7dd3f222c6b13ced9aa712c0d5302a9266336ee"
+          },
+          {
+            "bytes": 12505,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/package-receipt.json",
+            "sha256": "ae0c42f02b12e9b0955bc61c81c9e80a06811332fc7c5b05a378e9d980baf086"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/platform.json",
+            "sha256": "8c4425d8d6a11ed7a8561d8a7bca6a4e38c779e24b0da42f211e5cb0eb4f49cb"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 36200,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native/linux-x64/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 30632,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native/linux-x64/libintervals.so",
+            "sha256": "fb4ef5d56e469537927004b42592e803a58c694b4e86f23aa8d7547d29096148"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 20235,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native.rb",
+            "sha256": "56a0fb0f5d904da7c633162c1929681ff3eaf8976e0a60e0b09973bc07373bf0"
+          },
+          {
+            "bytes": 3418,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals.rb",
+            "sha256": "5e4e62a3c8ac8c8f4223265a9ef2899c45deb5ea07b5bfa41d83e9c9ff87bd3b"
+          },
+          {
+            "bytes": 483,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/native_copied_runtime_v1.rb",
+            "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+          },
+          {
+            "bytes": 3270,
+            "mode": 420,
+            "path": "packages/rubygems/package/README.md",
+            "sha256": "512f15b8505cca15634ec4bc8ff3da5e3adec6927d90e246b4ad42aa83e4b998"
+          },
+          {
+            "bytes": 2074,
+            "mode": 420,
+            "path": "packages/rubygems/package/sig/lean_bridge/intervals.rbs",
+            "sha256": "c40203a109f0a44b4a56ec54c56cb3be42ff56ab0895dbe9370121fa98818569"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 63,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 204841,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "279c7bf702b5ad435e102b8c7eebcae1f939fff77be958828ff8298b7e2a5c29",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 63,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 70993,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "279c7bf702b5ad435e102b8c7eebcae1f939fff77be958828ff8298b7e2a5c29",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "02c4fcea316705bee6018fba032ba68d0de2c60821519518bbe30c90cd0d159d",
+          "inventorySha256": "644d0359b75b7c5f6bda683c6b5200d3a2cdc0c665bc0c05ca5da30109a4fd9e"
+        },
+        "createdAt": "2026-12-23T17:24:51.923Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "74b857c806753b311ae44b56899fe8acea7f68e3",
+          "tree": "74b4e316bbb0534057cb4d357cbbc5ad9991cb03"
+        },
+        "targets": [
+          "rubygems"
+        ]
+      }
+    },
+    "ordinary/transfer": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "d9539a9bfc3587db494d40b73f5ab029d8008ac38c9c5a6039ad2c93ae2b32db"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "5005c97e1a6c4ff23b705050d8aaf1a77da314cc096c76ef7e80d4fa228ea561"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "29dee077662421b74f654dfb2ee3eaee6a566bd68b97b4eb65b7471ec001cfab"
+        },
+        "targets": [
+          "rubygems"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52846592,
+                "path": "archives/transfer-1.0.0-x86_64-linux.gem",
+                "sha256": "061cd6df7995496ad48cb3c9396f7c4e7607f1b5e74b91b6166385ee2abaff9e"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "transfer",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "5f53dc390a21cd2f694848152b3cd0ac0ba5c3c4a71615ff38f3025cdf20af41",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "29dee077662421b74f654dfb2ee3eaee6a566bd68b97b4eb65b7471ec001cfab"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52846592,
+            "mode": 420,
+            "path": "archives/transfer-1.0.0-x86_64-linux.gem",
+            "sha256": "061cd6df7995496ad48cb3c9396f7c4e7607f1b5e74b91b6166385ee2abaff9e"
+          },
+          {
+            "bytes": 774,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "69510814488e652db0eff858284b945289a17bb5e3b5811953c028b5f9705019"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "f9149746b336dcd36e26517e4323653a6ae66c5a5d8d90cf61972185a8509493"
+          },
+          {
+            "bytes": 86491,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "8e233daab52bbccfab4d6652c766e24500c5f7b86351b97635c9577623b910dd"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "053f4093e51c50ecd4e186ef341fe5bd4952912ca0aeabf1356cc1867f863da5"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "21fdb7ebf144cace9bb2bd7c1a68a65b38d48ab54b2a8c1f1ad400d193037560"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "15046fee98cfe33aac731347ff3993d9b38b70d109ad4171f987064170e10169"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "aef339c648bf65790ea39fe59f8e8887a2b50e6666cfea1944c4461c0ea50281"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "e1b95f2948e93b116cfcd4236b1fc036dbf663e2b453e893ca791b900b8467d7"
+          },
+          {
+            "bytes": 411957,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "c92572a51cf8341050641fee870654cd62cca6d2c25b9a8801b35704f3dd3dbc"
+          },
+          {
+            "bytes": 22863,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "8371a8381408a3449cd151921e55d3c5a2a56cb56852c4609347a5f0730b1d40"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5366,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "4125105cbbef9086fdc86a99364b5426fb379469e7d8444ce66b4ec22f7977b5"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/lib/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47824,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/include/owned_aggregates.h",
+            "sha256": "4ba341fbec761beeb06a33f3be1aa10b134a000a02cd59a1828f6f2c9f89f27c"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/carriers.h",
+            "sha256": "21fdb7ebf144cace9bb2bd7c1a68a65b38d48ab54b2a8c1f1ad400d193037560"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/owned-values.h",
+            "sha256": "884e98b3c3069aaadac102431a080b404b707aee6d321a3cae39a262fd029ff1"
+          },
+          {
+            "bytes": 22628,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/ruby-abi.h",
+            "sha256": "245a5f57bcf8f86369c14d6d141ae8447224acb46e93cef3cabc873159d2baab"
+          },
+          {
+            "bytes": 329488,
+            "mode": 493,
+            "path": "native/owned-ruby-binding/lib/libowned_aggregates_ruby.so",
+            "sha256": "e367f9c264ab5591c0bebccd72944aa78c923afd022e8c6028d4752d69b5772f"
+          },
+          {
+            "bytes": 8260,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/native-ruby-adapter.json",
+            "sha256": "e3951c4c11527e66b277ec0131acf5d66bd9f57cc328eef94b3a7b9455fb0d58"
+          },
+          {
+            "bytes": 530682,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/src/owned_aggregates-ruby.c",
+            "sha256": "1a6ef3b2ad85584a0b2fa881ee7a5abb316e3602e0edb9c761991c5462f8ba66"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/src/owned_aggregates.c",
+            "sha256": "981421d98837bba7af8d228bad887904bdfe863d0628818d34630f810d1108a7"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 999,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "d18ee8c9996cf8d16375b63203c5502200c11e2b7e998fd2efa0d718dc1afad4"
+          },
+          {
+            "bytes": 1126,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "5005c97e1a6c4ff23b705050d8aaf1a77da314cc096c76ef7e80d4fa228ea561"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "7ec9d43a3fe0889be6153b685631ce8677bdf3bf844f5ba643cf0a86d0da6a82"
+          },
+          {
+            "bytes": 5945,
+            "mode": 420,
+            "path": "packages/rubygems/package/binding-manifest.json",
+            "sha256": "6770aa7845e58ee7d807daacd0cbfff728d7a83b71b6544f5035736b8770ce3c"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47824,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/include/owned_aggregates.h",
+            "sha256": "4ba341fbec761beeb06a33f3be1aa10b134a000a02cd59a1828f6f2c9f89f27c"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/carriers.h",
+            "sha256": "21fdb7ebf144cace9bb2bd7c1a68a65b38d48ab54b2a8c1f1ad400d193037560"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/owned-values.h",
+            "sha256": "884e98b3c3069aaadac102431a080b404b707aee6d321a3cae39a262fd029ff1"
+          },
+          {
+            "bytes": 22628,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/ruby-abi.h",
+            "sha256": "245a5f57bcf8f86369c14d6d141ae8447224acb46e93cef3cabc873159d2baab"
+          },
+          {
+            "bytes": 530682,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/src/owned_aggregates-ruby.c",
+            "sha256": "1a6ef3b2ad85584a0b2fa881ee7a5abb316e3602e0edb9c761991c5462f8ba66"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/src/owned_aggregates.c",
+            "sha256": "981421d98837bba7af8d228bad887904bdfe863d0628818d34630f810d1108a7"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/artifacts.json",
+            "sha256": "f9149746b336dcd36e26517e4323653a6ae66c5a5d8d90cf61972185a8509493"
+          },
+          {
+            "bytes": 86491,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/binding-ir.json",
+            "sha256": "8e233daab52bbccfab4d6652c766e24500c5f7b86351b97635c9577623b910dd"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/callbacks.c",
+            "sha256": "053f4093e51c50ecd4e186ef341fe5bd4952912ca0aeabf1356cc1867f863da5"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/component.h",
+            "sha256": "21fdb7ebf144cace9bb2bd7c1a68a65b38d48ab54b2a8c1f1ad400d193037560"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/generated.lean",
+            "sha256": "15046fee98cfe33aac731347ff3993d9b38b70d109ad4171f987064170e10169"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/metadata.json",
+            "sha256": "e1b95f2948e93b116cfcd4236b1fc036dbf663e2b453e893ca791b900b8467d7"
+          },
+          {
+            "bytes": 411957,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/model.json",
+            "sha256": "c92572a51cf8341050641fee870654cd62cca6d2c25b9a8801b35704f3dd3dbc"
+          },
+          {
+            "bytes": 22863,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/native-component.json",
+            "sha256": "8371a8381408a3449cd151921e55d3c5a2a56cb56852c4609347a5f0730b1d40"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5366,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices.json",
+            "sha256": "4125105cbbef9086fdc86a99364b5426fb379469e7d8444ce66b4ec22f7977b5"
+          },
+          {
+            "bytes": 8260,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/native-ruby-adapter.json",
+            "sha256": "e3951c4c11527e66b277ec0131acf5d66bd9f57cc328eef94b3a7b9455fb0d58"
+          },
+          {
+            "bytes": 24846,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/package-receipt.json",
+            "sha256": "b29682863acae48deda3a33061be7b28ff23615f63e2d34d6b787fbb15f42bd6"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/platform.json",
+            "sha256": "8c4425d8d6a11ed7a8561d8a7bca6a4e38c779e24b0da42f211e5cb0eb4f49cb"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 483,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/native_copied_runtime_v1.rb",
+            "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+          },
+          {
+            "bytes": 181408,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "aef339c648bf65790ea39fe59f8e8887a2b50e6666cfea1944c4461c0ea50281"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 329488,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libowned_aggregates_ruby.so",
+            "sha256": "e367f9c264ab5591c0bebccd72944aa78c923afd022e8c6028d4752d69b5772f"
+          },
+          {
+            "bytes": 197905,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native.rb",
+            "sha256": "e00e46e664fb5d3a525251fcaba35d43122d7db3b59b8e94ee04269abe1961e1"
+          },
+          {
+            "bytes": 13226,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/owned.rb",
+            "sha256": "705f402998b856b52ea3828442e309ae47b1c36b9776b903a759405dc34399a3"
+          },
+          {
+            "bytes": 24683,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates.rb",
+            "sha256": "15efe0c391e2d8d1e08a65eb835901efc3847ca9f73e24becd0acab7e9d69911"
+          },
+          {
+            "bytes": 3545,
+            "mode": 420,
+            "path": "packages/rubygems/package/README.md",
+            "sha256": "c6558bc27bade4bc42397d689192309b06f0e51945b25639fbb6ad23cfe532c4"
+          },
+          {
+            "bytes": 13532,
+            "mode": 420,
+            "path": "packages/rubygems/package/sig/lean_bridge/owned_aggregates.rbs",
+            "sha256": "894e0d00c59e3f49b077cbc644dfe97f09bf2ffc357fb9dcb8b6bad5edd12df3"
+          },
+          {
+            "bytes": 52846592,
+            "mode": 420,
+            "path": "packages/rubygems/package/transfer-1.0.0-x86_64-linux.gem",
+            "sha256": "061cd6df7995496ad48cb3c9396f7c4e7607f1b5e74b91b6166385ee2abaff9e"
+          },
+          {
+            "bytes": 2758,
+            "mode": 420,
+            "path": "packages/rubygems/package/transfer.gemspec",
+            "sha256": "059858a931bb7b76f03d1414b03ca98b78a38a00c8c0d36fd1ec2ab49347215c"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 90,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 152000,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "5005c97e1a6c4ff23b705050d8aaf1a77da314cc096c76ef7e80d4fa228ea561",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 90,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 151173,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "5005c97e1a6c4ff23b705050d8aaf1a77da314cc096c76ef7e80d4fa228ea561",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "db50905ddecf0247c8d057708612f8dadb5b1cf22f6ae78d4b4a77b5689266bb",
+          "inventorySha256": "a62116504a74bf73e159c847d5b1ea95472dd5084b8fbdca46f762f5b2803d72"
+        },
+        "createdAt": "2026-12-23T17:36:58.348Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "fc5311b3c58b1687baa6311890a0e8d9676be32b",
+          "tree": "17a37159367ac1adaee96cf1c0e91408e3b4001e"
+        },
+        "targets": [
+          "rubygems"
+        ]
+      }
+    },
+    "reviewed/borrow": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "010bca977a2b917722e3d12e6e44ab952aa5f0aec1bd60e2e0203242dcaa32ed"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "93091fe98ff94c51eed3fefdec9dc1cd821d20d402ed6a347ad7892715358095"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "594c78006bc57f77b43a0ed8c68d53cedba9ae3a9494227ca4f5bf95991a18db"
+        },
+        "targets": [
+          "rubygems"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52809216,
+                "path": "archives/borrow-1.0.0-x86_64-linux.gem",
+                "sha256": "313f047a415ee9b0bc8fe6ccbe2f33d30f5ab1f7f9f1c5dc6704d5b2485ad811"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "borrow",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "c766d59c5c21e4838d9ccef8583e3dfc9b944112bd4ef4d8d3b6c18c7e581247",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "594c78006bc57f77b43a0ed8c68d53cedba9ae3a9494227ca4f5bf95991a18db"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52809216,
+            "mode": 420,
+            "path": "archives/borrow-1.0.0-x86_64-linux.gem",
+            "sha256": "313f047a415ee9b0bc8fe6ccbe2f33d30f5ab1f7f9f1c5dc6704d5b2485ad811"
+          },
+          {
+            "bytes": 774,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "118876191ecd28877e63de7e5c41845624f46bda98d7fe6255c1eacf65e2434f"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "d61c1ca203aab605c710b2b0c0efba2ce8699cb93cf6df3ef3df9223721c4838"
+          },
+          {
+            "bytes": 80177,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "331f10e24f96461f3fe6bc05bb7351778c33767e9fa1e7ad7c104fe1d28384d2"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "5d10702c25b3130e53252449d4f630b3f24834f9127a6e3e167c2e00938d8bd4"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "70504a02cf84c7affe003c302a9b2b48da07e3952b21824449a598a991f6ec53"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "e576ea4923a4967e1ec9860d1deba4366ebadcc464813a28b64f634ff2cd485d"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "1a49f3f616d76ffd0e03915d001366aaddf5d6dcd1784b72258a501661ae24f7"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "ed64b80a956177e6f8bd726132ef02f8ca0d7f0ab17d7aef803f93d3e5040d25"
+          },
+          {
+            "bytes": 416126,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "21f40579187e2c631e2378711b68bb7dda2633e9d927c6cb8af6f4e429c48fd2"
+          },
+          {
+            "bytes": 92489,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "cfd217301c5eb2dc801fea81a1d5b5344a0fdd9cbfcba7f6d9719cfa446623e0"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1865,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "fedae8abc22f6ea6f4ad2fe0ce54993e51601eb919cfea5222c04b0a5ac49ab3"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/lib/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43204,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/include/owned_aggregates.h",
+            "sha256": "76b5304d64cf4eac0dd978ece75f0e632f31d204eedb2b6b1d008aa670add236"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/carriers.h",
+            "sha256": "70504a02cf84c7affe003c302a9b2b48da07e3952b21824449a598a991f6ec53"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/owned-values.h",
+            "sha256": "d096dc01acc17c0198c0d5f7d098af100449a8b581ce9e1c1ff1755c0d0d3d31"
+          },
+          {
+            "bytes": 16251,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/ruby-abi.h",
+            "sha256": "278673b607ba3538a95fa3b0014eeedfece391e8d22942d1d393c0f066b732d6"
+          },
+          {
+            "bytes": 272488,
+            "mode": 493,
+            "path": "native/owned-ruby-binding/lib/libowned_aggregates_ruby.so",
+            "sha256": "07fbd48515f6ee46220e358909335af7bc0a6320ed6f3f31d51fc7fa890df08f"
+          },
+          {
+            "bytes": 9061,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/native-ruby-adapter.json",
+            "sha256": "4bfd83e68a05c1aced9c6397b83e123263debd0716dc0dea946d954fa356423a"
+          },
+          {
+            "bytes": 439772,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/src/owned_aggregates-ruby.c",
+            "sha256": "dabb1aa5e2cc7ffac86668966a3cea1f7230c1eeb4d4a59098ee5282ab6307bb"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/src/owned_aggregates.c",
+            "sha256": "44e3c5aacd1e85cdf4f9ed9103c2b9fd2477d415604dcad3b01ee6a91819fc85"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1092,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "4fdf34810f8d3f191ded6816b2713a3460d87edbb2832e888d793dbd5c475266"
+          },
+          {
+            "bytes": 1122,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "93091fe98ff94c51eed3fefdec9dc1cd821d20d402ed6a347ad7892715358095"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "9062b0798256d654c573bcb3b20416d148c4520608fd7082df6e124c640b276e"
+          },
+          {
+            "bytes": 7070,
+            "mode": 420,
+            "path": "packages/rubygems/package/binding-manifest.json",
+            "sha256": "b1faf405d76222e96e930a8cc11974d57ae2c34ede20f14b5d80913b1192f6f6"
+          },
+          {
+            "bytes": 52809216,
+            "mode": 420,
+            "path": "packages/rubygems/package/borrow-1.0.0-x86_64-linux.gem",
+            "sha256": "313f047a415ee9b0bc8fe6ccbe2f33d30f5ab1f7f9f1c5dc6704d5b2485ad811"
+          },
+          {
+            "bytes": 2756,
+            "mode": 420,
+            "path": "packages/rubygems/package/borrow.gemspec",
+            "sha256": "050d12e3489f49a398e98f80ec9aa464f438d0a2643d63d7ae8d2a9c2b0779cb"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43204,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/include/owned_aggregates.h",
+            "sha256": "76b5304d64cf4eac0dd978ece75f0e632f31d204eedb2b6b1d008aa670add236"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/carriers.h",
+            "sha256": "70504a02cf84c7affe003c302a9b2b48da07e3952b21824449a598a991f6ec53"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/owned-values.h",
+            "sha256": "d096dc01acc17c0198c0d5f7d098af100449a8b581ce9e1c1ff1755c0d0d3d31"
+          },
+          {
+            "bytes": 16251,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/ruby-abi.h",
+            "sha256": "278673b607ba3538a95fa3b0014eeedfece391e8d22942d1d393c0f066b732d6"
+          },
+          {
+            "bytes": 439772,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/src/owned_aggregates-ruby.c",
+            "sha256": "dabb1aa5e2cc7ffac86668966a3cea1f7230c1eeb4d4a59098ee5282ab6307bb"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/src/owned_aggregates.c",
+            "sha256": "44e3c5aacd1e85cdf4f9ed9103c2b9fd2477d415604dcad3b01ee6a91819fc85"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/artifacts.json",
+            "sha256": "d61c1ca203aab605c710b2b0c0efba2ce8699cb93cf6df3ef3df9223721c4838"
+          },
+          {
+            "bytes": 80177,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/binding-ir.json",
+            "sha256": "331f10e24f96461f3fe6bc05bb7351778c33767e9fa1e7ad7c104fe1d28384d2"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/callbacks.c",
+            "sha256": "5d10702c25b3130e53252449d4f630b3f24834f9127a6e3e167c2e00938d8bd4"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/component.h",
+            "sha256": "70504a02cf84c7affe003c302a9b2b48da07e3952b21824449a598a991f6ec53"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/generated.lean",
+            "sha256": "e576ea4923a4967e1ec9860d1deba4366ebadcc464813a28b64f634ff2cd485d"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/metadata.json",
+            "sha256": "ed64b80a956177e6f8bd726132ef02f8ca0d7f0ab17d7aef803f93d3e5040d25"
+          },
+          {
+            "bytes": 416126,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/model.json",
+            "sha256": "21f40579187e2c631e2378711b68bb7dda2633e9d927c6cb8af6f4e429c48fd2"
+          },
+          {
+            "bytes": 92489,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/native-component.json",
+            "sha256": "cfd217301c5eb2dc801fea81a1d5b5344a0fdd9cbfcba7f6d9719cfa446623e0"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1865,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices.json",
+            "sha256": "fedae8abc22f6ea6f4ad2fe0ce54993e51601eb919cfea5222c04b0a5ac49ab3"
+          },
+          {
+            "bytes": 9061,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/native-ruby-adapter.json",
+            "sha256": "4bfd83e68a05c1aced9c6397b83e123263debd0716dc0dea946d954fa356423a"
+          },
+          {
+            "bytes": 94796,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/package-receipt.json",
+            "sha256": "ee5550370c251d70d65bdcb699ca100f9ed0088b3491a2beaf327b369b27155e"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/platform.json",
+            "sha256": "8c4425d8d6a11ed7a8561d8a7bca6a4e38c779e24b0da42f211e5cb0eb4f49cb"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 483,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/native_copied_runtime_v1.rb",
+            "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+          },
+          {
+            "bytes": 159000,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "1a49f3f616d76ffd0e03915d001366aaddf5d6dcd1784b72258a501661ae24f7"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 272488,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libowned_aggregates_ruby.so",
+            "sha256": "07fbd48515f6ee46220e358909335af7bc0a6320ed6f3f31d51fc7fa890df08f"
+          },
+          {
+            "bytes": 182196,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native.rb",
+            "sha256": "5227a2b3ba7a85c64022c4391e8e80cd6285a1625a22c1a4954c71cb8398b10a"
+          },
+          {
+            "bytes": 16845,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/owned.rb",
+            "sha256": "722ce433bd79808b6a0fa7ee5f4f15c393c5048c6a9f90a1b306aa2c87840b68"
+          },
+          {
+            "bytes": 18870,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates.rb",
+            "sha256": "efd1df3cd1e70d3b219a77d872868cd22e0d9c2242d076d34f4c7d39906d62db"
+          },
+          {
+            "bytes": 3808,
+            "mode": 420,
+            "path": "packages/rubygems/package/README.md",
+            "sha256": "c98ccefcf86868f89908c6a4329f35997a8083496a455233c4c29b603c821cd3"
+          },
+          {
+            "bytes": 13149,
+            "mode": 420,
+            "path": "packages/rubygems/package/sig/lean_bridge/owned_aggregates.rbs",
+            "sha256": "3aecaad05f57c12fda076fb89f5496dffa24c77bef18e046926bdadb543b96b0"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 90,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 149302,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "93091fe98ff94c51eed3fefdec9dc1cd821d20d402ed6a347ad7892715358095",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 90,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 149374,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "93091fe98ff94c51eed3fefdec9dc1cd821d20d402ed6a347ad7892715358095",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "cc737bf85b1d7e467ade158ac3924b51d9327177859530670c73abe0d71587d6",
+          "inventorySha256": "ecd469cceea96cce8ef200d9e9ead1a26a2016ee5f5446d3b525113793d2ca8a"
+        },
+        "createdAt": "2026-12-23T17:46:51.926Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "d134718fba94e34821fd3c852bf6dcfeb84e94fc",
+          "tree": "2c3d27cd193d721146df9336d5f9780c84ec4f3a"
+        },
+        "targets": [
+          "rubygems"
+        ]
+      }
+    },
+    "reviewed/callbacksubtypes": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "001a8ba65902d0a8a8e3aadd1155b94d9252dd536ff1fe388a32629641ce6a6d"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "6c7f6509c9e7440ac5cad65680b3d63bb9ffbf660fe2387b4a287bfea7fee25b"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "0d384b5ee6794a0c18a14334f2790ca77659afe09d56920be7c3a9b0956c34a0"
+        },
+        "targets": [
+          "rubygems"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "callbacksubtypes@1.0.0",
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50149376,
+                "path": "archives/callbacksubtypes-1.0.0-x86_64-linux.gem",
+                "sha256": "e74e955fb39713348c51dce87cfa4c5797ad7090d39706e1c9256d7e553793c1"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "callbacksubtypes",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "b0f19dd135332bd91f75c081945106d9b76cdad68925cb477385c86b25f945cd",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "0d384b5ee6794a0c18a14334f2790ca77659afe09d56920be7c3a9b0956c34a0"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50149376,
+            "mode": 420,
+            "path": "archives/callbacksubtypes-1.0.0-x86_64-linux.gem",
+            "sha256": "e74e955fb39713348c51dce87cfa4c5797ad7090d39706e1c9256d7e553793c1"
+          },
+          {
+            "bytes": 774,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "5ea1b7414afd7aa05ce6424a521dbc954dbf987658be79ba9320f54cf5f5c4be"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 61024,
+            "mode": 493,
+            "path": "native/c-binding/lib/libcallbacksubtypes.so",
+            "sha256": "5d5a4498cf0faf09d636b9b22eba00c9f0e867ecb25a6e5f818caeeb64ddcf86"
+          },
+          {
+            "bytes": 1445,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "d9d65fa691775bd705aac98f3900de00a3de10b00fd5ddf1b448062b8a67f6cb"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 307,
+            "mode": 420,
+            "path": "native/c-binding/src/ruby-graph-clear.c",
+            "sha256": "25925c82fed45cd1271aba31989ec317fbed07641bacc228a9091764c64bab78"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1534,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "7e44a34496ee88ccd4e78318c46afc5522dfdb8d44d278ba029b163a3c089f0c"
+          },
+          {
+            "bytes": 32686,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "c671142f7c04de190cdc7311d6703cbb167294fbd2d72ce52fddbbf8ca5f4371"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "native/component/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "137216699c407c2c0d6768d31eda06e61616a56cd4fd3d9a639976900067a30e"
+          },
+          {
+            "bytes": 103536,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "04c75c1d8b8ff005be8423215d4eac9d30e35e4735f0b45c6ad81050cfeb185b"
+          },
+          {
+            "bytes": 40910,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "5603ff3be5dfee0b79afb81863a1c367d99025f9ee8baa52b3ada929ed31f904"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2032,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "6c2bc6e1b608c5248d3c86e9aaac21a37cfb8a8105db668205e880251a286fc5"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1067,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "a45be2d84639c1b86e7aebeee89565ecbdc7bbe2c4f71267e8b47b63d090c02f"
+          },
+          {
+            "bytes": 1142,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "6c7f6509c9e7440ac5cad65680b3d63bb9ffbf660fe2387b4a287bfea7fee25b"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "8386a0bf847be85543e0eec460cfc0f71b68373cf4b675b6403ceccf08d0c541"
+          },
+          {
+            "bytes": 1649,
+            "mode": 420,
+            "path": "packages/rubygems/package/binding-manifest.json",
+            "sha256": "7763a74d49fa2a46439e1f3dc6164c905a94de2deb6319b2115d2a64ad2cda6e"
+          },
+          {
+            "bytes": 50149376,
+            "mode": 420,
+            "path": "packages/rubygems/package/callbacksubtypes-1.0.0-x86_64-linux.gem",
+            "sha256": "e74e955fb39713348c51dce87cfa4c5797ad7090d39706e1c9256d7e553793c1"
+          },
+          {
+            "bytes": 2050,
+            "mode": 420,
+            "path": "packages/rubygems/package/callbacksubtypes.gemspec",
+            "sha256": "958eeac31047a3cc1ff6bc3d0342d23a539d199e5042fd685f868e34ef7be9be"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1534,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/artifacts.json",
+            "sha256": "7e44a34496ee88ccd4e78318c46afc5522dfdb8d44d278ba029b163a3c089f0c"
+          },
+          {
+            "bytes": 32686,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/binding-ir.json",
+            "sha256": "c671142f7c04de190cdc7311d6703cbb167294fbd2d72ce52fddbbf8ca5f4371"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/metadata.json",
+            "sha256": "137216699c407c2c0d6768d31eda06e61616a56cd4fd3d9a639976900067a30e"
+          },
+          {
+            "bytes": 103536,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/model.json",
+            "sha256": "04c75c1d8b8ff005be8423215d4eac9d30e35e4735f0b45c6ad81050cfeb185b"
+          },
+          {
+            "bytes": 40910,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/native-component.json",
+            "sha256": "5603ff3be5dfee0b79afb81863a1c367d99025f9ee8baa52b3ada929ed31f904"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2032,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices.json",
+            "sha256": "6c2bc6e1b608c5248d3c86e9aaac21a37cfb8a8105db668205e880251a286fc5"
+          },
+          {
+            "bytes": 1445,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/native-c-adapter.json",
+            "sha256": "d9d65fa691775bd705aac98f3900de00a3de10b00fd5ddf1b448062b8a67f6cb"
+          },
+          {
+            "bytes": 44706,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/package-receipt.json",
+            "sha256": "02b32a3e0479592927741b246d365d3d6b79326ce73be032fd4fbd17f7c4c988"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/platform.json",
+            "sha256": "8c4425d8d6a11ed7a8561d8a7bca6a4e38c779e24b0da42f211e5cb0eb4f49cb"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 307,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/src/ruby-graph-clear.c",
+            "sha256": "25925c82fed45cd1271aba31989ec317fbed07641bacc228a9091764c64bab78"
+          },
+          {
+            "bytes": 61024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native/linux-x64/libcallbacksubtypes.so",
+            "sha256": "5d5a4498cf0faf09d636b9b22eba00c9f0e867ecb25a6e5f818caeeb64ddcf86"
+          },
+          {
+            "bytes": 114480,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native/linux-x64/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 60725,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes/native.rb",
+            "sha256": "835462893e0df0684d918212755e14de4b69548ee9f22ee1b88e73c705b26f38"
+          },
+          {
+            "bytes": 7446,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/callbacksubtypes.rb",
+            "sha256": "14462353e93e920a96b1f91a8e40cb7b70a306c5973c3a79e43c1fb474eb11d8"
+          },
+          {
+            "bytes": 483,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/native_copied_runtime_v1.rb",
+            "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+          },
+          {
+            "bytes": 3211,
+            "mode": 420,
+            "path": "packages/rubygems/package/README.md",
+            "sha256": "63a1adcf0a5ffe0dd6a817366f56d2a3f92c794c61c9b6692a7b505cee4b5555"
+          },
+          {
+            "bytes": 5730,
+            "mode": 420,
+            "path": "packages/rubygems/package/sig/lean_bridge/callbacksubtypes.rbs",
+            "sha256": "7d8828278e4b1a778da1beb5698b465572a4335eff9fc60d091e9b85b38c7038"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 66,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 71457,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "6c7f6509c9e7440ac5cad65680b3d63bb9ffbf660fe2387b4a287bfea7fee25b",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 66,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 71285,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "6c7f6509c9e7440ac5cad65680b3d63bb9ffbf660fe2387b4a287bfea7fee25b",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "7934088b64d2f8ae5b31c494957c2c858efc6d37a902084845ab5e5326df80df",
+          "inventorySha256": "59d1eefeec2179547cef5bf079257b282821f6c02434b3c1cef13bf47fd8fa67"
+        },
+        "createdAt": "2026-12-23T17:44:25.963Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "cda902de4e71c8d151368054cf6606ae17d6311c",
+          "tree": "cc2d00e38d012d930b1615c1afc797952a38c583"
+        },
+        "targets": [
+          "rubygems"
+        ]
+      }
+    },
+    "reviewed/intervals": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "5b2367418e6561551f444efbdb84b92f102ec7e4e17758d97e1d6bb627a905e8"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "d19a2a5549dc3199f87c395665f08948cd3cb93c9acc716c06c057b9a87fa6e8"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "e2460af9fbec382fde76bb88835463f557cba111d7d490a575c40b4ef12b0a97"
+        },
+        "targets": [
+          "rubygems"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "intervals@1.0.0",
+          "name": "intervals",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50098176,
+                "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+                "sha256": "afb99f5223e10796a00af26d2ac97f84b0bcb8075f3eb8f05c1b38cb96b1ea4b"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "intervals",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "e80d6ae708853c7a437e0d33ac63e337a05ed69608960afd956b2649d07e2a36",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "e2460af9fbec382fde76bb88835463f557cba111d7d490a575c40b4ef12b0a97"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50098176,
+            "mode": 420,
+            "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+            "sha256": "afb99f5223e10796a00af26d2ac97f84b0bcb8075f3eb8f05c1b38cb96b1ea4b"
+          },
+          {
+            "bytes": 774,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "d856be79f17582b65d7278b91f8cf384e85aa0e15d2e94ef6db3dd9032dcc006"
+          },
+          {
+            "bytes": 559,
+            "mode": 420,
+            "path": "native/c-binding/binding-manifest.json",
+            "sha256": "6bbb100c59272ec6ed1ceb91212e0e51e2f0cf1fc5a52db63dcfa0cf753a3297"
+          },
+          {
+            "bytes": 3247,
+            "mode": 420,
+            "path": "native/c-binding/include/intervals.h",
+            "sha256": "59e97c9bad97e181bc0f74fc9100e33f4b5df81fa417d7bc9534e8cb84281318"
+          },
+          {
+            "bytes": 763,
+            "mode": 420,
+            "path": "native/c-binding/internal/intervals_runtime.h",
+            "sha256": "900c43a4f694414886b0d92f80afb85b101ae1de6a8f36ff0fc5f1458e1f38a6"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "native/c-binding/lib/libintervals.so",
+            "sha256": "ad8950d229c235e91e0c3321723a69d273aaa630bcd83ef4bff261dc8dd0e528"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "e76a59cf27f7f8c6fe9c27e72c37b2b67adbc48319170c6b774472777bc025e5"
+          },
+          {
+            "bytes": 911,
+            "mode": 420,
+            "path": "native/c-binding/README.md",
+            "sha256": "b294d8b1b20cce2008f9a2abaa8efcb377e712ebb6bd03e5bbb3329d76956ad2"
+          },
+          {
+            "bytes": 5144,
+            "mode": 420,
+            "path": "native/c-binding/src/intervals.c",
+            "sha256": "fdf78c3547a05945c64efd0507a3ea175cbccfa4dd500ce70712f87df2b944b0"
+          },
+          {
+            "bytes": 19635,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "207f12dcf0be48d44336ee1ef62856ad6a49f507ef466cdf5db389a745c97809"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1530,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "153ae79ae7a0c3d3a64c5f176b50f7f60c55c9c78fce53df4eff8c4851d5b240"
+          },
+          {
+            "bytes": 15930,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "ab79cedc317e8c30bdf68413a4e741524a00658815dd8a66c4a6426930748c71"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "native/component/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "27439d1ed0d35d10e831ef843930e6f275a3ac059f23e56aca43f0509c059e55"
+          },
+          {
+            "bytes": 45412,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "d63bc31c9cee94ee9bfc666072c892240682bbc47c3e3b9d891c10c8960db1a6"
+          },
+          {
+            "bytes": 17045,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "b0e68ff645c180e21af41f914e29f4fbd0831807b7be7a41e680275d140f35fd"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1863,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "baddb6c58ef14208c13efe9d3d58ddc64c60cc54ab142354281ddda0e7b33e26"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1032,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "d9d117547ec8c24f0a82114373b09d4f37c242a6dfada161e4acde29bc3fb5e6"
+          },
+          {
+            "bytes": 1114,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "d19a2a5549dc3199f87c395665f08948cd3cb93c9acc716c06c057b9a87fa6e8"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "ad54a5a2265f57b539e5f47c79d1f739b7b1e153c3953114b9dd85bc147ce37a"
+          },
+          {
+            "bytes": 1158,
+            "mode": 420,
+            "path": "packages/rubygems/package/binding-manifest.json",
+            "sha256": "54fa9070327e57d62085249ba7c76a6b50600955dc84433c78e7bb7ff55921e5"
+          },
+          {
+            "bytes": 50098176,
+            "mode": 420,
+            "path": "packages/rubygems/package/intervals-1.0.0-x86_64-linux.gem",
+            "sha256": "afb99f5223e10796a00af26d2ac97f84b0bcb8075f3eb8f05c1b38cb96b1ea4b"
+          },
+          {
+            "bytes": 1784,
+            "mode": 420,
+            "path": "packages/rubygems/package/intervals.gemspec",
+            "sha256": "890db3977c8f4552f66621a07301a78ec08b40009eb075f49fff9fed62dd9f81"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1530,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/artifacts.json",
+            "sha256": "153ae79ae7a0c3d3a64c5f176b50f7f60c55c9c78fce53df4eff8c4851d5b240"
+          },
+          {
+            "bytes": 15930,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/binding-ir.json",
+            "sha256": "ab79cedc317e8c30bdf68413a4e741524a00658815dd8a66c4a6426930748c71"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/metadata.json",
+            "sha256": "27439d1ed0d35d10e831ef843930e6f275a3ac059f23e56aca43f0509c059e55"
+          },
+          {
+            "bytes": 45412,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/model.json",
+            "sha256": "d63bc31c9cee94ee9bfc666072c892240682bbc47c3e3b9d891c10c8960db1a6"
+          },
+          {
+            "bytes": 17045,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/native-component.json",
+            "sha256": "b0e68ff645c180e21af41f914e29f4fbd0831807b7be7a41e680275d140f35fd"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1863,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices.json",
+            "sha256": "baddb6c58ef14208c13efe9d3d58ddc64c60cc54ab142354281ddda0e7b33e26"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/native-c-adapter.json",
+            "sha256": "e76a59cf27f7f8c6fe9c27e72c37b2b67adbc48319170c6b774472777bc025e5"
+          },
+          {
+            "bytes": 20636,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/package-receipt.json",
+            "sha256": "4bff0e7fe256536bdc26e3823f4b343b4ab0d44c0adffaf3e11aed6ec5dae1c4"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/platform.json",
+            "sha256": "8c4425d8d6a11ed7a8561d8a7bca6a4e38c779e24b0da42f211e5cb0eb4f49cb"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 36200,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native/linux-x64/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 30632,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native/linux-x64/libintervals.so",
+            "sha256": "ad8950d229c235e91e0c3321723a69d273aaa630bcd83ef4bff261dc8dd0e528"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 20235,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals/native.rb",
+            "sha256": "14ac3ab38c57947d40c35faab0ac2210cdaf1a1c798bdbe5049172ece5c5be2f"
+          },
+          {
+            "bytes": 3451,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/intervals.rb",
+            "sha256": "b6f2ca55a09bf451c89454f9125883bb2a1e2da8896f32841821084cd89cc62e"
+          },
+          {
+            "bytes": 483,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/native_copied_runtime_v1.rb",
+            "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+          },
+          {
+            "bytes": 3273,
+            "mode": 420,
+            "path": "packages/rubygems/package/README.md",
+            "sha256": "1e5472700a74e570765df1644e0bd2828879e473034a0c4413c6f53507707f96"
+          },
+          {
+            "bytes": 2095,
+            "mode": 420,
+            "path": "packages/rubygems/package/sig/lean_bridge/intervals.rbs",
+            "sha256": "05dd2c430d7ecf558bf6aa3caadf9c1205dbd6048de43b29c6c87dc954bf7c23"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 63,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 67837,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "d19a2a5549dc3199f87c395665f08948cd3cb93c9acc716c06c057b9a87fa6e8",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 63,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 68925,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "d19a2a5549dc3199f87c395665f08948cd3cb93c9acc716c06c057b9a87fa6e8",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "0e1fe95d80351615bf452e24b2d7d547050f72b463b7aae57dae1a30a9c58bed",
+          "inventorySha256": "55eae113c172debba2615292e551cb9d327ecd68cd54aa91412acafa38772745"
+        },
+        "createdAt": "2026-12-23T17:42:05.707Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "5ce878cfe9af064bd7818893426922457a049815",
+          "tree": "86532fde5338e3a899b42c279d0c5f90c08cfdb0"
+        },
+        "targets": [
+          "rubygems"
+        ]
+      }
+    },
+    "reviewed/transfer": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "0d642a4826695402d8ba2d3bfaab5100f14d484d39b10483a54f1b65b14d00f7"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "a21d10304486030fb7624ce044aa3a1306a71df7ff113f727cff3b61c00f80b9"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "d33511810dd2c7446bd6bf70c183db242fa4a21af738599feb08e46c84dcffa9"
+        },
+        "targets": [
+          "rubygems"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52855296,
+                "path": "archives/transfer-1.0.0-x86_64-linux.gem",
+                "sha256": "e98ae28c99960363803cfc0f3aefd275ee8ad910a6b70a268268f0c0e305aa91"
+              }
+            ],
+            "ecosystem": "rubygems",
+            "name": "transfer",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "rubygems",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "11505ccf86ebea7fd5acc8497af04f8aa86f899a17536b42633d81f1ae6d0886",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "d33511810dd2c7446bd6bf70c183db242fa4a21af738599feb08e46c84dcffa9"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52855296,
+            "mode": 420,
+            "path": "archives/transfer-1.0.0-x86_64-linux.gem",
+            "sha256": "e98ae28c99960363803cfc0f3aefd275ee8ad910a6b70a268268f0c0e305aa91"
+          },
+          {
+            "bytes": 774,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "51e3bdef396ae8172e57b04339fad2946104c70d45f60d4af944d23834d04923"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1669,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "9a7d2f13d11224c06fab61504823009be1a5da1686e562ecf786f51f4e56ec91"
+          },
+          {
+            "bytes": 87800,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "a8f689f1e07fc6ef455e505e9a559ac42e906a8b11322b5e739e092545877a68"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "0e1298ee16191b4b871e1b54c28d3c78dbddacc4fe9f3efb25c298577288398b"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "1d17c3b19335056bd95186480f033b96617dee4530047b2c8edf1b995ba70167"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "c28978f099d436cb2ff0f4f42c7587bef5a2161c4addad63e5286fdd7b3cd484"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "f825efa41e031bfe03761b961c748e9a3eddf9cd9b3432e057ba3932abc15a8b"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "6354b228f8727e5d47e11b92db7ddd47b1bea541d4cb2441e885f5c12de6a7bc"
+          },
+          {
+            "bytes": 491423,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "775e6ae8925424ab5bcacafafb03c0ea1205c487d4ff83b97a97b201034185fe"
+          },
+          {
+            "bytes": 101020,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "78ec3ff6ba950649007061ee223ee20a536809de22217cfddd536a025fd26e21"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1867,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "40f7d4cc11e930174adca8499593ebdd005cad24fa5541e0d05c4172993f0810"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/lib/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47765,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/include/owned_aggregates.h",
+            "sha256": "9a045be4c6aba76687e33a45b783ca90bf3469ea341c007fcdf4d3a1cbd2685a"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/carriers.h",
+            "sha256": "1d17c3b19335056bd95186480f033b96617dee4530047b2c8edf1b995ba70167"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/owned-values.h",
+            "sha256": "3fed9c16deed7bd9385d7691ea04d35cdb940e23a780aac938d5872a46487942"
+          },
+          {
+            "bytes": 22628,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/internal/ruby-abi.h",
+            "sha256": "245a5f57bcf8f86369c14d6d141ae8447224acb46e93cef3cabc873159d2baab"
+          },
+          {
+            "bytes": 329488,
+            "mode": 493,
+            "path": "native/owned-ruby-binding/lib/libowned_aggregates_ruby.so",
+            "sha256": "3faebe2ffafd3cc718e843d570f2b649da13f249d28eb374b334f51ee6af8d94"
+          },
+          {
+            "bytes": 8260,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/native-ruby-adapter.json",
+            "sha256": "ad25ff4446d07542023000724b2577d9f37bb62e311864b6a3feb73c70e7bef9"
+          },
+          {
+            "bytes": 530682,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/src/owned_aggregates-ruby.c",
+            "sha256": "982f088389afba5279788b24ecb3dfc682531e05fb15a18bed348d518c129735"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "native/owned-ruby-binding/src/owned_aggregates.c",
+            "sha256": "59b74a87c3efb7be7132b34b73b65018d8cbc5bb13a00eb69843cde373e20984"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1096,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "ac892a72500befc955ef897ec1cf34b7b9bd368d80cef42e7d734c454d8b968b"
+          },
+          {
+            "bytes": 1126,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "a21d10304486030fb7624ce044aa3a1306a71df7ff113f727cff3b61c00f80b9"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "9be3dfeaf799be33e800604d79833162b94200fd695b93f2902a9be8520fb129"
+          },
+          {
+            "bytes": 5945,
+            "mode": 420,
+            "path": "packages/rubygems/package/binding-manifest.json",
+            "sha256": "101f0a7347dee9874779f31c2b9cdca70cbeac342979d653e5fc32671551b94c"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47765,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/include/owned_aggregates.h",
+            "sha256": "9a045be4c6aba76687e33a45b783ca90bf3469ea341c007fcdf4d3a1cbd2685a"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/carriers.h",
+            "sha256": "1d17c3b19335056bd95186480f033b96617dee4530047b2c8edf1b995ba70167"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/owned-values.h",
+            "sha256": "3fed9c16deed7bd9385d7691ea04d35cdb940e23a780aac938d5872a46487942"
+          },
+          {
+            "bytes": 22628,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/internal/ruby-abi.h",
+            "sha256": "245a5f57bcf8f86369c14d6d141ae8447224acb46e93cef3cabc873159d2baab"
+          },
+          {
+            "bytes": 530682,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/src/owned_aggregates-ruby.c",
+            "sha256": "982f088389afba5279788b24ecb3dfc682531e05fb15a18bed348d518c129735"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/adapter/src/owned_aggregates.c",
+            "sha256": "59b74a87c3efb7be7132b34b73b65018d8cbc5bb13a00eb69843cde373e20984"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1669,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/artifacts.json",
+            "sha256": "9a7d2f13d11224c06fab61504823009be1a5da1686e562ecf786f51f4e56ec91"
+          },
+          {
+            "bytes": 87800,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/binding-ir.json",
+            "sha256": "a8f689f1e07fc6ef455e505e9a559ac42e906a8b11322b5e739e092545877a68"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/callbacks.c",
+            "sha256": "0e1298ee16191b4b871e1b54c28d3c78dbddacc4fe9f3efb25c298577288398b"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/component.h",
+            "sha256": "1d17c3b19335056bd95186480f033b96617dee4530047b2c8edf1b995ba70167"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/generated.lean",
+            "sha256": "c28978f099d436cb2ff0f4f42c7587bef5a2161c4addad63e5286fdd7b3cd484"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/metadata.json",
+            "sha256": "6354b228f8727e5d47e11b92db7ddd47b1bea541d4cb2441e885f5c12de6a7bc"
+          },
+          {
+            "bytes": 491423,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/model.json",
+            "sha256": "775e6ae8925424ab5bcacafafb03c0ea1205c487d4ff83b97a97b201034185fe"
+          },
+          {
+            "bytes": 101020,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/component/native-component.json",
+            "sha256": "78ec3ff6ba950649007061ee223ee20a536809de22217cfddd536a025fd26e21"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1867,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/licenses/source-notices.json",
+            "sha256": "40f7d4cc11e930174adca8499593ebdd005cad24fa5541e0d05c4172993f0810"
+          },
+          {
+            "bytes": 8260,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/native-ruby-adapter.json",
+            "sha256": "ad25ff4446d07542023000724b2577d9f37bb62e311864b6a3feb73c70e7bef9"
+          },
+          {
+            "bytes": 103004,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/package-receipt.json",
+            "sha256": "c4a72a3aee230c1e48b49114338d19469b01a2cfd9fc95c1e34674ed533266ce"
+          },
+          {
+            "bytes": 117,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/platform.json",
+            "sha256": "8c4425d8d6a11ed7a8561d8a7bca6a4e38c779e24b0da42f211e5cb0eb4f49cb"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/rubygems/package/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 483,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/native_copied_runtime_v1.rb",
+            "sha256": "7575ac13e27ba18a8d67228f16bf66fb0c7218763025ee1772bce5ee00c0ceac"
+          },
+          {
+            "bytes": 181408,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "f825efa41e031bfe03761b961c748e9a3eddf9cd9b3432e057ba3932abc15a8b"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 329488,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native/linux-x64/libowned_aggregates_ruby.so",
+            "sha256": "3faebe2ffafd3cc718e843d570f2b649da13f249d28eb374b334f51ee6af8d94"
+          },
+          {
+            "bytes": 197905,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/native.rb",
+            "sha256": "d743065bedd77cf8b72de61034d97abe18d315955d2d63e157951d566afa2b6d"
+          },
+          {
+            "bytes": 13226,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates/owned.rb",
+            "sha256": "705f402998b856b52ea3828442e309ae47b1c36b9776b903a759405dc34399a3"
+          },
+          {
+            "bytes": 24575,
+            "mode": 420,
+            "path": "packages/rubygems/package/lib/lean_bridge/owned_aggregates.rb",
+            "sha256": "ecd64c97704c2e78b0f56afd84a124948cb03e79f7ce09e6d7a85eee24a59afa"
+          },
+          {
+            "bytes": 3545,
+            "mode": 420,
+            "path": "packages/rubygems/package/README.md",
+            "sha256": "c6558bc27bade4bc42397d689192309b06f0e51945b25639fbb6ad23cfe532c4"
+          },
+          {
+            "bytes": 13538,
+            "mode": 420,
+            "path": "packages/rubygems/package/sig/lean_bridge/owned_aggregates.rbs",
+            "sha256": "dcfc4be418d7c321aa021a7ce70c54cc523502b025691224fc97df5919e99047"
+          },
+          {
+            "bytes": 52855296,
+            "mode": 420,
+            "path": "packages/rubygems/package/transfer-1.0.0-x86_64-linux.gem",
+            "sha256": "e98ae28c99960363803cfc0f3aefd275ee8ad910a6b70a268268f0c0e305aa91"
+          },
+          {
+            "bytes": 2758,
+            "mode": 420,
+            "path": "packages/rubygems/package/transfer.gemspec",
+            "sha256": "d77c83f3bd749b0285760222150e1e1374d0ecc6680be05a6530f3d336d3fdba"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 90,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 152325,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "a21d10304486030fb7624ce044aa3a1306a71df7ff113f727cff3b61c00f80b9",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 90,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 150069,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "a21d10304486030fb7624ce044aa3a1306a71df7ff113f727cff3b61c00f80b9",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "2ab544deaa99f1ee0a74a46998ed331724d124f41711562fe5231e35ebcb486e",
+          "inventorySha256": "0e9e0005c1f237002a9570d17d288bae631f0d409b824645a1759382fda09182"
+        },
+        "createdAt": "2026-12-23T17:51:54.934Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "64fb3aa119a567a142196a4f8c22c80db2675c48",
+          "tree": "b6742a755521faa1ace030ecbf9691ce113b1c48"
+        },
+        "targets": [
+          "rubygems"
+        ]
+      }
+    }
+  },
+  "origin": {
+    "archiveBytes": 960814750,
+    "artifact": 17689929243,
+    "bytes": 1190904936,
+    "digest": "sha256:ceb5165470bafd21a77351a442d786087704e04f4e2edf722158a3f99da60e15",
+    "entries": 1008,
+    "job": "https://github.com/seanmorris/lean-bridge/actions/runs/51391123701/job/158791424553",
+    "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+    "run": "https://github.com/seanmorris/lean-bridge/actions/runs/51391123701",
+    "target": "rubygems",
+    "workflow": "707572ff14172edbd1d42118f055a8f61a6ee9c7"
+  },
+  "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+  "target": "rubygems"
+}

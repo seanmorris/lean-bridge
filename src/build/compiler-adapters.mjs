@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path";
 
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { assertComponentSignature } from "../abi/component-scalars.mjs";
-import { declarationRefinements, nominalRefinement, nominalRefinementEntries } from "../abi/refinements.mjs";
+import { assertRejectionLabels, declarationRefinements, nominalRefinement, nominalRefinementEntries } from "../abi/refinements.mjs";
 import { assertComponentCallableAbi } from "../abi/component-callables.mjs";
 import { assertComponentCopiedAbi, componentCopiedAbi } from "../abi/component-copied.mjs";
 import { componentCallableLeanPrelude, createComponentPrivateAbi } from "./component-callable-adapters.mjs";
@@ -301,6 +301,26 @@ const validateRefinements = (value, item) => {
 	validateRefinement(value.result, "result refinement", item.leanResultType, 0, true);
 };
 
+// An isolated compiler must also refuse labels for unrelated constructors
+// and fields that the caller cannot supply. Rich trees already carry the
+// selected fields; a direct check uses the matching private record layout.
+const validateLabelSites = (labels, refinements, signature, types) => {
+	const pending = new Map(labels.map(label => [label.constructor, label.field]));
+	const visit = (tree, type) => {
+		if(!tree || typeof tree !== "object") return;
+		if(tree.kind === "checked-record" && pending.has(tree.constructor))
+		{
+			const fields = tree.fields ?? types.find(record => record.id === type?.id)?.fields;
+			if(!fields?.some(field => field.name === pending.get(tree.constructor)))
+				fail("invalid-compiler-adapter-plan", "Rejection must name a public constructor field");
+			pending.delete(tree.constructor);
+		}
+		for(const child of Object.values(tree)) visit(child);
+	};
+	refinements?.parameters.forEach((tree, index) => visit(tree, signature.parameters[index]));
+	if(pending.size) fail("invalid-compiler-adapter-plan", "Rejection requires a selected constructor");
+};
+
 /**
  * Validates compiler adapter plan against its closed contract before it enters the isolated component build pipeline.
  *
@@ -317,7 +337,7 @@ export const validateCompilerAdapterPlan = plan => {
 	const symbols = new Set();
 	for(const item of plan.exports)
 	{
-		exactKeys(item, ["bindingId", "sourceDeclaration", "sourceModule", "wrapper", "symbol", "parameters", "leanResultType", "resultMode", "leanEffect", ...(item.sourceApplication === undefined ? [] : ["sourceApplication"]), ...(item.refinements === undefined ? [] : ["refinements"]), ...(item.erasedProofs === undefined ? [] : ["erasedProofs"])], "compiler export");
+		exactKeys(item, ["bindingId", "sourceDeclaration", "sourceModule", "wrapper", "symbol", "parameters", "leanResultType", "resultMode", "leanEffect", ...(item.rejections === undefined ? [] : ["rejections"]), ...(item.sourceApplication === undefined ? [] : ["sourceApplication"]), ...(item.refinements === undefined ? [] : ["refinements"]), ...(item.erasedProofs === undefined ? [] : ["erasedProofs"])], "compiler export");
 		if(item.sourceApplication !== undefined && (typeof item.sourceApplication !== "string" || !item.sourceApplication.length)) fail("invalid-compiler-adapter-plan", "Specialized exports require a compiler application");
 		for(const key of ["bindingId", "sourceDeclaration", "sourceModule", "wrapper", "symbol", "leanResultType"]) if(typeof item[key] !== "string" || item[key] === "") fail("invalid-compiler-adapter-plan", `compiler export ${key} must be a string`);
 		if(!/^lean_bridge_[0-9a-f]{24}$/.test(item.symbol) || symbols.has(item.symbol)) fail("invalid-compiler-adapter-plan", "compiler export symbols must be unique generated names");
@@ -327,6 +347,7 @@ export const validateCompilerAdapterPlan = plan => {
 		if(item.refinements !== undefined) validateRefinements(item.refinements, item);
 		if(item.erasedProofs !== undefined)
 			validateErasedProofs(item.erasedProofs, item.parameters.length);
+		if(item.rejections !== undefined) assertRejectionLabels(item.rejections);
 		if(!new Set(["value", "promise"]).has(item.resultMode)) fail("invalid-compiler-adapter-plan", "compiler adapters currently support value and promise results");
 		if(item.leanEffect !== null && !new Set(["IO", "Task"]).has(item.leanEffect)) fail("invalid-compiler-adapter-plan", "compiler adapter effect is unsupported");
 		if((item.resultMode === "promise") !== (item.leanEffect !== null)) fail("invalid-compiler-adapter-plan", "promise adapters require IO or Task");
@@ -390,6 +411,8 @@ export const validateCompilerAdapterPlan = plan => {
 			catch(error)
 			{ fail("invalid-compiler-adapter-plan", error.message); }
 		}
+		const labels = plan.exports[index].rejections;
+		if(labels) validateLabelSites(labels, refinements, item, types);
 		if(!callable && !copied) assertComponentSignature(item);
 	}
 	return true;
@@ -485,6 +508,7 @@ export const generateCompilerAdapters = ({ analysis, componentPlan }) => {
     }
     const effect = declaration.source.extensions["lean-lang.org/effect"] ?? null;
     const refinements = declaration.source.extensions["lean-lang.org/refinements"];
+    const rejections = declaration.source.extensions["lean-lang.org/rejections"];
     const erasedProofs = declaration.source.extensions["lean-lang.org/erased-proofs"]?.parameters;
     const item = Object.freeze({
       bindingId: declaration.id
@@ -496,6 +520,7 @@ export const generateCompilerAdapters = ({ analysis, componentPlan }) => {
       , parameters: Object.freeze(declaration.parameters.map(parameter => Object.freeze({ name: parameter.name, leanType: leanType(parameter.type, callbackTypes, hostProjection) })))
       , leanResultType: leanType(declaration.result.type, callbackTypes, hostProjection)
       , ...(refinements === undefined ? {} : { refinements: structuredClone(refinements) })
+      , ...(rejections === undefined ? {} : { rejections: structuredClone(rejections) })
       , ...(erasedProofs === undefined ? {} : { erasedProofs: structuredClone(erasedProofs) })
       , resultMode: declaration.resultMode
       , leanEffect: effect

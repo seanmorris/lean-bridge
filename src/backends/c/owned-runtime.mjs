@@ -176,11 +176,11 @@ static inline int oc_result_finish(oc_result *result, oc_arena *output, int stat
   if (status == OV_RESULT) lean_bridge_native_runtime_retire();
 ${transport ? "  if (!status && session->closed) status = LB_OWNED_CLOSED;\n" : ""}\
   if (!status) status = lb_owned_ready(&session->native);
-  if (!status) {
+  if (!status${values.checks ? " && owner" : ""}) {
     result->key = lean_bridge_native_identity_acquire(${resultKind}, result);
     if (!result->key) status = LB_OWNED_LIMIT;
   }
-  if (!status) {
+  if (!status${values.checks ? " && owner" : ""}) {
     result->blocks = output->head; output->head = NULL;
     result->next = oc_results; oc_results = result; ++session->results;
     *owner = (${p}_result *)(uintptr_t)result->key;

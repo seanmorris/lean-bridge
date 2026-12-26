@@ -1,0 +1,42 @@
+[
+  [
+    "ok",
+    "tasks: [lint, test]"
+  ],
+  [
+    "ok",
+    "tasks:\n  - lint\n  - test"
+  ],
+  [
+    "error",
+    "unterminated flow collection '[' at line 1"
+  ],
+  [
+    "ok",
+    "base: [a, b]\ncopy: [a, b]"
+  ],
+  [
+    "error",
+    "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+  ],
+  [
+    "ok",
+    "label: ship"
+  ],
+  [
+    "ok",
+    "label: \"ship # today\""
+  ],
+  [
+    "ok",
+    "one"
+  ],
+  [
+    "error",
+    "expected single document, found 2"
+  ],
+  [
+    "ok",
+    "!!null \"\""
+  ]
+]

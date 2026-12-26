@@ -4,7 +4,10 @@
  *
  * @file
  */
-import { assertComponentCallableAbi, componentCallableCapacity, componentCallableDepth } from "../abi/component-callables.mjs";
+import {
+	assertComponentCallableAbi, componentCallableCapacity, componentCallableDepth
+	, assertSynchronousCallback, callbackValidationFailure
+} from "../abi/component-callables.mjs";
 import { componentScalarAbi, scalarCopyLimit, scalarFrameHeaderBytes, scalarSlotBytes } from "../abi/component-scalars.mjs";
 import { readComponentScalarSlot, writeComponentScalarSlot } from "./component-scalar-codec.mjs";
 import { componentStructuredCallableAbi, assertComponentStructuredCallableAbi } from "../abi/component-structured-callables.mjs";
@@ -18,7 +21,7 @@ const recoveries = new WeakMap();
 const tokenValid = token => Number.isInteger(token) && token > 0 && token <= 0xffffffff;
 
 const withRecovery = (operation, recovery) => {
-	if(typeof operation !== "function") throw new TypeError("Expected a synchronous callback");
+	assertSynchronousCallback(operation);
 	const callback = (...args) => Reflect.apply(operation, undefined, args);
 	recoveries.set(callback, recovery);
 	return Object.freeze(callback);
@@ -167,20 +170,40 @@ export const createComponentCallableRuntime = module => {
 		catch(error)
 		{ cleanup(() => release(state), true); throw error; }
 	};
-	const register = (value, signature, scope, protocol = null) => {
-		if(typeof value !== "function") throw new TypeError("Expected a synchronous callback");
+	const register = (value, signature, scope, argument, protocol = null) => {
+		try
+		{ assertSynchronousCallback(value); }
+		catch(error)
+		{ throw callbackValidationFailure(error, "callback.input", argument, []); }
 		if(callbacks.size >= componentCallableCapacity || nextToken === 0xffffffff) throw new RangeError("Host callback registry is full or exhausted");
 		const token = ++nextToken;
-		callbacks.set(token, { value, signature, scope, protocol
+		callbacks.set(token, { value, signature, scope, protocol, argument
 			, hasRecovery: recoveries.has(value)
 			, recovery: recoveries.get(value) }); scope.callbacks.push(token);
 		return token;
 	};
-	const call = (operation, signature, args, types) => {
+	const checkedFrame = (frame, size, argc, version, status) => {
+		const data = new DataView(module.HEAP8.buffer);
+		const actual = data.getUint32(frame, true);
+		if(status === 1 && actual === version + 0x80000000
+			&& data.getUint32(frame + 4, true) === size && data.getUint32(frame + 12, true) === argc
+			&& !data.getBigUint64(frame + 16, true) && !data.getBigUint64(frame + 24, true))
+			throw new Error("This component must be rebuilt to validate inputs separately");
+		const malformed = actual !== version || data.getUint32(frame + 4, true) !== size
+			|| data.getUint32(frame + 12, true) !== argc || data.getUint32(frame + 8, true) !== status
+			|| data.getUint32(frame + 16, true) !== (status ? 0 : 0xfffffffd)
+			|| data.getUint32(frame + 20, true) || data.getBigUint64(frame + 24, true);
+		if(malformed)
+		{
+			poisoned = true;
+			throw new TypeError("Invalid callable validation acknowledgment");
+		}
+	};
+	const call = (operation, signature, args, types, validateOnly = false) => {
 		requireOpen();
 		if(!Array.isArray(args) || args.length !== signature.parameters.length) throw new TypeError(`Expected ${signature.parameters.length} arguments`);
 		if(frames.length >= componentCallableDepth) throw new RangeError("Component callable reentry limit (64) exceeded");
-		const scope = { failed: false, error: undefined, budget: createComponentRecursiveBudget(), callbacks: [], allocations: [], spans: [] };
+		const scope = { validateOnly, failed: false, error: undefined, budget: createComponentRecursiveBudget(), callbacks: [], allocations: [], spans: [] };
 		let frame = 0, pendingLease = 0, failing = false;
 		const arena = bytes => {
 			const pointer = allocate(bytes); scope.allocations.push(pointer); scope.spans.push({ pointer, bytes: Math.max(1, bytes) }); return pointer;
@@ -192,15 +215,22 @@ export const createComponentCallableRuntime = module => {
 			const size = scalarFrameHeaderBytes + scalarSlotBytes * args.length;
 			frame = arena(size); module.HEAP8.fill(0, frame, frame + size);
 			let data = new DataView(module.HEAP8.buffer);
-			data.setUint32(frame, componentScalarAbi, true); data.setUint32(frame + 4, size, true); data.setUint32(frame + 12, args.length, true);
+			data.setUint32(frame, validateOnly ? componentScalarAbi | 0x80000000 : componentScalarAbi, true);
+			data.setUint32(frame + 4, size, true); data.setUint32(frame + 12, args.length, true);
 			for(const [index, type] of signature.parameters.entries())
 			{
 				let value = args[index];
 				if(type.kind === "named")
 				{
-					value = register(value, types.get(type.id), scope);
+					value = register(value, types.get(type.id), scope, index);
 				}
-				writeComponentScalarSlot(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, type.kind === "named" ? "uint32" : type.name, value, bytes => { charge(scope, bytes); return arena(bytes); });
+				try
+				{ writeComponentScalarSlot(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, type.kind === "named" ? "uint32" : type.name, value, bytes => { charge(scope, bytes); return arena(bytes); }); }
+				catch(error)
+				{
+					if(poisoned || signature.bindingId) throw error;
+					throw callbackValidationFailure(error, "closure.argument", index, []);
+				}
 			}
 			let status;
 			try
@@ -209,6 +239,14 @@ export const createComponentCallableRuntime = module => {
 			{ poisoned = true; throw error; }
 			requireOpen();
 			data = new DataView(module.HEAP8.buffer);
+			if(validateOnly)
+			{
+				if(status === 6) throw new Error(`Component callable call failed (${status})`);
+				checkedFrame(frame, size, args.length, componentScalarAbi, status);
+				if(scope.failed) throw scope.error;
+				if(status) throw new Error(`Component callable call failed (${status})`);
+				return;
+			}
 			if(signature.result.kind === "named")
 			{
 				// A failed call can still have populated an owned result. Never lose it.
@@ -248,6 +286,7 @@ export const createComponentCallableRuntime = module => {
 			if(!current || !callback || !frames.includes(callback.scope) || callback.signature.key !== key) throw new TypeError("Expired or wrong-signature host callback");
 			if(callback.scope.failed || current.failed) return 8;
 			if(callback.protocol) return callback.protocol.dispatch(callback, current, frame);
+			if(current.validateOnly || callback.scope.validateOnly) throw new TypeError("Unexpected callback during input validation");
 			const args = readNative(() => {
 				if(module._bridge_scalar_frame_validate(frame, callback.signature.parameters.length) !== 0 || new DataView(module.HEAP8.buffer).getUint32(frame + 8, true) !== 0) throw new TypeError("Invalid callback frame");
 				return callback.signature.parameters.map((type, index) => readComponentScalarSlot(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, type.name, bytes => charge(current, bytes)));
@@ -255,9 +294,17 @@ export const createComponentCallableRuntime = module => {
 			const result = Reflect.apply(callback.value, undefined, args);
 			requireOpen();
 			if(callback.scope.failed || current.failed) return 8;
-			writeComponentScalarSlot(module, frame + 16, callback.signature.result.name, result, bytes => {
-				charge(current, bytes); const pointer = allocate(bytes); allocations.push(pointer); return pointer;
-			});
+			try
+			{
+				writeComponentScalarSlot(module, frame + 16, callback.signature.result.name, result, bytes => {
+					charge(current, bytes); const pointer = allocate(bytes); allocations.push(pointer); return pointer;
+				});
+			}
+			catch(error)
+			{
+				if(poisoned) throw error;
+				throw callbackValidationFailure(error, "callback.result", callback.argument, ["result"]);
+			}
 			if(allocations.length)
 			{
 				const data = new DataView(module.HEAP8.buffer);
@@ -287,7 +334,7 @@ export const createComponentCallableRuntime = module => {
 			(structured ? assertComponentStructuredCallableAbi : assertComponentCallableAbi)(descriptor);
 			const abi = structuredClone(descriptor);
 			const protocol = structured ? createComponentStructuredCallableProtocol(module, {
-				frames, callbacks, requireOpen, register, owned
+				frames, callbacks, requireOpen, register, owned, checkedFrame
 				, poison: () => { poisoned = true; }, isPoisoned: () => poisoned
 				, releaseUnreturned: (token, signature) => {
 					if(!tokenValid(token) || leases.has(token)) throw new TypeError("Invalid or duplicate Lean closure token");
@@ -298,11 +345,18 @@ export const createComponentCallableRuntime = module => {
 			const exports = new Map(abi.exports.map(signature => {
 				const operation = operations.get(signature.bindingId);
 				if(typeof operation !== "function") throw new TypeError("Missing compiled callable operation");
-				return [signature.bindingId, args => protocol ? protocol.call(operation, signature, args) : call(operation, signature, args, types)];
+				return [signature.bindingId, (args, check) => protocol
+					? protocol.call(operation, signature, args, check)
+					: call(operation, signature, args, types, check)];
 			}));
 			return Object.freeze({
 				withRecovery
 				, prepareCallback
+				, check: (id, args) => {
+					const operation = exports.get(id);
+					if(!operation) throw new TypeError(`Unknown Lean declaration ${id}`);
+					return operation(args, true);
+				}
 				, call: (id, args) => {
 					const operation = exports.get(id);
 					if(!operation) throw new TypeError(`Unknown Lean declaration ${id}`);

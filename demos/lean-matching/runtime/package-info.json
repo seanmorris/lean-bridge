@@ -1,15 +1,43 @@
 {
-  "name": "@lean-gallery/matching",
+  "name": "@lean-bridge/matching",
   "digests": {
-    "lean-matching/Matching.lean": "9ec489c31749568a911c2d199818e642aa0e59877a60b9b036dea5942e18b5f3",
-    "lean-matching/lakefile.toml": "2184fa117b46ad72b7663913e376c5725b8bf90b56938d53f764b0b29d4d3427",
-    "lean-matching/lean-bridge.exports.json": "42268af915866481174e3b27ceb9307e3e5d016d63cf95ce5b519ef114743140",
+    "lean-matching/Matching.lean": "4fd46b2ac780d6a4e0e2d0466b671d3efa101d2df8fc077a2e1481d837398899",
+    "lean-matching/lakefile.toml": "4adc516bbd26d57cc83b02ea8ebc3557091f25abf9b09559ca55eba9bfbb6783",
+    "lean-matching/lean-bridge.exports.json": "78ff15cf73e12f25e9360c26e2b4fff8843615c1565130a97fcae68b757c2620",
     "lean-matching/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-matching/runtime/lean-matching.mjs": "6cbbe9c6c5db1a12eeef5d847c44dec860d7da06c53590b6385fdfc58cfcd843",
-    "lean-matching/runtime/lean-matching.wasm": "35717d1dfa07e061b967d5cd1e6d18789d946052203ebde266c082f8cb6564a6",
-    "shared/gallery-C1T0Xxxh.mjs": "1eda85ebf585f960c503eb9e8e838bc29042f96e9e3e16fe0e0ed2b4b3c95ae1",
-    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485"
+    "lean-matching/runtime/lean-matching.mjs": "65ba2203e9b8379c9056c1eb7619a6713b856096b5c2c02c68b1029274e4368f",
+    "lean-matching/runtime/lean-matching.wasm": "101f50f21124778e6338c39719f9ec8be204fd5d7e3cb804131ed57fe8747905",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
+    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
   },
-  "receipt": "2ecb98995883c4bfb3190034949e1bfcbf15832ac992e495d98f18a982fe13d0",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Matching.Answer. */\nexport interface AnswerInput {\n  readonly \"pairs\": ReadonlyArray<EdgeInput>;\n  readonly \"left\": ReadonlyArray<number>;\n  readonly \"right\": ReadonlyArray<number>;\n  readonly \"steps\": ReadonlyArray<ReadonlyArray<EdgeInput>>;\n}\n\nexport interface Answer {\n  readonly \"pairs\": ReadonlyArray<Edge>;\n  readonly \"left\": ReadonlyArray<number>;\n  readonly \"right\": ReadonlyArray<number>;\n  readonly \"steps\": ReadonlyArray<ReadonlyArray<Edge>>;\n}\n\n/** Checked Lean Matching.Edge. */\nexport interface EdgeInput {\n  readonly \"left\": number;\n  readonly \"right\": number;\n}\n\nexport interface Edge {\n  readonly \"left\": number;\n  readonly \"right\": number;\n}\n\n/** Checked Lean Matching.Graph. */\nexport interface Graph extends LeanLease {\n  readonly [leanResource]: \"lean:Matching.Graph\";\n}\n\n/** Checked Lean Matching.Request. */\nexport interface RequestInput {\n  readonly \"graph\": Graph;\n  readonly \"initial\": ReadonlyArray<EdgeInput>;\n}\n\nexport interface Request {\n  readonly \"graph\": Graph;\n  readonly \"initial\": ReadonlyArray<Edge>;\n}\n\n/** Call Matching.graph. */\nexport function graph(arg0: ReadonlyArray<EdgeInput>): Graph;\n\n/** Call Matching.solve. */\nexport function solve(arg0: RequestInput): (Readonly<{ ok: Answer }> | Readonly<{ error: string }>);\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  graph: typeof graph;\n  solve: typeof solve;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "e0bf02af429d16db377f53d31367d4b1ea8218b03d879783bd88476f51c1737d",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "17e12fad18084ace88cd05551bb3522bd5c85cdd958cda6d9ecb32775ab6edd7"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "e87a72217efed00a9a6a7e5858f832520091e5ff03a52b7c89f3fd3462a4853d"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "8b6dbb9a7872214e47c4d45df98d278ed6c3a17ea88ce1c65045c07ef99d3f88"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Matching.Answer. */\nexport interface AnswerInput {\n  readonly \"pairs\": ReadonlyArray<EdgeInput>;\n  readonly \"left\": ReadonlyArray<number>;\n  readonly \"right\": ReadonlyArray<number>;\n  readonly \"steps\": ReadonlyArray<ReadonlyArray<EdgeInput>>;\n}\n\nexport interface Answer {\n  readonly \"pairs\": ReadonlyArray<Edge>;\n  readonly \"left\": ReadonlyArray<number>;\n  readonly \"right\": ReadonlyArray<number>;\n  readonly \"steps\": ReadonlyArray<ReadonlyArray<Edge>>;\n}\n\n/** Checked Lean Matching.Edge. */\nexport interface EdgeInput {\n  readonly \"left\": number;\n  readonly \"right\": number;\n}\n\nexport interface Edge {\n  readonly \"left\": number;\n  readonly \"right\": number;\n}\n\n/** Checked Lean Matching.Graph. */\nexport interface Graph extends LeanLease {\n  readonly [leanResource]: \"lean:Matching.Graph\";\n}\n\n/** Checked Lean Matching.Proposal. */\nexport interface ProposalInput {\n  readonly \"graph\": Graph;\n  readonly \"pairs\": ReadonlyArray<EdgeInput>;\n  readonly \"left\": ReadonlyArray<number>;\n  readonly \"right\": ReadonlyArray<number>;\n}\n\nexport interface Proposal {\n  readonly \"graph\": Graph;\n  readonly \"pairs\": ReadonlyArray<Edge>;\n  readonly \"left\": ReadonlyArray<number>;\n  readonly \"right\": ReadonlyArray<number>;\n}\n\n/** Checked Lean Matching.Request. */\nexport interface RequestInput {\n  readonly \"graph\": Graph;\n  readonly \"initial\": ReadonlyArray<EdgeInput>;\n}\n\nexport interface Request {\n  readonly \"graph\": Graph;\n  readonly \"initial\": ReadonlyArray<Edge>;\n}\n\n/**\n * Call Matching.check.\n *\n * Lean: Matching.check (Matching.lean:86). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param p {@link ProposalInput}. Borrowed for the call.\n * @returns An ok value (array of {@link Edge}) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport function check(p: ProposalInput): (Readonly<{ ok: ReadonlyArray<Edge> }> | Readonly<{ error: string }>);\n\n/**\n * Call Matching.graph.\n *\n * Lean: Matching.graph (Matching.lean:29). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param edges array of {@link EdgeInput}.\n * @returns {@link Graph}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function graph(edges: ReadonlyArray<EdgeInput>): Graph;\n\n/**\n * Call Matching.solve.\n *\n * Lean: Matching.solve (Matching.lean:96). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param r {@link RequestInput}. Borrowed for the call.\n * @returns An ok value ({@link Answer}) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport function solve(r: RequestInput): (Readonly<{ ok: Answer }> | Readonly<{ error: string }>);\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  check: typeof check;\n  graph: typeof graph;\n  solve: typeof solve;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

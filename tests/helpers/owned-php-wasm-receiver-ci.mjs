@@ -30,7 +30,7 @@ export const assertOwnedPhpWasmReceiverCi = (workflow, manifest) => {
 	assert.equal(runtimeSteps.length, 2);
 	const browserSteps = runtimeSteps[0].split("      - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host\n");
 	assert.equal(browserSteps.length, 2);
-	assert.equal(browserSteps[1], "        timeout-minutes: 20\n        run: |\n          npx playwright install --with-deps chromium\n");
+	assert.equal(browserSteps[1], "        timeout-minutes: 20\n        run: |\n          bash scripts/install-playwright-browsers.sh chromium\n");
 	const runtime = runtimeSteps[1];
 	assert.doesNotMatch(runtime, /^ {8}(?:if|continue-on-error):/mu);
 	const commands = ["bash scripts/bootstrap-php-wasm-ci.sh"

@@ -5,6 +5,30 @@
  */
 import { componentRecursiveLimits } from "../../abi/component-recursive.mjs";
 
+// Decode only the bounded path from the native checker, never exception text.
+export const perlGraphPath = `  while (*path) {
+    char kind = *path++;
+    SV *part;
+    if (kind == '?') part = lpg_text(aTHX_ scope, "value", 5, 0);
+    else {
+      if (kind != '.' && kind != '[') lpg_invalid(aTHX_ scope, "rejection path");
+      const char *start = path;
+      while (isWORDCHAR_A(*path)) ++path;
+      if (start == path) lpg_invalid(aTHX_ scope, "empty rejection field");
+      if (kind == '[' || isDIGIT_A(*start)) {
+        UV number = 0;
+        while (start < path) {
+          if (!isDIGIT_A(*start)) lpg_invalid(aTHX_ scope, "rejection index");
+          number = number * 10 + (*start++ - '0');
+          if (number > INT32_MAX) lpg_invalid(aTHX_ scope, "rejection index");
+        }
+        if (kind == '[' && *path++ != ']') lpg_invalid(aTHX_ scope, "rejection index");
+        part = lpg_sv(aTHX_ scope); sv_setuv(part, number);
+      } else part = lpg_text(aTHX_ scope, start, path - start, 0);
+    }
+    lpg_append(aTHX_ parts, depth++, part);
+  }`;
+
 export const perlGraphRuntime = `
 #include "EXTERN.h"
 #include "perl.h"

@@ -86,6 +86,104 @@ See the [installed library-isolation checks](../evidence/wit-host-isolation-2026
 
 See the [ordinary installed acceptance](../evidence/native-wit-20260914.md) for the exercised types and failure paths.
 
+### Inspect an interval before calling Lean
+
+The [Intervals example](../../integrations/guarantees/consumers/README.md#check-an-interval-in-wit)
+uses the same Wasmtime session API as Cobalt. Open `wit/intervals.wit`
+in the extracted package and find `width` in `interface api`. The
+ordinary package calls its input `value`. The reviewed package calls
+it `interval`. Both use a record with two natural numbers, `lo` and `hi`.
+
+The record describes the fields, but it can't say that `lo` must be
+less than or equal to `hi`. The comments above `width` name the Lean
+constructor that checks that rule. Three theorems describe how it
+accepts and preserves the endpoints. A fourth, `Intervals.distance`,
+states that adding the width to the lower endpoint gives the upper one.
+Find their statements and axioms in `share/lean-bridge/component/binding-ir.json`
+under `lean-lang.org/checked-claims` on the `width` declaration.
+
+The [C client](../../integrations/guarantees/consumers/intervals-wit.c)
+passes 10 and 3 in that order. The call fails and leaves the output
+slot untouched. The client then measures a valid interval on the same
+session. When both endpoints match, the width is zero. WIT represents
+that natural number as an empty list of 32-bit words.
+
+### Save a checked interval for later
+
+Call `width` directly if you only need one measurement. If you want
+to check the endpoints first and measure later, use the two exports
+below. These are the names in the ordinary package:
+
+```wit
+try-width: func(value: interval) -> result<own<width-input>, validation-issue>;
+call-width: func(input: borrow<width-input>) -> bridge-value-0;
+```
+
+`try-width` asks Lean to check the endpoints without calculating the
+width. For `[3, 10]`, it returns a resource that owns a copy of the
+input. You can change or free the original. Each call to `call-width`
+borrows the copy and returns 7. Drop the resource when you're done.
+
+For `[10, 3]`, you get a `validation-issue` instead. Its code is
+`interval.reversed`, and `path-json` is `["hi"]`. For nested rows,
+`try-widths` can return `[1,0,"hi"]`: check the upper endpoint of the
+first interval in the second row. Positions start at zero.
+
+In the [installed C example](../../integrations/guarantees/consumers/intervals-wit.c),
+`intervals_wasmtime_width_try_new` fills a zeroed
+`intervals_wasmtime_width_input`. Check its return value first:
+
+1. A non-null error means the call failed. For example, a list isn't
+   an interval record. Delete the error with `wasmtime_error_delete`.
+2. If there's no error but `issue.code` isn't empty, Lean rejected
+   the endpoints. The input is still empty.
+3. Otherwise, use `intervals_wasmtime_width_call` on the same session
+   and thread. Release each result with `wasmtime_component_val_delete`.
+   When finished, call `intervals_wasmtime_width_drop` once.
+
+Copying the C handle doesn't make another owner. Dropping it invalidates
+every copy. Closing the session releases any remaining inputs. A session
+can hold up to 4,096 saved inputs across all operations.
+
+### Find the limit on a number
+
+Look for the rule above the function in `wit/bounds.wit`. A weekday
+has a fixed limit. A seat index depends on how many seats the row has.
+Both return `validation.fin` when the index is too large.
+
+| Call | Why Lean rejects it | `argument` | `parameters-json` |
+| --- | --- | --- | --- |
+| `try-day(7)` | Monday is 0 and Sunday is 6. | 0 | `{"bound":"7"}` |
+| `try-seat(3, 3)` | Three seats have indices 0, 1, and 2. | 1 | `{"boundArgument":0}` |
+| `try-ticket(100, 3, 3)` | The row starts at 100, so the last seat is 102. | 2 | `{"boundArgument":1}` |
+
+The table uses decimal numbers for readability. The
+[C client](../../integrations/guarantees/consumers/bounds-wit.c) passes
+each natural number as a list of 32-bit words, least significant first.
+In the last example, `boundArgument` points to the second input, the
+row size. It doesn't repeat the supplied value. Changing the last
+argument to 2 gives seat 102.
+
+### Use a result in a second package
+
+Suppose a row runs from position 3 up to, but not including, position
+10. The [two-package client](../../integrations/guarantees/consumers/wit-composition.c)
+asks Intervals for the width, closes that session, and passes the
+copied result to Bounds. There are seven seats. Index 7 fails the
+check, and index 6 gives seat number 7.
+
+Pass the number, not the token that represents the checked interval.
+The C compiler rejects that token where a seat token is expected.
+Copying its numeric key into a seat token doesn't work either. Bounds
+looks up the key in its own session.
+
+For a [shared installation](../../integrations/guarantees/consumers/README.md#use-two-wit-packages-together),
+check both receipts and compare the runtime identities. Put the
+executable in `bin/` and the libraries in `lib/`. Keep one copy of a
+library only when both packages supply identical bytes. Use regular
+files for the libraries. The WIT host refuses a symbolic link in place
+of a library file, even if the link points to the right bytes.
+
 ### Run an async application with guest-owned objects
 
 If your receipt lists `native-wit-object-task-v1`, extract the whole archive. Build your object provider against the `owner` world in `wit/deps/objects.wit` and your application against the `application` world in `wit/`. Its `run: async func() -> s64` can await Lean futures, read streams, and call synchronous operations on the same objects.
@@ -516,6 +614,39 @@ cleanup return a process error; start a fresh consumer with `exec`.
 This API does not expose raw Wasmtime handles or custom caller-owned stores.
 The supplied component requires its native host, not a standalone WASI runtime.
 This resource profile has no retained or asynchronous host callbacks; see [give a task a host callback](#give-a-task-a-host-callback).
+
+### Check a ticket before handing it over
+
+The [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership-in-wit)
+give the same function two different ownership rules. In the `transfer`
+package, `retain-ticket` takes `own<identity-ticket>`. In `ticket-borrow`,
+it takes `borrow<identity-ticket>`. Check which package you installed
+before deciding whether to pass the owner or its address.
+
+Suppose you have a ticket and its owner from `new_ticket` above. The
+Wasmtime header for `transfer` lets you check the pair before you move it:
+
+```c
+owned_aggregates_wasmtime_ticket_t moved = NULL;
+owned_aggregates_wasmtime_result *moved_owner = NULL;
+int status = owned_aggregates_wasmtime_retain_ticket_check(
+    session, ticket, ticket_owner);
+if (!status) {
+    status = owned_aggregates_wasmtime_retain_ticket(
+        session, ticket, &ticket_owner, &moved, &moved_owner);
+}
+```
+
+The check reads `ticket_owner`. It doesn't run the operation or invoke
+a callback. The operation checks again because an owner can expire
+between calls. If the owner belongs to another ticket, the call fails
+and leaves both tickets alone. Once Lean receives the ticket, the
+adapter clears `ticket_owner`, even if a callback later fails. Release
+each remaining non-null owner when you're finished.
+
+With `ticket-borrow`, pass `ticket_owner` to both functions. The
+returned view depends on that owner. A successful check doesn't
+extend its lifetime.
 
 ### Borrowed results
 
@@ -1227,6 +1358,54 @@ The program prints `echo` after releasing the input, callback, and session. Its 
 
 Malformed nested replies and copy-limit errors leave the output unchanged. The session can accept a valid call afterward. The adapter owns both a callback's result and its error, including when the callback sets both before failing.
 
+### Tell a bad fallback from a bad reply
+
+In the [callback example](../../integrations/guarantees/consumers/README.md#check-callbacks-in-wit),
+Lean asks your application for a positive number. When you register
+the callback, you also supply a positive number to use if the callback
+fails. This fallback lets Lean finish the failed call. The application
+still receives an error, not the fallback as a successful result.
+
+Look under `cHost.values` in `binding-manifest.json`. For `call-host`,
+`check` names the helper that tests the fallback without running your
+callback. The `checked` helper tests the fallback and runs the call.
+You don't need to call both. Given an open `session` and a registered
+`host` token, here's how to handle a failure:
+
+```c
+callbacksubtypes_wasmtime_issue issue = {0};
+callbacksubtypes_scalar_nat_t out = {0};
+wasmtime_error_t *error = callbacksubtypes_wasmtime_value_call_host_checked(
+    session, host, &out, &issue);
+if (error) {
+    if (*issue.code)
+        fprintf(stderr, "%s at %s\n", issue.code, issue.path);
+    report(error);  /* Prints and deletes the Wasmtime error, as above. */
+} else {
+    /* Use the positive number in out before clearing it. */
+    callbacksubtypes_scalar_nat_t_clear(&out);
+}
+```
+
+| Code | What happened |
+| --- | --- |
+| `validation.callback.recovery` | Lean rejected the fallback. Your callback didn't run. |
+| `validation.callback.result` | Your callback ran, but Lean rejected its reply. |
+| `validation.closure.argument` | You passed an invalid argument to a function returned by Lean. |
+
+For a returned function, `issue.argument` counts from zero, excluding
+the function token. The path `[1,"value"]` points to the value inside
+the second optional item. An empty code on failure means the error
+isn't a predicate rejection. For example, a callback can return its own
+error, or a token can belong to another session.
+
+Keep tokens on the thread and in the session that created them. A failed
+nested call in that session can also fail the outer call. Check the inner
+issue where you made the nested call. The session can be used again
+after both calls return. Close tokens with
+`callbacksubtypes_wasmtime_function_close`. Lean may borrow a host
+callback for a synchronous call, not keep it for later.
+
 ### Recursive callback values
 
 Prepared recursive packages expose typed callbacks and returned functions in
@@ -1504,6 +1683,8 @@ Retained or asynchronous refined callbacks, recursive owned graphs and owned Sub
 counts or establish hosted release-floor acceptance.
 
 ### Type conversions
+
+In the [interval example](#save-a-checked-interval-for-later), `width` checks the endpoints and calculates the width in one call. Use `try-width` to check the input now and calculate later.
 
 Profiles: WIT/WASI. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

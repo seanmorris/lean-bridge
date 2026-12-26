@@ -145,7 +145,33 @@ export const validateExportConfiguration = configuration => {
 			if(!specializationName.test(name)) fail("invalid-export-configuration", "contracts require exact Lean export names");
 			if(configuration.exports !== undefined && (!Array.isArray(configuration.exports) || !configuration.exports.includes(name)))
 				fail("invalid-export-configuration", `Contract ${name} must refer to a selected export`);
-			closed(contract, ["parameters", "result", "effects", "receiver"], `contracts.${name}`);
+			closed(contract, ["parameters", "parameterNames", "result", "effects", "receiver", "claims"], `contracts.${name}`);
+			if(contract.claims !== undefined)
+			{
+				if(!Array.isArray(contract.claims) || !contract.claims.length || contract.claims.length > 32)
+					fail("invalid-export-configuration", `Contract ${name} requires one to 32 theorem selections`);
+				const seen = new Set();
+				for(const claim of contract.claims)
+				{
+					closed(claim, ["theorem", "specification", "parameter", "evidenceSha256"], `contracts.${name}.claims`);
+					if([claim.theorem, claim.specification].some(value => typeof value !== "string" || !specializationName.test(value))
+						|| (claim.parameter !== undefined && (!Number.isSafeInteger(claim.parameter) || claim.parameter < 0 || claim.parameter >= 1024))
+						|| (claim.evidenceSha256 !== undefined && (typeof claim.evidenceSha256 !== "string" || !/^[a-f0-9]{64}$/u.test(claim.evidenceSha256)))
+						|| seen.has(claim.theorem))
+						fail("invalid-export-configuration", `Contract ${name} requires distinct named theorems and specifications`);
+					seen.add(claim.theorem);
+				}
+			}
+			if(contract.parameterNames !== undefined)
+			{
+				const names = contract.parameterNames;
+				if(!Array.isArray(names) || names.length > 1024 || !names.some(value => value !== null)
+					|| names.some(value => value !== null && (typeof value !== "string" || !/^[A-Za-z_][A-Za-z0-9_]{0,127}(?![\s\S])/u.test(value))))
+					fail("invalid-export-configuration", `Contract ${name} requires parameter names or null to inherit a binder`);
+				const explicit = names.filter(value => value !== null);
+				if(new Set(explicit).size !== explicit.length)
+					fail("invalid-export-configuration", `Contract ${name} repeats a parameter name`);
+			}
 			if(!Object.keys(contract).length) fail("invalid-export-configuration", `Contract ${name} must declare a decision`);
 			if(contract.receiver !== undefined && !["method", "property"].includes(contract.receiver))
 				fail("invalid-export-configuration", `Contract ${name} receiver must select method or property`);
@@ -405,6 +431,8 @@ export const exportContractEffects = (projection, ownedAggregates = false) => {
  */
 export const exportContractProblem = (contract, projection, ownedAggregates = false, depth = 0) => {
 	if(!contract || projection.status !== "supported") return null;
+	if(contract.parameterNames && contract.parameterNames.length !== projection.parameters.length)
+		return "parameterNames must cover the exact runtime argument count";
 	if(contract.receiver !== undefined)
 	{
 		if(!ownedAggregates) return "receiver exports require the explicit ownership-aware profile";

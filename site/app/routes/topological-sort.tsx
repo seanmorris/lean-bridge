@@ -217,10 +217,11 @@ export default function Demo()
 								{"Checked output"}
 							</p>
 							<h3 id="schedule-title">
-								{"Build schedule"}
+								{"Install order"}
 							</h3>
 						</div>
 						<div id="schedule" className="schedule" aria-label="Lean topological result" data-workbench-leaf=""/>
+						<div id="cycle-groups" aria-label="All groups containing cycles" hidden data-workbench-leaf=""/>
 					</div>
 				</div>
 			</section>

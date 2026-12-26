@@ -6,6 +6,8 @@
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { copiedPythonAssets } from "./copied-assets.mjs";
 import { pythonClosurePublic } from "./callables.mjs";
+import { pythonCheckedSurface, pythonFactory } from "./checked.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
 import { generateCallablePythonGraphConversions } from "./callable-graph-conversions.mjs";
 
 const closureSource = (model, stub) => `from typing import Never as _Never\n${pythonClosurePublic({ surface: { callbacks: model.callbacks } }, stub)}`
@@ -23,6 +25,34 @@ def with_recovery(function: _Callable[_P, _R], recovery: _R) -> WithRecovery[_P,
     ${stub ? "..." : "return WithRecovery(function, recovery)"}
 `;
 
+const editorDocs = (model, fn) => {
+	if(!fn.keywords) return "";
+	const lines = editorOverview(model.ir, fn.declaration, fn.keywords);
+	if(!lines.length) lines.push("Call " + fn.publicName + ".");
+	for(const p of fn.parameters) if(p.callback)
+	{
+		lines.push("Pass a synchronous function for " + p.name + ". Lean does not keep it after the call.");
+		if(p.callback.direction === "host")
+			lines.push("Use with_recovery. Lean checks the fallback before the call and each reply before using it.");
+	}
+	if(fn.result.callback) lines.push("Call the returned function on this thread. Use a with block or call close() when finished.");
+	return "    " + JSON.stringify(lines.join("\n")) + "\n";
+};
+
+const publicChecks = (model, stub) => {
+	if(!model.checks.enabled) return "";
+	const factories = model.functions.filter(fn => fn.inputClass).map(fn =>
+		pythonFactory({
+			type: fn.inputClass
+			, field: fn.publicName
+			, index: fn.index
+			, signature: fn.signature
+			, args: fn.parameters.map(p => p.name).join(", ")
+			, output: fn.result.annotation
+			, callback: fn.parameters.some(p => p.callback?.direction === "host") }));
+	return pythonCheckedSurface(factories)(stub).replace(", Never as _Never", "");
+};
+
 const publicSource = (model, stub) => `${model[stub ? "stub" : "source"].replace(/^__all__ = .+$/m, `__all__ = (${model.exports.map(name => JSON.stringify(name)).join(", ")},)`)}
 class LeanBridgeError(RuntimeError):
     status: int
@@ -34,9 +64,9 @@ ${recoverySource(model, stub)}
 ${[...model.callbacks.values()].map(callback => `${callback.publicName}: _TypeAlias = ${callback.callableType}`).join("\n")}
 
 ${model.functions.map(fn => `def ${fn.publicName}(${fn.signature}) -> ${fn.result.annotation}:
-    ${stub ? "..." : `return _GraphNative._call${fn.index}(${fn.parameters.map(parameter => parameter.name).join(", ")})`}
+${editorDocs(model, fn)}    ${stub ? "..." : `return _GraphNative._call${fn.index}(${fn.parameters.map(parameter => parameter.name).join(", ")})`}
 `).join("\n")}
-${stub ? "" : "from . import _native as _GraphNative\n"}`;
+${publicChecks(model, stub)}${stub ? "" : "from . import _native as _GraphNative\n" + (model.checks.enabled ? "_native = _GraphNative\n" : "")}`;
 
 /**
  * Generate a source tree backed by the authenticated native callback carrier.

@@ -1,0 +1,198 @@
+[
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "b898e18aa1adbfa6738119a53b40041d35bb7cc74e19f9c352470944ac9e3f35",
+    "archives": [
+      {
+        "bytes": 29217,
+        "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+        "sha256": "db15a43675714b70e7c95ecfbb772ea40ef86c304f3b25970004d55ef682af9c"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "0524cf12feb878b9d2e4de2f3c674e67f224f2bbcf2f4426d42d9ecdb104d889",
+    "sourceSha256": "6d43e6224ee143e6108bdb0e0e7d0a1c1bdedd66fd6b4433b3c3a299ff231ba6",
+    "stubSha256": "78d88c805fd81ffedc9b72f224daa868969cdb27f95bbe436fd6aeff2040a53f",
+    "hostTypesSha256": "24fd94fc7947c086d820a92e28def07ceb18baebf669c8f65f2219ad019e0029",
+    "route": "ordinary",
+    "name": "rack",
+    "signatures": 5,
+    "member": "Read the current unsigned 32-bit value.",
+    "help": "Call this synchronous function inside the bind_hosts(...) block.\nYou can reuse the input record after this call. Keep it open during the call.\nUse a with block or call close() on the returned record to release its references. Your objects stay usable.\nLean: Workshop.reorder.",
+    "binding": "Bind this component's declared Python classes for the duration of the block.",
+    "guideSha256": "2471a3609681edc6341dbbf2aab48e0d446736e17c1c7e6ed8116dd91e804e50",
+    "rejected": "Wrong.read() -> str",
+    "path": "tests/fixtures/python-host-record/consumer.py",
+    "clientSha256": "a59e82723004d26cd7c159abd90306fc2d1d2c0dbf394e0c13e1fefc41737eb8",
+    "output": "installed Python record: identity, aliasing, input validation, exception identity, disposal"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "87f3ed60b53c817e9a6aee4a98c5e5d2b502c80f4229e3489017c726b6acf973",
+    "archives": [
+      {
+        "bytes": 29328,
+        "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+        "sha256": "c9ac65f34fa7a2ae042982dcfc5aef6ce37c8a34f50d965efc8ea22d260efa01"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "11ed81895b499bbd681eb84a4172e9607ff414be96de87b962dd9b522e56ad2d",
+    "sourceSha256": "0d3cc58adb03c57c5474b6e80bf0d1015f1c7b59b792646163690f603f3d1538",
+    "stubSha256": "fb4c2d8f716b0d3ba25ce3104f5ad8b56b93a714b768f96247db0a32fe40fd05",
+    "hostTypesSha256": "24fd94fc7947c086d820a92e28def07ceb18baebf669c8f65f2219ad019e0029",
+    "route": "ordinary",
+    "name": "closures",
+    "signatures": 4,
+    "member": "Read the current unsigned 32-bit value.",
+    "help": "Call the returned function inside its host binding. Use a with block or call close() when finished.\nLean: Closures.remember.",
+    "binding": "Use with to bind your Python classes. Returned functions expire when the block ends.",
+    "guideSha256": "1033319ef087f15207dd97a41406ecff7ff50925dae203f7b4174a37107c32c1",
+    "rejected": "Wrong.read() -> str",
+    "path": "tests/fixtures/python-host-closures/consumer.py",
+    "clientSha256": "66c51160de6c30086927bfa520ae42f906ee3bd86f8a054518df8002d9251210",
+    "output": "returned host closures: identity, reentry, disposal, foreign thread, and rebind passed",
+    "meterSha256": "55d380b52f0562c656fd0f3379a3eb89ba6b74a6838a5db827914118e0c099d9",
+    "limitsSha256": "bb79ff9fcb2a0a95acaf81bd168d3a9ec2eb89ec99d6d8fa12b28aa39eb3feba"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "7bd872c74206c0ef9ccc99fca487cea51e51ad4dc692498856f3bac119bb7c7a",
+    "archives": [
+      {
+        "bytes": 49371,
+        "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+        "sha256": "26bdb55770d1b79da5a454ac28ada8c9437caa2c09c3a814575ca7bc47bd9447"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "972c642cb866300fe73d0db5cd7e1cd9a95fd1d814736f2dd87e7390ee410754",
+    "sourceSha256": "eb27115471901fa67abe24cbd035d1846be27418e65f8bd88b75f4dcf95f49dd",
+    "stubSha256": "0fe97f469ca2b62a2356b0003412e5dbcaa794c7a8c93aad428665118a52bf75",
+    "hostTypesSha256": "24fd94fc7947c086d820a92e28def07ceb18baebf669c8f65f2219ad019e0029",
+    "route": "ordinary",
+    "name": "meters",
+    "signatures": 10,
+    "member": "Read the current unsigned 32-bit value.",
+    "help": "Await this call or schedule it with asyncio.create_task to start the Lean task.\nPass a synchronous function for f.\nCallbacks run on your event loop until the task finishes or is canceled.\nUse async with bind_hosts(...) and keep it open until the operation finishes.\nAn IO error from the task raises LeanTaskError.\nLean: Workers.relay.",
+    "binding": "Use async with to bind your Python classes. Exiting cancels pending calls and closes open streams.",
+    "guideSha256": "92ceebb22d843bc03698e487cdc74e764f2b464aa49d1298e452bd053eb94645",
+    "rejected": "Wrong.read() -> str",
+    "path": "tests/fixtures/python-host-tasks/consumer.py",
+    "clientSha256": "243d7c897bfbd121efef84c701bd7b9d7f5084f11f7398567dea2103f603de95",
+    "output": "Python worker: owner thread, nominal identity, scoped shutdown, callbacks, cursor and typed errors passed"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "04039ec5ba75f9462aedb2e3579a2b245dacc6f9a61d8e6a6c3762cb636fcc3e",
+    "archives": [
+      {
+        "bytes": 29353,
+        "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+        "sha256": "a846eaefa420ba76bc7e786f3a140a120c0d5a3ead41abb4e8c29124d34a2f11"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "2963fddd5974a4c32da2e821d7d718b2087a72bcee5ec44d5c48f1cb5d7f028b",
+    "sourceSha256": "53047263e258dc4d7c487079a5e9ed5530147a532e40240c2789932254b4837d",
+    "stubSha256": "7780c137be4b9f31b5b80c782dc546991fa7e3654cad09f221c0f6a77d31761f",
+    "hostTypesSha256": "24fd94fc7947c086d820a92e28def07ceb18baebf669c8f65f2219ad019e0029",
+    "route": "reviewed",
+    "name": "rack",
+    "signatures": 5,
+    "member": "Read the current unsigned 32-bit value.",
+    "help": "Swap the two meters and add the first reading to the offset.\nCall this synchronous function inside the bind_hosts(...) block.\nYou can reuse the input record after this call. Keep it open during the call.\nUse a with block or call close() on the returned record to release its references. Your objects stay usable.\nLean: Workshop.reorder.",
+    "binding": "Bind this component's declared Python classes for the duration of the block.",
+    "guideSha256": "2471a3609681edc6341dbbf2aab48e0d446736e17c1c7e6ed8116dd91e804e50",
+    "rejected": "Wrong.read() -> str",
+    "path": "tests/fixtures/python-host-record/consumer.py",
+    "clientSha256": "a59e82723004d26cd7c159abd90306fc2d1d2c0dbf394e0c13e1fefc41737eb8",
+    "output": "installed Python record: identity, aliasing, input validation, exception identity, disposal"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "2b7fb69eff4fb52ed4a5dd9da176e0178183ce507b3937058fbfdb38778a4adf",
+    "archives": [
+      {
+        "bytes": 29471,
+        "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+        "sha256": "3cff0519f0de816d7d561df9873e8cf76392a959d7cde8e1b13af1492d4ef698"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "5a053808ebb7f1a19d7a233e15a358b2ffce8218b5c169ef9348d6c057bdf884",
+    "sourceSha256": "87b63d37fa4d2bffa678db52e3ee884d5cd3a0a7230707ec37295a6215a316b3",
+    "stubSha256": "600b57f1c41f4489a94a07a0123c9bbdb5106a039b06f2f9c26185eff3f9a94a",
+    "hostTypesSha256": "24fd94fc7947c086d820a92e28def07ceb18baebf669c8f65f2219ad019e0029",
+    "route": "reviewed",
+    "name": "closures",
+    "signatures": 4,
+    "member": "Read the current unsigned 32-bit value.",
+    "help": "Return a function that reads both meters and returns the first one.\nCall the returned function inside its host binding. Use a with block or call close() when finished.\nLean: Closures.remember.",
+    "binding": "Use with to bind your Python classes. Returned functions expire when the block ends.",
+    "guideSha256": "1033319ef087f15207dd97a41406ecff7ff50925dae203f7b4174a37107c32c1",
+    "rejected": "Wrong.read() -> str",
+    "path": "tests/fixtures/python-host-closures/consumer.py",
+    "clientSha256": "66c51160de6c30086927bfa520ae42f906ee3bd86f8a054518df8002d9251210",
+    "output": "returned host closures: identity, reentry, disposal, foreign thread, and rebind passed",
+    "meterSha256": "55d380b52f0562c656fd0f3379a3eb89ba6b74a6838a5db827914118e0c099d9",
+    "limitsSha256": "bb79ff9fcb2a0a95acaf81bd168d3a9ec2eb89ec99d6d8fa12b28aa39eb3feba"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "665926e11606ae8ac9d80c497fb9bbfc92f3dcf136ae6570fb05e670c9c75fdf",
+    "archives": [
+      {
+        "bytes": 49496,
+        "path": "archives/lean_meter-2.0.1-cp311-cp311-linux_x86_64.whl",
+        "sha256": "62abdefb5caeb648ded2ff31c3e0541815b85a6982b54861698e7be6fe273831"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "470a725c9c40146f063a22685b5b18a8420741fb548d105e6b656c5603aeec0e",
+    "sourceSha256": "ce1e41d077c6765d9349df2b0e26192457c4b4931adca059aac14f660478d9fc",
+    "stubSha256": "aa530b90c2dc9cd061f18d68c24941d7e575ac64090c35d1135adf9a30141e22",
+    "hostTypesSha256": "24fd94fc7947c086d820a92e28def07ceb18baebf669c8f65f2219ad019e0029",
+    "route": "reviewed",
+    "name": "meters",
+    "signatures": 10,
+    "member": "Read the current unsigned 32-bit value.",
+    "help": "Send the meter to your callback and return its reply.\nAwait this call or schedule it with asyncio.create_task to start the Lean task.\nPass a synchronous function for f.\nCallbacks run on your event loop until the task finishes or is canceled.\nUse async with bind_hosts(...) and keep it open until the operation finishes.\nAn IO error from the task raises LeanTaskError.\nLean: Workers.relay.",
+    "binding": "Use async with to bind your Python classes. Exiting cancels pending calls and closes open streams.",
+    "guideSha256": "92ceebb22d843bc03698e487cdc74e764f2b464aa49d1298e452bd053eb94645",
+    "rejected": "Wrong.read() -> str",
+    "path": "tests/fixtures/python-host-tasks/consumer.py",
+    "clientSha256": "243d7c897bfbd121efef84c701bd7b9d7f5084f11f7398567dea2103f603de95",
+    "output": "Python worker: owner thread, nominal identity, scoped shutdown, callbacks, cursor and typed errors passed"
+  }
+]

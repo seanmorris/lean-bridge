@@ -37,6 +37,7 @@ jobs:
           path: verifier
           persist-credentials: false
           sparse-checkout: |
+            .github/actions/temurin
             scripts
             schema
             src
@@ -62,11 +63,12 @@ jobs:
         if: env.GROUP == 'dotnet'
         with:
           dotnet-version: '8.0.424'
-      - uses: actions/setup-java@v4
+      - uses: ./verifier/.github/actions/temurin
         if: env.GROUP == 'jvm'
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Verify both revisions and install only the selected host's prerequisites
         timeout-minutes: 35
         run: |

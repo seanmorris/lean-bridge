@@ -22,7 +22,7 @@ private fun refused(call: () -> Unit, expected: String): Boolean {
     calls++
     try { call() }
     catch (error: IllegalArgumentException) {
-        return error::class.java == IllegalArgumentException::class.java
+        return error::class.java == org.leanbridge.zeropayloadcheckedrecords.Api.ValidationException::class.java
             && error.message == expected
     }
     return false

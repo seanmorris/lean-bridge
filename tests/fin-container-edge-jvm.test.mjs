@@ -26,9 +26,9 @@ import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 const transcript = (rows, profile) => rows.map(([step, method, status, counts]) => `edge-${profile} ${step} ${method} ${status} ${counts.join(" ")}\n`).join("") + `fin-container-ok:${finContainerEdgeJvmChecks[profile]}\n`;
 
 test("JVM transcripts retain both caller identities, null carriers and every rejection/recovery pair", () => {
-	assert.equal(finContainerEdgeJvmExpected.length, 12046);
+	assert.equal(finContainerEdgeJvmExpected.length, 12047);
 	assert.deepEqual(finContainerEdgeJvmExpected.at(-1)[3], [1003, 1003, 1001, 1001, 1001, 1003, 1003, 1003]);
-	const totals = [[1001, 1003, 1, 1], [1001, 1003, 1, 1], [1001, 1003, 0, 1], [1003, 1003, 0, 3], [1003, 1004, 0, 0], [1003, 1010, 0, 0]];
+	const totals = [[1001, 1003, 1, 1], [1001, 1003, 1, 1], [1001, 1003, 0, 1], [1003, 1003, 1, 3], [1003, 1004, 0, 0], [1003, 1010, 0, 0]];
 	for(const [index, method] of finContainerEdgeEntries.entries())
 	{
 		const rows = finContainerEdgeJvmExpected.filter(row => row[1] === method);
@@ -143,8 +143,16 @@ test("real Java and Kotlin edge calls use unchanged JAR extraction with measured
 			, ['config["nonce"].encode()', 'b"0" * 32']
 			, ['config["configSha256"].encode()', 'b"0" * 64']
 		]) {
-			const refusal = await observer.run({ mutateScript: script => script.replace(before, after) });
-			assert.equal(refusal.code, 2, refusal.output + refusal.stderr); assert.equal(refusal.stdout, "");
+			// The JVM rejects the initial record before arming. Capture its own exit
+			// separately: the observer must then refuse to certify a missing manifest.
+			const refusal = await observer.run({ mutateScript: script => script.replace(before, after)
+				.replace("    jvm_exit = jvm_observe_exit()", '$&\n    gdb.write("probe exit: %d\\n" % jvm_exit["code"])') });
+			assert.equal(refusal.stdout, "");
+			assert.equal(refusal.stderr, absent.stderr);
+			assert.match(refusal.output, /^probe exit: 2$/mu);
+			assert.equal(refusal.code, 71, refusal.output);
+			assert.match(refusal.output, /JVM extraction final verification failed/u);
+			await assert.rejects(readFile(refusal.armed), { code: "ENOENT" });
 		}
 		for(const inject of [{ arm: true }, { write: 1 }])
 		{
@@ -173,7 +181,7 @@ test("real Java and Kotlin edge calls use unchanged JAR extraction with measured
 		await verifyFinContainerEdgeJvmEnvironment(jvmEnvironment);
 		assert.equal(report.kind, "fin-container-edge-public-jvm-v1");
 		assert.equal(report.profile, profile); assert.equal(report.checks, finContainerEdgeJvmChecks[profile]);
-		assert.equal(report.measuredCalls, 12046); assert.deepEqual(report.observations, finContainerEdgeJvmExpected);
+		assert.equal(report.measuredCalls, finContainerEdgeJvmExpected.length); assert.deepEqual(report.observations, finContainerEdgeJvmExpected);
 		assert.equal(report.receiptSha256, sha256(fixture.receiptBytes));
 		assert.equal(report.modelSha256, sha256(fixture.modelBytes));
 		assert.equal(report.runs.length, 2); assert.equal(report.stdoutSha256, sha256(run.stdout));

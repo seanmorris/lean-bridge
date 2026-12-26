@@ -258,8 +258,19 @@ test("recursive and structured packages reject refinements before dispatch with 
 		assert.doesNotMatch(lean, /unsafe|sorry|panic!/);
 		const c = version === 8 ? generateComponentRecursiveAdapters(generated.plan.privateAbi, { exports: generated.plan.exports })
 			: generateComponentStructuredCallableAdapters(generated.plan.privateAbi, generated.plan.exports);
-		assert.match(c, new RegExp(`lean_inc\\(a0\\);\\n {2}if \\(!${item.symbol}_refinement_0\\(a0\\)\\) \\{ lean_dec\\(a0\\); lean_dec\\(a1\\); bridge_recursive_frame_clear\\(frame\\); frame->status = 5; return 5; \\}`));
-		assert.ok(c.indexOf(`${item.symbol}_refinement_0(a0)`) < c.indexOf(`${item.symbol}_lean(a0, a1)`));
+		const start = `lean_inc(a0);\n  if (!${item.symbol}_refinement_0(a0)) {`;
+		const cleanup = "lean_dec(a0); lean_dec(a1); bridge_recursive_frame_clear(frame);";
+		const reject = c.indexOf(start), check = c.indexOf("if (validate_only)", reject);
+		assert.ok(reject >= 0 && reject < check && check < c.indexOf(`${item.symbol}_lean(a0, a1)`));
+		const branch = c.slice(reject + start.length, check).trim();
+		assert.ok(branch.includes(cleanup));
+		assert.match(branch, /frame->status = 5; return 5;\s*\}$/u);
+		if(version === 8)
+		{
+			assert.match(branch, /Structured\.checkedText.*validation\.rejected/u);
+			assert.ok(branch.indexOf(cleanup) < branch.indexOf("frame->result.kind = UINT32_MAX - 1u"));
+		}
+		assert.ok(c.slice(check).startsWith(`if (validate_only) { ${cleanup} frame->result.kind = UINT32_MAX - 2u; return 0; }`));
 	}
 });
 

@@ -19,7 +19,7 @@ import { supportsNativeRefinementTargets } from "../src/build/native-project.mjs
 import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
-import { reviewedScalarHostIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
+import { reviewedScalarHostIr, scalarFinEditorIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
 import { corpusReviewedIr } from "./helpers/type-corpus-reviewed-ir.mjs";
 import { nativeFinAdapterSymbol, nativeFinDispatchExpected, nativeFinDispatchSteps, nativeFinDispatchSymbols, readNativeFinDispatch } from "./helpers/native-fin-dispatch.mjs";
 import { nativeFinGdbExit, nativeFinGdbRecord, nativeFinGdbScript, readNativeFinGdbRecord } from "./helpers/native-fin-dispatch-gdb.mjs";
@@ -344,7 +344,29 @@ test(".NET packages are checked Fin consumers beside C, C++, Python, Rust and Ru
 	assert.equal(supportsNativeRefinementTargets(["nuget", "cpan"]), true);
 });
 
+const checkInstalledFinDocs = (docs, reviewed) => {
+	const value = reviewed ? "arg0" : "value";
+	const signature = '<member name="M:LeanBridge.NativeFin.Api.Mirror(System.Numerics.BigInteger)">';
+	const member = docs.split(signature)[1]?.split("</member>")[0];
+	assert.ok(member, signature);
+	checkMirrorXml(member, value);
+};
+
+const checkMirrorXml = (member, value) => {
+	assert.ok(member.includes(`<param name="${value}">${value} is below 10.</param>`), member);
+	assert.ok(member.includes("<para>The result is below 10</para>"), member);
+};
+
 test("generated .NET bound docs come only from checked refinement metadata", () => {
+	for(const reviewed of [false, true])
+	{
+		const files = renderCopiedDotnetPackage(compileCopiedDotnetModel(scalarFinEditorIr(reviewed)));
+		const docs = Object.values(files).find(body => body.includes("BigInteger Mirror("));
+		const member = docs.split("BigInteger Mirror(")[0].split("/// <summary>").at(-1);
+		const value = reviewed ? "arg0" : "value";
+		assert.ok(docs.includes("BigInteger Mirror(global::System.Numerics.BigInteger @" + value + ")"));
+		checkMirrorXml(member, value);
+	}
 	const ir = corpusReviewedIr({ id: "fins" }, [
 		{ name: "Fins.label", parameters: ["nat", "nat", "string"], result: "string" }
 		, { name: "Fins.plain", parameters: ["nat"], result: "nat" }]);
@@ -544,7 +566,7 @@ const checkInstalledDotnetFin = async (t, reviewed = false) => {
 		assert.ok(shared.includes("libnative_fin.so"), JSON.stringify({ nuget: packageLibraries, c: cLibraries }));
 		for(const name of shared) assert.equal(packageLibraries[name], cLibraries[name], name);
 		const docs = (await Promise.all((await readdir(nupkg, { recursive: true })).filter(path => path.endsWith(".xml")).map(path => readFile(join(nupkg, path), "utf8")))).join("\n");
-		assert.match(docs, /Checked Lean Fin bounds: arg0 &lt; 10; result &lt; 10\./);
+		checkInstalledFinDocs(docs, reviewed);
 		t.diagnostic("offline NuGet restore and build without producer files or Lean/C compilers");
 		const fixture = { source: dotnetFinConsumer, success: "dotnet-fin-ok" };
 		const { command, ...observation } = await installCopiedConsumer({ profile: "dotnet", consumer, handoff, packages, environment, fixture });

@@ -54,6 +54,36 @@ test("Python wheels are checked Fin consumers beside C and C++", () => {
 	assert.equal(supportsNativeRefinementTargets(["pypi", "cpan"]), true);
 });
 
+test("Python checked copies keep the native context private and escape public names in both files", async () => {
+	const ir = JSON.parse(await readFile("integrations/guarantees/consumers/intervals.binding-ir.json", "utf8"));
+	const render = () => renderCopiedPythonPackage(compileCopiedPythonModel(ir));
+	assert.doesNotMatch(render()["lean_intervals/__init__.pyi"], /class checked:/u);
+	const [first, second] = ir.declarations;
+	first.source.extensions["lean-lang.org/parameter-names"] = ["class"];
+	second.source.extensions["lean-lang.org/parameter-names"] = ["inputRows"];
+	first.documentation.summary = 'Any "width" [link](javascript:unsafe) <em>λ</em> /home/author/file';
+	const files = render();
+	for(const path of ["lean_intervals/__init__.py", "lean_intervals/__init__.pyi"])
+	{
+		const api = files[path];
+		assert.match(api, /def width\(class_: Interval\) -> int:/u);
+		assert.match(api, /def try_create\(class_: Interval\)/u);
+		assert.match(api, /def widths\(input_rows: list\[list\[Interval\]\]/u);
+		assert.match(api, /class_ must be accepted by Intervals.make/u);
+		assert.doesNotMatch(api, /lb_checked_|javascript:unsafe|<em>|\/home\/author|\bAny\b/u);
+	}
+	const stub = files["lean_intervals/__init__.pyi"];
+	for(const method of ["create", "try_create"])
+	{
+		const prefix = "        @_overload\n        @staticmethod\n        def " + method + "(input_rows: ";
+		assert.ok(stub.includes(prefix + "_Array"));
+		assert.ok(stub.includes(prefix + "list[list[Interval]]"));
+	}
+	const native = files["lean_intervals/_native.py"];
+	assert.match(native, /_validate0\(None, _c.byref\(input0\), None, _c.byref\(error\), 1, _c.byref\(detail\)\)/u);
+	assert.match(native, /_fn0\(_c.byref\(input0\), _c.byref\(output\), _c.byref\(error\)\)/u);
+});
+
 test("generated Python bound docs come only from checked refinement metadata", () => {
 	const { ir, declaration } = finIr();
 	const files = renderCopiedPythonPackage(compileCopiedPythonModel(ir));
@@ -187,9 +217,20 @@ const checkInstalledPythonFin = async (t, reviewed = false) => {
 			assert.ok(shared.includes("libnative_fin.so"), JSON.stringify({ wheel: wheelLibraries, c: cLibraries }));
 			for(const name of shared) assert.equal(wheelLibraries[name], cLibraries[name], name);
 			const docs = await readFile(join(site, "lean_native_fin/__init__.pyi"), "utf8");
-			assert.match(docs, /def mirror\(arg0: int\) -> int:\n {4}"""Checked Lean Fin bounds: arg0 < 10; result < 10\."""/);
-			assert.match(docs, new RegExp(`def succ_huge\\(arg0: int\\) -> int:\\n {4}"""Checked Lean Fin bounds: arg0 < ${huge}; result < ${huge}\\."""`));
-			assert.match(docs, /def label\(arg0: int, arg1: int, arg2: str\) -> str:\n {4}"""Checked Lean Fin bounds: arg1 < 4\."""/);
+			const [value, offset, name] = reviewed ? ["arg0", "arg1", "arg2"] : ["value", "offset", "name"];
+			for(const [method, limit] of [["mirror", "10"], ["succ_huge", huge]])
+			{
+				const signature = `def ${method}(${value}: int) -> int:`;
+				assert.ok(docs.includes(signature));
+				const note = docs.split(signature)[1].split("\n")[1];
+				assert.ok(note.includes(value + " is below " + limit));
+				assert.ok(note.includes("The result is below " + limit));
+			}
+			const label = `def label(${reviewed ? "arg0" : "base"}: int, ${offset}: int, ${name}: str) -> str:`;
+			assert.ok(docs.includes(label));
+			assert.ok(docs.split(label)[1].split("\n")[1].includes(offset + " is below 4"));
+			assert.ok(docs.includes("class MirrorInput:"));
+			assert.ok(!docs.includes("class WrapInput:"));
 			const dispatch = await observeDispatch(root, command);
 			const relocated = join(installRoot, "python-relocated");
 			await rename(root, relocated);

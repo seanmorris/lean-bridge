@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "seed": 246471,
+  "index": 0,
+  "inject": true,
+  "original": {
+    "items": [
+      {
+        "id": 0,
+        "price": "5521",
+        "quantity": "2",
+        "eligible": true
+      },
+      {
+        "id": 5,
+        "price": "4721",
+        "quantity": "7",
+        "eligible": false
+      },
+      {
+        "id": 8,
+        "price": "109",
+        "quantity": "1",
+        "eligible": true
+      },
+      {
+        "id": 9,
+        "price": "9117",
+        "quantity": "4",
+        "eligible": true
+      },
+      {
+        "id": 14,
+        "price": "7335",
+        "quantity": "4",
+        "eligible": true
+      },
+      {
+        "id": 16,
+        "price": "3221",
+        "quantity": "5",
+        "eligible": false
+      },
+      {
+        "id": 20,
+        "price": "7074",
+        "quantity": "4",
+        "eligible": true
+      },
+      {
+        "id": 23,
+        "price": "6303",
+        "quantity": "2",
+        "eligible": true
+      },
+      {
+        "id": 25,
+        "price": "1532",
+        "quantity": "5",
+        "eligible": true
+      },
+      {
+        "id": 29,
+        "price": "558",
+        "quantity": "7",
+        "eligible": true
+      }
+    ],
+    "currency": "USD",
+    "discount": "665"
+  },
+  "input": {
+    "items": [
+      {
+        "id": 25,
+        "price": "1",
+        "quantity": "1",
+        "eligible": true
+      },
+      {
+        "id": 29,
+        "price": "1",
+        "quantity": "1",
+        "eligible": true
+      }
+    ],
+    "currency": "USD",
+    "discount": "1"
+  },
+  "expected": {
+    "ok": {
+      "currency": "USD",
+      "lines": [
+        {
+          "id": 25,
+          "quantity": "1",
+          "discount": "1",
+          "paid": "0"
+        },
+        {
+          "id": 29,
+          "quantity": "1",
+          "discount": "0",
+          "paid": "1"
+        }
+      ]
+    }
+  },
+  "actual": {
+    "ok": {
+      "currency": "USD",
+      "lines": [
+        {
+          "id": 25,
+          "quantity": "1",
+          "discount": "0",
+          "paid": "1"
+        },
+        {
+          "id": 29,
+          "quantity": "1",
+          "discount": "1",
+          "paid": "0"
+        }
+      ]
+    }
+  }
+}

@@ -61,9 +61,10 @@ test('full documentation resolves links without touching code or example URLs', 
 });
 
 test('registry preserves all artifacts and routes every demo through React', () => {
-	assert.equal(demos.length, manifest.demos.length);
-	assert.deepEqual(demos.map(demo => demo.slug), manifest.demos.map(demo => demo.slug));
-	const migrated = manifest.demos.map(demo => demo.slug);
+	const entries = [...manifest.demos, ...manifest.libraries];
+	assert.equal(demos.length, entries.length);
+	assert.deepEqual(demos.map(demo => demo.slug), entries.map(demo => demo.slug));
+	const migrated = entries.map(demo => demo.slug);
 	assert.deepEqual(demos.filter(demo => demo.renderingMode === 'react').map(demo => demo.slug), migrated);
 	for(const demo of demos)
 	{
@@ -191,7 +192,14 @@ test('Markdown metadata matches generated headings and keeps search text separat
 	assert.doesNotMatch(compiled.code, /from ["'](?:shiki|@mdx-js|node:)/u);
 });
 
-test('raw HTML, images, and non-canonical sources cannot enter compiled modules', async () => {
+test('only reviewed local guide images are allowed', async () => {
+	const result = await compileDocumentationPage('![Parameter help](images/typescript-signature.png)', page, { revision });
+	assert.ok(result.code.includes('../../../assets/typescript-signature.png'));
+	await assert.rejects(compileDocumentationPage('![Remote](https://example.com/typescript-signature.png)',
+		page, { revision }), /not allowlisted/u);
+});
+
+test('raw HTML, private images, and non-canonical sources cannot enter compiled modules', async () => {
 	await assert.rejects(compileDocumentationPage('<script>alert(1)</script>', page, { revision }),
 		/raw HTML/u);
 	await assert.rejects(compileDocumentationPage('![private](../bad-ledge-fill.png)', page, { revision }),
@@ -207,18 +215,20 @@ test('raw HTML, images, and non-canonical sources cannot enter compiled modules'
 	assert.doesNotMatch(inert.code, /^import value from/mu);
 });
 
-test('React, HTML, and Nix examples are highlighted as inert documentation', async () => {
+test('React, HTML, Nix, and Ruby signatures are highlighted as inert documentation', async () => {
 	const compiled = await compileDocumentationPage([
 		'# React example', '', '```tsx'
 		, 'export const Example = () => <output>42</output>;', '```'
 		, '', '```html', '<script type="module" src="/main.tsx"></script>', '```'
 		, '', '```nix', '{ nix.settings.require-sigs = true; }', '```'
 		, '', '```ini', 'require-sigs = true', '```'
+		, '', '```rbs', 'class Interval', '  def width: () -> Integer', 'end', '```'
 	].join('\n'), page, { revision });
 	assert.match(compiled.code, /"data-language": "tsx"/u);
 	assert.match(compiled.code, /"data-language": "html"/u);
 	assert.match(compiled.code, /"data-language": "nix"/u);
 	assert.match(compiled.code, /"data-language": "ini"/u);
+	assert.match(compiled.code, /"data-language": "rbs"/u);
 	assert.doesNotMatch(compiled.code, /^export const Example/mu);
 });
 

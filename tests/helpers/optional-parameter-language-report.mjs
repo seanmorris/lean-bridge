@@ -209,9 +209,9 @@ export const checkOptionalParameterLanguageRecords = async (read, options) => {
 	assert.equal(report.observation.consumerSha256, sha256(source));
 	const api = await read(`${options.profile}/api.txt`);
 	const patterns = options.profile === "python"
-		? optionalParameterPythonPatterns(options.route)
+		? optionalParameterPythonPatterns(options.route, options.producerCommit)
 		: options.profile === "ruby"
-			? optionalParameterRubyPatterns(options.route)
+			? optionalParameterRubyPatterns(options.route, options.producerCommit)
 			: apiPatterns[options.profile];
 	for(const pattern of patterns)
 		assert.match(api.toString(), pattern);

@@ -7,6 +7,7 @@
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { validateBindingIr } from "../../binding-ir/contract.mjs";
 import { auditOwnedJavaScriptPackage } from "./owned-package.mjs";
+import { copiedCheckSites } from "./checked-inputs.mjs";
 import { callbackDefinitionRefinement, callbackSubtypeDirection } from "../../abi/refinements.mjs";
 
 /**
@@ -120,6 +121,10 @@ const LOW_LEVEL_TYPES = Object.freeze([
 	})
 ]);
 
+// Only skip complete, generated JSDoc blocks. An early terminator or a line
+// outside the renderer's layout must leave the code visible to the audit.
+const withoutHelp = source => source.replace(/^\/\*\*\n(?: \*(?!\/)(?:(?!\*\/)[^\n])*\n)* \*\/$/gmu, "");
+
 const namedRuntimeExports = source => {
 	const names = [];
 	const expression = /\bexport\s+(?:async\s+)?(?:class|function|const|let|var)\s+([A-Za-z_$][A-Za-z0-9_$]*)/g;
@@ -137,7 +142,7 @@ const assertGeneratedEntry = (ir, source, expectedExports) => {
 			{ expectedMarker: marker },
 		);
 	}
-	const actual = namedRuntimeExports(source);
+	const actual = namedRuntimeExports(withoutHelp(source));
 	if(JSON.stringify(actual) !== JSON.stringify(expectedExports))
 	{
 		fail("public-export-drift", "index.mjs exports do not match Binding IR", {
@@ -194,21 +199,26 @@ const assertManifest = (ir, files, source, expectedExports) => {
 	}
 };
 
-const assertPackageExports = source => {
+const assertPackageExports = (source, checked) => {
 	const manifest = parseJson(source, "package.json");
 	const root = manifest.exports?.["."];
 	if(
 		manifest.type !== "module"
     || manifest.sideEffects !== false
     || manifest.types !== "./index.d.ts"
-    || Object.keys(manifest.exports ?? {}).length !== 1
+    || Object.keys(manifest.exports ?? {}).length !== (checked ? 2 : 1)
+    || checked && (manifest.exports["./checked"]?.types !== "./checked.d.ts"
+			|| manifest.exports["./checked"].import !== "./checked.mjs"
+			|| manifest.exports["./checked"].default !== "./checked.mjs"
+			|| Object.keys(manifest.exports["./checked"]).length !== 3
+			|| !["checked.mjs", "checked.d.ts"].every(file => manifest.files?.includes(file)))
     || root?.types !== "./index.d.ts"
     || root?.import !== "./index.mjs"
     || root?.default !== "./index.mjs"
 	) {
 		fail(
 			"package-export-drift",
-			"package.json must expose one typed root entry and no internal subpaths",
+			"package.json must expose the typed root and only supported public subpaths",
 			{ exports: manifest.exports },
 		);
 	}
@@ -243,10 +253,16 @@ export const auditJavaScriptPackage = (ir, files) => {
 	const expectedExports = expectedValueExports(ir);
 	assertGeneratedEntry(ir, entry, expectedExports);
 	assertManifest(ir, files, bindingManifest, expectedExports);
-	assertPackageExports(packageManifest);
+	const checked = copiedCheckSites(ir).length > 0;
+	assertPackageExports(packageManifest, checked);
+	if(checked)
+	{
+		forbid(requireFile(files, "checked.mjs"), "checked.mjs", LOW_LEVEL_SURFACE);
+		forbid(requireFile(files, "checked.d.ts"), "checked.d.ts", LOW_LEVEL_TYPES);
+	}
 
 	forbid(entry, "index.mjs", LOW_LEVEL_SURFACE);
-	forbid(types, "index.d.ts", LOW_LEVEL_TYPES);
+	forbid(withoutHelp(types), "index.d.ts", LOW_LEVEL_TYPES);
 	forbid(documentation, "README.md", LOW_LEVEL_SURFACE);
 	forbid(bindingManifest, "binding-manifest.json", LOW_LEVEL_SURFACE);
 	forbid(packageManifest, "package.json", LOW_LEVEL_SURFACE);

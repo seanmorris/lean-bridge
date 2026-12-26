@@ -25,6 +25,7 @@ const browserFiles = [
 	'demos/{gallery,shared/{site-nav,proof-viewer}}.mjs'
 	, 'demos/lean-*/workbench.mjs'
 	, 'demos/lean-backoff/worker.mjs'
+	, 'demos/lean-yaml/{engine,worker}.mjs'
 	, 'demos/lean-dijkstra/{app,runtime}.mjs'
 	, 'demos/lean-flood-fill/{app,runtime}.mjs'
 	, 'demos/lean-union-find/{app,runtime}.mjs'
@@ -118,8 +119,8 @@ export default [
 			, 'demos/lean-myers/runtime/lean-myers.mjs'
 			, 'demos/lean-sweep-and-prune/runtime/lean-sweep-and-prune.mjs'
 			, 'demos/lean-tutte/runtime/lean-tutte.mjs'
-			, 'demos/lean-{backoff,life,matching,ring,rendezvous,voxel}/runtime/lean-*.mjs'
-			, 'demos/shared/gallery-C1T0Xxxh.mjs'
+			, 'demos/lean-{backoff,discount,life,matching,policy,ring,rendezvous,voxel}/runtime/lean-*.mjs'
+			, 'demos/shared/gallery-tLjZp-PJ.mjs'
 			, 'result*/**'
 		]
 	}
@@ -250,10 +251,14 @@ export default [
 		}
 	}
 	, {
-		files: ['tests/fixtures/**/*.{ts,mts,cts,tsx}']
+		files: ['tests/fixtures/**/*.{ts,mts,cts,tsx}', 'integrations/guarantees/**/*.mts', 'demos/lean-topological-sort/dependencies/index.d.ts']
 		, languageOptions: { parser: tseslint.parser }
 		, plugins: { '@typescript-eslint': tseslint.plugin }
 		, rules: typedBindings
+	}
+	, {
+		files: ['integrations/guarantees/consumers/worker.mts']
+		, languageOptions: { globals: { self: 'readonly', DedicatedWorkerGlobalScope: 'readonly' } }
 	}
 	, {
 		files: ['site/**/*.{ts,tsx}', 'site/**/*.d.mts', 'demos/**/*.d.mts', 'integrations/vite/*.d.mts', 'tests/fixtures/component-consumer/**/*.{ts,tsx}', 'tests/fixtures/documentation/consumers/**/*.{ts,tsx}', 'tests/fixtures/javascript-{ledger,threaded-host,wasm-callback-io}/*.mts']

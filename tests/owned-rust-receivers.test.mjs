@@ -20,6 +20,16 @@ import { runCopied } from "./helpers/copied-fixture-install.mjs";
 
 const capabilities = { transferredInputs: true, anchoredResults: true, receiverExports: true };
 
+test("Rust receiver docs distinguish self from an argument that owns the result", () => {
+	const ir = ownedRustReceiverReviewedIr();
+	for(const fn of ir.declarations.filter(item => item.receiver))
+		fn.source.extensions["lean-lang.org/parameter-names"] = ["ticket", ...fn.parameters.map(p => p.name)];
+	const { apiSource } = generateOwnedRustPackage(ir, null, {}, capabilities);
+	assert.match(apiSource, /The result borrows from ticket\.[^\n]*\n\/\/\/ [^\n]*\npub fn retain_ticket\(ticket:/u);
+	assert.match(apiSource, /The result borrows from self\.[^\n]*\n {4}\/\/\/ [^\n]*\n {4}pub fn retain_ticket\(&self\)/u);
+	assert.match(apiSource, /The result borrows from owner1\.[^\n]*\n {4}\/\/\/ [^\n]*\n {4}pub fn choose_ticket\(&self, owner1:/u);
+});
+
 test("Rust receivers retain nominal members, explicit mutable consumption and existing source", () => {
 	const ir = ownedRustReceiverReviewedIr(), before = structuredClone(ir);
 	assert.throws(() => generateOwnedRustPackage(ir, null, {}, { ...capabilities, receiverExports: false }), /only synchronous function/u);
@@ -123,10 +133,11 @@ for(const mode of ["ordinary", "reviewed"]) test(`Rust receiver members preserve
 		rejected.push(name);
 	}
 	const index = generated.c.functions.findIndex(item => item.name === "chooseTicket");
+	const owner = mode === "ordinary" ? "source" : "owner1";
 	const mutations = [
 		{ name: "receiver-used-as-other-argument-anchor", file: "src/lib.rs"
-			, before: `owned_values::owned_invoke${index}(self.get()?, a1)`
-			, after: `{ let _ = a1; owned_values::owned_invoke${index}(self.get()?, self) }` }
+			, before: `owned_values::owned_invoke${index}(self.get()?, ${owner})`
+			, after: `{ let _ = ${owner}; owned_values::owned_invoke${index}(self.get()?, self) }` }
 		, { name: "missing-whole-value-validation", file: "src/lib.rs"
 			, before: "storage.lease.require()?; Ok(&storage.value)"
 			, after: "Ok(&storage.value)" }

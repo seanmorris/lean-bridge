@@ -65,7 +65,7 @@ final class Consumer {
         var refused = false;
         try { Api.dependentTotal(value); }
         catch (IllegalArgumentException error) {
-            check(error.getClass() == IllegalArgumentException.class
+            check(error.getClass() == org.leanbridge.dependentrecords.Api.ValidationException.class
                 && (PREFIX + " was rejected by DependentRecords.mkDependent")
                     .equals(error.getMessage())
                 , label + " exact checked-record refusal");

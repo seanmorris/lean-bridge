@@ -1,5 +1,5 @@
 /** @file Exercise the installed aho-corasick package. */
-import { prepare, scan } from "@lean-gallery/aho-corasick";
+import { prepare, scan } from "@lean-bridge/aho-corasick";
 
 const utf8 = new TextEncoder();
 const result = prepare(Uint8Array.of(0, 0, 0, 0, 3, 0, 0, 0), utf8.encode("cat"));

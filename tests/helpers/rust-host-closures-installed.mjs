@@ -12,8 +12,8 @@ import {installOfflineAuthor} from "./offline-author-cli.mjs";
 import {installRustHostApp} from "./rust-host-installed-app.mjs";
 
 const json=async p=>JSON.parse(await readFile(p,"utf8"));
-const exercise=async (root,out,receipt,worker,env)=>{
-	const {temp,src,runtime,cargo,ce,bin,isolate}=await installRustHostApp({root,out,receipt,worker,env,source: "tests/fixtures/rust-host-closures/consumer.rs"});
+const exercise=async (root,out,receipt,worker,env,docs)=>{
+	const {temp,src,runtime,cargo,ce,bin,isolate}=await installRustHostApp({root,out,receipt,worker,env,docs,source: "tests/fixtures/rust-host-closures/consumer.rs"});
 	if(!worker)
 	{
 		await appendFile(join(src,"src/main.rs"),'\nfn require_send<T:Send>(){}\nfn check(){require_send::<workshop::ReturnedRemember<App>>();}\n');
@@ -62,7 +62,7 @@ test("ordinary, reviewed and worker Cargo packages return owner-bound Lean IO fu
 		assert.equal(kind.source.extensions["lean-bridge.dev/closure-owner"],"rust-host-binding");assert.equal(decl.result.ownership,"lease");
 		assert.equal(kind.callable.selfDisposal,"defer");assert.ok(kind.callable.failure.errors.includes("error:RustHostError"));
 		if(route==="reviewed")assert.deepEqual(api,first);else if(!first)first=api;
-		await exercise(root,out,receipt,route==="worker",env);
+		await exercise(root,out,receipt,route==="worker",env,{route,receipt: result.receiptSha256});
 		t.diagnostic(route+" "+result.receiptSha256);
 	}
 });

@@ -12,7 +12,7 @@ import test from "node:test";
 import { promisify } from "node:util";
 
 const action = "./.github/actions/bounded-apt";
-const network = /\bapt-get\s+(?:update|install)\b|\bplaywright\s+install[^\n]*--with-deps|\binstall-playwright-browsers\.sh\b/u;
+const network = /install-ci-apt\.sh|\bapt-get\s+(?:update|install)\b|\bplaywright\s+install[^\n]*--with-deps|\binstall-playwright-browsers\.sh\b/u;
 
 /**
  * Check every apt or Playwright dependency step in our two-space-indented workflows.
@@ -206,6 +206,7 @@ const runBrowserInstaller = async (t, { plan, mirrors = "http://azure.archive.ub
 	const bin = join(root, "bin"), playwright = join(root, "node_modules/playwright"), log = join(root, "calls");
 	for(const directory of [bin, playwright, join(root, "scripts"), join(root, "browsers")]) await mkdir(directory, { recursive: true });
 	await cp("scripts/install-playwright-browsers.sh", join(root, "scripts/install-playwright-browsers.sh"));
+	await cp("scripts/prefer-ubuntu-archive.sh", join(root, "scripts/prefer-ubuntu-archive.sh"));
 	await cp("scripts/verify-playwright-browsers.mjs", join(root, "scripts/verify-playwright-browsers.mjs"));
 	await writeFile(join(playwright, "package.json"), '{"name":"playwright","type":"module","exports":"./index.js"}');
 	await writeFile(join(playwright, "index.js"), engines.map(name => `export const ${name} = { executablePath: () => ${JSON.stringify(join(root, "browsers", name))} };`).join("\n"));

@@ -10,6 +10,8 @@ import { compileCopiedCGraphLayout } from "./copied-graph-layout.mjs";
 import { generateCopiedCppGraphValues } from "../cpp/copied-graph-values.mjs";
 import { generateCopiedCppGraphConversions } from "../cpp/copied-graph-conversions.mjs";
 import { rejectPrimitiveSurface } from "./primitive-surface.mjs";
+import { publicComment, publicSlots } from "./editor.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 
 const statusHeader = (p, refinementDiagnostics = false) => `#ifndef ${p.toUpperCase()}_COPIED_GRAPH_STATUS_H
 #define ${p.toUpperCase()}_COPIED_GRAPH_STATUS_H
@@ -157,6 +159,8 @@ export const compileCopiedGraphPackageModel = (ir, targets, { refinementDiagnost
 export const generateCopiedGraphPackage = (ir, targets, { refinementDiagnostics = false } = {}) => {
 	const model = compileCopiedGraphPackageModel(ir, targets, { refinementDiagnostics })
 		, { layout, prefix: p } = model;
+	const declarationsById = new Map(ir.declarations.map(d => [d.id, d]));
+	const current = ir.declarations.some(d => d.source.extensions[parameterNamesKey]);
 	const files = { [`include/detail/${p}-status.h`]: statusHeader(p, refinementDiagnostics) };
 	if(targets.includes("c"))
 	{
@@ -170,9 +174,13 @@ export const generateCopiedGraphPackage = (ir, targets, { refinementDiagnostics 
 		for(const root of layout.roots)
 		{
 			const params = root.parameters.map(id => nodes.get(id)), result = nodes.get(root.result), unit = result.ref.name === "unit";
-			const signature = [...params.map((node, i) => `${node.integer ? "mpz_srcptr" : `${node.name}${node.aggregate ? " const *" : ""}`} a${i}`)
+			const declaration = declarationsById.get(root.bindingId);
+			const slots = publicSlots(declaration, p);
+			const argumentsFor = names => [...params.map((node, i) => `${node.integer ? "mpz_srcptr" : `${node.name}${node.aggregate ? " const *" : ""}`} ${names[i]}`)
 				, ...unit ? [] : [`${result.integer ? "mpz_ptr" : `${result.name} *`} out`]
 				, `${p}_error *error`].join(", ");
+			const privateNames = params.map((_, i) => "a" + i);
+			const signature = argumentsFor(privateNames);
 			const field = root.name.slice(p.length + 1), name = `${p}_gmp_${field}`;
 			declarations.push(`${p}_status ${name}(${signature});`);
 			definitions.push(`${p}_status ${name}(${signature}) {`
@@ -182,7 +190,13 @@ export const generateCopiedGraphPackage = (ir, targets, { refinementDiagnostics 
 					? [`  const char *specific = status == 1 ? ${p}_graph_error() : NULL;`
 						, `  return ${p}_graph_finish_with_message(status, error, specific);`]
 					: [`  return ${p}_graph_finish(status, error);`], "}");
-			aliases.push(`static inline ${p}_status ${root.name}(${signature}) { return ${name}(${[...params.map((_, i) => `a${i}`), ...unit ? [] : ["out"], "error"].join(", ")}); }`);
+			if(slots || (current && !params.length)) aliases.push(publicComment(ir, declaration, slots ?? [], [
+				...params.length ? ["Inputs are borrowed until the call returns."] : []
+				, ...unit ? [] : ["A failed call leaves the output unchanged."]
+				, ...result.aggregate ? ["Initialize the output before calling. Clear it after its last use."] : []
+			]));
+			const names = slots ?? privateNames;
+			aliases.push(`static inline ${p}_status ${root.name}(${argumentsFor(names)}) { return ${name}(${[...names, ...unit ? [] : ["out"], "error"].join(", ")}); }`);
 		}
 		files[`gmp/include/detail/${p}-status.h`] = files[`include/detail/${p}-status.h`];
 		files[`gmp/include/detail/${p}-gmp-graph-values.h`] = values.valuesHeader;
@@ -206,9 +220,18 @@ export const generateCopiedGraphPackage = (ir, targets, { refinementDiagnostics 
 		for(const root of layout.roots)
 		{
 			const params = root.parameters.map(id => nodes.get(id)), result = nodes.get(root.result), unit = layout.nodes.find(node => node.id === root.result).ref.name === "unit", field = root.name.slice(p.length + 1);
-			wrappers.push(`inline ${unit ? "void" : result.name} ${field}(${params.map((node, i) => `const ${node.name}& a${i}`).join(", ")}) {`
+			const declaration = declarationsById.get(root.bindingId);
+			const slots = publicSlots(declaration, p, false, ["std", "detail", "boost", "result", "failure", "status", "specific", "intptr_t", "uintptr_t"]);
+			const names = slots ?? params.map((_, i) => "a" + i);
+			const type = node => current ? node.spelling : node.name;
+			if(slots || (current && !params.length)) wrappers.push(publicComment(ir, declaration, names, [
+				...names.map(name => "@param " + name + " Read during the call.")
+				, ...unit ? [] : ["@return An independent copy of the result."]
+				, "@throws Error for an invalid value, an exceeded limit, or a native failure."
+			]));
+			wrappers.push(`inline ${unit ? "void" : type(result)} ${field}(${params.map((node, i) => `const ${type(node)}& ${names[i]}`).join(", ")}) {`
 				, "  try {"
-				, `    auto result = detail::graph_call_${field}(detail::${root.name}_graph${params.map((_, i) => `, a${i}`).join("")});`
+				, `    auto result = detail::graph_call_${field}(detail::${root.name}_graph${names.map(name => ", " + name).join("")});`
 				, `    if (!detail::${p}_graph_ready()) detail::graph_fail(5, "Lean runtime retired during output conversion");`
 				, unit ? "    (void)result;" : "    return result;"
 				, "  } catch (const detail::GraphConversionError& failure) {"

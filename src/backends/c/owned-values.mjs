@@ -9,6 +9,8 @@ import { cIdentifier, cRecordIdentifier, cVariantIdentifier, cVariantTag, cKeywo
 import { sha256 } from "../../capsule/node.mjs";
 import { ownedCallbackRecovery } from "../../build/owned-callback-carriers.mjs";
 import { ownedHostRecordInputs } from "./owned-host-records.mjs";
+import { publicComment, publicSlots } from "./editor.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 
 const fail = message => { throw new TypeError(`Owned C values: ${message}`); };
 const safe = name => /^[a-z][a-z0-9_]*$/.test(name) && !name.includes("__") && !cKeywords.has(name);
@@ -44,13 +46,17 @@ export const ownedCProjectionRequiresValueCopies = values => {
  * @param options.valueCopies - Expose value copies without admitting host callbacks.
  * @param options.publicPrefix - Internal backend namespace, independent of Lean identity.
  * @param options.transferredInputs - Admit explicit consumption of input owners.
+ * @param options.inputChecks - Offer a non-consuming check for the native C facade.
  * @param options.anchoredResults - Preserve owner-scoped result views.
  * @param options.receiverExports - Preserve method and property receivers.
  * @param options.callbackResultAnchors - Preserve callback-local result owners.
  * @param options.identityEquality - Expose checked canonical identity comparison without result anchors.
  */
-export const generateOwnedCValues = (ir, { hostCallbacks = false, valueCopies = false, publicPrefix, transferredInputs = false, anchoredResults = false, receiverExports = false, callbackResultAnchors = false, identityEquality = false } = {}) => {
+export const generateOwnedCValues = (ir, { hostCallbacks = false, valueCopies = false, publicPrefix, transferredInputs = false, anchoredResults = false, receiverExports = false, callbackResultAnchors = false, identityEquality = false, inputChecks } = {}) => {
 	const native = compileOwnedNativeValueLayout(ir, { transferredInputs, anchoredResults, receiverExports, callbackResultAnchors });
+	// Embedded native headers must agree with the compiled C adapter. Older
+	// contracts have no named slots; non-native transports can opt out.
+	inputChecks ??= ir.declarations.some(d => d.source.extensions[parameterNamesKey]);
 	const hasAnchors = [...native.functions, ...native.callbacks].some(item => item.anchor !== undefined);
 	// Returned owners may share a canonical token. That token is not itself
 	// a call-scoped borrow. Only generate frame views if a callback can receive
@@ -271,15 +277,40 @@ export const generateOwnedCValues = (ir, { hostCallbacks = false, valueCopies = 
 		const slot=item.hostRecordSlots?.find(s=>s.index===i);
 		return slot?slot.inputType+" const *":hostArgument(item,i)?table.get(id).cName+"_host const *":input(id);
 	};
-	const signature = item => `${p}_status ${item.cName}(${p}_session *session, ${[
-		...item.parameters.flatMap((id, i) => [
-			`${paramInput(item,i,id)} a${i}`
-			, ...item.transfers?.includes(i) ? [`${p}_result **a${i}_owner`] : []
-			, ...item.anchor === i ? [`${p}_result *a${i}_owner`] : []
-		])
-		, `${table.get(item.result).cName} *out`, `${p}_result **owner`
-	].join(", ")})`;
-	for(const item of [...functions, ...callbacks, ...hostFieldCalls]) header.push(signature(item) + ";");
+	const signature = (item, slots = [], check = false) => {
+		const params = [p + "_session *session"];
+		item.parameters.forEach((id, i) => {
+			const name = slots[i] ?? "a" + i;
+			params.push(paramInput(item, i, id) + " " + name);
+			if(item.transfers?.includes(i))
+				params.push(p + "_result " + (check ? "*" : "**") + name + "_owner");
+			if(item.anchor === i) params.push(p + "_result *" + name + "_owner");
+		});
+		if(!check) params.push(table.get(item.result).cName + " *out", p + "_result **owner");
+		return p + "_status " + item.cName + (check ? "_check" : "") + "(" + params.join(", ") + ")";
+	};
+	const checks = new Set();
+	for(const item of [...functions, ...callbacks, ...hostFieldCalls])
+	{
+		const declaration = inputChecks && ir.declarations.find(d => d.id === item.id);
+		const slots = declaration && publicSlots(declaration, p, true);
+		if(!slots)
+		{
+			header.push(signature(item) + ";");
+			continue;
+		}
+		const rules = ["On success, release the result owner after its last use."];
+		if(item.anchor !== undefined) rules.push("The result borrows from " + slots[item.anchor] + ". Keep its owner alive.");
+		for(const i of item.transfers ?? [])
+			rules.push("Once Lean receives " + slots[i] + ", its owner slot is cleared, even if the call later fails.");
+		header.push(publicComment(ir, declaration, slots, rules), signature(item, slots) + ";");
+		if(!slots.length) continue;
+		claim(item.cName + "_check", "check:" + item.id);
+		checks.add(item.cName);
+		header.push("/** Check these inputs without moving an owner or running the operation or a host callback.",
+			" * A successful check does not keep a borrow alive. The operation checks again. */",
+			signature(item, slots, true) + ";");
+	}
 	const retains = nodes.filter(node => node.identity).map(node => ({
 		id: node.id, cName: `${node.cName}_retain`
 		, parameters: [node.id], result: node.id, retain: true
@@ -300,5 +331,5 @@ export const generateOwnedCValues = (ir, { hostCallbacks = false, valueCopies = 
 		, ...callbackViews && !hasAnchors ? { callbackArgumentViews: true } : {}
 		, ...(hostCallbacks ? { copies, hostArgument } : valueCopies ? { copies } : {})
 		, aliases: [...aliases].map(([name, id]) => ({ name, id }))
-		, signature, header: header.join("\n") };
+		, ...inputChecks ? { checks } : {}, signature, header: header.join("\n") };
 };

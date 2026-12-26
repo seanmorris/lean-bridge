@@ -50,6 +50,44 @@ UInt8 and UInt16 use range-checked `int`; UInt32 uses range-checked `long`. UInt
 
 Calls copy nested inputs and outputs. Null, negative Nat, out-of-range unsigned values, and malformed UTF-16 throw. Native input and output conversions share a 16 MiB budget; the Java input scratch budget is also bounded. An oversized result throws after Lean returns. Scoped native memory and deep owned results are released on failure. The loader checks bundled native hashes, shares a compatible runtime, and removes its private extracted files at normal JVM shutdown.
 
+### Check an interval before calculating its width
+
+The [Intervals example](../../integrations/guarantees/consumers/README.md#check-intervals-in-java-and-kotlin)
+uses a different package from Maple. An `Interval` holds two endpoints. Creating
+the record doesn’t check their order. Call `Api.width(range)` to check and
+calculate in one step, or use a factory to check now and calculate later:
+
+```java
+import java.math.BigInteger;
+import org.leanbridge.intervals.Api;
+import org.leanbridge.intervals.Interval;
+
+class Measure {
+    public static void main(String[] args) {
+        var range = new Interval(BigInteger.valueOf(3), BigInteger.TEN);
+        try {
+            var checked = Api.WidthInput.create(range);
+            System.out.println(checked.run()); // 7
+        } catch (Api.ValidationException error) {
+            System.out.println(error.code() + " " + error.path());
+        }
+    }
+}
+```
+
+Swap the endpoints and the factory reports `interval.reversed [hi]`. The
+exception extends `IllegalArgumentException`. Its `argument()` is zero for
+the first argument. For a table, `Api.WidthsInput.create(rows)` can report
+`[1, 2, hi]`: the upper endpoint in the second row, third column. The factory
+keeps a private copy, so edits to the table don’t change the checked inputs.
+
+To see the Lean documentation in your editor, attach the matching
+`intervals-1.0.0-sources.jar`. With a local Maven installation, add
+`"-Dsources=/absolute/path/to/intervals-1.0.0-sources.jar"` to the
+`install-file` command. The [Maven guide](../publish/maven.md#attach-editor-sources)
+shows where to find the file. The Javadoc separates the theorems about
+building an interval from the one about measuring its width.
+
 ### Bind an application-owned class
 
 If a prepared package imports a JVM class, pass the matching public class to
@@ -68,6 +106,12 @@ public final class Meter {
 }
 ```
 
+With the [source JAR](../publish/maven.md#attach-editor-sources) attached,
+look up `update(box, value)`. The first argument is your meter. The second
+is a Java `long`, but Lean expects a `UInt32`, so the value must be between
+0 and 4,294,967,295, inclusive. The [Workshop client](../../integrations/guarantees/consumers/Workshop.java)
+checks the installed parameter names and reads the meter after closing the binding.
+
 In an application method that can throw `Exception`:
 
 ```java
@@ -78,8 +122,7 @@ try (var api = org.leanbridge.workshop.Api.bindHosts(Meter.class)) {
 }
 ```
 
-Binding checks the member signatures before returning. Lean `UInt32` uses
-Java `long` in the range 0–4,294,967,295. If a method throws and Lean
+Binding checks the member signatures before returning. If a method throws and Lean
 propagates the original error, Java receives the same exception object.
 Three exceptions to recovery are `VirtualMachineError`, `LinkageError`, and
 `ThreadDeath`. The throwing call preserves the original throwable and
@@ -274,6 +317,12 @@ class Example {
 ```
 
 Call `future.cancel(false)` to release your interest in a task and ask its Lean worker to stop. Non-cooperative work can finish later; it cannot change the canceled future. Call `subscription.cancel()` to close a cursor early. A nonpositive request fails the subscription. A failed factory, a failed task or stream step, and a returned `Result.Err` remain distinct. A retired runtime wakes pending calls. Synchronous companions stay ordinary methods.
+
+With the [matching source JAR](../publish/maven.md#attach-editor-sources)
+attached, look up `Api.immediate`. The signature names the argument `n`.
+Its Javadoc explains why a negative `BigInteger` fails: the function
+expects a Lean natural number. The [installed client](../../integrations/guarantees/consumers/Timers.java)
+checks that failure and tries again with zero.
 
 Use `CompletionException.getCause()` when `join()` reports a Lean failure.
 A subscriber receives the original error in `onError`. A returned
@@ -701,6 +750,35 @@ callers with 30 checks each, and repeats both callers on a `jlink` runtime.
 [Installed recursive callback checks](../evidence/jvm-recursive-callables-20260926.md)
 cover both authoring paths, typed callers, failure cleanup, and runtime-only execution.
 
+#### Which value did Lean reject?
+
+In the callback example, Lean expects a positive number. The fallback is a
+number Lean can use to finish cleanup if the callback returns an invalid
+reply. Your application still gets an exception.
+
+```java
+var input = Api.CallHostInput.create(
+    new WithRecovery<>(value -> BigInteger.ZERO, BigInteger.ONE));
+input.run(); // Lean rejects the zero returned by the callback.
+```
+
+With a fallback of zero, `create()` throws `Api.ValidationException` before
+the callback runs. With a fallback of one, the example reaches `run()`.
+The callback runs once, and `Api.CallbackResultException` reports the bad
+reply. Both exceptions implement `Api.ValidationIssue`:
+
+| Code | What to correct |
+| --- | --- |
+| `validation.callback.recovery` | The fallback supplied with the callback |
+| `validation.callback.result` | The callback’s return value |
+| `validation.closure.argument` | An argument passed to a function returned by Lean |
+
+Read `argument()` and `path()` to find the value. For example, argument
+zero and path `[1, "value"]` point to the value inside the second option
+in the first argument. Correct it and call the same function again.
+The [Java client](../../integrations/guarantees/consumers/Callbacks.java)
+uses try-with-resources to close the function after the retry.
+
 ### Owned resources and aggregates
 
 The owned-value Maven profile supports resources inside records, arrays, Lists,
@@ -795,11 +873,20 @@ when another thread checks it. Calls still require the creating platform thread.
 
 #### Borrowed results and whole owners
 
-Packages with parameter-anchored results return `Value<T>` for resource-bearing
-values. `get()` checks the owner before exposing its contents. A borrowed result
-expires when its original owner closes or transfers, including empty arrays and
-absent options. `share()` keeps another guard on that same owner; `retain()`
-creates an independent owner.
+If a result borrows from an argument, the package returns a `Value<T>`.
+Call `get()` to read it. The Javadoc names the argument that keeps the
+result alive.
+
+Use `share()` when two parts of your program need the same owner. Closing
+one handle leaves the other usable. A borrowed result expires when you
+close the last shared handle or transfer the owner, even if the result is
+an empty array or an absent option. Use `retain()` to keep an independent
+handle that survives either event.
+
+In the [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership),
+the two packages give `retainTicket` different contracts. One borrows the
+ticket. The other consumes it. Read the method’s Javadoc before deciding
+whether you can use the original again.
 
 For the owned-aggregates package with `retainTicket` anchored to its input, save
 `OwnedBorrowExample.java`:
@@ -1276,6 +1363,8 @@ rebuilds all four selections on Ubuntu 24.04 with the glibc 2.38 floor.
 The [hosted value-index matrix](../evidence/checked-record-value-index-matrix-promotion-20261020.md) retains ordinary-source and reviewed Maven packages for closed `Bool`, `String`, and `Nat` indexed records. Indices remain metadata; callers pass only generated proof-free Java records with `BigInteger` payloads.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-calculating-its-width), `Api.width` checks the endpoints and calculates the width in one call. Use `Api.WidthInput.create` to check the input now and calculate later.
 
 Profiles: Java. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

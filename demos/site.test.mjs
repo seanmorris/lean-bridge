@@ -7,7 +7,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
-import { access, readFile } from "node:fs/promises";
+import { access, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import test from "node:test";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,6 +16,7 @@ import {
 	attachBrowserBenchmark, measureAsyncBenchmark, measureSyncBenchmark
 } from "./shared/browser-benchmark.mjs";
 import { renderGalleryCard } from "./shared/gallery-card.mjs";
+import { checkGalleryRuntime } from "./gallery-runtime.mjs";
 import { checkCorpus } from "../site-smgen/check-search.mjs";
 import { demos, docPages, prerenderPaths } from "../site/registry.mjs";
 import { normalizeBase, withBase } from "../site/paths.mjs";
@@ -22,6 +24,15 @@ import { normalizeBase, withBase } from "../site/paths.mjs";
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRoot = resolve(repositoryRoot, "demos");
 const siteRoot = resolve(repositoryRoot, "build/github-pages");
+
+/**
+ * Whether the gallery's proof checker has audited a demo. Every algorithm demo has an audit. A library
+ * entry packages third-party Lean code and has one only when its folder carries the receipt.
+ *
+ * @param demo - Registry entry.
+ */
+const audited = async demo => !demo.library
+	|| await access(resolve(sourceRoot, demo.slug, "runtime/proof-audit.json")).then(() => true, () => false);
 
 const mockBenchmarkBrowser = context => {
 	const elements = new Map();
@@ -241,7 +252,7 @@ test("benchmark reruns share preparation and pagehide invalidates the old lifeti
 
 test("gallery manifest preserves every published demo artifact directory", async () => {
 	const manifest = JSON.parse(await readFile(resolve(sourceRoot, "manifest.json"), "utf8"));
-	assert.deepEqual(manifest.demos.map(demo => demo.slug), ["lean-tutte", "lean-dijkstra", "lean-flood-fill", "lean-union-find", "lean-topological-sort", "lean-aho-corasick", "lean-lru-cache", "lean-a-star", "lean-tarjan", "lean-token-bucket", "lean-dinic", "lean-myers", "lean-sweep-and-prune", "lean-rendezvous", "lean-ring", "lean-matching", "lean-voxel", "lean-backoff", "lean-life"]);
+	assert.deepEqual(manifest.demos.map(demo => demo.slug), ["lean-tutte", "lean-dijkstra", "lean-flood-fill", "lean-union-find", "lean-topological-sort", "lean-aho-corasick", "lean-lru-cache", "lean-a-star", "lean-tarjan", "lean-token-bucket", "lean-dinic", "lean-myers", "lean-sweep-and-prune", "lean-rendezvous", "lean-ring", "lean-matching", "lean-voxel", "lean-backoff", "lean-life", "lean-discount", "lean-policy"]);
 	for(const demo of manifest.demos)
 	{
 		assert.equal(demo.entrypoint, `${demo.slug}/`);
@@ -251,9 +262,44 @@ test("gallery manifest preserves every published demo artifact directory", async
 	}
 });
 
+test("gallery preparation rejects a stale patch record, loader, or Wasm", async t => {
+	const dir = await mkdtemp(resolve(tmpdir(), "gallery-runtime-"));
+	t.after(() => rm(dir, { recursive: true, force: true }));
+	const { runtime } = JSON.parse(await readFile(resolve(repositoryRoot, "poc/lean-link-spike/graph-lock.json")));
+	const stamp = runtime.leanCommit + "-" + runtime.patchSetSha256 + "-browser.sha256";
+	const files = ["main.mjs", "main.wasm"];
+	const record = files.map(file => createHash("sha256").update(file).digest("hex") + "  " + file + "\n").join("");
+	for(const file of files) await writeFile(resolve(dir, file), file);
+	await writeFile(resolve(dir, "old-browser.sha256"), record);
+	await assert.rejects(checkGalleryRuntime(dir, dir), /prepare-runtime\.sh/u);
+	await writeFile(resolve(dir, stamp), record);
+	await checkGalleryRuntime(dir, dir);
+	for(const file of files)
+	{
+		await writeFile(resolve(dir, file), "stale");
+		await assert.rejects(checkGalleryRuntime(dir, dir), /Gallery runtime differs/u);
+		await writeFile(resolve(dir, file), file);
+	}
+});
+
+test("the home page shows the backoff package's source, published files, and receipt", async () => {
+	const html = await readFile(resolve(siteRoot, "index.html"), "utf8");
+	const info = JSON.parse(await readFile(resolve(siteRoot, "lean-backoff/runtime/package-info.json"), "utf8"));
+	const rows = html.replace(/\s+/gu, " ");
+	for(const file of ["Backoff.lean", "lean-toolchain", "runtime/lean-backoff.mjs", "runtime/lean-backoff.wasm"])
+	{
+		const root = file.startsWith("runtime/") ? siteRoot : sourceRoot;
+		const bytes = await readFile(resolve(root, "lean-backoff", file));
+		const digest = createHash("sha256").update(bytes).digest("hex");
+		assert.equal(info.digests["lean-backoff/" + file], digest);
+		assert(rows.includes(file.split("/").at(-1) + " " + digest.slice(0, 12) + "…"), file);
+	}
+	assert(rows.includes("package receipt " + info.receipt.slice(0, 12) + "…"));
+});
+
 test("all workbenches share one loader and Wasm within the compressed runtime budget", async () => {
 	let shared;
-	for(const { slug } of demos)
+	for(const { slug } of demos.filter(demo => !demo.library))
 	{
 		const info = JSON.parse(await readFile(resolve(siteRoot, slug, "runtime/package-info.json"), "utf8"));
 		const paths = Object.keys(info.digests).filter(path => path.startsWith("shared/")).sort();
@@ -261,23 +307,44 @@ test("all workbenches share one loader and Wasm within the compressed runtime bu
 		assert.deepEqual(paths, shared, slug);
 	}
 	assert.deepEqual(shared.map(file => file.split(".").pop()).sort(), ["mjs", "wasm"]);
+	const bundled = (await readdir(resolve(siteRoot, "shared")))
+		.filter(file => /^gallery-(?!card\.mjs$).+\.(?:wasm|mjs)$/u.test(file))
+		.map(file => "shared/" + file).sort();
+	assert.deepEqual(bundled, shared, "Remove obsolete gallery runtimes after regeneration");
 	let bytes = 0;
 	for(const path of shared) bytes += gzipSync(await readFile(resolve(siteRoot, path))).length;
 	assert.ok(bytes <= 700 * 1024, "Shared runtime compressed bytes: " + bytes);
+	// A library is linked against the shared runtime published beside its own files, not the gallery's.
+	// The two files it names must be the ones published there.
+	for(const { slug, runtimeBase } of demos.filter(demo => demo.library))
+	{
+		const info = JSON.parse(await readFile(resolve(siteRoot, slug, "runtime/package-info.json"), "utf8"));
+		const paths = Object.keys(info.digests).filter(path => path.startsWith("shared/")).sort();
+		assert.deepEqual(paths.map(file => file.split(".").pop()).sort(), ["mjs", "wasm"], slug);
+		assert.notEqual(runtimeBase, "", slug);
+		for(const path of paths)
+		{
+			const file = await readFile(resolve(siteRoot, runtimeBase, path));
+			assert.equal(createHash("sha256").update(file).digest("hex"), info.digests[path], path);
+		}
+	}
 });
 
 test("every workbench loads its installed package and publishes a matching example", async () => {
 	const codec = await readFile(resolve(sourceRoot, "lean-flood-fill/GalleryWords.lean"), "utf8");
-	for(const { slug, runtimeKind, module } of demos)
+	for(const { slug, runtimeKind, module, runtimeBase } of demos)
 	{
 		assert.equal(runtimeKind, "package", slug);
 		const read = file => readFile(resolve(siteRoot, slug, file), "utf8");
 		const info = JSON.parse(await read("runtime/package-info.json"));
-		assert.equal(info.name, "@lean-gallery/" + slug.slice(5));
+		const config = JSON.parse(await readFile(resolve(sourceRoot, slug, "lean-bridge.exports.json"), "utf8"));
+		assert.equal(info.name, config.targets.npm.name, slug);
+		assert.equal(info.name, "@lean-bridge/" + slug.slice(5), slug);
 		assert.ok((await read("example.mjs")).includes(info.name), slug);
 		assert.ok((await read(module + ".lean")).includes("namespace " + module), slug);
 		const facade = await read("runtime.mjs");
-		assert.ok(facade.includes("./runtime/" + slug + ".mjs"), slug);
+		// A runtime published away from the demo's folder is loaded from that place.
+		assert.ok(facade.includes((runtimeBase ? "../" + runtimeBase + slug : ".") + "/runtime/" + slug + ".mjs"), slug);
 		assert.doesNotMatch(facade, /_malloc|_free\(|HEAPU|\._lean_/u);
 		if(facade.includes("packed-words.mjs"))
 			assert.equal(await read("GalleryWords.lean"), codec, slug);
@@ -303,7 +370,8 @@ test("published gallery is readable without JavaScript and escapes manifest text
 	const manifest = JSON.parse(await readFile(resolve(sourceRoot, "manifest.json"), "utf8"));
 	const identity = JSON.parse(await readFile(resolve(siteRoot, "build-identity.json"), "utf8"));
 	const html = await readFile(resolve(siteRoot, "demos/index.html"), "utf8");
-	assert.equal((html.match(/class="demo-card(?: |")/gu) ?? []).length, manifest.demos.length);
+	assert.equal(demos.length, manifest.demos.length + manifest.libraries.length);
+	assert.equal((html.match(/class="demo-card(?: |")/gu) ?? []).length, demos.length);
 	for(const demo of demos) assert.ok(html.includes(`href="${withBase(identity.siteBase, demo.canonicalPage)}"`));
 	const malicious = { ...manifest.demos[0], title: '<script>alert("hello")</script>' };
 	assert.doesNotMatch(renderGalleryCard(malicious), /<script>/u);
@@ -315,9 +383,16 @@ test("build identity binds every published Wasm binary, loader, and proof receip
 	const identity = JSON.parse(await readFile(resolve(siteRoot, "build-identity.json"), "utf8"));
 	assert.equal(identity.schemaVersion, 2);
 	assert.ok(["clean", "modified"].includes(identity.sourceState));
-	assert.equal(Object.keys(identity.artifacts).length, identity.demos.length * 3);
-	assert.deepEqual(Object.keys(identity.artifacts).sort(), identity.demos.flatMap(slug =>
-		[`${slug}/runtime/${slug}.wasm`, `${slug}/runtime/${slug}.mjs`, `${slug}/runtime/proof-audit.json`]).sort());
+	assert.deepEqual(identity.demos, demos.map(demo => demo.slug));
+	// Each entry binds its Wasm binary and loader where they are published, and its proof receipt when it has one.
+	const expected = [];
+	for(const demo of demos)
+	{
+		const runtime = `${demo.runtimeBase}${demo.slug}/runtime/${demo.slug}`;
+		expected.push(runtime + ".wasm", runtime + ".mjs");
+		if(await audited(demo)) expected.push(`${demo.slug}/runtime/proof-audit.json`);
+	}
+	assert.deepEqual(Object.keys(identity.artifacts).sort(), expected.sort());
 	for(const [path, receipt] of Object.entries(identity.artifacts))
 	{
 		const bytes = await readFile(resolve(siteRoot, path));
@@ -361,7 +436,10 @@ test("Aho–Corasick publishes editable overlapping scans and its byte matcher",
 });
 
 test("every proof demo publishes an automatic prewarmed browser benchmark", async () => {
-	for(const demo of demos)
+	// A library has no JavaScript reference to time, so its page carries no benchmark.
+	for(const demo of demos.filter(entry => entry.library))
+		assert.doesNotMatch(await readFile(resolve(siteRoot, `${demo.canonicalPage.slice(1)}index.html`), "utf8"), /id="browser-benchmark"/u);
+	for(const demo of demos.filter(entry => !entry.library))
 	{
 		const path = `${demo.canonicalPage.slice(1)}index.html`;
 		const html = await readFile(resolve(siteRoot, path), "utf8");
@@ -552,9 +630,12 @@ test("migrated addresses redirect to canonical workbenches without losing raw ar
 		assert.match(html, /http-equiv="refresh"/u);
 		assert.ok(html.includes(`href="${withBase(identity.siteBase, demo.canonicalPage)}"`));
 		assert.match(html, /location\.replace\([^<]+\+location\.search\+location\.hash\)/u);
-		const audit = JSON.parse(await readFile(resolve(siteRoot, demo.slug, "runtime/proof-audit.json"), "utf8"));
-		for(const file of [...Object.keys(audit.sourceFiles), "runtime.mjs", `runtime/${demo.slug}.wasm`])
-			await access(resolve(siteRoot, demo.slug, file));
+		// An entry without a proof receipt still publishes its Lean module beside the loader.
+		const sources = await audited(demo)
+			? Object.keys(JSON.parse(await readFile(resolve(siteRoot, demo.slug, "runtime/proof-audit.json"), "utf8")).sourceFiles)
+			: [demo.module + ".lean"];
+		for(const file of [...sources, "runtime.mjs"]) await access(resolve(siteRoot, demo.slug, file));
+		await access(resolve(siteRoot, demo.runtimeBase, demo.slug, "runtime", `${demo.slug}.wasm`));
 	}
 	for(const demo of demos.filter(entry => entry.renderingMode === "standalone"))
 	{

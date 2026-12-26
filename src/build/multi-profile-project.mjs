@@ -13,9 +13,9 @@ import { buildNativeProject, supportsNativeCallbackRefinementTargets, supportsNa
 import { createCompiledNativeModel } from "./native-graph-model.mjs";
 import { verifyNativeFiles } from "./native-artifacts.mjs";
 import { prepareLakeEntryIntent } from "./lake-entry-intent.mjs";
-import { verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
+import { verifyLakeSnapshotProject, verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
 import { validateComponentBuildPlan } from "./component-plan.mjs";
-import { buildComponentNpmPackages } from "../release/component-npm-package.mjs";
+import { packIsolatedNpm } from "./canonical-build.mjs";
 import { verifyComponentPackageReceipt } from "../release/component-package-receipt.mjs";
 import { resolveComponentRuntimeRoot } from "../release/component-runtime-root.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
@@ -112,6 +112,35 @@ export const assertProfileApiAgreement = ({ intent, configurationSha256, wasmPla
 };
 
 /**
+ * What each member of a combined build reports about how it was built: the backend its engine ran
+ * through, and for PHP-Wasm the prepared compiler inputs it used. A combined build compiles each
+ * member in its own engine, so the set has no single backend of its own. The set also carries the
+ * PHP-Wasm inputs at its top level, where a PHP-Wasm build alone carries them, so the
+ * reproducibility gate compares them for both.
+ *
+ * @param members - Finished member builds, with null for a member the set does not have.
+ * @param members.npm - The npm member's result.
+ * @param members.native - The native member's result.
+ * @param members.php - The PHP-Wasm member's result.
+ * @param members.nativeTargets - Targets the native member built.
+ */
+export const combinedMemberProvenance = ({ npm, native, php, nativeTargets }) => {
+	const member = (targets, result) => Object.freeze({
+		targets: Object.freeze([...targets])
+		, backend: result.backend ?? null
+		, ...(result.phpWasmInputs ? { phpWasmInputs: Object.freeze({ ...result.phpWasmInputs }) } : {})
+	});
+	return Object.freeze({
+		members: Object.freeze([
+			...(npm ? [member(["npm"], npm)] : [])
+			, ...(native ? [member(nativeTargets, native)] : [])
+			, ...(php ? [member(["php-wasm"], php)] : [])
+		])
+		, ...(php?.phpWasmInputs ? { phpWasmInputs: Object.freeze({ ...php.phpWasmInputs }) } : {})
+	});
+};
+
+/**
  * Compile once per compatible profile and commit the complete output directory.
  *
  * @param options - Canonical build options with the non-native build entry point.
@@ -125,12 +154,18 @@ export const assertProfileApiAgreement = ({ intent, configurationSha256, wasmPla
  * @param options.onProgress - Build progress observer.
  * @param options.lakeSnapshot - Optional independently captured source tree.
  * @param options.buildWasm - Canonical single-profile build entry point.
+ * @param options.buildNative - Native member build: the locked native engine for an isolated
+ * request, or the host build by default.
+ * @param options.buildPhpWasm - PHP-Wasm member build: the locked PHP-Wasm engine for an isolated
+ * request, or the host build by default.
  * @param options.nativeTargets - Native packages sharing the native compilation.
  * @param options.wasmTargets - Independently compiled npm and/or PHP-Wasm profiles.
  */
 export const buildMultiProfileProject = async ({
 	projectRoot, engineRoot, outputRoot
 	, environment, runner, cache, signal, onProgress, lakeSnapshot, buildWasm
+	, buildNative = buildNativeProject
+	, buildPhpWasm = buildPhpWasmProject
 	, nativeTargets = ["cpan"]
 	, wasmTargets = ["npm"]
 }) => {
@@ -161,10 +196,10 @@ export const buildMultiProfileProject = async ({
 	{
 		const wasmRoot = join(staging, "profiles/wasm"), nativeRoot = join(staging, "profiles/native"), phpRoot = join(staging, "profiles/php-wasm");
 		const shared = { projectRoot: project, environment, signal, onProgress, lakeSnapshot: intent.lakeSnapshot };
-		if(npmSelected) await buildWasm({ ...shared, engineRoot, runner, cache, targets: ["npm"], outputRoot: wasmRoot });
+		const wasm = npmSelected ? await buildWasm({ ...shared, engineRoot, runner, cache, targets: ["npm"], outputRoot: wasmRoot }) ?? {} : null;
 		signal?.throwIfAborted();
-		const built = nativeTargets.length ? await buildNativeProject({ ...shared, targets: nativeTargets, outputRoot: nativeRoot }) : null;
-		const php = phpSelected ? await buildPhpWasmProject({ ...shared, engineRoot, outputRoot: phpRoot }) : null;
+		const built = nativeTargets.length ? await buildNative({ ...shared, targets: nativeTargets, outputRoot: nativeRoot }) : null;
+		const php = phpSelected ? await buildPhpWasm({ ...shared, engineRoot, outputRoot: phpRoot }) : null;
 		signal?.throwIfAborted();
 		const componentRoot = join(nativeRoot, "native/component"), bundleRoot = join(wasmRoot, "bundle");
 		const models = [];
@@ -202,7 +237,10 @@ export const buildMultiProfileProject = async ({
 			wasmIr = await json(join(bundleRoot, "binding/binding-ir.json"));
 			const wasmElaboration = await json(join(bundleRoot, "metadata/lake-entry-exports.json"));
 			sourceApiSha256 = assertProfileApiAgreement({ intent, configurationSha256: record.sha256, wasmPlan, wasmIr, nativeModel: models[0], wasmElaboration });
-			npm = await buildComponentNpmPackages({ bundleRoot, runtimeRoot, outputRoot: join(staging, "packages/npm") });
+			npm = await packIsolatedNpm({
+				bundleRoot, runtimeRoot, outputRoot: join(staging, "packages/npm")
+				, engineRoot, environment, runner, cache, signal
+			});
 			await verifyComponentPackageReceipt({ receiptPath: join(npm.output, "component-package-receipt.json") });
 		}
 		const identify = async path => ({ path, sha256: sha256(await readFile(join(staging, path))) });
@@ -246,7 +284,10 @@ export const buildMultiProfileProject = async ({
 			, policies: { sourceReadOnly: true, profilesCompiledOnce: true
 				, componentBinariesRebuiltByProjection: false }
 		};
-		await verifyLakeSnapshotSourceTree({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });
+		// Whoever captured the tree rechecks all of it. A caller's capture, such as the reproducibility
+		// gate's, comes with a clean checkout that has no dependency caches: its root files are compared
+		// here and the caller rechecks the tree it captured.
+		await (lakeSnapshot ? verifyLakeSnapshotProject : verifyLakeSnapshotSourceTree)({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });
 		if((await readExportConfiguration(project, { signal })).sha256 !== record.sha256)
 			fail("Export configuration changed during the multi-profile build");
 		await writeFile(join(staging, "multi-profile-release.json"), canonicalJson(manifest), { flag: "wx" });
@@ -254,7 +295,12 @@ export const buildMultiProfileProject = async ({
 		signal?.throwIfAborted();
 		await absent(output);
 		await rename(staging, output);
-		return Object.freeze({ ...manifest, output, targets: [...(npmSelected ? ["npm"] : []), ...nativeTargets, ...(phpSelected ? ["php-wasm"] : [])] });
+		return Object.freeze({
+			...manifest
+			, output
+			, targets: [...(npmSelected ? ["npm"] : []), ...nativeTargets, ...(phpSelected ? ["php-wasm"] : [])]
+			, ...combinedMemberProvenance({ npm: wasm, native: built, php, nativeTargets })
+		});
 	} catch(error)
 	{ await rm(staging, { recursive: true, force: true }); throw error; }
 };

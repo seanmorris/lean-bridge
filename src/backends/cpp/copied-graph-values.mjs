@@ -80,13 +80,15 @@ export const generateCopiedCppGraphValues = ir => {
 	const boxed = (parent, field) => field.storage === "pointer" && !(nodes.get(field.type).ref.kind === "apply"
 		&& groups.has(parent) && groups.get(parent) === groups.get(field.type));
 	const emitted = new Set();
-	const type = id => {
+	// Expand the outer containers in signatures, but keep a bound on the
+	// displayed type when a nested pair reuses the same subtree on both sides.
+	const type = (id, depth = 0) => {
 		const node = nodes.get(id);
 		if(node.ref.kind === "named") return names.get(node.ref.id);
 		if(node.kind === "primitive") return scalar[node.ref.name] ?? `${node.ref.name}_t`;
-		if(emitted.has(id)) return containerNames.get(id);
-		if(node.element) return `std::vector<${type(node.element)}>`;
-		const parameters = node.fields.map(field => boxed(id, field) ? `Box<${type(field.type)}>` : type(field.type));
+		if(depth <= 0 && emitted.has(id)) return containerNames.get(id);
+		if(node.element) return `std::vector<${type(node.element, depth - 1)}>`;
+		const parameters = node.fields.map(field => boxed(id, field) ? `Box<${type(field.type, depth - 1)}>` : type(field.type, depth - 1));
 		return `${{ option: "std::optional", result: "Result", tuple: "std::pair" }[node.kind]}<${parameters.join(", ")}>`;
 	};
 	const bigint = layout.nodes.some(node => ["nat", "int"].includes(node.ref.name));
@@ -136,7 +138,8 @@ export const generateCopiedCppGraphValues = ir => {
 	lines.push(...equalities, "}", "");
 	const members = (id, fields) => fields.map(field => ({ ...field, boxed: boxed(id, field) }));
 	return { layout, header: lines.join("\n")
-		, types: layout.nodes.map(node => ({ id: node.id, name: type(node.id)
+		, types: layout.nodes.map(node => ({
+			id: node.id, name: type(node.id), spelling: type(node.id, 5)
 			, fields: members(node.id, node.fields)
 			, cases: node.cases.map((branch, index) => ({ ...branch, name: alternatives.get(node.id)[index], fields: members(node.id, branch.fields) })) })) };
 };

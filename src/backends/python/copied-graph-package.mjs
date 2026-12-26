@@ -8,6 +8,8 @@ import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { generateCopiedPythonGraphValues } from "./copied-graph-values.mjs";
 import { generateCopiedPythonGraphConversions } from "./copied-graph-conversions.mjs";
 import { copiedPythonAssets } from "./copied-assets.mjs";
+import { pythonCheckedSurface, pythonFactory, pythonGraphLocation, pythonGraphSnapshot } from "./checked.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
 
 /**
  * Check graph declarations and loader identities before compiling Lean.
@@ -31,12 +33,41 @@ const functions = model => {
 		const name = definitions.get(ref.id).name;
 		return input && aliases.has(ref.id) && node.inputType !== node.publicType ? `${name} | ${node.inputType}` : name;
 	};
+	const factories = new Set(["Issue", "ValidationError"]);
 	return model.functions.map((fn, index) => {
 		const root = model.layout.roots.find(root => root.bindingId === fn.bindingId);
-		return { ...fn, index, root
+		let inputClass;
+		if(fn.keywords && fn.parameters.length)
+		{
+			inputClass = fn.publicName.split("_").map(s => s.charAt(0).toUpperCase() + s.slice(1)).join("") + "Input";
+			if(factories.has(inputClass)) throw new TypeError("Duplicate Python graph input class: " + inputClass);
+			factories.add(inputClass);
+		}
+		const validate = inputClass && fn.declaration.source.extensions["lean-lang.org/refinements"]?.parameters?.some(Boolean);
+		return { ...fn, index, root, inputClass, validate
 			, signature: fn.parameters.map((name, i) => `${name}: ${type(root.parameters[i], fn.declaration.parameters[i].type, true)}`).join(", ")
 			, output: type(root.result, fn.declaration.result.type) };
 	});
+};
+
+const editorDocs = (model, fn) => {
+	if(!fn.keywords && (fn.parameters.length || !fn.declaration.source.extensions["lean-lang.org/source-position"])) return "";
+	const lines = editorOverview(model.ir, fn.declaration, fn.parameters);
+	if(!lines.length) lines.push("Call " + fn.publicName + ".");
+	lines.push("The result is an independent copy.");
+	if(fn.validate) lines.push("Lean checks nested constraints. Use checked." + fn.inputClass + ".try_create to locate a rejected input.");
+	return "    " + JSON.stringify(lines.join("\n")) + "\n";
+};
+
+const publicChecks = (calls, stub) => {
+	const factories = calls.filter(fn => fn.inputClass).map(fn => pythonFactory({
+		type: fn.inputClass, field: fn.publicName, index: fn.index
+		, signature: fn.signature
+		, args: fn.parameters.join(", ")
+		, output: fn.output
+	}));
+	if(!factories.length) return "";
+	return pythonCheckedSurface(factories)(stub) + (stub ? "" : "from . import _native\n");
 };
 
 const publicSource = (model, exports, calls, stub) => `${model[stub ? "stub" : "source"].replace(/^__all__ = .+$/m, `__all__ = (${exports.map(name => JSON.stringify(name)).join(", ")},)`)}
@@ -46,9 +77,26 @@ class LeanBridgeError(RuntimeError):
         ${stub ? "..." : "super().__init__(message)\n        self.status = status"}
 
 ${calls.map(fn => `def ${fn.publicName}(${fn.signature}) -> ${fn.output}:
-    ${stub ? "..." : `return _GraphNative._call${fn.index}(${fn.parameters.join(", ")})`}
+${editorDocs(model, fn)}    ${stub ? "..." : `return _GraphNative._call${fn.index}(${fn.parameters.join(", ")})`}
 `).join("\n")}
-${stub ? "" : "from . import _native as _GraphNative\n"}`;
+${publicChecks(calls, stub)}${stub ? "" : "from . import _native as _GraphNative\n"}`;
+
+const nativeChecks = (model, generated, calls) => {
+	if(!calls.some(fn => fn.inputClass)) return "";
+	const nodes = new Map(model.types.map(node => [node.id, node]));
+	const raw = new Map(generated.rawTypes.map(node => [node.id, node.name]));
+	const lines = ["from . import checked as _Checked", "from weakref import WeakKeyDictionary as _WeakKeyDictionary"];
+	if(calls.some(fn => fn.validate)) lines.push(pythonGraphLocation(model.prefix, true));
+	for(const fn of calls.filter(item => item.inputClass))
+	{
+		if(fn.validate) lines.push(`_validate${fn.index} = _GraphAssets._LIBRARY["${fn.name}_graph_validate"]`
+			, `_validate${fn.index}.argtypes = _fn${fn.index}.argtypes[:-1]`
+			, `_validate${fn.index}.restype = _c.c_uint32`);
+		const parameters = fn.root.parameters.map(id => ({ node: nodes.get(id) }));
+		lines.push(...pythonGraphSnapshot({ ...fn, parameters, trackPath: true }, raw));
+	}
+	return lines.join("\n");
+};
 
 const nativeSource = (model, generated, calls) => {
 	const raw = new Map(generated.rawTypes.map(node => [node.id, node.name]));
@@ -95,14 +143,21 @@ def _call${fn.index}(${fn.parameters.map((_, i) => `arg${i}`).join(", ")}):
  */
 export const generateCopiedPythonGraphPackage = (ir, evidence = null, { refinementDiagnostics = false } = {}) => {
 	const model = compileCopiedPythonGraphPackageModel(ir);
-	const generated = { ...generateCopiedPythonGraphConversions(ir, { refinementDiagnostics })
+	const calls = functions(model);
+	const traceInputs = calls.some(fn => fn.inputClass);
+	const generated = { ...generateCopiedPythonGraphConversions(ir, { refinementDiagnostics, traceInputs })
 		, refinementDiagnostics };
-	const calls = functions(model), exports = ["LeanBridgeError", ...model.exports, ...calls.map(fn => fn.publicName)];
+	const exports = ["LeanBridgeError", ...model.exports, ...calls.map(fn => fn.publicName)];
+	if(traceInputs)
+	{
+		if(exports.includes("checked")) throw new TypeError("Python graph export collides with checked");
+		exports.push("checked");
+	}
 	const { packageDir } = model, publicModule = `${packageDir}/__init__.py`, typeStub = `${packageDir}/__init__.pyi`;
 	const files = {
 		[publicModule]: publicSource(model, exports, calls, false)
 		, [typeStub]: publicSource(model, exports, calls, true)
-		, [`${packageDir}/_native.py`]: nativeSource(model, generated, calls)
+		, [`${packageDir}/_native.py`]: nativeSource(model, generated, calls) + nativeChecks(model, generated, calls)
 		, [`${packageDir}/_assets.py`]: `import ctypes as _c\n\n${copiedPythonAssets(evidence)}`
 		, [`${packageDir}/py.typed`]: ""
 		, "README.md": `# ${packageDir}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "Intervals"
+  ],
+  "exports": [
+    "Intervals.width",
+    "Intervals.widths"
+  ],
+  "contracts": {
+    "Intervals.widths": {
+      "parameters": [{
+        "ownership": "copy",
+        "lifetime": null,
+        "refinement": {
+          "kind": "array",
+          "arguments": [{
+            "kind": "array",
+            "arguments": [{
+              "kind": "checked-record",
+              "name": "Intervals.Interval",
+              "constructor": "Intervals.make",
+              "fields": [
+                { "name": "lo", "refinement": null },
+                { "name": "hi", "refinement": null }
+              ]
+            }]
+          }]
+        }
+      }]
+    },
+    "Intervals.width": {
+      "parameters": [
+        {
+          "ownership": "copy",
+          "lifetime": null,
+          "refinement": {
+            "constructor": "Intervals.make"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "theorem": "Intervals.ordered",
+          "specification": "Intervals.Ordered",
+          "parameter": 0
+        },
+        {
+          "theorem": "Intervals.accepts",
+          "specification": "Intervals.AcceptsExactly",
+          "parameter": 0
+        },
+        {
+          "theorem": "Intervals.keeps",
+          "specification": "Intervals.KeepsEndpoints",
+          "parameter": 0
+        },
+        {
+          "theorem": "Intervals.distance",
+          "specification": "Intervals.MeasuresDistance"
+        }
+      ]
+    }
+  },
+  "targets": {
+    "npm": {
+      "name": "intervals",
+      "version": "1.0.0"
+    }
+  }
+}

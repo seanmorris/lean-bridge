@@ -100,18 +100,28 @@ const identity = ({
  * @param options - Exact GitHub run identity.
  */
 export const buildOptionalParameterMatrixReceipt = async (read, options) => {
-	const run = identity(options), records = [], results = [];
+	const run = identity(options), records = [], results = [], failures = [];
 	for(const lane of optionalParameterMatrixLanes)
 		for(const route of optionalParameterMatrixRoutes)
 		{
 			const path = optionalParameterMatrixResultPath(
 				lane, route, run.producerCommit
 			);
-			const bytes = await read(path);
-			assert.ok(Buffer.isBuffer(bytes));
-			const result = JSON.parse(bytes);
-			assert.equal(bytes.toString(), canonicalJson(result), path);
-			exactResult(result, lane, route, run.producerCommit);
+			let bytes, result;
+			try
+			{
+				bytes = await read(path);
+				assert.ok(Buffer.isBuffer(bytes));
+				assert.ok(bytes.length, "empty report; check the producer job");
+				result = JSON.parse(bytes);
+				assert.equal(bytes.toString(), canonicalJson(result), "noncanonical report");
+				exactResult(result, lane, route, run.producerCommit);
+			}
+			catch(error)
+			{
+				failures.push(new Error(`${path}: ${error.message}`, { cause: error }));
+				continue;
+			}
 			results.push(result);
 			records.push({
 				lane: lane.key, route: route.reportRoute
@@ -121,6 +131,9 @@ export const buildOptionalParameterMatrixReceipt = async (read, options) => {
 				, path, bytes: bytes.length, sha256: sha256(bytes), result
 			});
 		}
+	if(failures.length)
+		throw new AggregateError(failures, "Invalid optional-parameter reports:\n"
+			+ failures.map(error => error.message).join("\n"));
 	const matrix = validateOptionalParameterMatrixResults(
 		results, run.producerCommit
 	);

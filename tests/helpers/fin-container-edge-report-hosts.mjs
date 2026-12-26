@@ -118,8 +118,9 @@ const gdbRuns = (host, observation, { jvm = false, strictHostObserver = "current
  * @param model - Independent expected signatures for reconstructing the probe.
  * @param options - Explicit strict-root observer epoch for current or authenticated historical reports.
  * @param options.strictHostObserver - Current exact-child observer or the pre-repair base observer.
+ * @param options.jvmCounter - Current Java counter, or the plain-class counter of an authenticated historical report.
  */
-export const assertFinContainerEdgeHostReport = async (item, model, { strictHostObserver = "current" } = {}) => {
+export const assertFinContainerEdgeHostReport = async (item, model, { strictHostObserver = "current", jvmCounter = "current" } = {}) => {
 	const host = item.dispatch.publicHost, profile = item.profile, component = model.component;
 	const definitions = paths(host, host.publicSymbols);
 	let source;
@@ -204,7 +205,7 @@ export const assertFinContainerEdgeHostReport = async (item, model, { strictHost
 	else if(["java", "kotlin"].includes(profile))
 	{
 		absolute(host.packageDirectory);
-		const probe = await finContainerEdgeJvmProbe(model, component, profile, join(dirname(host.packageDirectory), "component.jar"));
+		const probe = await finContainerEdgeJvmProbe(model, component, profile, join(dirname(host.packageDirectory), "component.jar"), { counter: jvmCounter });
 		hashes(host.probeFiles);
 		assert.equal(host.probeFilesSha256, sha256(canonicalJson(host.probeFiles)));
 		for(const [path, text] of [["EdgeCounter.java", probe.counter], ["EdgeApi.java", probe.api], [profile === "java" ? "consumer.java" : "consumer.kt", probe.consumer]])

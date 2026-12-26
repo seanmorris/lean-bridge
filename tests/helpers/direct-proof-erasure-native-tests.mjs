@@ -15,6 +15,7 @@ import { compilePrimitiveCSurface } from "../../src/backends/c/primitive-surface
 import { generateCppBindingPackage } from "../../src/backends/cpp/generate.mjs";
 import { copiedCleanEnvironment, runCopied } from "./copied-fixture-install.mjs";
 import { directProofErasureReview } from "./direct-proof-erasure-fixture.mjs";
+import { assertProofErasedHeader } from "./direct-proof-erasure-native-report.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { nativeMetadataFixture } from "./native-metadata.mjs";
 
@@ -31,6 +32,15 @@ namespace api = lean_bridge::directprooferasure;
 int main() { return (int)api::keep(true, 0); }
 `
 };
+
+test("native proof checks distinguish documentation from callable signatures", () => {
+	const signature = /keep\(uint32_t value\)/u;
+	const header = "/**\n * Return one word while the proof stays in Lean.\n */";
+	assertProofErasedHeader(header + "\nuint32_t keep(uint32_t value);", signature);
+	assert.throws(() => assertProofErasedHeader("/**\n * keep(uint32_t value)\n */", signature));
+	for(const token of ["proof", "True", "_before", "_after"])
+		assert.throws(() => assertProofErasedHeader(header + " int " + token + ";\nuint32_t keep(uint32_t value);", signature));
+});
 
 test("native direct proof callers expose one word and refuse proof arguments", async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-direct-proof-native-static-"));
@@ -61,7 +71,7 @@ test("native direct proof callers expose one word and refuse proof arguments", a
 		, /int _lb_status = lb_copy_0_out\(_lb_value, &_lb_result, &_lb_budget\);/u);
 	assert.doesNotMatch(provider, /uint32_t value = lb_[a-f0-9]+/u);
 	for(const header of Object.values(headers))
-		assert.doesNotMatch(header, /(?:\bTrue\b|\bproof\b|_before|_after)/iu);
+		assertProofErasedHeader(header, /keep\(uint32_t value[,)]/u);
 	for(const profile of ["c", "cpp"])
 	{
 		const source = await readFile(

@@ -1,15 +1,43 @@
 {
-  "name": "@lean-gallery/ring",
+  "name": "@lean-bridge/ring",
   "digests": {
     "lean-ring/Ring.lean": "a40003c44247bc23acc1bb0fad9b0a309e862b7ef830407c2c44aa9bf06ea810",
     "lean-ring/lakefile.toml": "1cd2cccdb5dba6a9ba33ff21a5e2fc73cab570f101868b6cb9508075fda0e303",
-    "lean-ring/lean-bridge.exports.json": "dadfdcf2f59cfd0ce007f6897c568a50e7f1c1a44c158ca705be9e2a57e7f3d7",
+    "lean-ring/lean-bridge.exports.json": "096bdb5cc8977d3ef63f81fb8ef201775b37a1f1268addb502faaa43be36d6c2",
     "lean-ring/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-ring/runtime/lean-ring.mjs": "fa2b4452d5f4065dbc89c70aef06f450ad7029e1eb2573c1a5d4719b7c931d2e",
-    "lean-ring/runtime/lean-ring.wasm": "07afb5a284eef633af83917ec104360d7482990508b99e6cf19227e6be844a2f",
-    "shared/gallery-C1T0Xxxh.mjs": "1eda85ebf585f960c503eb9e8e838bc29042f96e9e3e16fe0e0ed2b4b3c95ae1",
-    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485"
+    "lean-ring/runtime/lean-ring.mjs": "adf0398073d02cc5d0ab06b3e39283ea8710caa83d5b5374b500edfc8c953890",
+    "lean-ring/runtime/lean-ring.wasm": "8467b7289b98e256fb035150ecfb53eafc8e6e2b8756e5e3e9edee329eae642b",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
+    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
   },
-  "receipt": "2762f0c15261dc9d152113565b232e830439e0b94d1b2a3bb53be41929ac9e5a",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Ring.Frame. */\nexport interface FrameInput {\n  readonly \"state\": History;\n  readonly \"size\": number;\n  readonly \"head\": number;\n}\n\nexport interface Frame {\n  readonly \"state\": History;\n  readonly \"size\": number;\n  readonly \"head\": number;\n}\n\n/** Checked Lean Ring.History. */\nexport interface History extends LeanLease {\n  readonly [leanResource]: \"lean:Ring.History\";\n}\n\n/** Call Ring.create. */\nexport function create(arg0: number): Frame;\n\n/** Call Ring.edit. */\nexport function edit(arg0: History, arg1: number, arg2: number): Frame;\n\n/** Call Ring.push. */\nexport function push(arg0: History, arg1: string): Frame;\n\n/** Call Ring.read. */\nexport function read(arg0: History, arg1: number): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: string }>);\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  create: typeof create;\n  edit: typeof edit;\n  push: typeof push;\n  read: typeof read;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "87032b4084ccc963608038b73f3a9c1a9426a8c888233d5eb51fbf453422b3d0",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "74f5aef86f022100a32b4cb739b7ff7c2449f630cf4192c08f24898aaec5cf5e"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "976c6f9d140af9671039314838bbec711e753227852db8a8667bc457667e609e"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "ded809d2f3eb472602cf018f5f624be2362b6dc10873fa260eeac85292edd292"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Ring.Frame. */\nexport interface FrameInput {\n  readonly \"state\": History;\n  readonly \"size\": number;\n  readonly \"head\": number;\n}\n\nexport interface Frame {\n  readonly \"state\": History;\n  readonly \"size\": number;\n  readonly \"head\": number;\n}\n\n/** Checked Lean Ring.History. */\nexport interface History extends LeanLease {\n  readonly [leanResource]: \"lean:Ring.History\";\n}\n\n/**\n * Call Ring.create.\n *\n * Lean: Ring.create (Ring.lean:28). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param capacity uint16.\n * @returns {@link Frame}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function create(capacity: number): Frame;\n\n/**\n * Call Ring.edit.\n *\n * Lean: Ring.edit (Ring.lean:33). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param state {@link History}. Borrowed for the call.\n * @param skip uint16.\n * @param capacity uint16.\n * @returns {@link Frame}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function edit(state: History, skip: number, capacity: number): Frame;\n\n/**\n * Call Ring.push.\n *\n * Lean: Ring.push (Ring.lean:30). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param state {@link History}. Borrowed for the call.\n * @param value string.\n * @returns {@link Frame}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function push(state: History, value: string): Frame;\n\n/**\n * Call Ring.read.\n *\n * Lean: Ring.read (Ring.lean:31). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param state {@link History}. Borrowed for the call.\n * @param age uint16.\n * @returns option of string.\n * @throws If an argument fails a boundary check.\n */\nexport function read(state: History, age: number): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: string }>);\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  create: typeof create;\n  edit: typeof edit;\n  push: typeof push;\n  read: typeof read;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

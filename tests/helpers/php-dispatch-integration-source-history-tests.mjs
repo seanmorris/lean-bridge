@@ -80,12 +80,13 @@ test("PHP dispatch integration refreshes exactly 96 source pins and preserves ev
 });
 
 test("the PHP dispatch producer test stays byte-identical and stops at its executed digest", async () => {
-	const path = "tests/php-fin.test.mjs", source = await readFile(path, "utf8");
+	const path = "tests/php-fin.test.mjs", live = await readFile(path, "utf8");
+	const source = beforeFinRefinementSource(path, live, phpDispatchSources[path]);
 	assert.equal(sha256(source), phpDispatchSources[path]);
 	assert.equal(source, await readFile(phpDispatchSnapshot(path), "utf8"));
 	assert.equal(beforeFinRefinementSource(path, source, phpDispatchSources[path]), source);
 	assert.notEqual(beforePhpDispatchIntegrationSource(path, source), source);
-	const changed = source + "\n";
+	const changed = live + "\n";
 	assert.equal(beforeFinRefinementSource(path, changed, phpDispatchSources[path]), changed);
 });
 

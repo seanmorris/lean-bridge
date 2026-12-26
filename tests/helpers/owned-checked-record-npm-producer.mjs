@@ -96,7 +96,17 @@ export const assertOwnedCheckedRecordNpmProducer = (
 		, ownedCheckedRecordNpmHeaderBeforeConsumerSparseCheckout].includes(header));
 	const job = recurring.match(/^ {2}owned-javascript-wasm:\n[\s\S]*?(?=^ {2}[a-z][a-z0-9-]*:\n)/mu)?.[0];
 	assert.ok(job, "Recurring JavaScript producer must exist");
-	const expected = header + job.trimEnd().replace(
+	// YAML aliases are local to one workflow. The standalone job must use
+	// the full step from the recurring workflow, including every command.
+	const alias = "      - *warm-attributes\n";
+	let standalone = job;
+	if(job.includes(alias))
+	{
+		const anchors = recurring.match(/^ {6}- &warm-attributes\n(?:^ {8}.*\n)+/gmu);
+		assert.equal(anchors?.length, 1, "Expected a single checkout prefetch step");
+		standalone = job.replace(alias, () => anchors[0]);
+	}
+	const expected = header + standalone.trimEnd().replace(
 		"  owned-javascript-wasm:\n"
 		, "  owned-javascript-wasm:\n    if: " + ownedCheckedRecordNpmGuard + "\n"
 	) + "\n";

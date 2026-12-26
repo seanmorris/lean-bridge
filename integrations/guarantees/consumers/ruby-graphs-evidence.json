@@ -1,0 +1,94 @@
+[
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "77093f18586c0bae07471f1f39994c962349fa8c9aed4a546516bbbd700b691b",
+    "archive": {
+      "bytes": 50142208,
+      "path": "archives/mutualcheckedrecords-1.0.0-x86_64-linux.gem",
+      "sha256": "b03a51351aa5fc91c4ac00370e9ca98e00c66b92d72985805ccbc5da1b92e155"
+    },
+    "bindingIrSha256": "1e59dcd5fa8a3d0d4157028ab597aa8603dfe7cd294057f423140b5a52842582",
+    "sourceSha256": "fb60fa66b769d06748d8cebc5fc3f986b69098ec2f6e98e48eda727557b613ab",
+    "rbsSha256": "f5d6491e07635b84806721bfb9baf4ffe25e9a82e2893d4c95fe2546d2f282d6",
+    "name": "mutualcheckedrecords",
+    "route": "ordinary",
+    "parameter": "value",
+    "output": "[[\"next\", \"value\", \"more\", \"packet\", \"mode\"], \"3\"]\n41\n42",
+    "guideSha256": "e099be0cfe8b0b659abf3789c6b8f8f746bee18bb19c2c1ea313e0eee20ad313",
+    "clientSha256": "fbb31262a20b2ac77128727b5dc74aa2284fce12daa0a4f9cf41490c4f76874f"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "3ee5380395db57862c942ba7cbf9c4c5b9659ead62d45246cb93dbf9f941f651",
+    "archive": {
+      "bytes": 50699776,
+      "path": "archives/recursive-1.0.0-x86_64-linux.gem",
+      "sha256": "098644dc6d4d737aea4ca2ec696b6c79682754209e615883471a5a750f931866"
+    },
+    "bindingIrSha256": "6ea88d43e754ca34d04e37ca837cd5504ef4f557da820805de184f55d36ffe5a",
+    "sourceSha256": "0aa6e9d0d450170f57dbd31e946c44f0a7d878d0787330f9c592b19856bf3ff4",
+    "rbsSha256": "129822284df0903e9fecbd0d21828197e64e8ba7b25582577e55ad8ab6653dc7",
+    "name": "recursive",
+    "route": "ordinary",
+    "parameter": "value",
+    "output": "[:conversion, [\"children\", 0]]\n0",
+    "guideSha256": "95d5575a0f3c244b95b7b0d03fb3fd21a8bc1974f52c88f73ea276d3a150f0aa",
+    "clientSha256": "aab9383ecdf4186658fe7c58dc58f5165729d6a35f7b377096be59b77a4c7bf2",
+    "baseline": {
+      "checks": 179,
+      "rejected": 65,
+      "functions": 18,
+      "threadedCalls": 256,
+      "ruby": "3.3.12"
+    },
+    "baselineSha256": "56f8464f0d0849c19cecc6c7a3d70e41b9c7a8af5974cfb710357b0c36240903"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "df0f85df150336787985ceb271dfab9933dd6f43aabbfbba5fd1bc4db409eede",
+    "archive": {
+      "bytes": 50144768,
+      "path": "archives/mutualcheckedrecords-1.0.0-x86_64-linux.gem",
+      "sha256": "29f2abc925e7da5c6b77b6ff8af9984a3333130684b4ec73dfe54152ff482c50"
+    },
+    "bindingIrSha256": "32e380c8c9a74ea82d98eb351f08415eba6379905ded7a1462fd2fc1f6b1b6fe",
+    "sourceSha256": "56d4f564a4508ed87898c00ce18177f155f41bcebaaefc9ef3fbea9203ac6cfc",
+    "rbsSha256": "cda26406519283c91668341ec4c2e29f5fdab61c172259aa1f4a049989b81e64",
+    "name": "mutualcheckedrecords",
+    "route": "reviewed",
+    "parameter": "value0",
+    "output": "[[\"next\", \"value\", \"more\", \"packet\", \"mode\"], \"3\"]\n41\n42",
+    "guideSha256": "e099be0cfe8b0b659abf3789c6b8f8f746bee18bb19c2c1ea313e0eee20ad313",
+    "clientSha256": "fbb31262a20b2ac77128727b5dc74aa2284fce12daa0a4f9cf41490c4f76874f"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "577ca112c046d62179bfc6a8da7aa7152377f913f85286e060e6e697d0032694",
+    "archive": {
+      "bytes": 50716160,
+      "path": "archives/recursive-1.0.0-x86_64-linux.gem",
+      "sha256": "c9ade76c0f22046c7f6e8d7c93bc2aab14618ca0fbc34f633309a9ba9604db14"
+    },
+    "bindingIrSha256": "451dfa8b1bbb784c15cb2649a9afcfc62aed6b3ab717366b2b8e8474ed46b5d2",
+    "sourceSha256": "ea79b654f11eff5b6b5b862471b726a794a4a6e7c0f81bcbe1fa335207b2bb0d",
+    "rbsSha256": "6c5dd49d2b42bb9368a9312a21eac22c4f6a70ebd08ff5c26531ff2f58e5721e",
+    "name": "recursive",
+    "route": "reviewed",
+    "parameter": "value0",
+    "output": "[:conversion, [\"children\", 0]]\n0",
+    "guideSha256": "95d5575a0f3c244b95b7b0d03fb3fd21a8bc1974f52c88f73ea276d3a150f0aa",
+    "clientSha256": "aab9383ecdf4186658fe7c58dc58f5165729d6a35f7b377096be59b77a4c7bf2",
+    "baseline": {
+      "checks": 179,
+      "rejected": 65,
+      "functions": 18,
+      "threadedCalls": 256,
+      "ruby": "3.3.12"
+    },
+    "baselineSha256": "56f8464f0d0849c19cecc6c7a3d70e41b9c7a8af5974cfb710357b0c36240903"
+  }
+]

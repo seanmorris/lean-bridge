@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { retainedPhpWasmPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
@@ -29,8 +30,8 @@ export const assertPhpWasmHostedReports = async members => {
 	assertPhpWasmSubtypeEntryTap(text("php-wasm-subtype-entry/run.tap"));
 	for(const route of ["ordinary", "reviewed"])
 	{
-		assertPhpWasmDirectFinReport(json(`php-wasm-fin-direct/${route}.json`), `${route}-source`, direct);
-		assertPhpWasmSubtypeReport(json(`php-wasm-subtype/${route}.json`), `${route}-source`, subtype);
+		assertPhpWasmDirectFinReport(json(`php-wasm-fin-direct/${route}.json`), `${route}-source`, direct, retainedPhpWasmPins);
+		assertPhpWasmSubtypeReport(json(`php-wasm-subtype/${route}.json`), `${route}-source`, subtype, retainedPhpWasmPins);
 		const prefix = `php-wasm-subtype-entry/${route}/`;
 		const builds = [0, 1].map(index => {
 			const base = `${prefix}build-${index}/`, observation = json(base + "observation.json");
@@ -40,7 +41,7 @@ export const assertPhpWasmHostedReports = async members => {
 			});
 			return { observation, units, model: json(base + "model.json"), sourceProbe: json(base + "source-probe.json"), commands: json(base + "commands.json") };
 		});
-		assertPhpWasmSubtypeEntryReport(json(prefix + "report.json"), route, entry, builds);
+		assertPhpWasmSubtypeEntryReport(json(prefix + "report.json"), route, entry, builds, retainedPhpWasmPins);
 	}
 	return { directFinExecutions: 48, subtypeExecutions: 24, instrumentedEntryConfigurations: 24 };
 };

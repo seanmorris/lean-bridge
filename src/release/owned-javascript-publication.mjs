@@ -3,6 +3,8 @@
  *
  * @file
  */
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { validateEngineExecutionRequest } from "../build/engine-execution-request.mjs";
@@ -10,7 +12,9 @@ import { nativeArtifactPaths } from "../build/native-artifacts.mjs";
 import { javascriptWasmOwnedProfile as profile } from "../build/javascript-wasm-owned-model.mjs";
 import { compiledPackageMetadata } from "../analyze/package-metadata.mjs";
 import { assembleOwnedJavaScriptNpmPackages } from "./owned-javascript-npm-package.mjs";
-import { readVerifiedPackageSetReceipt } from "./package-set-receipt.mjs";
+import { tarGzipPackingIdentity } from "./deterministic-archive.mjs";
+import { readVerifiedOwnedJavaScriptWasmComponent } from "../build/javascript-wasm-owned-artifacts.mjs";
+import { builderIdentityName, readBuilderIdentityClaim, readVerifiedPackageSetReceipt } from "./package-set-receipt.mjs";
 import { isSourceLicense, readVerifiedSourceNotices } from "./source-notices.mjs";
 import { collectReleaseInventory } from "./reproducibility.mjs";
 import { ownedJavaScriptReleaseEvidence } from "./owned-javascript-release-evidence.mjs";
@@ -22,6 +26,37 @@ const equal = (actual, expected, message) => {
 const hash = value => typeof value === "string" && /^[0-9a-f]{64}$(?![\s\S])/.test(value);
 const handoffs = ["release-receipt.json", "release-receipt.sha256", "publication-signer-policy.json", "publication-signer-policy.sha256", "verify-release-archive.mjs"];
 
+// If the verifier has the same producer it can compare bytes directly. Otherwise
+// reconstruct with the locked producer, never by copying the claimed identity.
+const reconstruct = async ({ componentRoot, runtimeRoot, expected, signal, packing, isolated, transport }) => {
+	const local = { archiveRoot: "package", sourceDateEpoch: 1, ...await tarGzipPackingIdentity() };
+	if(!isolated || canonicalJson(packing) === canonicalJson(local))
+	{
+		const assembled = await assembleOwnedJavaScriptNpmPackages({ componentRoot, runtimeRoot, signal });
+		for(const [path, bytes] of assembled.files) expected.set(`packages/npm/component/package/${path}`, Buffer.from(bytes));
+		for(const [path, bytes] of assembled.runtime.files) expected.set(`packages/npm/runtime/package/${path}`, Buffer.from(bytes));
+		expected.set(`packages/npm/${assembled.componentName}`, assembled.componentArchive);
+		expected.set(`packages/npm/${assembled.runtimeName}`, assembled.runtimeArchive);
+		return assembled;
+	}
+	const { packIsolatedNpm } = await import("../build/canonical-build.mjs");
+	const verified = await readVerifiedOwnedJavaScriptWasmComponent(componentRoot);
+	const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-repack-"));
+	try
+	{
+		const outputRoot = join(scratch, "npm");
+		const runtime = await packIsolatedNpm({ ...transport, componentRoot, runtimeRoot, outputRoot, signal });
+		const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath: join(outputRoot, "package-set-receipt.json"), signal });
+		for(const [path, file] of await collectReleaseInventory(outputRoot, { prefix: "packages/npm" }))
+			expected.set(path, file.bytes);
+		return { verified, runtime, packages: receipt.packages };
+	}
+	finally
+	{
+		await rm(scratch, { recursive: true, force: true });
+	}
+};
+
 /**
  * Reconstruct generated packages and archives from compiler-authenticated data.
  * Package-set receipts alone establish consistency, not author authorization.
@@ -29,9 +64,10 @@ const handoffs = ["release-receipt.json", "release-receipt.sha256", "publication
  * @param options - Root containing the owned canonical build output.
  * @param options.root - Release directory, including component evidence and npm archives.
  * @param options.inventory - Optional already captured inventory, excluding signed handoffs.
+ * @param options.transport - Engine settings used to reconstruct an isolated npm archive.
  * @param options.signal - Optional cancellation signal.
  */
-export const readVerifiedOwnedJavaScriptRelease = async ({ root, inventory = null, signal }) => {
+export const readVerifiedOwnedJavaScriptRelease = async ({ root, inventory = null, signal, transport }) => {
 	const actual = inventory ?? await collectReleaseInventory(root);
 	const expected = new Map();
 	const json = path => {
@@ -42,9 +78,16 @@ export const readVerifiedOwnedJavaScriptRelease = async ({ root, inventory = nul
 		return document;
 	};
 	const componentRoot = join(root, "javascript-wasm/component");
-	const assembled = await assembleOwnedJavaScriptNpmPackages({ componentRoot
-		, runtimeRoot: join(root, "packages/npm/runtime/package/internal"), signal });
-	const { verified, runtime, files, packages } = assembled;
+	const manifest = json("javascript-wasm-release.json");
+	if(!["pinned-author-sdk", "native-nix", "docker-nix"].includes(manifest.backend) || !hash(manifest.engineIdentitySha256))
+		fail("Owned release must identify its compiler backend and engine");
+	const isolated = manifest.backend !== "pinned-author-sdk";
+	const { verified, runtime, packages } = await reconstruct({
+		componentRoot
+		, runtimeRoot: join(root, "packages/npm/runtime/package/internal")
+		, expected, signal, transport, isolated
+		, packing: json("packages/npm/runtime/package/runtime-identity.json").packing
+	});
 	const { model, receipt: compiler } = verified, source = compiler.sourceIdentity;
 	const sourceRecord = { treeSha256: source.sourceTreeSha256 };
 	const profiles = [{ id: profile, bindingIrSha256: model.bindingIrSha256, runtimeIdentity: runtime.runtimeIdentity }];
@@ -57,10 +100,6 @@ export const readVerifiedOwnedJavaScriptRelease = async ({ root, inventory = nul
 	const combined = await readVerifiedPackageSetReceipt({ receiptPath: join(root, "package-set-receipt.json"), signal });
 	equal(combined.receipt, { ...packageSet, packages: sortedPackages.map(pkg => ({ ...pkg
 		, artifacts: pkg.artifacts.map(item => ({ ...item, path: `packages/npm/${item.path}` })) })) }, "Owned root receipt differs from its npm package set");
-	const manifest = json("javascript-wasm-release.json");
-	if(!["pinned-author-sdk", "native-nix", "docker-nix"].includes(manifest.backend) || !hash(manifest.engineIdentitySha256))
-		fail("Owned release must identify its compiler backend and engine");
-	const isolated = manifest.backend !== "pinned-author-sdk";
 	equal(manifest, { schemaVersion: 1, profile, backend: manifest.backend
 		, engineIdentitySha256: manifest.engineIdentitySha256
 		, component: model.component, bindingIrSha256: model.bindingIrSha256
@@ -72,6 +111,21 @@ export const readVerifiedOwnedJavaScriptRelease = async ({ root, inventory = nul
 		, packageSet: "packages/npm/package-set-receipt.json"
 		, packages: sortedPackages
 	}, "Owned release manifest differs from its compiled source or packages");
+	// A build records its builder beside the root receipt. The record is a claim, not proof of
+	// isolation, so it is authorized only when it is bound to that receipt and agrees with the
+	// compiler backend above. Releases built before the record existed have none.
+	const builderBytes = actual.get(builderIdentityName)?.bytes;
+	if(builderBytes)
+	{
+		const identityPath = join(root, builderIdentityName);
+		const receiptBytes = actual.get("package-set-receipt.json").bytes;
+		const claim = await readBuilderIdentityClaim({ identityPath, receiptBytes, receipt: combined.receipt, signal });
+		if(claim.status !== "valid") fail(`Owned release builder identity is ${claim.status}: ${claim.diagnostics.join("; ")}`);
+		if(!(await readFile(identityPath)).equals(builderBytes)) fail("Owned release builder identity changed while verifying");
+		if(claim.identity.mode !== (isolated ? "isolated" : "host") || canonicalJson(claim.identity.routes) !== canonicalJson(["owned-npm"]))
+			fail("Owned release builder identity differs from its compiler backend");
+		expected.set(builderIdentityName, builderBytes);
+	}
 	if(isolated)
 	{
 		const request = json(manifest.engineRequest);
@@ -101,10 +155,6 @@ export const readVerifiedOwnedJavaScriptRelease = async ({ root, inventory = nul
 		isSourceLicense(notice.path, metadata) && notices.files.get(notice.payload).toString("utf8").trim()))
 		fail("Declare package.license and include nonempty source license terms before publishing owned npm packages");
 	for(const path of await nativeArtifactPaths(componentRoot)) expected.set(`javascript-wasm/component/${path}`, actual.get(`javascript-wasm/component/${path}`).bytes);
-	for(const [path, bytes] of files) expected.set(`packages/npm/component/package/${path}`, Buffer.from(bytes));
-	for(const [path, bytes] of runtime.files) expected.set(`packages/npm/runtime/package/${path}`, Buffer.from(bytes));
-	expected.set(`packages/npm/${assembled.componentName}`, assembled.componentArchive);
-	expected.set(`packages/npm/${assembled.runtimeName}`, assembled.runtimeArchive);
 	for(const path of ["javascript-wasm-release.json", "package-set-receipt.json"
 		, "package-set-receipt.json.sha256", "packages/npm/package-set-receipt.json"
 		, "packages/npm/package-set-receipt.json.sha256"])

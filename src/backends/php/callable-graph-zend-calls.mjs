@@ -4,6 +4,8 @@
  * @file
  */
 
+import { componentStructuredClosureRefuses } from "../../abi/component-structured-callables.mjs";
+
 /**
  * Emit scoped calls with root cleanup on errors, exceptions and Zend bailouts.
  *
@@ -11,15 +13,34 @@
  */
 export const zendGraphCalls = model => {
 	const functions = model.functions.map(fn => ({ ...fn, entry: `call${fn.index}` }));
+	if(model.nativeRecovery) for(const cb of model.callbacks.values())
+	{
+		if(cb.direction !== "host") continue;
+		functions.push({
+			entry: `validate${cb.index}`, validate: true
+			, native: `${model.layout.prefix}_callback_${cb.key}_validate_recovery`
+			, parameters: [{ node: cb.result }], result: { node: cb.result }
+		});
+	}
 	for(const cb of [...model.callbacks.values()].filter(item => item.direction !== "host")) functions.push({
 		entry: `invoke${cb.index}`, native: cb.call
 		, parameters: cb.parameters.map(node => ({ node }))
 		, result: { node: cb.result }, closure: cb
 	});
-	return functions.map(({ entry, native, parameters, result, closure }) => {
+	return functions.map(({ entry, native, parameters, result, closure, validate }) => {
 		const offset = closure ? 1 : 0, arity = parameters.length + offset, owned = Boolean(result.callback);
 		const prefix = model.layout.prefix;
-		const dispose = owned ? `${result.callback.dispose}(ctx->output); ctx->output = 0;`
+		const refusal = model.nativeRecovery && closure
+			&& componentStructuredClosureRefuses(model.descriptor, model.descriptor.callbacks[closure.index], true);
+		// User results are positional values or resources, never keyed arrays.
+		const rejected = model.nativeRecovery && (validate || parameters.some(site => site.callback?.direction === "host"))
+			? `if (call->status == 10) {
+    call->status = 0;
+    array_init(&call->wire);
+    add_assoc_bool(&call->wire, "rejected", 1);
+    return;
+  }` : "if (call->status == 10) call->status = 1;";
+		const dispose = validate ? "" : owned ? `${result.callback.dispose}(ctx->output); ctx->output = 0;`
 			: result.node.aggregate ? `${result.node.name}_clear(&ctx->output);` : "";
 		const recoveryFields = parameters.flatMap((site, index) => site.callback?.direction === "host"
 			? [`  ${site.callback.result.name} recovery${index};\n`] : []).join("");
@@ -38,7 +59,7 @@ export const zendGraphCalls = model => {
 		return `typedef struct {
   lgc_call call;
   ${parameters.map((site, index) => `${site.callback ? site.callback.borrowedType : site.node.name} input${index};`).join("\n  ")}
-${recoveryFields}  ${owned ? "uint64_t" : result.node.name} output;
+${recoveryFields}${validate ? "" : `  ${owned ? "uint64_t" : result.node.name} output;`}
 } lgc_context_${entry};
 static void lgc_cleanup_${entry}(lgc_context_${entry} *ctx) {
   ${dispose}
@@ -52,13 +73,24 @@ static void lgc_execute_${entry}(lgc_context_${entry} *ctx, zval *args) {
 ${inputs}
   call->status = ${prefix}_graph_initialize();
   if (!call->status) {
-    uint32_t status = ${native}(${[...closure ? ["owner->token"] : [], ...parameters.map((_, index) => `&ctx->input${index}`), "&ctx->output"].join(", ")});
+    uint32_t status = ${native}(${[...closure ? ["owner->token"] : [], ...parameters.map((_, index) => `&ctx->input${index}`), ...validate ? [] : ["&ctx->output"]].join(", ")});
     if (!call->status) call->status = status;
   }
-  if (call->status == 10) call->status = 1;
+  ${rejected}
   else if (call->status == 4 || call->status > 6) { ${prefix}_graph_retire(); call->status = 4; }
-  if (call->status || EG(exception) || call->bailout || call->walk.scope.error) return;
-  ${owned ? `if (!ctx->output) { ${prefix}_graph_retire(); call->status = 4; return; }
+  ${refusal ? `if (call->status == 1) {
+    uint32_t argument = 0;
+    const char *path = ${prefix}_callable_graph_error_location(&argument);
+    if (path) {
+      call->status = 0;
+      array_init(&call->wire);
+      add_assoc_long(&call->wire, "argument", argument);
+      add_assoc_string(&call->wire, "path", path);
+      return;
+    }
+  }
+  ` : ""}if (call->status || EG(exception) || call->bailout || call->walk.scope.error) return;
+  ${validate ? "ZVAL_NULL(&call->wire);" : owned ? `if (!ctx->output) { ${prefix}_graph_retire(); call->status = 4; return; }
   if (!lb_charge(&call->walk.scope, 1, sizeof(lgc_owned))) return;
   lgc_owned *returned = LB_ZEND_CALLOC(1, sizeof(*returned));
   if (!returned) { call->walk.scope.failure = 3; lb_fail(&call->walk.scope, "Lean closure resource allocation failed", 0); return; }

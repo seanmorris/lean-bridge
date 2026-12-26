@@ -7,6 +7,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { reviewedParameterSource } from "../binding-ir/public-parameters.mjs";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { hashBindingIr, parseBindingIr } from "../binding-ir/canonical.mjs";
 import { compilerExportSelection, validateExportConfiguration } from "./export-configuration.mjs";
@@ -16,6 +17,35 @@ import { reviewedSubtypeContracts } from "./reviewed-subtypes.mjs";
 import { callbackSemanticSignature } from "./callback-signature.mjs";
 import { assertReviewedInstantiation, instantiationKey } from "./reviewed-instantiation.mjs";
 import { callbackSubtypeDirection } from "../abi/refinements.mjs";
+
+export const claimSelectionKey = "lean-lang.org/claim-selection";
+
+/**
+ * A reviewed API selects named claims and pins their evidence. It cannot
+ * supply a theorem statement, substitute a proof, or opt out of rechecking.
+ *
+ * @param document - Reviewed declarations.
+ * @param contracts - Compiler decisions already selected by the review.
+ */
+export function reviewedClaimContracts(document, contracts)
+{
+	if(!document.declarations.some(item => Object.hasOwn(item.source.extensions, claimSelectionKey)))
+		return contracts && Object.keys(contracts).length ? contracts : undefined;
+	const entries = new Map(Object.entries(contracts ?? {}));
+	for(const item of document.declarations)
+	{
+		const claims = item.source.extensions[claimSelectionKey];
+		if(claims === undefined) continue;
+		const name = exportName(item);
+		if(!Array.isArray(claims) || claims.some(c => !c?.evidenceSha256))
+			unsupported("Reviewed theorem selections require evidenceSha256", { name });
+		entries.set(name, { ...entries.get(name), claims });
+	}
+	if(!entries.size) return undefined;
+	const configuration = { schemaVersion: 1, contracts: Object.fromEntries(entries) };
+	validateExportConfiguration(configuration);
+	return compilerExportSelection(configuration).contracts;
+}
 
 const same = (left, right) => canonicalJson(left) === canonicalJson(right);
 const fail = (code, message, details = {}) => { throw Object.assign(new Error(message), { code, details }); };
@@ -122,6 +152,7 @@ const checkReview = document => {
 		const allowed = [
 			refinementKey
 			, declaration ? specializationKey : record ? instantiationKey : null
+			, declaration ? claimSelectionKey : null
 			, declaration || record ? erasedProofsKey : null
 		];
 		reject(Object.keys(item.source.extensions).some(key => !allowed.includes(key)), `${item.id}.source.extensions`);
@@ -364,7 +395,7 @@ export const reviewedSourceSelection = (review, { nativeResources = false } = {}
 		unsupported("Reviewed standalone resources require a native identity adapter", { resources });
 	const callbacks = new Set(document.types.filter(type => type.kind === "callback").map(type => type.id));
 	const specializations = reviewedSpecializations(document);
-	const contracts = reviewedSubtypeContracts(document);
+	const contracts = reviewedClaimContracts(document, reviewedSubtypeContracts(document));
 	return { exports: document.declarations.map(exportName).sort()
 		, ...(resources.length ? { resources } : {})
 		, arities: document.declarations.filter(item => item.result.type.kind === "named" && callbacks.has(item.result.type.id))
@@ -445,7 +476,27 @@ const difference = (left, right, path = "bindingIr") => {
  * @param reviewed - Validated authored contract.
  * @param compiled - Independently validated compiler projection.
  */
-export const reviewedContractDifference = (reviewed, compiled) => difference(contract(reviewed), contract(compiled));
+export const reviewedContractDifference = (reviewed, compiled) => {
+	const field = difference(contract(reviewed), contract(compiled));
+	if(field) return field;
+	const declarations = new Map(compiled.declarations.map(item => [item.id, item]));
+	for(const item of reviewed.declarations)
+	{
+		const selected = item.source.extensions[claimSelectionKey] ?? [];
+		const evidence = declarations.get(item.id).source.extensions["lean-lang.org/checked-claims"] ?? [];
+		const path = item.id + ".source.extensions." + claimSelectionKey;
+		if(!Array.isArray(evidence) || selected.length !== evidence.length) return path;
+		for(const [index, pin] of selected.entries())
+		{
+			const { evidenceSha256, ...claim } = evidence[index] ?? {};
+			if(claim.export !== exportName(item) || claim.parameter !== (pin.parameter ?? null)
+				|| claim.theorem !== pin.theorem || claim.specification !== pin.specification
+				|| evidenceSha256 !== pin.evidenceSha256 || sha256(canonicalJson(claim)) !== evidenceSha256)
+				return path;
+		}
+	}
+	return null;
+};
 
 /**
  * Reconcile exact source identities and contracts; retain only author annotations.
@@ -481,6 +532,7 @@ export const reconcileReviewedSource = (review, compiled, sourceIdentity) => {
 	const types = new Map(document.types.map(item => [item.id, item]));
 	return { ...compiled, documentation: document.documentation
 		, declarations: compiled.declarations.map(item => ({ ...item
+			, source: reviewedParameterSource(item, declarations.get(item.id))
 			, documentation: declarations.get(item.id).documentation
 			, parameters: item.parameters.map((parameter, index) => ({ ...parameter, name: declarations.get(item.id).parameters[index].name })) }))
 		, types: compiled.types.map(item => ({ ...item, documentation: types.get(item.id).documentation

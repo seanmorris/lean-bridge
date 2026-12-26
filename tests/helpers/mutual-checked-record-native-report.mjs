@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { nativeLayoutRecords } from "./sdk-fixture-layout.mjs";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { join, posix, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -519,6 +520,7 @@ const checkPackages = async ({ read, model, receipt, floor, producerCommit }) =>
 			!Object.hasOwn(generatedSources.adapter, path)).sort()
 		, externalAdapterPaths, "adapter external file set");
 		const libraries = {
+			...nativeLayoutRecords(original(producerCommit, "src/release/native-c-family.mjs"), files, packaged),
 			[`lib/${adapter.library}`]: adapter.files[`lib/${adapter.library}`]
 			, [`lib/${nativeComponent.library}`]: nativeComponent.nativeLibrary
 			, ...Object.fromEntries(Object.entries(runtime.files)

@@ -1,0 +1,294 @@
+[
+  {
+    "label": "dotnet/ordinary/intervals",
+    "issues": [],
+    "archive": {
+      "bytes": 51375783,
+      "path": "archives/intervals.1.0.0.nupkg",
+      "sha256": "ec300a9159b4751ca94442eb6624d43cf918a8c0731946f394c35ee3d52ec608"
+    },
+    "receiptSha256": "f6e5dcef1ef064c5da135a090a4b92b87179572519fdd75818e69e54f4993c98",
+    "clientSha256": "d7176d4248321966870acc7488f7dd2bc7a4edd97c23d30e40bba69c36e2b198",
+    "parameter": "value",
+    "observed": [
+      {
+        "position": "width.constructor",
+        "file": "Program.cs",
+        "line": 40,
+        "column": 5,
+        "code": "CS1729",
+        "sourceSha256": "d8e55f91b2160b2dd60c84e137c10c66aa7135646c55c7a2fca0ebd6a0b81bea"
+      },
+      {
+        "position": "width.type",
+        "file": "Program.cs",
+        "line": 42,
+        "column": 19,
+        "code": "CS1503",
+        "sourceSha256": "fef606032e37fbcb82276c5d7d1b7ac726239b194e4df4c2be0e5ab60b4a515c"
+      },
+      {
+        "position": "width.name",
+        "file": "Program.cs",
+        "line": 43,
+        "column": 19,
+        "code": "CS1739",
+        "sourceSha256": "c6d6e22335deaefe4b8e07a39c3a8a665dc582f3861835cd6d4d7d14d5e04dbe"
+      },
+      {
+        "position": "widths.element",
+        "file": "Program.cs",
+        "line": 44,
+        "column": 20,
+        "code": "CS1503",
+        "sourceSha256": "9393c554396e8d440ebb74a9b5f04836cc3d5f52f2cc3e7024e983147f4ed13e"
+      },
+      {
+        "position": "width.null",
+        "file": "Program.cs",
+        "line": 41,
+        "column": 19,
+        "code": "CS8625",
+        "sourceSha256": "3fcf9ec067db0b0b69aa05c960ea3ced05ef199af77cc70ac685bf04d9c3b357"
+      }
+    ]
+  },
+  {
+    "label": "dotnet/ordinary/borrow",
+    "issues": [],
+    "archive": {
+      "bytes": 54123189,
+      "path": "archives/borrow.1.0.0.nupkg",
+      "sha256": "c6d1a2a378a82c25109ad5ed1c0fef5fcbced6e69d25cbfba619018396aef780"
+    },
+    "receiptSha256": "e4fd2d6399b51763a92605f24b757555e8301fe5e6ffed26b8d502c247307a1e",
+    "clientSha256": "8b5a853b6ec17e89e4a5a6cfa8de62e4417d24d6855ecaf82a43772893145843",
+    "parameter": "ticket",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "Program.cs",
+        "line": 90,
+        "column": 34,
+        "code": "CS1503",
+        "sourceSha256": "b3b6f22211ace38476ce97f52ee2518974d11d62a9f9509b66b2a3df4a2bdce1"
+      },
+      {
+        "position": "retainTicket.name",
+        "file": "Program.cs",
+        "line": 91,
+        "column": 26,
+        "code": "CS1739",
+        "sourceSha256": "46e8ede867e4ec143f1a513016379575aabebc1a971ca2687a09f7fff218f1ce"
+      },
+      {
+        "position": "retainTicket.resource",
+        "file": "Program.cs",
+        "line": 93,
+        "column": 26,
+        "code": "CS1503",
+        "sourceSha256": "27b2cc98eef60e704196f5c1546bed469bcca849119064e6a01a917631f215f9"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "Program.cs",
+        "line": 92,
+        "column": 26,
+        "code": "CS8625",
+        "sourceSha256": "4543875a7d2a5706e5a5f9abdf5c40df374e816a53aed5b614858d8705324f09"
+      }
+    ]
+  },
+  {
+    "label": "dotnet/ordinary/transfer",
+    "issues": [],
+    "archive": {
+      "bytes": 54159918,
+      "path": "archives/transfer.1.0.0.nupkg",
+      "sha256": "a6ba2d92c10bc8882446f630d52c7471b34cb6f024bf5775400d44e9ffb26f26"
+    },
+    "receiptSha256": "ed97dc60e6927f51490e840fa63ef23b5b89622fc9f822444c63e0328cc42e30",
+    "clientSha256": "38a523e7b7802359f9e8f6cfb961a835a170fd6a81221ca811a9ae4345714d1f",
+    "parameter": "ticket",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "Program.cs",
+        "line": 89,
+        "column": 34,
+        "code": "CS1503",
+        "sourceSha256": "b3b6f22211ace38476ce97f52ee2518974d11d62a9f9509b66b2a3df4a2bdce1"
+      },
+      {
+        "position": "retainTicket.name",
+        "file": "Program.cs",
+        "line": 90,
+        "column": 26,
+        "code": "CS1739",
+        "sourceSha256": "0d7a24010901e9a5245fbdba64f9c8e66d71f81c202c43c9f40e6e26e5f8930e"
+      },
+      {
+        "position": "retainTicket.resource",
+        "file": "Program.cs",
+        "line": 92,
+        "column": 26,
+        "code": "CS1503",
+        "sourceSha256": "27b2cc98eef60e704196f5c1546bed469bcca849119064e6a01a917631f215f9"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "Program.cs",
+        "line": 91,
+        "column": 26,
+        "code": "CS8625",
+        "sourceSha256": "4543875a7d2a5706e5a5f9abdf5c40df374e816a53aed5b614858d8705324f09"
+      }
+    ]
+  },
+  {
+    "label": "dotnet/reviewed/intervals",
+    "issues": [],
+    "archive": {
+      "bytes": 51379055,
+      "path": "archives/intervals.1.0.0.nupkg",
+      "sha256": "6d7b8518aba334aaea589850beede131998856ef665fe3e670ab3406d494a18a"
+    },
+    "receiptSha256": "7ffb56a6e4845e0c67d0c6ee67a082d605e7f808b4c3736bd1b7a8fc210b23e4",
+    "clientSha256": "c27ae6fff5ed478ada9412b43b240241eff44dd6e5cc58b21c403b019e5249ce",
+    "parameter": "interval",
+    "observed": [
+      {
+        "position": "width.constructor",
+        "file": "Program.cs",
+        "line": 40,
+        "column": 5,
+        "code": "CS1729",
+        "sourceSha256": "d8e55f91b2160b2dd60c84e137c10c66aa7135646c55c7a2fca0ebd6a0b81bea"
+      },
+      {
+        "position": "width.type",
+        "file": "Program.cs",
+        "line": 42,
+        "column": 19,
+        "code": "CS1503",
+        "sourceSha256": "fef606032e37fbcb82276c5d7d1b7ac726239b194e4df4c2be0e5ab60b4a515c"
+      },
+      {
+        "position": "width.name",
+        "file": "Program.cs",
+        "line": 43,
+        "column": 19,
+        "code": "CS1739",
+        "sourceSha256": "df0c388499b37144a7fcf77a2162318af9a054eeb9be0eff2ec2c3838aff3019"
+      },
+      {
+        "position": "widths.element",
+        "file": "Program.cs",
+        "line": 44,
+        "column": 20,
+        "code": "CS1503",
+        "sourceSha256": "9393c554396e8d440ebb74a9b5f04836cc3d5f52f2cc3e7024e983147f4ed13e"
+      },
+      {
+        "position": "width.null",
+        "file": "Program.cs",
+        "line": 41,
+        "column": 19,
+        "code": "CS8625",
+        "sourceSha256": "3fcf9ec067db0b0b69aa05c960ea3ced05ef199af77cc70ac685bf04d9c3b357"
+      }
+    ]
+  },
+  {
+    "label": "dotnet/reviewed/borrow",
+    "issues": [],
+    "archive": {
+      "bytes": 54130389,
+      "path": "archives/borrow.1.0.0.nupkg",
+      "sha256": "d6970c2d1dd7179bdd09b068de24a7656111975122f87f71b3c3babdeb89db20"
+    },
+    "receiptSha256": "c50cd57c2d7978a8a8cc79bcb421c1c1521bae5de424259cc41cf8285b5dc1a4",
+    "clientSha256": "47d2f4b99e16a88634e2e8184292bcb39ecc0617a7a0264b0458994c3e51ac82",
+    "parameter": "owner0",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "Program.cs",
+        "line": 90,
+        "column": 34,
+        "code": "CS1503",
+        "sourceSha256": "d8802c2ab42e18f200dbdd6e86bc5ab5844fa996266ccfa8edfedd648352251e"
+      },
+      {
+        "position": "retainTicket.name",
+        "file": "Program.cs",
+        "line": 91,
+        "column": 26,
+        "code": "CS1739",
+        "sourceSha256": "4b50659da28b17b9bfc87a96ad3bfcc62fc7e36bb48aa6e1cf7a528cda5d5306"
+      },
+      {
+        "position": "retainTicket.resource",
+        "file": "Program.cs",
+        "line": 93,
+        "column": 26,
+        "code": "CS1503",
+        "sourceSha256": "27b2cc98eef60e704196f5c1546bed469bcca849119064e6a01a917631f215f9"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "Program.cs",
+        "line": 92,
+        "column": 26,
+        "code": "CS8625",
+        "sourceSha256": "4543875a7d2a5706e5a5f9abdf5c40df374e816a53aed5b614858d8705324f09"
+      }
+    ]
+  },
+  {
+    "label": "dotnet/reviewed/transfer",
+    "issues": [],
+    "archive": {
+      "bytes": 54167990,
+      "path": "archives/transfer.1.0.0.nupkg",
+      "sha256": "e498a62949aca3c3f8e19fdf8a50199ab6c18133bb7522ee308fcaa6e225da8c"
+    },
+    "receiptSha256": "85322788de38a8ee656683c7153e5b2ab38b61e0745e79dbec908fb62cfa6f88",
+    "clientSha256": "cd3fa1eb55adaed0b529257238ad495d70a42a5c5668fdd9495d26677d3813fe",
+    "parameter": "arg0",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "Program.cs",
+        "line": 89,
+        "column": 32,
+        "code": "CS1503",
+        "sourceSha256": "550b7eaed69ce241186a95a8c51fad99dfd9c8e368d9b198a3f51297d4615009"
+      },
+      {
+        "position": "retainTicket.name",
+        "file": "Program.cs",
+        "line": 90,
+        "column": 26,
+        "code": "CS1739",
+        "sourceSha256": "4b50659da28b17b9bfc87a96ad3bfcc62fc7e36bb48aa6e1cf7a528cda5d5306"
+      },
+      {
+        "position": "retainTicket.resource",
+        "file": "Program.cs",
+        "line": 92,
+        "column": 26,
+        "code": "CS1503",
+        "sourceSha256": "27b2cc98eef60e704196f5c1546bed469bcca849119064e6a01a917631f215f9"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "Program.cs",
+        "line": 91,
+        "column": 26,
+        "code": "CS8625",
+        "sourceSha256": "4543875a7d2a5706e5a5f9abdf5c40df374e816a53aed5b614858d8705324f09"
+      }
+    ]
+  }
+]

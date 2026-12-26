@@ -18,11 +18,10 @@ import {
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { buildCanonicalProject, processBuildRunner } from "../build/canonical-build.mjs";
+import { buildCanonicalProject, packIsolatedNpm, processBuildRunner } from "../build/canonical-build.mjs";
 import { prepareLakeDependencySnapshot, verifyLakeSnapshotProject } from "../build/lake-dependency-snapshot.mjs";
 import { canonicalJson } from "../capsule/node.mjs";
 import { publicRepositoryIdentity } from "./source-identity.mjs";
-import { buildComponentNpmPackages } from "./component-npm-package.mjs";
 import { verifyComponentPackageReceipt } from "./component-package-receipt.mjs";
 import { writeComponentPublication } from "./component-publication.mjs";
 import { readVerifiedOwnedJavaScriptRelease } from "./owned-javascript-publication.mjs";
@@ -203,6 +202,33 @@ const initialReport = createdAt => ({
 	, failure: null
 });
 
+const hostPublicationHint = "Unset LEAN_BRIDGE_BUILD_BACKEND, or set it to auto, docker, or nix, and run the dry run again. Host builds stay available for local work.";
+
+/**
+ * Publication accepts only packages built in Docker or Nix. The build decides its mode before it
+ * compiles anything; a recorded identity, when the build writes one, must agree. A host build, or
+ * one that reports no mode, stops before anything is compared or authorized.
+ *
+ * @param result - One clean build's result, with its builder record.
+ * @param name - The build's name in the report, A or B.
+ */
+export const assertPublishableBuild = (result, name) => {
+	const builder = result?.builder;
+	if(builder?.mode !== "isolated" || (builder.identity && builder.identity.mode !== "isolated"))
+		fail("host-build-not-publishable", `Clean build ${name} was not built in Docker or Nix, so it cannot be published`, { hint: hostPublicationHint });
+};
+
+/**
+ * An explicit host backend is refused before any checkout, build, or output exists, so a dry run
+ * never spends a host build it would refuse to publish.
+ *
+ * @param environment - The environment the clean builds would read.
+ */
+export const refuseHostPublication = environment => {
+	if(environment?.LEAN_BRIDGE_BUILD_BACKEND === "host")
+		fail("host-build-not-publishable", "LEAN_BRIDGE_BUILD_BACKEND=host builds for local work only, so it cannot be published", { hint: hostPublicationHint });
+};
+
 /**
  * Runs component reproducibility gate and returns a structured result suitable for the deterministic release and independent-verification pipeline.
  *
@@ -231,7 +257,7 @@ export const runComponentReproducibilityGate = async ({
 	, environment = process.env
 	, runner = processBuildRunner
 	, build = buildCanonicalProject
-	, packageComponent = buildComponentNpmPackages
+	, packageComponent = packIsolatedNpm
 	, verifyReceipt = verifyComponentPackageReceipt
 	, sourcePreparer = prepareCleanComponentSources
 	, writePublication = writeComponentPublication
@@ -250,6 +276,7 @@ export const runComponentReproducibilityGate = async ({
 			hint: "Remove --cache-directory and run the dry run again."
 		});
 	}
+	refuseHostPublication(environment);
 	const output = await outputAbsent({
 		projectRoot: project
 		, outputRoot: outputRoot ?? join(project, "build", "lean-bridge-dry-run")
@@ -268,6 +295,7 @@ export const runComponentReproducibilityGate = async ({
 		signal?.throwIfAborted();
 		onProgress?.({ phase: "source", state: "completed", message: "Project revision is clean and locked" });
 		const runtimeRoot = await resolveComponentRuntimeRoot({ engineRoot: engine, environment });
+		const transport = { engineRoot: engine, environment, runner, cache };
 		const built = [];
 		for(const [index, name] of ["A", "B"].entries())
 		{
@@ -285,17 +313,21 @@ export const runComponentReproducibilityGate = async ({
 				, signal
 				, ...(prepared.lakeSnapshot ? { lakeSnapshot: prepared.lakeSnapshot } : {})
 			});
+			assertPublishableBuild(result, name);
 			const owned = result.profile === javascriptWasmOwnedProfile;
 			let packages, receipt, inventory;
 			if(owned)
 			{
-				const release = await readVerifiedOwnedJavaScriptRelease({ root: buildRoot, signal });
+				const release = await readVerifiedOwnedJavaScriptRelease({ root: buildRoot, signal, transport });
 				packageRoot = join(buildRoot, "packages/npm");
 				packages = { report: release.receipt }; receipt = release.checked; inventory = release.inventory;
 			}
 			else
 			{
-				packages = await packageComponent({ bundleRoot: join(buildRoot, "bundle"), runtimeRoot, outputRoot: packageRoot });
+				packages = await packageComponent({
+					bundleRoot: join(buildRoot, "bundle"), runtimeRoot, outputRoot: packageRoot
+					, engineRoot: engine, environment, runner, cache, signal
+				});
 				receipt = await verifyReceipt({ receiptPath: join(packageRoot, "component-package-receipt.json") });
 				inventory = await combinedInventory({ buildRoot, packageRoot });
 			}
@@ -314,6 +346,8 @@ export const runComponentReproducibilityGate = async ({
 			name: item.name
 			, backend: item.result.backend
 			, engineIdentitySha256: item.result.engineIdentitySha256
+			// How the build ran: decided before it compiled, and bound into the authorization.
+			, builder: { mode: item.result.builder.mode, transport: item.result.builder.run?.transport ?? null }
 			, componentIdentitySha256: item.packages.report.componentIdentitySha256
 			, receiptSha256: item.receipt.receiptSha256
 			, artifacts: item.inventory.size
@@ -337,7 +371,7 @@ export const runComponentReproducibilityGate = async ({
 			, cp(left.packageRoot, join(staging, "release", "packages", "npm"), { recursive: true, dereference: true })
 		]);
 		const receiptName = left.owned ? "package-set-receipt.json" : "component-package-receipt.json";
-		const copiedReceipt = left.owned ? (await readVerifiedOwnedJavaScriptRelease({ root: join(staging, "release"), signal })).checked
+		const copiedReceipt = left.owned ? (await readVerifiedOwnedJavaScriptRelease({ root: join(staging, "release"), signal, transport })).checked
 			: await verifyReceipt({ receiptPath: join(staging, "release", "packages", "npm", receiptName) });
 		await mkdir(join(staging, "evidence"), { recursive: true });
 		const reportSource = canonicalJson(report);

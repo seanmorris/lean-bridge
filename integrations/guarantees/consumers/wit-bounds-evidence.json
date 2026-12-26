@@ -1,0 +1,212 @@
+[
+  {
+    "route": "ordinary",
+    "slot": "index",
+    "archive": {
+      "bytes": 59221809,
+      "path": "archives/bounds-1.0.0-wit-wasi.tar.gz",
+      "sha256": "1faa186603ac9fc69deecb7a16392b0744be2e294c90adcc8691a79638565ece"
+    },
+    "componentSha256": "c201d09b7d952659db4eeaf167452182eb5c024cba0830bd797a5e865f2617f4",
+    "witSha256": "79f5ac06d7ed67ad8f54e088f2e1871bc004516587baa37c1e5aba17a32971e2",
+    "consumerSha256": "f3010d074e1bda92292a401b946253207813fae47229bd5d5af973cf17a04933",
+    "checks": 97,
+    "deployment": {
+      "installed": {
+        "providers": {
+          "libbounds_wasmtime.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libbounds_wasmtime.so",
+            "sha256": "962010b18a10e81273a7415668ae1fb31261405f71fcd76519fbf39f2fbabe7d"
+          },
+          "libwasmtime.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libbounds.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libbounds.so",
+            "sha256": "023068429eae494df3dd7276147fb571f448b3ed6ff5b9cfde2127f04221bedf"
+          },
+          "libcomponent_06064dcfab977feefd1e.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libcomponent_06064dcfab977feefd1e.so",
+            "sha256": "4b4fcfcfebfe70465b3916342193e741382e1cce1fa58cba3d9b6305a774168e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "fd6a353bfeb2d522066a2111025173174fdba5c48430e3ebb3f93495bebc9097",
+        "stdout": "fb729e1914406d887b7f10515618fd163883fed7e172cad892876485c30fd1e6"
+      },
+      "moved": {
+        "providers": {
+          "libbounds_wasmtime.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libbounds_wasmtime.so",
+            "sha256": "962010b18a10e81273a7415668ae1fb31261405f71fcd76519fbf39f2fbabe7d"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libbounds.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libbounds.so",
+            "sha256": "023068429eae494df3dd7276147fb571f448b3ed6ff5b9cfde2127f04221bedf"
+          },
+          "libcomponent_06064dcfab977feefd1e.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libcomponent_06064dcfab977feefd1e.so",
+            "sha256": "4b4fcfcfebfe70465b3916342193e741382e1cce1fa58cba3d9b6305a774168e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "fd6a353bfeb2d522066a2111025173174fdba5c48430e3ebb3f93495bebc9097",
+        "stdout": "fb729e1914406d887b7f10515618fd163883fed7e172cad892876485c30fd1e6"
+      },
+      "reoccupied": {
+        "providers": {
+          "libbounds_wasmtime.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libbounds_wasmtime.so",
+            "sha256": "962010b18a10e81273a7415668ae1fb31261405f71fcd76519fbf39f2fbabe7d"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libbounds.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libbounds.so",
+            "sha256": "023068429eae494df3dd7276147fb571f448b3ed6ff5b9cfde2127f04221bedf"
+          },
+          "libcomponent_06064dcfab977feefd1e.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libcomponent_06064dcfab977feefd1e.so",
+            "sha256": "4b4fcfcfebfe70465b3916342193e741382e1cce1fa58cba3d9b6305a774168e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "fd6a353bfeb2d522066a2111025173174fdba5c48430e3ebb3f93495bebc9097",
+        "stdout": "fb729e1914406d887b7f10515618fd163883fed7e172cad892876485c30fd1e6"
+      }
+    }
+  },
+  {
+    "route": "reviewed",
+    "slot": "seat-index",
+    "archive": {
+      "bytes": 59224217,
+      "path": "archives/bounds-1.0.0-wit-wasi.tar.gz",
+      "sha256": "d550b5c51bef9aadf318d4f8c8321fa2225af14c2f2295c64596200fb58e48fe"
+    },
+    "componentSha256": "71c99fd04bf51a26fb21690bd39f002f1d01d3b54d8fb5dd80285a130551f7fd",
+    "witSha256": "21a64882cf1e3269c22c7e51366e3c42fd33258fb914cf3009aaab532e7b1e50",
+    "consumerSha256": "f3010d074e1bda92292a401b946253207813fae47229bd5d5af973cf17a04933",
+    "checks": 97,
+    "deployment": {
+      "installed": {
+        "providers": {
+          "libbounds_wasmtime.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libbounds_wasmtime.so",
+            "sha256": "9a9ea217cf17c190ea09a675bdafd12c62504671ba7764f65d150043bdfc1980"
+          },
+          "libwasmtime.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libbounds.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libbounds.so",
+            "sha256": "f7869eff1e7ff7b1c23a147d07942937f1aeae03c2f94ee64c7a73f5c8802299"
+          },
+          "libcomponent_06064dcfab977feefd1e.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libcomponent_06064dcfab977feefd1e.so",
+            "sha256": "4b4fcfcfebfe70465b3916342193e741382e1cce1fa58cba3d9b6305a774168e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "wit-wasi/bounds-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "fd6a353bfeb2d522066a2111025173174fdba5c48430e3ebb3f93495bebc9097",
+        "stdout": "fb729e1914406d887b7f10515618fd163883fed7e172cad892876485c30fd1e6"
+      },
+      "moved": {
+        "providers": {
+          "libbounds_wasmtime.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libbounds_wasmtime.so",
+            "sha256": "9a9ea217cf17c190ea09a675bdafd12c62504671ba7764f65d150043bdfc1980"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libbounds.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libbounds.so",
+            "sha256": "f7869eff1e7ff7b1c23a147d07942937f1aeae03c2f94ee64c7a73f5c8802299"
+          },
+          "libcomponent_06064dcfab977feefd1e.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libcomponent_06064dcfab977feefd1e.so",
+            "sha256": "4b4fcfcfebfe70465b3916342193e741382e1cce1fa58cba3d9b6305a774168e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "fd6a353bfeb2d522066a2111025173174fdba5c48430e3ebb3f93495bebc9097",
+        "stdout": "fb729e1914406d887b7f10515618fd163883fed7e172cad892876485c30fd1e6"
+      },
+      "reoccupied": {
+        "providers": {
+          "libbounds_wasmtime.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libbounds_wasmtime.so",
+            "sha256": "9a9ea217cf17c190ea09a675bdafd12c62504671ba7764f65d150043bdfc1980"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libbounds.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libbounds.so",
+            "sha256": "f7869eff1e7ff7b1c23a147d07942937f1aeae03c2f94ee64c7a73f5c8802299"
+          },
+          "libcomponent_06064dcfab977feefd1e.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libcomponent_06064dcfab977feefd1e.so",
+            "sha256": "4b4fcfcfebfe70465b3916342193e741382e1cce1fa58cba3d9b6305a774168e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/bounds-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "fd6a353bfeb2d522066a2111025173174fdba5c48430e3ebb3f93495bebc9097",
+        "stdout": "fb729e1914406d887b7f10515618fd163883fed7e172cad892876485c30fd1e6"
+      }
+    }
+  }
+]

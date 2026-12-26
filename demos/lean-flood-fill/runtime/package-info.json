@@ -1,17 +1,45 @@
 {
-  "name": "@lean-gallery/flood-fill",
+  "name": "@lean-bridge/flood-fill",
   "digests": {
     "lean-flood-fill/FloodFillCore.lean": "5b63837a62fd62b9e80e37f4be508d1b35a2817ce6695d0165d7fe30b8749d42",
     "lean-flood-fill/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
     "lean-flood-fill/Reachability.lean": "abb7e41d2180539a4bdfd13ba16aaa58d0253cb4146d03e6e37adbba20cad459",
     "lean-flood-fill/lakefile.toml": "c22e67510b41ff4bd39ee2c6204c8c79388279c55e0e53a69c5f18edd2fe05af",
-    "lean-flood-fill/lean-bridge.exports.json": "1eb71ed3b02505c5f7d8c0210d44da21d0f35f43c01c1fbffaa104200ed962d3",
+    "lean-flood-fill/lean-bridge.exports.json": "44f031631734a239e658d59baaa426c09244d045e16dbefb9de607ebdd2a6bec",
     "lean-flood-fill/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-flood-fill/runtime/lean-flood-fill.mjs": "2b20a85962f6bedde1abbe9c281a68467cec37ee3af140d2ef48fb1ebe4cfd3c",
-    "lean-flood-fill/runtime/lean-flood-fill.wasm": "fb137706f4d20e3a030e17b0111fb71ef5ff535e8533ce3488517d8d9c959188",
-    "shared/gallery-C1T0Xxxh.mjs": "1eda85ebf585f960c503eb9e8e838bc29042f96e9e3e16fe0e0ed2b4b3c95ae1",
-    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485"
+    "lean-flood-fill/runtime/lean-flood-fill.mjs": "30b5535ad447592bf0f2b2b1ce8f737fa8162806ca91460e785f708a86d5eea2",
+    "lean-flood-fill/runtime/lean-flood-fill.wasm": "042ba7d79c4c7bc14ec19da8857cf710af4d506c655854c083974818229eba1a",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
+    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
   },
-  "receipt": "d944ee54466aaa3b69593323c8a701dae4ef77dd9775b04c6210af61ea289c05",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Reachability.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:Reachability.Problem\";\n}\n\n/** Return the vertex count, reachable vertices, then the final capabilities.  */\nexport function closure(arg0: Problem): Uint8Array;\n\n/** Snapshot a graph with reusable capabilities. The limit denotes no requirement or grant.  */\nexport function prepare(arg0: number, arg1: number, arg2: Uint8Array, arg3: Uint8Array, arg4: Uint8Array, arg5: Uint8Array, arg6: Uint8Array, arg7: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Find the reachable vertices of a directed graph.  */\nexport function reach(arg0: number, arg1: Uint8Array, arg2: Uint8Array, arg3: Uint8Array, arg4: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Uint8Array }>);\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  closure: typeof closure;\n  prepare: typeof prepare;\n  reach: typeof reach;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "c4abe0df6d7ad21ed65d80c6e49a65d1aa28f2811b6dbd2276f9eb200e9cdb3d",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "af952c3351cb6ce224cc3d5ae8040083a38a3c1cbcd2077df0f926b9b04d2596"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "97832e94f5a5692b1dcf94c4970c3a2754d55d0ed3ba36f923c90a527e2b0786"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "a0ec11ae9b905da7c9d033aad11c15c7de30d496105cd5c1cf1ea34f5c29d715"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Reachability.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:Reachability.Problem\";\n}\n\n/**\n * Return the vertex count, reachable vertices, then the final capabilities.\n *\n * Lean: Reachability.closure (Reachability.lean:49). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param p {@link Problem}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function closure(p: Problem): Uint8Array;\n\n/**\n * Snapshot a graph with reusable capabilities. The limit denotes no requirement or grant.\n *\n * Lean: Reachability.prepare (Reachability.lean:34). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param start uint32.\n * @param limit uint32.\n * @param rows bytes.\n * @param edges bytes.\n * @param permitted bytes.\n * @param gates bytes.\n * @param pickups bytes.\n * @param keys bytes.\n * @returns option of {@link Problem}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function prepare(start: number, limit: number, rows: Uint8Array, edges: Uint8Array, permitted: Uint8Array, gates: Uint8Array, pickups: Uint8Array, keys: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/**\n * Find the reachable vertices of a directed graph.\n *\n * Lean: Reachability.reach (Reachability.lean:25). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param start uint32.\n * @param rows bytes.\n * @param edges bytes.\n * @param permitted bytes.\n * @param enabled bytes.\n * @returns option of bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function reach(start: number, rows: Uint8Array, edges: Uint8Array, permitted: Uint8Array, enabled: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Uint8Array }>);\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  closure: typeof closure;\n  prepare: typeof prepare;\n  reach: typeof reach;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

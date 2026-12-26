@@ -6,7 +6,7 @@ import {javascriptWasmOwnedPins as pins,javascriptWasmTargetHeaders,validJavaScr
 import {readReceiptBytes} from "./package-set-receipt.mjs";
 
 export const taskProfile="javascript-wasm-threaded-task-v1";
-export const threadedTaskPatch="3a660e7700f40784e59fcbca0d20993313bf18303c1f250108533b34ed2e52df";
+export const threadedTaskPatch="da7af7ce7f1e9a0f5e9d0f322583036b9249bfea996696d2063d175a8e933fd4";
 export const taskStamp=pins.leanCommit+" "+threadedTaskPatch+" threaded-task";
 export const taskInputsName="javascript-wasm-task-inputs.json";
 export const taskInputPaths=["task.mjs","task.wasm","LICENSE.lean",...javascriptWasmTargetHeaders].sort();

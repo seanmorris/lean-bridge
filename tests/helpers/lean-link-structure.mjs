@@ -230,6 +230,7 @@ export const inspectLeanLinkProfile = async ({
 
 	for(const runtimeSymbol of [
 		"lean_notify_assert"
+		, "pow"
 		, "lean_inc_heartbeat"
 		, "lean_internal_panic_out_of_memory"
 		, "lean_dec_ref_cold"

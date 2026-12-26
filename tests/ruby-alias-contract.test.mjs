@@ -77,6 +77,22 @@ test("Ruby aliases keep target values and original names at every API site", () 
 	assert.notEqual(list.name, array.name); assert.equal(list.size, array.size);
 });
 
+test("Ruby alias checks bind documentation to the admitted names and method", () => {
+	const ir = rubyAliasReviewedIr(), entry = "lib/lean_bridge/aliases.rb";
+	const echo = ir.declarations.find(item => item.name === "echo_unit");
+	echo.source.extensions["lean-lang.org/parameter-names"] = ["value"];
+	const files = generateCopiedRubyPackage(ir);
+	assert.equal(checkRubyAliasFiles(files, ir).aliases.length, 27);
+	const changes = [["# value: AUnit", "# arg0: AUnit"]
+		, ["def echo_unit(value)", "def echo_unit(arg0)"]
+		, ["def echo_unit(value)", "def unrelated()\n    def echo_unit(value)"]];
+	for(const [before, after] of changes)
+	{
+		const changed = { ...files, [entry]: files[entry].replace(before, after) };
+		assert.throws(() => checkRubyAliasFiles(changed, ir), /echo_unit/);
+	}
+});
+
 test("Ruby alias documentation names do not hide or falsely report public FFI declarations", () => {
 	for(const name of ["Pointer", "Fiddle", "Closure", "dlopen"])
 	{

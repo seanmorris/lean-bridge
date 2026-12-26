@@ -1,0 +1,200 @@
+[
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "589c907701d7763b4a01be06625e1bc508e0a3d4413d5480b53c1a1392dc42ff",
+    "archive": {
+      "bytes": 50092032,
+      "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+      "sha256": "be9eda482f3018ee85aca11ea9871ed10584dd355c51d1d76c73fd75c7ac9152"
+    },
+    "bindingIrSha256": "e6238134bc40eddc5784a7e2c75f64e87bd26f0e8d20033d356620a0d42ec12f",
+    "sourceSha256": "5e4e62a3c8ac8c8f4223265a9ef2899c45deb5ea07b5bfa41d83e9c9ff87bd3b",
+    "rbsSha256": "c40203a109f0a44b4a56ec54c56cb3be42ff56ab0895dbe9370121fa98818569",
+    "name": "intervals",
+    "route": "ordinary",
+    "args": {
+      "width": [
+        "value"
+      ],
+      "widths": [
+        "rows"
+      ]
+    },
+    "theorems": [
+      "Intervals.ordered",
+      "Intervals.accepts",
+      "Intervals.keeps",
+      "Intervals.distance"
+    ],
+    "output": [
+      "[[7]]\n[[17]]",
+      "[\"interval.reversed\", [1, 0, \"hi\"]]"
+    ],
+    "guideSha256": [
+      "c5a24142ea5361d73ebe03e1b287ade96a50d17246f6bcf435f8e3bfbd080fb6",
+      "6260d8af0a4b58245c6abba46d7f189acd06be9f62aa2854cc6ee68ea2362e07"
+    ],
+    "clientSha256": "e9a7a4913d1df4e5434869de0dc881b3b8118a71d85b5781eba01526e8522546",
+    "inspectSha256": "69f7e0cf6a08db3fadfeedaf93c6bfb9524efce46106d505b823c8998403f81b"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "cc3ae628900aa6711ddfd3ed9314a8f958bf54cc1202f5d8c2e30671c417e497",
+    "archive": {
+      "bytes": 50072064,
+      "path": "archives/capacity-1.0.0-x86_64-linux.gem",
+      "sha256": "b212fb1e2b981d39e55cc2b9778de1db7a3151ee96589746b48bc7a4c0a858c4"
+    },
+    "bindingIrSha256": "57c43c3458f96a9915cc9ae0fb461bf2727d5aec865125f1575f3d521db4a2f6",
+    "sourceSha256": "520d6d8cc5178f530ca9bca53a9efd196ca11b7a85b1d594a8155bd3e166baf4",
+    "rbsSha256": "7b5e14d3e6190b558358318b5923edbdd35924b36640436559b3f3fba60a7591",
+    "name": "capacity",
+    "route": "ordinary",
+    "args": {
+      "reserve": [
+        "group_size",
+        "seats_left"
+      ]
+    },
+    "theorems": [
+      "Capacity.fits"
+    ],
+    "output": [
+      "8"
+    ],
+    "guideSha256": [
+      "5c0f649134b8aa6df394c5aa607abd6280ed83ecb12ecf2f828ca7d7a688592e"
+    ]
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "1b045884886f0e67a85d7716fa1abc5274780360574fa8bef1144fd799e12123",
+    "archive": {
+      "bytes": 50082304,
+      "path": "archives/parties-1.0.0-x86_64-linux.gem",
+      "sha256": "e2eef06699a237916bb38685db2abf69005fd90a8c5b26da35c398dd5ed04a16"
+    },
+    "bindingIrSha256": "14c2eb0f22c2e5cf0879bea64e8e6fa2ce3921b1364cf6d4e8fc1c720c30f49c",
+    "sourceSha256": "74098f4086ae1900ad9ecc97ac11a821029e0388e3d7ae45a93f2e27df5670cb",
+    "rbsSha256": "2ef8d2dd769bad858c8650333cb6a8d30137718e490a1bd4418d69a604a07af5",
+    "name": "parties",
+    "route": "ordinary",
+    "args": {
+      "guests": [
+        "group_size"
+      ],
+      "rows": [
+        "bookings"
+      ]
+    },
+    "theorems": [],
+    "output": [
+      "[1, 1]\n[[1], [3, 0]]"
+    ],
+    "guideSha256": [
+      "c7925569a66debcd64b1481916fcadde9019201e3effec899a65146a0b87c002"
+    ]
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "831bd299b42f58878e281415d5626bc59af8d747b06699d9052007a46ccad0ea",
+    "archive": {
+      "bytes": 50095616,
+      "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+      "sha256": "3ae5c3e7539efb42540b1e5b925aeca0ed4e03ede0dd3a37e8385b498bb632ab"
+    },
+    "bindingIrSha256": "7e3f08fde3c28e9ab95c894eaf223811d185789cec7a063f9cc6c94e8a09d309",
+    "sourceSha256": "b6f2ca55a09bf451c89454f9125883bb2a1e2da8896f32841821084cd89cc62e",
+    "rbsSha256": "05dd2c430d7ecf558bf6aa3caadf9c1205dbd6048de43b29c6c87dc954bf7c23",
+    "name": "intervals",
+    "route": "reviewed",
+    "args": {
+      "width": [
+        "interval"
+      ],
+      "widths": [
+        "rows"
+      ]
+    },
+    "theorems": [
+      "Intervals.ordered",
+      "Intervals.accepts",
+      "Intervals.keeps",
+      "Intervals.distance"
+    ],
+    "output": [
+      "[[7]]\n[[17]]",
+      "[\"interval.reversed\", [1, 0, \"hi\"]]"
+    ],
+    "guideSha256": [
+      "c5a24142ea5361d73ebe03e1b287ade96a50d17246f6bcf435f8e3bfbd080fb6",
+      "6260d8af0a4b58245c6abba46d7f189acd06be9f62aa2854cc6ee68ea2362e07"
+    ],
+    "clientSha256": "e9a7a4913d1df4e5434869de0dc881b3b8118a71d85b5781eba01526e8522546",
+    "inspectSha256": "69f7e0cf6a08db3fadfeedaf93c6bfb9524efce46106d505b823c8998403f81b"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "5836d75b73ee6b525d5fc847ef4e79cdfefbe3e9583fa92326cd8f64eaf0a8f0",
+    "archive": {
+      "bytes": 50073600,
+      "path": "archives/capacity-1.0.0-x86_64-linux.gem",
+      "sha256": "248bfbda6e0b21a0ad1f77a0031df93245f23a65cb1c0b3da710a411aa865881"
+    },
+    "bindingIrSha256": "47273cceb39156e8fdae053a63c1be85b861bbef8d79a73b687e35f5de8c38cb",
+    "sourceSha256": "53c80de65a45c4eb80fab7832f24b712e826a5026c8582f8adac77aa4c476623",
+    "rbsSha256": "63fa89e2c09f1d19d70bb753fbaa187b881d8e2d1dbba0f44079dd7188531215",
+    "name": "capacity",
+    "route": "reviewed",
+    "args": {
+      "reserve": [
+        "requested_seats",
+        "available_seats"
+      ]
+    },
+    "theorems": [
+      "Capacity.fits"
+    ],
+    "output": [
+      "8"
+    ],
+    "guideSha256": [
+      "5c0f649134b8aa6df394c5aa607abd6280ed83ecb12ecf2f828ca7d7a688592e"
+    ]
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "57b3c67dcba438e01df0569fd00a6ccb740d2bcdbcea4c65780a92c56e9066f6",
+    "archive": {
+      "bytes": 50083840,
+      "path": "archives/parties-1.0.0-x86_64-linux.gem",
+      "sha256": "dedc908f172bfbf97c97dbe0006eada9b5f4e60a559f6e9394c1c54aac96057c"
+    },
+    "bindingIrSha256": "c7cffa20d99f54fc966062559fb0f55922f4987f8b6f92c6706eba99b1a74260",
+    "sourceSha256": "07a96695764f735e0c5e878f6d7bd550a87909312eb0fe64b54771dfdffab2a4",
+    "rbsSha256": "74a22a51a489d1d838765147c7abdc335b6e50de24cdb24cced56b279b7e50a0",
+    "name": "parties",
+    "route": "reviewed",
+    "args": {
+      "guests": [
+        "head_count"
+      ],
+      "rows": [
+        "groups"
+      ]
+    },
+    "theorems": [],
+    "output": [
+      "[1, 1]\n[[1], [3, 0]]"
+    ],
+    "guideSha256": [
+      "c7925569a66debcd64b1481916fcadde9019201e3effec899a65146a0b87c002"
+    ]
+  }
+]

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { phpOverview } from "./copied-names.mjs";
 import { canonicalJson, sha256 } from "../../capsule/node.mjs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { generateCopiedPhpGraphConversions } from "./copied-graph-conversions.mjs";
@@ -37,7 +38,7 @@ export const generateCopiedPhpGraphPackage = (ir, evidence = null, { refinementD
 	files["src/Api.php"] += `\nrequire_once __DIR__ . '/Internal/Native.php';\n\n${model.functions.map((fn, index) => {
 		const root = model.layout.roots[index], result = nodes.get(root.result);
 		return `/**
-${root.parameters.map((id, n) => ` * @param ${nodes.get(id).docType} $${fn.parameters[n]}`).join("\n")}
+${phpOverview(ir, fn.declaration, fn.parameters)}${root.parameters.map((id, n) => ` * @param ${nodes.get(id).docType} $${fn.parameters[n]}`).join("\n")}
  * @return ${result.docType}
  */
 function ${fn.publicName}(${fn.parameters.map(name => `mixed $${name}`).join(", ")}): ${result.publicType} {

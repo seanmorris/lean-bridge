@@ -30,6 +30,7 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
+            /.github/actions/temurin/
             /scripts/
             /src/
             /tests/helpers/
@@ -54,10 +55,11 @@ jobs:
           cache: npm
           cache-dependency-path: candidate/package-lock.json
       - uses: ./candidate/.github/actions/bounded-apt
-      - uses: actions/setup-java@v4
+      - uses: ./verifier/.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install the pinned Lean, Java and Kotlin toolchains
         id: setup
         timeout-minutes: 25

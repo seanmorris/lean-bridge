@@ -141,7 +141,7 @@ test("Ruby gap integration reaches both original test boundaries", async () => {
 	const record = JSON.parse(await readFile(rubyTransferCopyGapHistoryPath, "utf8"));
 	for(const update of record.historicalTransitions)
 	{
-		const current = await readFile(update.path, "utf8");
+		const current = beforeFinRefinementSource(update.path, await readFile(update.path, "utf8"), update.currentSha256);
 		const previous = git(["show", update.previousCommit + ":" + update.path]);
 		assert.equal(sha256(current), update.currentSha256);
 		assert.equal(beforeFinRefinementSource(update.path, current

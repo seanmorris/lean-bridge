@@ -1,15 +1,43 @@
 {
-  "name": "@lean-gallery/voxel",
+  "name": "@lean-bridge/voxel",
   "digests": {
     "lean-voxel/Voxel.lean": "21cf1e2d3e675a10d0246abaa0290f71ace511cfa299c07c8ed60f510e3e509d",
     "lean-voxel/lakefile.toml": "c066f348b1d09a7fbbb47a11416233741d32d68a377131308e9ffc9bb3679ba5",
-    "lean-voxel/lean-bridge.exports.json": "18c012a0e372c940ddd59abbbf17a3b0b86a5aa96a557f031681bf4f9c345194",
+    "lean-voxel/lean-bridge.exports.json": "105361ec82c6fa295cad005de734109a027eec0137c27cba22835d394a556f98",
     "lean-voxel/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-voxel/runtime/lean-voxel.mjs": "dc19c8e05328d82da3df977cd10156451b01bdd2f502603a90af871203d6f31f",
-    "lean-voxel/runtime/lean-voxel.wasm": "3c9585d1f96b803f5508d00806a387087710c66bd4daceeacec3e206ce0b6c5f",
-    "shared/gallery-C1T0Xxxh.mjs": "1eda85ebf585f960c503eb9e8e838bc29042f96e9e3e16fe0e0ed2b4b3c95ae1",
-    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485"
+    "lean-voxel/runtime/lean-voxel.mjs": "b87bb8f2850317e393258da297968a231bd6e814363f0e13ca61cf9fd444656f",
+    "lean-voxel/runtime/lean-voxel.wasm": "1e25dde1df9f51818966b27a7ff2a9a48c593f8c076cd6221b65f15cea4d72e9",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
+    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
   },
-  "receipt": "bc5b5a2132fb5baa103e15e750956bd0acd6aa4422114cff6dda0566335675d5",
+  "receipt": "b5a9a846826d860067db667841556b10763ee0727f2e5a24df2744907aafa315",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "npm-effects-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "d527c5099b4b6f23d2b748a0c4999552385ac18ea3c317e0b0cd68846ee63286"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "970ff4c174e9d60914af0b30ea358dc75e5d3dbfcbce73dcf16b9d3cc1b969ce"
+    },
+    "routes": [
+      "npm-effects"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "25631b0a00fb20f7f8662da1a529fc6a4f2a2b00f3ef0048b0ecd889151e0949"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
   "types": "// Generated from Binding IR SHA-256 29ffd8a2597fbdd402a8e7bc3de4a688ac27bd8be51fd50cc2984770a292de81.\n/**\n * Typed synchronous failure of Voxel.trace.\n */\nexport declare class EIO_Voxel_trace extends Error {\n  readonly code: \"error:EIO.Voxel.trace\";\n  readonly payload: string;\n  constructor(payload: string, options?: ErrorOptions);\n}\n\n/**\n * Failure while pulling from Voxel.trace.\n */\nexport declare class Step_Voxel_trace extends Error {\n  readonly code: \"error:Step.Voxel.trace\";\n  readonly payload: string;\n  constructor(payload: string, options?: ErrorOptions);\n}\n\n/**\n * Pull elements from Voxel.trace; close on exhaustion or early exit.\n */\nexport declare function trace(x: number, y: number, z: number, u: number, v: number, w: number): IterableIterator<number> & { return(): IteratorResult<number> };\n\ndeclare const bindings: Readonly<{\n  readonly EIO_Voxel_trace: typeof EIO_Voxel_trace;\n  readonly Step_Voxel_trace: typeof Step_Voxel_trace;\n  readonly trace: typeof trace;\n}>;\nexport default bindings;\n"
 }

@@ -34,7 +34,7 @@ export const writeRubySyncRelease = async o => {
 		libraries[path] = sha256(bytes); resourceLedger = { id: o.ledgerId, library: path, sha256: libraries[path] };
 	}
 	if(files.size !== Object.keys(libraries).length) throw new Error("Unexpected Ruby synchronous native payload");
-	const source = o.host?.source ?? await generateRubySyncSources({ name, wire, ledgerId: o.ledgerId, evidence: { componentId: api.component.id, library, libraries, runtimeIdentity } });
+	const source = o.host?.source ?? await generateRubySyncSources({ name, wire, api, ledgerId: o.ledgerId, evidence: { componentId: api.component.id, library, libraries, runtimeIdentity } });
 	const root = await mkdtemp(join(workRoot, ".ruby-io-"));
 	try
 	{

@@ -22,7 +22,7 @@ test("owned checked-record npm runtime defaults follow the checkout and honor ov
 		definitions + "\nJSON.stringify({target, prepared});", {
 			process: { env }, resolve: (...parts) => resolve(checkout, ...parts)
 		}, { timeout: 1000 }));
-	const runtime = "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3-browser";
+	const runtime = "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser";
 	assert.deepEqual(evaluate({}), {
 		target: resolve(checkout, runtime)
 		, prepared: resolve(checkout, "build/lean-link-spike/lazy")
@@ -72,6 +72,16 @@ test("owned checked-record npm CI retains TAP across output reset and preserves 
 });
 
 test("owned JavaScript CI builds production Wasm and executes every generated API layer", async () => {
+	const pin = "config/npm-packing.node-version";
+	assert.match((await readFile(pin, "utf8")).trim(), /^22\.\d+\.\d+$/u);
+	for(const workflow of ["consumer-matrix", "owned-checked-record-npm-browser"])
+	{
+		const source = await readFile(".github/workflows/" + workflow + ".yml", "utf8");
+		const job = source.split("\n  owned-javascript-wasm:\n")[1].split(/\n {2}[\w-]+:\n/u)[0];
+		const setup = job.split("uses: actions/setup-node@v6\n")[1].split("\n      - ")[0];
+		assert.ok(setup.includes("\n          node-version-file: " + pin + "\n"));
+		assert.doesNotMatch(job, /^ +node-version:/mu);
+	}
 	assert.deepEqual(assertOwnedJavaScriptWasmCi(await readFile(".github/workflows/consumer-matrix.yml", "utf8")), {
 		testFiles: 17, installedTestFiles: 6, coexistenceTestFiles: 2
 		, analysisTestFiles: 2, engineTestFiles: 5

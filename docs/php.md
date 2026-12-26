@@ -62,6 +62,129 @@ Parameters use `mixed` with precise PHPDoc so generated checks can reject numeri
 
 Validation, PHP conversion, and native copying each have a 16 MiB accounting limit. PHP lists count at least 32 bytes per element. These limits do not bound Lean working memory. `finally` releases native outputs after conversion errors. Compatible packages share one process runtime; post-fork calls and already loaded foreign Lean runtimes are rejected. Loading needs readable `/proc/self/maps` to detect foreign runtime mappings. See [installed PHP evidence](evidence/native-php-copied-20260915.md).
 
+### Read a function signature in your editor
+
+In the native `lean-bridge/onboarding-small` example, hover over `add` or open
+`vendor/lean-bridge/onboarding-small/src/Api.php`. The PHPDoc shows the
+author’s description, the Lean source location, and the rule for each input:
+both numbers must be nonnegative. PHP calls the arguments `$left` and `$right`,
+so you can pass them by name in either order.
+
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use Brick\Math\BigInteger;
+use function LeanOnboardingSmall\add;
+
+echo add(right: BigInteger::of(22), left: BigInteger::of(20)); // 42
+```
+
+`BigInteger` stores integers larger than PHP’s built-in `int`. Passing
+`20` instead of `BigInteger::of(20)` raises a `TypeError` that names `$left`.
+A negative `BigInteger` has the right PHP type but falls outside Lean’s `Nat`,
+so the call raises a `ValueError`. Both checks apply even when strict typing is off.
+
+When upgrading, check the installed signature before using named arguments.
+Older packages may call these parameters `$arg0` and `$arg1`. Positional calls
+work with both spellings. A `mixed` parameter can still require a specific
+type: for example, `is_empty` checks for a string so that PHP won’t convert `0` to `"0"`.
+
+### Check an interval before calculating its width
+
+In this example, an `Interval` holds two numbers. Creating it checks
+that each endpoint is a natural number. It doesn’t check their order. For
+example, `10` and `3` are both natural numbers, but an interval starting at
+`10` can’t end at `3`.
+
+The ordinary `width($interval)` call checks the order and throws a
+`LeanBridgeError` if the interval is reversed. If you want to show a form error
+before calculating the width, use the same package’s `Checked` namespace:
+
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use Brick\Math\BigInteger;
+use LeanIntervals\{Interval, LeanBridgeError};
+use LeanIntervals\Checked\WidthInput;
+
+$interval = new Interval(BigInteger::of(10), BigInteger::of(3));
+$input = WidthInput::tryCreate($interval);
+
+if ($input instanceof LeanBridgeError) {
+    echo $input->issue['code']; // interval.reversed
+    return;
+}
+
+echo $input->run(); // Change the endpoints to 3 and 10 to get 7.
+```
+
+`tryCreate` returns the rejection only when Lean rejects the input. Passing a
+string instead of an `Interval` still throws a `TypeError`. Use `create` if you
+want a rejected interval to throw, too.
+
+For a single reversed interval, `$input->issue['path']` is `['hi']`. For
+`WidthsInput::tryCreate($rows)`, a path of `[1, 2, 'hi']` points to the upper
+endpoint of the third interval in the second row. Both indexes start at zero.
+Your application supplies the wording shown to the user.
+
+On success, `run()` uses the saved inputs even if you change the original rows.
+It checks them again when calling Lean.
+
+The [native PHP client](../integrations/guarantees/consumers/README.md#check-intervals-with-native-php)
+uses Composer. With [PHP-Wasm](#ordinary-php-wasm-packages), load the descriptor
+first. If it already loaded the embedded PHP files, omit the `require` line.
+Both versions use `BigInteger` for Lean’s natural numbers. On 32-bit PHP,
+use `BigInteger::of('4294967296')` for a large endpoint. The quotes keep PHP
+from treating the number as a floating-point value.
+
+### Check a callback before passing it to Lean
+
+Suppose a PHP function has to return a positive integer. You can check a
+fallback value right away. You can’t check the function’s reply until the
+function runs. The native FFI and PHP-Wasm packages use the same PHP calls
+for both checks. This example uses `BigInteger` for Lean’s `Nat`, even for
+small numbers like zero and one.
+
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use Brick\Math\BigInteger;
+use LeanCallbacksubtypes\LeanBridgeError;
+use LeanCallbacksubtypes\Checked\CallHostInput;
+use function LeanCallbacksubtypes\with_recovery;
+
+$reply = fn(BigInteger $value) => BigInteger::zero();
+$input = CallHostInput::tryCreate(with_recovery($reply, BigInteger::one()));
+if ($input instanceof LeanBridgeError) {
+    echo $input->issue['code']; // A zero fallback gives validation.callback.recovery.
+    return;
+}
+
+try {
+    $input->run(); // This is the first time PHP calls $reply.
+} catch (LeanBridgeError $error) {
+    if ($error->issue === null) throw $error;
+    echo $error->issue['code']; // validation.callback.result
+}
+```
+
+Lean uses the fallback to finish the failed call. PHP reports the rejection
+instead of returning the fallback as a successful result. If your function
+throws, you get the original exception. Change the reply to `$value->plus(1)`
+to make this example return `2`.
+
+For a function returned by Lean, `validation.closure.argument` identifies
+an input that failed its Lean check. For example, `argument: 0` and
+`path: [1, 'value']` point to the `Some` value at index 1 of
+the first argument. Correct that value and you can call the same function
+again. Call `close()` when you’re done with it.
+
+Run the same example in [native PHP](../integrations/guarantees/consumers/README.md#check-callbacks-with-native-php)
+or [PHP-Wasm in Node and Chromium](../integrations/guarantees/consumers/README.md#check-php-wasm-in-node-and-chromium).
+
 ### Let Lean call an application object
 
 A native Composer package that imports PHP classes exposes `withHosts()`.
@@ -950,6 +1073,13 @@ arguments. Pass the same PHP values you use for borrowed arguments; no transfer
 wrapper is needed for packages without owner-anchored results. In
 packages with that result contract, consuming inputs use the
 [whole-value owners](#owner-anchored-results) described below.
+
+Look at the PHPDoc before you pass a ticket to a function. In the
+[borrowing example](../integrations/guarantees/consumers/README.md#check-native-php-ownership),
+`retain_ticket` returns a view of `$ticket`. Closing the ticket closes that
+view too. To keep a separate handle, call `$ticket->retain()` before passing
+the original to `transfer_ticket`. Assigning `$alias = $ticket` gives the same
+object a second name, so both names stop working after the transfer.
 
 With the [consuming author configuration](publish/php.md#export-consuming-inputs),
 save this as `consume.php`:
@@ -2069,7 +2199,11 @@ The program uses explicit checks, so it fails even when PHP assertions are disab
 
 `Box` owns a Lean resource. `identity()` returns the same PHP wrapper, so closing either reference closes that resource. The returned callable also owns a Lean value. Close both in `finally`; their destructors provide fallback cleanup. Repeated `close()` calls are allowed, and using a closed wrapper raises `LeanAlpha\DisposedResource`.
 
-Generated validators reject incorrect PHP types and out-of-range values. Callback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.
+Pass an integer to `makeAdder(base: 2)`. The string `"2"` raises `TypeError` even if your file doesn’t enable strict typing. The same rule applies when you call the returned function. If `$adder(value: "40")` fails, you can still call `$adder(value: 40)` and get `42`.
+
+Why does the generated PHP source say `mixed` when your editor shows `int`? In a file without strict typing, PHP can turn a numeric string into an integer before a function sees it. The wrapper keeps the original value until it can check the type and range. PHPDoc and the editor stub describe the required input.
+
+Callback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.
 
 ### Native PHP troubleshooting
 
@@ -2414,6 +2548,8 @@ See the [host-class install checks](evidence/php-host-imports-20261124.md#instal
 [native task receipts](evidence/php-task-delivery-20261123.json). These native profiles do not change PHP-Wasm's coverage.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-calculating-its-width), `width` checks the endpoints and calculates the width in one call. Use `WidthInput::tryCreate` to check the input now and calculate later. If you use named arguments, [compare parameter names](lean/existing-package.md#migrate-named-arguments) before upgrading.
 
 Profiles: Native PHP, PHP-Wasm. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

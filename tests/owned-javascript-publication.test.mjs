@@ -48,15 +48,18 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	const compilerEnvironment = { ...process.env
 		, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk")
-		, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3-browser") };
-	const environment = { ...compilerEnvironment, LEAN_BRIDGE_BUILD_BACKEND: reviewed ? "nix" : "auto"
+		, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser") };
+	// A published package must come from the locked engine, so every case builds through the
+	// injected Nix transport, which runs the engine request in this process.
+	const environment = { ...compilerEnvironment, LEAN_BRIDGE_BUILD_BACKEND: "nix"
 		, LEAN_BRIDGE_RUNTIME_ROOT: resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy") };
-	let engineInvocations = 0;
+	let compilerInvocations = 0, packingInvocations = 0;
 	const runner = { capture: async request => {
 		assert.equal(request.command, "nix");
 		if(request.args[0] === "--version") return { stdout: "nix (Nix) 2.24.11", stderr: "", code: 0 };
 		const flag = name => request.args[request.args.indexOf(name) + 1];
-		engineInvocations++;
+		if(flag("--request").endsWith("/npm-pack-request.json")) packingInvocations++;
+		else compilerInvocations++;
 		await executeComponentEngineRequest({ requestPath: flag("--request")
 			, inputRoot: flag("--component"), outputRoot: flag("--output")
 			, engineRoot: flag("--engine"), backend: "native-nix"
@@ -77,7 +80,7 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	});
 	const handlers = createCliHandlers({
 		gate: options => runComponentReproducibilityGate({ ...options, environment
-			, build: options => buildCanonicalProject({ ...options, ...(reviewed ? { runner } : {}) })
+			, build: options => buildCanonicalProject({ ...options, runner })
 			, publication: { registry, tag: "next", access: "public", authMode: "token", signerPolicySha256: policySha256 } })
 		, registryAdapters: [adapter], attestationPolicy: policy
 		, attestationSigner: signer
@@ -101,7 +104,11 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	const reportPath = join(gateRoot, "evidence/reproducibility.json"), reportBytes = await readFile(reportPath);
 	const report = JSON.parse(reportBytes);
 	assert.equal(report.builds.length, 2); assert.deepEqual(report.differences, []);
-	assert.equal(engineInvocations, reviewed ? 2 : 0);
+	assert.equal(compilerInvocations, 2);
+	assert.equal(packingInvocations, 2);
+	const builderPath = join(gateRoot, "release/builder-identity.json"), builderBytes = await readFile(builderPath);
+	const builder = JSON.parse(builderBytes);
+	assert.equal(builder.mode, "isolated"); assert.deepEqual(builder.routes, ["owned-npm"]);
 	assert.equal(verified.manifest.targets[0].backendPlan.path, "release/packages/npm/package-set-receipt.json");
 	const componentPackage = join(gateRoot, "release/packages/npm/component/package/package.json");
 	const originalPackage = await readFile(componentPackage);
@@ -117,6 +124,11 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	await assert.rejects(verifyEvidence(), /missing or unauthorized files/);
 	rejectedMutations++;
 	await rm(extra); await writeFile(reportPath, reportBytes);
+	await writeFile(builderPath, `${JSON.stringify({ ...builder, packageSetReceipt: { sha256: "0".repeat(64) } }, null, 2)}\n`);
+	await reseal(gateRoot);
+	await assert.rejects(verifyEvidence(), /builder identity is conflicting: Builder identity is bound to a different package-set receipt/);
+	rejectedMutations++;
+	await writeFile(builderPath, builderBytes); await writeFile(reportPath, reportBytes);
 	for(const [path, mutate] of [
 		["javascript-wasm/sbom.json", value => { value.libraries = []; }]
 		, ["javascript-wasm/provenance.json", value => { value.source.leanVersion = "0.0.0"; }]
@@ -168,8 +180,10 @@ assert.equal(api.label(resource),"published\\0🙂");
 resource.dispose();assert.equal(api.close(),true);console.log("owned published consumer passed");
 `);
 	assert.equal((await run(process.execPath, ["call.mjs"], consumer)).stdout, "owned published consumer passed\n");
-	t.diagnostic(JSON.stringify({ reviewed, cleanBuilds: 2, engineInvocations
-		, injectedTransport: reviewed, actualIsolation: false
+	t.diagnostic(JSON.stringify({ reviewed, cleanBuilds: 2
+		, engineInvocations: compilerInvocations + packingInvocations
+		, compilerInvocations, packingInvocations
+		, injectedTransport: true, actualIsolation: false
 		, signedPublication: true, idempotentWrites: writes
 		, standaloneVerification: true, installedNode: true
 		, producerRemoved: true, rejectedMutations }));

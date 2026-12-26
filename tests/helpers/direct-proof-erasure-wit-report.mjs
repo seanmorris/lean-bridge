@@ -21,10 +21,23 @@ const factKeys = [
 ];
 const digest = value => assert.match(value, /^[a-f0-9]{64}$/u);
 const proofPattern = /(?:\bTrue\b|\bproof\b|_before|_after)/iu;
-const witSignature = route => new RegExp(
-	`keep: func\\(${route === "ordinary" ? "arg0" : "value"}: u32\\) -> u32;`
-	, "gu"
-);
+
+/**
+ * Check WIT declarations, not generated documentation about the erased proofs.
+ *
+ * @param text - Packaged WIT or the interface printed by wasm-tools.
+ * @param parameter - Earlier ordinary builds named the parameter arg0.
+ * @param component - The compiled component need only expose the public interface.
+ */
+export function assertProofErasedWit(text, parameter = "value", component = false)
+{
+	const declarations = text.replace(/^[ \t]*\/\/\/[^\r\n]*/gmu, "");
+	assert.doesNotMatch(declarations, proofPattern);
+	const functions = declarations.match(/^[ \t]*keep:\s*func\([^;]*;/gmu) ?? [];
+	if(component) assert.ok(functions.length > 0, "Missing keep export");
+	else assert.equal(functions.length, 2, "Expected native and API declarations");
+	for(const declaration of functions) assert.equal(declaration.trimStart(), "keep: func(" + parameter + ": u32) -> u32;");
+}
 
 /**
  * Validate one complete ordinary or reviewed WIT report.
@@ -149,6 +162,11 @@ export const checkDirectProofErasureWitRecords = async (read, options) => {
 		, "DirectProofErasure.lean"
 	]) assert.deepEqual(await read(`build-0/${name}`)
 		, await read(`build-1/${name}`), name);
+	// Historical ordinary packages predate public Lean binder names.
+	const { declarations } = await json("build-0/binding-ir.json");
+	const names = declarations[0].source.extensions["lean-lang.org/parameter-names"];
+	if(names !== undefined) assert.deepEqual(names, ["value"]);
+	const parameter = names === undefined && options.route === "ordinary" ? "arg0" : "value";
 	const source = await read("wit-wasi/consumer.c");
 	assert.deepEqual(source, fixture(
 		"tests/fixtures/direct-proof-erasure-consumers/wit-wasi.c"
@@ -160,13 +178,10 @@ export const checkDirectProofErasureWitRecords = async (read, options) => {
 	assert.doesNotMatch(header.toString(), proofPattern);
 	assert.equal(report.observation.headerSha256, sha256(header));
 	const wit = await read("wit-wasi/directprooferasure.wit");
-	assert.equal((wit.toString().match(witSignature(options.route)) ?? []).length, 2);
-	assert.doesNotMatch(wit.toString(), proofPattern);
+	assertProofErasedWit(wit.toString(), parameter);
 	assert.equal(report.observation.witSha256, sha256(wit));
 	const componentWit = await read("wit-wasi/component.wit");
-	assert.match(componentWit.toString()
-		, new RegExp(witSignature(options.route).source, "u"));
-	assert.doesNotMatch(componentWit.toString(), proofPattern);
+	assertProofErasedWit(componentWit.toString(), parameter, true);
 	assert.equal(report.observation.componentWitSha256, sha256(componentWit));
 	const negative = (await read(
 		"wit-wasi/proof-argument-negative.c"

@@ -93,6 +93,10 @@
         "source": {
           "declaration": "OnboardingScalars.add",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "left",
+              "right"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -184,6 +188,9 @@
         "source": {
           "declaration": "OnboardingScalars.boolean",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -236,6 +243,9 @@
         "source": {
           "declaration": "OnboardingScalars.bytes",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -288,6 +298,9 @@
         "source": {
           "declaration": "OnboardingScalars.character",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -340,6 +353,9 @@
         "source": {
           "declaration": "OnboardingScalars.f32",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -392,6 +408,9 @@
         "source": {
           "declaration": "OnboardingScalars.f64",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -444,6 +463,9 @@
         "source": {
           "declaration": "OnboardingScalars.i16",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -496,6 +518,9 @@
         "source": {
           "declaration": "OnboardingScalars.i32",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -548,6 +573,9 @@
         "source": {
           "declaration": "OnboardingScalars.i64",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -600,6 +628,9 @@
         "source": {
           "declaration": "OnboardingScalars.i8",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -652,6 +683,9 @@
         "source": {
           "declaration": "OnboardingScalars.integer",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -704,6 +738,9 @@
         "source": {
           "declaration": "OnboardingScalars.isize",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -792,6 +829,12 @@
         "source": {
           "declaration": "OnboardingScalars.mixed",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "enabled",
+              "count",
+              "label",
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -844,6 +887,9 @@
         "source": {
           "declaration": "OnboardingScalars.negate",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -896,6 +942,9 @@
         "source": {
           "declaration": "OnboardingScalars.text",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -948,6 +997,9 @@
         "source": {
           "declaration": "OnboardingScalars.u16",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -1000,6 +1052,9 @@
         "source": {
           "declaration": "OnboardingScalars.u32",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -1052,6 +1107,9 @@
         "source": {
           "declaration": "OnboardingScalars.u64",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -1104,6 +1162,9 @@
         "source": {
           "declaration": "OnboardingScalars.u8",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -1156,6 +1217,9 @@
         "source": {
           "declaration": "OnboardingScalars.unit",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"
@@ -1208,6 +1272,9 @@
         "source": {
           "declaration": "OnboardingScalars.usize",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           },
           "producer": "lean"

@@ -2,7 +2,11 @@
 import assert from "node:assert/strict";
 import {nominalSubtypeEntryBrowserWarnings} from "./nominal-subtype-entry.mjs";
 
-const legacyRuntime="a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95";
+// Both the original and the String.toList/Float.pow runtime use legacy Wasm EH.
+const legacyEhRuntimes=new Set([
+	"a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+	, "4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc"
+]);
 const threadedRuntime="85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3";
 const instantiateThread="\t\tif (ENVIRONMENT_IS_PTHREAD) return receiveInstance(new WebAssembly.Instance(wasmModule, getWasmImports()), wasmModule);";
 const network404="Failed to load resource: the server responded with a status of 404 (Not Found)";
@@ -66,7 +70,7 @@ export function observeInstalledBrowserDiagnostics(context)
 		// Firefox emits this location-free compiler diagnostic, unlike an application's console.warn.
 		// Require a captured response with the exact legacy runtime bytes, not just a .wasm URL.
 		const threaded=firefox&&assets.some(a=>a.status===200&&a.sha256===threadedRuntime);
-		const loaded=threaded||firefox&&assets.some(a=>a.status===200&&a.sha256===legacyRuntime);
+		const loaded=threaded||firefox&&assets.some(a=>a.status===200&&legacyEhRuntimes.has(a.sha256));
 		const [warning]=nominalSubtypeEntryBrowserWarnings.firefox;
 		const unexpected=diagnostics.filter(d=>{
 			if(d.kind==="error"&&missingWasm.includes(d.url)&&d.text===network404)return false;

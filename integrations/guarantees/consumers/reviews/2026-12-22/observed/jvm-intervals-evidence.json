@@ -1,0 +1,112 @@
+[
+  {
+    "language": "java",
+    "route": "ordinary",
+    "parameter": "value",
+    "receiptSha256": "70341bbd0d9d9b7f0a16885e0d07fb1e740f8ea048a50ced0e71fedca82e98eb",
+    "archives": [
+      {
+        "bytes": 51407013,
+        "path": "archives/intervals-1.0.0.jar",
+        "sha256": "1b5b0561935257c9fe6ac4949998667cb3f044dddfdd3a18dfc1a799eacd1dac"
+      },
+      {
+        "bytes": 619,
+        "path": "archives/intervals-1.0.0.pom",
+        "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+      }
+    ],
+    "bindingIrSha256": "446c9b07929c240f17e0f2e8a23dca9a637abc014baaa3b8f632d1d062403fd7",
+    "sourcesSha256": "236177c1a0ef6efc90c6924e44b5eeb86d51c5f10b97dd1ef06185783d0b029f",
+    "apiSha256": "3fc990a00e5b56fd83a13637e69da29818143c3cc02619dda0716f72db4c4acb",
+    "clientSha256": "ef9fb26a5c77d1acf409c92e951895c7a4ee7dbfaf55868bf672c748f5da54ac",
+    "rejected": [
+      "compiler.err.cant.apply.symbol",
+      "compiler.err.report.access"
+    ],
+    "output": "interval.reversed [hi]\ninterval.reversed [hi]\ninterval.reversed [1, 2, hi]\ninterval.reversed [1, 2, hi]\nwidth=7 snapshot=7"
+  },
+  {
+    "language": "java",
+    "route": "reviewed",
+    "parameter": "interval",
+    "receiptSha256": "f4874e00b30d37aa08b156be8ecf687c0a5527344fce2fba2e3c71fada57a267",
+    "archives": [
+      {
+        "bytes": 51410311,
+        "path": "archives/intervals-1.0.0.jar",
+        "sha256": "d50ae8f6fa80dd8dd4bd1efa99183fa173065df51e21655c397f6c0200b9eacc"
+      },
+      {
+        "bytes": 619,
+        "path": "archives/intervals-1.0.0.pom",
+        "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+      }
+    ],
+    "bindingIrSha256": "fd80278ff86a2859adafacb54852ad45a4122bf8a005c82eb5abd227c6dfe9c9",
+    "sourcesSha256": "503a9506881eb2bc67e17a4b3e227dac4d5061f3e188b4e68a79fd1223e3c80a",
+    "apiSha256": "1e96d19d7ce129000d87f7868171c2d8c4d2528031b0909241176bd12d41707d",
+    "clientSha256": "ef9fb26a5c77d1acf409c92e951895c7a4ee7dbfaf55868bf672c748f5da54ac",
+    "rejected": [
+      "compiler.err.cant.apply.symbol",
+      "compiler.err.report.access"
+    ],
+    "output": "interval.reversed [hi]\ninterval.reversed [hi]\ninterval.reversed [1, 2, hi]\ninterval.reversed [1, 2, hi]\nwidth=7 snapshot=7"
+  },
+  {
+    "language": "kotlin",
+    "route": "ordinary",
+    "parameter": "value",
+    "receiptSha256": "70341bbd0d9d9b7f0a16885e0d07fb1e740f8ea048a50ced0e71fedca82e98eb",
+    "archives": [
+      {
+        "bytes": 51407013,
+        "path": "archives/intervals-1.0.0.jar",
+        "sha256": "1b5b0561935257c9fe6ac4949998667cb3f044dddfdd3a18dfc1a799eacd1dac"
+      },
+      {
+        "bytes": 619,
+        "path": "archives/intervals-1.0.0.pom",
+        "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+      }
+    ],
+    "bindingIrSha256": "446c9b07929c240f17e0f2e8a23dca9a637abc014baaa3b8f632d1d062403fd7",
+    "sourcesSha256": "236177c1a0ef6efc90c6924e44b5eeb86d51c5f10b97dd1ef06185783d0b029f",
+    "apiSha256": "00bd5c3eec4f15a37cfe902fbd5c25a8a9f2c23e02b6e3d526adb20148721a35",
+    "clientSha256": "0c926e1942df93cf9514a3d436ae61abf86c1c734b45cf74023f5a544618fa94",
+    "rejected": [
+      "NULL_FOR_NONNULL_TYPE",
+      "ARGUMENT_TYPE_MISMATCH",
+      "INVISIBLE_REFERENCE"
+    ],
+    "output": "interval.reversed [hi]\ninterval.reversed [hi]\ninterval.reversed [1, 2, hi]\ninterval.reversed [1, 2, hi]\nwidth=7 snapshot=7"
+  },
+  {
+    "language": "kotlin",
+    "route": "reviewed",
+    "parameter": "interval",
+    "receiptSha256": "f4874e00b30d37aa08b156be8ecf687c0a5527344fce2fba2e3c71fada57a267",
+    "archives": [
+      {
+        "bytes": 51410311,
+        "path": "archives/intervals-1.0.0.jar",
+        "sha256": "d50ae8f6fa80dd8dd4bd1efa99183fa173065df51e21655c397f6c0200b9eacc"
+      },
+      {
+        "bytes": 619,
+        "path": "archives/intervals-1.0.0.pom",
+        "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+      }
+    ],
+    "bindingIrSha256": "fd80278ff86a2859adafacb54852ad45a4122bf8a005c82eb5abd227c6dfe9c9",
+    "sourcesSha256": "503a9506881eb2bc67e17a4b3e227dac4d5061f3e188b4e68a79fd1223e3c80a",
+    "apiSha256": "964192a42aa7450d70b68dae69f3b7633ecf200380cacabc31d45fe3081d34f2",
+    "clientSha256": "08ba15166ec027b5f0e5bad051b7c3e020fff1163bc675e1d8f0d5f2faae1147",
+    "rejected": [
+      "NULL_FOR_NONNULL_TYPE",
+      "ARGUMENT_TYPE_MISMATCH",
+      "INVISIBLE_REFERENCE"
+    ],
+    "output": "interval.reversed [hi]\ninterval.reversed [hi]\ninterval.reversed [1, 2, hi]\ninterval.reversed [1, 2, hi]\nwidth=7 snapshot=7"
+  }
+]

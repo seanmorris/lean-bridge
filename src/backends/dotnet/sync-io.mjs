@@ -4,12 +4,71 @@
  *
  * @file
  */
+import { editorOverview, editorText } from "../../binding-ir/editor-docs.mjs";
 import { readFile } from "node:fs/promises";
 import { taskResourceTypes } from "../c/task-resources.mjs";
 import { nativeOnceWireStatus } from "../c/task-wire.mjs";
 import { copiedResultType } from "./copied-conversions.mjs";
 import { dotnetComponentAssembly } from "./copied-model.mjs";
 import { verifiedDotnetAssets } from "./verified-assets.mjs";
+
+/**
+ * Put the author's rule first and follow it with how to call the installed API.
+ * The wire describes delivery, not whether a related theorem proves the result.
+ *
+ * @param api - Reconciled component.
+ * @param declaration - Export as installed.
+ * @param method - Checked native method.
+ * @param names - Managed parameter names.
+ * @param token - Optional delivery cancellation parameter.
+ */
+const deliveryDocs = (api, declaration, method, names, token = null) => {
+	const notes = declaration?.documentation && api.assurance
+		? editorOverview(api, declaration, names).filter(Boolean) : [];
+	const stream = method.delivery === "async-iterator", direct = method.delivery === "iterator";
+	const task = method.delivery === "task";
+	const fallback = (task ? "Await " : stream || direct ? "Read items from " : "Call ") + editorText(method.declaration) + ".";
+	const summary = declaration?.documentation?.summary || declaration?.documentation?.details ? notes.shift() || fallback : fallback;
+	const lines = ["<summary>" + summary + "</summary>"];
+	for(const [i, name] of names.entries())
+	{
+		const arg = method.args[i];
+		const integer = typeof arg === "string" && /^(u?)int(8|16|32|64)$/u.exec(arg);
+		let text = stream ? "Lean receives this when you request the first item."
+			: direct ? "Lean receives this when the cursor opens."
+				: task ? "Lean receives this when the task starts." : "Lean receives this during the call.";
+		if(arg === "callback") text = method.onceSlots?.includes(i)
+			? "Lean can call this delegate at most once." : "Lean can call this delegate while the task runs.";
+		else if(arg === "nat") text = "Use zero or a positive integer.";
+		else if(arg === "string") text = "Text with no unpaired UTF-16 surrogates.";
+		else if(arg === "bytes") text = stream ? "Copied on the first pull, not when you create the sequence." : "Lean receives a copy of the bytes.";
+		else if(integer)
+		{
+			const half = 1n << BigInt(Number(integer[2]) - (integer[1] ? 0 : 1));
+			text = "Use a value from " + (integer[1] ? 0 : -half) + " through " + (half - 1n) + ".";
+		}
+		lines.push('<param name="' + name + '">' + text + "</param>");
+	}
+	if(token) lines.push('<param name="' + token + '">Cancel delivery of the result and ask Lean to stop. The worker may still be running.</param>');
+	if(direct)
+	{
+		lines.push("<returns>A single-use cursor. Use foreach or dispose the cursor yourself.</returns>");
+		notes.push("Call on the process main thread. Leaving foreach early closes the cursor.");
+	}
+	else if(stream)
+	{
+		lines.push("<returns>An asynchronous sequence. The first pull opens the stream.</returns>");
+		notes.push("Use await foreach inside LeanRuntime.Run. Each pull requests one item. Leaving the loop closes the stream.");
+	}
+	else if(task)
+	{
+		lines.push("<returns>A task you can await more than once.</returns>");
+		notes.push("Start the call on the owner thread inside LeanRuntime.Run.");
+	}
+	else notes.push("This call runs synchronously.");
+	if(notes.length) lines.push("<remarks>" + notes.map(s => "<para>" + s + "</para>").join("") + "</remarks>");
+	return lines.map(line => "    /// " + line).join("\n");
+};
 
 const primitive = { unit: "Unit", bool: "bool", char: "global::System.Text.Rune"
 	, uint8: "byte", int8: "sbyte", uint16: "ushort", int16: "short"
@@ -219,7 +278,7 @@ const taskMethod = options => {
 	const factory=`() => ${runtimeClass}.Port${i}${bound?.g??""}(${invocation})`;
 	const make=bound && stream?`this.scope.Defer(${factory})`:factory;
 	const delivery=direct ? `${runtimeClass}.Port${i}(${call})` : `global::${assembly}.Delivery<${value}>.${stream?"Sequence":"Value"}(${make}${stream?"":", "+token}${bound?", this.scope.Track":""})`;
-	const pub = `    /// <summary>${stream ? "Pull items from" : "Await"} ${m.declaration} ${direct?"synchronously":"on the Lean owner loop"}.</summary>
+	const pub = `${deliveryDocs(options.api, options.declaration, m, params, stream ? null : token)}
     public ${bound?"":"static "}${output} ${method}(${publicArgs}) => ${bound?`this.scope.Invoke(() => ${delivery})`:delivery};`;
 	const name = JSON.stringify;
 	const cb = m.callbacks?.length && callbackSetup(m,codecs,bound);
@@ -315,11 +374,11 @@ const generate = async ({ api, wire, evidence }, tasks) => {
 		const argTypes = parameterTypes(m, d, api, type), signature = argTypes.map((t, j) => t + " @" + params[j]).join(", ");
 		if(m.delivery)
 		{
-			const generated = taskMethod({ m, i, params, argTypes, signature, method, runtimeClass, assembly, wire, codecs });
+			const generated = taskMethod({ api, declaration: d, m, i, params, argTypes, signature, method, runtimeClass, assembly, wire, codecs });
 			pub.push(generated.pub); impl.push(generated.impl); continue;
 		}
 		const output = m.result === "unit" ? "void" : type(m.result);
-		pub.push(`    /// <summary>Calls ${m.declaration} synchronously.</summary>
+		pub.push(`${deliveryDocs(api, d, m, params)}
     public static ${output} ${method}(${signature}) => ${runtimeClass}.Call${i}(${params.map(n => "@" + n).join(", ")});`);
 		impl.push(`    internal static ${output} Call${i}(${m.args.map((t, j) => type(t) + " v" + j).join(", ")})
     {

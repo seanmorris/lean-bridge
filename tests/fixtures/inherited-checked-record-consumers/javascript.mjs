@@ -70,9 +70,13 @@ export const inheritedCheckedRecordConstructorRefusal = (
  *
  * @param api - Installed package exports.
  * @param root0 - Explicit package-selection options.
+ * @param root0.reviewed - Use the reviewed API's positional public names.
  * @param root0.resultOnly - Whether only Lean-produced results are exported.
  */
-export const checkInheritedCheckedRecords = (api, { resultOnly = false } = {}) => {
+export const checkInheritedCheckedRecords = (api, { resultOnly = false, reviewed = false } = {}) => {
+	if(typeof reviewed !== "boolean") throw new TypeError("Expected the author route");
+	const markFailure = reviewed ? /^nested\.value0\.mark must be bigint below 8$/u
+		: /^nested\.value\.mark must be bigint below 8$/u;
 	if(typeof resultOnly !== "boolean")
 		throw new TypeError("Expected an explicit result-only boolean");
 	let checks = 0, rejections = 0, calls = 0, snapshots = 0, recoveries = 0;
@@ -149,7 +153,7 @@ export const checkInheritedCheckedRecords = (api, { resultOnly = false } = {}) =
 	refused("first", [ticket(1n, 2n, 0n)], refusedBy.word);
 	refused("first", [ticket(1n, 5n, 3n)], refusedBy.ticket);
 	refused("nested", [stamped(1n, 2n, 9n, 8n)]
-		, /^nested\.(?:arg0|value0)\.mark must be bigint below 8$/u);
+		, markFailure);
 	refused("nested", [stamped(1n, 2n, 4n, 5n)], refusedBy.stamped);
 	refused("aliased", [ticket(1n, 5n, 3n)], refusedBy.alias);
 	refused("pair", [ticket(4n, 1n, 5n), rawRight], refusedBy.pairParent);
@@ -176,7 +180,7 @@ export const checkInheritedCheckedRecords = (api, { resultOnly = false } = {}) =
 		refused("first", [ticket(0n, 1n, 0n)], refusedBy.word);
 		refused("first", [ticket(0n, n + 2n, n + 1n)], refusedBy.ticket);
 		refused("nested", [stamped(0n, 9n, 9n, 8n)]
-			, /^nested\.(?:arg0|value0)\.mark must be bigint below 8$/u);
+			, markFailure);
 		refused("nested", [stamped(0n, 6n, 6n, 7n)], refusedBy.stamped);
 		invoke("first", [valid], 3n * n + 3n, "recovery after nested rejection");
 		recoveries++;

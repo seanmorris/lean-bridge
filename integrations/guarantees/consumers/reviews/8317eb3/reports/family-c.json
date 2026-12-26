@@ -1,0 +1,303 @@
+{
+  "family": "c",
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-c.tar.gz"
+        ],
+        "id": "c/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 52562454,
+            "path": "archives/intervals-1.0.0-c.tar.gz",
+            "sha256": "1265e9d996aef2df33c6281035ff2d89045213fe5f5ad5c0cc2275007a21c83c"
+          }
+        ],
+        "binding": "d2fcdb823ae005e6510fe2a63e62d6663c214c0f340a50a465efc23ce71fe125",
+        "receipt": "81a1c7fd85fc7be0d5ac11fa6ca5020a11d02fe4822ec20336e69a01009b0f27",
+        "receiptKind": "set"
+      },
+      "label": "c/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "d2fcdb823ae005e6510fe2a63e62d6663c214c0f340a50a465efc23ce71fe125",
+        "candidate": {
+          "candidateId": "c7f4fb6cde347ebc52784cf45cd67a39a1507f2518f8365d4a9c5ea841e5d681",
+          "reportSha256": "097367b1c3e72f7a4628b237cf06c34d1684f417ed86bd70885c3ad04a59067f",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "c/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "81a1c7fd85fc7be0d5ac11fa6ca5020a11d02fe4822ec20336e69a01009b0f27",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "511529a5277588dd36405ea8950d7d4877ac2ba395abe3b105e0c1e72932ebaf",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-c.tar.gz"
+        ],
+        "id": "c/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 52633882,
+            "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+            "sha256": "3692bf05b0c076c73ae05379b696e5d0df2e0ded76d580330082043abe2d1b60"
+          }
+        ],
+        "binding": "adc581d7162d4f48a297b9d19ebd091099e8098558ae9edee32344a46feb5c7c",
+        "receipt": "193e6218c3f97015182ab1c8afc9d900b626d3ba8f9332831c8561785cd3cccc",
+        "receiptKind": "set"
+      },
+      "label": "c/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "adc581d7162d4f48a297b9d19ebd091099e8098558ae9edee32344a46feb5c7c",
+        "candidate": {
+          "candidateId": "7b0ecbbc3a0a15142f2bb6cc1c27d22110f0cd9b2f309f98386fe12c46fdea09",
+          "reportSha256": "7c5ba1d0af4a73c61ce5521ff45e77882f46743584b753fa5d2434bc45711d2d",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "c/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "193e6218c3f97015182ab1c8afc9d900b626d3ba8f9332831c8561785cd3cccc",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "13cfe4d65825302b2dbf1a97a28915edc9ee69492fb8e5d94fe89195e23dfa9a",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-c.tar.gz"
+        ],
+        "id": "c/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 52703356,
+            "path": "archives/borrow-1.0.0-c.tar.gz",
+            "sha256": "711bc7959ce39be2b8e085c8a46b7bf931526162d5a2aa756eb6e49a03e89b12"
+          }
+        ],
+        "binding": "7e34c6ed2656b03a6982333414adfdcfb2095b0641681bee34fea15b9ee8867f",
+        "receipt": "40f2c306758aa5153dc0f6e695b4445f2aef929d1a75284cf0d080f8ba0f4351",
+        "receiptKind": "set"
+      },
+      "label": "c/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "7e34c6ed2656b03a6982333414adfdcfb2095b0641681bee34fea15b9ee8867f",
+        "candidate": {
+          "candidateId": "49d09c8c9f3ae86cef204ff4d118e4d1c7993fb4cca8d0ec0ee6170bbb023aed",
+          "reportSha256": "a38b956f76f4718dab2ed3360053d819e69657a608f572b360985eca4e97d41a",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "c/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "40f2c306758aa5153dc0f6e695b4445f2aef929d1a75284cf0d080f8ba0f4351",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "097ad10b0325e5aceb7e38be12a1770cb644c35ef5231afbaff7f26402b5efc7",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-c.tar.gz"
+        ],
+        "id": "c/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 52736938,
+            "path": "archives/transfer-1.0.0-c.tar.gz",
+            "sha256": "cc98b20ce3b11fbe0d73739225b565e226b39ecb00c8472ab7ebf29259ed51aa"
+          }
+        ],
+        "binding": "00c1d882d11e9d959da80eade5507a09e3afb65718876a48cbf365381ac116fa",
+        "receipt": "c9d64af5ec4f126e4c9c0c5942a0ab81be0680b4241c5905305aa4cc12c7cdf9",
+        "receiptKind": "set"
+      },
+      "label": "c/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "00c1d882d11e9d959da80eade5507a09e3afb65718876a48cbf365381ac116fa",
+        "candidate": {
+          "candidateId": "e2ca4c9cab4a010666b1868696c468bd8ecc05f4237cf7df7a0981b424017e3a",
+          "reportSha256": "a4bba6d6ae4fcf5412ddaec12d3c85420ae0b5d13ee66fd9de7804df7371ed91",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "c/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "c9d64af5ec4f126e4c9c0c5942a0ab81be0680b4241c5905305aa4cc12c7cdf9",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "f18a359e0950bdc24989ad7e9352f394155a416488835eb873c520b310477870",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-c.tar.gz"
+        ],
+        "id": "c/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 52563365,
+            "path": "archives/intervals-1.0.0-c.tar.gz",
+            "sha256": "416893c15a8b85d74ff67216dfced60865f16d6516a498fee88229ab83c2dbc6"
+          }
+        ],
+        "binding": "231ce5cebb97b96dc4da1dab005bdd44fc2907b2e4a39f7add93198fa70fe2b5",
+        "receipt": "0130733a9c75d65e1c9b1e0822d70a02c3f6defb1bd14f386b49045ad86250d8",
+        "receiptKind": "set"
+      },
+      "label": "c/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "231ce5cebb97b96dc4da1dab005bdd44fc2907b2e4a39f7add93198fa70fe2b5",
+        "candidate": {
+          "candidateId": "dc4d065f6f2ee672e3ec8db4cb351d8645c3dee5a46b255899c3845c175f17a5",
+          "reportSha256": "48405904ab9062ec29006a164ff1d53d5b80c582af22b2ba6cbd473a7b6d9e97",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "c/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "0130733a9c75d65e1c9b1e0822d70a02c3f6defb1bd14f386b49045ad86250d8",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "55a13434f3f647a4972bf3e10658946695de38aedcfe620e2b08e9e7950c7e77",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-c.tar.gz"
+        ],
+        "id": "c/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 52638548,
+            "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+            "sha256": "8d16027be73e92a75984a88d9809a60256b613870473fe5a03a328dcd5ede9c6"
+          }
+        ],
+        "binding": "ca7fd1c81754e10aa80cf1bab0483c0a23eae485708498f94b550bec692fb81c",
+        "receipt": "7c120e4632995bedc120b585d80480dffb104e8cf9e2c8b580b4c3f1deb3d5b6",
+        "receiptKind": "set"
+      },
+      "label": "c/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "ca7fd1c81754e10aa80cf1bab0483c0a23eae485708498f94b550bec692fb81c",
+        "candidate": {
+          "candidateId": "121b69c4545cab026a3252ecf04ce558504f42fc0c16c5a246a4ef05e9af98e5",
+          "reportSha256": "cd34f2b00dc209e1013d92636bf9ab7d7e5b554c8bbe71713ee40c30efc75751",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "c/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "7c120e4632995bedc120b585d80480dffb104e8cf9e2c8b580b4c3f1deb3d5b6",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "9cb9da1ca603e0823ab6248d0a957a951d3fcb89d97ae2c6c71a84b975759c50",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-c.tar.gz"
+        ],
+        "id": "c/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 52711740,
+            "path": "archives/borrow-1.0.0-c.tar.gz",
+            "sha256": "8081381f15e42de42df2e93bc546600eca41f37c16de4fdc865d94c6b705d353"
+          }
+        ],
+        "binding": "07f31032304ee1d931273965a1911314b6c5ee42c9a3e0cf20170f6826e98048",
+        "receipt": "bdcf16a55815e359a4b8922af26d4b8926579dddf4e85297ce2b42fa3b060e29",
+        "receiptKind": "set"
+      },
+      "label": "c/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "07f31032304ee1d931273965a1911314b6c5ee42c9a3e0cf20170f6826e98048",
+        "candidate": {
+          "candidateId": "a0e69d1e95913649c3c3ed09f13130cb4bd0056f1c9d9a4ea0366d8e48feaae4",
+          "reportSha256": "ad2e2f8df247a06829664c689d61871606a715d445dc28c8b5d5115a027edaf8",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "c/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "bdcf16a55815e359a4b8922af26d4b8926579dddf4e85297ce2b42fa3b060e29",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "7a617e31d3de84adcc024722c801b266a54b52550bd3d9ab24be639ee770e9df",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-c.tar.gz"
+        ],
+        "id": "c/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 52744573,
+            "path": "archives/transfer-1.0.0-c.tar.gz",
+            "sha256": "5b70240b17de0e109459e4d7144d92cc19eb989d4abf26ebeac95fa30510ca27"
+          }
+        ],
+        "binding": "252009e268d7a91a47e23e835b7cb31cb32244a5f9d4c32c409bc2a461b4ff37",
+        "receipt": "039ef77ebf98f1ee24eeecc7ff13c02e55f36c14dbcb262fabd3936d09349472",
+        "receiptKind": "set"
+      },
+      "label": "c/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "252009e268d7a91a47e23e835b7cb31cb32244a5f9d4c32c409bc2a461b4ff37",
+        "candidate": {
+          "candidateId": "2bf966dd43a49ac12922227d6543a9f2dbd81b25b44bd9eadb8814b5f7d37f9d",
+          "reportSha256": "43e53eea48367264ed67a02336f2037e95dd4bc799c3cb13df84ca03815d7b60",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "c/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "039ef77ebf98f1ee24eeecc7ff13c02e55f36c14dbcb262fabd3936d09349472",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "63ce4ade08f1aa5f36c9ce3acc558b2d732dffa4341fb176c00f8a4786a40280",
+        "target": "c"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "two-build-replay"
+}

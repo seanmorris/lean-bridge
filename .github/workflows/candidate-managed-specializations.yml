@@ -33,6 +33,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/actions/temurin/
             /scripts/
             /src/
             /package.json
@@ -57,10 +58,11 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '8.0.424'
-      - uses: actions/setup-java@v4
+      - uses: ./verifier/.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Restore the digest-pinned third-party-only Maven feed
         if: env.REPAIR_FLAG == '--repair'
         uses: actions/cache@v4

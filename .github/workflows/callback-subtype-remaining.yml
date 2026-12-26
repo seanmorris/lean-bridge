@@ -42,10 +42,11 @@ jobs:
           dotnet-version: '8.0.424'
       - name: Select Java 22
         if: matrix.lane == 'jvm'
-        uses: actions/setup-java@v4
+        uses: ./.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install the checksummed Kotlin 2.2 compiler
         if: matrix.lane == 'jvm'
         timeout-minutes: 10

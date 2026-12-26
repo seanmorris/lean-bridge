@@ -6,6 +6,7 @@
  * @file
  */
 import { sha256 } from "../../capsule/node.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 import { cKeywords } from "../c/generate.mjs";
 import { generateOwnedCValues, ownedCProjectionRequiresValueCopies } from "../c/owned-values.mjs";
 import { planNativeGraphStorage } from "../c/copied-graph-layout.mjs";
@@ -34,7 +35,8 @@ const scalar = {
  * @param options.hostCallbacks - The compiled adapter provides callbacks and copies.
  */
 export const generateOwnedCppValues = (ir, { transferredInputs = false, anchoredResults = false, receiverExports = false, callbackResultAnchors = false, hostCallbacks = true } = {}) => {
-	const options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors };
+	const inputChecks = ir.declarations.some(d => d.source.extensions[parameterNamesKey]);
+	const options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors, inputChecks };
 	let c = generateOwnedCValues(ir, options);
 	if(!c.copies && ownedCProjectionRequiresValueCopies(c))
 		c = generateOwnedCValues(ir, { ...options, valueCopies: true });
@@ -49,6 +51,7 @@ export const generateOwnedCppValues = (ir, { transferredInputs = false, anchored
 	const layout = planNativeGraphStorage(nodes);
 	const occupied = new Set(["Box", "Ok", "Err", "Result", "Resource", "Nat", "Int", "Error", "detail", "std", "boost", "with_recovery"]);
 	if(wholeOwners) for(const name of ["Value", "copy_value"]) occupied.add(name);
+	if(c.checks?.size) occupied.add("checked");
 	const claim = name => {
 		if(typeof name !== "string" || !/^[A-Za-z][A-Za-z0-9_]*$/u.test(name) || name.includes("__") || cKeywords.has(name) || occupied.has(name))
 			throw new TypeError(`Owned C++ value name is reserved or duplicated: ${name}`);

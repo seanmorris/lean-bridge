@@ -61,7 +61,7 @@ test("installed Java and Kotlin aliases retain named contracts and target semant
 		const dependencies = await prepareJvmCorpusDependencies({ directory, handoff, pkg, environment, clean: copiedCleanEnvironment });
 		await rm(directory, { recursive: true, force: true });
 		const jar = join(handoff, pkg.artifacts.find(artifact => artifact.path.endsWith(".jar")).path);
-		const catalog = await checkJvmAliasPackage({ jar, consumer });
+		const catalog = await checkJvmAliasPackage({ jar, consumer, path });
 		const faults = await checkJvmAliasFaults({ consumer, environment, sources, jar, projection: compileCopiedJvmModel(model.bindingIr) });
 		for(const profile of ["java", "kotlin"])
 		{

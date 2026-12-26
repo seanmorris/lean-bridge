@@ -10,6 +10,8 @@ import { finContainerEdgeColumns, finContainerEdgeEntries } from "./fin-containe
 import { finContainerEdgeConsumer } from "./fin-container-edges.mjs";
 
 export const finContainerEdgeJvmChecks = Object.freeze({ java: 14089, kotlin: 14088 });
+/** Counter epochs: the current one, and the one every archive before 2026-12-25 was measured with. */
+export const finContainerEdgeJvmCounters = Object.freeze(["current", "historical-plain"]);
 
 /**
  * Independently enumerate both JVM consumers, including their explicit null-carrier calls.
@@ -85,10 +87,21 @@ export const readFinContainerEdgeJvm = (stdout, profile, expected = finContainer
  * @param component - Original component identity.
  * @param profile - Java or Kotlin consumer, not a claim about a separate Kotlin facade.
  * @param jar - Absolute receipt-pinned component JAR, checked inside the JVM.
+ * @param options - Counter epoch for rebuilding an archived probe.
+ * @param options.counter - Current counter, or the one written before Api.ValidationException existed.
  */
-export const finContainerEdgeJvmProbe = async (model, component, profile, jar) => {
+export const finContainerEdgeJvmProbe = async (model, component, profile, jar, { counter: epoch = "current" } = {}) => {
 	finContainerEdgeColumns(model, component);
 	assert.ok(Object.hasOwn(finContainerEdgeJvmChecks, profile));
+	assert.ok(finContainerEdgeJvmCounters.includes(epoch));
+	// The source fixture has no checked factories, so its Api does not declare ValidationException.
+	// Match the exact nested class by binary name and defining loader without linking against it.
+	// The older archives require the original plain-class expression byte for byte.
+	const finClass = epoch === "current" ? `(error.getClass() == IllegalArgumentException.class
+                    || (error instanceof IllegalArgumentException
+                        && error.getClass().getClassLoader() == org.leanbridge.fincontainers.Api.class.getClassLoader()
+                        && error.getClass().getName().equals("org.leanbridge.fincontainers.Api$ValidationException")))
+                    && ` : "error.getClass() == IllegalArgumentException.class && ";
 	assert.ok(typeof jar === "string" && isAbsolute(jar) && !jar.includes("\0"));
 	const counter = `import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -173,7 +186,7 @@ public final class EdgeCounter {
             String status;
             if (error.getClass() == NullPointerException.class) status = "null";
             else if (error.getClass() == IllegalArgumentException.class && "Nat cannot be negative".equals(error.getMessage())) status = "value";
-            else if (error.getClass() == IllegalArgumentException.class && error.getMessage() != null && error.getMessage().matches("arg[0-9]+(?:\\\\[[0-9]+\\\\]|\\\\?)* is not below its Fin [0-9]+ bound")) status = "fin";
+            else if (${finClass}error.getMessage() != null && error.getMessage().matches("arg[0-9]+(?:\\\\[[0-9]+\\\\]|\\\\?)* is not below its Fin [0-9]+ bound")) status = "fin";
             else throw error;
             recorded(index, name, status, before);
             throw error;

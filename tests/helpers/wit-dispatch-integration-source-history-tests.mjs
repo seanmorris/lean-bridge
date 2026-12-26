@@ -80,12 +80,13 @@ test("WIT dispatch integration refreshes exactly 97 source pins and preserves ev
 });
 
 test("the WIT dispatch producer test stays byte-identical and stops at its executed digest", async () => {
-	const path = "tests/wit-fin.test.mjs", source = await readFile(path, "utf8");
+	const path = "tests/wit-fin.test.mjs", live = await readFile(path, "utf8");
+	const source = beforeFinRefinementSource(path, live, witDispatchSources[path]);
 	assert.equal(sha256(source), witDispatchSources[path]);
 	assert.equal(source, await readFile(witDispatchSnapshot(path), "utf8"));
 	assert.equal(beforeFinRefinementSource(path, source, witDispatchSources[path]), source);
 	assert.notEqual(beforeWitDispatchIntegrationSource(path, source), source);
-	const changed = source + "\n";
+	const changed = live + "\n";
 	assert.equal(beforeFinRefinementSource(path, changed, witDispatchSources[path]), changed);
 });
 

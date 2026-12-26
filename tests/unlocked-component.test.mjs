@@ -18,6 +18,7 @@ import { verifyLakeSnapshotProject } from "../src/build/lake-dependency-snapshot
 import { buildComponentNpmPackages } from "../src/release/component-npm-package.mjs";
 import { verifyComponentPackageReceipt } from "../src/release/component-package-receipt.mjs";
 import { runComponentReproducibilityGate } from "../src/release/component-reproducibility-gate.mjs";
+import { npmEngineRunner } from "./helpers/npm-packaging.mjs";
 import { verifyPublishManifest } from "../src/release/publish-manifest.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
 import { lakeGit, lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
@@ -286,10 +287,14 @@ for(const variant of ["tutorial", "custom", "scalars"]) test(`unlocked ${variant
 		if(variant === "custom")
 		{
 			assert.match(declarations, /export type Word = bigint;/);
-			assert.match(declarations, /add\(arg0: Word, arg1: Word\): Word/);
+			assert.match(declarations, /add\(a: Word, b: Word\): Word/);
+			assert.match(declarations, /isEmpty\(v: string\): boolean/);
 		}
-		else assert.match(declarations, /add\(arg0: bigint, arg1: bigint\): bigint/);
-		assert.match(declarations, /isEmpty\(arg0: string\): boolean/);
+		else
+		{
+			assert.match(declarations, /add\(left: bigint, right: bigint\): bigint/);
+			assert.match(declarations, /isEmpty\(value: string\): boolean/);
+		}
 	}
 });
 
@@ -396,15 +401,15 @@ console.log("finite exports passed");
 	assert.equal(installed.stdout.trim(), "finite exports passed");
 	const declarations = await readFile(join(consumer, "node_modules/onboarding-small/index.d.ts"), "utf8");
 	assert.match(declarations, /export type Word = number;/);
-	assert.match(declarations, /echoWord\(arg0: Word\): Word/);
-	assert.match(declarations, /echoText\(arg0: string\): string/);
-	assert.match(declarations, /echoNat\(arg0: bigint\): bigint/);
-	assert.match(declarations, /chooseWord\(arg0: boolean, arg1: number\): number/);
-	assert.match(declarations, /firstWord\(arg0: number, arg1: string\): number/);
-	assert.match(declarations, /plainWord\(arg0: number\): number/);
-	assert.match(declarations, /bounded\(arg0: bigint\): bigint/);
-	assert.match(declarations, /echoSmall\(arg0: number\): number/);
-	assert.match(declarations, /echoNonEmpty\(arg0: string\): string/);
+	assert.match(declarations, /echoWord\(value: Word\): Word/);
+	assert.match(declarations, /echoText\(value: string\): string/);
+	assert.match(declarations, /echoNat\(value: bigint\): bigint/);
+	assert.match(declarations, /chooseWord\(useValue: boolean, value: number\): number/);
+	assert.match(declarations, /firstWord\(a: number, _b: string\): number/);
+	assert.match(declarations, /plainWord\(value: number\): number/);
+	assert.match(declarations, /bounded\(value: bigint\): bigint/);
+	assert.match(declarations, /echoSmall\(value: number\): number/);
+	assert.match(declarations, /echoNonEmpty\(value: string\): string/);
 	assert.doesNotMatch(declarations, /<T>|\bany\b/);
 	await saveLakeFile(consumer, "index.mts", `import * as api from "onboarding-small";
 const word: number = api.echoWord(4294967295);
@@ -437,6 +442,7 @@ if(word !== 4294967295 || text !== "Lean λ 🙂" || natural !== 2n ** 100n || c
 	await lakeGit(root, "add", ".");
 	await lakeGit(root, "commit", "--quiet", "-m", "Finite specialization source");
 	const result = await runComponentReproducibilityGate({ projectRoot: root
+		, runner: npmEngineRunner
 		, outputRoot: join(directory, "publication"), engineRoot
 		, targets: ["npm"], environment
 		, build: options => buildCanonicalProject({ ...options, runner: transport() }) });
@@ -485,6 +491,7 @@ test("an unlocked publication dry run rebuilds clean clones and verifies the han
 	await lakeGit(root, "commit", "--quiet", "-m", "Unlocked release candidate");
 	const before = await lakeInputState(root);
 	const result = await runComponentReproducibilityGate({ projectRoot: root
+		, runner: npmEngineRunner
 		, outputRoot: join(directory, "gate")
 		, engineRoot, targets: ["npm"], environment
 		, build: options => {

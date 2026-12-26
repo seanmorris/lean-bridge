@@ -23,6 +23,32 @@ predecessor, with a 64 MiB string budget and at most 1,024 entries. Changed text
 is checked again. Unknown text and failed checks are not cached. Verifiers still
 authenticate every recorded source transition and installed execution receipt.
 
+## Choose where test packages build
+
+Author builds use `auto`: Docker, or native Nix when Docker is unavailable. Many
+repository tests instead compile with the Lean and compilers this checkout
+installs under `.toolchains`, and they must say so. Tests that build through the
+shared fixture helpers already ask for the host. When you run any other native,
+PHP-Wasm, owned npm, or npm-with-effects build test directly, set the host
+yourself:
+
+```sh
+LEAN_BRIDGE_BUILD_BACKEND=host node --test tests/owned-subtype-perl-packaging.test.mjs
+```
+
+Without it, the build runs in Docker or Nix.
+
+CI declares the host on each step that compiles with host tools, never for a
+whole workflow. Those steps also set `LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1`,
+so a build inside them that names no backend stops with
+`undeclared-build-backend` instead of quietly taking the default. Steps that run
+refusal tests, which build from deliberately empty environments, declare the
+host without that requirement. Set the requirement locally to check a new test:
+
+```sh
+LEAN_BRIDGE_BUILD_BACKEND=host LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1 node --test tests/YOUR.test.mjs
+```
+
 ## Choose a CI run
 
 Open a pull request for automatic Core, Consumer Matrix, and Pages checks.
@@ -39,6 +65,127 @@ gh workflow run quality.yml --ref YOUR_BRANCH
 gh workflow run consumer-matrix.yml --ref YOUR_BRANCH
 gh workflow run performance.yml --ref YOUR_BRANCH
 ```
+
+## Check CI dependencies before a long run
+
+Run these checks from the repository root. They do not download a compiler
+or start a hosted job.
+
+```sh
+node scripts/audit-ci-provisioning.mjs
+node scripts/audit-ci-provisioning.mjs --list
+node --test tests/helpers/ci-provisioning-tests.mjs
+node --test tests/helpers/bounded-apt-tests.mjs
+```
+
+The inventory counts matching lines in workflows and local actions. The
+second command prints the file, line, job, and dependency. An `after-test`
+entry means the command follows a test in the same job's source. Inspect
+the matrix condition and the command before assuming it accesses the network:
+some invocations verify a local copy. The scan cannot see downloads inside
+third-party tools. The Consumer Matrix blocks live Java discovery and late
+SDK, browser, apt, pip, and test-registry installs before starting its long jobs.
+
+The Linux JVM jobs check the Temurin 22.0.2+9 archive against a fixed SHA-256
+before extraction, including on cache hits. On a miss, the installer tries
+the release URL, an optional mirror, and the pinned GitHub asset ID. Both
+GitHub routes depend on GitHub. For an independent cold-start fallback, set
+the repository variable `LEAN_BRIDGE_TEMURIN_MIRROR` to the complete HTTPS
+URL of the same archive on a separate host. Use a public, credential-free
+URL. A different build with the same version number will fail verification.
+Each workflow passes the URL through the Temurin action's optional
+`mirror` input. Read the repository variable in the workflow, since
+the composite action cannot read the `vars` context directly.
+
+### How CI handles interrupted downloads
+
+Git reads `.gitattributes` even in directories excluded from a sparse
+checkout. The Consumer Matrix and its Perl workflow fetch those files as
+one batch for the requested commit. The checkout template contains their
+Git objects and an empty `info` directory where the checkout action writes
+its sparse patterns. It does not include history, Git settings, or archived
+packages. If the batch fails three times, the checkout action can still
+fetch the files itself. Keep the two prefetch scripts identical: neither
+workflow has access to a local action before checkout.
+
+Each job needs its own template. Run the prefetch once before each checkout
+that sets `GIT_TEMPLATE_DIR`. In the support summary, run it first: the
+checkout runs even if the C or C++ acceptance check fails. Run
+`node --test tests/helpers/ci-provisioning-tests.mjs` to check the order
+in each job and test the fallback offline.
+
+If a cached Kotlin or Wasmtime archive fails its checksum, the installer
+tries the release URL and then the pinned GitHub asset. Only a verified
+download can replace the cached file or the destination. If neither
+download passes verification, the job stops and keeps both files intact.
+
+Lean, Emscripten, PHP, and PHP-Wasm source builds reuse a checkout at the
+required commit. Otherwise, the bootstrap script tries the pinned revision
+up to three times. A revision mismatch stops the build.
+
+In the Consumer Matrix, Maven setup skips installed system packages and
+can use Maven 3.9.11 from the runner. If apt needs packages, it downloads
+them before installation. After a failed download, it retries once,
+preferring `archive.ubuntu.com` when the runner lists it. Installation
+runs once, without network access. Browser jobs use the same mirror
+preference on retry through `scripts/install-playwright-browsers.sh`.
+
+### Retry a failed consumer job
+
+Check the first failed setup step before investigating missing uploads.
+If a dependency was unavailable, restore it and rerun the failed jobs on
+the same commit. The Node and browser suite and the combined native
+installation are separate required jobs. A failed native installation does
+not require rerunning a successful Node suite.
+
+The combined installation and both Fin checks share the Nix-built runtime
+for that run. Each checks the archive digest from the producer before
+extracting it and builds its own engine. GitHub retains the archive for
+seven days. If it expires, rerun the runtime producer and its dependent
+jobs. Do not substitute an archive from a different run.
+
+## Check both current packages and archived builds
+
+When you change a generated parameter name, a type, or a report format,
+test what a new package exposes and replay what earlier packages shipped.
+For optional parameters and proof erasure, run these checks from the
+repository root with the Git history and evidence directories available:
+
+```sh
+node --test --test-concurrency=1 tests/optional-parameter-installed-contract.test.mjs \
+  tests/helpers/direct-proof-erasure-php-tests.mjs
+node --test --test-concurrency=1 tests/optional-parameter-complete-hosted-evidence.test.mjs \
+  tests/direct-proof-erasure-complete-hosted-evidence.test.mjs
+```
+
+The first command checks generated signatures and callers. The second
+replays both authoring routes for each host. The verifier uses the pinned
+producer commit to choose the expected signatures. For example, both
+archived Ruby callers used `arg0`, while current callers use `value0`.
+Do not let the report choose its own expected format.
+
+If a route fails, the replay lists the other failing routes before it stops.
+An invalid archive digest stops replay immediately. Fix the verifier or the
+generator responsible for the mismatch; keep the original evidence intact.
+
+## Check a new PHP-Wasm report or replay an old one
+
+Use `--directory` for a new Fin, Subtype, or Subtype entry run. The checker
+requires the current compiler and runtime pins. An old package does not count
+as a new run, even if the same inputs still give the same answers.
+
+To repeat the checks on the October 10, 2026 reports, use the dated replay
+option. For example:
+
+```sh
+node scripts/check-php-wasm-subtype-reports.mjs \
+  --replay-20261010 docs/evidence/php-wasm-subtype-installed-20261010
+```
+
+The checker first matches each report to its original SHA-256 digest. It
+then checks both source routes with the compiler settings from that build.
+The direct Fin and instrumented Subtype entry checkers accept the same
+option for their own reports.
 
 ## Run the complete PHP-Wasm entry matrix
 

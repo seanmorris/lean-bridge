@@ -31,6 +31,12 @@ The implemented build chain includes:
 - deterministic package projections that cannot rebuild the component; and
 - byte and file-mode comparison across clean rebuilds.
 
+Packages for every native target build in a locked native engine, run through Docker or native Nix. It starts from an empty environment with its own Lean, C compiler, Perl, and Python. Each other toolchain family comes in its own engine output, used only by builds that need it: Ruby, PHP, and .NET; JDK 22 and Kotlin 2.2.0; Rust 1.90.0, with its crates fetched by checksum; and wasm-tools with the Wasmtime C API. Its shared libraries carry no Nix store paths, two builds of one source produce identical archives, and Docker and native Nix produce byte-identical wheels. Its CPAN packages carry their XS as source, compiled at install against the consumer's Perl.
+
+npm packages with IO, host imports, tasks, or async iterators build in a locked npm effects engine, and PHP-Wasm packages build in a locked PHP-Wasm engine. A set that combines targets builds each member in its own engine. Every engine builds from a copy of the project and its locked Lake dependencies that the build stages beside its request, and refuses a copy whose configuration, source tree, or Lake snapshot differs from the hashes in that request. A build with the author's installed tools runs only when the author sets `LEAN_BRIDGE_BUILD_BACKEND=host`, and `lean-bridge publish` refuses its packages. Every build with a package-set receipt writes `builder-identity.json`, which `lean-bridge verify` reports as a claim.
+
+Docker and Nix builds pack every npm package inside a locked engine, with the engine's Node. The shared runtime's version records the Node that packed it, so it does not follow the Node installed on the author's machine. A host build packs with the author's Node.
+
 [Component engine evidence](evidence/native-component-engine.md), [Docker engine evidence](evidence/docker-component-engine.md), [side-module evidence](evidence/plain-component-side-module.md), and [artifact manifest evidence](evidence/component-artifact-manifest.md) retain the build details.
 
 ## Generated runtime behavior
@@ -107,6 +113,7 @@ The runtime measurements in the [README](../README.md#runtime-performance) link 
 Current blockers include:
 
 - passing clean-room sessions from a real Lean author, JavaScript consumer, and Python consumer;
+- builds in Docker or Nix for C, C++, Rust, .NET, JVM, Ruby, native PHP, WIT/WASI, PHP-Wasm, and npm packages with effects;
 - an independent release reconstruction outside this repository's workflow boundary;
 - a reviewed production deployment profile and human assurance approval;
 - elaborator-backed extraction for the full supported Lean language surface;

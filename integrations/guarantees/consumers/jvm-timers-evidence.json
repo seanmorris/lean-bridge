@@ -1,0 +1,102 @@
+[
+  {
+    "name": "timers",
+    "language": "java",
+    "route": "ordinary",
+    "parameter": "n",
+    "receiptSha256": "dca0a61b5bffb48f97ccdce68435e2a2fa917c1a3a276233e6e320fe1759a5ab",
+    "archives": [
+      {
+        "bytes": 51435333,
+        "path": "archives/timers-1.0.0.jar",
+        "sha256": "75c659edbc0548d6878d41b814c75d3a55652c1612cb0ee29597cd462726fbc7"
+      },
+      {
+        "bytes": 751,
+        "path": "archives/timers-1.0.0.pom",
+        "sha256": "de7bdd227369041a1bb06cfe026044dfce8365ffeae009cfc8bcf1bcac795b24"
+      }
+    ],
+    "bindingIrSha256": "8fbcfe35299d009be8a6803ca44ace746ca49574630759a551d1fe1e96974515",
+    "sourcesSha256": "259d23f7c17d14444520f31f3f29bd7bda2d99c796df6f2a77f5d5ecef3093b2",
+    "apiSha256": "5af7809ed23ea90ebbd699ac05b636b3ddd8561f96ce9339cca28f212c2f7d80",
+    "clientSha256": "4016a35cbb94078dd4b5eb55a68f7407a0c3599a74100cd6ab66d2f4cd63c65a",
+    "rejected": [],
+    "output": "task=42 stream=2 recovered=1"
+  },
+  {
+    "name": "timers",
+    "language": "kotlin",
+    "route": "ordinary",
+    "parameter": "n",
+    "receiptSha256": "dca0a61b5bffb48f97ccdce68435e2a2fa917c1a3a276233e6e320fe1759a5ab",
+    "archives": [
+      {
+        "bytes": 51435333,
+        "path": "archives/timers-1.0.0.jar",
+        "sha256": "75c659edbc0548d6878d41b814c75d3a55652c1612cb0ee29597cd462726fbc7"
+      },
+      {
+        "bytes": 751,
+        "path": "archives/timers-1.0.0.pom",
+        "sha256": "de7bdd227369041a1bb06cfe026044dfce8365ffeae009cfc8bcf1bcac795b24"
+      }
+    ],
+    "bindingIrSha256": "8fbcfe35299d009be8a6803ca44ace746ca49574630759a551d1fe1e96974515",
+    "sourcesSha256": "259d23f7c17d14444520f31f3f29bd7bda2d99c796df6f2a77f5d5ecef3093b2",
+    "apiSha256": "0092dddfd8944ee9dd8ace0b08e531cf7d1325404e64996990052d90efa52046",
+    "clientSha256": "3b5e93a811e060ecc0753ced51848629f5f1c4c84b14aedd56ac409b09e95b4c",
+    "rejected": [],
+    "output": "task=42 stream=2 recovered=1"
+  },
+  {
+    "name": "timers",
+    "language": "java",
+    "route": "reviewed",
+    "parameter": "n",
+    "receiptSha256": "6e77402a9e3e58aaecbc950368a2804d362f116d88a0d62ea77508c1d62c387a",
+    "archives": [
+      {
+        "bytes": 51435368,
+        "path": "archives/timers-1.0.0.jar",
+        "sha256": "4b5ea9e976a1a2529d871f609268d44b6660b3ad7ed758670eca1de4a7b93d11"
+      },
+      {
+        "bytes": 751,
+        "path": "archives/timers-1.0.0.pom",
+        "sha256": "de7bdd227369041a1bb06cfe026044dfce8365ffeae009cfc8bcf1bcac795b24"
+      }
+    ],
+    "bindingIrSha256": "8fbcfe35299d009be8a6803ca44ace746ca49574630759a551d1fe1e96974515",
+    "sourcesSha256": "7858c9660765cf39d8055175d7c3d0bb880ba59c8c1d8b8b172bc4502a9ca99b",
+    "apiSha256": "5af7809ed23ea90ebbd699ac05b636b3ddd8561f96ce9339cca28f212c2f7d80",
+    "clientSha256": "4016a35cbb94078dd4b5eb55a68f7407a0c3599a74100cd6ab66d2f4cd63c65a",
+    "rejected": [],
+    "output": "task=42 stream=2 recovered=1"
+  },
+  {
+    "name": "timers",
+    "language": "kotlin",
+    "route": "reviewed",
+    "parameter": "n",
+    "receiptSha256": "6e77402a9e3e58aaecbc950368a2804d362f116d88a0d62ea77508c1d62c387a",
+    "archives": [
+      {
+        "bytes": 51435368,
+        "path": "archives/timers-1.0.0.jar",
+        "sha256": "4b5ea9e976a1a2529d871f609268d44b6660b3ad7ed758670eca1de4a7b93d11"
+      },
+      {
+        "bytes": 751,
+        "path": "archives/timers-1.0.0.pom",
+        "sha256": "de7bdd227369041a1bb06cfe026044dfce8365ffeae009cfc8bcf1bcac795b24"
+      }
+    ],
+    "bindingIrSha256": "8fbcfe35299d009be8a6803ca44ace746ca49574630759a551d1fe1e96974515",
+    "sourcesSha256": "7858c9660765cf39d8055175d7c3d0bb880ba59c8c1d8b8b172bc4502a9ca99b",
+    "apiSha256": "0092dddfd8944ee9dd8ace0b08e531cf7d1325404e64996990052d90efa52046",
+    "clientSha256": "3b5e93a811e060ecc0753ced51848629f5f1c4c84b14aedd56ac409b09e95b4c",
+    "rejected": [],
+    "output": "task=42 stream=2 recovered=1"
+  }
+]

@@ -40,7 +40,7 @@ test("installed C/C++/Cargo/PyPI/npm archives combine callback lifetimes, receiv
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const runtimeRoot = resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy");
 	const inputs = await buildJavaScriptWasmCompilerInputs({ outputRoot: join(root, "inputs")
-		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3-browser") });
+		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser") });
 	const candidate = await buildCliNpmPackage({ outputRoot: join(root, "candidate"), javascriptWasmInputsRoot: inputs.directory, runtimeRoot });
 	assert.equal(candidate.report.javascriptWasmInputsIncluded, true);
 	const cliArchive = await readFile(candidate.archive);
@@ -48,7 +48,7 @@ test("installed C/C++/Cargo/PyPI/npm archives combine callback lifetimes, receiv
 	const interpreters = JSON.parse(process.env.LEAN_BRIDGE_COLLECTION_PYTHONS ?? JSON.stringify([resolve(".toolchains/python311/bin/python3.11"), resolve(".toolchains/python312/bin/python3.12")]));
 	assert.equal(interpreters.length, 2);
 	const environment = { ...nativeFixtureEnvironment(["c", "cpp", "rust", "python"])
-		, LEAN_BRIDGE_BUILD_BACKEND: "auto", LEAN_BRIDGE_PYTHON: interpreters[0]
+		, LEAN_BRIDGE_PYTHON: interpreters[0]
 		, CARGO_HOME: process.env.CARGO_HOME ?? resolve(".toolchains/cargo-copied")
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk") };
 	for(const key of ["LEAN_BRIDGE_RUNTIME_ROOT", "LEAN_BRIDGE_JS_INPUTS", "LEAN_BRIDGE_JS_TARGET_RUNTIME", "NODE_PATH", "NODE_OPTIONS"]) delete environment[key];

@@ -5,6 +5,8 @@
  */
 import { canonicalJson } from "../../capsule/node.mjs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { publicParameterNames } from "../../binding-ir/public-parameters.mjs";
 import { generateNativeCallableGraphCalls } from "../c/native-callable-graph-calls.mjs";
 import { perlStringLiteral } from "./naming.mjs";
 import { generateCallablePerlGraphXs } from "./callable-graph-xs.mjs";
@@ -21,10 +23,35 @@ export const generateCallablePerlGraphPackage = (model, receipt) => {
 	const checkedHostCallbacks = [...generated.callbacks.values()].some(callback => callback.direction === "host");
 	const native = generateNativeCallableGraphCalls(ir, model.copiedGraph, {
 		initializer: receipt.initializer, finDirections: true
+		, nativeRecovery: generated.checked
 	});
 	if(canonicalJson(generated.layout) !== canonicalJson(native.layout)) throw new TypeError("Perl and native callable layouts differ");
 	const prefix = native.layout.prefix, publicModule = `lib/${moduleName.replaceAll("::", "/")}.pm`;
-	const header = native.header.replace(/^(uint32_t|void) ([a-zA-Z_][a-zA-Z0-9_]*\()/gm, '__attribute__((visibility("hidden"))) $1 $2');
+	const declarations = native.header.replace(/^(uint32_t|void) ([a-zA-Z_][a-zA-Z0-9_]*\()/gm, '__attribute__((visibility("hidden"))) $1 $2');
+	const header = generated.checked
+		? declarations.replace(/^const char \*/gmu, '__attribute__((visibility("hidden"))) $&') : declarations;
+	const help = fn => {
+		const slots = publicParameterNames(fn.declaration, name => name.replace(/[^A-Za-z_0-9]/gu, "_").replace(/^[0-9]/u, "arg_$&"));
+		const title = `=head2 ${fn.publicName}\n\nCalls C<${fn.declaration.source.declaration}> in the compiled Lean component.\n`;
+		if(!slots && !generated.checked) return title;
+		const names = slots ?? fn.parameters.map((_, index) => "arg" + index);
+		const signature = fn.publicName + "(" + names.map(name => "$" + name).join(", ") + ")";
+		const lines = [title, `    ${moduleName}::${signature}`];
+		const hosts = names.filter((_, i) => fn.parameters[i].callback?.direction === "host");
+		if(generated.checked && hosts.length)
+			lines.push(`    ${moduleName}::InputChecks::${signature}`, `    ${moduleName}::Checked::${signature}`
+				, "", "Use a Runtime::Callback with a recovery value for " + hosts.join(", ") + ".");
+		const closure = fn.result.callback;
+		if(closure)
+		{
+			const method = generated.checked && closure.refuses ? "call_checked" : "call";
+			const args = closure.parameters.map((_, i) => "$arg" + i).join(", ");
+			lines.push("", `    $closure->${method}(${args})`, "", "Call the returned function on this thread. Close it when finished.");
+		}
+		for(const line of editorOverview(ir, fn.declaration, names))
+			if(line) lines.push("", line.replace(/^=/u, "E<61>"));
+		return lines.join("\n") + "\n";
+	};
 	const sources = model.sourceIdentity.modules.map(item => `${perlStringLiteral(item.module)} => ${perlStringLiteral(item.source.sha256)}`).join(", ");
 	const lifecycle = `static int lpg_ready(void) { return ng_ready(); }
 static void lpg_retire(void) { lean_bridge_native_runtime_retire(); }
@@ -46,7 +73,16 @@ ${moduleName} - Generated recursive values and synchronous Lean callbacks
 
 =head1 API
 
-${generated.functions.map(fn => `=head2 ${fn.publicName}\n\nCalls C<${fn.declaration.source.declaration}> in the compiled Lean component.\n`).join("\n")}
+${generated.functions.map(help).join("\n")}${generated.checked ? `
+=head1 CHECKED CALLS
+
+For host callbacks, InputChecks checks the recovery value without calling
+your code. Checked checks it again before the call and reports a rejected
+reply. On returned closures with checked inputs, use call_checked.
+C<${moduleName}::Checked::Error> provides code, argument (zero-based), and
+path (an array reference within that argument). Conversion and lifetime
+errors remain exceptions. Your callback's own exceptions pass through unchanged.
+` : ""}
 =head1 VALUES
 
 Records and variants use generated named-field classes. Arrays, Lists and

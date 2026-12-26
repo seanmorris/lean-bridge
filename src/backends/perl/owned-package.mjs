@@ -7,6 +7,7 @@ import { canonicalJson, sha256 } from "../../capsule/node.mjs";
 import { generateOwnedCPackage } from "../c/owned-package.mjs";
 import { generateOwnedPerlXs } from "./owned-xs.mjs";
 import { perlStringLiteral } from "./naming.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
 
 export const ownedPerlXsSeal = "__LEAN_BRIDGE_OWNED_XS_SHA256__";
 
@@ -44,6 +45,21 @@ export const generateOwnedPerlPackage = ({ model, receipt, metadata, moduleName,
 		, [...declaration.receiver ? ["receiver"] : [], ...declaration.parameters.map(site => site.name)]]));
 	const sources = model.sourceIdentity.modules.map(item => `${q(item.module)} => ${q(item.source.sha256)}`).join(", ");
 	const identityArgs = `${q(receipt.runtimeIdentity)}, { ${sources} }, ${q(model.component.id)}, ${q(receipt.nativeLibrary.sha256)}`;
+	const hasChecks = Boolean(generated.c.checks?.size);
+	const help = fn => {
+		if(!fn.slots) return "";
+		const d = model.bindingIr.declarations.find(item => item.id === fn.id);
+		const args = fn.slots.map(slot => "$" + slot).join(", ");
+		const lines = [`    ${moduleName}::${fn.publicName}(${args})`];
+		if(generated.c.checks.has(fn.cName))
+			lines.push(`    ${moduleName}::InputChecks::${fn.publicName}(${args})`);
+		for(const line of editorOverview(model.bindingIr, d, fn.slots))
+			if(line) lines.push("", line.replace(/^=/u, "E<61>"));
+		if(fn.anchor !== undefined) lines.push("", "Keep " + fn.slots[fn.anchor] + " open while using the borrowed result.");
+		for(const index of fn.transfers ?? [])
+			lines.push("", "The operation takes ownership of " + fn.slots[index] + " when Lean receives it.");
+		return "\n" + lines.join("\n") + "\n";
+	};
 	const pm = `${generated.valuesSource}
 package ${moduleName};
 use LeanBridge::Runtime;
@@ -79,14 +95,14 @@ $bootstrap->(__PACKAGE__, $VERSION);
 sub CLONE_SKIP { 1 }
 1;
 
-__END__
+__END__${hasChecks ? "\n\n=encoding utf8\n" : ""}
 =head1 NAME
 
 ${moduleName} - Generated owned Lean values${hostCallbacks ? " and synchronous callbacks" : ""}
 
 =head1 API
 
-${generated.functions.map(fn => `=head2 ${fn.publicName}\n\nCalls C<${declarations.get(fn.id)}> in the compiled Lean component.\n${fn.transfers?.length ? `\nConsumes resource leases in ${fn.transfers.map(index => `C<${parameters.get(fn.id)[index]}>`).join(", ")} at the Lean call boundary.\n` : ""}`).join("\n")}
+${hasChecks ? "InputChecks accepts the same arguments as the operation. It returns nothing on success and throws on failure. It does not run the operation, invoke callbacks, move resources, or extend a borrow. The operation checks again when you call it.\n\n" : ""}${generated.functions.map(fn => `=head2 ${fn.publicName}\n\nCalls C<${declarations.get(fn.id)}> in the compiled Lean component.\n${help(fn)}${fn.transfers?.length ? `\nConsumes resource leases in ${fn.transfers.map(index => `C<${parameters.get(fn.id)[index]}>`).join(", ")} at the Lean call boundary.\n` : ""}`).join("\n")}
 ${generated.c.hostFieldCalls.length ? "The C<_with_host_fields> calls accept an input record containing code references or live Lean functions. Code references are borrowed for that call only. A returned record never extends their lifetime.\n\n" : ""}=head1 VALUES AND OWNERSHIP
 
 Records and variants use generated named-field classes. Arrays, Lists and

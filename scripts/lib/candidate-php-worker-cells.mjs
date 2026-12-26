@@ -23,12 +23,17 @@ export function phpWorkerKeys(r)
 	const repaired="3c79dfe14dcb9463f933d96392f743cd694376e1bfe91074255345490c523285";
 	// Both historical runs used the client from before the stderr guard.
 	const client="32931ea54a9cfec6bbe7776b867c12b01deb7cd57728671f0ce83b6ed97c5f00";
+	// Replay the receipt verifier that was shipped with this worker candidate.
+	const receipt="src/release/package-set-receipt.mjs";
+	const receiptPin="5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e";
 	const sources=phpWorkerSources(path=>{
 		const bytes=readFileSync(new URL("../../"+path,import.meta.url));
 		if(path===phpWorkerTest)return beforeInstalledReleaseSource(path,bytes,client);
+		if(path===receipt)return beforeInstalledReleaseSource(path,bytes,receiptPin);
 		return path===runner?beforeInstalledReleaseSource(path,bytes,repaired):bytes;
 	});
 	assert.equal(sources[phpWorkerTest],client);
+	assert.equal(sources[receipt],receiptPin);
 	assert.equal(sources[runner],repaired);
 	assert.deepEqual(c.pins,{...sources,[runner]: "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651"});
 	const keys=["control",...["first","second"].flatMap(p=>routes.map(v=>p+"-"+v))];

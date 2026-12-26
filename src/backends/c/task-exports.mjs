@@ -9,9 +9,40 @@ import { emitRetainedTask, retainedLean, retainedPrototypes, retainedTask, wasmR
 import {nativeOnceC,nativeOnceLean,nativeOncePrototypes} from "../native/task-callback.mjs";
 import { cResourceApi, cResourceSupport, taskResourceTypes } from "./task-resources.mjs";
 import { cHostCallbacks } from "./task-host-callback.mjs";
+import { hostSlots, publicComment } from "./editor.mjs";
+import { hostExportSummary } from "../../analyze/host-export-model.mjs";
 
 const baseStatuses = "OK PENDING END TYPED_ERROR IO_ERROR INVALID CLOSED BUSY IDLE WRONG_CONTEXT UNAVAILABLE NO_MEMORY LIMIT".split(" ");
 const qualified = /^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*$/u;
+
+const entryHelp = (entry, names, budgets) => {
+	const lines = ["Call on the main thread."];
+	if(!entry.delivery)
+	{
+		lines.push("This call finishes before returning. Read the output only on OK.");
+		return lines;
+	}
+	lines.push("Start with a zero-initialized handle.");
+	if(entry.delivery === "iterator")
+		lines.push("Call _next to read one item. END closes the cursor. Call _close to stop early.");
+	else
+	{
+		if(entry.delivery === "async-iterator") lines.push("Call _pull once per item. Wait for _take before the next pull.");
+		lines.push("Check _poll for readiness, then call _take. Use _close to stop waiting.");
+	}
+	if(retainedTask(entry))
+	{
+		lines.push("The task retains the callbacks. Release your own references after starting it.",
+			"Read Lean startup errors and callback failures from _take.");
+		for(const slot of budgets?.get(entry.declaration) ?? [])
+			lines.push("Lean can call " + names[slot] + " at most once per task, even if the call fails.");
+	}
+	else if(entry.effect === "EIO" || entry.effect === "IO")
+		lines.push("If startup fails, this call returns an error instead of a handle.");
+	if(entry.taskIO) lines.push("If the running task reports an IO error, _take returns TASK_IO_ERROR.");
+	if(entry.stepError || entry.stepIO) lines.push("A failed Lean step closes the sequence.");
+	return lines;
+};
 
 // The CLR runs its managed shutdown event on a foreign thread. Normal
 // process return runs libc exit handlers on the original native owner. This
@@ -126,9 +157,29 @@ export const generateCTaskExports = options => {
 		, ...retained ? [wasm ? wasmRetainedLean(entryPrefix+"_cb") : retainedLean] : []
 		, ...hasBudget ? ["  | callbackDenied (error : IO.Error)\n"+nativeOnceLean] : []
 		, ...wasm && retained ? [`@[extern "${entryPrefix}_cb_factory"] opaque cbTrackFactory {α : Type} (port : @& CallbackPort) (task : @& Task α) : BaseIO Unit`] : []];
-	const fn = (name, args, body) => {
-		const signature = `${p}_status ${name}(${args.join(", ") || "void"})`;
-		symbols.push(name); prototypes.push(signature + ";"); functions.push(`${signature} {\n    ${body}\n}`);
+	const declarationsByName = publicC && options.api
+		? new Map(options.api.declarations.map(d => [d.source.declaration, d])) : null;
+	const fn = (name, args, body, entry) => {
+		const signature = params => `${p}_status ${name}(${params.join(", ") || "void"})`;
+		const inputs = [...args];
+		if(entry && declarationsByName)
+		{
+			const d = declarationsByName.get(entry.declaration);
+			if(!d || d.name !== entry.name || d.parameters.length !== entry.parameters.length
+				|| d.parameters.some((a, i) => a.name !== entry.parameters[i].name))
+				throw new TypeError("C task signature differs from the public declaration: " + entry.declaration);
+			const names = hostSlots(p, d.parameters, ["io_error"]);
+			for(const [i, slot] of names.entries())
+			{
+				const suffix = " v" + i;
+				if(!inputs[i].endsWith(suffix)) throw new TypeError("Unexpected C input slot for " + entry.declaration);
+				inputs[i] = inputs[i].slice(0, -suffix.length) + " " + slot;
+			}
+			const doc = d.documentation.summary === hostExportSummary(entry)
+				? { ...d, documentation: { ...d.documentation, summary: "" } } : d;
+			prototypes.push(publicComment(options.api, doc, names, entryHelp(entry, names, budgets)));
+		}
+		symbols.push(name); prototypes.push(signature(inputs) + ";"); functions.push(`${signature(args)} {\n    ${body}\n}`);
 	};
 	const resourceHeader = cResourceApi(p, resources, fn);
 	const host = publicC && retained && cHostCallbacks({ p, values, fn, types, prototypes, functions, symbols });
@@ -198,7 +249,7 @@ export const generateCTaskExports = options => {
 				: async ? "s = lb_subscribe(owner, v);" : `s = ${item.read}(v, out);`}
         }
     }
-    lean_dec(io); ${handle ? "if (s == LB(OK)) { out->id = owner->id; out->domain = lb_domain; } else lb_drop(owner);" : ""} return s;`);
+    lean_dec(io); ${handle ? "if (s == LB(OK)) { out->id = owner->id; out->domain = lb_domain; } else lb_drop(owner);" : ""} return s;`, e);
 		if(direct)
 		{
 			fn(`${n}_next`, [`${h} *h`, values.out(item, "out"), ...step ? [values.out(step, "error")] : [], ...e.stepIO ? [`${p}_buffer *message`] : []],

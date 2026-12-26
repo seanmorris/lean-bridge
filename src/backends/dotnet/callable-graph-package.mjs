@@ -18,6 +18,7 @@ export const generateCallableDotnetGraphPackage = (ir, evidence = null) => {
 	const recovery = [...model.callbacks.values()].some(callback => callback.direction === "host");
 	const generated = generateCallableDotnetGraphSources(model, evidence);
 	const publicFiles = [path + "/Values.cs", path + "/Api.cs"], internalFiles = [path + "/Runtime.cs", path + "/Calls.cs"];
+	if(generated.files["Checked.cs"]) publicFiles.push(path + "/Checked.cs");
 	const project = path + "/" + model.assembly + ".csproj", packageFiles = [project, "NuGet.Config"];
 	const files = Object.fromEntries(Object.entries(generated.files).map(([name, contents]) => [path + "/" + name, contents]));
 	files[project] = `<Project Sdk="Microsoft.NET.Sdk">
@@ -59,7 +60,13 @@ returned as successful output. Returned Lean closures validate Fin, selected
 Subtype and checked-record inputs before their body runs and remain usable after rejection.
 
 ` : ""}
-Conversions allow 128 value levels, 262144 visited nodes, a 16 MiB native-copy
+${generated.files["Checked.cs"] ? `Use the Checked namespace to copy the inputs before a call. TryCreate
+does not run your callback. Call uses the saved data and the live delegate.
+A ValidationException identifies a rejected fallback or closure argument.
+For a rejected reply, inspect LeanBridgeException.Issue. Other bridge
+failures have no validation issue. Argument and array indexes start at zero.
+
+` : ""}Conversions allow 128 value levels, 262144 visited nodes, a 16 MiB native-copy
 budget and a separate 16 MiB accounted storage budget. Native reentry allows 64
 active calls; returned closures share 4096 identity slots. These limits do not
 bound Lean working memory or all CLR allocation overhead. Cycles, negative Nat,

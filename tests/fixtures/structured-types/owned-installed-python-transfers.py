@@ -2,6 +2,7 @@ import copy
 import dataclasses
 import json
 import math
+import sys
 import threading
 import lean_owned_aggregates as api
 
@@ -75,9 +76,14 @@ def mixed(error=False):
                      chain(3))
 
 def run():
-    check("Consume resource leases in arg0" in api.retain_ticket.__doc__)
-    check(api.bundle.__doc__.splitlines()[0] ==
-          "Consume resource leases in arg0, arg2 at the Lean call boundary.")
+    # The independent review names its own parameters. The ordinary build
+    # takes them from the binders in Owned.lean.
+    ticket_name, bundle_names = {
+        "ordinary": ("ticket", "primary, peers"),
+        "reviewed": ("arg0", "arg0, arg2"),
+    }[sys.argv[1]]
+    check(f"Transfer {ticket_name} when Lean takes ownership." in api.retain_ticket.__doc__)
+    check(f"Transfer {bundle_names} when Lean takes ownership." in api.bundle.__doc__)
     first = ticket()
     alias, independent = copy.copy(first), first.retain()
     received = api.retain_ticket(first)

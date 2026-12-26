@@ -3,6 +3,9 @@
  *
  * @file
  */
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { publicParameterNames } from "../../binding-ir/public-parameters.mjs";
+import { dotnetParameter } from "./checked.mjs";
 import { generateOwnedDotnetConversions } from "./owned-conversions.mjs";
 import { ownedDotnetCallables } from "./owned-callables.mjs";
 import { ownedDotnetRuntime } from "./owned-runtime.mjs";
@@ -10,6 +13,33 @@ import { dotnetGraphException } from "./copied-graph-runtime.mjs";
 import { ownedDotnetTransfers } from "./owned-transfers.mjs";
 import { ownedDotnetAnchoredCall, ownedDotnetOriginalTransfers, ownedDotnetWholeGuard } from "./owned-borrows.mjs";
 import { dotnetHostFieldWriter, ownedDotnetCallbackArguments } from "./owned-callback-arguments.mjs";
+
+const publicCall = (ir, fn, result, parameterType, preflight) => {
+	const d = ir.declarations.find(item => item.id === fn.id);
+	const names = publicParameterNames(d, dotnetParameter);
+	const slots = names ?? fn.parameters.map((_, i) => "arg" + i);
+	const args = slots.map(name => names ? "@" + name : name);
+	const params = args.map((arg, i) => parameterType(fn, i) + " " + arg);
+	const call = `    public static ${preflight ? "void" : result} ${fn.publicName}(${params.join(", ")}) => Interop.OwnedLoader.Bindings.${fn.method}(${args.join(", ")}${preflight ? ", validateOnly: true" : ""});`;
+	if(!names && (slots.length || !d.source.extensions["lean-lang.org/source-position"]))
+		return (fn.transfers?.length ? `    /// <summary>Consumes resource leases in ${fn.transfers.map(i => slots[i]).join(", ")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership.</summary>\n` : "") + call;
+	const notes = preflight ? ["The operation checks again. A successful check does not keep a borrowed value alive."]
+		: editorOverview(ir, d, slots).filter(Boolean);
+	const summary = preflight ? `Check the arguments to Api.${fn.publicName} without moving resources or running the operation or a callback.`
+		: d.documentation.summary || d.documentation.details ? notes.shift() : "Call " + fn.publicName + ".";
+	const lines = [`<summary>${summary}</summary>`];
+	for(const [i, name] of slots.entries())
+	{
+		const detail = fn.transfers?.includes(i) ? preflight ? "Check that this input can be transferred. It stays open."
+			: "Transfers ownership when Lean receives the call. Aliases close. An independent retain stays open."
+			: fn.anchor === i ? "Keep this owner open while using the borrowed result."
+				: "Used during the call.";
+		lines.push(`<param name="${name}">${detail}</param>`);
+	}
+	if(!preflight && fn.transfers?.length) notes.push("An error before the transfer leaves your input open.");
+	if(notes.length) lines.push("<remarks>" + notes.map(line => "<para>" + line + "</para>").join("") + "</remarks>");
+	return lines.map(line => "    /// " + line + "\n").join("") + call;
+};
 
 /**
  * Library authentication is supplied by OwnedLoader. These bindings only accept
@@ -27,6 +57,7 @@ export const generateOwnedDotnetCalls = (ir, options = {}) => {
 	const names = new Map(model.nativeTypes.map(node => [node.id, node.publicType]));
 	const exportCalls = model.functions.flatMap((fn, index) => ownedDotnetCallbackArguments(c, fn)
 		.map((variant, overload) => ({ ...variant, method: `Call${index}${overload ? `Native${overload}` : ""}` })));
+	const checks = exportCalls.filter(fn => c.checks?.has(fn.cName));
 	const calls = [
 		...exportCalls
 		, ...c.retains.map(fn => ({ ...fn, method: `Retain${nodes.get(fn.id).index}`, handle: true, ...wholeOwners ? { rawResult: true } : {} }))
@@ -43,6 +74,11 @@ export const generateOwnedDotnetCalls = (ir, options = {}) => {
 		] : []
 	];
 	const symbols = [...calls.map(fn => fn.cName), ...canonicalEquality ? model.types.filter(node => node.identity).map(node => `${node.cName}_equal`) : []];
+	for(const fn of checks)
+	{
+		fn.checkIndex = symbols.length;
+		symbols.push(fn.cName + "_check");
+	}
 	const hostField = (fn, index) => fn.hostRecordSlots?.some(s => s.index === index);
 	const parameterType = (fn, index) => hostField(fn,index) ? `_V.${nodes.get(fn.parameters[index]).hostInput.publicType}` : fn.handle && index === 0 ? "OwnedHandle"
 		: c.hostArgument?.(fn, index) && !fn.nativeCallbacks?.includes(index) ? `_V.${nodes.get(fn.parameters[index]).delegateType}`
@@ -66,10 +102,10 @@ export const generateOwnedDotnetCalls = (ir, options = {}) => {
 			: hostField(fn,index) ? `Input${node.index}(arg${index}, ${scope}${checking ? "" : ", frame"})`
 			: c.hostArgument?.(fn, index) ? `Host${node.index}(arg${index}, ${scope}${checking ? "" : ", frame"})`
 				: `OwnedConvert.Write${node.index}(arg${index}, ${scope})`;
-		const nativeTypes = parameters.flatMap((node, index) => [hostField(fn,index) ? node.hostInput.raw+"*" : c.hostArgument?.(fn, index)
+		const nativeTypes = owner => parameters.flatMap((node, index) => [hostField(fn,index) ? node.hostInput.raw+"*" : c.hostArgument?.(fn, index)
 			? `OwnedCallback${node.index}*` : node.raw + (node.leaf ? "" : "*")
-			, ...moving.includes(index) ? ["nint*"] : []]);
-		const pointer = `delegate* unmanaged[Cdecl]<${["nint", ...nativeTypes, `${result.raw}*`, "nint*", "uint"].join(", ")}>`;
+			, ...moving.includes(index) ? [owner] : []]);
+		const pointer = `delegate* unmanaged[Cdecl]<${["nint", ...nativeTypes("nint*"), `${result.raw}*`, "nint*", "uint"].join(", ")}>`;
 		const inputs = parameters.flatMap((node, index) => [
 			...moving.length ? [`        inputs.MoveGroup = ${moving.includes(index) ? moving.indexOf(index) : -1};`] : []
 			, `        var input${index} = ${write(node, index, "inputs", false)};`
@@ -88,6 +124,17 @@ export const generateOwnedDotnetCalls = (ir, options = {}) => {
 				? [`${node.leaf ? "" : "&"}moved${index}`, `inputOwner${index}`]
 				: [`${c.hostArgument?.(fn, index) || !node.leaf ? "&" : ""}input${index}`])
 			, "&output", "resultOwner"].join(", ");
+		// Preflight can inspect temporary snapshots, never the caller's transfer slots.
+		const check = fn.checkIndex === undefined ? "" : `
+        if (validateOnly)
+        {
+            var validate = (delegate* unmanaged[Cdecl]<${["nint", ...nativeTypes("nint"), "uint"].join(", ")}>)symbols[${fn.checkIndex}];
+            frame.Finish(validate(state.Require(), ${parameters.flatMap((node, i) => moving.includes(i)
+		? [`${node.leaf ? "" : "&"}moved${i}`, `moves.Owners[${moving.indexOf(i)}].Value`]
+		: [`${c.hostArgument?.(fn, i) || !node.leaf ? "&" : ""}input${i}`]).join(", ")}));
+            Ready();
+            return default!;
+        }`;
 		const invoke = moving.length ? `            var session = state.Require();
             moves.Arm();
             uint status;
@@ -100,7 +147,7 @@ ${moving.map((index, group) => `                fixed (nint* inputOwner${index} 
             finally { moves.Finish(); }
             frame.Finish(status);` : `            fixed (nint* resultOwner = &owner.Value)
                 frame.Finish(invoke(${arguments_}));`;
-		return `    internal ${names.get(result.id)} ${fn.method}(${parameters.map((_, index) => `${parameterType(fn, index)} arg${index}`).join(", ")})
+		return `    internal ${names.get(result.id)} ${fn.method}(${parameters.map((_, index) => `${parameterType(fn, index)} arg${index}`).join(", ")}${check ? ", bool validateOnly = false" : ""})
     {
         var state = Runtime.Current; state.Require(); Ready();
         using (var check = new OwnedValueScope(state, Factories, checkOnly: true))
@@ -112,7 +159,7 @@ ${parameters.map((node, index) => `            ${write(node, index, "check", tru
         using var moves = new OwnedInputTransfers(state, ${moving.length}, inputs);
         inputs.Moves = moves;` : ""}
 ${inputs}
-${moving.length ? `        inputs.MoveGroup = -1;\n${snapshots}\n` : ""}\
+${moving.length ? `        inputs.MoveGroup = -1;\n${snapshots}\n` : ""}${check ? check + "\n" : ""}\
         using var owner = new OwnedResult(state);
         using var outputs = new OwnedValueScope(state, Factories, lease: owner.Adopt);
         var output = default(${result.raw});
@@ -202,8 +249,13 @@ ${callback.methods}
 namespace ${model.namespace};
 public static class Api
 {
-${exportCalls.map(fn => `${fn.transfers?.length ? `    /// <summary>Consumes resource leases in ${fn.transfers.map(i => `arg${i}`).join(", ")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership.</summary>\n` : ""}    public static ${nodes.get(fn.result).name === "unit" ? "void" : returnType(fn)} ${fn.publicName}(${fn.parameters.map((_, i) => `${parameterType(fn, i)} arg${i}`).join(", ")}) => Interop.OwnedLoader.Bindings.${fn.method}(${fn.parameters.map((_, i) => `arg${i}`).join(", ")});`).join("\n")}${wholeOwners ? "\n" + copies.join("\n") : ""}
-}
+${exportCalls.map(fn => publicCall(ir, fn, nodes.get(fn.result).name === "unit" ? "void" : returnType(fn), parameterType, false)).join("\n")}${wholeOwners ? "\n" + copies.join("\n") : ""}
+}${checks.length ? `
+/// <summary>Check the inputs without calling the operation. Invalid inputs throw.</summary>
+public static class InputChecks
+{
+${checks.map(fn => publicCall(ir, fn, "void", parameterType, true)).join("\n")}
+}` : ""}
 ${callback.publicSource}
 `;
 	const runtime = `using ${model.namespace};\nnamespace ${model.namespace}.Interop;\n${ownedDotnetRuntime(c.prefix, { includeException: false, transferredInputs: transfers, anchoredResults: anchored, wholeOwners })}${wholeOwners ? ownedDotnetWholeGuard : ""}${transfers ? wholeOwners ? ownedDotnetOriginalTransfers : ownedDotnetTransfers : ""}`;

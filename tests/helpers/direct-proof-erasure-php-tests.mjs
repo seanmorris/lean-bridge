@@ -8,7 +8,11 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { canonicalJson } from "../../src/capsule/node.mjs";
 import { generateCopiedPhpPackage } from "../../src/backends/php/copied-values.mjs";
+import { generateCopiedPhpZendAdapter } from "../../src/backends/php/copied-zend.mjs";
+import { phpParameterNames } from "../../src/backends/php/copied-names.mjs";
+import { parameterNamesKey } from "../../src/binding-ir/public-parameters.mjs";
 import { copiedCleanEnvironment, runCopied } from "./copied-fixture-install.mjs";
 import { directProofErasureReview } from "./direct-proof-erasure-fixture.mjs";
 import {
@@ -16,10 +20,12 @@ import {
 	, directProofErasurePhpComponentFactKeys
 } from "./direct-proof-erasure-packages.mjs";
 import {
-	directProofErasurePhpConsumerSource, directProofErasurePhpParameter
+	assertDirectProofErasurePhpApi, checkDirectProofErasurePhpRecords
+	, directProofErasurePhpConsumerSource, directProofErasurePhpParameter
 	, directProofErasurePhpReturnType
 	, validateDirectProofErasurePhpBuildFact
 } from "./direct-proof-erasure-php-report.mjs";
+import { directProofErasureHostedProducer } from "./hosted-matrix-producers.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 
 test("PHP direct proof facts identify both compiled components", () => {
@@ -107,6 +113,67 @@ test("PHP direct proof callers retain each author route's exact binder", async (
 	}
 	assert.throws(() => directProofErasurePhpParameter("unknown"));
 	assert.throws(() => directProofErasurePhpReturnType("unknown"));
+});
+
+test("a PHP report cannot select its own signature format", async () => {
+	for(const [producerCommit, expected] of [
+		[directProofErasureHostedProducer, 1], ["a".repeat(40), 2]
+	]) {
+		const schemaVersion = expected === 1 ? 2 : 1;
+		const route = "ordinary";
+		const read = async () => Buffer.from(canonicalJson({ producerCommit, route, schemaVersion }));
+		await assert.rejects(checkDirectProofErasurePhpRecords(read, {
+			producerCommit, route, version: schemaVersion
+		}), { code: "ERR_ASSERTION", actual: schemaVersion, expected });
+	}
+});
+
+test("archived PHP-Wasm takes mixed, while current APIs require BigInteger", () => {
+	const type = directProofErasurePhpReturnType("php-wasm");
+	for(const [route, name] of [["ordinary", "arg0"], ["reviewed", "value"]])
+	{
+		const api = `/** @param ${type} $${name} */ function keep(mixed $${name}): ${type}`;
+		assertDirectProofErasurePhpApi(api, "php-wasm", route, 1);
+		assert.throws(() => assertDirectProofErasurePhpApi(api, "php-wasm", route, 2));
+		assert.throws(() => assertDirectProofErasurePhpApi(
+			api.replace("mixed", type), "php-wasm", route, 1));
+	}
+});
+
+test("Current PHP calls expose the runtime binder without changing proof or ABI slots", () => {
+	for(const route of ["ordinary", "reviewed"])
+	{
+		const ir = directProofErasureReview();
+		const fn = ir.declarations[0];
+		fn.parameters[0].name = directProofErasurePhpParameter(route, 1);
+		fn.source.extensions[parameterNamesKey] = ["value"];
+		fn.documentation.summary = "Return one word after proof erasure. */ ?> @internal";
+		const original = structuredClone(ir);
+		assert.equal(directProofErasurePhpParameter(route, 2), "value");
+		for(const [profile, generate] of [
+			["php-native", generateCopiedPhpPackage]
+			, ["php-wasm", generateCopiedPhpZendAdapter]
+		]) {
+			const api = generate(ir)["src/Api.php"];
+			assertDirectProofErasurePhpApi(api, profile);
+			assert.match(api, /Return one word after proof erasure\. \* \//u);
+			assert.doesNotMatch(api, /\?>|@internal/u);
+			assert.throws(() => assertDirectProofErasurePhpApi(api.replaceAll("$value", "$arg0"), profile));
+			assert.deepEqual(ir, original);
+		}
+	}
+});
+
+test("PHP arguments cannot shadow the receiver, superglobals, or other arguments", () => {
+	const fn = directProofErasureReview().declarations[0];
+	const names = ["this", "_GET", "__lbBudget", "class", "n!", "n_u21_", "n!", null];
+	fn.parameters = names.map((_, index) => ({ name: "arg" + index }));
+	assert.equal(phpParameterNames(fn), null);
+	fn.source.extensions[parameterNamesKey] = names;
+	assert.deepEqual(phpParameterNames(fn), [
+		"this_", "_GET_", "__lbBudget_", "class_"
+		, "n_u21_", "n_u21__2", "n_u21__3", "arg7"
+	]);
 });
 
 test("PHP direct proof callers expose one word and refuse named proof arguments", async t => {

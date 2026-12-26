@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { jvmDocs, jvmParameterNames } from "./editor.mjs";
 import { canonicalJson, sha256 } from "../../capsule/node.mjs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { generateCopiedKotlinGraphValues } from "./copied-graph-kotlin.mjs";
@@ -23,7 +24,7 @@ export const compileCopiedJvmGraphPackageModel = ir => {
 	const declarations = new Map(ir.declarations.map(item => [item.id, item]));
 	const functions = model.functions.map(fn => {
 		const declaration = declarations.get(fn.bindingId);
-		const parameterNames = declaration.parameters.map(site => keywords.has(site.name) ? `${site.name}_` : site.name);
+		const parameterNames = jvmParameterNames(declaration) ?? declaration.parameters.map(site => keywords.has(site.name) ? `${site.name}_` : site.name);
 		if(parameterNames.some(name => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) || new Set(parameterNames).size !== parameterNames.length)
 			throw new TypeError("JVM graph parameter names must be distinct ASCII identifiers after keyword escaping");
 		return { ...fn, declaration, parameterNames };
@@ -51,7 +52,7 @@ export const generateCopiedJvmGraphPackage = (ir, evidence = null) => {
 /** The functions selected by the Lean package author. */
 public final class Api {
     private Api() { }
-${model.functions.map((fn, index) => `    @SuppressWarnings("unchecked")
+${model.functions.map((fn, index) => `${jvmDocs(ir, fn.declaration, fn.parameterNames)}    @SuppressWarnings("unchecked")
     public static ${unit(fn.result) ? "void" : nodes.get(fn.result).publicType} ${fn.publicName}(${fn.parameters.map((id, n) => `${nodes.get(id).publicType} ${fn.parameterNames[n]}`).join(", ")}) {
         ${unit(fn.result) ? "" : `return (${nodes.get(fn.result).publicType})`}_GraphCalls.call(_GraphTypes.CATALOG, ${index}, new Object[] { ${fn.parameterNames.join(", ")} });
     }`).join("\n")}
@@ -63,7 +64,7 @@ class Api private constructor() {
     companion object {
 ${model.functions.map((fn, index) => {
 		const call = `${quoted(model.namespace)}._KotlinGraphApiCalls.call(${index}, kotlin.arrayOf<kotlin.Any>(${fn.parameterNames.map(quoted).join(", ")}))`;
-		return `        @kotlin.jvm.JvmStatic @kotlin.Suppress("UNCHECKED_CAST")
+		return `${jvmDocs(ir, fn.declaration, fn.parameterNames, true)}        @kotlin.jvm.JvmStatic @kotlin.Suppress("UNCHECKED_CAST")
         fun ${quoted(fn.publicName)}(${fn.parameters.map((id, n) => `${quoted(fn.parameterNames[n])}: ${model.kotlin.publicTypes[id]}`).join(", ")})${unit(fn.result) ? `: kotlin.Unit { ${call} }` : ` =\n            ${call} as ${model.kotlin.publicTypes[fn.result]}`}`;
 }).join("\n")}
     }

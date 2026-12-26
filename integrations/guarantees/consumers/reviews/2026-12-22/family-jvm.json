@@ -1,0 +1,615 @@
+{
+  "family": "jvm",
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0.jar",
+          "archives/intervals-1.0.0.pom"
+        ],
+        "id": "maven/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51407013,
+            "path": "archives/intervals-1.0.0.jar",
+            "sha256": "1b5b0561935257c9fe6ac4949998667cb3f044dddfdd3a18dfc1a799eacd1dac"
+          },
+          {
+            "bytes": 619,
+            "path": "archives/intervals-1.0.0.pom",
+            "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+          }
+        ],
+        "binding": "446c9b07929c240f17e0f2e8a23dca9a637abc014baaa3b8f632d1d062403fd7",
+        "receipt": "70341bbd0d9d9b7f0a16885e0d07fb1e740f8ea048a50ced0e71fedca82e98eb",
+        "receiptKind": "set"
+      },
+      "label": "java/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "446c9b07929c240f17e0f2e8a23dca9a637abc014baaa3b8f632d1d062403fd7",
+        "label": "java/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "70341bbd0d9d9b7f0a16885e0d07fb1e740f8ea048a50ced0e71fedca82e98eb",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "7929af2addbf136ad3f4b97033a953722551836d6f9994f01aceaec6de9a641c",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0.jar",
+          "archives/callbacksubtypes-1.0.0.pom"
+        ],
+        "id": "maven/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51580056,
+            "path": "archives/callbacksubtypes-1.0.0.jar",
+            "sha256": "d84a92de73a28681fa4ad3b69ad63d4a524886f6c9d5b0de66946da511ab64ad"
+          },
+          {
+            "bytes": 626,
+            "path": "archives/callbacksubtypes-1.0.0.pom",
+            "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+          }
+        ],
+        "binding": "02882721c7998f5fbe648cc4c302b76f7b71c18e173d72e1b83a9d40645d3714",
+        "receipt": "d47a4c1754815a59a023ce8839ebdf8dae207a98e3868cb04086be7c611303e2",
+        "receiptKind": "set"
+      },
+      "label": "java/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "02882721c7998f5fbe648cc4c302b76f7b71c18e173d72e1b83a9d40645d3714",
+        "label": "java/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "d47a4c1754815a59a023ce8839ebdf8dae207a98e3868cb04086be7c611303e2",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "1bebeb02631ecd92cf5dc99b261708db537c5b4a8b437e67426fefc2428ec68c",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0.jar",
+          "archives/borrow-1.0.0.pom"
+        ],
+        "id": "maven/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54386309,
+            "path": "archives/borrow-1.0.0.jar",
+            "sha256": "60a5d40ad7d030b9653bae4c6b09145b29627a5e9acc659261aa9c6a2b278757"
+          },
+          {
+            "bytes": 616,
+            "path": "archives/borrow-1.0.0.pom",
+            "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+          }
+        ],
+        "binding": "d14f3514bbf20ee36783cccbfb92e1755b896fb363f62a6482fbc87bb5000654",
+        "receipt": "82ebe81b3f761cbc29c5f190be3aa1a50c628970f7f85d3f16dbaa6719780187",
+        "receiptKind": "set"
+      },
+      "label": "java/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "d14f3514bbf20ee36783cccbfb92e1755b896fb363f62a6482fbc87bb5000654",
+        "label": "java/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "82ebe81b3f761cbc29c5f190be3aa1a50c628970f7f85d3f16dbaa6719780187",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "777028b1d0de59c92ba4434337118ca11d6128918432605df13ee38a50d276ce",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0.jar",
+          "archives/transfer-1.0.0.pom"
+        ],
+        "id": "maven/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54434397,
+            "path": "archives/transfer-1.0.0.jar",
+            "sha256": "1aabbf39fdfa738c8d8fd9325a0cfa8c50cb3dabb96da321f0a23b79864369d9"
+          },
+          {
+            "bytes": 618,
+            "path": "archives/transfer-1.0.0.pom",
+            "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+          }
+        ],
+        "binding": "29f06f0a4cece60156fc8f941b747a5ef01a29cd11e926528c20873a411e825e",
+        "receipt": "5ff9a9696ad5f6c30f4870394136e03344744e0e0cfd172f5a4dfa6fe286d637",
+        "receiptKind": "set"
+      },
+      "label": "java/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "29f06f0a4cece60156fc8f941b747a5ef01a29cd11e926528c20873a411e825e",
+        "label": "java/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "5ff9a9696ad5f6c30f4870394136e03344744e0e0cfd172f5a4dfa6fe286d637",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "253b4fbaa749e092ccf7abd8b154f34396428cfd417600fe5c3f75cccd68f1bf",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0.jar",
+          "archives/intervals-1.0.0.pom"
+        ],
+        "id": "maven/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51410311,
+            "path": "archives/intervals-1.0.0.jar",
+            "sha256": "d50ae8f6fa80dd8dd4bd1efa99183fa173065df51e21655c397f6c0200b9eacc"
+          },
+          {
+            "bytes": 619,
+            "path": "archives/intervals-1.0.0.pom",
+            "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+          }
+        ],
+        "binding": "fd80278ff86a2859adafacb54852ad45a4122bf8a005c82eb5abd227c6dfe9c9",
+        "receipt": "f4874e00b30d37aa08b156be8ecf687c0a5527344fce2fba2e3c71fada57a267",
+        "receiptKind": "set"
+      },
+      "label": "java/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "fd80278ff86a2859adafacb54852ad45a4122bf8a005c82eb5abd227c6dfe9c9",
+        "label": "java/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "f4874e00b30d37aa08b156be8ecf687c0a5527344fce2fba2e3c71fada57a267",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "d324583fda9d8a5f95e95e1caf1c593a4864123618e08b44c5291b975087f8de",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0.jar",
+          "archives/callbacksubtypes-1.0.0.pom"
+        ],
+        "id": "maven/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51584984,
+            "path": "archives/callbacksubtypes-1.0.0.jar",
+            "sha256": "b5e68d6b3f97d428c1d656a085f4960cd4adc47f7d36684c660c0dd9219a316e"
+          },
+          {
+            "bytes": 626,
+            "path": "archives/callbacksubtypes-1.0.0.pom",
+            "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+          }
+        ],
+        "binding": "e32eb9276f9057a59e975ebc4adcc9fa3e63145ddd91fcc17c307b0a74f21981",
+        "receipt": "446b24701b886601bc90384ef574865944e7fa00aa26ecec65e087f8ccd888de",
+        "receiptKind": "set"
+      },
+      "label": "java/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "e32eb9276f9057a59e975ebc4adcc9fa3e63145ddd91fcc17c307b0a74f21981",
+        "label": "java/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "446b24701b886601bc90384ef574865944e7fa00aa26ecec65e087f8ccd888de",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "46d407a90409d5f93c4e6f4d540e3332cc2c680a0bdaab841b79335a1cc8f4f8",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0.jar",
+          "archives/borrow-1.0.0.pom"
+        ],
+        "id": "maven/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54393205,
+            "path": "archives/borrow-1.0.0.jar",
+            "sha256": "0b253b497e8e33941ed19cbfce90f1268cb82f3a6fcb3b10094771a775b2d278"
+          },
+          {
+            "bytes": 616,
+            "path": "archives/borrow-1.0.0.pom",
+            "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+          }
+        ],
+        "binding": "c89ba7b6eaad8f7ba57e10627fd56ec102daaafbf329e2a749d6bcf867f72a1d",
+        "receipt": "eccb9ab764dcf14f65e5173dc2f39710f2b22a4dec855b9fe03b86942525f2f9",
+        "receiptKind": "set"
+      },
+      "label": "java/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "c89ba7b6eaad8f7ba57e10627fd56ec102daaafbf329e2a749d6bcf867f72a1d",
+        "label": "java/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "eccb9ab764dcf14f65e5173dc2f39710f2b22a4dec855b9fe03b86942525f2f9",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "656526ea2ef721e8e009c29ab9e7f0dca6f5368678718044a6f7e87ed1bc1d9b",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0.jar",
+          "archives/transfer-1.0.0.pom"
+        ],
+        "id": "maven/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54442367,
+            "path": "archives/transfer-1.0.0.jar",
+            "sha256": "9eb6dd02ac9c4c496b03f8bdbb8e04f3ed7b81164eb27763f693c18373a8f413"
+          },
+          {
+            "bytes": 618,
+            "path": "archives/transfer-1.0.0.pom",
+            "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+          }
+        ],
+        "binding": "585686e89ed1e3a960875857ddc260a3d564bf54fde743d8d407b1453a4f4692",
+        "receipt": "385a5ba2155b7c4bd0437927bc1191c86edd84e4dfbec10126eb2e2832229f90",
+        "receiptKind": "set"
+      },
+      "label": "java/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "585686e89ed1e3a960875857ddc260a3d564bf54fde743d8d407b1453a4f4692",
+        "label": "java/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "385a5ba2155b7c4bd0437927bc1191c86edd84e4dfbec10126eb2e2832229f90",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "fb8df7b622e1c8ec9211e59c4d2f1d7f5a74e0e550fc1e00e2aca384d0b9ed7b",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0.jar",
+          "archives/intervals-1.0.0.pom"
+        ],
+        "id": "maven/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51407013,
+            "path": "archives/intervals-1.0.0.jar",
+            "sha256": "1b5b0561935257c9fe6ac4949998667cb3f044dddfdd3a18dfc1a799eacd1dac"
+          },
+          {
+            "bytes": 619,
+            "path": "archives/intervals-1.0.0.pom",
+            "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+          }
+        ],
+        "binding": "446c9b07929c240f17e0f2e8a23dca9a637abc014baaa3b8f632d1d062403fd7",
+        "receipt": "70341bbd0d9d9b7f0a16885e0d07fb1e740f8ea048a50ced0e71fedca82e98eb",
+        "receiptKind": "set"
+      },
+      "label": "kotlin/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "446c9b07929c240f17e0f2e8a23dca9a637abc014baaa3b8f632d1d062403fd7",
+        "label": "kotlin/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "70341bbd0d9d9b7f0a16885e0d07fb1e740f8ea048a50ced0e71fedca82e98eb",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "7929af2addbf136ad3f4b97033a953722551836d6f9994f01aceaec6de9a641c",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0.jar",
+          "archives/callbacksubtypes-1.0.0.pom"
+        ],
+        "id": "maven/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51580056,
+            "path": "archives/callbacksubtypes-1.0.0.jar",
+            "sha256": "d84a92de73a28681fa4ad3b69ad63d4a524886f6c9d5b0de66946da511ab64ad"
+          },
+          {
+            "bytes": 626,
+            "path": "archives/callbacksubtypes-1.0.0.pom",
+            "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+          }
+        ],
+        "binding": "02882721c7998f5fbe648cc4c302b76f7b71c18e173d72e1b83a9d40645d3714",
+        "receipt": "d47a4c1754815a59a023ce8839ebdf8dae207a98e3868cb04086be7c611303e2",
+        "receiptKind": "set"
+      },
+      "label": "kotlin/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "02882721c7998f5fbe648cc4c302b76f7b71c18e173d72e1b83a9d40645d3714",
+        "label": "kotlin/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "d47a4c1754815a59a023ce8839ebdf8dae207a98e3868cb04086be7c611303e2",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "1bebeb02631ecd92cf5dc99b261708db537c5b4a8b437e67426fefc2428ec68c",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0.jar",
+          "archives/borrow-1.0.0.pom"
+        ],
+        "id": "maven/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54386309,
+            "path": "archives/borrow-1.0.0.jar",
+            "sha256": "60a5d40ad7d030b9653bae4c6b09145b29627a5e9acc659261aa9c6a2b278757"
+          },
+          {
+            "bytes": 616,
+            "path": "archives/borrow-1.0.0.pom",
+            "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+          }
+        ],
+        "binding": "d14f3514bbf20ee36783cccbfb92e1755b896fb363f62a6482fbc87bb5000654",
+        "receipt": "82ebe81b3f761cbc29c5f190be3aa1a50c628970f7f85d3f16dbaa6719780187",
+        "receiptKind": "set"
+      },
+      "label": "kotlin/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "d14f3514bbf20ee36783cccbfb92e1755b896fb363f62a6482fbc87bb5000654",
+        "label": "kotlin/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "82ebe81b3f761cbc29c5f190be3aa1a50c628970f7f85d3f16dbaa6719780187",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "777028b1d0de59c92ba4434337118ca11d6128918432605df13ee38a50d276ce",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0.jar",
+          "archives/transfer-1.0.0.pom"
+        ],
+        "id": "maven/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54434397,
+            "path": "archives/transfer-1.0.0.jar",
+            "sha256": "1aabbf39fdfa738c8d8fd9325a0cfa8c50cb3dabb96da321f0a23b79864369d9"
+          },
+          {
+            "bytes": 618,
+            "path": "archives/transfer-1.0.0.pom",
+            "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+          }
+        ],
+        "binding": "29f06f0a4cece60156fc8f941b747a5ef01a29cd11e926528c20873a411e825e",
+        "receipt": "5ff9a9696ad5f6c30f4870394136e03344744e0e0cfd172f5a4dfa6fe286d637",
+        "receiptKind": "set"
+      },
+      "label": "kotlin/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "29f06f0a4cece60156fc8f941b747a5ef01a29cd11e926528c20873a411e825e",
+        "label": "kotlin/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "5ff9a9696ad5f6c30f4870394136e03344744e0e0cfd172f5a4dfa6fe286d637",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "253b4fbaa749e092ccf7abd8b154f34396428cfd417600fe5c3f75cccd68f1bf",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0.jar",
+          "archives/intervals-1.0.0.pom"
+        ],
+        "id": "maven/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51410311,
+            "path": "archives/intervals-1.0.0.jar",
+            "sha256": "d50ae8f6fa80dd8dd4bd1efa99183fa173065df51e21655c397f6c0200b9eacc"
+          },
+          {
+            "bytes": 619,
+            "path": "archives/intervals-1.0.0.pom",
+            "sha256": "4b345bbc50b3d5d270c3463a1aa844fefb4a5530e487eaad462a49fbab67923c"
+          }
+        ],
+        "binding": "fd80278ff86a2859adafacb54852ad45a4122bf8a005c82eb5abd227c6dfe9c9",
+        "receipt": "f4874e00b30d37aa08b156be8ecf687c0a5527344fce2fba2e3c71fada57a267",
+        "receiptKind": "set"
+      },
+      "label": "kotlin/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "fd80278ff86a2859adafacb54852ad45a4122bf8a005c82eb5abd227c6dfe9c9",
+        "label": "kotlin/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "f4874e00b30d37aa08b156be8ecf687c0a5527344fce2fba2e3c71fada57a267",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "d324583fda9d8a5f95e95e1caf1c593a4864123618e08b44c5291b975087f8de",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0.jar",
+          "archives/callbacksubtypes-1.0.0.pom"
+        ],
+        "id": "maven/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51584984,
+            "path": "archives/callbacksubtypes-1.0.0.jar",
+            "sha256": "b5e68d6b3f97d428c1d656a085f4960cd4adc47f7d36684c660c0dd9219a316e"
+          },
+          {
+            "bytes": 626,
+            "path": "archives/callbacksubtypes-1.0.0.pom",
+            "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+          }
+        ],
+        "binding": "e32eb9276f9057a59e975ebc4adcc9fa3e63145ddd91fcc17c307b0a74f21981",
+        "receipt": "446b24701b886601bc90384ef574865944e7fa00aa26ecec65e087f8ccd888de",
+        "receiptKind": "set"
+      },
+      "label": "kotlin/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "e32eb9276f9057a59e975ebc4adcc9fa3e63145ddd91fcc17c307b0a74f21981",
+        "label": "kotlin/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "446b24701b886601bc90384ef574865944e7fa00aa26ecec65e087f8ccd888de",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "46d407a90409d5f93c4e6f4d540e3332cc2c680a0bdaab841b79335a1cc8f4f8",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0.jar",
+          "archives/borrow-1.0.0.pom"
+        ],
+        "id": "maven/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54393205,
+            "path": "archives/borrow-1.0.0.jar",
+            "sha256": "0b253b497e8e33941ed19cbfce90f1268cb82f3a6fcb3b10094771a775b2d278"
+          },
+          {
+            "bytes": 616,
+            "path": "archives/borrow-1.0.0.pom",
+            "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+          }
+        ],
+        "binding": "c89ba7b6eaad8f7ba57e10627fd56ec102daaafbf329e2a749d6bcf867f72a1d",
+        "receipt": "eccb9ab764dcf14f65e5173dc2f39710f2b22a4dec855b9fe03b86942525f2f9",
+        "receiptKind": "set"
+      },
+      "label": "kotlin/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "c89ba7b6eaad8f7ba57e10627fd56ec102daaafbf329e2a749d6bcf867f72a1d",
+        "label": "kotlin/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "eccb9ab764dcf14f65e5173dc2f39710f2b22a4dec855b9fe03b86942525f2f9",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "656526ea2ef721e8e009c29ab9e7f0dca6f5368678718044a6f7e87ed1bc1d9b",
+        "target": "maven"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0.jar",
+          "archives/transfer-1.0.0.pom"
+        ],
+        "id": "maven/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54442367,
+            "path": "archives/transfer-1.0.0.jar",
+            "sha256": "9eb6dd02ac9c4c496b03f8bdbb8e04f3ed7b81164eb27763f693c18373a8f413"
+          },
+          {
+            "bytes": 618,
+            "path": "archives/transfer-1.0.0.pom",
+            "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+          }
+        ],
+        "binding": "585686e89ed1e3a960875857ddc260a3d564bf54fde743d8d407b1453a4f4692",
+        "receipt": "385a5ba2155b7c4bd0437927bc1191c86edd84e4dfbec10126eb2e2832229f90",
+        "receiptKind": "set"
+      },
+      "label": "kotlin/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "585686e89ed1e3a960875857ddc260a3d564bf54fde743d8d407b1453a4f4692",
+        "label": "kotlin/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "385a5ba2155b7c4bd0437927bc1191c86edd84e4dfbec10126eb2e2832229f90",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "fb8df7b622e1c8ec9211e59c4d2f1d7f5a74e0e550fc1e00e2aca384d0b9ed7b",
+        "target": "maven"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "supplied-reports"
+}

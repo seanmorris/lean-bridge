@@ -135,8 +135,11 @@ export const preparePhpWasmGraphLoading = async (root, diagnostic) => {
 	const runtime = await buildPhpWasmCopiedRuntime({ emsdkRoot
 		, outputRoot: join(root, "runtime")
 		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_PHP_LEAN_RUNTIME ?? `build/lean-runtime/${pins.leanCommit}-${pins.patchSetSha256}-browser-php-wasm-3.1.68`) });
-	const environment = { ...process.env, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix
-		, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot, LEAN_BRIDGE_PHP_SOURCE: phpSource
+	const environment = { ...process.env
+		, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host"
+		, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix
+		, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot
+		, LEAN_BRIDGE_PHP_SOURCE: phpSource
 		, LEAN_BRIDGE_PHP_COPIED_RUNTIME: runtime.root };
 	delete environment.LEAN_BRIDGE_PHP_INPUTS;
 	const packages = [];

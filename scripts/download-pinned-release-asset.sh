@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: $0 <kotlin-compiler|wasmtime-c-api> <destination>" >&2
+  echo "Usage: $0 <kotlin-compiler|wasmtime-c-api|wasmtime-v51-c-api> <destination>" >&2
   exit 64
 }
 
@@ -21,6 +21,11 @@ case "$asset_name" in
     primary_url=https://github.com/bytecodealliance/wasmtime/releases/download/v42.0.1/wasmtime-v42.0.1-x86_64-linux-c-api.tar.xz
     api_url=https://api.github.com/repos/bytecodealliance/wasmtime/releases/assets/362397783
     expected_sha256=2097a47351918a446b26c7e65f487278f63bc947591b71897db547cd90c05082
+    ;;
+  wasmtime-v51-c-api)
+    primary_url=https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-x86_64-linux-c-api.tar.xz
+    api_url=https://api.github.com/repos/bytecodealliance/wasmtime/releases/assets/772509936
+    expected_sha256=515694e57d8b376f536280a7343a69b976e83d1ce6fb57bdb87c658b18b356d3
     ;;
   *)
     echo "Unknown pinned release asset: $asset_name" >&2
@@ -45,14 +50,25 @@ trap cleanup EXIT
 
 # Keep incident-response URL overrides independent of the CI cache.
 cache=""
-if [[ "$asset_name" == kotlin-compiler && -z "${LEAN_BRIDGE_RELEASE_PRIMARY_URL_OVERRIDE:-}${LEAN_BRIDGE_RELEASE_API_URL_OVERRIDE:-}" ]]; then
-  cache=${LEAN_BRIDGE_KOTLIN_ARCHIVE:-}
+if [[ -z "${LEAN_BRIDGE_RELEASE_PRIMARY_URL_OVERRIDE:-}${LEAN_BRIDGE_RELEASE_API_URL_OVERRIDE:-}" ]]; then
+  case "$asset_name" in
+    kotlin-compiler) cache=${LEAN_BRIDGE_KOTLIN_ARCHIVE:-} ;;
+    wasmtime-c-api) cache=${LEAN_BRIDGE_WASMTIME_ARCHIVE:-} ;;
+  esac
+  # The provisioning step writes the archive to the cache path itself.
+  # Later consumers verify a private copy before unpacking it.
+  if [[ -z "$cache" && -f "$destination" && ! -L "$destination" ]] &&
+      printf '%s  %s\n' "$expected_sha256" "$destination" | sha256sum --check --status; then
+    exit 0
+  fi
 fi
-if [[ -n "$cache" && -f "$cache" ]]; then
+if [[ -n "$cache" && -f "$cache" && ! -L "$cache" ]]; then
   cp -- "$cache" "$partial"
-  printf '%s  %s\n' "$expected_sha256" "$partial" | sha256sum --check
-  mv -f -- "$partial" "$destination"
-  exit 0
+  if printf '%s  %s\n' "$expected_sha256" "$partial" | sha256sum --check; then
+    mv -f -- "$partial" "$destination"
+    exit 0
+  fi
+  echo "Ignoring unverified cached $asset_name archive" >&2
 fi
 
 download_and_verify() {
@@ -80,8 +96,8 @@ download_and_verify() {
     return 1
   fi
 
-  if [[ -n "$cache" ]]; then
-    cp -- "$partial" "$cache" || return 1
+  if [[ -n "$cache" && "$cache" != "$destination" ]]; then
+    cp --remove-destination -- "$partial" "$cache" || return 1
   fi
   mv -f -- "$partial" "$destination"
 }

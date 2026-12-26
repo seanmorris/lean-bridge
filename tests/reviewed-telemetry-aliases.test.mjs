@@ -47,7 +47,9 @@ test("reviewed Telemetry preserves its Word alias through a function alias on bo
 		validateElaboratedMetadata(metadata, request);
 		const document = reviewedTelemetry(), ir = createElaboratedSemanticModel({ metadata, request, component: document.component, elaborationSha256: sha256(canonicalJson(metadata)) }).document;
 		const identity = { request, exportConfigurationSource: config, exportConfigurationSha256: sha256(config) };
+		document.declarations[0].parameters[0].name = "reading";
 		const reconciled = reconcileReviewedSource(review(document), ir, identity);
+		assert.deepEqual(reconciled.declarations[0].source.extensions["lean-lang.org/parameter-names"], ["reading"]);
 		assert.deepEqual(reconciled.declarations[0].parameters[0].type, { kind: "named", id: "lean:Telemetry.Word" });
 		assert.deepEqual(reconciled.declarations[0].result.type, { kind: "named", id: "lean:Telemetry.Word" });
 		assert.equal(reconciled.types.length, 1); assert.equal(reconciled.types[0].kind, "alias");

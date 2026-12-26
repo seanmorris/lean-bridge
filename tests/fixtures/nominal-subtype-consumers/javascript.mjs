@@ -12,8 +12,10 @@ import { structuralValueSnapshot as snapshot } from "../structural-subtype-consu
  * @param api - An installed public API, or an explicit oracle-test double.
  * @param options - Select the independently packaged result-only API.
  * @param options.resultOnly - Do not call any input-refined export.
+ * @param options.route - The ordinary Lean source or the independently reviewed API.
  */
-export const checkNominalSubtypes = (api, { resultOnly = false } = {}) => {
+export const checkNominalSubtypes = (api, { resultOnly = false, route = "reviewed" } = {}) => {
+	if(!["ordinary", "reviewed"].includes(route)) throw new Error("Unknown nominal Subtype route");
 	let checks = 0, rejections = 0;
 	const check = (ok, label) => { if(!ok) throw new Error(`failed: ${label}`); checks++; };
 	const equal = (actual, expected, label) => check(snapshot(actual) === snapshot(expected), label);
@@ -30,7 +32,8 @@ export const checkNominalSubtypes = (api, { resultOnly = false } = {}) => {
 		{ api[name](...arguments_); }
 		catch(error)
 		{
-			if(!pattern.test(String(error?.message))) throw new Error(`wrong rejection: ${name}: ${error?.message}`, { cause: error });
+			const matches = typeof pattern === "string" ? error?.message === pattern : pattern.test(String(error?.message));
+			if(!matches) throw new Error(`wrong rejection: ${name}: ${error?.message}`, { cause: error });
 			check(snapshot(arguments_) === before, `${name} rejected input unchanged`);
 			rejections++; return;
 		}
@@ -110,12 +113,14 @@ export const checkNominalSubtypes = (api, { resultOnly = false } = {}) => {
 		refused("inspectAliasPair", [{ left, right: bad }]);
 	}
 	// The late Fin must be checked before any selected constructor executes.
-	refused("combine", [box(100n), box(40n, 3n)], /^combine\.(?:arg1|value1)\.digit must be bigint below 3$/u);
-	refused("nested", [{ left: box(100n), right: box(40n, 3n) }], /^nested\.(?:arg0|value0)\.right\.digit must be bigint below 3$/u);
-	refused("aliases", [[some(box(100n))], [none, some(box(40n, 3n))]], /^aliases\.(?:arg1|value1)\.1\.value\.digit must be bigint below 3$/u);
-	refused("echoEvent", [{ kind: "box", value: box(100n, 3n) }], /^echoEvent\.(?:arg0|value0)\.value\.digit must be bigint below 3$/u);
+	const valueName = route === "ordinary" ? "value" : "value0";
+	const rightName = route === "ordinary" ? "right" : "value1";
+	refused("combine", [box(100n), box(40n, 3n)], `combine.${rightName}.digit must be bigint below 3`);
+	refused("nested", [{ left: box(100n), right: box(40n, 3n) }], `nested.${valueName}.right.digit must be bigint below 3`);
+	refused("aliases", [[some(box(100n))], [none, some(box(40n, 3n))]], `aliases.${rightName}.1.value.digit must be bigint below 3`);
+	refused("echoEvent", [{ kind: "box", value: box(100n, 3n) }], `echoEvent.${valueName}.value.digit must be bigint below 3`);
 	call("plainFin", [2n], 2n);
-	refused("plainFin", [3n], /^plainFin\.(?:arg0|value0) must be bigint below 3$/u);
+	refused("plainFin", [3n], `plainFin.${valueName} must be bigint below 3`);
 	for(let round = 0; round < 1000; round++)
 	{
 		const bad = [none, some(box(1n)), none]; bad[round % 3] = some(box(90n));

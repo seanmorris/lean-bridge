@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "modules": ["Policy"],
+  "exports": ["Policy.evaluate", "Policy.prepare", "Policy.query"],
+  "resources": ["Policy.Prepared"],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  },
+  "targets": {
+    "npm": { "name": "@lean-bridge/policy", "version": "1.0.0" },
+    "pypi": { "name": "lean-bridge-policy", "version": "1.0.0" }
+  }
+}

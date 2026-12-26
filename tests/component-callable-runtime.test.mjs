@@ -151,6 +151,36 @@ const single = (nativeCall, name = "uint32") => {
 	return { ...f, signature, api: f.runtime.bind(abi, operations) };
 };
 
+test("callable preflight never invokes a host function and requires a native acknowledgment", () => {
+	let calls = 0;
+	const args = [1, value => { calls++; return value; }];
+	for(const mode of ["ok", "unexpected invocation", "old", "bad acknowledgment"])
+	{
+		const f = single((runtime, frame, signature) => {
+			const data = new DataView(runtime.module.HEAP8.buffer);
+			assert.equal(data.getUint32(frame, true), 0x80000002);
+			if(mode === "old") return 1;
+			data.setUint32(frame, 2, true);
+			if(mode === "unexpected invocation")
+				assert.equal(runtime.invokeHost(runtime.read(frame, 1, "uint32"), signature, [1]).status, 8);
+			if(mode !== "bad acknowledgment") data.setUint32(frame + 16, 0xfffffffd, true);
+			return 0;
+		});
+		const check = () => f.api.check("binding:0", args);
+		if(mode === "ok") assert.equal(check(), undefined);
+		else if(mode === "unexpected invocation") assert.throws(check, /Unexpected callback/u);
+		else if(mode === "old") assert.throws(check, /rebuilt/u);
+		else
+		{
+			assert.throws(check, /acknowledgment/u);
+			assert.throws(check, /poisoned/u);
+			continue;
+		}
+		assert.equal(f.counts().allocations, 0);
+	}
+	assert.equal(calls, 0);
+});
+
 test("native shared retirement invalidates legacy closures without native release", () => {
 	const f = single(() => assert.fail("retired call entered Lean"));
 	const closure = f.api.call("binding:1", []), before = f.counts();

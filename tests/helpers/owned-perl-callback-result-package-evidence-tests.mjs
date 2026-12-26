@@ -54,7 +54,11 @@ const assertPortableIdentities = async () => {
 		const archiveHash = sha256("different opaque archive identity; this is not execution evidence");
 		changed.packageSetReceipt.packages[0].artifacts[0].sha256 = archiveHash;
 		changed.independentPackageSetReceipt = structuredClone(changed.packageSetReceipt);
-		for(const build of changed.cliBuilds) build.result.packages[1].sha256 = archiveHash;
+		for(const build of changed.cliBuilds)
+		{
+			build.result.packages[1].sha256 = archiveHash;
+			if(build.result.builder) build.result.builder.identity.packageSetReceipt.sha256 = sha256(canonicalJson(changed.packageSetReceipt));
+		}
 		for(const [index, execution] of changed.cliExecutions.entries())
 		{
 			execution.response = structuredClone(changed.cliBuilds[index]);
@@ -260,6 +264,29 @@ test("Perl callback package evidence rejects coordinated producer, receipt and i
 		, ["asset wrong argv", item => { asset(item).execution.args[2] = "/unrelated/OwnedProbe.so"; }]
 	];
 	const originals = await reports(); let rejected = 0;
+	if(originals[ownedPerlCallbackPackageReports[0]].cliBuilds[0].result.builder)
+	{
+		// Rewrite the parsed and raw claims for both producers. Agreement
+		// between them alone cannot establish the tools or receipt.
+		for(const [label, change] of [
+			["missing builder", result => { delete result.builder; }]
+			, ["foreign receipt", result => { result.builder.identity.packageSetReceipt.sha256 = "0".repeat(64); }]
+			, ["foreign compiler", result => { result.builder.identity.toolchain[1].sha256 = "0".repeat(64); }]
+			, ["wrong Perl ABI", result => { result.builder.identity.toolchain[2].version = result.builder.identity.toolchain[3].version; }]
+			, ["wrong transport", result => { result.builder.run.transport = "docker"; }]
+		]) mutations.push([label, item => {
+			for(const [index, build] of item.cliBuilds.entries())
+			{
+				change(build.result);
+				item.cliExecutions[index].response = structuredClone(build);
+				item.cliExecutions[index].stdout = canonicalJson(build);
+			}
+		}]);
+		const drift = buildMutation(value => {
+			value.result.builder.identity.toolchain[0].sha256 = "0".repeat(64);
+		});
+		mutations.push(["second compiler drift", drift]);
+	}
 	for(const name of ownedPerlCallbackPackageReports) for(const [label, mutate] of mutations)
 	{
 		const changed = structuredClone(originals[name]); mutate(changed);

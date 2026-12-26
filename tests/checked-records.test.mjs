@@ -612,17 +612,32 @@ test("fresh Lean compiles native C and C++ mirror adapters for checked records",
 	const repeated = exportNamed(model, "repeated");
 	assert.deepEqual(repeated.refinements, { parameters: [null], result: { kind: "checked-record", definition: `${module}.Triple`, constructor: null, fields: ["data"] } });
 	assert.match(source, new RegExp(`def f_${repeated.symbol} \\(a0 : _root_\\.Nat\\) : LbErased\\.CheckedRecords\\.Triple :=\\n  \\(let _bridgeResult := _root_\\.CheckedRecords\\.repeated a0; \\(LbErased\\.CheckedRecords\\.Triple\\.erase`, "u"));
-	// The C wrapper pre-checks each checked parameter in order and names the reviewed parameter.
+	// The C wrapper delegates to a checked entry. Follow that exact call in
+	// execution mode and verify the checks precede its first Lean dispatch.
 	const c = generateNativePrimitiveC(model, { initializer: "initialize_LeanBridgeNative0123456789abcdef" });
 	const ordered = [["span", ["arg0 was rejected by CheckedRecords.mkInterval", "arg1 was rejected by CheckedRecords.mkInterval"]]
 		, ["scale", ["arg1 was rejected by CheckedRecords.mkTriple"]]
 		, ["smallest", ["arg0 was rejected by CheckedRecords.sortedTriple"]]];
+	const body = symbol => {
+		const start = c.indexOf(`checkedrecords_status ${symbol}(`);
+		const end = c.indexOf("\n}", start);
+		assert.ok(start >= 0 && end > start, `Missing generated C function ${symbol}`);
+		return c.slice(c.indexOf("\n", start), end).trim();
+	};
 	for(const [name, messages] of ordered)
 	{
-		const call = c.slice(c.indexOf(`lb_call_${name}(`), c.indexOf("\n}", c.indexOf(`lb_call_${name}(`)));
-		const positions = messages.map(message => call.indexOf(JSON.stringify(message)));
-		assert.ok(positions.every(position => position > 0) && positions.every((position, i) => i === 0 || position > positions[i - 1]), name);
-		assert.ok(positions.at(-1) < call.indexOf(`${exportNamed(model, name).symbol}(`, positions.at(-1)), `${name} checks before it dispatches`);
+		const wrapper = body(`lb_call_${name}`);
+		const target = wrapper.match(/^return (lb_checked_[a-f0-9]{24})\([^;]+, error, 0, NULL\);$/u);
+		assert.ok(target, `${name} must delegate to the checked entry: ${wrapper}`);
+		const call = body(target[1]);
+		let previous = -1;
+		for(const message of messages)
+		{
+			const position = call.indexOf(JSON.stringify(message));
+			assert.ok(position > previous, `${name}: missing or out of order: ${message}`);
+			previous = position;
+		}
+		assert.ok(previous < call.indexOf(`${exportNamed(model, name).symbol}(`), `${name} checks before it dispatches`);
 	}
 	assert.ok(!c.includes("checkedrecords_repeated_refinement"));
 	// Raw entries keep the private C signatures of ordinary records.

@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertPerlReceiptModule } from "./perl-module-identity.mjs";
 import { readFile } from "node:fs/promises";
 import { reviewedContractDifference, reviewedSourceSelection } from "../../src/analyze/reviewed-source.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
@@ -91,7 +92,7 @@ export const assertNestedCheckedRecordPerlRecords = async ({ name, read }) => {
 		assert.deepEqual(await json(prefix + "lean-bridge.exports.json"), configuration);
 		assert.equal(Buffer.from(await read(prefix + "NestedCheckedRecords.lean")).toString()
 			, source);
-		assert.equal(model.moduleName, "LeanBridge::NestedCheckedRecords");
+		assertPerlReceiptModule(receipt, model, "LeanBridge::NestedCheckedRecords");
 		assert.equal(model.profile, "native-library-v1");
 		assert.equal(model.pointerBits, 64);
 		assert.equal(reviewedContractDifference(expected, model.bindingIr), null);

@@ -40,21 +40,165 @@ Fixed-width integers use range-checked Ruby `Integer`. Nat and Int remain exact 
 
 Calls copy nested values. Invalid types, numeric ranges, and encodings raise exceptions. `nil` is valid only at an `Option` position. Native input/output conversions share a 16 MiB budget; input scratch has its own bound. Generated cleanup releases temporary and owned output buffers even when a conversion raises. Native libraries load from the installed gem, verify their embedded hashes, and share a compatible Lean runtime. No runtime-path setting is needed.
 
-### Supply a Ruby object to Lean
+### Check an interval before using it
 
-When a gem imports a Ruby class, pass the class to its `bind_hosts` block.
-Use ordinary Ruby objects inside the block. For example, this component calls
-the public `level=` and `level` methods on the exact instance you give it:
+Install the Intervals gem from the [package examples](../../integrations/guarantees/consumers/README.md).
+An interval has two endpoints. Lean can only measure its width if the lower
+endpoint is less than or equal to the upper one.
+
+Use `width` for a single calculation. If you want to check a whole table
+now and measure it later, save a checked copy:
 
 ```ruby
-require "lean_bridge/workshop"
+require "lean_bridge/intervals"
 
+api = LeanBridge::Intervals
+rows = [[api::Interval.new(lo: 3, hi: 10)]]
+saved = api::Checked::WidthsInput.create(rows)
+rows[0][0] = api::Interval.new(lo: 3, hi: 20)
+
+p saved.call       # [[7]]
+p api.widths(rows) # [[17]]
+```
+
+`create` saves the inputs, not the answer. Each `call` runs the operation
+on that copy. Use `try_create` to find a problem without raising an exception:
+
+```ruby
+require "lean_bridge/intervals"
+
+api = LeanBridge::Intervals
+bad = api::Interval.new(lo: 10, hi: 3)
+result = api::Checked::WidthsInput.try_create([[], [bad]])
+if result.is_a?(api::Checked::Issue)
+  p [result.code, result.path]
+else
+  p result.call
+end
+```
+
+This prints `["interval.reversed", [1, 0, "hi"]]`. Starting at zero, go to
+row 1, then interval 0, then the upper endpoint. For the same input, `create`
+raises `Checked::ValidationError` with the issue in `error.issue`. Check
+`issue.kind` to distinguish a Lean rejection (`:rejected`) from a Ruby value
+that can't be converted (`:conversion`) or a copy that's too large (`:budget`).
+
+### Read a Ruby signature
+
+Look up `LeanBridge::Intervals.width` in an editor that reads RBS, or open
+`sig/lean_bridge/intervals.rbs` in the installed gem. The ordinary signature
+calls the argument `value`. The reviewed one calls it `interval`. Both take
+the interval by position. The comments separate the three theorems about
+building an interval from `Intervals.distance`, which says that adding the
+width to the lower endpoint gives the upper endpoint.
+
+### Read a theorem without calling Lean
+
+The [CLI inspector](../reference/cli.md#inspect-an-npm-function) reads npm
+packages. For the installed Intervals gem, save this as `claims.rb` and run
+`ruby claims.rb`. It reads the gem's metadata without loading the native
+extension:
+
+```ruby
+require "json"
+
+root = Gem::Specification.find_by_name("intervals").full_gem_path
+file = File.join(root, "lean-bridge", "component", "binding-ir.json")
+api = JSON.parse(File.read(file))
+width = api.fetch("declarations").find { |d| d["name"] == "width" }
+claims = width.fetch("source").fetch("extensions").fetch("lean-lang.org/checked-claims")
+claims.each do |claim|
+  puts "#{claim.fetch('subject')}: #{claim.fetch('theorem')}"
+  puts claim.fetch("statement")
+  p claim.fetch("axioms")
+end
+```
+
+Look for `Intervals.make: Intervals.keeps`. It says the constructor keeps
+the endpoints you supplied. Compare that with `Intervals.width: Intervals.distance`,
+which describes the calculation. The last line for each theorem lists the
+axioms it uses. Reading this file does not rerun the proof or authenticate
+the gem. [Verify the release](receive-package.md) before relying on it.
+
+### Reserve seats
+
+In the Capacity gem, `reserve` takes the group size first and the available
+seats second. The van has eight seats, so the call below returns `8`:
+
+```ruby
+require "lean_bridge/capacity"
+
+api = LeanBridge::Capacity
+puts api.reserve(10, api.empty_van)
+```
+
+The Parties gem has a different rule: every group must include a leader.
+`rows` subtracts one leader per group. A group of zero fails the check:
+
+```ruby
+require "lean_bridge/parties"
+
+api = LeanBridge::Parties
+result = api::Checked::RowsInput.try_create([[2], [4, 0]])
+p result.path if result.is_a?(api::Checked::Issue)
+p api.rows([[2], [4, 1]])
+```
+
+The path `[1, 1]` points to the second group in the second row. After the
+correction, the guest counts are `[[1], [3, 0]]`. This constructor reports
+`validation.rejected` because it doesn't supply a more specific reason.
+
+### Check a seat index
+
+In a row of four seats, the index starts at zero, but the printed numbers
+start at one. The Bounds gem takes the number of seats first and the index
+second. Both arguments are Ruby integers. Lean's `Fin seats` means the
+index must be at least zero and less than the number of seats in this call.
+
+```ruby
+require "lean_bridge/bounds"
+
+api = LeanBridge::Bounds
+puts api.seat(4, 3)
+result = api::Checked::SeatInput.try_create(4, 4)
+if result.is_a?(api::Checked::Issue)
+  p [result.code, result.argument, result.bound_argument]
+end
+puts api::Checked::SeatInput.create(5, 4).call
+```
+
+The first call prints `4`. The next index is out of range, so you get
+`["validation.fin", 1, 0]`. The two numbers are argument positions, counted
+from zero: the second argument failed the limit set by the first. The same
+index works with five seats, so the last call prints `5`.
+
+For a fixed limit, `api.day(0)` returns `1` for Monday. An index of seven
+would fall outside the week. In that case, `api::Checked::DayInput.try_create(7)`
+reports the limit as the string `"7"` in `bound` and sets `bound_argument` to `nil`.
+Calling either operation directly with an out-of-range index raises `RangeError`.
+
+### Supply a Ruby object to Lean
+
+When a gem imports a Ruby class, pass the class to `bind_hosts` and use
+its instances inside the block. The examples below share this class:
+
+```ruby
 class Box
   attr_accessor :level
   def initialize(level) = (@level = level)
   def read = level
   def identity = self
 end
+```
+
+In the Workshop gem, look up `update` in your editor. Its signature is
+`(_Host_Box box, ::Integer value) -> ::Integer`. The RBS interface
+`_Host_Box` lists the methods Lean can call on an instance. You supply
+the class. You don't need to inherit from a generated class or copy the
+object into a wrapper.
+
+```ruby
+require "lean_bridge/workshop"
 
 api = LeanBridge::Workshop
 api.bind_hosts(box: Box) do
@@ -123,7 +267,8 @@ a panel carries two such objects and a threshold. With the gem that exports
 `Panel` and the `Box` class above:
 
 ```ruby
-api = LeanBridge::Workshop
+require "lean_bridge/station"
+api = LeanBridge::Station
 first, spare = Box.new(11), Box.new(7)
 api.bind_hosts(box: Box) do
   api::Panel.new(first, 3, spare).with do |panel|
@@ -147,11 +292,18 @@ until the last matching binding closes. Passing an object to a call that
 fails argument validation does not pin it. Once the call enters Lean, a
 later exception does not undo that admission.
 
-A gem can also use the bound class in tasks and pull streams. Keep that work
-inside the same block and on the same fiber:
+The Workers gem uses two classes. Supply both when you bind it, even if
+you only pass a box to this task. Keep the task and stream inside the
+same block and on the same fiber:
 
 ```ruby
-api.bind_hosts(box: Box) do
+require "lean_bridge/workers"
+class Leaf
+  def read = 9
+end
+
+api = LeanBridge::Workers
+api.bind_hosts(box: Box, leaf: Leaf) do
   box = Box.new(4)
   task = api.relay(box) { |original| api.update(original, 17); original }
   puts task.await.equal?(box) # true
@@ -192,6 +344,49 @@ A thrown `EIO` raises the package's `DeclaredError` with its Lean
 `Nat` raises `RangeError` before Lean runs. A retired shared runtime raises
 the package's `Unavailable`; another call cannot restart it. See the
 [installed Ruby caller](../../tests/fixtures/ruby-sync-io/consumer.rb).
+
+### Read a cursor or task signature
+
+Look at the return type in your editor. `Cursor[::Integer]` gives you one
+integer per call to `next`. `Task[::Integer]` gives you one integer when you
+call `await`. The [Counting](../../tests/fixtures/python-sync-iterator/Counting.lean)
+and [Timers](../../tests/fixtures/python-lean-tasks/Timers.lean) examples use
+the same Lean source as the Python examples. Install the Ruby gems to run
+these snippets.
+
+```ruby
+require "lean_bridge/counting"
+
+cursor = LeanBridge::Counting.checked(2)
+begin
+  cursor.each { |n| puts n }  # 0, then 1
+rescue LeanBridge::Counting::DeclaredError => error
+  puts error.payload         # step
+end
+```
+
+The argument tells Lean when to fail. With `2`, Lean opens the cursor,
+returns two numbers, and then raises the error on the third read. With
+`0`, opening the cursor itself fails with the payload `"factory"`. Put the
+call to `checked` inside `begin` if you want to handle both failures there.
+
+```ruby
+require "lean_bridge/timers"
+
+task = LeanBridge::Timers.later(14)
+puts task.await  # 42
+```
+
+For a task that calls Ruby, keep your callback available until the task
+finishes. In the [Retained example](../../tests/fixtures/python-retained-tasks/Retained.lean),
+Lean passes the first reply back to the block for a second call:
+
+```ruby
+require "lean_bridge/retained"
+
+task = LeanBridge::Retained.repeat_call("go") { |text| text + "!" }
+puts task.await  # go!!
+```
 
 ### Read a synchronous iterator
 
@@ -555,6 +750,62 @@ fresh process after forking. Compatible packages share the runtime automatically
 Callbacks, closures, resources, and asynchronous operations cannot be nested in
 this copied profile.
 
+### Find a cycle in a tree
+
+A branch can contain other branches, but it can't contain itself. Ruby
+lets you create that cycle by editing the array of children. Check the
+tree before passing it to Lean:
+
+```ruby
+require "lean_bridge/recursive"
+
+api = LeanBridge::Recursive
+children = []
+root = api::Tree::Branch.new(children: children)
+children << root
+issue = api::Checked::TreeInput.try_create(root)
+p [issue.kind, issue.path]
+
+children.clear
+saved = api::Checked::TreeInput.create(root)
+children << root
+puts saved.call.children.length
+```
+
+The path `["children", 0]` points to the first child, which leads back to
+the root. The last line prints `0`: the saved copy still has no children,
+even though you edited the original array again.
+
+### Check a rule inside a nested record
+
+In the Mutualcheckedrecords gem, each envelope can link to another
+envelope. Its `mode` must be 0, 1, or 2. Here the outer envelope is valid
+on its own, but the inner one uses mode 3:
+
+```ruby
+require "lean_bridge/mutualcheckedrecords"
+
+api = LeanBridge::Mutualcheckedrecords
+inner = api::Envelope.new(value: 40, mode: 3, next_: nil)
+link = api::Some.new(api::Step::More.new(packet: inner))
+outer = api::Envelope.new(value: 1, mode: 1, next_: link)
+issue = api::Checked::FirstInput.try_create(outer)
+p [issue.path, issue.bound]
+
+fixed = api::Envelope.new(value: 40, mode: 1, next_: nil)
+puts api::Checked::FirstInput.create(fixed).call
+puts api::Checked::SecondInput.create(fixed).call
+```
+
+The path is `["next", "value", "more", "packet", "mode"]`. It uses Lean's
+field name `next`; Ruby spells it `next_` because `next` is a keyword.
+The bound `"3"` is the first number outside the allowed range.
+
+Why do the last two calls print `41` and `42`? Each operation chooses its
+own Lean constructor. The first accepts values below 100 and adds one.
+The second accepts values below 90 and adds two. Check the input for the
+operation you intend to call.
+
 ### Callbacks and returned Lean closures
 
 Ordinary gems accept synchronous callable objects, `Proc` values, method objects, and a final Ruby block. Callback arguments and results support all nineteen primitives, [acyclic copied structures](#structured-callback-values) and [recursive copied values](#recursive-callback-values), with the same conversions as direct calls.
@@ -617,8 +868,30 @@ The same lifetime and exception rules apply. Scoped buffers retain nested
 callback results until native copying finishes. This callable profile does not
 carry resources or asynchronous callbacks: see [resource-containing values](#resource-containing-values)
 and [pass a callback to a Lean task](#pass-a-callback-to-a-lean-task).
+
 The [installed checks](../evidence/ruby-structured-callables-20260924.md) cover
 both source paths, the example above, nested mutation, and exception cleanup.
+
+### Read a callback signature
+
+In the ordinary gem, the RBS file lists two ways to call `call_record`.
+Both take a `Payload` and return a `Payload`. The first takes a function as
+its second argument. The second takes a block instead:
+
+```rbs
+def self.call_record: (Payload value, ^(Payload) -> Payload callback) -> Payload
+  | (Payload value) { (Payload) -> Payload } -> Payload
+```
+
+Read `^(Payload) -> Payload` as “a function that takes one payload and
+returns one payload.” The braces describe the same rule for a block. Pass
+one or the other. Ruby raises `ArgumentError` if you pass both.
+
+Lean can use that callback only while `call_record` runs. By contrast,
+`make_record` returns a function that owns a copy of the payload. Use
+`with` to close the function when you finish, as in the array example above.
+The reviewed gem names the two arguments `value0` and `value1`. Their order
+and types stay the same.
 
 ### Recursive callback values
 
@@ -771,6 +1044,28 @@ usable. Retain a callback borrow before transferring it. Two consuming arguments
 cannot share a resource lease; use independent retains. Borrow-only functions
 keep their existing behavior.
 
+#### Check before transferring a ticket
+
+In the transfer example, `InputChecks.retain_ticket` checks whether you
+can give up the ticket. It returns `nil` on success. You can still read the
+ticket or change your mind:
+
+```ruby
+require "lean_bridge/owned_aggregates"
+
+api = LeanBridge::OwnedAggregates
+api.new_ticket(42, "shipment").with do |ticket|
+  api::InputChecks.retain_ticket(ticket)
+  puts api.serial(ticket)
+  api.retain_ticket(ticket).with { |received| puts api.serial(received) }
+  puts ticket.closed?
+end
+```
+
+The example prints `42` twice, then `true`. Only the call to the operation
+transfers the ticket. A check doesn't reserve it. If the owner closes
+between those two calls, the operation rejects the closed ticket.
+
 ### Results borrowed from an input
 
 A publisher can tie a result to an input's original owner. In these packages,
@@ -800,6 +1095,37 @@ independent.close
 Run `ruby owned-borrows.rb`. It prints `42`. Releasing or transferring the
 original owner expires its borrowed results and all their descendants.
 `view.get` then raises `LeanBridgeError`. An independent retain stays usable.
+
+#### Can I transfer a borrowed ticket?
+
+Use the borrowing gem for this example, in a separate Ruby process from
+the transfer example. The two gems use the same module name but define
+different ownership rules. This time, `retain_ticket` returns a view.
+You can read the ticket through that view, but only its owner can give it up:
+
+```ruby
+require "lean_bridge/owned_aggregates"
+
+api = LeanBridge::OwnedAggregates
+api.new_ticket(42, "shipment").with do |owner|
+  api.retain_ticket(owner).with do |view|
+    begin
+      api::InputChecks.transfer_ticket(view)
+    rescue api::LeanBridgeError => error
+      raise unless error.status == 1
+      puts "A view cannot transfer its owner."
+    end
+    api::InputChecks.transfer_ticket(owner)
+    puts api.serial(view.get)
+  end
+end
+```
+
+Neither check closes the owner, so the last line inside the block prints
+`42`. A check on a callback argument doesn't invoke the callback. The
+operation checks the inputs again before it runs.
+
+#### How long does a view last?
 
 `dup` and `clone` share a whole owner with separate close guards. Closing one
 wrapper leaves the others usable. Closing the last whole-owner wrapper also
@@ -1101,6 +1427,52 @@ They cover both author routes.
 These local runs do not measure dispatch counts or establish hosted
 release-floor acceptance.
 
+### Find out why a callback failed
+
+The Callbacksubtypes gem asks your Ruby function for a positive number.
+If your function fails, Lean needs a valid value to finish the call and
+release temporary data. Supply that value with `with_recovery`. You still
+get the error, never the recovery value as a successful answer.
+
+```ruby
+require "lean_bridge/callbacksubtypes"
+
+api = LeanBridge::Callbacksubtypes
+increment = ->(number) { number + 1 }
+input = api::Checked::CallHostInput
+issue = input.try_create(api.with_recovery(increment, 0))
+p [issue.code, issue.path]
+ready = input.create(api.with_recovery(increment, 1))
+puts ready.call
+```
+
+Zero fails before Ruby runs `increment`. The first line of output is
+`["validation.callback.recovery", ["recovery"]]`. With a valid recovery
+value, `ready.call` passes `1` to your function and prints `2`. If the
+function itself returns zero, the error code is `validation.callback.result`.
+An exception you raise comes back as the same exception object.
+
+In the other direction, a function returned by Lean checks what you pass
+to it. This one takes an array of optional positive numbers:
+
+```ruby
+require "lean_bridge/callbacksubtypes"
+
+api = LeanBridge::Callbacksubtypes
+api.make_container_closure(0).with do |lookup|
+  begin
+    lookup.call([nil, api::Some.new(0)])
+  rescue api::Checked::ValidationError => error
+    p [error.issue.code, error.issue.path]
+  end
+  p lookup.call([nil])
+end
+```
+
+The path `[1, "value"]` points to the zero inside the second element.
+The same function accepts the corrected array and returns `nil`. The
+`with` block closes the function when the block ends, even on an exception.
+
 ### Subtypes across callback boundaries
 
 When a host callback returns a selected `Subtype`, wrap it with one valid value
@@ -1154,6 +1526,8 @@ separate work.
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-using-it), `widths` checks the endpoints and calculates the width in one call. Use `Checked::WidthsInput.try_create` to check the input now and calculate later.
 
 Profiles: Ruby. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

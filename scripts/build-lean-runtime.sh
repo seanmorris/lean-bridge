@@ -122,9 +122,18 @@ if [[ "$facet" == core ]]; then
   exit 0
 fi
 
-# Build only Init's target static facet. The generated stdlib makefile exports
-# LEAN_CC=emcc; invoking Lake directly would silently produce host objects.
-make \
+# Only the source checkout ships the CI retry helper. Keep installed, local
+# and sandboxed Nix builds independent of it. Retry just Init, not the C++
+# runtime build, archive checks, or downstream consumers.
+init_build=(make)
+retry_helper="$LEAN_WASM_PROJECT_ROOT/scripts/retry-lean-bootstrap-ci.sh"
+if [[ "${GITHUB_ACTIONS:-}" == true && -f "$retry_helper" ]]; then
+  init_build=(bash "$retry_helper" make)
+fi
+
+# The generated stdlib makefile exports LEAN_CC=emcc; invoking Lake directly
+# would silently produce host objects.
+"${init_build[@]}" \
   -C "$PATCHED_SOURCE/src" \
   -f "$CMAKE_BUILD/stdlib.make" \
   Init \

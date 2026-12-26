@@ -119,7 +119,7 @@ private fun <I, O> refused(input: I, action: (I) -> O, expected: String) {
     val before = snapshot(input)
     try { action(input); throw AssertionError("accepted: $expected") }
     catch (error: IllegalArgumentException) {
-        check(error.javaClass == IllegalArgumentException::class.java && error.message == expected, "refusal: $expected; got $error")
+        check(error.javaClass == org.leanbridge.nominalprimitivesubtypes.Api.ValidationException::class.java && error.message == expected, "refusal: $expected; got $error")
     }
     check(snapshot(input).contentEquals(before), "complete rejected input unchanged")
     rejections++

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "checker": "Lean v4.32.2",
+  "assurance": "A valid policy allows an action exactly when a reachable role grants it and no reachable role denies it. The explanation lists all matching roles in strictly increasing order.",
+  "sourceFiles": {
+    "Policy.lean": {
+      "bytes": 2547,
+      "sha256": "61888f66035eb3dee573680e6d655dc0716ad839e00d3fe61623f3b60e3588f8"
+    },
+    "Proof.lean": {
+      "bytes": 8203,
+      "sha256": "38e4ec8eadba32c3d407f0e25d57cec6f96d4b83ea13840a87c16361856ae2e1"
+    }
+  },
+  "theorems": [
+    "effective_exact",
+    "prepared_equivalent",
+    "invalid_rejected",
+    "evaluate_exact",
+    "explanation_exact",
+    "explanation_sorted",
+    "verdict_exact",
+    "grant_preserves_access",
+    "deny_preserves_refusal"
+  ]
+}

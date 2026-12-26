@@ -15,6 +15,31 @@ const cType = type => objectType(type) ? "lean_object *"
 					: type === "float64" ? "double"
 						: `${type.replace(/^int/, "uint")}_t`;
 
+// The high bit marks a validation-only frame. Older adapters reject this
+// version before invoking Lean. Never steal a parameter or result bit: those
+// slots include ownership flags. The dispatcher checks header bounds first.
+/**
+ * Recognize the check-only version before validating the ordinary frame.
+ *
+ * @param version - Expected private frame ABI.
+ */
+export const checkFrameStart = version => [
+	"  if (!frame || (uintptr_t)frame % 8) return 1;"
+	, "#ifdef __wasm__"
+	, "  if ((uint64_t)(uintptr_t)frame + 32u > (uint64_t)__builtin_wasm_memory_size(0) * 65536u) return 1;"
+	, "#endif"
+	, `  int validate_only = frame->version == (0x80000000u | ${version}u);`
+	, `  if (validate_only) frame->version = ${version}u;`
+];
+
+/**
+ * Acknowledge validation before dispatch to the operation.
+ *
+ * @param cleanup - Release every decoded argument before returning the acknowledgment.
+ */
+export const checkFrameFinish = cleanup =>
+	`  if (validate_only) { ${cleanup} frame->result.kind = UINT32_MAX - 2u; return 0; }`;
+
 /**
  * Generates direct typed calls to Lean's exported, owned-argument wrappers.
  *
@@ -37,6 +62,7 @@ export const generateComponentScalarAdapters = (abi, exports = []) => {
 			if(refinement && refinement.kind !== "fin-parameter")
 			lines.push(`extern uint8_t ${item.symbol}_refinement_${index}(${cType(types[index])});`);
 		lines.push(`LEAN_EXPORT uint32_t ${item.symbol}(bridge_scalar_frame *frame) {`);
+		if(refinements.some(Boolean)) lines.push(...checkFrameStart(abi.version));
 		lines.push(`  uint32_t status = bridge_scalar_frame_validate(frame, ${types.length});`, "  if (status) return status;");
 		// This import also makes packaging reject prepared runtimes predating word slots.
 		if([...types, result].some(type => type === "usize" || type === "isize")) lines.push("  if (bridge_scalar_word_bits() != 32) return 6;");
@@ -59,6 +85,7 @@ export const generateComponentScalarAdapters = (abi, exports = []) => {
 				lines.push(`  if (!${item.symbol}_refinement_${index}(a${index})) { ${rejectionCleanup} return 6; }`);
 			}
 		}
+		if(refinements.some(Boolean)) lines.push(checkFrameFinish(rejectionCleanup));
 		lines.push(`  ${cType(result)} result = ${item.symbol}_lean(${types.length ? arguments_.join(", ") : "lean_box(0)"});`);
 		if(objectType(result)) lines.push(`  return bridge_scalar_encode_object(&frame->result, ${componentScalarTypes.indexOf(result)}, result);`);
 		else

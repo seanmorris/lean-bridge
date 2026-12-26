@@ -27,6 +27,7 @@ jobs:
           path: verifier
           persist-credentials: false
           sparse-checkout: |
+            .github/actions/temurin
             scripts
             src
             schema
@@ -45,10 +46,11 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - uses: actions/setup-java@v4
+      - uses: ./verifier/.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - uses: ./candidate/.github/actions/bounded-apt
       - name: Check both author routes and prepare the pinned compilers
         run: |

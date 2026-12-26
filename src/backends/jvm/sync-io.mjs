@@ -6,6 +6,7 @@
 import { readFile } from "node:fs/promises";
 import { nativeOnceWireStatus } from "../c/task-wire.mjs";
 import { copiedJvmAssets } from "./copied-assets.mjs";
+import { jvmDocs, jvmParameterNames } from "./editor.mjs";
 import { jvmLeaseModels, jvmLeaseSource, verifyJvmLeaseSites } from "./io-resources.mjs";
 
 const types = { unit: ["Unit", "Unit"], bool: ["boolean", "Boolean"]
@@ -221,13 +222,26 @@ public final class CallbackAlreadyInvokedException extends IllegalStateException
 		const name = ident(m.name);
 		if(!/^[a-z][A-Za-z0-9_]*$/u.test(name) || names.has(name)) throw new TypeError("Colliding JVM IO method: " + name);
 		names.add(name);
-		const params = decl.parameters.map((p, j) => {
+		const binders = options.editor && decl.source.extensions ? jvmParameterNames(decl) : null;
+		const params = binders ?? decl.parameters.map((p, j) => {
 			const key = ident(p.name);
 			return /^[a-zA-Z][A-Za-z0-9_]*$/u.test(key) ? key : "arg" + j;
 		});
 		if(new Set(params).size !== params.length) throw new TypeError("Colliding JVM IO parameter names: " + name);
 		const slots = callbackSpecs(api, m, decl, ns);
-		const nativeArgs = m.args.map((t, j) => (slots.get(j)?.java ?? spelling(t, ns, false)) + " a" + j).join(", ");
+		const types = m.args.map((t, j) => slots.get(j)?.java ?? spelling(t, ns, false));
+		const nativeArgs = types.map((t, j) => t + " a" + j).join(", ");
+		// The host export model stores live binders on the parameters themselves.
+		// Retained releases without an editor attachment replay their original files.
+		const doc = kotlin => options.editor ? jvmDocs(api, decl, params, kotlin) : "";
+		// Keep the author's binders out of the scope of our locals and lambda parameters.
+		const signature = output => {
+			const prefix = doc(false) + "    public static " + output + " " + name + "(";
+			if(!options.editor || !params.length) return prefix + nativeArgs + ")";
+			const inputs = types.map((t, j) => t + " " + params[j]).join(", ");
+			const forward = (output === "void" ? "" : "return ") + "_call" + i + "(" + params.join(", ") + ");";
+			return prefix + inputs + ") { " + forward + " }\n    private static " + output + " _call" + i + "(" + nativeArgs + ")";
+		};
 		const init = m.args.map((t, j) => slots.has(j) ? `java.util.Objects.requireNonNull(a${j});` : argument(t, j, "a" + j)).join("\n            ");
 		const declaration = JSON.stringify(m.declaration), jt = m.result === "unit" ? "void" : spelling(m.result, ns, false);
 		let error = "";
@@ -249,14 +263,14 @@ public final class CallbackAlreadyInvokedException extends IllegalStateException
 			const startError = m.effect === "IO" ? `if (status == 13) throw new LeanIOException(${declaration}, f.text());` : error;
 			const late = decl.source.extensions?.["lean-bridge.dev/task-failure"] === "IO.Error"
 				? `if (status == 4) throw new TaskIOException(${declaration}, f.text());` : "";
-			methods.push(`    public static java.util.concurrent.CompletableFuture<${value}> ${name}(${nativeArgs}) {
+			methods.push(`${signature(`java.util.concurrent.CompletableFuture<${value}>`)} {
         return Delivery.task(new CallbackPort<${value}>(${i}, ${m.args.length}, ${m.tagBytes},
             f -> { ${init} }, (f,status,state) -> {
                 ${m.once ? `if (status == ${nativeOnceWireStatus}) throw new CallbackAlreadyInvokedException(${declaration});\n                ` : ""}if (status == 14) throw state.original(f.scalar()); ${startError} ${late}
                 Wire.success(status); return ${result(m.result)};
             }, new CallbackPort.Slot[]{${m.args.map((_, j) => slots.get(j)?.bind ?? "null").join(", ")}}));
     }`);
-			kotlin.push(`    @JvmStatic suspend fun ${back(name)}(${kp}): ${kt}${unit ? " { " + call + awaiter + " }" : " = " + call + awaiter}`);
+			kotlin.push(`${doc(true)}    @JvmStatic suspend fun ${back(name)}(${kp}): ${kt}${unit ? " { " + call + awaiter + " }" : " = " + call + awaiter}`);
 			continue;
 		}
 		if(cursor)
@@ -264,13 +278,13 @@ public final class CallbackAlreadyInvokedException extends IllegalStateException
 			const terminal = m.stepIO ? `if (status == 4) throw new LeanIOException(${JSON.stringify(m.stepDeclaration)}, f.text());`
 				: m.terminal ? typedError(name[0].toUpperCase() + name.slice(1) + "StepError", m.terminal, JSON.stringify(m.stepDeclaration)) : "";
 			const value = spelling(m.result, ns, false, true);
-			methods.push(`    public static LeanCursor<${value}> ${name}(${nativeArgs}) {
+			methods.push(`${signature(`LeanCursor<${value}>`)} {
         return new LeanCursor<>(${i}, ${m.args.length}, ${m.tagBytes}, f -> { ${init} },
             (f,status) -> { ${error} Wire.success(status); },
             (f,status) -> { ${terminal} Wire.success(status); return ${result(m.result)}; },
             ${m.result?.leaseClass ? "v -> v.close()" : "v -> {}"});
     }`);
-			kotlin.push(`    @JvmStatic fun ${back(name)}(${kp}): LeanSequence<${kt}> = LeanSequence(${call}) { ${m.result === "unit" ? "kotlin.Unit" : "it"} }`);
+			kotlin.push(`${doc(true)}    @JvmStatic fun ${back(name)}(${kp}): LeanSequence<${kt}> = LeanSequence(${call}) { ${m.result === "unit" ? "kotlin.Unit" : "it"} }`);
 			continue;
 		}
 		if(m.delivery)
@@ -285,23 +299,23 @@ public final class CallbackAlreadyInvokedException extends IllegalStateException
 				+ blobs.map(j => `if (a${j}.length > remaining) throw new IllegalArgumentException("Lean conversion limit exceeded"); remaining -= a${j}.length;`).join(" ")
 				+ " " + blobs.map(j => `byte[] copy${j} = a${j}.clone();`).join(" ") + " " : "";
 			const input = m.args.map((t, j) => argument(t, j, (stream && t === "bytes" ? "copy" : "a") + j)).join(" ");
-			methods.push(`    public static ${output}<${value}> ${name}(${nativeArgs}) {
+			methods.push(`${signature(`${output}<${value}>`)} {
         ${capture}return Delivery.${stream ? "stream(() -> " : "task("}new TaskPort<${value}>(${i}, ${m.args.length}, ${m.tagBytes},
             f -> { ${input} }, (f,status) -> { ${error} Wire.success(status); },
             (f,status) -> { ${stream ? "if (status == 2) return null;" : ""} ${terminal} Wire.success(status); return ${result(m.result)}; }));
     }`);
 			const unit = m.result === "unit", tail = stream ? (owns ? ".asLeanLeaseFlow()" : ".asLeanFlow()") + (unit ? ".map { kotlin.Unit }" : "") : awaiter;
-			kotlin.push(`    @JvmStatic ${stream ? "" : "suspend "}fun ${back(name)}(${kp}): ${stream ? "kotlinx.coroutines.flow.Flow<" + kt + ">" : kt}${!stream && unit ? " { " + call + tail + " }" : " = " + call + tail}`);
+			kotlin.push(`${doc(true)}    @JvmStatic ${stream ? "" : "suspend "}fun ${back(name)}(${kp}): ${stream ? "kotlinx.coroutines.flow.Flow<" + kt + ">" : kt}${!stream && unit ? " { " + call + tail + " }" : " = " + call + tail}`);
 			continue;
 		}
-		methods.push(`    public static ${jt} ${name}(${nativeArgs}) {
+		methods.push(`${signature(jt)} {
         try (var f = new Wire(${m.args.length}, ${m.tagBytes})) {
             ${init}
             int status = f.call(${i}); ${error}
             Wire.success(status); ${m.result === "unit" ? "f.unit();" : "return " + result(m.result) + ";"}
         }
     }`);
-		kotlin.push(`    @JvmStatic fun ${back(name)}(${kp}): ${kt} = ${call}`);
+		kotlin.push(`${doc(true)}    @JvmStatic fun ${back(name)}(${kp}): ${kt} = ${call}`);
 	}
 	java("Api", "public final class Api {\n    private Api() {}\n" + methods.join("\n") + "\n}\n");
 	java("Unit", "public enum Unit { INSTANCE }\n");

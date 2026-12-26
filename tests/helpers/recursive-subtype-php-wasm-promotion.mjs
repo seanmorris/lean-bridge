@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { sha256 } from "../../src/capsule/node.mjs";
+import { beforeInstalledReleaseSource } from "./installed-release-source-history.mjs";
 import {
 	checkRecursiveSubtypePhpWasmEvidence
 	, recursiveSubtypePhpWasmEvidence
@@ -105,7 +106,8 @@ export const refreshRecursiveSubtypePhpWasmCorePins = async inventory => {
 	const npmReportPath = "tests/helpers/nominal-subtype-npm-report.mjs";
 	const staleNpmReport = "da7a00f779dcd0d29dfc495207ccbd45cb27f258d568bff9249d7862583c81e0";
 	const currentNpmReport = "3d6a98dda205c75154385b70e20b52408d58caf9797d8922a829fedf4be1318d";
-	assert.equal(sha256(await readFile(npmReportPath)), currentNpmReport);
+	const report = beforeInstalledReleaseSource(npmReportPath, await readFile(npmReportPath, "utf8"), currentNpmReport);
+	assert.equal(sha256(report), currentNpmReport);
 	let npmReportPins = 0;
 	let currentNpmReportPins = 0;
 	for(const entry of refreshed.evidence) for(const file of entry.files)

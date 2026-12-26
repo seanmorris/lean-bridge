@@ -39,6 +39,7 @@ export const generateOwnedDotnetValues = (ir, options = {}) => {
 	const canonicalEquality = anchored || c.callbackArgumentViews === true;
 	const component = pascal(c.prefix), names = new Map();
 	const occupied = new Set(reserved), fail = message => { throw new TypeError(`Invalid owned C# values: ${message}`); };
+	if(c.checks?.size) occupied.add("InputChecks");
 	if(wholeOwners) occupied.add("Value");
 	if(callbackReplies) occupied.add("CallbackResult");
 	const claim = name => {
@@ -137,6 +138,7 @@ public sealed record ${view.publicType}(${params(false)})
 }`);
 	}
 	const methods = new Set([...members, "Api"]);
+	if(c.checks?.size) methods.add("InputChecks");
 	const functions = [...c.functions,...c.hostFieldCalls].map(fn => {
 		const publicName = pascal(fn.cName.slice(c.prefix.length + 1));
 		if(methods.has(publicName)) fail(`reserved or duplicate function: ${publicName}`);

@@ -376,12 +376,30 @@ export const generateOwnedPythonConversions = (ir, options = {}) => {
 			: recordInputs.includes(i)?`_owned_host_record${node.index}(arg${i}, ${checking?"checked":"scope, frame"})`
 				: `_owned_input${node.index}(arg${i}, ${checking ? "checked" : "scope"})`;
 		const name = `_${group}${group === "call" ? index : nodes.get(fn.id).index}`, native = `_fn${models.length}`;
-		models.push({ ...fn, group, name, native, parameters, result, recordInputs });
+		const inputCheck = group === "call" && values.functions[index].inputCheck;
+		const checkArgs = ["state.require()"
+			, ...parameters.flatMap((node, i) => moving.includes(i)
+				? [node.leaf ? `moved${i}` : `_c.byref(moved${i})`, `moves.owners[${moving.indexOf(i)}].value`]
+				: [!host[i] && node.leaf ? `input${i}` : `_c.byref(input${i})`])];
+		models.push({ ...fn, group, name, native, parameters, result, recordInputs, ...inputCheck ? { inputCheck } : {} });
 		bindings.push(`    ${native} = runtime.library[${JSON.stringify(alternate?.cName??fn.cName)}]`
 			, `    ${native}.argtypes = [_c.c_void_p, ${parameters.flatMap((node, i) => [host[i] ? `_c.POINTER(_OwnedHost${node.index})` : recordInputs.includes(i)?`_c.POINTER(_OwnedHostRecord${node.index})`:node.leaf ? node.raw : `_c.POINTER(${node.raw})`, ...moving.includes(i) ? ["_c.POINTER(_c.c_void_p)"] : [], ...fn.anchor === i ? ["_c.c_void_p"] : []]).join(", ")}${parameters.length ? ", " : ""}_c.POINTER(${result.raw}), _c.POINTER(_c.c_void_p)]`
 			, `    ${native}.restype = _c.c_uint32`);
+		if(inputCheck)
+		{
+			const check = native + "_check";
+			bindings.push(`    global ${check}`
+				, `    ${check} = runtime.library[${JSON.stringify((alternate?.cName ?? fn.cName) + "_check")}]`
+				, `    slots = ${native}.argtypes[:-2]`);
+			for(const i of moving)
+			{
+				const slot = 2 + i + moving.filter(p => p < i).length + (fn.anchor < i ? 1 : 0);
+				bindings.push(`    slots[${slot}] = _c.c_void_p`);
+			}
+			bindings.push(`    ${check}.argtypes = slots`, `    ${check}.restype = _c.c_uint32`);
+		}
 		if(wholeOwners) calls.push(...ownedPythonAnchoredCall(models.at(-1), all, c));
-		else calls.push(`def ${name}(${parameters.map((_, i) => `arg${i}`).join(", ")}):`, "    if _runtime is None: raise RuntimeError('Build the native adapter before calling this API')"
+		else calls.push(`def ${name}(${parameters.map((_, i) => `arg${i}`).join(", ")}${inputCheck ? ", *, _check_only=False" : ""}):`, "    if _runtime is None: raise RuntimeError('Build the native adapter before calling this API')"
 			, "    state = _runtime.current_state()", "    checked = _OwnedScope(state, True)", "    try:"
 			, ...parameters.length ? parameters.map((node, i) => `        ${input(node, i, true)}`) : ["        pass"]
 			, "    finally:", "        checked.close()", "    scope = _OwnedScope(state)"
@@ -396,6 +414,9 @@ export const generateOwnedPythonConversions = (ir, options = {}) => {
 						, `        _R._owned_checked(_fn${copyIndex}(state.require(), ${node.leaf ? `input${parameter}` : `_c.byref(input${parameter})`}, _c.byref(moved${parameter}), _c.byref(moves.owners[${group}].value)))`];
 				})
 			] : []
+			, ...inputCheck ? ["        if _check_only:"
+				, `            frame.finish(${native}_check(${checkArgs.join(", ")}))`
+				, "            return"] : []
 			, `        raw = scope.value(${result.raw})`, "        with _R._OwnedNativeOwner(state) as owner:"
 			, ...moving.length ? ["            session = state.require()", "            moves.arm()", "            try:"] : []
 			, `            ${moving.length ? "    " : ""}status = ${native}(${[moving.length ? "session" : "state.require()", ...parameters.flatMap((node, i) => moving.includes(i) ? [node.leaf ? `moved${i}` : `_c.byref(moved${i})`, `_c.byref(moves.owners[${moving.indexOf(i)}].value)`] : [!host[i] && node.leaf ? `input${i}` : `_c.byref(input${i})`]), "_c.byref(raw)", "_c.byref(owner.value)"].join(", ")})`

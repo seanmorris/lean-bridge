@@ -24,7 +24,7 @@ import {
 	assertDirectProofErasureNativeComponent, prepareDirectProofErasureProject
 	, retainDirectProofErasureNativeComponent
 } from "./helpers/direct-proof-erasure-packages.mjs";
-import { directProofErasureNativeProfiles } from "./helpers/direct-proof-erasure-native-report.mjs";
+import { assertProofErasedHeader, directProofErasureNativeProfiles } from "./helpers/direct-proof-erasure-native-report.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { retainPackageSetEvidence } from "./helpers/package-set.mjs";
 
@@ -154,13 +154,11 @@ for(const route of routes) test(
 			const extension = profile, headerName
 				= `directprooferasure.h${profile === "cpp" ? "pp" : ""}`;
 			const header = await readFile(join(installed, "include", headerName));
-			assert.doesNotMatch(header.toString()
-				, /(?:\bTrue\b|\bproof\b|_before|_after)/iu);
-			const parameter = route === "ordinary" ? "arg0" : "value";
+			const parameter = "value";
 			const expectedHeader = profile === "c"
 				? new RegExp(`directprooferasure_status directprooferasure_keep\\(uint32_t ${parameter}, uint32_t \\*out, directprooferasure_error \\*error\\);`, "u")
 				: new RegExp(`inline uint32_t keep\\(uint32_t ${parameter}\\)`, "u");
-			assert.match(header.toString(), expectedHeader);
+			assertProofErasedHeader(header.toString(), expectedHeader);
 			assert.equal(sha256(await readFile(join(relocated, "consumer")))
 				, executableSha256);
 			assert.equal(await readFile(join(relocated, `consumer.${extension}`), "utf8")

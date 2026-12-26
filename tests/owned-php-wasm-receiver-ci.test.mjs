@@ -16,7 +16,7 @@ test("PHP-Wasm receiver CI requires all seventeen tests and thirteen reports", a
 	const [prefix, suffix] = workflow.split("  php-wasm-receivers:\n");
 	for(const line of [
 		"          bash scripts/bootstrap-php-wasm-ci.sh\n"
-		, "          npx playwright install --with-deps chromium\n"
+		, "          bash scripts/install-playwright-browsers.sh chromium\n"
 		, "          bash scripts/build-lean-runtime.sh\n"
 		, "          npm run test:owned-php-wasm-receivers > build/owned-php-wasm-receivers.log 2>&1\n"
 		, ...["tests 17", "pass 17", "fail 0", "cancelled 0", "skipped 0"].map(value => `          rg '^# ${value}$' build/owned-php-wasm-receivers.log\n`)
@@ -42,14 +42,14 @@ test("PHP-Wasm receiver CI bounds browser dependencies before compiler preparati
 	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
 	const manifest = JSON.parse(await readFile("package.json", "utf8"));
 	const name = "      - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host\n";
-	const dependency = "        timeout-minutes: 20\n        run: |\n          npx playwright install --with-deps chromium\n";
+	const dependency = "        timeout-minutes: 20\n        run: |\n          bash scripts/install-playwright-browsers.sh chromium\n";
 	assert.ok(workflow.includes(name + dependency));
 	const alternatives = [""
 		, dependency.replace("timeout-minutes: 20\n", "timeout-minutes: 240\n")
 		, dependency.replace("        timeout-minutes: 20\n", "")
 		, "        if: false\n" + dependency
 		, "        continue-on-error: true\n" + dependency
-		, dependency.replace("--with-deps chromium", "--with-deps chromium || true")
+		, dependency.replace("install-playwright-browsers.sh chromium", "install-playwright-browsers.sh chromium || true")
 	];
 	for(const alternative of alternatives)
 		assert.throws(() => assertOwnedPhpWasmReceiverCi(workflow.replace(name + dependency, name + alternative), manifest));

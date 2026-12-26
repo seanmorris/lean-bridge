@@ -1,5 +1,5 @@
 {
-  "name": "@lean-gallery/a-star",
+  "name": "@lean-bridge/a-star",
   "digests": {
     "lean-a-star/AStar.lean": "7d785fa18df3837b9801afe0f371b3062aaf1fbaba7386cf164e97ae203ff635",
     "lean-a-star/AStarChecks.lean": "3311f69d534f641ced6d0aaa008ca152bbdc176f63df0b7f7bcb169db702a401",
@@ -11,13 +11,41 @@
     "lean-a-star/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
     "lean-a-star/RouteSearch.lean": "e5951825aae40efa16e8ea51ed9f72967f0eb4d5ce1e938fb399bb02c653af18",
     "lean-a-star/lakefile.toml": "69ed052a83702b359e4dced44eae08a1034d8cc30266883184c5e529ad86a0c6",
-    "lean-a-star/lean-bridge.exports.json": "b29ab1329b1b9cb78ad509cda92b07d985effecfcab939ab7c0ee831e04d1ee3",
+    "lean-a-star/lean-bridge.exports.json": "fa8e84c7320973a55d1039819fdf029ac2180019a451fa0c804b13d122845da8",
     "lean-a-star/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-a-star/runtime/lean-a-star.mjs": "da2a228dfe4e070d7a18b5cf48b39b6de6c951d97717d6fda3ed19a9e9d02481",
-    "lean-a-star/runtime/lean-a-star.wasm": "9bf7e4bf980631d445d1e416bdfb62dec569bce2abb891aa6ded435e533a00cc",
-    "shared/gallery-C1T0Xxxh.mjs": "1eda85ebf585f960c503eb9e8e838bc29042f96e9e3e16fe0e0ed2b4b3c95ae1",
-    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485"
+    "lean-a-star/runtime/lean-a-star.mjs": "cee7ee3188994eb3610446fecbb3b5d83a4e57e9888a131e50bd5a3e716a7a87",
+    "lean-a-star/runtime/lean-a-star.wasm": "276d97939c121bb41b5ae03dfb8b8c40b6951f6f6b788dec6cad6b18b0a88497",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
+    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
   },
-  "receipt": "2878966d96e94340c3e7417021ed2846d433bc8fd4b13c2ab77abf1327395b21",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RouteSearch.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:RouteSearch.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: number, arg2: number, arg3: Uint8Array, arg4: Uint8Array, arg5: Uint8Array, arg6: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call RouteSearch.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call RouteSearch.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "7ebb45c734a2e182c1b41d67fd992c451ffd3621f40907e1673738d2a335d5a3",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "950e87926b26503685db162e77de704c91009c3909743f8a139adb613a57980c"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "b86c7c7a99134dfd92dd4ac431c5b825bce349c47892a802bcb3377593d4ae62"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "a8f063a360906527c17cc532970bcff6da759594d40bd1e1a48f8bbfd64213a7"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RouteSearch.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:RouteSearch.Problem\";\n}\n\n/**\n * Validate and snapshot packed 32-bit inputs for repeated queries.\n *\n * Lean: RouteSearch.prepare (RouteSearch.lean:10). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param count uint32.\n * @param start uint32.\n * @param target uint32.\n * @param offsets bytes.\n * @param targets bytes.\n * @param weights bytes.\n * @param heuristic bytes.\n * @returns option of {@link Problem}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function prepare(count: number, start: number, target: number, offsets: Uint8Array, targets: Uint8Array, weights: Uint8Array, heuristic: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/**\n * Call RouteSearch.solve.\n *\n * Lean: RouteSearch.solve (RouteSearch.lean:19). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param problem {@link Problem}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function solve(problem: Problem): Uint8Array;\n\n/**\n * Call RouteSearch.solveTotal.\n *\n * Lean: RouteSearch.solveTotal (RouteSearch.lean:22). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param problem {@link Problem}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function solveTotal(problem: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

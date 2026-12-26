@@ -10,7 +10,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { checkPages } from "../scripts/check-pages.mjs";
 import { auditChecks } from "../site/audit-checks.mjs";
-import { demos as registry } from "../site/registry.mjs";
+import manifest from "../demos/manifest.json" with { type: "json" };
 
 test("the demo gallery uses the bounded current-documentation checkout", async () => {
 	const [demos, consumers, packageDocument] = await Promise.all([
@@ -24,7 +24,12 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 	const sparse = source => /^ {2}LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT: \|\n(?<body>(?: {4}.*\n)+)/mu
 		.exec(source)?.groups?.body;
 	assert.ok(sparse(demos));
+	for(const section of ["adoption", "guarantees", "l4yaml"])
+		assert.ok(sparse(consumers).includes("    /integrations/" + section + "/\n"), "Missing documentation inputs for " + section);
 	assert.match(sparse(consumers), /^ {4}\/site-smgen\/README\.md$/mu);
+	const documentation = consumers.split("\n  documentation:\n")[1].split(/\n {2}\S/u)[0];
+	assert.ok(documentation.includes("if: ${{ !cancelled() }}\n"
+		+ "        run: node --test --test-concurrency=1 integrations/guarantees/consumers/*.test.mjs"));
 	assert.equal(sparse(demos), sparse(consumers)
 		.replace("/site-smgen/README.md", "/site-smgen/")
 		.replace("    /demos/\n", "    /demos/\n    /integrations/vite/\n"));
@@ -76,11 +81,12 @@ test("Pages inventories independent failures without running timing gates", asyn
 		assert.ok(commands.some(command => command.includes("eslint site site-smgen demos integrations/vite")));
 		assert.deepEqual(results.filter(row => row.status !== "passed").map(row => row.name),
 			["site:typecheck", "Proof: lean-dijkstra", "Navigation: firefox"]);
-		for(const { slug } of registry)
-		{
-			assert.ok(commands.includes("bash demos/" + slug + "/build.sh" + (reuse ? " --proof-only" : "")));
-			assert.ok(commands.some(command => command.includes("demos/" + slug + "/test.mjs")));
-		}
+		// Only first-party algorithms build proofs here. Exercise every shipped runtime.
+		const builds = manifest.demos.map(({ slug }) => "bash demos/" + slug + "/build.sh" + (reuse ? " --proof-only" : ""));
+		assert.deepEqual(commands.filter(command => command.startsWith("bash demos/")).sort(), builds.sort());
+		const runtimes = [...manifest.demos, ...manifest.libraries].map(({ slug }) => "demos/" + slug + "/test.mjs");
+		const tests = commands.filter(command => command.startsWith("node --test ")).flatMap(command => command.split(" "));
+		assert.deepEqual(tests.filter(path => /^demos\/[^/]+\/test\.mjs$/u.test(path)).sort(), runtimes.sort());
 		for(const script of ["site:test:prepared", "test:docs:demo", "test:docs:proof", "site:check"])
 			assert.ok(commands.includes("npm run " + script));
 		assert.ok(results.some(row => row.name === "Gallery: webkit" && row.status === "passed"));

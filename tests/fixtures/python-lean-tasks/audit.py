@@ -41,6 +41,16 @@ def poll_fds():
     return result
 
 
+async def check_completed_watch(expected, before):
+    # The reader must be gone at return. The Lean worker can still own the
+    # signal: lb_notify_completion writes the eventfd before dropping its ref.
+    assert poll_fds() == before
+    async with asyncio.timeout(1):
+        while (live := leases()) != expected:
+            assert live == expected + 1, (live, expected)
+            await asyncio.sleep(.001)
+
+
 async def audit():
     assert leases() == 0
     timers.reset()
@@ -56,8 +66,10 @@ async def audit():
 
     loop.add_reader = settle_before_registration
     try:
+        before = poll_fds()
         assert await timers.open_task(True, "raced") == timers.Ok("raced")
         assert notified == [True]
+        await check_completed_watch(0, before)
         assert await timers.immediate(1) == 2 and notified == [True]
     finally:
         loop.add_reader = add_reader
@@ -87,8 +99,9 @@ async def stream_leases():
     assert leases() == 0
     stream = timers.series(1, 3, 10, False, False, False, "idle")
     assert leases() == 0
+    before = poll_fds()
     assert await anext(stream) == timers.Ok(1)
-    assert leases() == 1  # A live cursor, no prefetch.
+    await check_completed_watch(1, before)  # A live cursor, no prefetch.
     await stream.aclose()
     assert leases() == 0
     timers.reset()

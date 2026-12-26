@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { retainedPhpWasmPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
@@ -37,14 +38,14 @@ test("direct PHP-Wasm reports reject missing routes, bounds, callers, loading ph
 		const original = JSON.parse(files.get(name));
 		const rejects = mutate => {
 			const report = structuredClone(original); mutate(report);
-			assert.throws(() => assertPhpWasmDirectFinReport(report, route, inputs));
+			assert.throws(() => assertPhpWasmDirectFinReport(report, route, inputs, retainedPhpWasmPins));
 		};
 		for(const key of Object.keys(original)) rejects(report => { delete report[key]; });
 		rejects(report => { report.reports.reverse(); });
 		rejects(report => { report.reports.pop(); });
 		rejects(report => { report.reports.push(report.reports[0]); });
-		assert.throws(() => assertPhpWasmDirectFinReport(original, "unknown", inputs));
-		assert.throws(() => assertPhpWasmDirectFinReport(original, route === "ordinary-source" ? "reviewed-source" : "ordinary-source", inputs));
+		assert.throws(() => assertPhpWasmDirectFinReport(original, "unknown", inputs, retainedPhpWasmPins));
+		assert.throws(() => assertPhpWasmDirectFinReport(original, route === "ordinary-source" ? "reviewed-source" : "ordinary-source", inputs, retainedPhpWasmPins));
 		for(const index of [0, 1])
 		{
 			const rowRejects = mutate => rejects(report => mutate(report.reports[index]));
@@ -95,11 +96,12 @@ test("direct PHP-Wasm report CLI requires both reports and rejects unknown argum
 	{
 		const result = cli(args); assert.equal(result.status, 1); assert.match(result.stderr, /Usage:/u);
 	}
-	const args = ["--directory", root];
+	const args = ["--replay-20261010", root];
 	assert.equal(cli(args).status, 1);
 	await cp(`${phpWasmDirectArchiveRoot}/ordinary.json`, join(root, "ordinary.json"));
 	assert.equal(cli(args).status, 1);
 	await cp(`${phpWasmDirectArchiveRoot}/reviewed.json`, join(root, "reviewed.json"));
+	assert.equal(cli(["--directory", root]).status, 1, "A retained pair cannot pass as a new build");
 	const passed = cli(args); assert.equal(passed.status, 0, passed.stderr); assert.match(passed.stdout, /all 48 executions/u);
 	const report = JSON.parse(await readFile(join(root, "reviewed.json"), "utf8"));
 	report.reports.pop(); await saveLakeFile(root, "reviewed.json", canonicalJson(report));

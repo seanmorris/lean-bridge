@@ -81,6 +81,9 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <script type="module" src="<?= $url($page['client']) ?>"></script>
 <?php elseif ($kind === 'gallery'): ?>
 <script type="module" src="<?= $url('assets/gallery-filter.mjs') ?>"></script>
+<?php elseif ($route === '/docs/concepts/adoption/'): ?>
+<link rel="stylesheet" href="<?= $url('assets/l4yaml/lab.css') ?>">
+<script type="module" src="<?= $url('assets/constraints/mount.mjs') ?>"></script>
 <?php elseif ($route === '/docs/verified-data/'): ?>
 <link rel="stylesheet" href="<?= $url('assets/constraints/playground.css') ?>">
 <script type="module" src="<?= $url('assets/constraints/mount.mjs') ?>"></script>
@@ -123,6 +126,10 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <?php else: ?>
 <?php require __DIR__ . '/gallery.php'; ?>
 <?php endif ?>
+<dialog class="image-viewer" aria-label="Full-size image">
+<form method="dialog"><button type="button" aria-label="Actual size" aria-pressed="false">1:1</button><button type="submit" aria-label="Close image" autofocus>×</button></form>
+<div></div>
+</dialog>
 <footer class="site-footer"><div><b>Lean Bridge</b><p>Turns a Lean library into packages for other languages.</p></div>
 <div class="footer-links"><a href="<?= $url('/docs/contributing/') ?>">Contributing</a>
 <a href="<?= $url('/roadmap/') ?>">Roadmap</a>

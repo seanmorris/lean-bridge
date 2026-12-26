@@ -1,0 +1,580 @@
+[
+  {
+    "label": "php-wasm/ordinary/intervals",
+    "issues": [],
+    "observed": [
+      [
+        "all-contexts/parameter",
+        "value"
+      ],
+      [
+        "all-contexts/otherRoute",
+        [
+          "Error",
+          0
+        ]
+      ],
+      [
+        "all-contexts/argument",
+        [
+          "TypeError",
+          0
+        ]
+      ],
+      [
+        "all-contexts/width.reversed",
+        [
+          "LeanIntervals\\LeanBridgeError",
+          1,
+          "interval.reversed",
+          [
+            "hi"
+          ]
+        ]
+      ],
+      [
+        "all-contexts/width.checked",
+        [
+          "LeanIntervals\\LeanBridgeError",
+          1,
+          "interval.reversed",
+          [
+            "hi"
+          ]
+        ]
+      ],
+      [
+        "all-contexts/width.recovery",
+        "7"
+      ]
+    ],
+    "hashes": {
+      "weak": "b95162bf837a2f182ee509a1463c5c3e157b2ff392a8eec9ec4a9cc07aa46428",
+      "strict": "479e6c146fafcb31a6d5aef5c0bf61305beb305c8c8c449fd1be7bfa09bcaeb4"
+    },
+    "receiptSha256": "ab8fc314d52b2e0ec6cf2e9b48097532cc82b049b1846bdbab3944c77c7486b6",
+    "apiSha256": "0d603e49cd6e7f7250a1e6c0bfd91dfa361ac193c57ee5e9c36bf83ea981da79",
+    "contexts": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ]
+  },
+  {
+    "label": "php-wasm/reviewed/intervals",
+    "issues": [],
+    "observed": [
+      [
+        "all-contexts/parameter",
+        "interval"
+      ],
+      [
+        "all-contexts/otherRoute",
+        [
+          "Error",
+          0
+        ]
+      ],
+      [
+        "all-contexts/argument",
+        [
+          "TypeError",
+          0
+        ]
+      ],
+      [
+        "all-contexts/width.reversed",
+        [
+          "LeanIntervals\\LeanBridgeError",
+          1,
+          "interval.reversed",
+          [
+            "hi"
+          ]
+        ]
+      ],
+      [
+        "all-contexts/width.checked",
+        [
+          "LeanIntervals\\LeanBridgeError",
+          1,
+          "interval.reversed",
+          [
+            "hi"
+          ]
+        ]
+      ],
+      [
+        "all-contexts/width.recovery",
+        "7"
+      ]
+    ],
+    "hashes": {
+      "weak": "c27c7f4ea4584ab0bfc19ed4e82f3d202c97dbe1bb8844f092b9141f31f87565",
+      "strict": "9ccd0d2253ed6590584596daff850f51f6244bfc886e7fdebcfa40f4a28e64a9"
+    },
+    "receiptSha256": "91bae51518c333f26ff698eac5ff20e251b54f558316641317d77c4a502209dc",
+    "apiSha256": "0a3472d4316b0551c56a980630fb03cb857f10676fa3fd3f6ca8e0ead0613c47",
+    "contexts": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ]
+  },
+  {
+    "label": "php-wasm/ordinary/borrow",
+    "issues": [],
+    "observed": [
+      [
+        "all-contexts/parameter",
+        "value"
+      ],
+      [
+        "all-contexts/otherRoute",
+        [
+          "Error",
+          0
+        ]
+      ],
+      [
+        "all-contexts/argument",
+        [
+          "TypeError",
+          0
+        ]
+      ],
+      [
+        "all-contexts/transfer_ticket.borrow",
+        [
+          "LeanOwnedAggregates\\LeanBridgeError",
+          1
+        ]
+      ],
+      [
+        "all-contexts/ticket.identity",
+        true
+      ],
+      [
+        "all-contexts/ticket.expired",
+        [
+          "LeanOwnedAggregates\\LeanBridgeError",
+          4
+        ]
+      ],
+      [
+        "all-contexts/ticket.retained",
+        "42"
+      ]
+    ],
+    "hashes": {
+      "weak": "df06fcda5c48870b588cfd76024b5c37aa86562e16dbbc2c773cff3cf701e7a7",
+      "strict": "4183b0c02a545dbf883a1d60cb3c1219f47d9ee0d623deadab981458d782f983"
+    },
+    "receiptSha256": "e84377abd518ad15cba0153ee57a6504807b690d134d9f7ca80527f0c87e93c4",
+    "apiSha256": "df5a2d87cd6623bf72e9bc21a6efe1898dfca49cceecf705b4a22baf79ce0105",
+    "contexts": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ]
+  },
+  {
+    "label": "php-wasm/reviewed/borrow",
+    "issues": [],
+    "observed": [
+      [
+        "all-contexts/parameter",
+        "owner0"
+      ],
+      [
+        "all-contexts/otherRoute",
+        [
+          "Error",
+          0
+        ]
+      ],
+      [
+        "all-contexts/argument",
+        [
+          "TypeError",
+          0
+        ]
+      ],
+      [
+        "all-contexts/transfer_ticket.borrow",
+        [
+          "LeanOwnedAggregates\\LeanBridgeError",
+          1
+        ]
+      ],
+      [
+        "all-contexts/ticket.identity",
+        true
+      ],
+      [
+        "all-contexts/ticket.expired",
+        [
+          "LeanOwnedAggregates\\LeanBridgeError",
+          4
+        ]
+      ],
+      [
+        "all-contexts/ticket.retained",
+        "42"
+      ]
+    ],
+    "hashes": {
+      "weak": "1cd7004be1ed0feaf24c0a7582671d8221036a639184a8f7ef8d6d6dc1518566",
+      "strict": "4632e39c312ce06b6429a0d6045a7dc36b677de62f788b1cbc6f7db3f0ab0691"
+    },
+    "receiptSha256": "14daa2725e97e21cef85fc1bce4aceeb5845dbcf50e5a403f1b9fabbe6459e5b",
+    "apiSha256": "ecebcd61b2d4e35a6ca8856b454ed1902ab2121f9e377721715c3025dc150de4",
+    "contexts": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ]
+  },
+  {
+    "label": "php-wasm/ordinary/transfer",
+    "issues": [],
+    "observed": [
+      [
+        "all-contexts/parameter",
+        "ticket"
+      ],
+      [
+        "all-contexts/otherRoute",
+        [
+          "Error",
+          0
+        ]
+      ],
+      [
+        "all-contexts/argument",
+        [
+          "TypeError",
+          0
+        ]
+      ],
+      [
+        "all-contexts/ticket.identity",
+        true
+      ],
+      [
+        "all-contexts/ticket.expired",
+        [
+          "LeanOwnedAggregates\\LeanBridgeError",
+          4
+        ]
+      ],
+      [
+        "all-contexts/ticket.retained",
+        "42"
+      ]
+    ],
+    "hashes": {
+      "weak": "3501d218cf427ee091315570d3c544ab28b84e05df64cf129bb8100de8f79eae",
+      "strict": "b818fee899fd40020c6e2ca5cce396c3f924ab78d149e334dcc080e27ae7274e"
+    },
+    "receiptSha256": "2fc58946526e6bad6976a7c2078dcd6e51af7299b7f5680831c6ba5f08a94ed0",
+    "apiSha256": "aa31fe2fb497b999c08883c4bc0be31461d926f482c5da13a7506c2518132507",
+    "contexts": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ]
+  },
+  {
+    "label": "php-wasm/reviewed/transfer",
+    "issues": [],
+    "observed": [
+      [
+        "all-contexts/parameter",
+        "arg0"
+      ],
+      [
+        "all-contexts/otherRoute",
+        [
+          "Error",
+          0
+        ]
+      ],
+      [
+        "all-contexts/argument",
+        [
+          "TypeError",
+          0
+        ]
+      ],
+      [
+        "all-contexts/ticket.identity",
+        true
+      ],
+      [
+        "all-contexts/ticket.expired",
+        [
+          "LeanOwnedAggregates\\LeanBridgeError",
+          4
+        ]
+      ],
+      [
+        "all-contexts/ticket.retained",
+        "42"
+      ]
+    ],
+    "hashes": {
+      "weak": "2bd82c5794ff7b9fd816978ef575a1a576dc9fa222c11a329daa929a56ce14b3",
+      "strict": "7da25bdb81cc66a7507914bb6aab2d4baff4aa22f2256c7c6f71a03101deda76"
+    },
+    "receiptSha256": "6f535d06d220fa19170b6c02e22a041f3e6bc2d96d3c168cb1a3b2a32c763714",
+    "apiSha256": "09dc8af1ea1cc329b601253169a08ce7ba88ebb74b1cefaca769ebef11883963",
+    "contexts": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ]
+  },
+  {
+    "label": "php-wasm/ordinary/callbacksubtypes",
+    "issues": [],
+    "observed": [
+      [
+        "all-contexts/parameter",
+        "callback"
+      ],
+      [
+        "all-contexts/otherRoute",
+        [
+          "Error",
+          0
+        ]
+      ],
+      [
+        "all-contexts/argument",
+        [
+          "TypeError",
+          0
+        ]
+      ],
+      [
+        "all-contexts/call_host.fallback",
+        [
+          "LeanCallbacksubtypes\\LeanBridgeError",
+          1,
+          "validation.callback.recovery",
+          [
+            "recovery"
+          ]
+        ]
+      ],
+      [
+        "all-contexts/call_host.before",
+        0
+      ],
+      [
+        "all-contexts/call_host.result",
+        [
+          "LeanCallbacksubtypes\\LeanBridgeError",
+          1,
+          "validation.callback.result",
+          [
+            "result"
+          ]
+        ]
+      ],
+      [
+        "all-contexts/call_host.after",
+        1
+      ],
+      [
+        "all-contexts/call_host.recovery",
+        "1"
+      ]
+    ],
+    "hashes": {
+      "weak": "1490261a1e4a00e3f5b409ff433271326a3e3b99df5b4aacb0134203f887d9a2",
+      "strict": "bcbacb3a5ad48b5b90075cabf21a8a61630d5bffed38e3b828787a63e14360ab"
+    },
+    "receiptSha256": "b4d6fc24c1f5c596be5fad9d237ea4b2064d16432c30ce48fe3e3f4ae4863640",
+    "apiSha256": "9a646edacecaec1976ed5415852cdd2418e85abc91ce040c48274a6e6e6058bd",
+    "contexts": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ]
+  },
+  {
+    "label": "php-wasm/reviewed/callbacksubtypes",
+    "issues": [],
+    "observed": [
+      [
+        "all-contexts/parameter",
+        "handler"
+      ],
+      [
+        "all-contexts/otherRoute",
+        [
+          "Error",
+          0
+        ]
+      ],
+      [
+        "all-contexts/argument",
+        [
+          "TypeError",
+          0
+        ]
+      ],
+      [
+        "all-contexts/call_host.fallback",
+        [
+          "LeanCallbacksubtypes\\LeanBridgeError",
+          1,
+          "validation.callback.recovery",
+          [
+            "recovery"
+          ]
+        ]
+      ],
+      [
+        "all-contexts/call_host.before",
+        0
+      ],
+      [
+        "all-contexts/call_host.result",
+        [
+          "LeanCallbacksubtypes\\LeanBridgeError",
+          1,
+          "validation.callback.result",
+          [
+            "result"
+          ]
+        ]
+      ],
+      [
+        "all-contexts/call_host.after",
+        1
+      ],
+      [
+        "all-contexts/call_host.recovery",
+        "1"
+      ]
+    ],
+    "hashes": {
+      "weak": "e051412a923c139babc5b24c5a4b307cdc082a31dbe6bb410e908ec652376292",
+      "strict": "582a65ec68778fbd74c44b6a9b0341efa5e2b1aa34b68490f5a2c063a51bf25b"
+    },
+    "receiptSha256": "286d8f83324ebf79fe1239c6fd789ffbcdc05e167c56a6e44713787d40e74286",
+    "apiSha256": "2aba962b85633b0db52d6c46b35c014ad271add33ede3b1d7c5178b45d464287",
+    "contexts": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ]
+  }
+]

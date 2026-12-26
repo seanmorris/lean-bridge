@@ -1,0 +1,50 @@
+[
+  {
+    "route": "ordinary",
+    "name": "borrow",
+    "parameter": "ticket",
+    "archive": {
+      "bytes": 62002156,
+      "path": "archives/ticket-borrow-1.0.0-wit-wasi.tar.gz",
+      "sha256": "07c55283f2d34e3ac57b4420bb78da7a8b4f2b0d01c30f95645ea567ed5ab925"
+    },
+    "receiptSha256": "63632ee2ffc4094124c76863f5f2d3087ee8f2ee6376572b9b4bfb207a2ab0a1",
+    "componentSha256": "89c399c9cb25e29884454eff33575a9db8845cfa1f3d1eaed18f8df3a32b1bc8",
+    "bindingIrSha256": "8e79f6d30b98f8d72e1a92992bd0aef480d71e90b00a7836978e74ecfeb2716a",
+    "headerSha256": "d6d4a717cafb6ceed0bfe95c1b7fd7912b2c31300571765bf06bca60842653b8",
+    "witSha256": "9623b872219a5673475368b37edd0c6d631c33b72c22584608213df178aa1174",
+    "clientSha256": "00996965e26c3cb2c317e1216000b8f095ff5097dcdbd911e9c2e53a93aa59b0",
+    "guideExampleSha256": "d1a3b1e736fcd05a2e216e730d8f1334f9c3675d417ad3e911477c93f49e5b1d",
+    "checks": 26,
+    "rejected": [
+      "owned_aggregates_wasmtime_retain_ticket_check(s, t, &a)",
+      "owned_aggregates_wasmtime_retain_ticket_check(s, t, s)",
+      "owned_aggregates_wasmtime_retain_ticket(s, t, &a, &t, &b)"
+    ],
+    "output": "Owner checks passed"
+  },
+  {
+    "route": "reviewed",
+    "name": "borrow",
+    "parameter": "owner0",
+    "archive": {
+      "bytes": 62011745,
+      "path": "archives/ticket-borrow-1.0.0-wit-wasi.tar.gz",
+      "sha256": "bcdc456709de26709518cc0e36126222cce8c86d1142f477090871b635a9f59c"
+    },
+    "receiptSha256": "5f5d023bdbfe051026c7617fec86ab38bf442d525b23cbb209efa02da1425540",
+    "componentSha256": "3bc0125538c6b4d2f12cb37ba78bb5126b96e2608b1025310df30b89faea4fdb",
+    "bindingIrSha256": "139e0d25344b3eb38ef393307140534bb9ca8e6b831d0632507fe5477bed9c6a",
+    "headerSha256": "7a67104d84350d5a54c48d170bb74bd6d1d17edbf6c024a2b954211291ddebea",
+    "witSha256": "12025e6e0557408277f8252655e3a024cf3b326694a9b3878564d953e7716fa7",
+    "clientSha256": "00996965e26c3cb2c317e1216000b8f095ff5097dcdbd911e9c2e53a93aa59b0",
+    "guideExampleSha256": "d1a3b1e736fcd05a2e216e730d8f1334f9c3675d417ad3e911477c93f49e5b1d",
+    "checks": 26,
+    "rejected": [
+      "owned_aggregates_wasmtime_retain_ticket_check(s, t, &a)",
+      "owned_aggregates_wasmtime_retain_ticket_check(s, t, s)",
+      "owned_aggregates_wasmtime_retain_ticket(s, t, &a, &t, &b)"
+    ],
+    "output": "Owner checks passed"
+  }
+]

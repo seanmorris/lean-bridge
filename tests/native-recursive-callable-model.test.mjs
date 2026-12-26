@@ -396,11 +396,15 @@ test("native callback carriers share typed Lean recovery and checked C prototype
 });
 
 test("native callable payload layouts retain every copied root and exclude identities", () => {
-	const ir = structuredCallableReviewedIr({ recursive: true }), before = canonicalJson(ir);
+	const ir = structuredCallableReviewedIr({ recursive: true });
+	const first = ir.declarations[0];
+	first.source.extensions["lean-lang.org/parameter-names"] = first.parameters.map(p => p.name);
+	const before = canonicalJson(ir);
 	const descriptor = createNativeCallableGraphDescriptor(ir);
 	for(const wordBits of [32, 64])
 	{
 		const catalog = compileNativeCallableGraphPayloads(ir, descriptor, { wordBits });
+		for(const root of catalog.ir.declarations) assert.deepEqual(root.source.extensions, {});
 		for(const signature of descriptor.callbacks)
 		{
 			for(const ref of [...signature.parameters, signature.result])

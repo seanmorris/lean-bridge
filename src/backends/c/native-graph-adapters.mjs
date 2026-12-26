@@ -46,6 +46,8 @@ const finBoundLimbs = bound => {
  * @param root0.layout - Generated graph layout.
  * @param root0.table - Graph nodes keyed by node identifier.
  * @param root0.walker - Resolve a graph node to its generated walker name.
+ * @param root0.locations - Expose argument indexes and path slices apart from diagnostic prose.
+ * @param root0.limitInfo - Return fixed and dependent bounds alongside the path.
  * @param root0.normalized - Prebuilt normalized sites and cycles, instead of the export mirrors.
  * @param root0.roots - Parameter graph nodes by site, instead of the export layout roots.
  * @param root0.modes - Diagnostic passes in order.
@@ -55,7 +57,7 @@ export const nativeGraphRefinementDiagnostics = ({
 	abi, exports, nominalRefinements, layout, table, walker
 	, normalized: prebuilt = null
 	, roots: siteRoots = null
-	, modes = ["fin", "constructor"]
+	, modes = ["fin", "constructor"], locations = false, limitInfo = false
 	, accessor = `${layout.prefix}_graph_error`
 }) => {
 	if(!prebuilt && !exports.length) return null;
@@ -118,7 +120,7 @@ export const nativeGraphRefinementDiagnostics = ({
 				const limbs = finBoundLimbs(tree.bound), constant = `ng_fin_${sha256(tree.bound).slice(0, 20)}`;
 				if(limbs.length) bounds.set(constant, `static const uint32_t ${constant}[${limbs.length}] = {${limbs.map(limb => `0x${limb.toString(16)}u`).join(", ")}};`);
 				lines.push(`  if (!ng_fin_below(value->data, value->length, ${limbs.length ? constant : "NULL"}, ${limbs.length}))`
-					, `    return ng_refinement_reject(${JSON.stringify(` is not below its Fin ${tree.bound} bound`)});`);
+					, `    return ${limitInfo ? `ng_reject_fin("${tree.bound}", UINT32_MAX, ` : "ng_refinement_reject("}${JSON.stringify(` is not below its Fin ${tree.bound} bound`)});`);
 			}
 		}
 		else if(tree.kind === "subtype")
@@ -250,8 +252,21 @@ export const nativeGraphRefinementDiagnostics = ({
 	const support = `
 enum { NG_REFINEMENT_MESSAGE_LIMIT = 16384 };
 static _Thread_local char ng_refinement_message[NG_REFINEMENT_MESSAGE_LIMIT + 1];
-static _Thread_local size_t ng_refinement_length;
-static inline void ng_refinement_reset(void) { ng_refinement_length = 0; ng_refinement_message[0] = 0; }
+static _Thread_local size_t ng_refinement_length;${locations ? `
+static _Thread_local uint32_t ng_refinement_argument;
+static _Thread_local size_t ng_path_start, ng_path_end;
+${limitInfo ? `static _Thread_local const char *ng_path_bound;
+static _Thread_local uint32_t ng_path_dependency;
+` : ""}const char *${accessor}_location(uint32_t *argument${limitInfo ? ", const char **bound, uint32_t *dependency" : ""}) {
+  if (!argument || !ng_refinement_length || ng_path_end < ng_path_start || ng_path_end >= ng_refinement_length) return NULL;
+${limitInfo ? `  if (!bound || !dependency) return NULL;
+  *bound = ng_path_bound; *dependency = ng_path_dependency;
+` : ""}  *argument = ng_refinement_argument;
+  ng_refinement_message[ng_path_end] = 0;
+  ng_refinement_length = 0;
+  return ng_refinement_message + ng_path_start;
+}` : ""}
+static inline void ng_refinement_reset(void) { ng_refinement_length = 0; ng_refinement_message[0] = 0;${limitInfo ? " ng_path_bound = NULL; ng_path_dependency = UINT32_MAX;" : ""} }
 static inline size_t ng_refinement_mark(void) { return ng_refinement_length; }
 static inline void ng_refinement_restore(size_t mark) { ng_refinement_length = mark; ng_refinement_message[mark] = 0; }
 static inline void ng_refinement_overflow(void) {
@@ -270,10 +285,14 @@ static inline int ng_refinement_index(size_t value) {
   while (length) if (!ng_refinement_text(&digits[--length], 1)) return 0;
   return ng_refinement_text("]", 1);
 }
-static inline uint32_t ng_refinement_reject(const char *suffix) {
+static inline uint32_t ng_refinement_reject(const char *suffix) {${locations ? "\n  ng_path_end = ng_refinement_length;" : ""}
   return ng_refinement_text(suffix, strlen(suffix)) ? NG_INVALID : NG_LIMIT;
 }
-static inline int ng_fin_below(const uint32_t *data, size_t length, const uint32_t *bound, size_t bound_length) {
+${limitInfo ? `static inline uint32_t ng_reject_fin(const char *bound, uint32_t dependency, const char *suffix) {
+  ng_path_bound = bound; ng_path_dependency = dependency;
+  return ng_refinement_reject(suffix);
+}
+` : ""}static inline int ng_fin_below(const uint32_t *data, size_t length, const uint32_t *bound, size_t bound_length) {
   while (length && data[length - 1] == 0) --length;
   if (length != bound_length) return length < bound_length;
   while (length--) if (data[length] != bound[length]) return data[length] < bound[length];
@@ -302,9 +321,10 @@ const char *${accessor}(void) {
 					const mark = `refinement_mark_${passIndex}_${checkIndex}`;
 					return [`  size_t ${mark} = ng_refinement_mark();`
 						, `  if (!ng_refinement_text(${JSON.stringify(label)}, sizeof(${JSON.stringify(label)}) - 1)) return NG_LIMIT;`
+						, ...locations ? [`  ng_refinement_argument = ${index}; ng_path_start = ng_refinement_length;`] : []
 						, ...(dependency ? [
 							`  if (!ng_fin_below(a${index}->data, a${index}->length, a${dependency.index}->data, a${dependency.index}->length))`
-							, `    return ng_refinement_reject(${JSON.stringify(` is not below its dependent Fin bound ${dependency.label}`)});`
+							, `    return ${limitInfo ? `ng_reject_fin(NULL, ${dependency.index}, ` : "ng_refinement_reject("}${JSON.stringify(` is not below its dependent Fin bound ${dependency.label}`)});`
 						] : [
 							`  if ((status = ${name}(a${index}, 0, &refinement_nodes))) return status;`
 						])
@@ -456,7 +476,12 @@ export const generateNativeCopiedGraphAdapters = (ir, abi, { initializer = null,
 	const table = new Map(layout.nodes.map((node, index) => [node.id, { ...node, index }]));
 	const walker = id => `ng_${sha256(id).slice(0, 20)}`;
 	const helper = node => componentRecursiveHelper(abi, node.ref);
-	const diagnostics = nativeGraphRefinementDiagnostics({ abi, exports: refinementExports, nominalRefinements, layout, table, walker });
+	const preflight = Boolean(initializer && exportCalls && ir.declarations.some(d =>
+		d.source.extensions["lean-lang.org/parameter-names"] && d.source.extensions["lean-lang.org/refinements"]?.parameters?.some(Boolean)));
+	const diagnostics = nativeGraphRefinementDiagnostics({
+		abi, exports: refinementExports, nominalRefinements, layout, table, walker
+		, locations: preflight, limitInfo: preflight
+	});
 	const lines = [`#include "${layout.prefix}-graph.h"`, runtime(wordBits)
 		, ...diagnostics ? [diagnostics.support, ...diagnostics.validators, ...diagnostics.bounds, ...diagnostics.prototypes] : []];
 	if(initializer) lines.push('#include "lean_bridge_native_runtime.h"'
@@ -652,14 +677,25 @@ export const generateNativeCopiedGraphAdapters = (ir, abi, { initializer = null,
 		const signature = `uint32_t ${root.name}_graph(${parameters.join(", ")})`;
 		declarations.push(`${signature};`);
 		const refinementCalls = diagnostics?.checks(root.bindingId) ?? [];
+		const validate = [
+			`  ng_budget budget = { .bytes = 16u * 1024u * 1024u, .nodes = ${componentRecursiveLimits.valueNodes}, .path = {{0}} };`
+			, "  uint32_t status;"
+			, ...root.parameters.map((type, index) => `  if ((status = ${walker(type)}_check(a${index}, 0, 1, &budget))) return status;`)
+		];
+		if(preflight && refinementCalls.length)
+		{
+			const check = `uint32_t ${root.name}_graph_validate(${parameters.slice(0, -1).join(", ")})`;
+			declarations.push(check + ";");
+			lines.push(check + " {", "  ng_refinement_reset();", ...validate
+				, `  if (!lean_bridge_native_component_initialize(${JSON.stringify(ir.component.id)}, ng_initialize)) return NG_RUNTIME;`
+				, ...refinementCalls, "  ng_refinement_reset();", "  return ng_ready() ? NG_OK : NG_RUNTIME;", "}");
+		}
 		if(refinementCalls.length) refinementCalls.push("  ng_refinement_reset();");
 		lines.push(`extern lean_object *${item.symbol}_lean(${Array(Math.max(1, root.parameters.length)).fill("lean_object *").join(", ")});`, `${signature} {`
 			, ...diagnostics ? ["  ng_refinement_reset();"] : []
 			, `  if (!ng_pointer(out, sizeof(*out), _Alignof(${result.name}))) return NG_INVALID;`
 			, ...result.aggregate ? ["  if (out->_bridge_owner || out->_bridge_release) return NG_INVALID;"] : []
-			, `  ng_budget budget = { .bytes = 16u * 1024u * 1024u, .nodes = ${componentRecursiveLimits.valueNodes}, .path = {{0}} };`
-			, "  uint32_t status;"
-			, ...root.parameters.map((type, index) => `  if ((status = ${walker(type)}_check(a${index}, 0, 1, &budget))) return status;`)
+			, ...validate
 			, ...refinementCalls
 			, "  if ((status = ng_charge(&budget, 1, sizeof(*out)))) return status;"
 			, "  if (!budget.nodes) return NG_LIMIT;"
@@ -679,6 +715,7 @@ export const generateNativeCopiedGraphAdapters = (ir, abi, { initializer = null,
 		`#include "${layout.prefix}-graph-types.h"`, "#ifdef __cplusplus"
 		, 'extern "C" {', "#endif", ...declarations
 		, ...diagnostics ? [`const char *${layout.prefix}_graph_error(void);`] : []
+		, ...diagnostics && preflight ? [`const char *${layout.prefix}_graph_error_location(uint32_t *, const char **, uint32_t *);`] : []
 		, "#ifdef __cplusplus", "}", "#endif", ""].join("\n");
 	return { layout, typesHeader, header, source: lines.join("\n")
 		, ...diagnostics ? { refinementDiagnostics: true } : {} };

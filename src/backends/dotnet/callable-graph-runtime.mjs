@@ -3,7 +3,12 @@
  *
  * @file
  */
-export const state = `
+/**
+ * Render the callback frame and thread-bound closure lifetime.
+ *
+ * @param recovery - Record which checked callback produced a reply.
+ */
+export const state = recovery => `
 internal static class ProcessGuard
 {
     [global::System.Runtime.InteropServices.DllImport("libc", EntryPoint = "getpid", CallingConvention = global::System.Runtime.InteropServices.CallingConvention.Cdecl)]
@@ -17,7 +22,7 @@ internal static class ProcessGuard
 }
 internal sealed class CallbackFrame : global::System.IDisposable
 {
-    internal global::System.Exception? Failure;
+    internal global::System.Exception? Failure;${recovery ? "\n    internal int Argument = -1;" : ""}
     internal readonly GraphScope Replies;
     private readonly global::System.Threading.Thread thread = global::System.Threading.Thread.CurrentThread;
     private readonly global::System.Collections.Generic.List<global::System.Delegate> roots = new();
@@ -41,7 +46,11 @@ internal sealed class CallbackFrame : global::System.IDisposable
 	{
 		if (Failure is not null) global::System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw(Failure);
 		if (status == 6) throw new LeanBridgeException(6, "Host callback failed");
-		if (status == 10) throw new LeanBridgeException(1, "Host callback result failed its Lean constructor");
+		if (status == 10) throw new LeanBridgeException(1, "Host callback result failed its Lean constructor")${recovery ? `
+        {
+            Issue = Argument < 0 ? null : new(_V.Checked.IssueKind.Rejected, Argument,
+                "validation.callback.result", global::System.Array.AsReadOnly<object>(new object[] { "result" }))
+        }` : ""};
 		GraphRuntime.Status(status);
     }
     public void Dispose() { global::System.GC.KeepAlive(roots); roots.Clear(); }

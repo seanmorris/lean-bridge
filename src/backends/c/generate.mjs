@@ -528,23 +528,12 @@ const publicFunctionName = (ir, variant) => {
 
 const runtimeFieldName = (ir, variant) => publicFunctionName(ir, variant).slice(prefix(ir).length + 1);
 
-const publicParameters = (ir, variant) => {
+const publicParameters = (ir, variant, names, supplied) => {
 	const declaration = variant.declaration;
 	const parts = [];
 	if(declaration.receiver) parts.push(siteInput(ir, declaration.receiver, "self"));
-	declaration.parameters.forEach(site => parts.push(siteInput(ir, site, snake(site.name))));
-	const output = siteOutput(ir, declaration.result);
-	if(output) parts.push(output);
-	parts.push(`${prefix(ir)}_error *error`);
-	return parts;
-};
-
-const publicParametersThrough = (ir, variant, supplied) => {
-	const declaration = variant.declaration;
-	const parts = [];
-	if(declaration.receiver) parts.push(siteInput(ir, declaration.receiver, "self"));
-	declaration.parameters.slice(0, supplied).forEach(site =>
-		parts.push(siteInput(ir, site, snake(site.name))));
+	declaration.parameters.slice(0, supplied).forEach((site, index) =>
+		parts.push(siteInput(ir, site, names?.[index] ?? snake(site.name))));
 	const output = siteOutput(ir, declaration.result);
 	if(output) parts.push(output);
 	parts.push(`${prefix(ir)}_error *error`);
@@ -611,7 +600,7 @@ const cDefaultLocal = (ir, value, ref, stem, state) => {
 	return { name, lines };
 };
 
-const cDefaultWrappers = (ir, variant) => {
+const cDefaultWrappers = (ir, variant, names) => {
 	const declaration = variant.declaration;
 	const first = declaration.parameters.findIndex(parameter => parameter.optional);
 	if(first < 0) return [];
@@ -624,14 +613,14 @@ const cDefaultWrappers = (ir, variant) => {
 			cDefaultLocal(ir, parameter.default, parameter.type, `${name}_default_${supplied}_${index}`, state));
 		const args = [];
 		if(declaration.receiver) args.push("self");
-		args.push(...declaration.parameters.slice(0, supplied).map(parameter => snake(parameter.name)));
+		args.push(...declaration.parameters.slice(0, supplied).map((parameter, index) => names?.[index] ?? snake(parameter.name)));
 		args.push(...defaults.map((item, index) => isAggregate(ir, declaration.parameters[supplied + index].type) ? `&${item.name}` : item.name));
 		if(!isUnit(ir, declaration.result.type)) args.push("out");
 		args.push("error");
 		const helper = `${name}_default_${supplied}`;
 		wrappers.push({ helper
 			, source: [
-				`static inline ${prefix(ir)}_status ${helper}(${publicParametersThrough(ir, variant, supplied).join(", ")}) {`
+				`static inline ${prefix(ir)}_status ${helper}(${publicParameters(ir, variant, names, supplied).join(", ")}) {`
 				, ...defaults.flatMap(item => item.lines.map(line => `  ${line}`))
 				, `  return ${name}(${args.join(", ")});`
 				, "}"
@@ -675,7 +664,7 @@ const uniqueBy = (items, key) => {
 	});
 };
 
-const emitPublicHeader = ir => {
+const emitPublicHeader = (ir, describe, checked) => {
 	const p = prefix(ir);
 	const macro = upper(p);
 	const hash = hashBindingIr(ir);
@@ -830,18 +819,24 @@ const emitPublicHeader = ir => {
 			, `static inline void ${alias.name}_clear(${alias.name} *value) { ${alias.target.name}_clear(value); }`);
 		lines.push("");
 	}
-	const exports = [];
+	const exports = [], defaultWrappers = [];
 	for(const declaration of ir.declarations)
 	{
+		const help = describe?.(ir, declaration, p);
 		for(const variant of declarationVariants(declaration))
 		{
 			const name = publicFunctionName(ir, variant);
 			exports.push(name);
-			lines.push(`${p}_status ${name}(${publicParameters(ir, variant).join(", ")});`);
+			if(help) lines.push(help.comment);
+			lines.push(`${p}_status ${name}(${publicParameters(ir, variant, help?.names).join(", ")});`);
+			defaultWrappers.push(...cDefaultWrappers(ir, variant, help?.names));
 		}
 	}
-	const defaultWrappers = ir.declarations.flatMap(declaration =>
-		declarationVariants(declaration).flatMap(variant => cDefaultWrappers(ir, variant)));
+	if(checked)
+	{
+		lines.push("", checked.header);
+		exports.push(...checked.exports);
+	}
 	if(defaultWrappers.length) lines.push("", `#ifndef ${macro}_DISABLE_DEFAULT_ARGUMENTS`
 		, ...defaultWrappers, `#endif /* ${macro}_DISABLE_DEFAULT_ARGUMENTS */`);
 	for(const type of ir.types.filter(type => type.kind === "resource"))
@@ -1216,9 +1211,11 @@ export const compileCProjectionModel = ir => {
  * Renders deterministic C package sources from one validated projection model.
  *
  * @param model - Closed C projection model produced from Binding IR.
+ * @param describe - Optional public header projection for installed C packages.
+ * @param checked - Optional checked input declarations and exported symbols.
  */
-export const renderCProjectionModel = model => {
-	const publicHeader = emitPublicHeader(model.ir);
+export const renderCProjectionModel = (model, describe = undefined, checked = undefined) => {
+	const publicHeader = emitPublicHeader(model.ir, describe, checked);
 	return Object.freeze({
 		exports: Object.freeze([...publicHeader.exports])
 		, files: Object.freeze({
@@ -1263,10 +1260,12 @@ export const assembleCPackageLayout = (model, rendered) => {
  * Generates and audits a C binding package through projection, rendering, and layout stages.
  *
  * @param ir - Binding IR document that defines the source types and operations.
+ * @param describe - Optional editor help for a consumer-facing header.
+ * @param checked - Optional installed checked input interface.
  */
-export const generateCBindingPackage = ir => {
+export const generateCBindingPackage = (ir, describe = undefined, checked = undefined) => {
 	const model = compileCProjectionModel(ir);
-	const files = assembleCPackageLayout(model, renderCProjectionModel(model));
+	const files = assembleCPackageLayout(model, renderCProjectionModel(model, describe, checked));
 	auditCPackage(ir, files);
 	return files;
 };

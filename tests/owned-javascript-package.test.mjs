@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import test from "node:test";
 import ts from "typescript";
+import { compareNpmSignatures, npmSignatures } from "../scripts/compare-npm-signatures.mjs";
 import { generateJavaScriptPackage, compileJavaScriptPackageModel, renderJavaScriptPackageLayout } from "../src/backends/javascript/generate.mjs";
 import { auditJavaScriptPackage } from "../src/backends/javascript/package-audit.mjs";
 import { analyzeJavaScriptCoverage } from "../src/backends/javascript/coverage.mjs";
@@ -54,6 +55,41 @@ test("owned public naming rejects collisions, unsafe syntax and Promise-like mod
 	}
 	const ir = ownedDotnetCallbacksReviewedIr(); ir.types.find(type => type.kind === "variant").cases[1].fields[0].name = "kind";
 	assert.throws(() => generateJavaScriptPackage(ir), /discriminator/u);
+});
+
+test("public signature comparisons flag renames, overloads, additions, and removals", () => {
+	const one = "export declare function query(id: number): number;";
+	const two = "export function query(key: string): string;";
+	const other = "export function create(): void;";
+	assert.deepEqual(compareNpmSignatures(one, one), []);
+	assert.deepEqual(compareNpmSignatures(one + other, one.replace("id:", "userId:") + two), [
+		{ name: "create", overload: 1, before: [], after: null }
+		, { name: "query", overload: 1, before: ["id"], after: ["userId"] }
+		, { name: "query", overload: 2, before: null, after: ["key"] }
+	]);
+	assert.throws(() => npmSignatures("export function ("), SyntaxError);
+	assert.throws(() => npmSignatures("export type Alias = number;"), /No exported/);
+});
+
+test("unusual binders cannot change the wrapper body, shadow imports or merge arguments", () => {
+	const ir = ownedDotnetCallbacksReviewedIr();
+	const fn = ir.declarations.find(item => item.name === "callbackRecord");
+	const key = "lean-lang.org/parameter-names";
+	for(const [names, expected] of [
+		[["runtime", "_runtime"], ["_runtime", "_runtime_2"]]
+		, [["arguments", "Array"], ["_arguments", "_Array"]]
+		, [["class", "await"], ["_class", "_await"]]
+		, [["α", "x'"], ["_u3b1_", "x_u27_"]]
+		, [["a);", "a_u29__u3b_"], ["a_u29__u3b_", "a_u29__u3b__2"]]
+		, [[null, "arg0"], ["arg0", "arg0_2"]]
+	]) {
+		fn.source.extensions[key] = names;
+		const files = generateJavaScriptPackage(ir);
+		assert.deepEqual(npmSignatures(files["index.d.ts"]).get("callbackRecord"), [expected]);
+		assert.ok(files["index.mjs"].includes("function callbackRecord(" + expected.join(", ") + ")"));
+	}
+	fn.source.extensions[key] = ["onlyOne"];
+	assert.throws(() => generateJavaScriptPackage(ir), /Invalid public parameter names/);
 });
 
 test("generated calls preserve argument counts and delegate lifetime and recovery to the private runtime", async t => {

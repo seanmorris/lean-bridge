@@ -13,6 +13,74 @@ import { publishRustHosts } from "./rust-host-publish.mjs";
 import { checkHostErrorInterface } from "./check-host-error-interface.mjs";
 
 const json=async f=>JSON.parse(await readFile(f,"utf8"));
+// Run the guide with the same installed crates and application objects as
+// the runtime checks. Historical replays omit the current guide by default.
+const inspectHostDocs = async ({out, route, workers, cargo, client, ce, reports, dest}) => {
+	const api = await json(join(out, route, "binding-ir.json"));
+	await run(cargo, ["doc","--locked","--offline","--no-deps","-p","workshop"], client, {...ce, RUSTDOCFLAGS: "-Dwarnings"});
+	const html = await readFile(join(ce.CARGO_TARGET_DIR,"doc/workshop/struct.Binding.html"),"utf8");
+	const methods = new Map();
+	for(const d of api.declarations)
+	{
+		const fragment = html.split('id="method.' + d.name + '"')[1]?.split("</details>")[0];
+		assert.ok(fragment, d.name);
+		const text = fragment.replace(/<[^>]*>/gu, "").replace(/\s+/gu, " ");
+		assert.ok(text.includes("Lean: " + d.source.declaration + "."), d.name);
+		// A callback can contain its own ")->" before later arguments.
+		const signature = fragment.split("</h4>")[0].replace(/<[^>]*>/gu, "");
+		const params = d.parameters.map(p => p.name === "box" ? "box_" : p.name);
+		let cursor = 0;
+		for(const name of params)
+		{
+			const i = signature.indexOf(name + ":", cursor);
+			assert.ok(i >= 0, d.name + " missing " + name);
+			cursor = i + name.length + 1;
+		}
+		methods.set(d.name, text);
+	}
+	const hints = {
+		child_from: "This call borrows parent."
+		, mapped: "HostCallError::Declared"
+		, identity: "Keep the returned HostRef"
+		, choose: "An inner Err is data"
+	};
+	if(workers) Object.assign(hints, {
+		series: "next().await"
+		, relay: "Callbacks run on the main thread"
+		, later_failure: "Fault::TaskIo"
+		, echo: "Closing it cancels outstanding work."
+	});
+	for(const [name, hint] of Object.entries(hints)) assert.ok(methods.get(name)?.includes(hint), name + ": " + hint);
+	const guide = await readFile("docs/consume/rust.md","utf8");
+	const snippet = heading => guide.split("### " + heading + "\n")[1].split("```rust\n")[1].split("```")[0];
+	const sync = snippet("Let Lean call your Rust objects");
+	const example = workers ? snippet("Await a task or pull a stream") : "";
+	const driver = workers ? `async_io::block_on(async {
+		let api = workshop::Binding::<MeterHost>::new()?;
+		let meter = api.make(15)?;
+		${example}
+		api.close()?;
+		Ok::<(), Box<dyn std::error::Error>>(())
+	}).unwrap();` : "";
+	await mkdir(join(client,"examples"));
+	await copyFile("tests/fixtures/rust-host-members/archives.rs", join(client,"src/objects.rs"));
+	await writeFile(join(client,"examples/guide.rs"), `#[allow(dead_code)]
+mod demo {
+	include!("../src/objects.rs");
+	${sync}
+	pub fn run() { check_identity().unwrap(); ${driver} }
+}
+fn main() { demo::run(); }
+`);
+	await run(cargo, ["run","--locked","--offline","--example","guide"], client, ce);
+	await mkdir(dest,{recursive: true});
+	await writeFile(join(dest,route+".json"),canonicalJson({
+		route, workers, releases: reports, methods: methods.size
+		, identitySha256: sha256(sync)
+		, ...workers ? {workerSha256: sha256(example)} : {}
+	}));
+};
+
 const exercise=async (root,out,route,env,workers=false)=>{
 	const temp=await mkdtemp(join(root,"install-")),vendor=join(temp,"registry"),client=join(temp,"client");
 	try
@@ -95,6 +163,8 @@ const exercise=async (root,out,route,env,workers=false)=>{
 		const providers=graph.packages.filter(p=>p.name==="lean-bridge-task-runtime");assert.equal(providers.length,1);
 		assert.equal(providers[0].version,installed.get("lean-bridge-task-runtime").version);assert.deepEqual(graph.resolve.nodes.find(n=>n.id===providers[0].id).features,workers?["async","default","host-objects"]:["host-objects"]);
 		await run(cargo,["build","--locked","--offline","-j1"],client,ce);
+		if(env.LEAN_BRIDGE_RUST_HOST_DOCS_OUTPUT)
+			await inspectHostDocs({out, route, workers, cargo, client, ce, reports, dest: resolve(env.LEAN_BRIDGE_RUST_HOST_DOCS_OUTPUT)});
 		const bin=join(temp,"deployed"),scratch=join(temp,"runtime-temp");await mkdir(scratch);
 		await rename(join(ce.CARGO_TARGET_DIR,"debug/host-consumer"),bin);
 		for(const path of [client,ce.CARGO_TARGET_DIR,ce.CARGO_HOME,vendor]) await rm(path,{recursive: true,force: true});

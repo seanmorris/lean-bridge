@@ -1,0 +1,52 @@
+[
+  {
+    "route": "ordinary",
+    "slot": "callback",
+    "archive": {
+      "bytes": 57901459,
+      "path": "archives/callbacksubtypes-1.0.0-wit-wasi.tar.gz",
+      "sha256": "216dc0d206bb638d0248b26406e6cc0b6adf6ba369afcadde439a3a14e875f44"
+    },
+    "receiptSha256": "6b02637c86d07ee010847e9e1cbcfa54dd87e7064d6f11d1195344e429fc337a",
+    "bindingIrSha256": "6864068a527d8f2c3b4efc3cf4b6dd6452db32435c010b56b1810066e4caebf9",
+    "componentSha256": "8686fda593218ea73c379f7045a7b78cabe4ee04cf924c66c6b5d111409bb679",
+    "witSha256": "dea6d4c55984975d65cf535fc37d5cf0f33d8b32ac23761400cd13f9bfcbf69c",
+    "headerSha256": "42cfde862e7a5d35f03041f8877b8f561b26588f1b2d88accae9adb07b4bc13c",
+    "consumerSha256": "821682ff677246ba69d79291857a117e7384b352572cd50d756aba0155f1ac3f",
+    "checks": 63,
+    "deployment": {
+      "handoffRemovedBeforeReplay": true,
+      "libraryClosureSha256": "0015fb55f0cd04d6d591dd76b71a544a357057cf4067701348b9813b0fd2649e",
+      "packageFileSetSha256": "31285d1f4c2a424fa28c4b76a952cf3c2d0eb61b70123e6b699b2a78714afa4c",
+      "relocatedReplay": true,
+      "repeatExecution": true,
+      "runtimeOnly": true,
+      "sourceFreeExecution": true
+    }
+  },
+  {
+    "route": "reviewed",
+    "slot": "handler",
+    "archive": {
+      "bytes": 57908442,
+      "path": "archives/callbacksubtypes-1.0.0-wit-wasi.tar.gz",
+      "sha256": "cc9517ee1c4d8d4b302c27f467349100f9ae9a06f2f04c0d34ce1da00706cba6"
+    },
+    "receiptSha256": "18de977ab8e008e8496dcf4c66984476101585f153be6585c3d45328139cd53b",
+    "bindingIrSha256": "85a805962cfb42c8350dc55d8f3734b9f3f26dd6121e811fd2c6e37f7f6bd8ee",
+    "componentSha256": "79f0b34a86973d0bbf79f0c6f7e8fd388be31aeb469182121a295e7d4f2a54b3",
+    "witSha256": "6dbb984d725212ffeb2a2c95945662da159e8b12213413390cd2862a2b627e2f",
+    "headerSha256": "052adda6c23dd929c829d2a5fedab0c5a2ff734aa608a175e010ace87a6b74e1",
+    "consumerSha256": "821682ff677246ba69d79291857a117e7384b352572cd50d756aba0155f1ac3f",
+    "checks": 63,
+    "deployment": {
+      "handoffRemovedBeforeReplay": true,
+      "libraryClosureSha256": "fbfa5096f80dc2e5d44a4556cbfa0a4b69614893c5f640f3c0f68a90205075a4",
+      "packageFileSetSha256": "c5378fcf854b1253aa40d4e20bb3a3d346490b9d0397fe55c8060fe5586ab605",
+      "relocatedReplay": true,
+      "repeatExecution": true,
+      "runtimeOnly": true,
+      "sourceFreeExecution": true
+    }
+  }
+]

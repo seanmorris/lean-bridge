@@ -8,6 +8,7 @@ import { projectNativeMetadata } from "../analyze/native-metadata.mjs";
 import { createElaboratedSemanticModel } from "../analyze/semantic-model.mjs";
 import { reconcileReviewedSource } from "../analyze/reviewed-source.mjs";
 import { hashBindingIr } from "../binding-ir/canonical.mjs";
+import { phpWasmRecovery } from "../backends/php/callable-graph-zend-model.mjs";
 import { componentRecordDefinitions } from "../abi/component-records.mjs";
 import { nominalRefinementEntries } from "../abi/refinements.mjs";
 import { assertComponentRecursiveBindings, componentRecursiveAbi, componentRecursiveDispatch } from "../abi/component-recursive-abi.mjs";
@@ -145,6 +146,7 @@ export const generateCompiledPhpWasmLeanAdapters = model => {
 	if(model.ownedGraph) return generateOwnedPhpWasmLeanAdapters(model);
 	if(!model.copiedGraph) return generateNativeLeanAdapters(model);
 	const abi = phpWasmGraphCarrierAbi(model), module = `LeanBridgeNative${sha256(model.component.id).slice(0, 16)}`;
+	const options = { finDirections: true, nativeRecovery: phpWasmRecovery(model.bindingIr) };
 	const exports = model.exports.map((item, index) => ({ bindingId: item.bindingId
 		, symbol: abi.exports.find(value => value.bindingId === item.bindingId).symbol
 		, wrapper: `export${index}`, sourceDeclaration: item.name
@@ -153,11 +155,11 @@ export const generateCompiledPhpWasmLeanAdapters = model => {
 		, ...(item.specialization ? { sourceApplication: item.specialization.application } : {}) }));
 	const lines = [...new Set(model.exports.map(item => `import ${item.module}`))
 		, "set_option maxRecDepth 10000", `namespace ${module}`
-		, ...(abi.callbacks ? componentStructuredCallableLeanSource(abi, exports, { finDirections: true })
+		, ...(abi.callbacks ? componentStructuredCallableLeanSource(abi, exports, options)
 			: componentRecursiveLeanSource(abi, exports, leanType, nominalRefinementEntries(model.bindingIr.types)))
 		, `end ${module}`, ""];
 	const header = abi.callbacks
-		? carrierHeader(componentStructuredCopiedView(abi), false) + nativeCallableGraphHeader(abi, { finDirections: true })
+		? carrierHeader(componentStructuredCopiedView(abi), false) + nativeCallableGraphHeader(abi, options)
 		: carrierHeader(abi);
 	return { module, leanSource: lines.join("\n"), header };
 };

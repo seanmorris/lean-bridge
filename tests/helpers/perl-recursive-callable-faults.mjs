@@ -49,9 +49,9 @@ export const assertPerlRecursiveFaults = result => {
  * @param options.environment - Producer tools used only during probe compilation.
  */
 export const preparePerlRecursiveFaults = async ({ consumer, perl, prepared, model, lib, environment }) => {
-	assert.equal(model.moduleName, "LeanBridge::Recursive");
+	assert.equal(prepared.manifest.module, "LeanBridge::Recursive");
 	const original = prepared.files.get("Component.xs").toString();
-	const generated = generateCallablePerlGraphXs(model.bindingIr, model.moduleName);
+	const generated = generateCallablePerlGraphXs(model.bindingIr, prepared.manifest.module);
 	const owned = ownershipProbe(generated);
 	const marker = "\nMODULE = LeanBridge::Recursive PACKAGE = LeanBridge::Recursive\n";
 	const retire = "static void lpg_retire(void) { lean_bridge_native_runtime_retire(); }";

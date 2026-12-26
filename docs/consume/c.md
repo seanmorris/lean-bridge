@@ -125,6 +125,156 @@ Expected output:
 Box: 42; payload: 42; callback: 44; closure: 42
 ```
 
+## Reserve seats with fixed-width integers
+
+Suppose a group of ten wants a ride in an eight-seat van. The
+[Capacity example](../../integrations/guarantees/consumers/Capacity.lean)
+uses Lean's `UInt32`, so the C client passes ordinary `uint32_t` values.
+It doesn't need to initialize a GMP integer or free the result.
+
+```c
+#include <capacity.h>
+#include <stdio.h>
+
+int main(void) {
+    capacity_error error = {0};
+    uint32_t seats_left, booked;
+    if (capacity_empty_van(&seats_left, &error) != CAPACITY_STATUS_OK ||
+        capacity_reserve(10, seats_left, &booked, &error) != CAPACITY_STATUS_OK) {
+        fwrite(error.message, 1, error.message_length, stderr);
+        return 1;
+    }
+    printf("Seats reserved: %u\n", (unsigned)booked);
+    return 0;
+}
+```
+
+The program prints `Seats reserved: 8`. In `capacity.h`, the comment above
+`capacity_reserve` names `Capacity.fits`. That theorem proves the result never
+exceeds the seats available. It doesn't prove that the count you supplied
+matches the van. Pass the address of a writable result and check the status
+before reading it. A null result pointer returns `CAPACITY_STATUS_INVALID_ARGUMENT`.
+
+## Check group sizes before booking
+
+Each group needs at least one person. In the
+[Parties example](../../integrations/guarantees/consumers/Parties.lean),
+Lean expresses that rule as a `Subtype` of `UInt32`. C still passes a
+`uint32_t`, so the compiler can’t tell whether the group is empty.
+
+Call `parties_guests` directly to check and count in one step. To check
+the group now and count later, start with a zeroed input:
+
+```c
+#include <parties.h>
+#include <stdio.h>
+
+int main(void) {
+    parties_guests_input group = {0};
+    parties_issue issue = {0};
+    parties_error error = {0};
+    if (parties_guests_try_new(4, &group, &issue, &error) != PARTIES_STATUS_OK) {
+        if (issue.code[0]) fprintf(stderr, "%s at %s\n", issue.code, issue.path);
+        return 1;
+    }
+    uint32_t guests;
+    parties_status counted = parties_guests_call(group, &guests, &error);
+    parties_status dropped = parties_guests_drop(&group);
+    if (counted != PARTIES_STATUS_OK || dropped != PARTIES_STATUS_OK) return 1;
+    printf("Guests besides the leader: %u\n", (unsigned)guests);
+    return 0;
+}
+```
+
+Four people means one leader and three guests. Try zero instead:
+`Parties.check` rejects it, and the example prints `validation.rejected at []`.
+An empty path means the argument itself failed. For a table of groups,
+`parties_rows_try_new` reports `[1,2]` for an empty group in the second
+row, third column. Indices start at zero.
+
+The input owns a copy. Changing the original table won’t affect later
+calls. Create, use, and drop it on the main thread. Dropping it once
+invalidates every copy of the handle. This package uses no GMP integers.
+
+## Check an interval before calculating its width
+
+An interval has two endpoints. The example package checks that the lower
+endpoint is no greater than the upper one. Both endpoints are Lean natural
+numbers, so this C package uses GMP integers.
+
+If you just need the width, call `intervals_width`. It checks the endpoints
+and does the calculation in one call. Use `intervals_width_try_new` when
+you want to check an entry now and calculate with it later. For example,
+a form could highlight a reversed pair before someone submits a table.
+
+With the [intervals example package](../../integrations/guarantees/consumers/README.md#check-intervals-in-c)
+installed, save this as `example.c`:
+
+```c
+#include <intervals.h>
+#include <stdio.h>
+
+int main(void) {
+    intervals_interval range;
+    intervals_interval_init(&range);
+    mpz_set_ui(range.lo, 3);
+    mpz_set_ui(range.hi, 10);
+
+    intervals_width_input input = {0};
+    intervals_issue issue;
+    intervals_error error;
+    intervals_status status = intervals_width_try_new(&range, &input, &issue, &error);
+    intervals_interval_clear(&range);
+    if (status != INTERVALS_STATUS_OK) {
+        if (issue.code[0]) printf("%s at %s\n", issue.code, issue.path);
+        else fprintf(stderr, "Could not check the interval (status %d)\n", (int)status);
+        return 1;
+    }
+
+    mpz_t width;
+    mpz_init(width);
+    status = intervals_width_call(input, width, &error);
+    if (status == INTERVALS_STATUS_OK) gmp_printf("Width: %Zd\n", width);
+    mpz_clear(width);
+    intervals_status released = intervals_width_drop(&input);
+    return status != INTERVALS_STATUS_OK || released != INTERVALS_STATUS_OK;
+}
+```
+
+Set `SDK` to the extracted directory containing `include` and `lib`.
+Build the program beside the supplied libraries:
+
+```sh
+export PKG_CONFIG_PATH="$SDK/lib/pkgconfig"
+mkdir -p "$SDK/bin"
+cc -std=c11 -Wall -Wextra -Werror example.c $(pkg-config --cflags --libs intervals) -o "$SDK/bin/example"
+"$SDK/bin/example"
+```
+
+This prints `Width: 7`. Swap the two endpoint values and run it again.
+You’ll see `interval.reversed at ["hi"]`. A negative endpoint fails during
+conversion to a natural number, before Lean checks the order. In that
+case the issue code is empty. Use the status to distinguish a failed
+call from a rejected value.
+
+For a table, `intervals_widths_try_new` can return a path such as
+`[1,2,"hi"]`: the upper endpoint in the second row, third column.
+`issue.argument` counts from zero. The code, JSON path, and JSON parameters
+are bounded strings in your own `intervals_issue`. You can read them after
+the next call.
+
+The handle owns a snapshot, so clearing `range` before the calculation
+is safe. Use the same package on the main thread and release each
+successful input once. Copying the handle gives you another name for
+the same input. Dropping either copy invalidates both. One library can
+hold up to 4,096 live checked inputs. A handle lookup checks the ticket,
+but you must still supply valid C pointers and initialize your GMP values.
+
+Look up `intervals_width` in `intervals.h` to see which theorems cover
+construction and which cover the calculation. These extra input handles
+apply to refined copied arguments with or without GMP. They don’t
+wrap callbacks, live resources, or result-only checks.
+
 ## Call synchronous IO
 
 With a `native-c-io-v1` package, call the generated `_call` function on the
@@ -149,6 +299,11 @@ shows the success, declared-error, and stale-input branches side by side.
 The [Dials client](../../tests/fixtures/native-immediate-cursor/consumer.c)
 uses the installed header. Open the cursor on the main thread; each call
 to `next` performs one Lean pull on that thread.
+
+The first argument to `lbc_dials_sequence_open` is `limit`. A limit
+of 3 lets you read 0, 1, and 2. The example below
+stops after the first value and closes the cursor. A return value of 1
+means the call succeeded; the first number is in `*value`.
 
 ```c
 #include <lbc_dials.h>
@@ -178,6 +333,12 @@ The installed header declares one function pointer for each member the Lean
 package uses. Fill in that table and pass it, plus your application context,
 to `workshop_with_hosts`. Those names come from the example package; use the
 names in your installed header.
+
+The header describes both sides of the call. For example,
+`workshop_read` calls Lean from C. Lean can then ask your application
+to read a meter through `box_read`. Your callback receives the context
+you supplied, a handle to the meter, and a place to write the reading.
+Return zero on success. Here, 37 is an error code chosen by the application.
 
 ```c
 static uint32_t read_meter(void *context, workshop_box meter, uint32_t *out) {
@@ -215,6 +376,11 @@ owner. Dropping either alias revokes future calls. Closing the binding
 revokes its remaining functions without closing a sibling binding. Calling
 a stale handle doesn't run Lean.
 
+Look up `workshop_reader` in the header. Its comment names the Lean
+function, `Closures.reader`, and the C functions that call and release
+the result. The reader remembers the meter, not its reading. If you
+change the meter before the next call, the reader sees the new value.
+
 A member's nonzero return code reaches `diagnostic.host_code` if it escapes
 Lean unchanged. A Lean `IO.Error` carries a message; a thrown `EIO` writes its
 declared payload to a separate output; a returned `Except` is an ordinary
@@ -245,7 +411,11 @@ assert(workshop_box_drop(&lead) == workshop_OK);
 A struct assignment aliases the same owner. Use `workshop_pair_clone` if
 both variables need to outlive each other. Getters for byte buffers and
 wide integers return independent copies; use the header's clear function
-when done. The [complete C client](../../tests/fixtures/c-host-record/consumer.c)
+when done. In the header, the arguments to `workshop_pair_make` follow
+the Lean fields: `lead`, `sample`, `sequence`, and `spare`. Look above
+each getter for the field description.
+
+The [complete C client](../../tests/fixtures/c-host-record/consumer.c)
 also handles an application error and checks that a stale record cannot
 trigger a meter read. See the [installed C11 record results](../evidence/c-host-record-fields-20261126.md).
 
@@ -280,6 +450,12 @@ shows what to release on each branch. The [installed C worker checks](../evidenc
 A C archive marked `native-c-task-v1` bundles the Lean runtime. Include the
 public header and link the pkg-config package or CMake target named in its
 manifest. No Lean installation or worker thread is needed in the application.
+
+Look at the comment above the function ending in `_start` in the installed
+header. It tells you whether to request each item with `_pull` or wait for
+one result. For example, `lbc_pulse_series_start` opens a stream, but
+`lbc_pulse_late_start` starts a single task. A successful start gives you a
+handle, not the result.
 
 Start a task on the process main thread with a zero-initialized handle. For the
 example package, `lbc_pulse_late_poll(handle, &fd)` returns `lbc_pulse_OK` if
@@ -329,6 +505,11 @@ typed stream failures, early exits, and normal completion.
 
 For a task that takes `UInt32 → IO UInt32`, create a typed C callback and
 pass it to the generated start function. The task keeps its own reference.
+You can release your reference as soon as the start succeeds. For this
+factory, `_take` reports both a failure to start the Lean work and a
+failure from the callback. Check the status of `_start` first: a rejected
+handle never starts the task.
+
 On the process main thread, `_poll` and `_take` service waiting callbacks. A
 single borrowed descriptor becomes readable for callback work, completion,
 or runtime retirement. Wait for readability; do not read or close it.
@@ -535,7 +716,9 @@ A package containing recursive copied types exposes named structs and constructo
 tags. Recursive fields use typed pointers or spans. `Nat` and `Int` use GMP,
 which the prepared archive includes and links through CMake or pkg-config.
 
-For the recursive acceptance package, this copies an empty branch through Lean:
+In the `recursive` example, a tree is either a leaf or a branch with a
+list of children. This program creates a branch with no children, passes
+it to Lean, and frees both trees. The copy belongs to the caller.
 
 ```c
 #include <recursive.h>
@@ -544,14 +727,22 @@ int main(void) {
     recursive_tree_t input, output;
     recursive_tree_t_init(&input);
     recursive_tree_t_init(&output);
-    recursive_tree_t_select(&input, RECURSIVE_TREE_T_KIND_BRANCH);
     recursive_error error = {0};
-    recursive_status status = recursive_tree(&input, &output, &error);
+    recursive_status status = recursive_tree_t_select(&input, RECURSIVE_TREE_T_KIND_BRANCH);
+    if (status == RECURSIVE_STATUS_OK)
+        status = recursive_tree(&input, &output, &error);
+    int copied = status == RECURSIVE_STATUS_OK &&
+        output.kind == RECURSIVE_TREE_T_KIND_BRANCH &&
+        output.cases.branch.children.length == 0;
     recursive_tree_t_clear(&output);
     recursive_tree_t_clear(&input);
-    return status != RECURSIVE_STATUS_OK;
+    return !copied;
 }
 ```
+
+Look up `recursive_tree` in `recursive.h` to see its argument names and
+cleanup rules. Even a function with no inputs, such as `recursive_empty`,
+can return a tree you must clear.
 
 Graph variants start without an active constructor. Call `_select` before filling
 one; `_clear` restores that unselected state. Calls replace an initialized output
@@ -710,12 +901,23 @@ signature places a `<prefix>_result **` owner slot immediately after each
 transferred value. The package manifest records those parameters under
 `ownedValues.inputTransfers`.
 
-For an `echoRecord` export with this contract, pass the owner beside the value:
+If the header declares an `_check` function, you can ask whether the call
+would accept the inputs before handing them over. For example, suppose
+`echoRecord` takes ownership of a record. Pass `input_owner` to the check
+and `&input_owner` to the operation:
 
 ```c
-owned_aggregates_status status = owned_aggregates_echo_record(
-    session, &input, &input_owner, &output, &output_owner);
+owned_aggregates_status status = owned_aggregates_echo_record_check(
+    session, &input, input_owner);
+if (status == OWNED_AGGREGATES_OK) {
+    status = owned_aggregates_echo_record(
+        session, &input, &input_owner, &output, &output_owner);
+}
 ```
+
+The check leaves the owner with you. It doesn't call the operation, run
+your callbacks, or extend the lifetime of a borrowed value. Skip it if
+you're ready to hand over the record: the operation checks the inputs again.
 
 Supply an owner from the same session that owns every resource in that argument.
 Each transferred argument needs a distinct owner. Passing a child consumes its
@@ -1011,6 +1213,42 @@ API, and tasks have [their own section](#wait-for-a-task-or-pull-a-stream).
 
 The [hosted Fin matrix](../evidence/fin-native-hosted-20261010/receipt.json) also verifies ordinary-source and independently reviewed products, arrays of products, and plain record/variant fields on this host. It retains the original installed-package reports and does not extend the earlier reports' dispatch measurements.
 
+### Find out why a callback failed
+
+Suppose a Lean function asks your C callback for a positive number. You
+give it a fallback in `host.recovery` in case the callback fails. Both the
+fallback and the reply must be positive.
+
+In the [callback example](../../integrations/guarantees/consumers/callbacks.c),
+`host` is a `callbacksubtypes_call_host_argument0_t`, and `out` is an
+initialized GMP integer. Check the fallback without running the callback:
+
+```c
+callbacksubtypes_issue issue = {0};
+callbacksubtypes_error error = {0};
+callbacksubtypes_status status = callbacksubtypes_call_host_check(&host, &issue, &error);
+if (status == CALLBACKSUBTYPES_STATUS_OK) {
+    status = callbacksubtypes_call_host_checked(&host, out, &issue, &error);
+}
+```
+
+Only read `out` on success. If the call fails, check `issue.code`:
+
+| Code | What to correct |
+| --- | --- |
+| `validation.callback.recovery` | The fallback. Your callback hasn't run. |
+| `validation.callback.result` | The reply. Your callback ran, so account for any side effects before retrying. |
+| `validation.closure.argument` | An argument to a function Lean returned to you. |
+| Empty | Check the status and `error` for a failure outside these rules. |
+
+`issue.argument` counts from zero. The JSON path `[1,"value"]` means
+the second element's optional value. Fix it and call the same function
+again. You own the diagnostic; another call only replaces it if you pass
+the same `issue` again.
+
+Use these helpers where the installed header declares them. The original
+functions still work if you only need a status and an error message.
+
 ### Checked values
 
 A Lean `Subtype` parameter or result over a primitive base, such as `{ value : String // value.length > 0 }`, uses the base's usual type. The package runs the author's checked constructor from the export contract before the exported function; a rejected value fails the call with the same invalid-argument error as a `Fin` bound, with the message naming the parameter and constructor (`arg0 was rejected by Library.checkedWord`), and caller data stays unchanged. The exported function receives the constructed value, which a normalizing constructor may change. The package README names each constructor. These earlier checks cover top-level parameters and results; see the [installed checks](../evidence/native-subtype-20261007.md).
@@ -1191,6 +1429,8 @@ The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-202610
 The [hosted value-index matrix](../evidence/checked-record-value-index-matrix-promotion-20261020.md) retains ordinary-source and reviewed C packages for closed `Bool`, `String`, and `Nat` indexed records. Indices remain metadata; callers pass only the generated proof-free GMP payload fields.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-calculating-its-width), `intervals_width` checks the endpoints and calculates the width in one call. Use `intervals_width_try_new` to check the input now and calculate later.
 
 Profiles: C. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

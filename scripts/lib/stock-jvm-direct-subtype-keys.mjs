@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {beforeInstalledReleaseSource} from "../../tests/helpers/installed-release-source-history.mjs";
 import {structuralSubtypeConfiguration,structuralSubtypeReview} from "../../tests/helpers/structural-subtype-installed-fixture.mjs";
 import {adaptSubtypeCaller,checkSubtypeDeclaration,checkSubtypePair,directSite,subtypePins} from "./candidate-direct-subtype.mjs";
 import {scalarHosts,scalarSettings,scalarSourceHash,scalarTrees} from "./jvm-direct-subtype.mjs";
@@ -49,8 +50,12 @@ export function stockJvmDirectSubtypeKeys(r,occupied)
 		for(const o of [g.bounds,observations,stock])assert.deepEqual(Object.keys(o).sort(),hosts);
 		for(const h of hosts)
 		{
-			const {caller,boundary}=scalarHosts[h],raw=[fixture("structural-subtype-consumers/"+caller),fixture("candidate-direct-subtype/"+boundary)],o=observations[h];
-			assert.deepEqual(raw.map(b=>sha256(b)),[g.sources["tests/fixtures/structural-subtype-consumers/"+caller],g.sources["verifier:"+boundary]]);
+			// The archived Java and Kotlin callers predate ValidationException.
+			// The group's authenticated source map pins the exact caller to replay.
+			const {caller,boundary}=scalarHosts[h],o=observations[h];
+			const name="structural-subtype-consumers/"+caller,path="tests/fixtures/"+name;
+			const raw=[beforeInstalledReleaseSource(path,fixture(name),g.sources[path]),fixture("candidate-direct-subtype/"+boundary)];
+			assert.deepEqual(raw.map(b=>sha256(b)),[g.sources[path],g.sources["verifier:"+boundary]]);
 			assert.equal(g.bounds[h],sha256(raw[1]));assert.deepEqual(o.callers,raw.map(b=>sha256(adaptSubtypeCaller(b,route))));
 			assert.equal(o.checks,checkSubtypePair(o.outputs));assert.equal(o.archive,jar.sha256);
 			assert.equal(stock[h].length,2);

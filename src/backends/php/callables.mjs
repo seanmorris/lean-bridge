@@ -100,10 +100,23 @@ void ${value.ownedType}_dispose(${value.ownedType} **);`;
  * @param options.parameters - Canonical argument sites.
  * @param options.result - Canonical result site.
  * @param options.closure - Include an owned function token.
+ * @param options.checked - Optional checked native entry point.
+ * @param options.probe - Validate the inputs without invoking the operation.
+ * @param options.labels - Allowed rejection codes and fields.
  */
-export const phpNativeCall = (model, { name, symbol, parameters, result, closure = false }) => {
+export const phpNativeCall = (model, { name, symbol, parameters, result, closure = false, checked = null, probe = false, labels = "[]" }) => {
 	const inputs = parameters.map(site => phpValue(model, site.type)), output = phpValue(model, result.type);
 	const owned = callable(output), unit = output.scalarName === "unit", callbacks = inputs.some(callable);
+	const args = inputs.map((value, i) => value.aggregate || callable(value) ? `\\FFI::addr($input${i})` : `$input${i}->cdata`);
+	const snapshot = inputs.map((value, i) => `Checks::check${value.index}($arg${i}, $validation)`);
+	if(closure) args.unshift("$token");
+	if(!unit) args.push(probe ? "null" : "\\FFI::addr($out)");
+	args.push("\\FFI::addr($error)");
+	if(checked)
+	{
+		args.unshift("null");
+		args.push(probe ? "1" : "0", "$issue");
+	}
 	return `    public static function ${name}(${[...closure ? ["\\FFI\\CData $token"] : [], ...inputs.map((_, i) => `mixed $arg${i}`)].join(", ")}): mixed {
         \\LeanBridge\\CopiedNativeV1\\Runtime::ensureProcess();
         ${owned || closure || callbacks ? "Lease::ensureCall();" : ""}
@@ -112,16 +125,16 @@ export const phpNativeCall = (model, { name, symbol, parameters, result, closure
         $validation = new Budget();
         ${callbacks ? "$frame = new CallFrame();" : ""}
         ${unit ? "" : `$out = $ffi->new('${owned ? output.ownedType + " *" : phpFfiType(output)}');`}
-        $error = $ffi->new('BridgeError');
+        $error = $ffi->new('BridgeError');${checked ? "\n        $issue = $ffi->new('const char *[1]');" : ""}
         try {
-${inputs.map((value, i) => `            $input${i} = ${callable(value) ? `self::borrow${value.index}($arg${i}, $scope, $validation, $frame)` : `self::to${value.index}(Checks::check${value.index}($arg${i}, $validation), $scope)`};`).join("\n")}
-            $status = $ffi->${symbol}(${[...closure ? ["$token"] : [], ...inputs.map((value, i) => value.aggregate || callable(value) ? `\\FFI::addr($input${i})` : `$input${i}->cdata`), ...unit ? [] : ["\\FFI::addr($out)"], "\\FFI::addr($error)"].join(", ")});
+${probe ? `            $snapshot = [${snapshot.join(", ")}];\n` : ""}${inputs.map((value, i) => `            $input${i} = ${callable(value) ? `self::borrow${value.index}($arg${i}, $scope, $validation, $frame)` : `self::to${value.index}(${probe ? `$snapshot[${i}]` : snapshot[i]}, $scope)`};`).join("\n")}
+            $status = $ffi->${checked || symbol}(${args.join(", ")});
             ${callbacks ? "if ($frame->failure !== null) throw $frame->failure;" : ""}
             if ($status !== 0) {
                 $message = $error->message === null || \\FFI::isNull($error->message) ? 'Native Lean call failed' : \\FFI::string($error->message, min($error->message_length, 16384));
-                throw new \\${model.namespace}\\LeanBridgeError($message, $status);
+                throw new \\${model.namespace}\\LeanBridgeError($message, $status${checked ? ", null, self::issue($status, $issue[0], " + parameters.length + ", " + labels + ")" : ""});
             }
-            ${owned ? `$owned = self::own${output.index}($out, $ffi); $out = null; return $owned;` : `return ${unit ? "null" : `self::from${output.index}($out${output.aggregate ? "" : "->cdata"}, $scope)`};`}
+            ${probe ? "return $snapshot;" : owned ? `$owned = self::own${output.index}($out, $ffi); $out = null; return $owned;` : `return ${unit ? "null" : `self::from${output.index}($out${output.aggregate ? "" : "->cdata"}, $scope)`};`}
         } finally {
             try { ${owned ? `if ($out !== null) $ffi->${output.ownedType}_dispose(\\FFI::addr($out));` : output.aggregate ? `$ffi->${output.name}_clear(\\FFI::addr($out));` : "/* No native output owner. */"} }
             finally {

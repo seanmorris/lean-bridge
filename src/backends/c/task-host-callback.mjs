@@ -86,7 +86,7 @@ static LB(status) ${local}_call(lb_c_closure *base, lb_c_owner *o) {
     ${h} tmp = {0}; if (s == LB(OK)) s = ${raw}_start(${ps.filter(x => x.c).map(x => "v" + x.j + ", ").join("")}&tmp);
     if (s == LB(OK)) s = lb_c_attach(o, tmp.id, ${i});
     if (s == LB(OK)) *out = tmp; else if (tmp.id) lb_close(&tmp.id, tmp.domain, ${i});
-    lb_c_unref(o); return s;`);
+    lb_c_unref(o); return s;`, e);
 		fn(n + "_poll", [h + " h", "int *fd"], `return lb_c_poll(h.id, h.domain, ${i}, fd);`);
 		fn(n + "_take", [h + " *h", values.out(value, "out"), ...error ? [values.out(error, "typed")] : [], p + "_callback_error *failure"],
 			`if (!h || !out${value.resource ? " || out->_private[0] || out->_private[1]" : ""}${error ? " || !typed" + (error.resource ? " || typed->_private[0] || typed->_private[1]" : "") : ""} || !lb_c_error_empty(failure)) return LB(INVALID);

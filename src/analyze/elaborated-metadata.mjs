@@ -10,6 +10,7 @@ import { validateNativeType, validateOwnedNativeType } from "./native-types.mjs"
 import { validateCopiedMetadataGraph } from "./copied-metadata-graph.mjs";
 import { exportContractFor, exportContractProblem, validateExportConfiguration } from "./export-configuration.mjs";
 import { defaultValueTypeProblem } from "../binding-ir/default-value.mjs";
+import { assertRejectionLabels } from "../abi/refinements.mjs";
 
 const fail = message => { throw Object.assign(new Error(message), { code: "invalid-elaborated-metadata" }); };
 const checkedRecordDefinition = (value, references) => {
@@ -37,6 +38,74 @@ const closed = (value, keys) => {
 const text = value => typeof value === "string" && value.length > 0;
 const same = (left, right) => canonicalJson(left) === canonicalJson(right);
 const ordered = values => Array.isArray(values) && values.every(text) && same(values, [...new Set(values)].sort());
+const validateRejections = declaration => {
+	if(!declaration.selected || declaration.projection?.status !== "supported")
+		fail("Only selected constructors can label a rejection");
+	try
+	{ assertRejectionLabels(declaration.rejections); }
+	catch
+	{ fail("Invalid checked constructor rejection label"); }
+	const unmatched = new Map(declaration.rejections.map(item => [item.constructor, item.field]));
+	const visit = (value, references = new Map()) => {
+		if(!value || typeof value !== "object") return;
+		if(["graph", "owned-graph"].includes(value.kind))
+			references = new Map(value.types.map(type => [type.name, type]));
+		if(value.kind === "refinement" && value.predicate?.kind === "checked-record")
+		{
+			const name = value.predicate.constructor;
+			const record = checkedRecordDefinition(value.base, references);
+			if(unmatched.has(name) && record?.fields?.some(field => field.name === unmatched.get(name)))
+				unmatched.delete(name);
+		}
+		for(const child of Object.values(value)) visit(child, references);
+	};
+	visit(declaration.projection);
+	if(unmatched.size) fail("Rejection label requires a public checked record field");
+};
+
+/**
+ * Check the correspondence with the original request before a claim can
+ * reach any package. Only a fresh Lean run establishes the propositions.
+ *
+ * @param item - Compiler declaration, before host renaming.
+ * @param request - Authorized module and claim selections.
+ */
+export function claimEvidence(item, request)
+{
+	const selections = exportContractFor(request.contracts, item.identity)?.claims;
+	if(!selections) return [];
+	if(!item.selected || item.projection.status !== "supported" || !Array.isArray(item.claims)
+		|| item.claims.length !== selections.length) fail("Missing or unselected theorem evidence");
+	return selections.map((selection, index) => {
+		const claim = item.claims[index];
+		const notation = claim.notation !== undefined ? ["notation"] : [];
+		closed(claim, ["subject", "specification", "theorem", "statement", "axioms", "subjectSource", "specificationSource", "theoremSource", ...notation]);
+		if(claim.notation !== undefined && !text(claim.notation)) fail("Missing theorem notation");
+		const parameter = selection.parameter ?? null;
+		const subject = parameter === null ? item.specialization?.declaration ?? item.identity
+			: item.projection.parameters[parameter]?.type?.predicate?.constructor;
+		if(typeof subject !== "string" || claim.subject !== subject || claim.theorem !== selection.theorem
+			|| claim.specification !== selection.specification || !text(claim.statement)
+			|| !ordered(claim.axioms) || claim.axioms.some(name => !["propext", "Quot.sound", "Classical.choice"].includes(name)))
+			fail("Theorem evidence differs from its authorized subject or assumptions");
+		for(const origin of [claim.theoremSource, claim.subjectSource, claim.specificationSource])
+		{
+			closed(origin, ["path", "line", "sha256"]);
+			if(!Number.isSafeInteger(origin.line) || origin.line < 1
+				|| !request.metadata.modules.some(m => m.sourcePath === origin.path && m.sourceSha256 === origin.sha256))
+				fail("Theorem evidence refers to an uncaptured source");
+		}
+		const evidence = { schemaVersion: 1, export: item.identity, parameter
+			, specialization: item.specialization ?? null
+			, toolchain: request.metadata.toolchain
+			, ...claim };
+		const evidenceSha256 = sha256(canonicalJson(evidence));
+		if(selection.evidenceSha256 && selection.evidenceSha256 !== evidenceSha256)
+			fail("Selected theorem evidence has changed: " + selection.theorem);
+		return { ...evidence, evidenceSha256 };
+	});
+}
+
 const reasons = ["implicit-parameter", "instance-parameter", "dependent-type", "unsupported-effect", "unsupported-parameter-type", "unsupported-result-type", "unsupported-native-type", "unsupported-proof-obligation", "visibility", "specialization-required", "invalid-specialization", "type-declaration", "proof-only", "admitted-implementation", "unreviewed-implementation", "arity-limit", "export-contract-mismatch"];
 
 /**
@@ -132,7 +201,9 @@ export const validateElaboratedMetadata = (report, request) => {
 		for(const declaration of module.declarations)
 		{
 			const selection = selections.get(declaration.identity);
-			closed(declaration, ["identity", "kind", "visibility", "selected", "source", "documentation", "typeExpression", "parameters", "resultExpression", "effects", "theoremReferences", "projection", ...(selection ? ["specialization"] : [])]);
+			closed(declaration, ["identity", "kind", "visibility", "selected", "source", "documentation", "typeExpression", "parameters", "resultExpression", "effects", "theoremReferences", "projection", ...(declaration.rejections === undefined ? [] : ["rejections"]), ...(exportContractFor(request.contracts, declaration.identity)?.claims ? ["claims"] : []), ...(selection ? ["specialization"] : [])]);
+			if(declaration.claims !== undefined) claimEvidence(declaration, request);
+			if(declaration.rejections !== undefined) validateRejections(declaration);
 			if(selection)
 			{
 				const specialization = declaration.specialization;
@@ -162,7 +233,10 @@ export const validateElaboratedMetadata = (report, request) => {
 			if(!Array.isArray(declaration.parameters) || declaration.parameters.length > 1024) fail("Invalid elaborated parameters");
 			for(const parameter of declaration.parameters)
 			{
-				closed(parameter, ["name", "binderInfo", "typeExpression"]);
+				// Older producer reports predate the compiler's anonymous-binder flag.
+				const annotated = Object.hasOwn(declaration.parameters[0], "anonymous");
+				closed(parameter, ["name", "binderInfo", "typeExpression", ...annotated ? ["anonymous"] : []]);
+				if(annotated && typeof parameter.anonymous !== "boolean") fail("Invalid anonymous binder flag");
 				if(!text(parameter.name) || !text(parameter.typeExpression) || !["explicit", "implicit", "strict-implicit", "instance-implicit"].includes(parameter.binderInfo)) fail("Invalid elaborated binder");
 			}
 			const projection = declaration.projection;

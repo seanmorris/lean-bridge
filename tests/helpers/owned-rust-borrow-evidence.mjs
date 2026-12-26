@@ -169,7 +169,7 @@ export const assertOwnedRustBorrowCi = (workflow, manifest) => {
 	assert.equal(manifest.scripts["test:owned-rust-borrows"], ownedRustBorrowScript);
 	const step = workflow.split("id: type_corpus_rust\n")[1]?.split("      - name:")[0];
 	assert.ok(step?.includes("          npm run test:owned-rust-borrows > build/owned-rust-borrows.log 2>&1\n"));
-	for(const summary of ["pass 6", "fail 0", "skipped 0"]) assert.ok(step.includes(`          rg '^# ${summary}$' build/owned-rust-borrows.log\n`));
+	for(const summary of ["pass 7", "fail 0", "skipped 0"]) assert.ok(step.includes(`          rg '^# ${summary}$' build/owned-rust-borrows.log\n`));
 	for(const directory of ["owned-rust-borrows", "owned-rust-borrow-packaging"])
 	{
 		for(const mode of ["ordinary", "reviewed"]) assert.ok(step.includes(`          test -s build/${directory}/${mode}.json\n`));

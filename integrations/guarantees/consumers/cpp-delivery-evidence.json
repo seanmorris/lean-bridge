@@ -1,0 +1,74 @@
+[
+  {
+    "route": "ordinary",
+    "name": "dials",
+    "receiptSha256": "772fecbf9c53f30b9c48ae8b95ec99e2bf5a66e2f7bc20819301449ded3326fa",
+    "archives": [
+      {
+        "bytes": 51326962,
+        "path": "archives/dials-1.0.0-cpp.tar.gz",
+        "sha256": "90075e1a12ed90cc932a222d13dd7e08bdc9f9a398476c03e3befdea6f2d3746"
+      }
+    ],
+    "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+    "declarations": 4,
+    "headerSha256": "95f605e420c312c7b2448b57bc471be88c44a16e5f2bb974ca55dfa268740d9e",
+    "clientSha256": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+    "guideExampleSha256": "f74f0a4359b0ac166643d65d41cbf6cadf869be3ba05106b05043c9189220a41",
+    "outcome": "passed"
+  },
+  {
+    "route": "ordinary",
+    "name": "pulse",
+    "receiptSha256": "bfb7e5205b973a14069757b311b75398152f2acb32d98c827a128226f5830276",
+    "archives": [
+      {
+        "bytes": 51340021,
+        "path": "archives/pulse-1.0.0-cpp.tar.gz",
+        "sha256": "9669c14f41f402f4f5f32cf1f379f28292b5b6b44b9725ea75f263aa1218d4f7"
+      }
+    ],
+    "bindingIrSha256": "c3d949a9273dedc5f38155a919b55371792f4af784419876906e00be16d5a56d",
+    "declarations": 10,
+    "headerSha256": "c91442f758447b1aa738315b26a5350f1358a1e7a8b9f6a5c803bbdf7da2811c",
+    "clientSha256": "f91af85a3d05026a4d8e76aed888654271e8314dc9a5b6b011191df61745d16d",
+    "guideExampleSha256": "e2c47679fef31419a37a2eb2a404d25ed888b2c510e1d75cf61d2e9513d36964",
+    "outcome": "passed"
+  },
+  {
+    "route": "reviewed",
+    "name": "dials",
+    "receiptSha256": "53f353a9f1fb6776a1103df9d9422144be0cbb81170359ba80180200a730e32c",
+    "archives": [
+      {
+        "bytes": 51327046,
+        "path": "archives/dials-1.0.0-cpp.tar.gz",
+        "sha256": "951755d0272a988f3685b3c43fcb5a0790fad076460091f663a64ef2b01ef202"
+      }
+    ],
+    "bindingIrSha256": "5a39435d63e45b72d20cb60e8df35995b9f0f7f6cfe21da3eb58a38678c1006b",
+    "declarations": 4,
+    "headerSha256": "cbee03812dc70a29727afabf51e2efd9433de02716eab6a41bb2ad1e912e1a65",
+    "clientSha256": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+    "guideExampleSha256": "f74f0a4359b0ac166643d65d41cbf6cadf869be3ba05106b05043c9189220a41",
+    "outcome": "passed"
+  },
+  {
+    "route": "reviewed",
+    "name": "pulse",
+    "receiptSha256": "93378083bd545052161618059e469bdb50414d2ea64019f73a3f319b77c52c3b",
+    "archives": [
+      {
+        "bytes": 51340163,
+        "path": "archives/pulse-1.0.0-cpp.tar.gz",
+        "sha256": "e83e798908376dfecaf1f5a9fbd2caa927b709aadfffd38998c5c9c0ca6c8e44"
+      }
+    ],
+    "bindingIrSha256": "991b10c2331bf9025e543d0235291f857b8313b02c68e603c3bfaf9a3f007b6c",
+    "declarations": 10,
+    "headerSha256": "c5d033d2c7689f9e443bc351d1ba4a6483379bc7ca2ed214c075dcd87449c376",
+    "clientSha256": "f91af85a3d05026a4d8e76aed888654271e8314dc9a5b6b011191df61745d16d",
+    "guideExampleSha256": "e2c47679fef31419a37a2eb2a404d25ed888b2c510e1d75cf61d2e9513d36964",
+    "outcome": "passed"
+  }
+]

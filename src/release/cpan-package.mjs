@@ -8,6 +8,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { generatePerlBindingPackage } from "../backends/perl/generate.mjs";
+import { cpanModuleName, perlModelView } from "../backends/perl/naming.mjs";
 import { createDeterministicTarGzFromFiles, tarGzipPackingIdentity } from "./deterministic-archive.mjs";
 import { readVerifiedNativeRuntime, readVerifiedNativeComponent } from "../build/native-artifacts.mjs";
 import { readVerifiedSourceNotices } from "./source-notices.mjs";
@@ -178,6 +179,7 @@ export const refreshCpanInventory = async (directory, manifest) => {
  * @param root0.outputRoot - New output directory; existing output must not be overwritten.
  * @param root0.runtimeRoot - Verified process-wide native runtime directory.
  * @param root0.componentRoot - Compiled native component directory, or null for the shared runtime package.
+ * @param root0.componentModuleName - Configured CPAN module for an ordinary component, or null for the default name.
  * @param root0.runtimePackageRoot - Completed shared CPAN runtime, including all selected XS variants.
  * @param root0.ownedGmpRoot - Verified private GMP root, or null for ordinary packages.
  * @param root0.ownedModuleName - Owned Perl namespace, separate from the native model.
@@ -191,7 +193,7 @@ export const stageCpanPackage = async ({ outputRoot
 	, runtimeRoot
 	, componentRoot = null
 	, runtimePackageRoot = null
-	, ownedGmpRoot = null, ownedModuleName = null
+	, ownedGmpRoot = null, ownedModuleName = null, componentModuleName = null
 	, syncIO = null, hostImports = null
 	, leanPrefix
 	, version = "0.001", glibcMinimumVersion = "2.38" }) => {
@@ -241,7 +243,8 @@ export const stageCpanPackage = async ({ outputRoot
 		packageMetadata = verifyPackageMetadataSource(receipt.sourceIdentity, sourceNotices.document.packages[0].source.inputs);
 		for(const [path, bytes] of sourceNotices.files)
 			await save(join(directory, "notices", path), bytes);
-		moduleName = ownedModuleName ?? model.moduleName; xs = "Component.xs"; include = ".";
+		const perlModel = ownedModuleName ? null : perlModelView(model, model.moduleName ?? componentModuleName ?? cpanModuleName(null, model.component));
+		moduleName = ownedModuleName ?? perlModel.moduleName; xs = "Component.xs"; include = ".";
 		const relative = moduleName.replaceAll("::", "/");
 		let files;
 		if(isOwned)
@@ -255,7 +258,7 @@ export const stageCpanPackage = async ({ outputRoot
 			if(model.ownedGraph.callbackResultAnchors) callbackModel = model;
 			for(const path of gmp.paths) await copy(join(ownedGmpRoot, path), join(directory, "owned/gmp", path));
 			await copy(join(ownedGmpRoot, "lib", gmp.library), join(directory, `lib/${relative}/native/${gmp.library}`));
-		} else files = generatePerlBindingPackage(model, { ...receipt, runtimeIdentity });
+		} else files = generatePerlBindingPackage(perlModel, { ...receipt, runtimeIdentity });
 		for(const [path, bytes] of Object.entries(files)) await save(join(directory, path), path.endsWith(".pm") ? bytes.replace("our $VERSION = '0.001';", `our $VERSION = '${version}';`)
 			.replace("use LeanBridge::Runtime;", `use LeanBridge::Runtime;\ndie "Incompatible shared Lean runtime package version\\n" unless $LeanBridge::Runtime::VERSION eq '${runtimeVersion}';`) : bytes);
 		await copy(join(componentRoot, receipt.library), join(directory, `lib/${relative}/native/${receipt.library}`));

@@ -10,6 +10,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { generateCBindingPackage } from "../src/backends/c/generate.mjs";
+import { fixedWidthHelp } from "../src/backends/c/editor.mjs";
+import { auditCPackage } from "../src/backends/c/package-audit.mjs";
 import { generateGmpProjection } from "../src/backends/c/gmp-projection.mjs";
 import { generateCppBindingPackage } from "../src/backends/cpp/generate.mjs";
 import { optionalParameterIr } from "./helpers/optional-parameter-ir.mjs";
@@ -72,6 +74,21 @@ test("C dispatches every trailing-default arity without changing the full symbol
 	assert.match(header, /defaults_word_default_1\(uint32_t required, uint32_t \*out, defaults_error \*error\)/u);
 	assert.match(header, /defaults_word_default_2\(uint32_t required, uint32_t middle, uint32_t \*out, defaults_error \*error\)/u);
 	assert.match(header, /DEFAULTS_WORD_DEFAULT_SELECT\(__VA_ARGS__, defaults_word, defaults_word_default_2, defaults_word_default_1\)/u);
+});
+
+test("C fixed-width headers keep defaults and distinguish prose from declarations", () => {
+	const ir = trailingDefaultsIr(), fn = ir.declarations[0];
+	fn.source.extensions["lean-lang.org/parameter-names"] = ["class", "error", "out"];
+	fn.documentation.summary = "Read a token. */ uintptr_t handle; /* ??/";
+	const files = generateCBindingPackage(ir, fixedWidthHelp);
+	const header = files["include/defaults.h"];
+	assert.ok(header.includes("Read a token. * / uintptr_t handle; / * ? ?/"));
+	assert.ok(header.includes("defaults_word(uint32_t class_, uint32_t error_, uint32_t out_,"));
+	assert.ok(header.includes("defaults_word_default_2(uint32_t class_, uint32_t error_,"));
+	assert.ok(header.includes("return defaults_word(class_, error_, defaults_word_default_2_0_0, out, error);"));
+	assert.equal(files["src/defaults.c"], generateCBindingPackage(ir)["src/defaults.c"]);
+	const leaked = header.replace("Read a token.", "*/ uintptr_t handle; /*");
+	assert.throws(() => auditCPackage(ir, { ...files, "include/defaults.h": leaked }), { code: "raw-handle" });
 });
 
 test("C++20 wrappers carry authenticated defaults and keep C calls full arity", () => {

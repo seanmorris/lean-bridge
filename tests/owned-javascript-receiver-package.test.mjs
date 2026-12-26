@@ -24,6 +24,24 @@ const prepare = async t => {
 	return { directory, ir, files };
 };
 
+test("named methods omit only the receiver and keep the original borrowing slot", () => {
+	const ir = ownedRustReceiverReviewedIr();
+	const fn = ir.declarations.find(item => item.name === "chooseTicket");
+	fn.source.extensions["lean-lang.org/parameter-names"] = ["current", "replacement"];
+	const before = structuredClone(fn);
+	const files = generateJavaScriptPackage(ir);
+	assert.match(files["index.mjs"], /chooseTicket\(current, replacement\)/);
+	assert.match(files["index.d.ts"], /"chooseTicket"\(replacement: TicketValue\): TicketValue/);
+	assert.match(files["index.d.ts"], /Receiver: \{@link Ticket\}/);
+	for(const source of [files["index.d.ts"], files["index.mjs"]])
+	{
+		assert.match(source, /@param current \{@link Ticket\}/);
+		assert.match(source, /@returns \{@link Ticket\}\. Borrowed from replacement; expires with its owner/);
+	}
+	assert.match(files["index.d.ts"], /"chooseTicket", 0 \| "owner1" \| "replacement"/);
+	assert.deepEqual(fn, before);
+});
+
 test("JavaScript receiver exports distinguish the receiver from remaining copy selectors", async t => {
 	const { directory, ir, files } = await prepare(t);
 	assert.ok(auditJavaScriptPackage(ir, files).exports.includes("chooseTicket"));

@@ -11,6 +11,7 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { validateBindingIr } from "../../src/binding-ir/contract.mjs";
+import { generateCopiedPhpZendAdapter } from "../../src/backends/php/copied-zend.mjs";
 import { verifyPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { buildSubtypeEntryProbe, subtypeEntryProbeReview, subtypeEntryProbeSelection, subtypeEntryProbeSource } from "./php-wasm-subtype-entry-build.mjs";
 import { phpWasmSubtypeFixture, phpWasmSubtypeReview } from "./php-wasm-subtype-fixture.mjs";
@@ -36,6 +37,17 @@ test("portable PHP-Wasm probe setup reproduces the executed source and explicit 
 	assert.deepEqual(review.declarations.slice(0, -1), phpWasmSubtypeReview().declarations);
 	assert.equal(review.declarations.at(-1).source.declaration, "Subtypes.unrestricted");
 	assert.equal(review.declarations.length, 13);
+	// Compare the markers to the actual C call sites, including the plain
+	// control, independently of the symbol naming algorithm.
+	for(const declaration of review.declarations)
+		declaration.source.extensions["lean-lang.org/parameter-names"] = declaration.parameters.map(item => item.name);
+	const files = generateCopiedPhpZendAdapter(review);
+	const zend = files[Object.keys(files).find(name => name.endsWith(".c"))];
+	const calls = [...zend.matchAll(/^ {2}ctx->status = (\w+)\(/gmu)].map(match => match[1]);
+	const selected = subtypeEntryProbeSelection({ ...model, bindingIr: review }, probe.entries);
+	assert.deepEqual(selected.filter(item => item.kind === "public").map(item => item.symbol), calls);
+	assert.ok(calls.some(symbol => symbol.startsWith("lb_checked_")));
+	assert.ok(calls.includes("subtypes_unrestricted"));
 	assert.throws(() => subtypeEntryProbeSource(probe.source));
 	assert.throws(() => subtypeEntryProbeSource(source.replace("def checkedEven", "def renamedEven")));
 	assert.throws(() => subtypeEntryProbeSelection({ ...model, pointerBits: 64 }, probe.entries));

@@ -5,8 +5,9 @@ import { join } from 'node:path';
 import { parseFragment, serialize } from 'parse5';
 import { createHighlighter } from 'shiki';
 import { docPages } from '../site/registry.mjs';
+import { scenarios } from './l4yaml/scenarios.mjs';
 import { opensNewTab } from '../site/link-target.mjs';
-import { rewriteDocumentationLink, syntaxClasses, validateDocumentationAnchors } from '../scripts/generate-site-content.mjs';
+import { documentationImage, rewriteDocumentationLink, syntaxClasses, validateDocumentationAnchors } from '../scripts/generate-site-content.mjs';
 
 const text = node => node.value ?? (node.childNodes ?? []).map(text).join('');
 
@@ -92,7 +93,24 @@ function processArticle(body, page, options, highlighter)
 				links.push(href.value);
 			}
 		}
-		if(node.tagName === 'img') throw new Error('Unreviewed image in ' + page.source);
+		if(node.tagName === 'img')
+		{
+			const { src, width, height } = documentationImage(node.attrs.find(a => a.name === 'src')?.value, page);
+			const alt = node.attrs.find(a => a.name === 'alt')?.value;
+			assert(alt?.trim(), 'Missing image description in ' + page.source);
+			node.attrs = [{ name: 'src', value: src }, { name: 'alt', value: alt }
+				, { name: 'width', value: String(width) }
+				, { name: 'height', value: String(height) }
+				, { name: 'loading', value: 'lazy' }, { name: 'decoding', value: 'async' }];
+			const parent = node.parentNode;
+			assert.notEqual(parent.tagName, 'a', 'Screenshots already link to the full image');
+			const link = parseFragment('<a data-lightbox aria-haspopup="dialog"></a>').childNodes[0];
+			link.attrs.push({ name: 'href', value: src }, { name: 'aria-label', value: 'Open full-size image: ' + alt });
+			link.childNodes.push(node);
+			link.parentNode = parent;
+			parent.childNodes[parent.childNodes.indexOf(node)] = link;
+			node.parentNode = link;
+		}
 		if(/^h[1-6]$/.test(node.tagName))
 		{
 			const title = text(node);
@@ -175,6 +193,15 @@ export async function finishGuides(output, pages, revision, trackedFiles, origin
 			{
 				const form = await readFile(new URL('./constraints/form.html', import.meta.url), 'utf8');
 				rendered.body = rendered.body.replace('</p>', () => '</p>' + form);
+			}
+			if(guide.id === 'adoption')
+			{
+				const markup = await readFile(new URL('./l4yaml/lab.html', import.meta.url), 'utf8');
+				const lab = markup.replace('<!--example-->', () => escape(scenarios[0].variants[0][1]));
+				const start = rendered.body.indexOf('id="try-l4yaml"');
+				const end = rendered.body.indexOf('</p>', start);
+				assert(start >= 0 && end > start, 'Missing L4YAML introduction');
+				rendered.body = rendered.body.slice(0, end + 4) + lab + rendered.body.slice(end + 4);
 			}
 			const { headings, links, body, outline } = rendered;
 			const { sourceUrl, sourceSha256 } = pages[guide.route];

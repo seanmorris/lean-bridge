@@ -78,6 +78,60 @@ static_assert(!api::detail::GraphAccepts${hostType.index}<Wrong>);
 	await runCopied("/usr/bin/c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "-fsyntax-only", "-Iinclude", "consumer.cpp"], directory);
 });
 
+test("C++ closure locations preserve paths and reject malformed diagnostics", async t => {
+	const directory = await mkdtemp(join(tmpdir(), "cpp-closure-location-"));
+	t.after(() => rm(directory, { recursive: true, force: true }));
+	const { ir } = structuredCallableDirectionalSubtypeIr();
+	assert.doesNotMatch(generateCallableCppGraphPackage(ir).files["include/structured.hpp"], /closure_issue/u);
+	for(const d of ir.declarations)
+		d.source.extensions["lean-lang.org/parameter-names"] = d.parameters.map((_, i) => "view" + i);
+	const generated = generateCallableCppGraphPackage(ir);
+	assert.match(generated.files["include/structured.hpp"], /@param view0_ /u);
+	const native = generateNativeCallableGraphCalls(ir, createNativeCallableGraphDescriptor(ir), {
+		initializer: "initialize_LeanBridgeNative0123456789abcdef"
+		, nativeRecovery: true, finDirections: true
+	});
+	const files = {
+		...generated.files, ...boostSources()
+		, "include/detail/structured-graph-types.h": native.typesHeader
+		, "include/detail/structured-callable-borrows.h": native.borrowsHeader
+		, "include/detail/structured-graph.h": native.header + '\nextern "C" { int structured_graph_ready(void); void structured_graph_retire(void); }\n'
+		, "location.cpp": `#include "structured.hpp"
+#include <cassert>
+namespace api = lean_bridge::structured;
+static const char* location;
+namespace lean_bridge::structured::detail {
+extern "C" void structured_graph_retire() { std::abort(); }
+extern "C" const char* structured_callable_graph_error_location(uint32_t* arg) {
+    *arg = 1;
+    return location;
+}
+}
+int main() {
+    assert(!api::detail::closure_issue(2));
+    location = "[3]?.first.0";
+    auto issue = api::detail::closure_issue(2);
+    assert(issue && issue->argument == 1 && issue->path.size() == 4);
+    assert(std::get<size_t>(issue->path[0]) == 3);
+    assert(std::get<std::string>(issue->path[1]) == "value");
+    assert(std::get<std::string>(issue->path[2]) == "first");
+    assert(std::get<size_t>(issue->path[3]) == 0);
+    for (auto bad : {"[0", "[]", ".", "[1x]", "[18446744073709551616]", ".field!", "[0]"}) {
+        location = bad;
+        try { api::detail::closure_issue(location == std::string_view("[0]") ? 1 : 2); assert(false); }
+        catch (const api::Error& error) { assert(!error.issue); }
+    }
+}
+`
+	};
+	for(const [path, source] of Object.entries(files)) await saveLakeFile(directory, path, source);
+	await runCopied("/usr/bin/c++", [
+		"-std=c++20", "-Wall", "-Wextra", "-Werror", "-Iinclude"
+		, "location.cpp", "-o", "location"
+	], directory, { PATH: "/usr/bin:/bin" });
+	await runCopied(join(directory, "location"), [], directory);
+});
+
 test("recursive C and C++ public headers coexist in either include order", { timeout: 180_000 }, async t => {
 	const directory = await mkdtemp(join(tmpdir(), "lean-c-family-recursive-callable-headers-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));

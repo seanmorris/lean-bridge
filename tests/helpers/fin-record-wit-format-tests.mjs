@@ -11,9 +11,15 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import { compileCopiedWitModel } from "../../src/backends/wit/copied-model.mjs";
 import { finRecordCompilerModel } from "./fin-record-model.mjs";
-import { finRecordWitPatterns } from "./fin-record-install.mjs";
+import { finRecordWitPatterns, ordinaryFinRecordWitPatterns } from "./fin-record-install.mjs";
 
-const accepts = wit => finRecordWitPatterns.every(pattern => pattern.test(wit));
+const accepts = (wit, patterns = finRecordWitPatterns) => patterns.every(pattern => pattern.test(wit));
+const namedModel = () => {
+	const ir = structuredClone(finRecordCompilerModel().bindingIr);
+	for(const declaration of ir.declarations)
+		declaration.source.extensions["lean-lang.org/parameter-names"] = declaration.parameters.map(() => "value");
+	return compileCopiedWitModel(ir);
+};
 const canonicalLayout = wit => wit.replace(/((?:record|variant) [a-z0-9-]+) \{ ([^{}]+) \}/gu,
 	(_all, header, body) => `${header} {\n      ${body.replaceAll(", ", ",\n      ")},\n    }`);
 const changes = [
@@ -59,12 +65,20 @@ test("actual wasm-tools Fin record round trip preserves strict signature asserti
 	const tool = process.env.LEAN_BRIDGE_WASM_TOOLS ?? resolve(".toolchains/wasm-tools/bin/wasm-tools");
 	const execute = (args, options = {}) => execFileSync(tool, args, { timeout: 15_000, maxBuffer: 1024 * 1024, ...options });
 	t.diagnostic(execute(["--version"], { encoding: "utf8" }).trim());
-	const model = compileCopiedWitModel(finRecordCompilerModel().bindingIr);
-	const binary = join(root, "model.wasm");
-	execute(["parse", "-", "-o", binary], { input: model.wat });
-	execute(["validate", "--features", "component-model", binary]);
-	const wit = execute(["component", "wit", binary], { encoding: "utf8" });
+	const roundTrip = model => {
+		const binary = join(root, "model.wasm");
+		execute(["parse", "-o", binary], { input: model.wat });
+		execute(["validate", "--features", "component-model", binary]);
+		return execute(["component", "wit", binary], { encoding: "utf8" });
+	};
+	const wit = roundTrip(compileCopiedWitModel(finRecordCompilerModel().bindingIr));
 	assert.match(wit, /record tile \{\n/u);
 	for(const pattern of finRecordWitPatterns) assert.match(wit, pattern);
+	assert.equal(accepts(wit, ordinaryFinRecordWitPatterns), false);
 	rejectChanges(wit);
+	const named = roundTrip(namedModel());
+	for(const pattern of ordinaryFinRecordWitPatterns) assert.match(named, pattern);
+	assert.equal(accepts(named), false);
+	for(const name of ["nest-sum", "shape-size"])
+		assert.equal(accepts(named.replaceAll(name + ": func(value:", name + ": func(arg0:"), ordinaryFinRecordWitPatterns), false, name);
 });

@@ -1,0 +1,122 @@
+[
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "4dad89dc5c4a71a7efae09fbb1def733a4363fe303c97a4842253ae7eefe964b",
+    "archive": {
+      "bytes": 50080768,
+      "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+      "sha256": "f26b02d71deacf9024f34ca66c2840578cfddeb1b4c1a05c3b10e6cf236681a2"
+    },
+    "bindingIrSha256": "4fe507a5e33d8e16acb9bc28aeda06d44cf2ad2b8075a0037057e7b71470779b",
+    "sourceSha256": "972a544f1e199e15b11a7df541f125ba3098a0028e6b25b05eea7d881ef5b69e",
+    "rbsSha256": "aa9abfc312dd34ab5186907022eb4ad721d265ea7a8109d799facb1548b1dcf9",
+    "name": "workshop",
+    "route": "ordinary",
+    "method": "reader",
+    "output": "17\ntrue\n42\n[51, 52]",
+    "checked": "Ruby returned closures: identity, self-close, error identity, foreign fiber/thread, GC and rebind; live=0",
+    "guideSha256": "74a9303160a4946efb01b19f9d81806034774988f3ac0e2d519ea776f0ee3bdb",
+    "clientSha256": "f08f4dbcc4dba469f8befc1d8992fbdaf631f91622c3658ece5a8a2904681821"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "8fdad1dd6f7e360e4ce4135936e79a358c1500df705c235d30f15cad76cb8015",
+    "archive": {
+      "bytes": 50080256,
+      "path": "archives/station-1.0.0-x86_64-linux.gem",
+      "sha256": "d09a6c902dba25a304da84a2fc6f97ece8839e9c4bc638b06eb848d80b21fb0a"
+    },
+    "bindingIrSha256": "035ae3b71dbcfa8b49ab5751d1ac52d473fcd2431c9f9a6f106174278fa9b6e6",
+    "sourceSha256": "6208653d6e75c1361232772baae585bf564a5edf6d0e4c3e3ad7cc507206e5cc",
+    "rbsSha256": "23d70ece6b8b5fa3e4ddcce36c04a15a4104d080512fdfa1f74c35e154f40962",
+    "name": "station",
+    "route": "ordinary",
+    "method": "switch_meters",
+    "output": "",
+    "checked": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime",
+    "guideSha256": "7464202c80496bb05215dba9bf6b0148838ecf5825b4417420d33bea99ae675f",
+    "clientSha256": "51dd871192781ce2b7cbcc3967bb43afb7e3b402db3b2a1bf74a7f5e5f91547e"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "34187d15cd0d0f140e9a72119ca7bea6850765027bef9bfccfa4ca67aaec84b4",
+    "archive": {
+      "bytes": 50115584,
+      "path": "archives/workers-1.0.0-x86_64-linux.gem",
+      "sha256": "cb95a9e5423668a2f0f007630eb82e9522cde07b910982d9a502a757fb07e174"
+    },
+    "bindingIrSha256": "60141278ff8f6cfcbc390aeca6d54e4d2396f0c9def27647cd6794c97406a93c",
+    "sourceSha256": "6982053cb6ac15de8cccc4a66f2ebd06df394f8da2238cfbe5ddcd43af1eac38",
+    "rbsSha256": "dd97dd4f57a65549d7634ff0fffcd5b1f4de728d19c1fed4278bb307f53de6cd",
+    "name": "workers",
+    "route": "ordinary",
+    "method": "relay",
+    "output": "true",
+    "checked": "ok",
+    "guideSha256": "34816c45616612d5a25087b4dc2a2430563d582355cc633e1a0e190c5043c0cf",
+    "clientSha256": "f73c8a7da88cd7d0dc89e8a5b83adcc816b84e6a701daae06b4b421da13afa8f"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "1d4a118d49a41ba2ed32dc5cb5f854060a7c0ceedc52790ff6e3f714403e6098",
+    "archive": {
+      "bytes": 50081280,
+      "path": "archives/workshop-1.0.0-x86_64-linux.gem",
+      "sha256": "c5f41a38e78b7735f5ca43e9b37adeea80045b907adfce9dd0c3b54ae8378fd1"
+    },
+    "bindingIrSha256": "4f66d49b022483acb5121dc302923a3b30c1d3a68539a8fe7208a2e52699adc9",
+    "sourceSha256": "ca1dfe9863ae9b8a8e2f7ab509d250aff712cdc18d7802cecb4e38d2d5270231",
+    "rbsSha256": "21b878ba873d06b465432ad7d66c4bff9ac273b06ba0109f1218279acbd0ca7c",
+    "name": "workshop",
+    "route": "reviewed",
+    "method": "reader",
+    "output": "17\ntrue\n42\n[51, 52]",
+    "checked": "Ruby returned closures: identity, self-close, error identity, foreign fiber/thread, GC and rebind; live=0",
+    "guideSha256": "74a9303160a4946efb01b19f9d81806034774988f3ac0e2d519ea776f0ee3bdb",
+    "clientSha256": "f08f4dbcc4dba469f8befc1d8992fbdaf631f91622c3658ece5a8a2904681821"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "ba627d895ede66685c98994d8f52400e62562396e06a5a6b0fb02dd6c9d63ee4",
+    "archive": {
+      "bytes": 50080256,
+      "path": "archives/station-1.0.0-x86_64-linux.gem",
+      "sha256": "566ea7c49dd83617f3ddec526f12af219e8163b9bf2cf15cc1c72da67441dff8"
+    },
+    "bindingIrSha256": "635d4632488b6455cefff431a599510b9ea77e389d68a31fa442372a78201f23",
+    "sourceSha256": "42054739c5e91992e1c9b4a1abd3f7053df130d82e279a5fd4d868c7e67cd736",
+    "rbsSha256": "d1adbcb5393cb0ac3e761cb2e5c61af22cfc2b0683ec4d56d929d6a4ce4b00f7",
+    "name": "station",
+    "route": "reviewed",
+    "method": "switch_meters",
+    "output": "",
+    "checked": "installed Ruby panel: original objects, two borrowed records, checked inputs, exact exception, alias and lifetime",
+    "guideSha256": "7464202c80496bb05215dba9bf6b0148838ecf5825b4417420d33bea99ae675f",
+    "clientSha256": "51dd871192781ce2b7cbcc3967bb43afb7e3b402db3b2a1bf74a7f5e5f91547e"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "a8840ce61e89e130fbe525674238943c0b261a50da728d6123517f219562c8a1",
+    "archive": {
+      "bytes": 50115584,
+      "path": "archives/workers-1.0.0-x86_64-linux.gem",
+      "sha256": "965b1618bfe45774c740a1797e49b2c3c61f763cbe9544efcf8917b278194311"
+    },
+    "bindingIrSha256": "50e0d3b441e075d7ef4713e55bb7b849d880398d93283dee15554e2ede369fb5",
+    "sourceSha256": "0c07c53163d72541873f6d6fd0e48327669338f239bff399bde62e335fa5b4c2",
+    "rbsSha256": "bc71b2b14c34ee3ee21501857138273672daa82d34cba73a812b8368776de00d",
+    "name": "workers",
+    "route": "reviewed",
+    "method": "relay",
+    "output": "true",
+    "checked": "ok",
+    "guideSha256": "34816c45616612d5a25087b4dc2a2430563d582355cc633e1a0e190c5043c0cf",
+    "clientSha256": "f73c8a7da88cd7d0dc89e8a5b83adcc816b84e6a701daae06b4b421da13afa8f"
+  }
+]

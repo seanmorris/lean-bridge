@@ -86,7 +86,8 @@ const verifySource = async ({ component, root, intent, inputRoot, engineRoot, si
 		, resources: selection?.resources ?? configuration.resources ?? []
 		, arities: selection?.arities ?? Object.entries(configuration.arities ?? {})
 		, ...compilerExportSelection(configuration)
-		, ...(selection?.ownedAggregates ? { ownedAggregates: selection.ownedAggregates } : {}) }
+		, ...(selection?.ownedAggregates ? { ownedAggregates: selection.ownedAggregates } : {})
+		, ...(selection?.contracts ? { contracts: selection.contracts } : {}) }
 	, { toolchain: intent.document.source.toolchain
 		, leanCompilerSha256: source.leanCompilerSha256
 		, extractorSha256: source.extractorSha256

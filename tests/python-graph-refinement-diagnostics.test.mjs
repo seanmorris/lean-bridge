@@ -104,6 +104,48 @@ print(json.dumps([
 	]);
 });
 
+test("Python graph diagnostics distinguish malformed locations from nested validation errors", () => {
+	const ir = mutualCheckedRecordReview();
+	for(const d of ir.declarations) d.source.extensions["lean-lang.org/parameter-names"] = ["nextItem"];
+	const files = generateCopiedPythonGraphPackage(ir, null, { refinementDiagnostics: true });
+	assert.ok(auditPythonPackage(ir, files).exports.includes("checked"));
+	const code = files[native];
+	assert.equal(code.match(/_graph_validate"\]/gu).length, 5);
+	assert.doesNotMatch(code, /produce_graph_validate/u);
+	for(const ext of ["py", "pyi"])
+	{
+		const api = files["lean_mutualcheckedrecords/__init__." + ext];
+		assert.ok(api.includes("def first(next_item: Envelope) -> int:"));
+		assert.ok(api.includes("def create(next_item: Envelope) -> checked.FirstInput:"));
+	}
+	const reader = code.slice(code.indexOf("def _input_failure("), code.indexOf("\n\n", code.indexOf("def _input_failure(")));
+	const program = `
+import ctypes as _c
+import re as _re
+class _GraphInvalidNative(Exception): pass
+class _Checked:
+    class ValidationError(Exception): pass
+    Issue = staticmethod(lambda *args: args)
+${reader}
+def _location(argument, bound, dependency):
+    argument._obj.value = 1
+    bound._obj.value = maximum
+    dependency._obj.value = source
+    return path
+for path, maximum, source in [(b".", None, 0), (b"[1", None, 0), (b"", b"03", 0xffffffff),
+                              (b"", b"3", 0), (b"", None, 1), (b".field!", None, 0)]:
+    try: _input_failure(2)
+    except _GraphInvalidNative: pass
+    else: raise AssertionError("Accepted a malformed issue")
+path, maximum, source = b"[2]?.more.packet.mode", None, 0
+try: _input_failure(2)
+except _Checked.ValidationError as error:
+    assert error.args[0] == ("rejected", 1, "validation.fin", (2, "value", "more", "packet", "mode"), None, 0)
+else: raise AssertionError("Missing dependent bound")
+`;
+	execFileSync("python3", ["-I", "-B", "-c", program]);
+});
+
 test("native graph diagnostic selection matches the adapter refinement contract", async () => {
 	const site = refinements => ({ refinements });
 	const copied = { callbacks: false };

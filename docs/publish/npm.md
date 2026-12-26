@@ -6,7 +6,7 @@ For ordinary-source builds, declare the library's [description, authors, and URL
 
 ## Build with locked Lake dependencies
 
-For a package that exports Lean tasks or on-demand iterators, see [Build a threaded npm handoff](#build-a-threaded-npm-handoff). That profile uses a pinned local author SDK.
+For a package that exports Lean tasks or on-demand iterators, see [Build a threaded npm handoff](#build-a-threaded-npm-handoff). In Docker or Nix it compiles against a threaded SDK the engine builds with its own Emscripten; with `LEAN_BRIDGE_BUILD_BACKEND=host` it uses a pinned local author SDK.
 
 Keep the project's reviewed `lake-manifest.json` and exact `lean-toolchain` in source control. Populate its dependency cache during normal Lean development before invoking the bridge. Git entries must identify full commits, and cached checkouts must match those pins without modified or untracked source files. Local path dependencies must be relative and available when you start the build.
 
@@ -18,9 +18,11 @@ lean-bridge build --project /path/to/library --target npm --output /path/to/new-
 
 The CLI uses Node and Git to capture the root project and locked dependencies without running Lean. It verifies cached Git objects and hashes local files. It neither fetches packages nor updates your lock.
 
+A `publish --dry-run` takes that capture once, from your tree, and gives it to both of its clean builds. The dependency cache under `.lake` and path dependencies outside the repository do not have to be committed.
+
 For copied values, the CLI passes the snapshot and selected modules to the [Docker or Nix engine](../lean/setup.md#select-the-build-backend). The engine uses its own Lean installation to resolve imports through Lake, compile fresh interfaces, and derive the public signatures before generating adapters and linking the Wasm component. The compiler resolves aliases, notation, and inferred result types.
 
-[Owned-value packages](#build-owned-value-npm-packages) use the local author SDK under `auto`. Select `docker` or `nix` explicitly to use the isolated engine. Synchronous IO, host imports, tasks, and async iterators require the local SDK.
+Under `auto`, every npm build runs in Docker, or in native Nix when Docker is unavailable: [owned-value packages](#build-owned-value-npm-packages), [synchronous IO](#export-synchronous-lean-io), [host imports](#export-functions-that-call-javascript-objects), and [tasks and async iterators](#build-a-threaded-npm-handoff) included. The local author SDK runs only when you set `LEAN_BRIDGE_BUILD_BACKEND=host`, and `publish` refuses what it builds.
 
 The build bundle includes captured sources under `bundle/lake/`. Its component and compilation plans record `source.lakeSnapshotSha256`; `locks/lean-target-c-manifest.json` records the snapshot, resolved order, compiler identity, and fresh interface hashes. Changed dependencies during the build reject its output. Installed JavaScript consumers need only the prepared component and its runtime package, without Lake or dependency checkouts.
 
@@ -65,23 +67,39 @@ errors may also use nested `Except`. `USize` and `ISize` are 32-bit on this
 target. Filesystem access, host imports, tasks, and resource handles are not
 part of this profile.
 
-Use the [local author SDK](../contributing/author-toolchain.md#package-javascript-wasm-compiler-inputs)
-with Lean 4.32.2, Emscripten 6.0.6, and a prepared CLI containing the target
-headers and shared runtime. From the Lean project:
+Use a prepared CLI containing the shared runtime. By default the build runs in
+Docker or native Nix, where the npm effects engine supplies Lean 4.32.2 and
+Emscripten 6.0.6. From the Lean project:
 
 ```sh
-export LEAN_BRIDGE_BUILD_BACKEND=auto
-export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
-export LEAN_BRIDGE_JS_EMSDK=/absolute/path/to/emsdk-6.0.6
 lean-bridge build --project . --target npm --output build/ledger-release
 lean-bridge verify --receipt build/ledger-release/package-set-receipt.json
 ```
 
+To build with the [local author SDK](../contributing/author-toolchain.md#package-javascript-wasm-compiler-inputs)
+instead, use a prepared CLI that also contains the target headers, and select
+the host backend. A host build is for local work and cannot be published:
+
+```sh
+export LEAN_BRIDGE_BUILD_BACKEND=host
+export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
+export LEAN_BRIDGE_JS_EMSDK=/absolute/path/to/emsdk-6.0.6
+lean-bridge build --project . --target npm --output build/ledger-release
+```
+
 The `packages/npm/` directory contains the component archive, its exact
 shared-runtime dependency, and their receipt. Install both archives for a
-local handoff. This profile currently builds npm separately with the local
-SDK; an explicit Nix or Docker request does not fall back to a host build.
+local handoff. This profile builds npm separately, in the npm effects engine.
+The engine compiles your Lean code; the shared runtime it embeds is the one
+your installed Lean Bridge CLI ships, passed in pinned by its SHA-256.
 See [calling synchronous IO from JavaScript](../javascript-typescript.md#synchronous-lean-io).
+
+`lean-bridge publish --project . --target npm --dry-run --output <new directory>`
+builds this package twice from clean checkouts and compares every file, as for
+[other package sets](../publishing.md#build-and-approve-the-same-artifacts). The report
+records the runtime hashes for both builds, and two builds that embedded
+different runtimes are refused. The result is a checked handoff: publish the
+two authorized archives with `npm publish`, runtime first.
 
 ### Export an immediate iterator
 
@@ -128,8 +146,7 @@ def readBox (box : Box) : IO UInt32 := box.read
 
 Select the qualified Lean functions in `exports`, or supply a reviewed
 `.binding-ir.json` public interface. Lean Bridge checks either selection
-against the compiled source. With the pinned local author SDK and prepared
-shared runtime used for synchronous IO, run:
+against the compiled source. Build it the same way as synchronous IO:
 
 ```sh
 lean-bridge build --project . --target npm --output build/workshop-release
@@ -230,7 +247,7 @@ function. See the complete [author configuration](../../tests/fixtures/javascrip
 and [Lean code](../../tests/fixtures/javascript-once-callback/Budget.lean).
 This setting applies to the threaded npm task profile.
 
-Use an author CLI containing the threaded SDK, or set `LEAN_BRIDGE_JS_TASK_INPUTS` to the prepared SDK directory. Set `LEAN_BRIDGE_LEAN_PREFIX` to Lean 4.32.2 and `LEAN_BRIDGE_JS_EMSDK` to the matching pinned Emscripten 6.0.6 installation. A separately supplied `LEAN_BRIDGE_JS_TASK_INPUTS_SHA256` pins the SDK manifest to an identity from a trusted source. A single-threaded browser runtime cannot substitute for this kit.
+By default the build runs in Docker or native Nix, and the engine builds the threaded SDK with its own Lean and Emscripten, so nothing else needs to be set. A host build, which is for local work and cannot be published, needs the SDK on this machine: select `LEAN_BRIDGE_BUILD_BACKEND=host`, and use an author CLI containing the threaded SDK or set `LEAN_BRIDGE_JS_TASK_INPUTS` to the prepared SDK directory. Then set `LEAN_BRIDGE_LEAN_PREFIX` to Lean 4.32.2 and `LEAN_BRIDGE_JS_EMSDK` to the matching pinned Emscripten 6.0.6 installation. A separately supplied `LEAN_BRIDGE_JS_TASK_INPUTS_SHA256` pins the SDK manifest to an identity from a trusted source. A single-threaded browser runtime cannot substitute for this kit.
 
 ```sh
 lean-bridge build --project . --target npm --output build/tasks
@@ -259,12 +276,13 @@ lean-bridge verify --receipt /path/to/new-release/package-set-receipt.json
 
 For a local SDK build, use a prepared CLI that also includes the
 [JavaScript-Wasm compiler headers](../contributing/author-toolchain.md#package-javascript-wasm-compiler-inputs).
-Set the author SDK paths and select `auto`:
+Set the author SDK paths and select the host backend. A host build is for
+local work and cannot be published:
 
 ```sh
 export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
 export LEAN_BRIDGE_JS_EMSDK=/absolute/path/to/pinned-emsdk-6.0.6
-export LEAN_BRIDGE_BUILD_BACKEND=auto
+export LEAN_BRIDGE_BUILD_BACKEND=host
 lean-bridge build --project /path/to/library --target npm --output /path/to/new-release
 lean-bridge verify --receipt /path/to/new-release/package-set-receipt.json
 ```
@@ -307,8 +325,9 @@ Declare the parameter that bounds a borrowed result's lifetime in `contracts`:
 ```
 
 Use this alongside the project's `resources` and `ownedAggregates` policy.
-The ordinary compiler names this parameter `arg0`; a reviewed API uses its
-authored parameter name. The result follows the original input owner. Releasing
+The ordinary contract uses `arg0` for the first runtime slot even if its
+[public name](../lean/existing-package.md#name-the-arguments-in-an-npm-package) changes.
+A reviewed API uses its authored parameter name. The result follows the original input owner. Releasing
 its last root or transferring it expires borrowed descendants, including empty
 containers.
 
@@ -387,10 +406,13 @@ lean-bridge publish --project /path/to/library --target npm \
 lean-bridge publish --manifest /path/to/new-candidate/publish-manifest.json
 ```
 
-The dry run compiles two independent clean checkouts and compares the complete
-release, including both npm archives. It validates the owned package-set receipt,
+The dry run compiles two independent clean checkouts in Docker or Nix and
+compares the complete release, including both npm archives. It validates the owned package-set receipt,
 reconstructs generated package bytes, and retains the ownership build plan,
-SBOM, compiler assurance, and provenance. The execute command uses the same
+SBOM, compiler assurance, and provenance. The engine packs the archives.
+If the local packing tools match the recorded versions, verification can
+reconstruct the archives locally. Otherwise, it uses the locked engine.
+The execute command uses the same
 signer configuration and immutable registry transaction described below.
 Its shared-runtime dependency must already be available at the exact recorded
 version and archive hash. Retrying a completed transaction does not republish it.
@@ -542,7 +564,11 @@ The publication check matches every root notice and its bytes to the captured so
 
 The runtime is published centrally by Lean Bridge. Your publisher checks that its exact dependency coordinate and tarball hash already exist in the selected registry. It does not upload the runtime under your credentials. A missing or different runtime blocks publication before the component upload.
 
-The generated runtime version binds its payload, package generator, and packing environment. `runtime/package/runtime-identity.json` records the file hashes, fixed modes and timestamp, archive implementation, Node/zlib/ICU versions, platform, architecture, and default collation locale. Reproduce archives in that recorded environment. A different environment selects a different runtime version, which must also exist in the chosen registry before component publication. Installing or verifying downloaded packages does not require the producer's packing environment. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
+The runtime version identifies its contents, the package generator, and the tools that packed it. The file `runtime/package/runtime-identity.json` records the file hashes, modes, timestamp, archive implementation, Node, zlib, and ICU versions, platform, architecture, and default collation locale.
+
+To reproduce a runtime or recheck an owned package that rebuilds it, use the recorded environment. Even a Node patch update changes the runtime version. In a Docker or Nix build the engine packs both archives with its own Node, for every kind of npm package, so the runtime version does not depend on the Node installed on your machine. A host build packs with your Node, and its runtime version follows it. The registry must contain that exact version before you publish the component.
+
+Consumers can install packages and verify downloaded files without matching the producer’s packing tools. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
 
 ### Choose the npm name and version
 
@@ -620,6 +646,8 @@ lean-bridge publish --project . --target npm --dry-run \
 ```
 
 The dry run builds two independent copies, compares their bytes, and binds the registry, tag, access level, authentication mode, and public signer policy into the version-two manifest. It reads no registry credentials or private key and performs no registry upload.
+
+Both copies must build in Docker or Nix. With `LEAN_BRIDGE_BUILD_BACKEND=host`, the dry run stops with `host-build-not-publishable` before it checks out or builds anything. The reproducibility report records how each copy was built, and `publish` refuses a manifest whose report does not show two Docker or Nix builds, including one from a dry run made before this check. Host builds remain available for local work.
 
 Review the candidate. For token mode, supply `NPM_TOKEN` through your secret manager and export `COMPONENT_SIGNING_KEY_FILE`. Then execute the same manifest from the project directory:
 

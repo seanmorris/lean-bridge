@@ -180,13 +180,18 @@ const checkGuide = async (page, noScript, guide) => {
 	await checkPagination(page, guide);
 	assert.equal((await noScript.goto(target(guide.route))).status(), 200);
 	assert.equal(await noScript.locator("main article h1").isVisible(), true);
-	// Only the interactive form needs JavaScript. Compare all remaining visible text.
+	// These labs are revealed by JavaScript. All surrounding prose must still match.
 	let prose = article;
-	if(guide.id === "verified-data")
+	const labSelector = {
+		"verified-data": "main article form.constraint-lab"
+		, adoption: "main article section.yaml-lab"
+	}[guide.id];
+	if(labSelector)
 	{
-		const lab = page.locator("main article form.constraint-lab");
-		assert.equal(await lab.isVisible(), true);
-		assert.equal(await noScript.locator("main article form.constraint-lab").getAttribute("hidden"), "");
+		const lab = page.locator(labSelector);
+		await lab.waitFor({ state: "visible" });
+		assert.equal(await noScript.locator(labSelector).getAttribute("hidden"), "");
+		assert.equal(await noScript.locator(labSelector).isVisible(), false);
 		await lab.evaluate(form => { form.hidden = true; });
 		prose = normalize(await page.locator("main article").innerText());
 	}

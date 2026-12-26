@@ -7,7 +7,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { sdkCmakeLinkProperty, sdkLayoutContents, sdkLayoutFile, sdkPkgConfigOption } from "../src/release/linux-sdk-layout.mjs";
 import { sha256 } from "../src/capsule/node.mjs";
-import { sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
+import { nativeLayoutRecords, sdkFixtureOption, withFixtureRpath } from "./helpers/sdk-fixture-layout.mjs";
 import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
 import { assertSdkLibraries, prepareSdkBin, prepareSharedSdkBin } from "./helpers/sdk-consumer-bin.mjs";
 import { ownedProviderPaths } from "./helpers/owned-native-relocation.mjs";
@@ -71,6 +71,31 @@ test("owned callers must load the moved library, even when the old path names th
 	assert.deepEqual(await ownedProviderPaths(trace(moved),moved,root,files,[name]),{[name]: {file: "moved sdk/lib/"+name,sha256: id}});
 	await assert.rejects(ownedProviderPaths(trace(old),moved,root,files,[name]),/Foreign provider/u);
 	await assert.rejects(ownedProviderPaths("",moved,root,files,[name]),/Missing provider/u);
+});
+
+test("native reports require the producer's layout file and both discovery references", () => {
+	const current = Buffer.from('import { sdkLayoutFile } from "./linux-sdk-layout.mjs";');
+	const legacy = Buffer.from("Libs: -L${libdir} -Wl,-rpath,${libdir}");
+	const receipt = { pkgConfig: "sample", cmakePackage: "Sample", files: {} };
+	const files = new Map();
+	const verify = producer => nativeLayoutRecords(producer, files, receipt);
+	assert.deepEqual(verify(legacy), {});
+	assert.throws(() => verify(current), /lean-bridge-bin-layout/u);
+
+	const pc = "lib/pkgconfig/sample.pc", cmake = "lib/cmake/Sample/SampleConfig.cmake";
+	files.set(pc, Buffer.from("Libs: -L${libdir} " + sdkPkgConfigOption + " -lsample"));
+	files.set(cmake, Buffer.from(sdkCmakeLinkProperty("${_LB_PREFIX}")));
+	files.set(sdkLayoutFile, Buffer.from(sdkLayoutContents));
+	receipt.files[sdkLayoutFile] = { bytes: Buffer.byteLength(sdkLayoutContents), sha256: sha256(sdkLayoutContents) };
+	assert.deepEqual(verify(current), receipt.files);
+	assert.throws(() => verify(legacy), /lean-bridge-bin-layout/u);
+	for(const [path, token] of [[pc, "-L${libdir}"], [pc, sdkPkgConfigOption], [cmake, sdkLayoutFile], [sdkLayoutFile, "$ORIGIN"]])
+	{
+		const bytes = files.get(path);
+		files.set(path, Buffer.from(bytes.toString().replace(token, "wrong")));
+		assert.throws(() => verify(current), assert.AssertionError, path);
+		files.set(path, bytes);
+	}
 });
 
 test("custom fixture layouts distinguish current and historical SDK flags", () => {

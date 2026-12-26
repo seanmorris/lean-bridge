@@ -25,9 +25,10 @@ import { nativeGraphRefinementDiagnostics } from "./native-graph-adapters.mjs";
  * @param options.initializer - Required checked component initializer.
  * @param options.wordBits - Native pointer width.
  * @param options.finDirections - Recover Fin-only callback roles from exports.
+ * @param options.nativeRecovery - Provide check-only calls for native host fallback values.
  */
 export const generateNativeCallableGraphCalls = (ir, descriptor, {
-	initializer, wordBits = 64, finDirections = false
+	initializer, wordBits = 64, finDirections = false, nativeRecovery = false
 } = {}) => {
 	if(typeof initializer !== "string" || !/^initialize_LeanBridgeNative[0-9a-f]{16}$/.test(initializer))
 		throw new TypeError("Native callable graph calls require a checked component initializer");
@@ -57,15 +58,19 @@ export const generateNativeCallableGraphCalls = (ir, descriptor, {
 		, walker: id => `ng_${sha256(id).slice(0, 20)}`
 		, normalized: { cycles: refusals.cycles, sites }
 		, roots: new Map(sites.map(item => [item.bindingId, { parameters: nodes(item.signature) }]))
-		, modes: ["ordered"], accessor: `${p}_callable_graph_error`
+		, modes: ["ordered"]
+		, accessor: `${p}_callable_graph_error`
+		, locations: nativeRecovery
 	});
 	// Every shared refusal site has a pass, so a host projection can rely on the shared sites alone.
 	if(refusals && refusals.sites.some(item => !diagnostics?.calls.has(item.bindingId)))
 		throw new TypeError("A refusing returned closure lacks a native diagnostic pass");
 	const refuses = signature => Boolean(diagnostics?.calls.has(signature.id));
 	if(diagnostics) header.push(`const char *${p}_callable_graph_error(void);`);
+	if(diagnostics && nativeRecovery) header.push(`const char *${p}_callable_graph_error_location(uint32_t *argument);`);
 	const lines = ["#include <lean/lean.h>"
-		, nativeCallableGraphHeader(abi, { finDirections }), generated.source
+		, nativeCallableGraphHeader(abi, { finDirections, nativeRecovery })
+		, generated.source
 		, `
 #include <pthread.h>
 #include <unistd.h>
@@ -173,6 +178,22 @@ static void ng_closure_drop(uint64_t token, const char *kind) {
 	if(diagnostics) lines.push(diagnostics.support, ...diagnostics.validators
 		, ...diagnostics.bounds, ...diagnostics.prototypes, ...diagnostics.helpers
 		, ...refusals.sites.filter(item => refuses(item.signature)).flatMap(refusal));
+	if(nativeRecovery) for(const signature of abi.callbacks.filter(item => direction(item) === "host"))
+	{
+		const prototype = `uint32_t ${callbackName(signature)}_validate_recovery(const ${copy(signature.result).name} *value)`;
+		const codec = walker(signature.result);
+		header.push(prototype + ";");
+		lines.push(prototype + " {"
+			, ...diagnostics ? ["  ng_refinement_reset();"] : []
+			, `  if (!lean_bridge_native_component_initialize(${JSON.stringify(ir.component.id)}, ng_initialize)) return NG_RUNTIME;`
+			, "  ng_call_frame *call = ng_call_enter(); if (!call) return NG_LIMIT;"
+			, "  ng_borrow_frame *frame = &call->borrowed;"
+			, `  ng_borrow_fail(frame, ${codec}_check(value, 0, 1, &frame->budget));`
+			, `  if (!frame->status && !${componentStructuredCallablePrefix(abi, signature)}_validate_recovery(${codec}_in(value)))`
+			, "    ng_borrow_fail(frame, NG_CALLBACK_RESULT);"
+			, "  return ng_call_leave(call);"
+			, "}");
+	}
 	const render = (name, parameters, resultRef, symbol, lease = null) => {
 		const resultCallback = callback(resultRef), result = resultCallback ? null : copy(resultRef);
 		const rejectsInput = lease && (direction(lease) === "closure" || refuses(lease))

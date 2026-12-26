@@ -14,6 +14,7 @@ import { readExportConfiguration } from "../src/analyze/export-configuration.mjs
 import { createMetadataRequest } from "../src/analyze/elaborated-metadata.mjs";
 import { stageCpanPackage, archiveCpanPackage, readVerifiedCpanPackage } from "../src/release/cpan-package.mjs";
 import { compileCpanXsVariant } from "../src/build/perl-xs.mjs";
+import { perlModelView } from "../src/backends/perl/naming.mjs";
 import { installCpanArchive } from "../scripts/test-perl-package-consumer.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
@@ -210,8 +211,11 @@ test("native finite specializations reproduce and install concrete Perl APIs", {
 	assert.match(echo.documentation.summary, /🙂 Return the concrete value/);
 	assert.deepEqual(echo.typeParameters, []);
 	assert.deepEqual(echo.assurance, []);
-	assert.equal(model.exports.find(item => item.publicName === "make_word_adder").result.kind, "callback");
-	assert.equal(model.exports.find(item => item.publicName === "make_word_adder").parameters.length, 1);
+	const view = perlModelView(model, context.config.targets.cpan.module);
+	const adder = view.exports.find(item => item.publicName === "make_word_adder");
+	assert.ok(adder, "CPAN projects Sample.makeWordAdder as make_word_adder");
+	assert.equal(adder.result.kind, "callback");
+	assert.equal(adder.parameters.length, 1);
 	const unary = metadata.modules[0].declarations.find(item => item.identity === "Sample.echoUnary").projection;
 	for(const type of [unary.parameters[0].type, unary.result])
 	{
@@ -355,11 +359,13 @@ test("native export contracts reject unsupported decisions before linking", { sk
 	});
 });
 
-test("native specializations reject changed applications and unsupported ownership before linking", { skip: !enabled, timeout: 300_000 }, async t => {
+// The four drift cases each extract twice, and the five invalid exports once.
+// Bound each case so one stuck compiler can't spend the whole group's budget.
+test("native specializations reject changed applications and unsupported ownership before linking", { skip: !enabled, timeout: 600_000 }, async t => {
 	const context = await specializationProject(t);
 	await buildNativeSharedRuntime({ outputRoot: context.runtimeRoot, leanPrefix });
 	for(const mode of ["application", "types", "late-json", "source", "resource-array", "callback-array", "instance", "effect", "admitted"])
-		await t.test(mode, async () => {
+		await t.test(mode, { timeout: 120_000 }, async check => {
 			const invalid = { "resource-array": ["echo", "Sample.Counters"]
 				, "callback-array": ["echo", "Sample.Callbacks"]
 				, instance: ["choose", "Sample.Point"]
@@ -392,7 +398,7 @@ test("native specializations reject changed applications and unsupported ownersh
 				return result;
 			} };
 			const code = invalid ? "native-elaboration-unsupported" : mode === "late-json" ? "lean-metadata-extractor-failed" : "native-elaboration-drift";
-			await assert.rejects(() => buildNativeComponent({ ...context, outputRoot: join(context.working, mode), runner }), error => {
+			await assert.rejects(() => buildNativeComponent({ ...context, outputRoot: join(context.working, mode), runner, signal: check.signal }), error => {
 				assert.equal(error.code, code, errorText(error));
 				if(mode === "resource-array") assert.match(errorText(error), /ownership policy/);
 				if(mode === "callback-array") assert.match(errorText(error), /retention policy/);

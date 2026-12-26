@@ -12,7 +12,7 @@ import {
 } from "./dependent-fin-javascript.mjs";
 import { executeDependentFin } from "../fixtures/dependent-fin-consumers/javascript.mjs";
 
-const faithful = () => {
+const faithful = (route = "ordinary-source") => {
 	const call = (name, args) => {
 		if(name === "mirror")
 		{
@@ -25,8 +25,9 @@ const faithful = () => {
 		return `${name_}:${start + value}`;
 	};
 	const checked = (name, args) => {
-		const labels = name === "mirror" ? ["arg0", "arg1"]
-			: ["arg0", "arg1", "arg2", "arg3"];
+		const labels = route === "ordinary-source"
+			? name === "mirror" ? ["bound", "value"] : ["start", "bound", "value", "name"]
+			: name === "mirror" ? ["arg0", "arg1"] : ["arg0", "arg1", "arg2", "arg3"];
 		for(const [index, value] of args.entries())
 		{
 			if(index === labels.length - 1 && name === "label")
@@ -65,10 +66,21 @@ test("the shared JavaScript caller covers every exact profile and route", async 
 		for(const route of dependentFinJavascriptRoutes)
 			assert.deepEqual(executeDependentFin({
 				module: "dependentfin", profile, route
-			}, faithful()), {
+			}, faithful(route)), {
 				module: "dependentfin", route
 				, ...dependentFinJavascriptExpected
 			});
+});
+
+test("dependent Fin diagnostics reject names from the opposite author route", () => {
+	for(const route of dependentFinJavascriptRoutes)
+	{
+		const request = { module: "dependentfin", profile: "node-javascript", route };
+		const other = faithful(route === "ordinary-source" ? "reviewed-ir" : "ordinary-source");
+		for(const name of ["mirror", "label"])
+			assert.throws(() => executeDependentFin(request, { ...faithful(route), [name]: other[name] })
+				, new RegExp(`wrong rejection: ${name} public bound`, "u"));
+	}
 });
 
 test("strict TypeScript states the two public signatures without any", () => {

@@ -2,10 +2,11 @@
 
 ## Current decision
 
-**The pinned Lean 4.32.2 build currently requires two minimal Emscripten-runtime patches and one build-only offline-source patch.** The architecture-testing POC admitted each only after the stock behavior failed a required invariant. They are version-locked, applied to disposable content-addressed source copies, and kept independent so each can be removed when upstream catches up:
+**The pinned Lean 4.32.2 build currently requires three minimal Emscripten-runtime patches and one build-only offline-source patch.** They are version-locked, applied to disposable content-addressed source copies, and kept independent so each can be removed when upstream catches up:
 
 - [`lean4-4.32.2-emscripten-runtime-signatures.patch`](../../patches/lean4-4.32.2-emscripten-runtime-signatures.patch) corrects two Emscripten stub signatures and is required to compile the runtime;
-- [`lean4-4.32.2-emscripten-conditional-pthreads.patch`](../../patches/lean4-4.32.2-emscripten-conditional-pthreads.patch) makes Emscripten's `-pthread` setting follow Lean's existing `MULTI_THREAD` option and is required for the ordinary non-threaded browser profile; and
+- [`lean4-4.32.2-emscripten-conditional-pthreads.patch`](../../patches/lean4-4.32.2-emscripten-conditional-pthreads.patch) makes Emscripten's `-pthread` setting follow Lean's existing `MULTI_THREAD` option and is required for the ordinary non-threaded browser profile;
+- [`lean4-4.32.2-wasm-string-list-nil.patch`](../../patches/lean4-4.32.2-wasm-string-list-nil.patch) fixes the end of the character list returned by `String.toList` on Wasm32; and
 - [`lean4-4.32.2-offline-libuv-source.patch`](../../patches/lean4-4.32.2-offline-libuv-source.patch) optionally copies a caller-supplied libuv source tree into Lean's existing external-project build, allowing a network-disabled Nix derivation to use the exact fixed-output source.
 
 The stock build reaches the runtime's Emscripten stubs and fails because two definitions disagree with their headers and generated Lean ABI:
@@ -19,7 +20,7 @@ The conditional-pthreads patch changes three lines of policy around the existing
 
 The offline-libuv patch changes build acquisition only. When `LEAN_WASM_LIBUV_SOURCE` is unset, the stock pinned Git path remains in effect. When it is set, CMake copies that immutable source into the disposable external-project directory, makes the copy writable, and then runs Lean's existing libuv Emscripten patch/configure/build steps. The Nix derivation verifies the libuv commit through the fixed-output source identity and a generated marker before configuring Lean. No libuv or Lean runtime implementation is changed by this patch.
 
-These three patches are unchanged for the existing browser and threaded builds. A separate, experimental `threaded-task` profile also corrects the Wasm signatures of two temporary-path functions. Its [reproducer and admission record](../evidence/threaded-task-probe.md) explain why the initial task probe exposed an ABI error even though it did not call those functions. Do not substitute this experimental runtime for the ordinary browser or threaded runtime.
+The browser and threaded builds use all four patches. A separate, experimental `threaded-task` profile also corrects the Wasm signatures of two temporary-path functions. Its [reproducer and admission record](../evidence/threaded-task-probe.md) explain why the initial task probe exposed an ABI error even though it did not call those functions. Do not substitute this experimental runtime for the ordinary browser or threaded runtime.
 
 The rest of the design uses existing extension points:
 
@@ -30,6 +31,20 @@ The rest of the design uses existing extension points:
 - generated ESM descriptors and application-level registries.
 
 The cross-compiled `Init` build requires target flags to be supplied through `LEANC_INTERNAL_FLAGS` when configuring Lean's stage CMake directly. This is configuration, not a source patch. The build invokes the generated `stdlib.make` so `LEAN_CC=emcc` is authoritative, and it audits one linked archive member as wasm32. Direct Lake invocation is forbidden because it can silently emit host objects.
+
+## Character lists on Wasm32
+
+In Lean [4.32.2](https://github.com/leanprover/lean4/blob/f3b06c705e6c85f5314019d5d3baab0fec5b580c/src/runtime/object.cpp#L2146), `string_to_list_core` ends a list with `lean_box_uint32(0)`. That happens to represent `List.nil` on a 64-bit host. On Wasm32 it allocates a number instead. Reading another list element can then return an extra NUL character or trap.
+
+After building the browser runtime, run:
+
+```sh
+node --test --test-name-pattern="sealed npm" tests/component-npm-package.test.mjs
+```
+
+Without the fix, `String.ofList (s.toList.drop 2)` returned `"int\0"` for `"!!int"` and could trap on an empty input. Trimming the result in JavaScript would lose real NUL characters and would not fix comparisons inside Lean. The patch uses `lean_box(0)` for the empty list. It changes neither the native toolchain nor the calling convention. Rebuild the shared Wasm runtime and its packages together.
+
+Upstream [replaced this conversion](https://github.com/leanprover/lean4/pull/15533). Drop the patch when upgrading to a release with that change and rerun the installed-package test. The same test exercises `Float.pow`, which needs a separate `pow` export from the shared runtime, not a Lean source patch.
 
 ## Patch admission test
 

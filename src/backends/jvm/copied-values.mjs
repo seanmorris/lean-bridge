@@ -3,6 +3,9 @@
  *
  * @file
  */
+import { jvmDocs } from "./editor.mjs";
+import { jvmCheckedSymbol, validationException } from "./checked.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import {
 	compileCopiedJvmModel, copiedJvmFieldNeedsNullCheck
@@ -15,11 +18,13 @@ import { renderJvmDefault } from "./default-value.mjs";
 import { renderCopiedJvmRuntime } from "./copied-runtime.mjs";
 import { nativeFinSummary, nativeFinContainerNote, nativeFinRefinements, nativeRefinementReadme } from "../native/fin-refinements.mjs";
 
-const finBounds = (fn, types) => nativeFinSummary(fn.declaration, fn.declaration.parameters.map((_, n) => `arg${n}`), types);
+const finBounds = (fn, types) => nativeFinSummary(fn.declaration, fn.parameterNames, types);
 // A dependent Fin bound is an earlier Nat argument of the same call, not a constant.
 const dependentFin = (functions, types) => functions.some(fn =>
 	nativeFinRefinements(fn.declaration, types)?.parameters.some(site => site?.kind === "fin-parameter"));
-const withFinDocs = (fn, docs, types) => {
+const withFinDocs = (fn, docs, ir) => {
+	if(fn.declaration.source.extensions[parameterNamesKey]) return jvmDocs(ir, fn.declaration, fn.parameterNames, false, docs);
+	const types = ir.types;
 	const bounds = finBounds(fn, types);
 	if(!bounds) return docs;
 	const line = ` * Checked Lean Fin bounds: ${bounds.replaceAll("<", "&lt;")}.`;
@@ -42,7 +47,7 @@ ${checked.map(field => `        java.util.Objects.requireNonNull(${field.publicN
 
 const parameters = (model, fn, count = fn.declaration.parameters.length) =>
 	fn.declaration.parameters.slice(0, count).map((site, index) =>
-		`${model.publicType(jvmValue(model, site.type))} arg${index}`).join(", ");
+		`${model.publicType(jvmValue(model, site.type))} ${fn.parameterNames[index]}`).join(", ");
 const resultType = (model, fn) => jvmResult(model, jvmValue(model, fn.declaration.result.type));
 const defaultOverloads = (model, fn, index) => {
 	const sites = fn.declaration.parameters;
@@ -52,11 +57,37 @@ const defaultOverloads = (model, fn, index) => {
 		throw new TypeError(`${fn.declaration.id} has a default before a required positional parameter`);
 	return sites.slice(first).map((_, offset) => {
 		const supplied = first + offset;
-		const prefix = sites.slice(0, supplied).map((site, n) => `arg${n}`);
+		const prefix = fn.parameterNames.slice(0, supplied);
 		const defaults = sites.slice(supplied).map(site =>
 			renderJvmDefault(site.default, site.type, model));
 		return `    public static ${resultType(model, fn)} ${fn.publicName}(${parameters(model, fn, supplied)}) { ${fn.resultType === "void" ? "" : "return "}Runtime.call${index}(${[...prefix, ...defaults].join(", ")}); }`;
 	});
+};
+
+const checkedApi = model => {
+	const factories = model.surface.functions.flatMap((fn, index) => {
+		if(!jvmCheckedSymbol(model, fn)) return [];
+		const name = fn.publicName[0].toUpperCase() + fn.publicName.slice(1) + "Input";
+		const args = fn.declaration.parameters.map((site, i) =>
+			`(${model.publicType(jvmValue(model, site.type))}) saved[${i}]`).join(", ");
+		return [`
+    /** Inputs checked by Lean before ${fn.publicName} runs. */
+    public static final class ${name} {
+        private final Object[] saved;
+        private ${name}(Object[] inputs) { saved = inputs; }
+        /** Validate a private copy. Throws ValidationException if Lean rejects it. */
+        public static ${name} create(${parameters(model, fn)}) {
+            return new ${name}(Runtime.probe${index}(${fn.parameterNames.join(", ")}));
+        }
+        /** Call ${fn.publicName} with the inputs that passed validation. */
+        @SuppressWarnings("unchecked")
+        public ${resultType(model, fn)} run() {
+            ${fn.resultType === "void" ? "" : "return "}Runtime.call${index}(${args});
+        }
+    }
+`];
+	});
+	return factories.length ? validationException + factories.join("") : "";
 };
 
 /**
@@ -70,7 +101,7 @@ export const renderCopiedJvmPackage = (model, evidence = null) => {
 	const files = {
 		[`${prefix}/Unit.java`]: `package ${model.namespace};\npublic enum Unit { INSTANCE }\n`
 		, [`${prefix}/LeanBridgeException.java`]: `package ${model.namespace};\npublic final class LeanBridgeException extends RuntimeException {\n    private static final long serialVersionUID = 1L;\n    LeanBridgeException(String message, Throwable cause) { super(message, cause); }\n}\n`
-		, [`${prefix}/Api.java`]: `package ${model.namespace};\n${jvmAliasCatalogDocs(model)}public final class Api {\n    private Api() { }\n${model.surface.functions.map((fn, index) => `${withFinDocs(fn, jvmAliasSiteDocs(model, fn.declaration.parameters.map((site, n) => ({ name: `arg${n}`, type: site.type })), fn.declaration.result.type, fn.resultType === "void"), model.ir.types)}    public static ${resultType(model, fn)} ${fn.publicName}(${parameters(model, fn)}) { ${fn.resultType === "void" ? "" : "return "}Runtime.call${index}(${fn.declaration.parameters.map((_, n) => `arg${n}`).join(", ")}); }
+		, [`${prefix}/Api.java`]: `package ${model.namespace};\n${jvmAliasCatalogDocs(model)}public final class Api {\n    private Api() { }\n${checkedApi(model)}${model.surface.functions.map((fn, index) => `${withFinDocs(fn, jvmAliasSiteDocs(model, fn.declaration.parameters.map((site, n) => ({ name: fn.parameterNames[n], type: site.type })), fn.declaration.result.type, fn.resultType === "void"), model.ir)}    public static ${resultType(model, fn)} ${fn.publicName}(${parameters(model, fn)}) { ${fn.resultType === "void" ? "" : "return "}Runtime.call${index}(${fn.parameterNames.join(", ")}); }
 ${defaultOverloads(model, fn, index).join("\n")}`).join("\n")}\n}\n`
 	};
 	for(const copy of model.surface.copies.filter(copy => copy.record))

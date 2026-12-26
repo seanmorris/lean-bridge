@@ -40,6 +40,8 @@ The runtime's long decimal version identifies its complete package contents. A n
 
 Corrupt artifacts and incompatible runtime identities are errors in every mode. They do not trigger fallback compilation.
 
+Packages built in Docker or Nix carry no prebuilt XS. Their Lean core is built in Nix, and their XS is supplied as source, as CPAN distributions usually are. Install them in `auto` or `build-xs` mode, with a C compiler and the headers for your Perl. `prebuilt-only` stops with "No compatible prebuilt XS for this Perl".
+
 ## Call Lean
 
 The Workshop example comes from an ordinary Lean project. Save this as `consumer.pl`:
@@ -220,6 +222,29 @@ Exhaustion closes the cursor. Close it explicitly when you exit early
 and intend to keep its Perl object alive. If a pull yields or throws a
 Lean resource, that value has its own independently closeable lease.
 
+### Tell an empty item from the end of a stream
+
+Lean's `Unit` carries no data. In Perl, a cursor that yields `Unit`
+returns one `undef`. A cursor that has finished returns no items at all.
+Use list context so Perl can tell the difference.
+
+```perl
+use v5.36;
+use Math::BigInt;
+use LeanBridge::Counting;
+
+my $cursor = LeanBridge::Counting::units(Math::BigInt->new(8));
+while (my @items = $cursor->next) {
+    say "item" unless defined $items[0];
+}
+say "end";
+```
+
+This prints `item` twice and then `end`. The argument tells this
+example which pull should fail, counting from zero. With 8, the cursor
+finishes first. Try 1 to see a failure on the second pull. If you stop
+reading before the end, call `$cursor->close`.
+
 ### Wait for a task or read a stream
 
 A task export returns a `Future` attached to the default loop returned by `IO::Async::Loop->new`. If your application already uses that loop, its timers and I/O continue to run while `get` waits for a result. In event-driven code, register `on_done` and `on_fail` callbacks instead. The component declares its CPAN dependencies; synchronous-only packages do not require an event loop.
@@ -244,6 +269,73 @@ Run `perl pulse.pl`. It prints `42`, `first`, then `73`. The stream opens on fir
 Invalid task arguments throw at the call. A declared failure starting the task or pulling an item fails the future and `get` throws. A returned `Except` is still ordinary `Ok`/`Err` data. Call `cancel` to stop waiting and request Lean cancellation. A worker that ignores cancellation can finish, but its result is not delivered. Keep futures and cursors in the process and interpreter that created them.
 
 The [installed task and cursor checks](../evidence/perl-tasks-20261123.json) cover both package routes on four Perl ABIs, including what happens when an interpreter thread is created while a native pull is pending.
+
+### Tell a failed task from an error it returns
+
+In the Timers example, the first flag tells Lean to refuse to start
+the task. The second asks the task to return an error as its answer.
+The difference matters when you decide whether to retry a request or
+ask someone to correct the input.
+
+```perl
+use v5.36;
+use LeanBridge::Timers;
+
+my $task = LeanBridge::Timers::start_checked(!!1, !!0, 'refused');
+unless (eval { $task->get; 1 }) {
+    my $error = $@;
+    die $error unless ref($error) eq 'LeanBridge::Timers::Error::start_checked';
+    say "Could not start: ", $error->payload;
+}
+
+my $answer = LeanBridge::Timers::start_checked(!!0, !!1, 'bad data')->get;
+say "Returned: ", $answer->value if $answer->isa('LeanBridge::Timers::Err');
+```
+
+The first `get` throws. The second succeeds and gives you an `Err`
+object. Both messages come from Lean. Perl's `!!1` and `!!0` supply
+the Boolean values true and false.
+
+### Keep a worker inside its host binding
+
+The Workshop example lets Lean call methods on a Perl object. The
+`with_hosts` block tells Lean which Perl class implements `Box`. The
+`relay` function sends a box to your callback and returns a `Future`.
+Call `get` inside the block so the callback can finish before the binding
+closes.
+
+```perl
+use v5.36;
+use Scalar::Util qw(refaddr);
+use LeanBridge::Workshop;
+
+{
+    package App::Box;
+    sub new ($class, $value) { bless { value => $value }, $class }
+    sub read ($self) { $self->{value} }
+    sub level ($self, @values) {
+        $self->{value} = $values[0] if @values;
+        return $self->{value};
+    }
+    sub identity ($self) { $self }
+}
+
+my $box = App::Box->new(41);
+LeanBridge::Workshop::with_hosts({ Box => 'App::Box' }, sub {
+    my $result = LeanBridge::Workshop::relay($box, sub ($item) {
+        LeanBridge::Workshop::update($item, $item->read + 1);
+        return $item;
+    })->get;
+    say $box->read;
+    say "same object" if refaddr($result) == refaddr($box);
+});
+```
+
+This prints `42` and `same object`. The callback updated the original
+box. If the callback throws and Lean passes the failure back, `get`
+throws the same Perl exception. Leaving the block cancels unfinished
+work that depends on the binding. To keep your application responsive,
+you can also drive the event loop inside the block.
 
 ### Pass a callback to a Lean worker
 
@@ -547,6 +639,67 @@ results asynchronously: see [resource-containing values](#resource-containing-va
 [installed callback checks](../evidence/perl-structured-callables-20260925.md)
 cover both source paths, all four pinned Perl ABIs and the exact example above.
 
+### Find out why a callback failed
+
+In the Callbacksubtypes example, Lean passes the number 1 to a Perl
+function and expects a positive integer back. What happens if Perl
+returns zero or throws an exception?
+
+Supply a positive recovery value so Lean can finish the call safely.
+The caller still gets the error. The recovery value never replaces the
+answer. Use `InputChecks` to check it without running your function.
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Callbacksubtypes;
+
+my $increment = sub { $_[0]->copy->binc };
+my $callback = LeanBridge::Callbacksubtypes::Runtime::Callback->new(
+    code => $increment, recovery => Math::BigInt->new(0)
+);
+eval { LeanBridge::Callbacksubtypes::InputChecks::call_host($callback) };
+if (my $error = $@) {
+    die $error unless ref($error) eq 'LeanBridge::Callbacksubtypes::Checked::Error';
+    print $error->code, "\n";
+}
+
+my $ready = LeanBridge::Callbacksubtypes::Runtime::Callback->new(
+    code => $increment, recovery => Math::BigInt->new(1)
+);
+print LeanBridge::Callbacksubtypes::Checked::call_host($ready)->bstr, "\n";
+```
+
+This prints `validation.callback.recovery` and then `2`. The checked call
+tests the recovery value again because the Perl object can change. If the
+function itself returns zero, the code is `validation.callback.result`.
+If it throws an exception, you get the original exception back.
+
+When Lean returns a function, `call_checked` can tell you which argument
+it rejected. Here, each array entry is either absent (`undef`) or a
+positive integer wrapped in `Some`.
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Callbacksubtypes;
+
+my $f = LeanBridge::Callbacksubtypes::make_container_closure(Math::BigInt->new(0));
+my $zero = LeanBridge::Callbacksubtypes::Some->new(Math::BigInt->new(0));
+eval { $f->call_checked([undef, $zero]) };
+my $error = $@;
+$f->close;
+die $error unless ref($error) eq 'LeanBridge::Callbacksubtypes::Checked::Error';
+print $error->code, ": ", join(".", $error->argument, @{$error->path}), "\n";
+```
+
+The result is `validation.closure.argument: 0.1.value`. Counting from
+zero, that means the first argument, the second array entry, and the
+value inside `Some`. Wrong Perl types and closed functions raise separate
+errors. Use the ordinary `call` method if you don't need a location.
+
 ### Recursive callback values
 
 Finite recursive values work in synchronous callbacks and returned Lean
@@ -598,6 +751,78 @@ callbacks, and asynchronous delivery are not part of this callable profile; see
 
 The [installed acceptance record](../evidence/perl-recursive-callables-20260925.md)
 covers both source paths, all four Perl ABIs and both installation modes.
+
+### Check a rule inside a nested record
+
+In the Mutualcheckedrecords package, an envelope can contain a link to
+another envelope. Every envelope needs a `mode` of 0, 1, or 2. The outer
+envelope below has mode 1, but the inner one has mode 3.
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Mutualcheckedrecords;
+
+sub envelope {
+    my ($mode, $next) = @_;
+    return LeanBridge::Mutualcheckedrecords::Envelope->new(
+        value => Math::BigInt->new(40),
+        mode => Math::BigInt->new($mode),
+        next => $next
+    );
+}
+my $inner = envelope(3);
+my $step = LeanBridge::Mutualcheckedrecords::Step::More->new(packet => $inner);
+my $outer = envelope(1, LeanBridge::Mutualcheckedrecords::Some->new($step));
+my ($copy, $error) = LeanBridge::Mutualcheckedrecords::Checked::try_first($outer);
+print join(".", @{$error->path}), ": below ", $error->parameters->{bound}, "\n";
+
+my $fixed = envelope(1);
+my $saved = LeanBridge::Mutualcheckedrecords::Checked::check_first($fixed);
+$fixed->value->binc;
+print LeanBridge::Mutualcheckedrecords::Checked::call_first($saved)->bstr, "\n";
+print LeanBridge::Mutualcheckedrecords::first($fixed)->bstr, "\n";
+```
+
+The path ends in `next.value.more.packet.mode`. The first part names
+the argument. The next parts trace the link through `Some` and the
+`More` case to the inner envelope. The bound, 3, is the first number
+outside the range.
+
+The last two lines print `41` and `42`. The `first` operation adds one
+to the supplied value. The private copy still holds 40, while the
+original now holds 41. The copy belongs to `first`: another operation
+may use a different rule even when its fields look identical.
+
+### Check a tree before saving it
+
+The Recursive package accepts trees whose branches can contain more
+branches. A branch can appear twice in the tree, but it cannot contain
+itself. A circular reference would leave the traversal with no end.
+
+```perl
+use strict;
+use warnings;
+use LeanBridge::Recursive;
+
+my $branch = LeanBridge::Recursive::Tree::Branch->new(children => []);
+push @{$branch->children}, $branch;
+eval { LeanBridge::Recursive::Checked::check_tree($branch) };
+print "Cycle detected\n" if $@ =~ /Cyclic/;
+
+pop @{$branch->children}; # Remove the link back to the same branch.
+my $saved = LeanBridge::Recursive::Checked::check_tree($branch);
+push @{$branch->children}, LeanBridge::Recursive::Tree::Branch->new(children => []);
+my $copy = LeanBridge::Recursive::Checked::call_tree($saved);
+print scalar(@{$copy->children}), "\n";
+print scalar(@{$branch->children}), "\n";
+```
+
+This prints `Cycle detected`, then `0` and `1`. The saved tree has no
+children. Only the original gained a child. A cycle or a conversion limit
+raises a Perl exception, even with `try_tree`. Neither means a Lean
+predicate rejected the data.
 
 ### Recursive values
 
@@ -709,6 +934,41 @@ use whole-value owners. Retained host callbacks and asynchronous delivery are no
 part of this ownership profile; [worker callbacks](#pass-a-callback-to-a-lean-worker) and
 [task packages](#wait-for-a-task-or-read-a-stream) provide them.
 
+### Check a ticket before handing it off
+
+The Transfer example gives Lean ownership of a ticket when you call
+`retain_ticket`. Once that happens, every Perl variable pointing to the
+original ticket sees it as closed. What if you want to check the ticket
+without giving it up?
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Transfer;
+
+my $ticket = LeanBridge::Transfer::new_ticket(Math::BigInt->new(42), "receipt");
+my $alias = $ticket;
+LeanBridge::Transfer::InputChecks::retain_ticket($ticket);
+print LeanBridge::Transfer::serial($alias), "\n";
+
+my $moved = LeanBridge::Transfer::retain_ticket($ticket);
+print "closed\n" if $alias->closed;
+print LeanBridge::Transfer::serial($moved), "\n";
+$moved->close;
+```
+
+The first `42` shows that the check left the original ticket open.
+The operation then closes the original and gives you a new handle to
+ticket `42`. If you need an independent handle, call `$ticket->retain`
+before handing it off. Assigning the ticket to another variable just
+creates an alias.
+
+An `InputChecks` call takes the same arguments as the operation, returns
+nothing on success, and throws on failure. It doesn’t run callbacks or
+keep resources alive. The operation checks the arguments again. If a
+callback throws after Lean takes ownership, the original stays closed.
+
 ### Consuming inputs
 
 An author can mark an argument as consuming. Its generated POD names that
@@ -758,6 +1018,37 @@ Run `perl consume-owned.pl`. It prints `consumed`, `42`, and `42`. Resource leav
 from one returned aggregate can share an owner, so consuming one can close its
 siblings. Retain any resource you need independently. Callback arguments are
 borrowed and need an explicit `retain` before a consuming call.
+
+### Can I transfer a borrowed ticket?
+
+No. In the Borrow package, `retain_ticket` gives you a view of the
+original ticket. To keep a ticket after the owner closes, call
+`$view->retain` while the view is still valid.
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Borrow;
+
+my $owner = LeanBridge::Borrow::new_ticket(Math::BigInt->new(42), "receipt");
+my $view = LeanBridge::Borrow::retain_ticket($owner);
+my $ok = eval { LeanBridge::Borrow::InputChecks::transfer_ticket($view); 1 };
+print "Cannot transfer a view.\n" unless $ok;
+
+my $kept = $view->retain;
+$owner->close;
+print "View expired.\n" if $view->closed;
+print LeanBridge::Borrow::serial($kept->get), "\n";
+$view->close;
+$kept->close;
+```
+
+The failed check leaves the original ticket open. Closing the owner
+expires the view, but the independent handle still gives you ticket `42`.
+Compare this with [the Transfer package](#check-a-ticket-before-handing-it-off).
+Both export a function called `retain_ticket`. The installed help tells
+you whether that function borrows or takes ownership of the ticket.
 
 ### Borrowed results
 
@@ -920,6 +1211,152 @@ A Lean `Subtype` parameter or result over a primitive base, such as `{ value : S
 
 Ordinary-source packages have [installed checks](../evidence/perl-refinements-20261009.md) for `String`, `Nat`, `Int`, `ByteArray`, and `UInt32` on Perl 5.36.3 and 5.38.2, threaded and unthreaded. These checks include rejection, normalization, recovery, and a full rerun after moving the installed package. Reviewed packages have the separate twelve-export acceptance described above.
 
+### Save a group size before adding a guide
+
+Some Lean constructors change a value when they accept it. The Parties
+example adds one seat for a guide. Save a booking for three visitors,
+then ask for the total twice:
+
+```perl
+use strict;
+use warnings;
+use LeanBridge::Parties;
+
+my $saved = LeanBridge::Parties::Checked::check_total(3);
+print LeanBridge::Parties::Checked::call_total($saved), "\n";
+print LeanBridge::Parties::Checked::call_total($saved), "\n";
+```
+
+Both lines print `4`. The saved copy contains the three visitors you
+entered. Each call starts with those three visitors, so the second call
+doesn’t add another guide to the first result.
+
+The `rows` function uses a different rule. Each group already includes
+its leader, so the function subtracts one to count the guests. An empty
+group has no leader:
+
+```perl
+use LeanBridge::Parties;
+
+my ($saved, $error) = LeanBridge::Parties::Checked::try_rows([[2], [4, 0]]);
+print $error->code, ": ", join(".", @{$error->path}), "\n" if $error;
+```
+
+The last zero fails the check. The path is `bookings.1.1` in the ordinary
+package and `groups.1.1` in the reviewed one. Both report
+`validation.rejected` because the constructor doesn’t supply a more
+specific reason.
+
+### Check a seat index
+
+The Bounds example uses `Fin seats` for a seat index. The first seat
+has index zero. An index of four is too large for a row of four seats,
+but it works in a row of five:
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Bounds;
+
+my $index = Math::BigInt->new(4);
+my ($inputs, $error) = LeanBridge::Bounds::Checked::try_seat(
+    Math::BigInt->new(4), $index
+);
+print $error->code, "\n" if $error;
+my $saved = LeanBridge::Bounds::Checked::check_seat(
+    Math::BigInt->new(5), $index
+);
+print LeanBridge::Bounds::Checked::call_seat($saved), "\n";
+```
+
+The first line prints `validation.fin`. The last prints `5`, the number
+on the seat. To find the argument that sets the limit, read
+`$error->parameters->{boundParameter}`. It's `seats` in the ordinary
+package and `seatCount` in the reviewed one.
+
+For a fixed limit such as `Fin 7`, `try_day` reports the exclusive limit
+as `$error->parameters->{bound}` instead. It’s a decimal string, so even
+a limit larger than a machine integer keeps every digit.
+
+### Check an interval before using it
+
+An interval has two endpoints. Lean accepts it if the first endpoint is
+less than or equal to the second. With the example `LeanBridge::Intervals`
+distribution installed, try measuring a row of intervals:
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Intervals;
+
+my $item = LeanBridge::Intervals::Interval->new(
+    lo => Math::BigInt->new(3), hi => Math::BigInt->new(10)
+);
+my $rows = [[$item]];
+my ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths($rows);
+die $error->code if $error;
+
+$item->hi->badd(10);
+print LeanBridge::Intervals::Checked::call_widths($inputs)->[0][0], "\n"; # 7
+print LeanBridge::Intervals::widths($rows)->[0][0], "\n";               # 17
+```
+
+`try_widths` checks the endpoints and saves a private copy. It doesn’t
+measure anything. The later edit changes what the ordinary call sees,
+but `call_widths` still uses the original endpoints. You can reuse
+`$inputs` with `call_widths`, but you can’t pass it to `call_width`.
+
+Reverse the endpoints and put the interval in the second row:
+
+```perl
+use LeanBridge::Intervals;
+use Math::BigInt;
+
+my $bad = LeanBridge::Intervals::Interval->new(
+    lo => Math::BigInt->new(10), hi => Math::BigInt->new(3)
+);
+my ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths([[], [$bad]]);
+print $error->code, ": ", join(".", @{$error->path}), "\n" if $error;
+```
+
+The output is `interval.reversed: rows.1.0.hi`. Array indices start at
+zero, so the last endpoint of the first interval in the second row needs
+attention. The library author chose the code and field. Your application
+chooses what to tell the user.
+
+Use `check_widths` to throw the same error instead. Passing the wrong Perl
+representation, such as a string instead of a `Math::BigInt`, throws an
+exception even with `try_widths`.
+
+Run `perldoc LeanBridge::Intervals` to read the installed signatures and
+the names of the theorems behind them.
+
+### Read the proof statements before installing
+
+If you have the Intervals 1.000 component archive, you can read the
+statements for `width` with `tar` and `jq`. This reads the publisher's
+metadata without loading Perl code or the native library.
+
+```sh
+tar -xOzf "$LEAN_BRIDGE_PERL_COMPONENT_ARCHIVE" \
+  LeanBridge-Intervals-1.000/binding-ir.json |
+  jq -er '.declarations[] | select(.name == "width")
+    | .source.extensions["lean-lang.org/checked-claims"][]
+    | [.theorem, .notation, (.axioms | join(", "))] | @tsv'
+```
+
+Each row lists a theorem, its statement, and any axioms it uses.
+`ordered` says a constructed interval has ordered endpoints. `accepts`
+says exactly which inputs succeed. `keeps` says those endpoints survive
+construction unchanged. Finally, `distance` says adding the width to
+the lower endpoint gives the upper endpoint.
+
+Reading these statements doesn't authenticate the archive. Check the
+publisher's signature or trusted checksum as described under
+[Install the release](#install-the-release).
+
 ### Checked records
 
 A Lean record can carry proofs relating its runtime fields. Pass only those
@@ -1062,6 +1499,8 @@ The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-202610
 For the standalone effect profiles, see [synchronous IO and errors](#call-synchronous-io-and-handle-errors) and [tasks and streams](#wait-for-a-task-or-read-a-stream). These packages have their own installed checks, separate from the cross-language inventory below.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-using-it), `widths` checks the endpoints and calculates the width in one call. Use `try_widths` to check the input now and calculate later.
 
 Profiles: Perl. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 

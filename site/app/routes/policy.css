@@ -1,0 +1,66 @@
+.policy-columns, .policy-answer, .policy-answer dl {
+	display: grid;
+	gap: 1rem;
+}
+.policy-columns, .policy-answer dl {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.policy-answer {
+	grid-template-columns: minmax(12rem, 1fr) 2fr;
+}
+.policy-answer p {
+	grid-column: 1 / -1;
+}
+.policy-answer strong {
+	display: block;
+	font-size: 1.35rem;
+	color: var(--stage-sky-4);
+}
+.policy-answer [data-kind="allowed"] {
+	color: var(--stage-mint-4);
+}
+.policy-answer :is(p, dl, dd), .policy-columns h2 {
+	margin: 0;
+}
+.policy-answer dt {
+	color: var(--stage-slate-11);
+}
+.policy-columns h2 {
+	font-size: 1.25rem;
+}
+.policy-columns label {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	min-height: 2.5rem;
+	cursor: pointer;
+}
+.policy-columns input {
+	width: 1.1rem;
+	height: 1.1rem;
+	margin: 0;
+}
+.policy-columns fieldset {
+	border: 0;
+	padding: 0;
+	margin: 1rem 0 0;
+	min-width: 0;
+}
+.policy-columns legend {
+	font-weight: 600;
+	padding: 0;
+}
+@media (max-width: 800px) {
+	.policy-columns, .policy-answer {
+		grid-template-columns: 1fr;
+	}
+	.policy-answer dl {
+		grid-template-columns: 1fr;
+		gap: .5rem;
+	}
+	.policy-answer dl div {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+}

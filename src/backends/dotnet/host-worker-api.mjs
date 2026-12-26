@@ -75,7 +75,7 @@ export const dotnetHostWorkerApi = o => {
 		const params=d.parameters.map(x=>x.name);
 		if(params.some(n=>!/^[a-z][a-z0-9_]*$/u.test(n)) || new Set(params).size!==params.length) fail("parameter names");
 		const argTypes=dotnetTaskParameters(m,d,api,type,shape), signature=argTypes.map((t,j)=>t+" @"+params[j]).join(", ");
-		const rendered=renderDotnetTaskMethod({m,i,params,argTypes,signature,method,runtimeClass: "global::"+assembly+".Wire",assembly,wire,codecs,bound});
+		const rendered=renderDotnetTaskMethod({api,declaration: d,m,i,params,argTypes,signature,method,runtimeClass: "global::"+assembly+".Wire",assembly,wire,codecs,bound});
 		(bound?boundPub:staticPub).push(rendered.pub);impl.push(rendered.impl);
 	}
 	const workerImpl = `    private const string WaitOpen="${wire.wait.open}", WaitClose="${wire.wait.close}";

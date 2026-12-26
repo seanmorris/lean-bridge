@@ -50,7 +50,9 @@ export async function checkPages({ reuse = false, run = execute } = {})
 	await check("Vite integration", ["npm", "--prefix", "integrations/vite", "test"]);
 	for(const script of ["site:typecheck", "site:test:prepared", "test:docs:demo", "test:docs:proof"])
 		await check(script, ["npm", "run", script]);
-	for(const { slug } of demos)
+	// A library entry packages a third-party Lean library from its pinned commit. Its proofs are upstream's
+	// and its bundle is committed, so it has no build script here. Its runtime test still runs below.
+	for(const { slug } of demos.filter(demo => !demo.library))
 		await check("Proof: " + slug, ["bash", "demos/" + slug + "/build.sh", ...(reuse ? ["--proof-only"] : [])]);
 	const runtimes = demos.map(({ slug }) => "demos/" + slug + "/test.mjs");
 	await check("Demo runtimes", [

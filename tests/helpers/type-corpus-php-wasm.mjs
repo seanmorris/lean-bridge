@@ -35,7 +35,7 @@ const json = async path => JSON.parse(await readFile(path, "utf8"));
 export const runPhpWasmCorpusLibrary = async (t, library, { path = "ordinary-source" } = {}) => {
 	assert.ok(["ordinary-source", "reviewed-ir"].includes(path));
 	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
-	const environment = { ...process.env, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix };
+	const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix };
 	if(environment.LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME) environment.LEAN_BRIDGE_PHP_COPIED_RUNTIME = environment.LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME;
 	const targets = { "php-wasm": corpusPhpWasmSettings(library) };
 	const context = await prepareCorpusSources(t, library, library.operations.map(name => library.module + "." + name), targets);
@@ -123,7 +123,7 @@ export const runPhpWasmCorpusLibrary = async (t, library, { path = "ordinary-sou
 	assert.equal(JSON.parse(verification.stdout).result.verificationType, "local-package-set");
 	t.diagnostic(`${library.id}: installing and executing PHP-Wasm without author sources or compilers`);
 	const observed = await installedPhpWasmCorpus({ t, library, consumer, handoff, receipt, packageSet, environment, clean, sourcePath: path });
-	validateCorpusObservation(library, corpusCases(library), oracle.result, observed.observation);
+	validateCorpusObservation(library, corpusCases(library), oracle.result, observed.observation, path);
 	const archiveFor = role => {
 		const pkg = receipt.packages.find(item => item.role === role);
 		assert.equal(pkg.artifacts.length, 1);

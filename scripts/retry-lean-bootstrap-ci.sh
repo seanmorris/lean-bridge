@@ -10,24 +10,22 @@ if [[ "$#" -eq 0 ]]; then
 fi
 
 LEAN_BRIDGE_RETRY_LOG=$(mktemp "${TMPDIR:-/tmp}/lean-bridge-bootstrap-retry.XXXXXX")
+# Match a single Lean diagnostic, even with a Nix log prefix. A successful
+# MinMaxIdx build followed by a simp failure elsewhere must not trigger this.
 # shellcheck disable=SC2016 # Backticks are part of Lean's literal diagnostic.
-LEAN_BRIDGE_RETRY_SIMP_MARKER='`simp` made no progress'
+diagnostic='error: ([^ ]*/)?Init/Data/List/MinMaxIdx\.lean:(297:12|308:8): `simp` made no progress$'
 trap 'rm -f -- "$LEAN_BRIDGE_RETRY_LOG"' EXIT
 
 for attempt in 1 2; do
 	set +e
 	"$@" 2>&1 | tee "$LEAN_BRIDGE_RETRY_LOG"
-	status=${PIPESTATUS[0]}
+	statuses=("${PIPESTATUS[@]}")
 	set -e
-	if [[ "$status" -eq 0 ]]; then
-		exit 0
-	fi
-	if [[ "$attempt" -eq 1 ]] \
-		&& grep -Fq 'Init/Data/List/MinMaxIdx.lean' "$LEAN_BRIDGE_RETRY_LOG" \
-		&& grep -Fq "$LEAN_BRIDGE_RETRY_SIMP_MARKER" "$LEAN_BRIDGE_RETRY_LOG"; then
+	if (( statuses[1] != 0 )); then exit "${statuses[1]}"; fi
+	if (( statuses[0] != 0 && attempt == 1 )) \
+		&& grep -Eq "$diagnostic" "$LEAN_BRIDGE_RETRY_LOG"; then
 		echo "Detected the known transient Lean Init bootstrap failure. Retrying the exact command once." >&2
-		: > "$LEAN_BRIDGE_RETRY_LOG"
 		continue
 	fi
-	exit "$status"
+	exit "${statuses[0]}"
 done

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { retainedPhpWasmPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
@@ -22,7 +23,7 @@ const fixture = () => data ??= (async () => {
 
 test("original installed Subtype probes authenticate all ordinary and reviewed executions", async () => {
 	const { input, routes } = await fixture();
-	for(const [route, { report, builds }] of Object.entries(routes)) assert.equal(assertPhpWasmSubtypeEntryReport(report, route, input, builds), true);
+	for(const [route, { report, builds }] of Object.entries(routes)) assert.equal(assertPhpWasmSubtypeEntryReport(report, route, input, builds, retainedPhpWasmPins), true);
 });
 
 test("installed Subtype probe reports reject missing modes, forged entries and compiler-sidecar changes", async () => {
@@ -66,9 +67,9 @@ test("installed Subtype probe reports reject missing modes, forged entries and c
 	for(const [route, original] of Object.entries(routes)) for(const [label, mutate] of changes)
 	{
 		const { report, builds } = structuredClone(original); mutate(report, builds);
-		assert.throws(() => assertPhpWasmSubtypeEntryReport(report, route, input, builds), undefined, `${route}: ${label}`);
+		assert.throws(() => assertPhpWasmSubtypeEntryReport(report, route, input, builds, retainedPhpWasmPins), undefined, `${route}: ${label}`);
 	}
-	assert.throws(() => assertPhpWasmSubtypeEntryReport(routes.ordinary.report, "unknown", input, routes.ordinary.builds));
+	assert.throws(() => assertPhpWasmSubtypeEntryReport(routes.ordinary.report, "unknown", input, routes.ordinary.builds, retainedPhpWasmPins));
 });
 
 test("installed Subtype archive rejects changed indexes and both length and same-length record corruption", async () => {
@@ -85,9 +86,9 @@ test("installed Subtype archive rejects changed indexes and both length and same
 
 test("installed Subtype entry CLI requires both complete source routes and refuses ambiguous flags", async () => {
 	const command = "scripts/check-php-wasm-subtype-entry-reports.mjs", directory = join(phpWasmSubtypeEntryInstalledArchive, "r1");
-	const result = spawnSync(process.execPath, [command, "--directory", directory], { encoding: "utf8" });
+	const result = spawnSync(process.execPath, [command, "--replay-20261010", directory], { encoding: "utf8" });
 	assert.equal(result.status, 0, result.stderr); assert.match(result.stdout, /24 Node\/Chromium configurations/u); assert.equal(result.stderr, "");
-	for(const args of [[], ["--directory"], ["--unknown", directory], ["--directory", directory, "--extra"], ["--directory", join(directory, "ordinary")]])
+	for(const args of [[], ["--directory", directory], ["--directory"], ["--unknown", directory], ["--directory", directory, "--extra"], ["--directory", join(directory, "ordinary")]])
 	{
 		const refused = spawnSync(process.execPath, [command, ...args], { encoding: "utf8" });
 		assert.notEqual(refused.status, 0); assert.equal(refused.stdout, "");

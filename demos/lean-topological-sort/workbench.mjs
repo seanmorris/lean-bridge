@@ -5,6 +5,7 @@
  */
 
 import * as runtimeModule from "./runtime.mjs";
+import * as graphModule from "./graph.mjs";
 import { measureSyncBenchmark } from "../shared/browser-benchmark.mjs";
 import { createUndoLine } from "../shared/undo-line.mjs";
 
@@ -16,7 +17,8 @@ import { createUndoLine } from "../shared/undo-line.mjs";
  * @param saved Page-memory input snapshot, empty on a new document.
  */
 export const mountWorkbench = async (root, scope, saved = {}) => {
-	const { prepareSort, ready, sortGraph } = scope.runtime(runtimeModule);
+	const { prepareSort, ready } = scope.runtime(runtimeModule);
+	const { analyzeDependencies } = scope.runtime(graphModule);
 	const byId = id => root.querySelector("#" + id);
 	const elements = {
 		canvas: byId("graph-canvas")
@@ -117,10 +119,6 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		)));
 		return values;
 	};
-	const graphRequest = () => ({
-		edges: Uint32Array.from(edges.flat())
-		, vertexCount: tasks.length
-	});
 	const cardBounds = card => {
 		const canvas = elements.canvas.getBoundingClientRect();
 		const box = card.getBoundingClientRect();
@@ -253,9 +251,18 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 
 	const renderSchedule = () => {
 		elements.schedule.replaceChildren();
+		const groups = byId("cycle-groups");
+		groups.replaceChildren();
+		groups.hidden = result?.kind !== "cycle";
 		if(!result) return;
+		for(const group of result.cyclicComponents)
+		{
+			const row = document.createElement("p");
+			row.textContent = "Mutually dependent: " + group.map(vertex => tasks[vertex].name).join(", ");
+			groups.append(row);
+		}
 		const values = [...result.vertices];
-		elements.scheduleTitle.textContent = result.kind === "order" ? "Build schedule" : "Dependency cycle";
+		elements.scheduleTitle.textContent = result.kind === "order" ? "Install order" : "One dependency cycle";
 		values.forEach((vertex, index) => {
 			const step = document.createElement("div");
 			step.className = `schedule-step ${result.kind}`;
@@ -342,7 +349,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		const started = performance.now();
 		try
 		{
-			const next = await sortGraph(graphRequest());
+			const next = await analyzeDependencies({ nodes: tasks.map((_, index) => index), edges });
 			if(revision !== solveRevision) return;
 			result = next;
 			elements.solveTime.textContent = `${(performance.now() - started).toFixed(2)} ms`;
@@ -364,7 +371,10 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 		catch(error)
 		{
-			if(!scope.active) return;
+			if(!scope.active || revision !== solveRevision) return;
+			result = null;
+			render();
+			elements.solveTime.textContent = "—";
 			elements.verdictTitle.textContent = "The graph could not be checked.";
 			elements.verdictCopy.textContent = error.message;
 			console.error(error);

@@ -1,0 +1,196 @@
+[
+  {
+    "name": "callbacksubtypes",
+    "route": "ordinary",
+    "receiptSha256": "b4d6fc24c1f5c596be5fad9d237ea4b2064d16432c30ce48fe3e3f4ae4863640",
+    "archives": [
+      {
+        "bytes": 87281,
+        "path": "packages/php-wasm/archives/example-callbacksubtypes-1.0.0-php-wasm.zip",
+        "sha256": "84504466ea439ae6cda2a48567b87abfd1d372b25d975ab2f4314b54bb3c587a"
+      },
+      {
+        "bytes": 163779,
+        "path": "packages/php-wasm/archives/example-callbacksubtypes-1.0.0.tgz",
+        "sha256": "340867c6fb92649d0688f6aa94f0c94ecceeb0765398236bde8f93310ede9388"
+      },
+      {
+        "bytes": 1661058,
+        "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.c93cdbe80111c6037b8bec315879bc3563a3bff22dd6eeb249763d46e95ff420.tgz",
+        "sha256": "a66d944cb2e2070eae0903db4fea7f50202d2b465e009407113b76f876b46761"
+      }
+    ],
+    "bindingIrSha256": "6936889c4d465281704dad5a760fd4e8de76c8c90e20a201a5ff92562ad176e8",
+    "apiSha256": "9a646edacecaec1976ed5415852cdd2418e85abc91ce040c48274a6e6e6058bd",
+    "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250",
+    "chromium": "156.0.8078.149",
+    "browserSha256": "0546d4595bc204943a98b259cde55f663bbb79e0c5337df93eceff62f7c167e0",
+    "sources": {
+      "weak": "8e5870f827ab5178116271fdefd2301d9e7c4a573b3fe5dd789e6ec383d71b98",
+      "strict": "9058b3ab460599924d8f1776a516e5e16306e96415069689ec24486ea20b4680"
+    },
+    "composerEntrySha256": "8b6c4debca839f168aa1ebdd9b72d2fe54e0ebddbabb4e2fd81f7eb9ef1be459",
+    "driverSha256": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+    "calls": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ],
+    "observation": {
+      "php": "8.4.1",
+      "parameter": "callback",
+      "issues": [
+        {
+          "status": 1,
+          "kind": "validation",
+          "code": "validation.callback.recovery",
+          "argument": 0,
+          "path": [
+            "recovery"
+          ],
+          "parameters": []
+        },
+        {
+          "status": 1,
+          "kind": "validation",
+          "code": "validation.callback.result",
+          "argument": 0,
+          "path": [
+            "result"
+          ],
+          "parameters": []
+        },
+        {
+          "status": 1,
+          "kind": "validation",
+          "code": "validation.closure.argument",
+          "argument": 1,
+          "path": [],
+          "parameters": []
+        },
+        {
+          "status": 1,
+          "kind": "validation",
+          "code": "validation.closure.argument",
+          "argument": 0,
+          "path": [
+            1,
+            "value"
+          ],
+          "parameters": []
+        }
+      ],
+      "calls": 1
+    }
+  },
+  {
+    "name": "callbacksubtypes",
+    "route": "reviewed",
+    "receiptSha256": "286d8f83324ebf79fe1239c6fd789ffbcdc05e167c56a6e44713787d40e74286",
+    "archives": [
+      {
+        "bytes": 88749,
+        "path": "packages/php-wasm/archives/example-callbacksubtypes-1.0.0-php-wasm.zip",
+        "sha256": "095c05d931195a58454ce99c26c4690b2039856a2397df81b4e42a2ecee6bab4"
+      },
+      {
+        "bytes": 168831,
+        "path": "packages/php-wasm/archives/example-callbacksubtypes-1.0.0.tgz",
+        "sha256": "ebe28d98489333220523d66ac918209c926d01a3082ca3bbe9ed0cc4212cc5a9"
+      },
+      {
+        "bytes": 1661058,
+        "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.c93cdbe80111c6037b8bec315879bc3563a3bff22dd6eeb249763d46e95ff420.tgz",
+        "sha256": "a66d944cb2e2070eae0903db4fea7f50202d2b465e009407113b76f876b46761"
+      }
+    ],
+    "bindingIrSha256": "ede0473694f6723d308bc57ecc24cc9183c5d493b8bb839b6f5af1ae8a0cd5d5",
+    "apiSha256": "2aba962b85633b0db52d6c46b35c014ad271add33ede3b1d7c5178b45d464287",
+    "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250",
+    "chromium": "156.0.8078.149",
+    "browserSha256": "0546d4595bc204943a98b259cde55f663bbb79e0c5337df93eceff62f7c167e0",
+    "sources": {
+      "weak": "08c13e1e04a3470d3d56162250b314334204f6e3c07db81143db1dee9b664409",
+      "strict": "2be46f9a3a335924c3f2a644836274d49e8f416be52f2d277d39c5f5323cda9a"
+    },
+    "composerEntrySha256": "8b6c4debca839f168aa1ebdd9b72d2fe54e0ebddbabb4e2fd81f7eb9ef1be459",
+    "driverSha256": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+    "calls": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ],
+    "observation": {
+      "php": "8.4.1",
+      "parameter": "handler",
+      "issues": [
+        {
+          "status": 1,
+          "kind": "validation",
+          "code": "validation.callback.recovery",
+          "argument": 0,
+          "path": [
+            "recovery"
+          ],
+          "parameters": []
+        },
+        {
+          "status": 1,
+          "kind": "validation",
+          "code": "validation.callback.result",
+          "argument": 0,
+          "path": [
+            "result"
+          ],
+          "parameters": []
+        },
+        {
+          "status": 1,
+          "kind": "validation",
+          "code": "validation.closure.argument",
+          "argument": 1,
+          "path": [],
+          "parameters": []
+        },
+        {
+          "status": 1,
+          "kind": "validation",
+          "code": "validation.closure.argument",
+          "argument": 0,
+          "path": [
+            1,
+            "value"
+          ],
+          "parameters": []
+        }
+      ],
+      "calls": 1
+    }
+  }
+]

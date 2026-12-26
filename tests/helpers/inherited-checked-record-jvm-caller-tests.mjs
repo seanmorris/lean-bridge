@@ -9,9 +9,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import {
-	generateCopiedJvmKotlinPackage
-} from "../../src/backends/jvm/copied-kotlin.mjs";
+import { checkedJvmFixtureFiles } from "./jvm-checked-caller-fixture.mjs";
 import { compileJvmSources } from "../../src/build/compile-jvm-sources.mjs";
 import {
 	inheritedCheckedRecordJvmCaller
@@ -59,7 +57,7 @@ test("inherited checked-record JVM callers compile against both API modes", {
 		let complete = false;
 		try
 		{
-			const files = generateCopiedJvmKotlinPackage(
+			const files = checkedJvmFixtureFiles(
 				inheritedCheckedRecordJvmReview(mode));
 			for(const [path, source] of Object.entries(files))
 				await saveLakeFile(root, path, source);

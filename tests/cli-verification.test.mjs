@@ -15,12 +15,17 @@ import { canonicalJson } from "../src/capsule/node.mjs";
 import { parseCliArguments, validateCliResult } from "../src/cli/contract.mjs";
 import { runCli } from "../src/cli/run.mjs";
 import { createVerificationHandler, verificationHandler } from "../src/cli/verify.mjs";
+import { inspectHandler } from "../src/cli/inspect.mjs";
+import { createDeterministicTarGzFromFiles } from "../src/release/deterministic-archive.mjs";
+import { alpha } from "../poc/lean-link-spike/descriptors.mjs";
+import { generateJavaScriptPackage } from "../src/backends/javascript/generate.mjs";
 import { buildCliNpmPackage } from "../src/release/cli-npm-package.mjs";
 import { createLocalHandoff } from "./helpers/component-receipt-fixture.mjs";
 import { createSignedHandoff, sha256 } from "./helpers/release-receipt-fixture.mjs";
 import { validateComponentPackageReceipt } from "../src/release/component-package-receipt.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
 import { createPackageSetHandoff } from "./helpers/package-set.mjs";
+import { writeNpmPackageSet } from "../src/release/package-set-assembly.mjs";
 
 const execute = promisify(execFile);
 const entrypoint = resolve("scripts/lean-bridge.mjs");
@@ -248,7 +253,121 @@ test("verification cancellation wins before and after a validator completes", as
 	}
 });
 
+// Generated declarations with an entry point that would fail on import.
+const inspectionFixture = async t => {
+	const local = await createLocalHandoff(t);
+	const ir = structuredClone(alpha.bindingIr);
+	ir.component = local.receipt.component;
+	const fn = ir.declarations.find(item => item.name === "roundTrip");
+	fn.source.extensions["lean-lang.org/theorem-references"] = ["Alpha.mentioned"];
+	const files = generateJavaScriptPackage(ir);
+	const identity = canonicalJson({ schemaVersion: 1, files: [] });
+	const runtimeIdentity = sha256(identity);
+	const runtime = { name: "@lean-bridge/runtime", version: "1.0.0", leanBridge: { runtimeIdentity } };
+	const info = { ...ir.component, dependencies: { [runtime.name]: runtime.version } };
+	const directory = join(local.directory, "consumer", "node_modules");
+	const write = async (key, name, entries) => {
+		const root = join(directory, name);
+		for(const [path, data] of Object.entries(entries))
+		{
+			await mkdir(join(root, path, ".."), { recursive: true });
+			await writeFile(join(root, path), data);
+		}
+		const archive = createDeterministicTarGzFromFiles({
+			sourceDateEpoch: 1
+			, files: Object.entries(entries).map(([path, data]) => ({ path: "package/" + path, bytes: Buffer.from(data), mode: 0o644 }))
+		});
+		local.receipt[key].sha256 = sha256(archive);
+		await writeFile(join(local.directory, local.receipt[key].archive), archive);
+	};
+	await write("runtime", runtime.name, { "package.json": canonicalJson(runtime), "runtime-identity.json": identity });
+	await write("package", info.name, { ...files
+		, "index.mjs": "throw new Error('do not run this package');"
+		, "metadata/binding-ir.json": canonicalJson(ir)
+		, "package.json": canonicalJson(info) });
+	local.receipt.bindingIrSha256 = JSON.parse(files["binding-manifest.json"]).bindingIrSha256;
+	await writeFile(local.receiptPath, canonicalJson(local.receipt));
+	return { ...local, installed: join(directory, info.name), ir, runtimeIdentity };
+};
+
+test("inspection checks the compiled profile even when archives and receipt sidecar match", async t => {
+	for(const field of ["matching", "bindingIrSha256", "runtimeIdentity"])
+	{
+		await t.test(field, async child => {
+			const { directory, receipt, runtimeIdentity, installed } = await inspectionFixture(child);
+			if(field === "bindingIrSha256") receipt.bindingIrSha256 = sha256("different bindings");
+			await writeNpmPackageSet({
+				root: directory, report: receipt
+				, runtimeIdentity: field === "runtimeIdentity" ? sha256("another runtime") : runtimeIdentity
+			});
+			const receiptPath = join(directory, "package-set-receipt.json");
+			const inspection = { packagePath: installed, receiptPath, symbol: "roundTrip" };
+			const response = await inspectHandler({ inspection });
+			if(field === "matching")
+			{
+				assert.equal(response.status, "ok");
+				assert.equal(response.result.integrity.bindingIrSha256, receipt.bindingIrSha256);
+				assert.equal(response.result.integrity.authenticated, false);
+				return;
+			}
+			assert.equal(response.status, "failed");
+			assert.equal(response.result, null);
+			assert.match(response.diagnostics[0].message, field === "bindingIrSha256"
+				? /Binding metadata differs/u : /Runtime identity differs/u);
+		});
+	}
+});
+
+test("inspect works offline after relocation and rejects missing or inconsistent evidence", async t => {
+	const fixture = await inspectionFixture(t);
+	const { installed, receiptPath, receipt, archivePath, ir } = fixture;
+	const invokeInspect = async (path, args = [], symbol = "roundTrip") => {
+		const result = await runCli({
+			argv: ["inspect", "--package", path, "--symbol", symbol, "--json", ...args]
+			, environment: hostileEnvironment, handlers: { inspect: inspectHandler }
+		});
+		await assertJsonSchema("cli-result", result.response);
+		return result.response;
+	};
+	const recorded = await invokeInspect(installed);
+	assert.equal(recorded.result.integrity.receiptSha256, null);
+	assert.deepEqual(recorded.result.related, ["Alpha.mentioned"]);
+	assert.deepEqual(recorded.result.claims, []);
+	const relocated = join(fixture.directory, "moved release");
+	await mkdir(relocated);
+	for(const path of [receiptPath, archivePath, fixture.runtimePath]) await copyFile(path, join(relocated, basename(path)));
+	const args = ["--receipt", receiptPath];
+	const checked = await invokeInspect(installed, args);
+	assert.equal(checked.status, "ok");
+	assert.equal(checked.result.integrity.authenticated, false);
+	assert.equal(checked.result.integrity.receiptSha256, sha256(await readFile(receiptPath)));
+	assert.deepEqual((await invokeInspect(relocated)).result, checked.result);
+	for(const symbol of ["unknown", "../index.mjs"]) assert.equal((await invokeInspect(installed, [], symbol)).status, "failed");
+	const fails = async (path, data, options = args) => {
+		const original = await readFile(path);
+		await writeFile(path, data);
+		try
+		{ assert.equal((await invokeInspect(installed, options)).status, "failed", path); }
+		finally
+		{ await writeFile(path, original); }
+	};
+	await fails(receiptPath, "{");
+	await fails(receiptPath, canonicalJson({ ...receipt, package: { ...receipt.package, archive: "../sample.tgz" } }));
+	await fails(archivePath, "substituted archive");
+	await fails(join(installed, "index.mjs"), "substituted module");
+	await fails(fixture.runtimePath, "substituted runtime");
+	const metadata = join(installed, "metadata/binding-ir.json");
+	await fails(metadata, canonicalJson({ ...ir, schemaVersion: 999 }), []);
+	ir.declarations[0].documentation.summary = "Stale metadata.";
+	await fails(metadata, canonicalJson(ir), []);
+	await rm(metadata);
+	assert.equal((await invokeInspect(installed)).status, "failed");
+	await symlink(receiptPath, metadata);
+	assert.equal((await invokeInspect(installed)).status, "failed");
+});
+
 test("an offline-installed runtime-free CLI verifies npm, package-set and signed handoffs with only Node on PATH", async t => {
+	const inspection = await inspectionFixture(t);
 	const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-verify-installed-"));
 	t.after(() => rm(scratch, { recursive: true, force: true }));
 	const built = await buildCliNpmPackage({ outputRoot: join(scratch, "candidate") });
@@ -293,6 +412,10 @@ test("an offline-installed runtime-free CLI verifies npm, package-set and signed
 		for(const extra of [{}, { LEAN_BRIDGE_CONFIG: undefined }])
 		{
 			const options = { cwd: working, env: { ...hostileEnvironment, ...extra, PATH: bin, LANG: "C.UTF-8" } };
+			const inspectionArgs = ["inspect", "--package", inspection.installed, "--symbol", "roundTrip", "--receipt", inspection.receiptPath];
+			const output = await execute(executable, inspectionArgs, options);
+			assert.match(output.stdout, /Alpha\.roundTrip/u);
+			assert.match(output.stdout, /not been authenticated/u);
 			for(const [args, authenticated] of verificationCases)
 			{
 				const result = JSON.parse((await execute(executable, ["verify", ...args, "--json"], options)).stdout);

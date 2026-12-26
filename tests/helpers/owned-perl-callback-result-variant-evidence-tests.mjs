@@ -178,6 +178,17 @@ test("Perl optional CPAN evidence rejects partial matrices, false capabilities a
 			assert.notEqual(JSON.stringify(altered), JSON.stringify(report));
 			await assert.rejects(() => assertOwnedPerlCallbackVariant(name, altered, source)); rejected++;
 		}
+		else if(report.built.builder)
+		{
+			const altered = structuredClone(report);
+			delete altered.built.builder;
+			for(const run of altered.producerExecutions)
+			{
+				delete run.response.result.builder;
+				run.stdout = canonicalJson(run.response);
+			}
+			await assert.rejects(() => assertOwnedPerlCallbackVariant(name, altered, source)); rejected++;
+		}
 	}
 	const item = original[ownedPerlCallbackVariantReports[0]];
 	const root = localHandoff(item);

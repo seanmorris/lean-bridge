@@ -8,7 +8,7 @@ import { componentStructuredCallbackDirection } from '../../abi/component-struct
 import { createNativeCallableGraphDescriptor } from '../../build/native-callable-graph.mjs';
 import { compileNativeCallableGraphPayloads } from '../c/native-callable-graph-payloads.mjs';
 import { compileCopiedPhpGraphPackageModel } from './copied-graph-package.mjs';
-import { phpClassName, phpFieldName } from './copied-names.mjs';
+import { phpClassName, phpFieldName, phpParameterNames } from './copied-names.mjs';
 import { cIdentifier } from '../c/generate.mjs';
 
 /**
@@ -50,7 +50,7 @@ export const compileCallablePhpGraphPackageModel = ir => {
 		if(!/^[A-Za-z][A-Za-z0-9_]*$/.test(publicName) || names.has(publicName.toLowerCase()))
 			throw new TypeError('Reserved or duplicate PHP callable function: ' + publicName);
 		names.add(publicName.toLowerCase());
-		const parameterNames = declaration.parameters.map(site => phpFieldName(site.name, message => { throw new TypeError(message); }));
+		const parameterNames = phpParameterNames(declaration) ?? declaration.parameters.map(site => phpFieldName(site.name, message => { throw new TypeError(message); }));
 		if(new Set(parameterNames).size !== parameterNames.length) throw new TypeError('PHP callable parameters require distinct names');
 		return {
 			index

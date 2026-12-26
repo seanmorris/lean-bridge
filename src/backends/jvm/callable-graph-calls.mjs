@@ -3,9 +3,12 @@
  *
  * @file
  */
+import { jvmDocs } from "./editor.mjs";
 import { hashBindingIr } from '../../binding-ir/canonical.mjs';
 import { compileCallableJvmGraphPackageModel as compileModel } from './callable-graph-model.mjs';
 import { state } from './callable-graph-runtime.mjs';
+import { diagnose, factories, issues, probe, refusal } from "./callable-checked.mjs";
+import { jvmGraphAssets } from "./copied-graph-assets.mjs";
 
 const boxes = { boolean: 'Boolean', byte: 'Byte', short: 'Short', int: 'Integer', long: 'Long', float: 'Float', double: 'Double' };
 const quoted = name => name.split('.').map(part => '`' + part + '`').join('.');
@@ -54,6 +57,24 @@ export const generateCallableJvmGraphSources = ir => {
 	const result = (value, k) => value.callback ? name(value.callback, k) + '.LeanClosure' : unit(value.node) ? 'void' : type(value.node, k);
 	const add = (path, source, isPublic = false) => { if(Object.hasOwn(files, path)) throw new Error('Generated source collision ' + path); files[path] = source; (isPublic ? publicFiles : internalFiles).push(path); };
 	const methods = [];
+	const cold = parameters => `            try (var check = new _GraphRuntime.Scope(true)) {
+${parameters.map((value, i) => '                ' + (value.callback
+	? value.callback.direction === 'host'
+		? `java.util.Objects.requireNonNull(arg${i}); java.util.Objects.requireNonNull(arg${i}.function()); _GraphRuntime.write(catalog, ${value.callback.result.index}, arg${i}.recovery(), check);`
+		: `java.util.Objects.requireNonNull(arg${i});`
+	: `_GraphRuntime.write(catalog, ${value.node.index}, arg${i}, check);`)).join('\n')}
+            }`;
+	const checked = model.recovery || model.locations;
+	const inputs = checked ? factories({ model, parameter, result, kotlinApiParameter, quoted, boxes, cold }) : null;
+	if(model.recovery)
+	{
+		const path = java + "/LeanBridgeException.java";
+		files[path] = files[path].replace("final class LeanBridgeException extends RuntimeException",
+			"sealed class LeanBridgeException extends RuntimeException permits Api.CallbackResultException");
+		methods.push(probe);
+	}
+	if(model.locations) methods.push(refusal);
+	if(inputs) methods.push(...inputs.methods);
 	if([...model.callbacks.values()].some(callback => callback.direction === 'host'))
 		add(java + '/WithRecovery.java', `package ${ns};
 public record WithRecovery<F, R>(F function, R recovery) {
@@ -70,13 +91,7 @@ public record WithRecovery<F, R>(F function, R recovery) {
         try {
             ${lease ? 'long token = lease.enter(); try {' : ''}
             var catalog = ${catalog};
-            try (var check = new _GraphRuntime.Scope(true)) {
-${parameters.map((value, i) => '                ' + (value.callback
-	? value.callback.direction === 'host'
-		? `java.util.Objects.requireNonNull(arg${i}); java.util.Objects.requireNonNull(arg${i}.function()); _GraphRuntime.write(catalog, ${value.callback.result.index}, arg${i}.recovery(), check);`
-		: `java.util.Objects.requireNonNull(arg${i});`
-	: `_GraphRuntime.write(catalog, ${value.node.index}, arg${i}, check);`)).join('\n')}
-            }
+${cold(parameters)}
             var links = _CallableGraphNative.resolve();
             try (var scope = new _GraphRuntime.Scope(false); var frame = new CallbackFrame(catalog, scope, links.lifecycle())) {
                 var output = scope.allocate(${resultSize}, ${resultAlignment});
@@ -84,10 +99,10 @@ ${parameters.map((value, i) => '                ' + (value.callback
                 ${output.callback ? `var created = new ClosureLease(links.drops()[${output.callback.index}]);
                 var published = new ${name(output.callback, k)}.LeanClosure(created);` : ''}
                 try {
-${parameters.map((value, i) => `                    var input${i} = ${value.callback ? `borrow${k && value.callback.structured ? 'Kotlin' : 'Java'}${value.callback.index}(arg${i}, frame)` : `_GraphRuntime.write(catalog, ${value.node.index}, arg${i}, scope)`};`).join('\n')}
+${parameters.map((value, i) => `                    var input${i} = ${value.callback ? `borrow${k && value.callback.structured ? 'Kotlin' : 'Java'}${value.callback.index}(arg${i}, frame${model.recovery && value.callback.direction === 'host' ? ', ' + i : ''})` : `_GraphRuntime.write(catalog, ${value.node.index}, arg${i}, scope)`};`).join('\n')}
                     links.lifecycle().before();
                     int status = (int)${native}.invokeExact(${nativeArguments});
-                    frame.finish(status); links.lifecycle().after();
+${lease && model.locations ? `                    if (status == 1) refused(links.location(), scope, ${parameters.length});\n` : model.recovery ? diagnose(parameters) : ""}                    frame.finish(status); links.lifecycle().after();
                     ${output.callback ? 'created.adopt(output); return published;' : `var copied = _GraphRuntime.read(catalog, ${output.node.index}, output, scope);
                     _GraphRuntime.checkpoint(); links.lifecycle().after();
                     ${unit(output.node) ? 'return;' : 'return (' + type(output.node, k) + ')copied;'}`}
@@ -107,6 +122,7 @@ ${parameters.map((value, i) => `                    var input${i} = ${value.call
 		const hostDirection = cb.direction === 'host';
 		for(const k of cb.structured ? [false, true] : [false])
 		{
+			const tracked = hostDirection && model.recovery;
 			const family = k ? 'Kotlin' : 'Java', publicName = name(cb, k), output = { node: cb.result };
 			const args = cb.parameters.map((node, i) => type(node, k) + ' arg' + i).join(', '), params = cb.parameters.map((_, i) => 'arg' + i).join(', ');
 			add(java + '/' + publicName + '.java', `package ${ns};
@@ -134,12 +150,12 @@ ${hostDirection ? '' : `    final class LeanClosure implements ${publicName}, ja
         try { return java.lang.invoke.MethodHandles.lookup().findStatic(_CallableGraphRuntime.class, "${thunk}", ${descriptor}.toMethodType().insertParameterTypes(0, ${host}.class)); }
         catch (java.lang.ReflectiveOperationException error) { throw new java.lang.ExceptionInInitializerError(error); }
     }
-    private record ${host}(${publicName} callback, CallbackFrame frame) { }
+    private record ${host}(${publicName} callback, CallbackFrame frame${tracked ? ", int argument" : ""}) { }
     private static int ${thunk}(${host} state, java.lang.foreign.MemorySegment context, ${cb.parameters.map((_, i) => 'java.lang.foreign.MemorySegment p' + i + ', ').join('')}java.lang.foreign.MemorySegment output) {
         var frame = state.frame();
         if (frame.failure != null) return 6;
         try {
-            frame.before();
+            frame.before();${tracked ? "\n            frame.argument = state.argument();" : ""}
 ${cb.parameters.map((node, i) => `            var arg${i} = (${type(node, k)})_GraphRuntime.read(frame.catalog, ${node.index}, p${i}, frame.replies);`).join('\n')}
             ${unit(cb.result) ? '' : 'var result = '}state.callback().invoke(${params});
             frame.lifecycle.after();
@@ -148,9 +164,9 @@ ${cb.parameters.map((node, i) => `            var arg${i} = (${type(node, k)})_G
             return 0;
         } catch (Throwable error) { frame.fail(error); return 6; }
     }
-	private static java.lang.foreign.MemorySegment borrow${family}${cb.index}(${parameter({ callback: cb }, k)} value, CallbackFrame frame) {
+	private static java.lang.foreign.MemorySegment borrow${family}${cb.index}(${parameter({ callback: cb }, k)} value, CallbackFrame frame${tracked ? ", int argument" : ""}) {
 		var callback = ${hostDirection ? 'value.function()' : 'value'};
-		var host = new ${host}(java.util.Objects.requireNonNull(callback), frame); frame.keep(host);
+		var host = new ${host}(java.util.Objects.requireNonNull(callback), frame${tracked ? ", argument" : ""}); frame.keep(host);
 		var stub = java.lang.foreign.Linker.nativeLinker().upcallStub(UPCALL${family}${cb.index}.bindTo(host), ${descriptor}, frame.replies.arena);
 		var output = frame.replies.allocate(${hostDirection ? '24' : '16'}, 8); output.set(java.lang.foreign.ValueLayout.ADDRESS, 0, stub);
 		${hostDirection ? `var recovery = _GraphRuntime.write(frame.catalog, ${cb.result.index}, value.recovery(), frame.replies);
@@ -167,11 +183,11 @@ typealias ${quoted(cb.publicName)} = ${quoted(ns + '.' + cb.kotlinJavaName)}
 	add(java + '/_CallableGraphRuntime.java', `package ${ns};
 final class _CallableGraphRuntime {
     private _CallableGraphRuntime() { }
-${state}
+${state(model.recovery)}
 ${methods.join('\n')}
 }
 `);
-	add(java + '/_CallableGraphNative.java', `package ${ns};
+	add(java + '/_CallableGraphNative.java', checked ? jvmGraphAssets(model, null, true) : `package ${ns};
 final class _CallableGraphNative {
     private _CallableGraphNative() { }
     record Links(java.lang.invoke.MethodHandle[] exports, java.lang.invoke.MethodHandle[] invokes,
@@ -181,22 +197,22 @@ final class _CallableGraphNative {
 `);
 	add(java + '/Api.java', `package ${ns};
 public final class Api {
-    private Api() { }
-${model.functions.map(fn => `    public static ${result(fn.result, false)} ${fn.publicName}(${fn.parameters.map((value, i) => parameter(value, false) + ' ' + fn.parameterNames[i]).join(', ')}) {
+    private Api() { }${checked ? issues(model.recovery) + inputs.java : ""}
+${model.functions.map(fn => `${jvmDocs(ir, fn.definition, fn.parameterNames)}    public static ${result(fn.result, false)} ${fn.publicName}(${fn.parameters.map((value, i) => parameter(value, false) + ' ' + fn.parameterNames[i]).join(', ')}) {
         ${!fn.result.callback && unit(fn.result.node) ? '' : 'return '}_CallableGraphRuntime.callJava${fn.index}(${fn.parameterNames.join(', ')});
     }`).join('\n')}
 }
 `, true);
 	add(kotlin + '/_KotlinCallableGraphApiCalls.kt', `package ${quoted(ns)}
-internal object _KotlinCallableGraphApiCalls {
+internal object _KotlinCallableGraphApiCalls {${inputs?.internal ?? ""}
 ${model.functions.map(fn => `    @kotlin.jvm.JvmSynthetic fun call${fn.index}(${fn.parameters.map((value, i) => 'arg' + i + ': ' + kotlinApiParameter(value)).join(', ')}) =
         _CallableGraphRuntime.callKotlin${fn.index}(${fn.parameters.map((_, i) => 'arg' + i).join(', ')})`).join('\n')}
 }
 `);
 	add(kotlin + '/kotlin/Api.kt', `package ${quoted(ns + '.kotlin')}
-class Api private constructor() {
+class Api private constructor() {${inputs?.kotlin ?? ""}
     companion object {
-${model.functions.map(fn => `        @kotlin.jvm.JvmStatic
+${model.functions.map(fn => `${jvmDocs(ir, fn.definition, fn.parameterNames, true)}        @kotlin.jvm.JvmStatic
 		fun ${quoted(fn.publicName)}(${fn.parameters.map((value, i) => quoted(fn.parameterNames[i]) + ': ' + kotlinApiParameter(value)).join(', ')})${fn.result.callback ? '' : ': ' + (unit(fn.result.node) ? 'kotlin.Unit' : model.kotlin.publicTypes[fn.result.node.id])} =
             ${quoted(ns)}._KotlinCallableGraphApiCalls.call${fn.index}(${fn.parameterNames.map(quoted).join(', ')})`).join('\n')}
     }

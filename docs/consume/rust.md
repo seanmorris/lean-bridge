@@ -53,7 +53,81 @@ Ordinary packages support pure functions over 19 primitive types, arrays, Lists,
 
 Rust conversion and native copying each use a 16 MiB accounting budget. Non-recursive adapters count at least eight bytes per Array or List element. Recursive adapters also limit depth and visited nodes, as described below. These budgets do not bound every Rust allocation or Lean working memory. Native results and temporary buffers are released on errors and Rust unwinding. Process abort cannot run destructors.
 
-Compiled libraries are embedded in your executable. The first call verifies their hashes and loads them through a private temporary directory; compatible crates share one runtime. You can move the executable without retaining the Cargo source tree. Each crate embeds its assets, so multi-crate executable size can grow even when loading is shared. Loading needs Linux `/proc` and writable `/tmp` that permits shared-library loading, not a `noexec` mount. Temporary library files are removed after loading, and a small process registry is removed at normal exit. The libraries stay loaded until process exit. Calls from multiple threads are supported; reuse after `fork` and composition with foreign runtime loaders are rejected. See the [installed-crate evidence](../evidence/native-rust-20260915.md).
+Compiled libraries are embedded in your executable. The first call verifies their hashes and loads them through a private temporary directory; compatible crates share one runtime. You can move the executable without retaining the Cargo source tree. Each crate embeds its assets, so multi-crate executable size can grow even when loading is shared. Loading needs Linux `/proc` and writable `/tmp` that permits shared-library loading, not a `noexec` mount. Temporary library files are removed after loading, and a small process registry is removed at normal exit. The libraries stay loaded until process exit. This copied-value package supports calls from multiple threads. The object and task examples below require the main thread. Reuse after `fork` and composition with foreign runtime loaders are rejected. See the [installed-crate evidence](../evidence/native-rust-20260915.md).
+
+### Read the installed API offline
+
+Once Cargo has the dependencies, run this from your application directory.
+Replace `intervals` with the package name in the publisher’s `Cargo.toml`.
+
+```sh
+cargo doc --offline --no-deps --package intervals
+```
+
+With Cargo's default output directory, open
+`target/doc/intervals/index.html` and select `width`. The function page
+shows its signature, the Lean declaration, and the claims the author
+selected. A related theorem is a reading suggestion, not a guarantee
+about this call.
+
+For a Cargo package, use Rustdoc. The `lean-bridge inspect` command
+currently reads npm installations. To check the files you received,
+[verify the release receipt](receive-package.md) before building the crate.
+
+### When to check inputs separately
+
+Call the ordinary function if you're ready to run it. If you need to
+explain a problem before doing any work, look for a `checked` module
+in your crate's Rustdoc. The available checks depend on the operation.
+
+| What you want to check | Example | What still happens during the call |
+| --- | --- | --- |
+| [Two endpoints](#check-an-interval-before-calculating-its-width) | `WidthInput::try_new(&range)` checks their order and borrows the range. | `input.call()` checks again and calculates the width. |
+| [An ownership transfer](#check-a-transfer-before-committing-to-it) | `checked::retain_ticket(&ticket)` checks the ticket without moving it. | The transfer checks ownership again. The earlier check doesn't reserve the ticket. |
+| [A callback's fallback](#find-a-rejected-callback-value) | `checked::validate_call_host(&callback)` checks the fallback without running the callback. | Lean checks the reply when the callback returns it. |
+
+The [recursive tree example](#recursive-values) has no separate input
+constructor. Call `grow(&leaf)` and handle the returned `Result`.
+The bridge checks the size and depth of the input before calling Lean.
+
+### Check an interval before calculating its width
+
+Suppose someone enters 10 as the lower endpoint and 3 as the upper one.
+Both numbers fit in a `BigUint`. The problem is their order. The
+`intervals` example crate lets you check the pair before you calculate
+anything:
+
+```rust
+use intervals::{Interval, checked::{CheckError, WidthInput}};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let range = Interval { lo: 3u32.into(), hi: 10u32.into() };
+    match WidthInput::try_new(&range) {
+        Ok(input) => println!("Width: {}", input.call()?),
+        Err(CheckError::Rejected { code, path, .. }) => println!("{code}: {path:?}"),
+        Err(CheckError::Bridge(error)) => return Err(error.into()),
+    }
+    Ok(())
+}
+```
+
+This prints `Width: 7`. Swap the endpoints and you get the code
+`interval.reversed` and the field `hi`. For a table of intervals,
+`WidthsInput::try_new(&rows)` can report `[Index(1), Index(2), Field("hi")]`:
+the upper endpoint in the second row, third column. Indexes start at zero.
+If the library fails to load, handle the bridge error separately. Changing
+the endpoints won’t fix it.
+
+`WidthInput` borrows the interval. Rust prevents edits or moves while you
+still need that borrow. Calling `input.call()` runs the ordinary function
+with the original endpoints and checks them again. If you don’t need a
+separate check, call `intervals::width(&range)` directly.
+
+Open `width` in Rustdoc. The list under **Building** describes what Lean
+proved about accepting and preserving the endpoints. The **Calling** entry
+describes the width calculation. See the [installed Rust example](../../integrations/guarantees/consumers/intervals.rs)
+for both failure and recovery. These input types are generated for copied
+arguments with a validation entry point, not for callbacks or live handles.
 
 ### Call synchronous IO
 
@@ -72,6 +146,10 @@ An `EIO` error whose payload is a resource owns that lease; it can be passed
 to the other package just like a successful return value.
 
 ### Iterate without an executor
+
+In Rustdoc, `next()` means the next item is available through a
+synchronous call. If the help says `next().await`, you have a stream
+instead. Either way, drop the iterator or stream to stop early.
 
 The Dials package returns a standard Rust `Iterator`. Opening can fail;
 once it succeeds, each `next()` runs one Lean step. For example:
@@ -103,12 +181,30 @@ fn check_identity() -> Result<(), Box<dyn std::error::Error>> {
     let meter = api.make(15)?;
     let same = api.identity(&meter)?;
     assert!(same.ptr_eq(&meter));
+
+    let parent = api.make(30)?;
+    let dial = api.child_from(&meter, &parent)?;
+    drop(parent);
+    assert_eq!(api.read_dial(&dial)?, 31); // The example initializes each dial one tick higher.
     api.close()?;
     Ok(())
 }
 ```
 
-Call the binding on the process main thread. Pass an `Rc<T>` you already own or a returned `HostRef<T>`. Both refer to the original object. If a member returns a child borrowed from its receiver or another argument, return `Borrowed::new(&parent, child_rc)` for the parent named in the contract. The returned `HostRef` keeps that parent alive. Keep the handle, not just a clone of the inner `Rc`, when the parent must stay alive.
+Call the binding on the process main thread. Pass an `Rc<T>` you already
+own or a returned `HostRef<T>`. Both refer to the original object.
+
+Hover over `api.child_from` or open its Rustdoc. The two arguments have
+the same Rust type, so look at their names: `box_` is the meter whose
+method runs, and `parent` is the meter that must stay alive. The trailing
+underscore avoids the reserved Rust word `box`.
+
+When you implement the method, return `Borrowed::new(&parent, child_rc)`
+for the parent named in the contract. The returned `HostRef` keeps that
+parent alive. Keep the handle if you need that guarantee. Cloning just
+the inner `Rc` keeps the child alive but loses the link to its parent.
+The [installed examples](../../integrations/guarantees/consumers/README.md#check-rust-object-bindings)
+check the argument names and run the code above.
 
 A fallible member can return `MemberResult<T>`. A host error propagated through Lean comes back as `HostCallError::Host` with the original error object. A Lean `IO.Error`, a declared `EIO` error, and a bridge failure have separate variants; a returned `Except` is a value. The [complete Rust application](../../tests/fixtures/rust-host-members/archives.rs) implements both classes and uses them from two packages.
 
@@ -127,17 +223,22 @@ assert!(result.ptr_eq(&first));
 remember.close()?;
 ```
 
-The function can be called repeatedly on the binding thread. Dropping it
-releases its capture; call `close()` to release it earlier. Closing or dropping
-the binding revokes its functions. A call already inside a member can finish,
-but a later call returns `HostCallError::Boundary(Fault::Closed)`.
-The function is not `Send` and does not keep a discarded binding alive.
+Here, `remember` keeps a handle to `first`. The `value` argument in the
+tooltip for `call` is the meter you pass each time. This example reads
+both meters and returns the first one.
+
+You can call the function repeatedly on the binding thread. Drop it or
+call `close()` to release its handle. Closing or dropping the binding
+also disables its functions. A call already inside a member can finish,
+but the next call returns `HostCallError::Boundary(Fault::Closed)`.
+The function is not `Send`, so Rust won't let you move it to another thread.
 
 ### Pass a record containing your Rust objects
 
-The generated record constructor takes your original objects by reference.
-For example, the Gauge package accepts two application-owned meters, a byte
-vector, and a natural number:
+Hover over `Pair::new` in the Gauge package. The signature names four
+fields in order: `lead`, `sample`, `sequence`, and `spare`. The record
+keeps handles to the two meters and owns the byte vector and the number.
+Here, `flip` exchanges the meters and advances the sequence:
 
 ```rust
 let pair = workshop::Pair::<App>::new(&left, vec![9, 8], 42u8.into(), &right);
@@ -153,6 +254,8 @@ record. A function returned by `api.choose(&pair)` can outlive the input
 record, but closing its binding revokes the function. See the
 [complete application](../../tests/fixtures/rust-host-record/consumer.rs)
 for both lifetimes and a call through a second installed crate.
+The [installed guide checks](../../integrations/guarantees/consumers/README.md#check-rust-records-and-returned-functions)
+run both examples and inspect the help for each field and returned function.
 
 ### Await a task or pull a stream
 
@@ -196,7 +299,24 @@ If a timeout drops only the future returned by `next()`, polling the stream agai
 
 When the API includes a named resource, pass it by reference. A returned resource owns its own lease. Use `try_clone()` to keep a second lease and `same_object()` to compare Lean identity, even between compatible crates. Dropping an owner releases its lease; an already-started Lean task keeps its own reference.
 
-The [installed Rust task evidence](../evidence/rust-tasks-20261122.json) records both source routes, the exact archives, and the checks made by a consumer using both crates.
+#### Where to handle an error
+
+Read the return type from the outside in. In `task_lab::checked`, each
+question mark handles a different failure. The last `Result` is the
+value the task computed.
+
+| Expression | What can go wrong |
+| --- | --- |
+| `checked(true, false, "item")?` | Lean declines to start the task. You get `Error::Start` and no task to await. |
+| `task.await?` | The task can fail to finish. For example, canceling it before you await it gives `Error::Boundary(Fault::Cancelled)`. |
+| `value` | Starting with `checked(false, true, "item")` gives an inner `Err("item")` after both steps succeed. This is Lean’s `Except` value. |
+
+The generated help for each function explains when to handle its errors.
+For example, a task that accepts a retained callback can report a startup
+failure **on await**, because Lean can call your code while starting up.
+The [installed examples](../../integrations/guarantees/consumers/README.md#check-rust-tasks-and-iterators)
+run both package versions and inspect their Rustdoc pages.
+The [earlier task results](../evidence/rust-tasks-20261122.json) record the original release checks.
 
 ### Pass a callback to a Lean task
 
@@ -393,7 +513,9 @@ callback identities or resources.
 Finite recursive Lean values become owned Rust structs and enums. Recursive
 fields use `Box<T>` where needed; arrays and Lists use `Vec<T>`. A recursive
 optional child can use `Option<Box<T>>`. Concrete aliases keep their public
-names. Inputs are borrowed, and returned values own independent copies.
+names. The signature tells you which inputs Rust borrows. For example,
+`grow` takes `&Spine`, so you can still use the original value after calling
+it. The result owns its own copy.
 
 For the `recursive-api` acceptance package, add its prepared crate as your
 Cargo dependency and save this as `src/main.rs`:
@@ -412,6 +534,13 @@ fn main() -> Result<(), Error> {
 
 Run `cargo run --release`. No constructor numbers, native declarations, or manual
 runtime initialization are needed. Rust drops returned values normally.
+
+In the [installed examples](../../integrations/guarantees/consumers/README.md#check-recursive-rust-values),
+`join_trees` takes two trees of the same type. The Lean source names them
+`left` and `right`. The reviewed package uses `first_tree` and `second_tree`
+and explains that the branch keeps the children in that order. Hover over
+the function to see the names for your package. Either way, Rust passes
+the arguments in the order you supply them.
 
 Each call permits depth 128 and 262,144 visited nodes. Inputs and the result
 share a 16 MiB native-copy budget and a separate 16 MiB accounted Rust storage
@@ -664,6 +793,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Run `cargo run --release`. `retain_ticket` is the example's consuming Lean export;
 the wrapper's `retain()` method creates independent ownership without consuming it.
 
+#### Check a transfer before committing to it
+
+In a new build of the transfer example, import `owned_transfers::checked`.
+The difference between the two calls is visible in their signatures:
+
+```rust
+checked::retain_ticket(&ticket)?;           // Check without moving the ticket.
+let received = retain_ticket(&mut ticket)?; // Give Lean the original ticket.
+```
+
+The check returns `Result<(), Error>`. Use it when you want to report a
+problem before submitting a group of tickets. The real call checks again,
+so skip the first line if you’re ready to transfer them immediately.
+
+For example, `bundle` takes ownership of both a primary ticket and a list
+of peers. If the same ticket appears in both arguments, `checked::bundle`
+returns `Error::InvalidArgument`. You can still use the ticket. If two
+entries in the peer list refer to one ticket, they move together.
+See the [transfer client](../../integrations/guarantees/consumers/transfer.rs)
+for both cases.
+
 Consumption closes every alias sharing a submitted resource lease, including
 sibling resources from the same result owner. Copied fields remain normal Rust
 values. Host-assembled containers can combine resources from several owners;
@@ -701,6 +851,13 @@ fn main() -> Result<(), Error> {
 the others keep that owner alive. `retain()` and `copy_value(&host_value)` create
 independent owners. A reference previously returned by `get()` does not recheck
 ordinary copied field reads. Resource operations still check their own lifetime.
+
+The [borrow client](../../integrations/guarantees/consumers/borrow.rs)
+checks a view, closes its last owner, and then tries to read the view.
+The read returns `Error::Closed`. The earlier check didn’t extend the
+view’s lifetime. Rustdoc names the argument that keeps each result alive.
+You can’t transfer that owner in the same call that borrows from it,
+even through another view.
 
 `try_equal()` and resource `same_identity()` report invalid lifetimes as errors.
 `PartialEq` returns false for invalid lifetimes and compares canonical resource
@@ -996,6 +1153,40 @@ copied-value callbacks. Retained or asynchronous host callbacks are outside the
 hosted callback Subtype acceptance. Owned `Subtype` fields have the hosted
 acceptance stated under [type conversions](#type-conversions).
 
+#### Find a rejected callback value
+
+In the [Rust callback example](../../integrations/guarantees/consumers/callbacksubtypes.rs),
+Lean expects a positive number. There are two places you can give it
+zero: the fallback you supply up front or the reply your callback returns.
+The checked API tells you which one failed.
+
+```rust
+use callbacksubtypes::{checked, with_recovery, BigUint};
+
+fn main() -> Result<(), checked::CheckError> {
+    let reply = |_: BigUint| Ok(0u32.into());
+    let callback = with_recovery(reply, 1u32.into());
+    checked::validate_call_host(&callback)?; // Checks the fallback, not the reply.
+    match checked::call_host(callback) {
+        Err(checked::CheckError::Rejected { code, .. }) => println!("{code}"),
+        Err(error) => return Err(error),
+        Ok(value) => println!("{value}"),
+    }
+    Ok(())
+}
+```
+
+This prints `validation.callback.result`. Change the fallback to zero
+and the first check returns `validation.callback.recovery` without
+running the callback. You can skip that first check if you’re ready to
+make the call. An error returned by your own code stays inside
+`CheckError::Bridge`.
+
+For a function returned by Lean, use `call_checked`. If the second item
+in a list is `Some(0)`, the example reports `validation.closure.argument`
+at argument 0 with the path `[Index(1), Field("value")]`. Indexes start
+at zero. Correct the item and use the same function again.
+
 ### Subtypes in copied records
 
 Use the generated structs and enums for acyclic records and variants. A checked
@@ -1050,6 +1241,8 @@ separate work.
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
 
 ### Type conversions
+
+In the [interval example](#check-an-interval-before-calculating-its-width), `intervals::width` checks the endpoints and calculates the width in one call. Use `WidthInput::try_new` to check the input now and calculate later.
 
 The general audit table below describes the ordinary native projection. A
 separate [task release](#await-a-task-or-pull-a-stream) maps real Lean tasks to

@@ -85,7 +85,8 @@ test("the filtered Perl engine retains package-set assembly without checkout imp
 	await assert.rejects(promisify(execFile)(process.execPath, [join(scratch, "scripts/run-perl-engine.mjs")], { cwd: scratch, env: { PATH: scratch }, timeout: 10000 }), error => {
 		assert.equal(error.code, 1);
 		assert.doesNotMatch(error.stderr, /ERR_MODULE_NOT_FOUND/);
-		assert.match(error.stderr, /Error: project and output are required/);
+		// The failure ends in the structured line the front door decodes, so it keeps its message.
+		assert.match(error.stderr, /^lean-bridge-engine-error \{.*"message":"project and output are required".*\}\n$/mu);
 		return true;
 	});
 });

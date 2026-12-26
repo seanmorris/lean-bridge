@@ -8,6 +8,7 @@ import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { componentScalarTypes, scalarCopyLimit, scalarSlotBytes } from "../abi/component-scalars.mjs";
 import { assertComponentRecordAbi, componentCompoundAbi, componentNominalAbi } from "../abi/component-records.mjs";
 import { componentRefinedCall, componentRefinementGuards, componentRefinementConversion } from "./component-refinements.mjs";
+import { checkFrameFinish, checkFrameStart } from "./component-scalar-adapters.mjs";
 import { componentDependentFinGuard } from "./component-dependent-fin.mjs";
 
 const key = id => sha256(id).slice(0, 20);
@@ -326,7 +327,8 @@ export const generateComponentRecordAdapters = (abi, exports = []) => {
 			, ...refinements.flatMap((refinement, index) => refinement
 				&& refinement.kind !== "fin-parameter"
 				? [`extern uint8_t ${item.symbol}_refinement_${index}(${cType(item.parameters[index])});`] : [])
-			, `LEAN_EXPORT uint32_t ${item.symbol}(bridge_scalar_frame *frame) {`, `  uint32_t status = bridge_${mode}_frame_validate(frame, ${item.parameters.length});`
+			, `LEAN_EXPORT uint32_t ${item.symbol}(bridge_scalar_frame *frame) {`, ...(refinements.some(Boolean) ? checkFrameStart(abi.version) : [])
+			, `  uint32_t status = bridge_${mode}_frame_validate(frame, ${item.parameters.length});`
 			, "  if (status) return status;", `  if (bridge_${mode}_abi() != 1) return 6;`, "  uint32_t budget = 16u * 1024u * 1024u;");
 		for(const [index, type] of item.parameters.entries()) lines.push(`  if ((status = ${identify(type)}_validate(&frame->args[${index}], &budget))) return status;`);
 		for(const [index, type] of item.parameters.entries()) lines.push(...decode(type, `&frame->args[${index}]`, `a${index}`));
@@ -341,6 +343,7 @@ export const generateComponentRecordAdapters = (abi, exports = []) => {
 				lines.push(`  if (!${item.symbol}_refinement_${index}(a${index})) { ${rejectionCleanup} return 5; }`);
 			}
 		}
+		if(refinements.some(Boolean)) lines.push(checkFrameFinish(rejectionCleanup));
 		lines.push(`  ${cType(item.result)} result = ${item.symbol}_lean(${item.parameters.length ? item.parameters.map((_, index) => `a${index}`).join(", ") : "lean_box(0)"});`
 			, `  lean_object *boxed = ${box(item.result, "result")};`, "  if (budget < 16) { lean_dec(boxed); return 4; }", "  budget -= 16;"
 			, `  return ${identify(item.result)}_encode(&frame->result, boxed, &budget);`, "}", "");

@@ -5,18 +5,41 @@
  */
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
+import { pathToFileURL } from "node:url";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { nativeArtifactPaths } from "../../src/build/native-artifacts.mjs";
+import { phpWasmCopiedPins } from "../../src/build/php-wasm-copied-artifacts.mjs";
 import { parseNominalSubtypePhpWasmCiArgs, checkNominalSubtypePhpWasmCiRecords } from "./nominal-subtype-php-wasm-ci-report.mjs";
 import { assertNominalSubtypePhpWasmTap } from "./nominal-subtype-php-wasm-provenance.mjs";
+import { nominalSubtypePhpWasmOriginal } from "./nominal-subtype-php-wasm-sources.mjs";
 import { readOwnedPerlCallbackVariantTar } from "./owned-perl-callback-result-variant-archives.mjs";
+import { phpWasmProducerPins } from "./php-wasm-producer-pins.mjs";
 
 const root = "docs/evidence/nominal-subtype-php-wasm-20261014";
 const argsOf = options => Object.entries(options).flatMap(([key, value]) => ["--" + key, value]);
+const readerPath = "src/build/php-wasm-copied-artifacts.mjs";
+const pinDeclaration = /^export const phpWasmCopiedPins = Object\.freeze\(\{\n[^{}]+\n\}\);$/gmu;
+/**
+ * Give the live runtime reader the pin declaration of an archive's producer.
+ * The live reader accepts only a runtime built with the current pins, so the snapshot script refuses an
+ * archived runtime once any pin moves. The declaration here is the producer's own, read from its frozen
+ * commit and never from the runtime under test. Every other line of the reader stays live.
+ *
+ * @param revision - Producer commit that the archive records.
+ */
+const readerOfProducer = async revision => {
+	const original = path => nominalSubtypePhpWasmOriginal(revision, path);
+	const pins = phpWasmProducerPins(original);
+	const recorded = original(readerPath).toString().match(pinDeclaration);
+	assert.equal(recorded?.length, 1, "The producer's reader must declare its pins once");
+	const live = await readFile(readerPath, "utf8"), current = live.match(pinDeclaration);
+	assert.equal(current?.length, 1, "The live reader must declare its pins once");
+	return { pins, source: live.replace(current[0], () => recorded[0]) };
+};
 const originalIndex = async () => {
 	const bytes = await readFile(`${root}/index.json`);
 	assert.equal(sha256(bytes), "4eb5779d93b8b6b4fb098fa6b5c72f86e0e977f327b597bf5d07a60b873c0988");
@@ -155,7 +178,24 @@ test("nominal PHP-Wasm CI snapshot verifies original runtime bytes and selected 
 	const git = args => execFileSync("git", args, { cwd: directory, env, encoding: "utf8" });
 	git(["init", "--quiet"]); await writeFile(join(directory, "tracked.txt"), "original"); git(["add", "tracked.txt"]);
 	git(["-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "snapshot test"]);
-	const invoke = (environment = env, args = []) => spawnSync(process.execPath, [script, ...args], { cwd: directory, env: environment, encoding: "utf8" });
+	const refused = result => { assert.equal(result.error, undefined); assert.equal(result.signal, null); assert.equal(result.status, 1); assert.equal(result.stdout, ""); };
+	// The script as it stands serves runtimes built now. This archive's producer had other pins, so the script must refuse its runtime.
+	const live = spawnSync(process.execPath, [script], { cwd: directory, env, encoding: "utf8" });
+	const producer = await readerOfProducer(run.producerCommit);
+	assert.notDeepEqual(producer.pins, phpWasmCopiedPins);
+	refused(live); assert.match(live.stderr, /^Error: Invalid PHP-Wasm copied runtime profile$/mu);
+	// Replay: the same script, with the reader's pin declaration as the producer had it.
+	const replay = await mkdtemp(join(tmpdir(), "lean-bridge-nominal-php-wasm-ci-reader-"));
+	t.after(() => rm(replay, { recursive: true }));
+	await writeFile(join(replay, "reader.mjs"), producer.source);
+	await writeFile(join(replay, "hook.mjs"), `import { readFileSync } from "node:fs";
+import { registerHooks } from "node:module";
+const target = ${JSON.stringify(pathToFileURL(await realpath(readerPath)).href)};
+const source = readFileSync(${JSON.stringify(join(replay, "reader.mjs"))}, "utf8");
+registerHooks({ load: (url, context, nextLoad) => url === target ? { format: "module", source, shortCircuit: true } : nextLoad(url, context) });
+`);
+	const hook = pathToFileURL(join(replay, "hook.mjs")).href;
+	const invoke = (environment = env, args = []) => spawnSync(process.execPath, ["--import", hook, script, ...args], { cwd: directory, env: environment, encoding: "utf8" });
 	const result = invoke(); assert.equal(result.error, undefined); assert.equal(result.signal, null); assert.equal(result.status, 0, result.stderr);
 	const snapshot = JSON.parse(result.stdout);
 	assert.equal(result.stdout, canonicalJson(snapshot)); assert.equal(result.stderr, "");
@@ -164,7 +204,7 @@ test("nominal PHP-Wasm CI snapshot verifies original runtime bytes and selected 
 		, host: { schemaVersion: 1, node: process.version
 			, platform: process.platform, arch: process.arch, ...expected }
 		, runtime: JSON.parse(await readFile(`${root}/${run.label}/independent-runtime.json`)) });
-	const refused = result => { assert.equal(result.error, undefined); assert.equal(result.signal, null); assert.equal(result.status, 1); assert.equal(result.stdout, ""); };
+	assert.deepEqual(snapshot.runtime.manifest.pins, producer.pins);
 	refused(invoke(env, ["unexpected"]));
 	refused(invoke({ ...env, LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME: "" }));
 	refused(invoke({ ...env, LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME: join(directory, "missing") }));
@@ -178,8 +218,10 @@ test("nominal PHP-Wasm CI snapshot verifies original runtime bytes and selected 
 	await writeFile(library, Buffer.concat([bytes, Buffer.from("changed")])); refused(invoke()); await writeFile(library, bytes);
 	const manifest = join(runtimeRoot, "runtime.json");
 	await writeFile(manifest, canonicalJson({ ...snapshot.runtime.manifest, pointerBits: 64 })); refused(invoke());
+	// The producer's reader is no general pass: it refuses a runtime that names the current pins.
+	await writeFile(manifest, canonicalJson({ ...snapshot.runtime.manifest, pins: phpWasmCopiedPins })); refused(invoke());
 	await writeFile(manifest, canonicalJson(snapshot.runtime.manifest));
 	const extra = join(runtimeRoot, "unrecorded.json"); await writeFile(extra, "{}"); refused(invoke()); await rm(extra);
 	const restored = invoke(); assert.equal(restored.status, 0, restored.stderr); assert.equal(restored.stdout, result.stdout);
-	t.diagnostic("The snapshot checker read an original archived runtime and explicit tool-file stand-ins. This test does not claim new PHP, Composer or Chromium execution.");
+	t.diagnostic("The snapshot checker read an original archived runtime and explicit tool-file stand-ins, with the reader's pins as the producer declared them. This test does not claim new PHP, Composer or Chromium execution.");
 });

@@ -6,6 +6,8 @@
 import { generateCopiedPythonGraphConversions } from "./copied-graph-conversions.mjs";
 import { compileCallablePythonGraphPackageModel } from "./callable-graph-model.mjs";
 
+import { pythonGraphLocation, pythonGraphSnapshot } from "./checked.mjs";
+
 const support = `import inspect as _inspect
 import os as _os
 import threading as _threading
@@ -107,6 +109,15 @@ def _graph_own(output, invoke, dispose):
     return result
 `;
 
+const recoveryChecks = `
+def _validate_recovery(validate, value, argument):
+    status = validate(value)
+    if status == 10:
+        raise _Checked.ValidationError(_Checked.Issue(
+            "rejected", argument, "validation.callback.recovery", ("recovery",)))
+    _graph_status(status)
+`;
+
 /**
  * Emit argument/result conversions, retained borrowed callbacks and owned leases.
  *
@@ -125,6 +136,10 @@ export const generateCallablePythonGraphConversions = ir => {
 	const source = [`from . import ${imports.join(", ")}`
 		, "from . import _assets as _GraphAssets", ""
 		, generated.source, support];
+	const { checks } = model;
+	if(checks.enabled) source.push("from . import checked as _Checked", "from weakref import WeakKeyDictionary as _WeakKeyDictionary");
+	if(checks.locations) source.push(pythonGraphLocation(model.prefix));
+	if(checks.recovery) source.push(recoveryChecks);
 	for(const [name, result] of [["initialize", "_c.c_uint32"], ["ready", "_c.c_int"], ["retire", "None"]])
 		source.push(`_graph_${name} = _GraphAssets._LIBRARY["${model.prefix}_graph_${name}"]`
 			, `_graph_${name}.argtypes = []`, `_graph_${name}.restype = ${result}`, "");
@@ -133,6 +148,9 @@ export const generateCallablePythonGraphConversions = ir => {
 	{
 		const { index, parameters, result } = callback, host = callback.direction === "host";
 		const types = [...parameters, result].map(pointer);
+		if(host && checks.recovery)
+			source.push(`_validate${index} = _GraphAssets._LIBRARY["${model.prefix}_callback_${callback.key}_validate_recovery"]`
+				, `_validate${index}.argtypes = [${pointer(result)}]`, `_validate${index}.restype = _c.c_uint32`, "");
 		source.push(`${callback.function} = _c.CFUNCTYPE(_c.c_uint32, _c.c_void_p, ${types.join(", ")})`
 			, `class ${callback.raw}(_c.Structure):`
 			, `    _fields_ = [("call", ${callback.function}), ("context", _c.c_void_p)${host ? `, ("recovery", ${pointer(result)})` : ""}]`, ""
@@ -148,7 +166,7 @@ export const generateCallablePythonGraphConversions = ir => {
 				, "    _graph_require_callback(value.function)"
 				, `    _graph_input${result.index}(value.recovery, scope)`] : ["    _graph_require_callback(value)"]
 			, ""
-			, `def _callback${index}(value, frame):`
+			, `def _callback${index}(value, frame${host && checks.recovery ? ", argument" : ""}):`
 			, ...host ? ["    if type(value) is not WithRecovery:"
 				, '        raise TypeError("This callback requires with_recovery(function, value)")'
 				, "    function, recovery_value = value.function, value.recovery"] : ["    function = value"]
@@ -158,6 +176,7 @@ export const generateCallablePythonGraphConversions = ir => {
 			, "        try:"
 			, "            if not frame.alive or frame.failure is not None or _threading.current_thread() is not frame.thread:"
 			, "                return 6"
+			, ...host && checks.recovery ? ["            frame.argument = argument"] : []
 			, ...parameters.map((node, i) => `            value${i} = _graph_output${node.index}(arg${i}${node.aggregate ? ".contents" : "[0]"}, frame.scope)`)
 			, `            result = _graph_synchronous(callback(${parameters.map((_, i) => `value${i}`).join(", ")}))`
 			, `            converted = _graph_input${result.index}(result, frame.scope)`
@@ -177,7 +196,8 @@ export const generateCallablePythonGraphConversions = ir => {
 		const outputType = result.callback ? "_c.c_uint64" : raw.get(result.node.id);
 		const args = parameters.map((_, i) => `arg${i}`);
 		const input = (parameter, i, checking) => parameter.callback
-			? checking ? `_check_callback${parameter.callback.index}(arg${i}, checked)` : `_callback${parameter.callback.index}(arg${i}, frame)`
+			? checking ? `_check_callback${parameter.callback.index}(arg${i}, checked)`
+				: `_callback${parameter.callback.index}(arg${i}, frame${checks.recovery && parameter.callback.direction === "host" ? ", " + i : ""})`
 			: `_graph_input${parameter.node.index}(arg${i}, ${checking ? "checked" : "frame.scope"})`;
 		source.push(`def ${name}(${[...leading ? ["_self"] : [], ...args].join(", ")}):`
 			, "    _GraphAssets._ensure_process()", "    checked = _GraphScope(True)", "    try:"
@@ -189,6 +209,14 @@ export const generateCallablePythonGraphConversions = ir => {
 			, ...result.node?.kind === "variant" ? ["        output.kind = (1 << 32) - 1"] : []
 			, "        _graph_status(_graph_initialize())"
 			, `        status = ${symbol}(${[...leading ? ["_self"] : [], ...args.map((_, i) => `_c.byref(input${i})`), "_c.byref(output)"].join(", ")})`
+			, ...leading && checks.locations ? [`        if status == 1: _closure_failure(${args.length})`] : []
+			, ...checks.recovery ? parameters.flatMap((p, i) => p.callback?.direction === "host"
+				? ["        if status == 1 and frame.failure is None:"
+					, `            _validate_recovery(_validate${p.callback.index}, input${i}.recovery, ${i})`] : []) : []
+			, ...checks.recovery && parameters.some(p => p.callback?.direction === "host")
+				? ["        if status == 10 and frame.failure is None:"
+					, "            raise _Checked.ValidationError(_Checked.Issue("
+					, '                "rejected", frame.argument, "validation.callback.result", ("result",)))'] : []
 			, "        _graph_callable_status(status, frame)"
 			, '        if not _graph_ready(): raise LeanBridgeError(5, "Lean runtime is unavailable")'
 			, ...result.callback ? [`        result = _graph_own(output, _invoke${result.callback.index}, _dispose${result.callback.index})`, "        output = None", "        return result"]
@@ -207,6 +235,7 @@ export const generateCallablePythonGraphConversions = ir => {
 			, `_fn${fn.index}.argtypes = [${[...fn.parameters.map(parameter => parameter.callback ? `_c.POINTER(${parameter.callback.raw})` : pointer(parameter.node)), fn.result.callback ? "_c.POINTER(_c.c_uint64)" : pointer(fn.result.node)].join(", ")}]`
 			, `_fn${fn.index}.restype = _c.c_uint32`, "");
 		call(`_call${fn.index}`, `_fn${fn.index}`, fn.parameters, fn.result);
+		if(fn.inputClass) source.push(...pythonGraphSnapshot(fn, raw));
 	}
 	return { model, source: source.join("\n"), rawTypes: generated.rawTypes };
 };

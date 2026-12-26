@@ -13,6 +13,8 @@ export default [
 	, route("demos/lean-rendezvous", "routes/rendezvous.tsx")
 	, route("demos/lean-ring", "routes/ring.tsx")
 	, route("demos/lean-life", "routes/life.tsx")
+	, route("demos/lean-discount", "routes/discount.tsx")
+	, route("demos/lean-policy", "routes/policy.tsx")
 	, route("demos/lean-matching", "routes/matching.tsx")
 	, route("demos/lean-voxel", "routes/voxel.tsx")
 	, route("demos/lean-backoff", "routes/backoff.tsx")

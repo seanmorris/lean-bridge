@@ -21,6 +21,7 @@ import {
 	assertDirectProofErasureIr
 	, directProofErasureModule
 	, directProofErasureProofs
+	, directProofErasurePublicParameter
 } from "./direct-proof-erasure-fixture.mjs";
 import {
 	directProofErasureTargetConfiguration
@@ -55,7 +56,7 @@ export const validateDirectProofErasureNpmBuildFact = fact => {
 };
 
 /**
- * Return the exact retained runtime parameter name for one author route.
+ * Return the internal adapter slot, not necessarily the public TypeScript name.
  *
  * @param route - Ordinary Lean source or independently reviewed Binding IR.
  */
@@ -254,7 +255,8 @@ export const checkDirectProofErasureNpmRecords = async (read, options) => {
 	const declarations = await read("index.d.ts");
 	assert.equal(report.declarationsSha256, sha256(declarations));
 	assertDirectProofErasureNpmDeclarationSurface(
-		declarations.toString(), parameter
+		declarations.toString(), directProofErasurePublicParameter(
+			await json("build-0/binding-ir.json"), options.route)
 	);
 	const handoff = await json("handoff/component-package-receipt.json");
 	assert.deepEqual(handoff, report.receipt);

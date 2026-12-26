@@ -1,0 +1,82 @@
+[
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "10f85eb84e83d8c185b5205b20d1385e847baba114a7747f1375b261033d360b",
+    "archive": {
+      "bytes": 52794880,
+      "path": "archives/borrow-1.0.0-x86_64-linux.gem",
+      "sha256": "bd7ece38353d63061b29010b546c8d01d605390b869342b1d7b40ccdd2cb4ff1"
+    },
+    "bindingIrSha256": "ef886adf7425f06d7e6858db1d4b265b59f04e8fa91631fac08f0f75da2bedd7",
+    "sourceSha256": "9836073b97105807043118e952b1d162256bfd128a070134a8d896787ad12c92",
+    "rbsSha256": "475663bca5150da8116dd10e22b738b28fb7214c408c48ed0b8cfe337fb694d0",
+    "name": "borrow",
+    "route": "ordinary",
+    "parameter": "ticket",
+    "checks": 26,
+    "output": "A view cannot transfer its owner.\n42",
+    "guideSha256": "f281a1afd395a392d6ff07205a628fe85a6f0ae494d20a079aef2ecf1c166773",
+    "clientSha256": "d82d75db621d36b55bf9efc5166e25ef7419e6637c98235c5cff86dc659d49b7"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "d80e55f470fc1b9350ecc8feaa6074cac6cfc8c5f786d07dbaa219a9bf496e1c",
+    "archive": {
+      "bytes": 52838400,
+      "path": "archives/transfer-1.0.0-x86_64-linux.gem",
+      "sha256": "e452db68e0ab6a4bf9b2c59b5f5bea2f116f10cc5af6d602028b6220664811dd"
+    },
+    "bindingIrSha256": "3d22a667ffda24fd794089527607fedbe89de32256746c484f03bbc31d73fea3",
+    "sourceSha256": "15efe0c391e2d8d1e08a65eb835901efc3847ca9f73e24becd0acab7e9d69911",
+    "rbsSha256": "894e0d00c59e3f49b077cbc644dfe97f09bf2ffc357fb9dcb8b6bad5edd12df3",
+    "name": "transfer",
+    "route": "ordinary",
+    "parameter": "ticket",
+    "checks": 25,
+    "output": "42\n42\ntrue",
+    "guideSha256": "ae8684eac1e291af0cccf9a721eff96786c314348b2a1f87eb94c30718c9c282",
+    "clientSha256": "d82d75db621d36b55bf9efc5166e25ef7419e6637c98235c5cff86dc659d49b7"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "0ce941ba508b71f8997d5db597c872844a236dc0a462608805fb02fff61892b9",
+    "archive": {
+      "bytes": 52802560,
+      "path": "archives/borrow-1.0.0-x86_64-linux.gem",
+      "sha256": "295b16ca995bc57aea33b3017c13d837e668cd4b83242fb4b2c30ba58b1314f3"
+    },
+    "bindingIrSha256": "3a43e3f6f8cc9009ede69f5d8c588aec3508f1190a62cc556bed815f7617aeb6",
+    "sourceSha256": "efd1df3cd1e70d3b219a77d872868cd22e0d9c2242d076d34f4c7d39906d62db",
+    "rbsSha256": "3aecaad05f57c12fda076fb89f5496dffa24c77bef18e046926bdadb543b96b0",
+    "name": "borrow",
+    "route": "reviewed",
+    "parameter": "owner0",
+    "checks": 26,
+    "output": "A view cannot transfer its owner.\n42",
+    "guideSha256": "f281a1afd395a392d6ff07205a628fe85a6f0ae494d20a079aef2ecf1c166773",
+    "clientSha256": "d82d75db621d36b55bf9efc5166e25ef7419e6637c98235c5cff86dc659d49b7"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "9040565a7c7f482987080aae36a60c510876baeb3d94f91be472dbdd806fbcc6",
+    "archive": {
+      "bytes": 52847104,
+      "path": "archives/transfer-1.0.0-x86_64-linux.gem",
+      "sha256": "6f9c3d817e5319dc2b68f9919029128fdc50d102de77dcc9bc0b01075c7cba61"
+    },
+    "bindingIrSha256": "a9cdd6ac4a9a5ed7dc9828e1322e5bad7933cf87558a92d0005b777dc2b7ac7a",
+    "sourceSha256": "ecd64c97704c2e78b0f56afd84a124948cb03e79f7ce09e6d7a85eee24a59afa",
+    "rbsSha256": "dcfc4be418d7c321aa021a7ce70c54cc523502b025691224fc97df5919e99047",
+    "name": "transfer",
+    "route": "reviewed",
+    "parameter": "arg0",
+    "checks": 25,
+    "output": "42\n42\ntrue",
+    "guideSha256": "ae8684eac1e291af0cccf9a721eff96786c314348b2a1f87eb94c30718c9c282",
+    "clientSha256": "d82d75db621d36b55bf9efc5166e25ef7419e6637c98235c5cff86dc659d49b7"
+  }
+]

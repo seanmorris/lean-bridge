@@ -1,0 +1,495 @@
+{
+  "reports": [
+    {
+      "bindingIrSha256": "aeb44a4c6e9f85bafa36e0cf86d4b33e5423a42d3db682c4a6b9732b60febc2a",
+      "checks": 14073,
+      "combined": {
+        "archivesRemoved": true,
+        "compilerFreeExecution": true,
+        "libraries": {
+          "libcomponent_9f41b5a8721b21ce0371.so": "e0727e3998d98991b08aa734b20c0de4c1b9287cab50c6bf975375e165dd8767",
+          "libgmp.so.10": "bdb6ab8202f23707f6501fe97a1a5cef0ed0d7ee2d2c0287c93fad0698095468",
+          "liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "libstructured.so": "07510e82c4c07fe9a4d9b099982ea7559d362be21d75e2467f659b7d81d030f1",
+          "libstructured_gmp.so": "37a516588948171b36b8e49eafced054f9758ed699ff3122406214f90894d42a"
+        },
+        "reports": [
+          {
+            "consumerSha256": "3258fb1749da1d319eb1e7a336637d40ccb9c781a3f19a24ebf2817dae4269ae",
+            "executableSha256": "015d4c865358b3a04d7aea8e61bc8e2ea2765c54fd1222951fb0db43db654b3f",
+            "name": "c-first",
+            "observed": {
+              "callbacks": 64,
+              "checks": 421,
+              "components": 1,
+              "identities": 0,
+              "iterations": 32,
+              "runtimeInitializations": 1
+            },
+            "startupLeakReport": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<runtime-only>/lib/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n"
+          },
+          {
+            "consumerSha256": "955ba2c95789c6c79850c353e76de45c9bf30d6bb60340522a4d31d18ac4ba1c",
+            "executableSha256": "0ec47d93240053d788b1daea4dad7a636043cb3a6bd170c8e4ab2a12f8b44164",
+            "name": "cpp-first",
+            "observed": {
+              "callbacks": 64,
+              "checks": 421,
+              "components": 1,
+              "identities": 0,
+              "iterations": 32,
+              "runtimeInitializations": 1
+            },
+            "startupLeakReport": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<runtime-only>/lib/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n"
+          }
+        ],
+        "sanitizers": [
+          "address",
+          "leak",
+          "undefined"
+        ],
+        "sourceFreeExecution": true
+      },
+      "companionC": {
+        "checks": 10207,
+        "compilerFreePath": true,
+        "consumerSha256": "6326378d4806070281cbd1f2dd412b35ca78ae2d2eef7882fcc5d0fd86ed0f99",
+        "offlineInstall": true,
+        "result": {
+          "acceptedDepths": 64,
+          "activeDisposals": 0,
+          "aliases": 2,
+          "callbacks": 708,
+          "checks": 10207,
+          "edgeRejections": 52,
+          "nestedResultCases": 7,
+          "optionCases": 7,
+          "resultCases": 15,
+          "shapes": 9,
+          "wrongProcesses": 1,
+          "wrongThreads": 17
+        }
+      },
+      "compilerFreePath": true,
+      "consumerSha256": "79a8f19100733d6b46e5aa668144bcfe386625f2f79b22c2c01291048a7070bb",
+      "modelSha256": "6dcc355137724b5818141bde591a230956fe2e4a907a579667c9f452103732ab",
+      "offlineInstall": true,
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54023008,
+              "path": "archives/structured-1.0.0-c.tar.gz",
+              "sha256": "684e58b8be25a199a653d4a32bafb52bca4cd884a8526a2b8b1ad5ee30ef966a"
+            }
+          ],
+          "ecosystem": "c",
+          "name": "structured",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "target": "c",
+          "version": "1.0.0"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51916997,
+              "path": "archives/structured-1.0.0-cpp.tar.gz",
+              "sha256": "343c6cab1ddf250aedb842c068e881d2a1a52007b9996841cfbe143e889d0834"
+            }
+          ],
+          "ecosystem": "cpp",
+          "name": "structured",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "target": "cpp",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "ordinary-source",
+      "profile": "cpp",
+      "relocatedBeforeInstallation": true,
+      "result": {
+        "acceptedDepths": 64,
+        "aliases": [
+          {
+            "cases": 48,
+            "failures": 1179,
+            "shape": "alias"
+          },
+          {
+            "cases": 48,
+            "failures": 1179,
+            "shape": "plain"
+          }
+        ],
+        "allocationFailures": 8992,
+        "checks": 14073,
+        "faults": [
+          {
+            "cases": 48,
+            "failures": 375,
+            "shape": "array"
+          },
+          {
+            "cases": 48,
+            "failures": 615,
+            "shape": "list"
+          },
+          {
+            "cases": 48,
+            "failures": 144,
+            "shape": "option"
+          },
+          {
+            "cases": 48,
+            "failures": 237,
+            "shape": "result"
+          },
+          {
+            "cases": 48,
+            "failures": 594,
+            "shape": "tuple"
+          },
+          {
+            "cases": 48,
+            "failures": 1131,
+            "shape": "record"
+          },
+          {
+            "cases": 48,
+            "failures": 433,
+            "shape": "variant"
+          },
+          {
+            "cases": 48,
+            "failures": 1131,
+            "shape": "alias"
+          },
+          {
+            "cases": 48,
+            "failures": 1974,
+            "shape": "recursive"
+          }
+        ],
+        "recycledThreadChecks": 16
+      },
+      "safety": {
+        "archivesRemoved": true,
+        "boost": {
+          "license": "BSL-1.0",
+          "mode": "BOOST_MP_STANDALONE",
+          "sha256": "6f4b548f393ddcdce8f5d8b3064d2dc58c9d09e856c80d8b37e4748d6c602ffb",
+          "version": "1.90.0"
+        },
+        "boostFiles": 199,
+        "compilerFreeExecution": true,
+        "executableSha256": "5a4dedea3a9cb7221cd720f74b8f957d4dbec9566625469164773ed20e92ffa6",
+        "rejected": [
+          {
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "8d98541ddc7486e9a5e200a5bb90c028956ade8fa14d1a991d8034ee8c1bfa23"
+          },
+          {
+            "diagnostics": 1,
+            "name": "callback-argument",
+            "sourceSha256": "b3051a09cf9d67554c1ca55d21d41c3cf95ab76ba5c242c74a2808343fb76a0b"
+          },
+          {
+            "diagnostics": 1,
+            "name": "callback-result",
+            "sourceSha256": "a8a79bccad48603aedbfc5d5fb6bc6d49eb4f1e34c1c9ae0a4be7afdc1be8c13"
+          },
+          {
+            "diagnostics": 1,
+            "name": "borrowed-result",
+            "sourceSha256": "3dc784585435c9790593e12f906b73ef7568b2d430db11a9d0e0a29070f70fb9"
+          },
+          {
+            "diagnostics": 1,
+            "name": "option-null",
+            "sourceSha256": "f8a3251023d4b9b7644597c69c09e1d6a61798053ddf634f404531a98dec0b2e"
+          },
+          {
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "8c0decd4dcb5ed4ef784d34d9971cb0e3b56dd1e041cc43f16cebef7950e07af"
+          },
+          {
+            "diagnostics": 1,
+            "name": "closure-copy",
+            "sourceSha256": "19dcf70d7c5533253d825b689aaf818ec5bfc433acc1ea962501239f1971d577"
+          }
+        ],
+        "sanitizers": [
+          "address",
+          "leak",
+          "undefined"
+        ],
+        "sourceFreeExecution": true,
+        "startupLeakBaseline": {
+          "allocations": 12,
+          "bytes": 128,
+          "report": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<libraries>/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n",
+          "unchangedAfterConversions": true
+        }
+      },
+      "sourceRemovedBeforeInstallation": true,
+      "sourceTreeSha256": "99b14da7a97fcec0cfb8dda140107ce9cba32fcdba57b3c85e1806ece7fffce9"
+    },
+    {
+      "bindingIrSha256": "8cbe4e5501143393d7b36bfb81c45bcbafd8b5055ca310c4f37146e4f8910c6b",
+      "checks": 14073,
+      "combined": {
+        "archivesRemoved": true,
+        "compilerFreeExecution": true,
+        "libraries": {
+          "libcomponent_9f41b5a8721b21ce0371.so": "e0727e3998d98991b08aa734b20c0de4c1b9287cab50c6bf975375e165dd8767",
+          "libgmp.so.10": "bdb6ab8202f23707f6501fe97a1a5cef0ed0d7ee2d2c0287c93fad0698095468",
+          "liblean_bridge_native.so": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52",
+          "libleanshared.so": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4",
+          "libstructured.so": "07510e82c4c07fe9a4d9b099982ea7559d362be21d75e2467f659b7d81d030f1",
+          "libstructured_gmp.so": "37a516588948171b36b8e49eafced054f9758ed699ff3122406214f90894d42a"
+        },
+        "reports": [
+          {
+            "consumerSha256": "3258fb1749da1d319eb1e7a336637d40ccb9c781a3f19a24ebf2817dae4269ae",
+            "executableSha256": "19933d85bbc29969700f2b09cf44291979241dac7e943ddc52e5c900b2e12424",
+            "name": "c-first",
+            "observed": {
+              "callbacks": 64,
+              "checks": 421,
+              "components": 1,
+              "identities": 0,
+              "iterations": 32,
+              "runtimeInitializations": 1
+            },
+            "startupLeakReport": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<runtime-only>/lib/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n"
+          },
+          {
+            "consumerSha256": "955ba2c95789c6c79850c353e76de45c9bf30d6bb60340522a4d31d18ac4ba1c",
+            "executableSha256": "189da4602ade696cb1ffc3358c36369608db83d3f0a25c5d6030bd7aa43af12f",
+            "name": "cpp-first",
+            "observed": {
+              "callbacks": 64,
+              "checks": 421,
+              "components": 1,
+              "identities": 0,
+              "iterations": 32,
+              "runtimeInitializations": 1
+            },
+            "startupLeakReport": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<runtime-only>/lib/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n"
+          }
+        ],
+        "sanitizers": [
+          "address",
+          "leak",
+          "undefined"
+        ],
+        "sourceFreeExecution": true
+      },
+      "companionC": {
+        "checks": 10207,
+        "compilerFreePath": true,
+        "consumerSha256": "6326378d4806070281cbd1f2dd412b35ca78ae2d2eef7882fcc5d0fd86ed0f99",
+        "offlineInstall": true,
+        "result": {
+          "acceptedDepths": 64,
+          "activeDisposals": 0,
+          "aliases": 2,
+          "callbacks": 708,
+          "checks": 10207,
+          "edgeRejections": 52,
+          "nestedResultCases": 7,
+          "optionCases": 7,
+          "resultCases": 15,
+          "shapes": 9,
+          "wrongProcesses": 1,
+          "wrongThreads": 17
+        }
+      },
+      "compilerFreePath": true,
+      "consumerSha256": "79a8f19100733d6b46e5aa668144bcfe386625f2f79b22c2c01291048a7070bb",
+      "modelSha256": "4e7a9382b971386929dbab070bdf064df5831e98ddf3821cf8dd1921b5677240",
+      "offlineInstall": true,
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 54030472,
+              "path": "archives/structured-1.0.0-c.tar.gz",
+              "sha256": "e31e6db1a71afd04ca384015c7f9c4957c7980d26c8e554df2573d9beb64b953"
+            }
+          ],
+          "ecosystem": "c",
+          "name": "structured",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "target": "c",
+          "version": "1.0.0"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 51923932,
+              "path": "archives/structured-1.0.0-cpp.tar.gz",
+              "sha256": "c7b4302cea19ebf508e12c038843e4533738df6d0c868d8b209abe8d8601a4a4"
+            }
+          ],
+          "ecosystem": "cpp",
+          "name": "structured",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "target": "cpp",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "reviewed-ir",
+      "profile": "cpp",
+      "relocatedBeforeInstallation": true,
+      "result": {
+        "acceptedDepths": 64,
+        "aliases": [
+          {
+            "cases": 48,
+            "failures": 1179,
+            "shape": "alias"
+          },
+          {
+            "cases": 48,
+            "failures": 1179,
+            "shape": "plain"
+          }
+        ],
+        "allocationFailures": 8992,
+        "checks": 14073,
+        "faults": [
+          {
+            "cases": 48,
+            "failures": 375,
+            "shape": "array"
+          },
+          {
+            "cases": 48,
+            "failures": 615,
+            "shape": "list"
+          },
+          {
+            "cases": 48,
+            "failures": 144,
+            "shape": "option"
+          },
+          {
+            "cases": 48,
+            "failures": 237,
+            "shape": "result"
+          },
+          {
+            "cases": 48,
+            "failures": 594,
+            "shape": "tuple"
+          },
+          {
+            "cases": 48,
+            "failures": 1131,
+            "shape": "record"
+          },
+          {
+            "cases": 48,
+            "failures": 433,
+            "shape": "variant"
+          },
+          {
+            "cases": 48,
+            "failures": 1131,
+            "shape": "alias"
+          },
+          {
+            "cases": 48,
+            "failures": 1974,
+            "shape": "recursive"
+          }
+        ],
+        "recycledThreadChecks": 16
+      },
+      "safety": {
+        "archivesRemoved": true,
+        "boost": {
+          "license": "BSL-1.0",
+          "mode": "BOOST_MP_STANDALONE",
+          "sha256": "6f4b548f393ddcdce8f5d8b3064d2dc58c9d09e856c80d8b37e4748d6c602ffb",
+          "version": "1.90.0"
+        },
+        "boostFiles": 199,
+        "compilerFreeExecution": true,
+        "executableSha256": "646040310c50d0ad05edf33213b5fe1def52f5459d1ec1804c92a91b812509a9",
+        "rejected": [
+          {
+            "diagnostics": 1,
+            "name": "argument",
+            "sourceSha256": "8d98541ddc7486e9a5e200a5bb90c028956ade8fa14d1a991d8034ee8c1bfa23"
+          },
+          {
+            "diagnostics": 1,
+            "name": "callback-argument",
+            "sourceSha256": "b3051a09cf9d67554c1ca55d21d41c3cf95ab76ba5c242c74a2808343fb76a0b"
+          },
+          {
+            "diagnostics": 1,
+            "name": "callback-result",
+            "sourceSha256": "a8a79bccad48603aedbfc5d5fb6bc6d49eb4f1e34c1c9ae0a4be7afdc1be8c13"
+          },
+          {
+            "diagnostics": 1,
+            "name": "borrowed-result",
+            "sourceSha256": "3dc784585435c9790593e12f906b73ef7568b2d430db11a9d0e0a29070f70fb9"
+          },
+          {
+            "diagnostics": 1,
+            "name": "option-null",
+            "sourceSha256": "f8a3251023d4b9b7644597c69c09e1d6a61798053ddf634f404531a98dec0b2e"
+          },
+          {
+            "diagnostics": 1,
+            "name": "closure-argument",
+            "sourceSha256": "8c0decd4dcb5ed4ef784d34d9971cb0e3b56dd1e041cc43f16cebef7950e07af"
+          },
+          {
+            "diagnostics": 1,
+            "name": "closure-copy",
+            "sourceSha256": "19dcf70d7c5533253d825b689aaf818ec5bfc433acc1ea962501239f1971d577"
+          }
+        ],
+        "sanitizers": [
+          "address",
+          "leak",
+          "undefined"
+        ],
+        "sourceFreeExecution": true,
+        "startupLeakBaseline": {
+          "allocations": 12,
+          "bytes": 128,
+          "report": "\n=================================================================\n==PID==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 128 byte(s) in 12 object(s) allocated from:\n    #0 ADDRESS in __interceptor_malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69\n    #1 ADDRESS in __gmp_default_allocate (<libraries>/libleanshared.so+ADDRESS)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 12 allocation(s).\n",
+          "unchangedAfterConversions": true
+        }
+      },
+      "sourceRemovedBeforeInstallation": true,
+      "sourceTreeSha256": "4c7d94db73b8debbf42a545f84a86371b9c8440ba1e811831e83b4bbc1aa0682"
+    }
+  ],
+  "schemaVersion": 1
+}

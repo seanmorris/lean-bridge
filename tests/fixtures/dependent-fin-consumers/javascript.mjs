@@ -40,8 +40,11 @@ export const executeDependentFin = (request, api) => {
 		throw new Error(`accepted: ${label}`);
 	};
 	const rejectedPair = (name, args, parameter, bound) => {
+		// Both Lean declarations name their Fin argument value. The independent
+		// review explicitly names the same slots arg1 (mirror) and arg2 (label).
+		const field = request.route === "ordinary-source" ? "value" : parameter;
 		rejected(() => api[name](...args), `${name} public bound`
-			, new RegExp(`${name}\\.${parameter} must be bigint below ${bound}`, "u"));
+			, new RegExp(`^${name}\\.${field} must be bigint below ${bound}$`, "u"));
 		rejected(() => api.raw(name, args), `${name} raw bound`
 			, /Component scalar call failed \(6\)/u, true);
 	};

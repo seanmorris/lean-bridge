@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+  "routes": [
+    {
+      "route": "ordinary",
+      "archive": {
+        "bytes": 53851783,
+        "path": "archives/c-retained-1.0.0-c.tar.gz",
+        "sha256": "f346bbf85dd9826404fa2cfed4961a8f2934186e4f395fc04b69de6743f1d1a1"
+      },
+      "sourceTreeSha256": "13a666979195bd1a4ff5b8670d291fe55f6ad772b2ea15bf921b8629b0f97f37",
+      "receiptSha256": "baebf9c26eb5cdb42eee4bdb69860e39a83ab246d517b29dff7b1c502a6e51bf",
+      "bindingIrSha256": "d3a4c25dc7a93708d1526ebcedde8ac96fe10330e34ea13f4f4c722e24bcdba7",
+      "componentIdentity": "31ebc5119e38f8ba89f8e1493f51819251dd6dd4c1679298b82120f7ffdd3c16",
+      "extractorSha256": "9089c5ac52e9c5b65714a26cc33aa20c809e0130ebc8bf326ae1f5efdeb764cd",
+      "headerSha256": "08ba046d40541e438a50bd888f92d719bdb022c9e35ac98b87cdb83f16c0a933"
+    },
+    {
+      "route": "reviewed",
+      "archive": {
+        "bytes": 53851827,
+        "path": "archives/c-peer-1.0.0-c.tar.gz",
+        "sha256": "8046845793374ef334712796215b80518915c3770c157ad2426c7e75ff4f07d6"
+      },
+      "sourceTreeSha256": "06429b14b2902b6f53eb6af1b412dc51ee80619fb4adb0e307eb4345704422a8",
+      "receiptSha256": "f6c7aa47ff857223b4bd2ca9ae11c886d0f2aa111b69b0110827ee6a20acea42",
+      "bindingIrSha256": "d3a4c25dc7a93708d1526ebcedde8ac96fe10330e34ea13f4f4c722e24bcdba7",
+      "componentIdentity": "cde250e0c560f26e3ebbe35db22098d80842f5c714c287e038334efdb4a930eb",
+      "extractorSha256": "9089c5ac52e9c5b65714a26cc33aa20c809e0130ebc8bf326ae1f5efdeb764cd",
+      "headerSha256": "32fa7a40bbdef7f78e11130dd514a003bb28464fe5895babacf9e8e7c90db6e1"
+    }
+  ],
+  "clientSources": {
+    "CMakeLists.txt": "12fbc73451c6cc53e6da544f60bad7536c0e261f0331391a100a79378c7da16f",
+    "audit.h": "3e0992dbd7c19e4a913e646628291d2d85738350eeb943a753ff4cc555edd82c",
+    "consumer.c": "05ae4d2960e49d3a1f1f5f2cbf5dd230ad33ca2b64bdc5c93220d12f8e43c876",
+    "example.h": "7a6e5c9aeb1e4c4fd4de60905ae169711c6840ccd3a2f8eab11b7a5684369ba1",
+    "scalars.h": "c2bea309a0b1d3b0a2e5676801f4bccbaba3fc891410a35b385d6b973df6da7a"
+  },
+  "installers": [
+    "pkg-config",
+    "CMake"
+  ],
+  "isolated": [
+    "trap",
+    "peer-trap",
+    "cancel-trap",
+    "retire"
+  ]
+}

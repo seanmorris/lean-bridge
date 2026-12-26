@@ -5,7 +5,12 @@ import {validateOwnedAggregateBindingIr} from "../binding-ir/contract.mjs";
 
 const qualified = s => typeof s === "string" && /^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*$/u.test(s);
 const doc = summary => ({summary, details: ""});
-const snake = s => s.replace(/([A-Z]+)([A-Z][a-z])/gu, "$1_$2").replace(/([a-z0-9])([A-Z])/gu, "$1_$2").toLowerCase();
+/**
+ * Derive the public field name from its checked Lean projection.
+ *
+ * @param s - Field name from the Lean declaration.
+ */
+export const hostRecordFieldName = s => s.replace(/([A-Z]+)([A-Z][a-z])/gu, "$1_$2").replace(/([a-z0-9])([A-Z])/gu, "$1_$2").toLowerCase();
 const invalid = message => { throw new TypeError("Invalid application host record: " + message); };
 export const hostRecordPolicy = Object.freeze({ownership: "lease", disposal: "required", fallback: "none", cycles: "reject"});
 
@@ -66,7 +71,7 @@ export const hostRecordTypes = (rows, selection, imports) => {
 		const fields = t.fields.map(f => {
 			if(!qualified(f.name) || f.name.includes(".") || f.projection !== t.declaration + "." + f.name
 				|| !(f.type?.kind === "primitive" || f.type?.kind === "named" && imports.some(h => h.id === f.type.id))) invalid("unverified field " + f.name);
-			return {name: snake(f.name), type: f.type, mutability: "immutable", documentation: doc("Field " + f.projection + ".")};
+			return {name: hostRecordFieldName(f.name), type: f.type, mutability: "immutable", documentation: doc("Field " + f.projection + ".")};
 		});
 		if(!fields.some(f => f.type.kind === "named") || new Set(fields.map(f => f.name)).size !== fields.length) invalid("field identities");
 		const previous = records.get(id);

@@ -49,6 +49,23 @@ test("Maven whole-owner contracts preserve unanchored packages and both public s
 	}
 });
 
+test("both JVM editors name the owner of a view and the input consumed by a transfer", () => {
+	const ir = ownedRustBorrowReviewedIr();
+	for(const fn of ir.declarations)
+		fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map((_, i) => "ticket" + i);
+	const generated = generateOwnedJvmPackage(ir, null, capabilities);
+	const apis = Object.keys(generated.files).filter(path => /\/Api\.(java|kt)$/u.test(path));
+	assert.equal(apis.length, 2);
+	for(const path of apis)
+	{
+		const source = generated.files[path];
+		assert.ok(source.includes("The result borrows from ticket2."));
+		assert.ok(source.includes("closing its last shared handle"));
+		assert.ok(source.includes("Once Lean receives ticket1,"));
+		assert.ok(source.includes("If validation fails before the transfer"));
+	}
+});
+
 test("public whole-owner Java/Kotlin consumers compile without producer sources", {
 	skip: process.env.LEAN_BRIDGE_OWNED_JVM_BORROW_TEST !== "1", timeout: 600000
 }, async t => {

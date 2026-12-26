@@ -14,8 +14,9 @@ import { renderOwnedWitNativeHost } from "./owned-native-host.mjs";
  *
  * @param model - Authenticated owned WIT graph and native layout.
  * @param componentBytes - Validated Component Model binary for this projection.
+ * @param inputChecks - Check native values before creating a disposable call store.
  */
-export const renderOwnedWitSession = (model, componentBytes) => {
+export const renderOwnedWitSession = (model, componentBytes, inputChecks = false) => {
 	const nodes = new Map(model.layout.nodes.map(node => [node.id, node]));
 	const functions = model.functions.map((fn, index) => ({ ...fn, index
 		, native: fn.resource ? model.layout.callbacks.find(item => item.id === fn.resource.id)
@@ -23,7 +24,7 @@ export const renderOwnedWitSession = (model, componentBytes) => {
 	const symbols = new Map(functions.map(fn => [fn.native.id, `ows_dispatch_${fn.index}`]));
 	const source = `#define OW_GRAPH_ALLOC(bytes) LB_OWNED_ALLOC(bytes)
 #define OW_GRAPH_FREE(pointer) LB_OWNED_FREE(pointer)
-${renderOwnedWitNativeHost(model, { inlineNative: true })}
+${renderOwnedWitNativeHost(model, { inlineNative: true, inputChecks })}
 static const uint8_t ows_component_bytes[] = {${[...componentBytes].join(",")}};
 typedef struct ows_frame ows_frame;
 typedef struct {
@@ -160,8 +161,17 @@ static inline int ows_conversion_status(ow_native_conversion *conversion, int in
 }
 ${functions.map(({ native, witName, index }) => {
 	const result = nodes.get(native.result), parameters = native.parameters.map(id => nodes.get(id));
+	// Preflight must not lower an own<T> into a component call: doing so would
+	// move the caller's resource. Use the same native validation as the import.
+	const check = inputChecks ? `
+  if (validate_only) return ${native.symbol}(session->native, ${[
+		...parameters.map((_, i) => "a" + i)
+		, ...native.transfers?.length ? ["transfer"] : []
+		, ...native.anchor !== undefined ? ["anchor"] : []
+		, "out", "owner", "1"
+  ].join(", ")});` : "";
 	return `static inline int ows_dispatch_${index}(ows_session *session,
-    ${parameters.map((node, i) => `const ${node.cName} *a${i}, `).join("")}${native.transfers?.length ? "ov_input_transfers *transfer, " : ""}${native.anchor !== undefined ? "const ov_input_anchor *anchor, " : ""}${result.cName} *out, ov_result_owner *owner) {
+    ${parameters.map((node, i) => `const ${node.cName} *a${i}, `).join("")}${native.transfers?.length ? "ov_input_transfers *transfer, " : ""}${native.anchor !== undefined ? "const ov_input_anchor *anchor, " : ""}${result.cName} *out, ov_result_owner *owner${inputChecks ? ", int validate_only" : ""}) {${check}
   ows_frame frame = {0}; int status = ows_frame_begin(session, &frame);
   if (status) return status;
 ${native.transfers?.length ? "  frame.host.input_transfers = transfer;\n" : ""}\

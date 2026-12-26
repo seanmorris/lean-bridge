@@ -33,6 +33,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: |
+            .github/actions/temurin
             scripts
             src
             ${{ (env.REPAIR == 'true' || (env.SUITE == 'jvm' && env.SUCCESSOR == 'true')) && 'tests/helpers' || '' }}
@@ -60,10 +61,11 @@ jobs:
         with:
           dotnet-version: '8.0.424'
       - if: env.SUITE == 'jvm'
-        uses: actions/setup-java@v4
+        uses: ./verifier/.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install the candidate tools and check original inputs
         timeout-minutes: 30
         run: |

@@ -9,7 +9,7 @@ import { basename } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { createCompiledPhpWasmModel, generateCompiledPhpWasmLeanAdapters } from "../../src/build/php-wasm-graph-model.mjs";
 import { preOwnedPhpWasmGenerators } from "./pre-owned-php-wasm-generators.mjs";
-import { phpWasmCopiedPins } from "../../src/build/php-wasm-copied-artifacts.mjs";
+import { retainedPhpWasmPins } from "./php-wasm-producer-pins.mjs";
 import { assertAdministrativeSourceUpdate } from "./test-registration-history.mjs";
 
 export const phpWasmGraphPackageEvidenceSources = [
@@ -92,7 +92,7 @@ export const assertPhpWasmGraphPackageEvidence = async record => {
 	assert.equal(record.reportSha256, sha256(canonicalJson(report)));
 	assert.equal(report.schemaVersion, 1); assert.equal(report.installedPackage, true); assert.equal(report.compiledLean, true);
 	assert.equal(report.runtimeIdentity, sha256(canonicalJson(report.runtimeManifest)));
-	assert.deepEqual(report.runtimeManifest.pins, phpWasmCopiedPins); assert.equal(report.runtimeManifest.pointerBits, 32);
+	assert.deepEqual(report.runtimeManifest.pins, retainedPhpWasmPins); assert.equal(report.runtimeManifest.pointerBits, 32);
 	assert.deepEqual(report.allocationGuard.map(item => item.accepted), [true, true, true, false, false, false, false, false, false]);
 	for(const item of report.allocationGuard)
 	{

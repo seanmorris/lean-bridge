@@ -5,12 +5,12 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { checkedJvmFixtureFiles, legacyJvmModelCaller } from "./jvm-checked-caller-fixture.mjs";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { generateCopiedJvmKotlinPackage } from "../../src/backends/jvm/copied-kotlin.mjs";
 import { compileJvmSources } from "../../src/build/compile-jvm-sources.mjs";
 import { nativeArtifactPaths } from "../../src/build/native-artifacts.mjs";
 import { createDeterministicZip } from "../../src/release/deterministic-zip.mjs";
@@ -64,7 +64,7 @@ test("nominal JVM callers compile against genuine APIs and reject every independ
 		let complete = false;
 		try
 		{
-			const files = generateCopiedJvmKotlinPackage(nominalSubtypeJvmReview(mode));
+			const files = checkedJvmFixtureFiles(nominalSubtypeJvmReview(mode));
 			for(const [path, source] of Object.entries(files)) await saveLakeFile(root, path, source);
 			const compilation = await compileJvmSources({ root, files, environment });
 			await saveLakeFile(root, "compilation.json", canonicalJson(compilation));
@@ -87,9 +87,11 @@ test("nominal JVM callers compile against genuine APIs and reject every independ
 				await runCopied(environment.LEAN_BRIDGE_JAVAC, ["--release", "22", "-Werror", "-proc:none", "-cp", `classes:${stdlib}`, "-d", modelClasses, modelPath], root);
 				for(const route of ["ordinary", "reviewed"])
 				{
-					const source = await nominalSubtypeJvmCaller(profile, route, mode), extension = profile === "java" ? "java" : "kt";
-					await saveLakeFile(root, `consumer.${extension}`, source);
+					const caller = await nominalSubtypeJvmCaller(profile, route, mode);
+					const extension = profile === "java" ? "java" : "kt";
+					await saveLakeFile(root, `consumer.${extension}`, caller);
 					await compileCaller(root, profile, "classes", `genuine-${profile}-${route}`, environment);
+					await saveLakeFile(root, `consumer.${extension}`, legacyJvmModelCaller(caller, mode === "full"));
 					const classpath = `${modelClasses}:classes`, target = `model-${profile}-${route}`;
 					await compileCaller(root, profile, classpath, target, environment);
 					const args = ["-cp"

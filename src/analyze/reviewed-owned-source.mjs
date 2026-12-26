@@ -6,6 +6,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { reviewedParameterSource } from "../binding-ir/public-parameters.mjs";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { canonicalizeJsonValue, BindingIrCanonicalError } from "../binding-ir/canonical.mjs";
 import { validateOwnedAggregateBindingIr } from "../binding-ir/contract.mjs";
@@ -18,7 +19,7 @@ import { compilerExportSelection, validateExportConfiguration } from "./export-c
 import { callbackSemanticSignature } from "./callback-signature.mjs";
 import { checkedRefinementSelection } from "./checked-refinement-selection.mjs";
 import { createMetadataRequest } from "./elaborated-metadata.mjs";
-import { assertReviewedSourceConfiguration, validateReviewedSourceIdentity, reviewedContractDifference, readReviewedSource } from "./reviewed-source.mjs";
+import { assertReviewedSourceConfiguration, claimSelectionKey, reviewedClaimContracts, validateReviewedSourceIdentity, reviewedContractDifference, readReviewedSource } from "./reviewed-source.mjs";
 
 const same = (left, right) => canonicalJson(left) === canonicalJson(right);
 const hash = document => sha256(canonicalizeJsonValue(document));
@@ -94,7 +95,7 @@ const checkReview = document => {
 		// owned; every other definition and every declaration-level key stays closed.
 		const record = !declaration && !callbackName && item.kind === "record";
 		let allowed = [];
-		if(declaration) allowed = [refinementKey, erasedProofsKey];
+		if(declaration) allowed = [refinementKey, erasedProofsKey, claimSelectionKey];
 		else if(callbackName) allowed = [refinementKey];
 		else if(record) allowed = [erasedProofsKey];
 		reject(Object.keys(item.source.extensions).some(key => !allowed.includes(key))
@@ -372,12 +373,13 @@ export const reviewedOwnedSourceSelection = review => {
 		})
 		.filter(([, contract]) => Object.keys(contract).length)
 		.sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0));
+	const selectedContracts = reviewedClaimContracts(document, contracts);
 	return { exports: document.declarations.map(item => item.source.declaration).sort()
 		, resources: document.types.filter(type => type.kind === "resource").map(item => item.source.declaration).sort()
 		, arities: document.declarations.filter(item => item.result.type.kind === "named" && callbacks.has(item.result.type.id))
 			.map(item => [item.source.declaration, item.parameters.length + Number(item.receiver !== null)]).sort(([a], [b]) => a.localeCompare(b))
 		, ownedAggregates: structuredClone(document.aggregatePolicy)
-		, ...(Object.keys(contracts).length ? { contracts } : {}) };
+		, ...(selectedContracts ? { contracts: selectedContracts } : {}) };
 };
 
 /**
@@ -415,7 +417,7 @@ export const readReviewedOwnedSource = async (projectRoot, inventory, signal) =>
  */
 export const readNativeReviewedSource = async (projectRoot, inventory, signal, ownedGraphs = false) => {
 	if(inventory.configurationRecord?.configuration?.hostImports)
-		fail("invalid-host-project", "A host import contract describes application members, not the application's reviewed exports; build it with the single package target that supplies those members (pypi, rubygems, maven, nuget, or cpan)");
+		fail("invalid-host-project", "Host imports describe application members, not the application's reviewed exports. Build with a single package target that supplies those members.");
 	try
 	{ return await readReviewedSource(projectRoot, inventory, signal); }
 	catch(error)
@@ -462,6 +464,7 @@ const retainAnnotations = (reviewed, compiled) => {
 		: item.result;
 	return { ...compiled, documentation: structuredClone(reviewed.documentation)
 		, declarations: compiled.declarations.map(item => ({ ...item, documentation: structuredClone(declarations.get(item.id).documentation)
+			, source: reviewedParameterSource(item, declarations.get(item.id))
 			, result: result(item, declarations.get(item.id))
 			, parameters: parameters(item.parameters, declarations.get(item.id).parameters) }))
 		, errors: compiled.errors.map(item => ({ ...item, documentation: structuredClone(errors.get(item.id).documentation) }))

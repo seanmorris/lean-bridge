@@ -11,7 +11,7 @@ import { canonicalJson, sha256 } from "../capsule/node.mjs";
 
 export const javascriptWasmOwnedPins = Object.freeze({
 	leanCommit: "f3b06c705e6c85f5314019d5d3baab0fec5b580c"
-	, patchSetSha256: "743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3"
+	, patchSetSha256: "03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98"
 	, emscriptenVersion: "6.0.6"
 	, emscriptenCommit: "ce75e06884093bcefb86a6b8fd56a5d62a4cc245"
 	, emsdkCommit: "9981799f744be74ac67b1c1813ff172f63be0630"

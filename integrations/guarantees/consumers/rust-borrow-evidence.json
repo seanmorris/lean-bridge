@@ -1,0 +1,48 @@
+[
+  {
+    "route": "ordinary",
+    "parameter": "value",
+    "receiptSha256": "35ed0b2c0d2c1c920405de12487731b4860d4bdf3380af10b865be96aa0bdaa8",
+    "archives": [
+      {
+        "bytes": 53960461,
+        "path": "archives/borrow-1.0.0.crate",
+        "sha256": "625795486efa61fa4f57ecb9e5d91651f7052dd1709b6a90b26c6196794bb6f1"
+      }
+    ],
+    "bindingIrSha256": "b14b4dcc6027bd950bb8c30d012e521f354c6a9c2b98fe15b4207ae809806ee6",
+    "apiSha256": "d41bf43bd006b4d685a21fd52f8907066ab707a6bd28dd368f86c5e148afb367",
+    "clientSha256": "ab05c0b9bc2c32b44b62910221171d8c26483b57de5f2c48b68889e6a385914d",
+    "name": "borrow",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "rejected": [
+      "E0382",
+      "E0308",
+      "E0277"
+    ],
+    "output": "rejected=borrow,ancestor expired=true retained=42 closure=42"
+  },
+  {
+    "route": "reviewed",
+    "parameter": "owner0",
+    "receiptSha256": "d4c2c264d630e099b4a7e2df368ecebd395ed1e4e3c8b4a9034c29e3f788f9c0",
+    "archives": [
+      {
+        "bytes": 53968583,
+        "path": "archives/borrow-1.0.0.crate",
+        "sha256": "32f3c69aa9d06ae071ccc9118964a79bad8e4687b01940a80bcef5854f66486e"
+      }
+    ],
+    "bindingIrSha256": "64ca9f89f6b37d18721404802751715b70ad57a44d8f8f8f1d4521c55c4a06ba",
+    "apiSha256": "b0053baf1a484013a96dc974542ea561ddc60c30bed3c97f59537ac5dcafbac0",
+    "clientSha256": "ab05c0b9bc2c32b44b62910221171d8c26483b57de5f2c48b68889e6a385914d",
+    "name": "borrow",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "rejected": [
+      "E0382",
+      "E0308",
+      "E0277"
+    ],
+    "output": "rejected=borrow,ancestor expired=true retained=42 closure=42"
+  }
+]

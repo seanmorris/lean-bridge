@@ -27,13 +27,17 @@ export const renderWitGraphCallableHostHeader = model => {
 
 const callbackBodies = model => {
 	const abi = nativeCallableGraphCarrierAbi(model.native.descriptor, model.ir);
-	const refusing = new Set(componentStructuredClosureRefusals(abi)?.sites.map(item => item.bindingId));
+	const refusing = new Set(componentStructuredClosureRefusals(abi, { finDirections: Boolean(model.checks?.current) })?.sites.map(item => item.bindingId));
 	return [...model.callbacks.values()].map(callback => {
 		const index = tag(model, callback), result = callback.result;
 		// Only a closure whose native call records its first refused position has text to read;
 		// every other failure, and every other closure, keeps the fixed message.
 		const closureFailure = refusing.has(callback.id)
-			? `{ const char *refusal = status == 1 ? ${model.prefix}_callable_graph_error() : NULL;
+			? `{${model.checks?.locations ? `
+      if (status == 1 && session->frame->issue) {
+        if (!lb_gc_location(session->frame->issue, ${callback.parameters.length})) status = 2;
+      }` : ""}
+      const char *refusal = status == 1 ? ${model.prefix}_callable_graph_error() : NULL;
       if (refusal) lb_record_text(session, refusal, strlen(refusal));
       else lb_record_text(session, "Native Lean closure call failed", sizeof("Native Lean closure call failed") - 1); }`
 			: 'lb_record_text(session, "Native Lean closure call failed", sizeof("Native Lean closure call failed") - 1);';
@@ -87,10 +91,24 @@ ${callback.direction === "host" ? "" : `static inline void lb_graph_owned_drop_$
 
 const importBodies = model => witGraphCallableFunctions(model).map((fn, index) => {
 	const returned = fn.result.kind === "callback", result = fn.result;
+	const tracks = node => !fn.callback && model.checks?.recovery && node.direction === "host";
+	const hosts = fn.parameters.flatMap((node, i) => tracks(node) ? [{ node, i }] : []);
+	// A caller may pass one token in several slots. A distinct trampoline for
+	// each slot identifies the actual callback without changing the token.
+	const trampolines = hosts.map(({ node, i }) => {
+		const args = node.parameters.map((n, j) => `const ${n.name} *arg${j}`);
+		return `static uint32_t lb_reply_${index}_${i}(void *data, ${args.concat(node.result.name + " *out").join(", ")}) {
+  lb_entry *entry = lb_graph_callback_entry(data, ${tag(model, node)});
+  if (!entry) return 1;
+  entry->session->frame->last_callback = ${i};
+  return lb_graph_callback_${tag(model, node)}(data, ${args.map((_, j) => "arg" + j).concat("out").join(", ")});
+}
+`;
+	}).join("");
 	const call = fn.callback ? `lb_graph_callback_${tag(model, fn.callback)}(entry0, ${fn.parameters.slice(1).map((_, i) => `&arg${i + 1}`).concat("&value").join(", ")})`
 		: `${fn.native}(${fn.parameters.map((_, i) => `&arg${i}`).concat("&value").join(", ")})`;
 	return `
-static wasmtime_error_t *lb_call_${index}(void *data, wasmtime_context_t *context,
+${trampolines}static wasmtime_error_t *lb_call_${index}(void *data, wasmtime_context_t *context,
     const wasmtime_component_func_type_t *type, wasmtime_component_val_t *args, size_t count,
     wasmtime_component_val_t *results, size_t result_count) {
   (void)type; (void)context;
@@ -109,9 +127,12 @@ ${fn.parameters.map((node, i) => node.kind === "callback"
 ${fn.parameters.map((node, i) => node.kind === "callback"
 		? `  failure = lb_borrow(session, context, &args[${i}], ${tag(model, node)}, &entry${i});
   if (failure) goto done;
-${fn.callback ? "" : `${node.direction === "host" ? `  if (!entry${i}->recovery) { failure = wasmtime_error_new("Missing callback Subtype recovery"); goto done; }\n` : ""}  arg${i} = (${node.name}){.call = lb_graph_callback_${tag(model, node)}, .context = entry${i}${node.direction === "host" ? `, .recovery = entry${i}->recovery` : ""}};`}`
+${fn.callback ? "" : `${node.direction === "host" ? `  if (!entry${i}->recovery) { failure = wasmtime_error_new("Missing callback Subtype recovery"); goto done; }\n` : ""}  arg${i} = (${node.name}){.call = ${tracks(node) ? `lb_reply_${index}_${i}` : `lb_graph_callback_${tag(model, node)}`}, .context = entry${i}${node.direction === "host" ? `, .recovery = entry${i}->recovery` : ""}};`}`
 		: `  if (!lb_graph_decode_${node.index}(&args[${i}], &input, &arg${i})) { failure = wasmtime_error_new("Invalid WIT graph input, conversion limit or allocation failure"); goto done; }`).join("\n")}
-  uint32_t native_status = ${call};
+  uint32_t native_status = ${call};${hosts.length ? `
+  if (native_status == 10 && !session->poisoned && session->frame->issue)
+    *session->frame->issue = (${model.checks.issue}){.argument = session->frame->last_callback,
+      .code = "validation.callback.result", .path = "[\\"result\\"]"};` : ""}
   if (native_status) { failure = wasmtime_error_new(${fn.callback ? '"WIT callback failed"' : 'native_status == 10 ? "Host callback result failed its Lean constructor" : "Native Lean graph call failed"'}); goto done; }
   if (session->poisoned || session->closing) { failure = wasmtime_error_new("WIT callback failed or session closed"); goto done; }
 ${returned ? `  if (!value) { lean_bridge_native_runtime_retire(); failure = wasmtime_error_new("Missing native closure identity; runtime retired"); goto done; }
@@ -153,7 +174,7 @@ export const renderWitGraphCallableHostSource = (model, componentBytes) => {
 #include <stdlib.h>
 #include <string.h>
 ${renderWitGraphConversions(model, { allRoots: true })}
-${prelude}
+${prelude}${model.checks?.location ?? ""}
 typedef struct { uint64_t token; } lb_graph_lease;
 ${callbackBodies(model)}
 ${importBodies(model)}

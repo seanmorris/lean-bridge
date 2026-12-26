@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { jvmParameterNames } from "./editor.mjs";
 import { compilePrimitiveCSurface } from "../c/primitive-surface.mjs";
 import { sha256 } from "../../capsule/node.mjs";
 
@@ -106,6 +107,7 @@ export const compileCopiedJvmModel = ir => {
 	for(const fn of surface.functions)
 	{
 		fn.publicName = camel(fn.field);
+		fn.parameterNames = jvmParameterNames(fn.declaration) ?? fn.declaration.parameters.map((_, n) => "arg" + n);
 		if(functionNames.has(fn.publicName) || reserved.has(fn.publicName) || keywords.has(fn.publicName)) fail(fn.declaration, `Java function name collides: ${fn.publicName}`);
 		functionNames.add(fn.publicName);
 	}

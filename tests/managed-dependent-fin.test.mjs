@@ -141,6 +141,26 @@ for(const [profile, render] of Object.entries(hosts))
 		if(kotlin) assert.doesNotMatch(JSON.stringify(kotlin), /Checked Lean Fin bounds/);
 	});
 
+test("C# checked factories follow named input checks without changing legacy slots", () => {
+	const ir = dependentFinReviewedIr();
+	const render = () => renderCopiedDotnetPackage(compileCopiedDotnetModel(ir));
+	const root = "src/LeanBridge.Dependentfin/";
+	assert.equal(render()[root + "Checked.cs"], undefined);
+	const fn = ir.declarations.find(d => d.name === "mirror");
+	fn.source.extensions["lean-lang.org/parameter-names"] = ["limit", "class"];
+	fn.documentation.summary = "Check x < n & keep it. </summary>\n<see/>";
+	const files = render();
+	const api = files[root + "Api.cs"], checked = files[root + "Checked.cs"];
+	assert.ok(api.includes('name="class">class is below limit.</param>'));
+	assert.match(api, /Mirror\(.* @limit, .* @class\)/u);
+	assert.doesNotMatch(api, /<see\/>/u);
+	assert.match(checked, /public sealed class MirrorInput/u);
+	assert.match(checked, /private MirrorInput\(/u);
+	assert.doesNotMatch(checked, /LabelInput|DllImport|nint/u);
+	assert.match(files[root + "Runtime.cs"], /EntryPoint = "lb_checked_[a-f0-9]{24}"/u);
+	assert.deepEqual(JSON.parse(files["binding-manifest.json"]).publicFiles, [root + "Api.cs", root + "Checked.cs"]);
+});
+
 test("a static Fin keeps its previous documentation without the dependent paragraph", () => {
 	const ir = dependentFinReviewedIr();
 	refinements(ir, "mirror").parameters[1] = { kind: "fin", bound: "10" };

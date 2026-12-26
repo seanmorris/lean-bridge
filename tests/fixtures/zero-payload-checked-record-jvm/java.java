@@ -21,7 +21,7 @@ final class Consumer {
         calls++;
         try { call.run(); }
         catch (IllegalArgumentException error) {
-            return error.getClass() == IllegalArgumentException.class
+            return error.getClass() == org.leanbridge.zeropayloadcheckedrecords.Api.ValidationException.class
                 && expected.equals(error.getMessage());
         }
         return false;

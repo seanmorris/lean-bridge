@@ -9,6 +9,25 @@ import assert from 'node:assert/strict';
  */
 export async function checkLab(page, slug)
 {
+	if(slug === 'lean-topological-sort')
+	{
+		const order = page.locator('#schedule .order');
+		await order.first().waitFor();
+		const initial = await order.locator('span').allTextContents();
+		assert.equal(initial.length, 8);
+		assert(initial.indexOf('Schema') < initial.indexOf('API'));
+		await page.locator('#cycle-preset').click();
+		await page.locator('#cycle-groups p').first().waitFor();
+		assert.match(await page.locator('#cycle-groups').innerText(), /Schema.*API.*Release/);
+		const loop = await page.locator('#schedule .cycle span').allTextContents();
+		assert(loop.length > 2);
+		assert.equal(loop[0], loop.at(-1));
+		await page.locator('#cycle-preset').click();
+		await order.first().waitFor();
+		assert(await page.locator('#cycle-groups').isHidden());
+		assert.deepEqual(await order.locator('span').allTextContents(), initial);
+		return;
+	}
 	if(slug === 'lean-dijkstra')
 	{
 		await page.locator('#status.ready').waitFor();
@@ -24,6 +43,50 @@ export async function checkLab(page, slug)
 	await settle();
 	switch(slug)
 	{
+		case 'lean-policy':
+		{
+			assert.equal(await text('[data-verdict]'), 'Denied by rule');
+			assert.equal(await text('[data-grants]'), 'Editor');
+			assert.equal(await text('[data-vetoes]'), 'Freeze');
+			await click('[data-key="0-2"]');
+			assert.equal(await text('[data-verdict]'), 'Allowed');
+			await click('[data-loop]');
+			assert.equal(await text('[data-effective]'), 'Editor, Writer');
+			assert.equal(await text('[data-verdict]'), 'Denied by default');
+			await click('[data-key="grant-1"]');
+			assert.equal(await text('[data-verdict]'), 'Allowed');
+			await click('[data-key="deny-1"]');
+			assert.equal(await text('[data-verdict]'), 'Denied by rule');
+			await click('[data-clear]');
+			assert.equal(await text('[data-effective]'), 'None');
+			await click('[data-freeze]');
+			assert.equal(await text('[data-vetoes]'), 'Freeze');
+			break;
+		}
+		case 'lean-discount':
+		{
+			assert.equal(await text('[data-paid="0"]'), '$18.49');
+			await click('[data-return="0"]');
+			assert.equal(await text('[data-credit]'), '$9.24');
+			await click('[data-retry]');
+			assert.equal(await text('[data-credit]'), '$9.24');
+			assert.match(await text('[data-log]'), /already refunded/);
+			await click('[data-return="0"]');
+			assert.equal(await text('[data-credit]'), '$18.49');
+			assert(await host.locator('[data-return="0"]').isDisabled());
+			await click('[data-equal]');
+			assert.equal(await text('[data-credit]'), '$0.00');
+			assert.deepEqual(await host.locator('[data-share]').allTextContents(), ['$3.34', '$3.33', '$3.33']);
+			await click('[data-tamper]');
+			assert.match(await text('[data-check-result]'), /Rejected/);
+			await host.locator('[data-slider]').fill('2500');
+			await host.locator('[data-cart] input').first().uncheck();
+			assert.match(await text('[data-note]'), /exceeds/);
+			assert(await host.locator('[data-return="1"]').isDisabled());
+			await click('[data-reset]');
+			assert.equal(await text('[data-coupon]'), '$10.00');
+			break;
+		}
 		case 'lean-life':
 		{
 			await click('[data-pattern="blinker"]');
@@ -88,6 +151,30 @@ export async function checkLab(page, slug)
 			const links = await host.locator('svg').boundingBox();
 			const gates = await host.locator('.gates').boundingBox();
 			assert.equal(links.height, gates.height);
+			await click('[data-check]');
+			assert.match(await text('[data-verdict]'), /Accepted: 4 pairs, 4 marks/);
+			assert.match(await text('.stat'), /4 of 5 parked · Maximum reached/);
+			await click('[data-clear]');
+			const options = await host.locator('svg').innerHTML();
+			for(const [mode, reason] of [
+				['invalid', /not an edge/], ['double', /same endpoint/]
+				, ['cover', /misses an edge/], ['short', /size differ/]
+			]){
+				await host.locator('[data-proposal]').selectOption(mode);
+				await click('[data-check]');
+				assert.match(await text('[data-verdict]'), reason);
+				assert.match(await text('.stat'), /0 of 5/);
+				assert.equal(await host.locator('svg').innerHTML(), options);
+				assert(await host.locator('[data-fallback]').isVisible());
+			}
+			await click('[data-fallback]');
+			await settle();
+			assert.match(await text('.stat'), /4 of 5 parked · Maximum reached/);
+			assert(await host.locator('[data-fallback]').isHidden());
+			await click('input');
+			await host.locator('[data-proposal]').selectOption('original');
+			await click('[data-check]');
+			assert.match(await text('[data-verdict]'), /Accepted: 5 pairs, 5 marks/);
 			break;
 		}
 		case 'lean-voxel':
@@ -110,6 +197,36 @@ export async function checkLab(page, slug)
 			await click('[data-reset]');
 			await settle();
 			assert.equal(await text('.track:last-of-type span'), result);
+			break;
+		}
+		case 'lean-yaml':
+		{
+			const headline = pattern => host.locator('[data-headline]').filter({ hasText: pattern }).waitFor();
+			const press = name => host.getByRole('button', { name, exact: true }).click();
+			assert.equal(await host.locator('.yaml-samples button').count(), 11);
+			await headline(/^Parsed · 1 document · \d+ values/);
+			assert.equal(await host.locator('.yaml-tree').count(), 1);
+			// A block of text followed by another key, which the package's older parser reads.
+			await press('CI workflow');
+			await headline(/^Parsed · 1 document/);
+			await press('Written back');
+			await host.locator('[data-view] pre').filter({ hasText: 'run: |' }).waitFor();
+			await press('Two documents');
+			await headline(/^Parsed · 2 documents/);
+			await press('Missing bracket');
+			await headline(/^Refused$/);
+			assert.match(await text('[data-view] pre'), /^unterminated flow collection/);
+			assert.equal(await text('[data-line]'), 'Select line 1');
+			await press('Nested aliases');
+			await host.locator('[data-view] pre').filter({ hasText: '490329064 values' }).waitFor();
+			// Text the visitor types, not a sample.
+			await host.locator('[data-input]').fill('port: "8080"\ncount: 3\n');
+			await headline(/^Parsed · 1 document · 5 values/);
+			await press('Values');
+			assert.equal(await text('.yaml-value[data-type="string"]'), '"8080"');
+			assert.equal(await text('.yaml-value[data-type="integer"]'), '3');
+			await press('Canonical');
+			assert.equal(await text('[data-view] pre'), '{"port": "8080", "count": "3"}');
 			break;
 		}
 		default: throw Error('No package workbench check: ' + slug);

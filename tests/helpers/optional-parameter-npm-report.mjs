@@ -205,7 +205,8 @@ console.log(JSON.stringify(checkOptionalParameters(api)));
 	assert.equal((await read("index.mjs")).toString(), expectedCaller);
 	assert.equal(report.callerSha256, sha256(await read("index.mjs")));
 	assert.equal(report.declarationsSha256, sha256(await read("index.d.ts")));
-	for(const signature of optionalParameterTypescriptPatterns(options.route))
+	for(const signature of optionalParameterTypescriptPatterns(
+		options.route, options.producerCommit))
 		assert.match((await read("index.d.ts")).toString(), signature);
 	const handoff = await json("handoff/component-package-receipt.json");
 	assert.deepEqual(handoff, report.receipt);

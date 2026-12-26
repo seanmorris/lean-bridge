@@ -18,8 +18,11 @@ import { analyzeJavaScriptCoverage } from "./coverage.mjs";
 import { javaScriptIOAbi } from "../../abi/component-sync-io.mjs";
 import { sha256 } from "../../capsule/node.mjs";
 import { emitCopiedValidators } from "./copied-validators.mjs";
+import { checkedInputFiles } from "./checked-inputs.mjs";
 import { compileOwnedJavaScriptPackageModel, renderOwnedJavaScriptPackageLayout } from "./owned-package.mjs";
 import { emitJavaScriptDefaults } from "./default-value.mjs";
+import { javascriptSignatures } from "./parameter-names.mjs";
+import { editorComment, editorText } from "./editor-docs.mjs";
 import { javaScriptTaskAbi } from "../../abi/javascript-wasm-tasks.mjs";
 
 const fail = (code, message, details = {}) => {
@@ -118,7 +121,7 @@ const deliveredType = (declaration, typeMap, threaded = false, immediate = false
 };
 
 const docComment = (documentation, extra = []) => {
-	const lines = [documentation.summary, documentation.details, ...extra].filter(Boolean);
+	const lines = [documentation.summary, documentation.details, ...extra].filter(Boolean).map(editorText);
 	return ["/**", ...lines.map(line => ` * ${line}`), " */"].join("\n");
 };
 
@@ -314,9 +317,10 @@ const ensureUniqueSurface = ir => {
 	if(hostSubtypeCallbacks(ir).size) addExport("withRecovery", "generated checked-callback recovery helper");
 };
 
-const emitDeclarations = (ir, typeMap, threaded = false, immediate) => {
+const emitDeclarations = (original, typeMap, threaded = false, immediate) => {
+	const ir = javascriptSignatures(original);
 	const output = [
-		`// Generated from Binding IR SHA-256 ${hashBindingIr(ir)}.`
+		`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`
 		, `import { runtime } from "./internal/runtime.mjs";`
 		, `import * as validate from "./internal/validators.mjs";`
 		, ""
@@ -577,7 +581,7 @@ const emitDeclarations = (ir, typeMap, threaded = false, immediate) => {
 		{
 			const plan = compileGenericSpecializationV1(ir, declaration.id);
 			const parameter = declaration.parameters[0];
-			output.push(docComment(declaration.documentation));
+			output.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));
 			output.push(`export function ${declaration.name}(${parameter.name}) {`);
 			for(const branch of plan.branches)
 			{
@@ -605,30 +609,23 @@ const emitDeclarations = (ir, typeMap, threaded = false, immediate) => {
 			// Do not add "async": it would wrap and lose the native Promise's
 			// cancellation method. Iterator failures occur at next(), not open().
 			const translate = declarationErrors(ir,declaration).length ? ", translateDeclaredError" : "";
-			output.push(docComment(declaration.documentation)
+			output.push(editorComment(ir, declaration) ?? docComment(declaration.documentation)
 				, `export function ${declaration.name}(${declaration.parameters.map(p => p.name).join(", ")}) {`
 				, `  return runtime.invoke(${quote(declaration.id)}, Array.from(arguments)${translate});`, "}", "");
 			exports.push(declaration.name); continue;
 		}
 		const refinements = declarationRefinements(declaration, ir.types);
-		const parameterExpressions = declaration.parameters.map(parameter => parameter.name);
 		const asyncPrefix = declaration.resultMode === "promise" ? "async " : "";
-		output.push(docComment(declaration.documentation));
+		output.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));
 		output.push(
 			`export ${asyncPrefix}function ${declaration.name}(${declaration.parameters.map(parameter => parameter.name).join(", ")}) {`,
 		);
-		emitJavaScriptDefaults(output, declaration.parameters, typeMap, "  ");
-		declaration.parameters.forEach((parameter, index) => {
-      output.push(
-        `  validate.${validatorName(parameter.type, typeMap)}(${parameter.name}, ${quote(`${declaration.name}.${parameter.name}`)});`,
-      );
-			emitFinCheck(output, refinements.parameters[index], parameter.name, `${declaration.name}.${parameter.name}`, "  ", parameterExpressions);
-		});
+		emitInputChecks(output, declaration, typeMap, refinements);
 		const operation = declaration.resultMode === "iterator" ? "iterate" : declaration.resultMode === "async-iterator" ? "iterateAsync" : "call";
-		const callbackWrapper = (type, value, path) => {
+		const callbackWrapper = (type, value, path, position = null) => {
 			const definition = typeMap.get(type.id);
 			if(definition?.kind !== "callback" || !(nominalRefinementEntries(ir.types).length || callbackDefinitionRefinement(definition, ir.types))) return value;
-			const wrapped = `validate.wrap${definition.name}(${value}, ${quote(path)})`;
+			const wrapped = `validate.wrap${definition.name}(${value}, ${quote(path)}, ${position})`;
 			return recoveryCallbacks.has(type.id) ? `runtime.prepareCallback(${value}, ${wrapped})` : wrapped;
 		};
 		const awaitPrefix = declaration.resultMode === "promise" ? "await " : "";
@@ -636,7 +633,7 @@ const emitDeclarations = (ir, typeMap, threaded = false, immediate) => {
 		const indent = mappedErrors.length > 0 ? "    " : "  ";
 		if(mappedErrors.length > 0) output.push("  try {");
 		output.push(
-			`${indent}const result = ${awaitPrefix}runtime.${operation}(${quote(declaration.id)}, [${declaration.parameters.map(parameter => callbackWrapper(parameter.type, parameter.name, `${declaration.name}.${parameter.name}`)).join(", ")}]${mappedErrors.length && immediate?.some(m=>m.cursor && m.id===declaration.id)?", translateDeclaredError":""});`,
+			`${indent}const result = ${awaitPrefix}runtime.${operation}(${quote(declaration.id)}, [${declaration.parameters.map((parameter, index) => callbackWrapper(parameter.type, parameter.name, `${declaration.name}.${parameter.name}`, index)).join(", ")}]${mappedErrors.length && immediate?.some(m=>m.cursor && m.id===declaration.id)?", translateDeclaredError":""});`,
 		);
 		if(new Set(["value", "promise"]).has(declaration.resultMode))
 		{
@@ -706,7 +703,10 @@ const emitValidators = (ir, typeMap) => {
 	});
 	const lines = [
 		"// Generated copied-value validators. This file is package-internal."
-		, "const invalid = (path, expected) => { throw new TypeError(`${path} must be ${expected}`); };"
+		, ...ir.types.some(type => type.kind === "callback") ? [
+			"const invalidPaths = new WeakMap();"
+			, "const invalid = (path, expected) => { const error = new TypeError(`${path} must be ${expected}`); invalidPaths.set(error, path); throw error; };"
+		] : ["const invalid = (path, expected) => { throw new TypeError(`${path} must be ${expected}`); };"]
 		, "export const assertUnit = (value, path) => { if (value !== undefined) invalid(path, \"undefined\"); return value; };"
 		, "export const assertBool = (value, path) => { if (typeof value !== \"boolean\") invalid(path, \"boolean\"); return value; };"
 		, "export const assertUint8 = (value, path) => { if (!Number.isInteger(value) || value < 0 || value > 0xff) invalid(path, \"uint8\"); return value; };"
@@ -762,19 +762,20 @@ const emitValidators = (ir, typeMap) => {
 	return `${lines.join("\n")}\n${emitCopiedValidators(ir, typeMap, validatorName)}`;
 };
 
-const emitTypeScript = (ir, typeMap, threaded = false, immediate) => {
+const emitTypeScript = (original, typeMap, threaded = false, immediate) => {
+	const ir = javascriptSignatures(original);
+	const ownedCallable = ir.declarations.some(declaration =>
+		declaration.result.type.kind === "named"
+		&& typeMap.get(declaration.result.type.id)?.kind === "callback"
+		&& declaration.result.ownership === "lease");
+	const disposable = ownedCallable || ir.types.some(type => type.kind === "resource");
 	const lines = [
-		`// Generated from Binding IR SHA-256 ${hashBindingIr(ir)}.`
+		`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`
+		, ...disposable ? ['/// <reference lib="esnext.disposable" />'] : []
 		, ...emitTypeDeclarations(ir, typeMap)
 	];
-	if(
-		ir.declarations.some(
-			declaration =>
-				declaration.result.type.kind === "named"
-        && typeMap.get(declaration.result.type.id)?.kind === "callback"
-        && declaration.result.ownership === "lease",
-		)
-	) {
+	if(ownedCallable)
+	{
 		lines.push(
 			"export interface LeanOwnedCallable {",
 			"  readonly disposed: boolean;",
@@ -851,7 +852,7 @@ const emitTypeScript = (ir, typeMap, threaded = false, immediate) => {
 	for(const declaration of ir.declarations)
 	{
 		if(consumed.has(declaration.id)) continue;
-		lines.push(docComment(declaration.documentation));
+		lines.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));
 		if(declaration.typeParameters.length > 0)
 		{
 			const plan = compileGenericSpecializationV1(ir, declaration.id);
@@ -938,6 +939,16 @@ export const compileJavaScriptPackageModel = (ir, threadedTaskIdentity, immediat
 	return Object.freeze({ ir, typeMap, ...(taskAbi ? {threaded: true} : {}), ...immediate?{immediate}:{} });
 };
 
+const emitInputChecks = (output, declaration, typeMap, refinements) => {
+	const expressions = declaration.parameters.map(parameter => parameter.name);
+	emitJavaScriptDefaults(output, declaration.parameters, typeMap, "  ");
+	declaration.parameters.forEach((parameter, index) => {
+		const path = `${declaration.name}.${parameter.name}`;
+		output.push(`  validate.${validatorName(parameter.type, typeMap)}(${parameter.name}, ${quote(path)});`);
+		emitFinCheck(output, refinements.parameters[index], parameter.name, path, "  ", expressions);
+	});
+};
+
 /**
  * Renders and lays out deterministic JavaScript package files from one model.
  *
@@ -947,6 +958,8 @@ export const renderJavaScriptPackageLayout = model => {
 	if(model.kind === "owned-javascript-package") return renderOwnedJavaScriptPackageLayout(model);
 	const { ir, typeMap } = model;
 	const generated = emitDeclarations(ir, typeMap, model.threaded, model.immediate);
+	const checked = checkedInputFiles(javascriptSignatures(ir), (output, item) =>
+		emitInputChecks(output, item, typeMap, declarationRefinements(item, ir.types)));
 	const packageManifest = {
 		version: ir.component.version
 		, type: "module"
@@ -958,6 +971,9 @@ export const renderJavaScriptPackageLayout = model => {
 				, import: "./index.mjs"
 				, default: "./index.mjs"
 			}
+			, ...checked["checked.mjs"] ? { "./checked": {
+				types: "./checked.d.ts", import: "./checked.mjs", default: "./checked.mjs"
+			} } : {}
 		}
 		, files: [
 			"index.mjs"
@@ -965,6 +981,7 @@ export const renderJavaScriptPackageLayout = model => {
 			, "README.md"
 			, "binding-manifest.json"
 			, "internal"
+			, ...Object.keys(checked)
 		]
 	};
 	const generatedFiles = [
@@ -974,6 +991,7 @@ export const renderJavaScriptPackageLayout = model => {
 		, "README.md"
 		, "binding-manifest.json"
 		, "package.json"
+		, ...Object.keys(checked)
 	];
 	const manifest = {
 		schemaVersion: 1
@@ -994,6 +1012,7 @@ export const renderJavaScriptPackageLayout = model => {
 		, "README.md": emitDocumentation(ir)
 		, "binding-manifest.json": `${JSON.stringify(manifest, null, 2)}\n`
 		, "package.json": `${JSON.stringify(packageManifest, null, 2)}\n`
+		, ...checked
 	};
 	return Object.freeze(files);
 };

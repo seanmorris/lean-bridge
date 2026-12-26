@@ -15,13 +15,16 @@ import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { verifyNativeFiles } from "../src/build/native-artifacts.mjs";
 import { compilePrimitiveCSurface } from "../src/backends/c/primitive-surface.mjs";
+import { generateCBindingPackage } from "../src/backends/c/generate.mjs";
+import { fixedWidthHelp } from "../src/backends/c/editor.mjs";
+import { checkedFixedWidth } from "../src/backends/c/checked-gmp.mjs";
 import { createNativeModel } from "../src/build/native-model.mjs";
 import { nativeMetadataFixture } from "./helpers/native-metadata.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { checkGmpCopiedFaults } from "./helpers/c-gmp-faults.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_NATIVE_C_TEST === "1";
-const environment = { ...process.env, LEAN_BRIDGE_LEAN_PREFIX: process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2"), LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
+const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2"), LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
 const run = (command, args, cwd, env = environment) => processBuildRunner.capture({ command, args, cwd, env });
 const json = async path => JSON.parse(await readFile(path, "utf8"));
 const scalars = [
@@ -275,6 +278,38 @@ test("copied C admission rejects cycles, ambiguous type names and field spelling
 		const ir = structuredClone(model.bindingIr); change(ir);
 		assert.throws(() => compilePrimitiveCSurface(ir), error => error.code === "unsupported-native-c-signature" && error.details.source.path === "Sample.lean");
 	}
+});
+
+test("C fixed-width checked inputs preserve the ordinary ABI and snapshot nested options without GMP", async t => {
+	const input = nativeMetadataFixture();
+	const projection = input.metadata.modules[0].declarations[0].projection;
+	const base = projection.result;
+	const abi = { cType: "lean_object*", box: "lean_box", unbox: "lean_unbox", heap: true };
+	const element = {
+		kind: "refinement", base, abi: base.abi
+		, predicate: { kind: "subtype", constructor: "Sample.check" }
+	};
+	projection.parameters[0].type = { kind: "array", element: { kind: "option", element, abi }, abi };
+	const component = { id: "sample@1.0.0", name: "sample", version: "1.0.0" };
+	const { bindingIr: ir } = createNativeModel({ ...input, component }, { refinements: true });
+	const surface = () => compilePrimitiveCSurface(ir, { compounds: true });
+	assert.equal(checkedFixedWidth(ir, surface(), fixedWidthHelp), null);
+	ir.declarations[0].source.extensions["lean-lang.org/parameter-names"] = ["class"];
+	const checked = checkedFixedWidth(ir, surface(), fixedWidthHelp);
+	const files = generateCBindingPackage(ir, fixedWidthHelp, checked);
+	assert.equal(files["src/sample.c"], generateCBindingPackage(ir)["src/sample.c"]);
+	assert.deepEqual(JSON.parse(files["binding-manifest.json"]).exports, [
+		"sample_increment", "sample_increment_try_new"
+		, "sample_increment_call", "sample_increment_drop"
+	]);
+	assert.match(files["include/sample.h"], /sample_increment_try_new\([^)]+ class_,/u);
+	assert.doesNotMatch(checked.source, /gmp\.h|mpz_/u);
+	const root = await mkdtemp(join(tmpdir(), "fixed-checked-"));
+	t.after(() => rm(root, { recursive: true, force: true }));
+	await saveLakeFile(root, "sample.h", files["include/sample.h"]);
+	await saveLakeFile(root, "checked.c", checked.source);
+	await run("cc", ["-std=c11", "-Wall", "-Wextra", "-Werror", "-c", "checked.c"], root);
+	await run("c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", "-x", "c++", "-fsyntax-only", "sample.h"], root);
 });
 
 test("copied type identity survives canonical JSON property order", () => {

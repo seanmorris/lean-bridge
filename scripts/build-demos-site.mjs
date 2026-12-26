@@ -9,18 +9,19 @@ import { createHash } from 'node:crypto';
 import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { demos, docPages, prerenderPaths } from '../site/registry.mjs';
+import { demos, docPages, documentationImages, prerenderPaths } from '../site/registry.mjs';
 import { normalizeBase, withBase } from '../site/paths.mjs';
 import { readBuildContext } from '../site/build-context.mjs';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const demoSlugs = new Set(demos.map(demo => demo.slug));
+// The SMGen build publishes some runtimes outside the demos tree. This assembler has no copy of those
+// to check, so it verifies the runtime and proof audit of the demos that keep both in their own folder.
+const localDemos = demos.filter(demo => !demo.runtimeBase);
 const rootFiles = new Set(['manifest.json']);
 const sharedFiles = new Set([
 	'packed-words.mjs'
 	, 'package-loader.mjs'
-	, 'gallery-Ozbhf3S5.wasm'
-	, 'gallery-C1T0Xxxh.mjs'
 	, 'package-bench.mjs'
 	, 'sha256.mjs'
 	, 'browser-benchmark.mjs'
@@ -38,21 +39,60 @@ const demoFiles = new Set([
 ]);
 
 /**
+ * Read the one hashed loader and the one Wasm file that a package record names.
+ *
+ * @param digests - The record's digests by published path.
+ * @param slug - Demo the record belongs to.
+ */
+export function sharedRuntimePair(digests, slug)
+{
+	const paths = Object.keys(digests).filter(file => file.startsWith('shared/')).sort();
+	if(paths.length !== 2 || paths.some(file => !/^shared\/gallery-[\w-]{8}\.(?:mjs|wasm)$/u.test(file))
+		|| !paths.some(file => file.endsWith('.mjs')) || !paths.some(file => file.endsWith('.wasm')))
+		throw new Error(`Invalid shared runtime for ${slug}`);
+	return paths;
+}
+
+/**
+ * Allow only the hashed loader and Wasm named by every package in this build.
+ *
+ * @param demoRoot - Directory containing the demo projects.
+ */
+export async function readGalleryRuntime(demoRoot)
+{
+	let pair;
+	for(const { slug, runtimeKind, runtimeBase } of demos)
+	{
+		// A package published away from the gallery root loads the runtime published there. The
+		// inventory authenticates that pair from the package's own record.
+		if(runtimeKind !== 'package' || runtimeBase) continue;
+		const { digests } = JSON.parse(await readFile(resolve(demoRoot, slug, 'runtime/package-info.json'), 'utf8'));
+		const paths = sharedRuntimePair(digests, slug);
+		pair ??= paths;
+		if(paths.some((file, i) => file !== pair[i])) throw new Error(`Different shared runtime for ${slug}`);
+	}
+	return pair ?? [];
+}
+
+/**
  * Limits copied demo files to public page dependencies, Lean sources, and receipts.
  *
  * @param localPath - Slash-separated path below the maintained demos directory.
+ * @param {string[]} [gallery] - Shared files selected by the package records.
  */
-export function allowedDemoPath(localPath)
+export function allowedDemoPath(localPath, gallery = [])
 {
 	if(!localPath) return true;
 	const parts = localPath.split('/');
 	if(parts.some(part => part.startsWith('.') || !part)) return false;
 	if(parts.length === 1)
 		return rootFiles.has(parts[0]) || parts[0] === 'shared' || demoSlugs.has(parts[0]);
-	if(parts[0] === 'shared') return parts.length === 2 && sharedFiles.has(parts[1]);
+	if(parts[0] === 'shared') return parts.length === 2 && (sharedFiles.has(parts[1]) || gallery.includes(localPath));
 	if(!demoSlugs.has(parts[0])) return false;
 	if(parts.length === 2 && parts[0] === 'lean-rendezvous' && parts[1] === 'images.bin') return true;
 	if(parts.length === 2 && parts[0] === 'lean-backoff' && parts[1] === 'worker.mjs') return true;
+	// The YAML demo's page: its worker, the deadline it keeps, the values view, and the sample documents.
+	if(parts.length === 2 && parts[0] === 'lean-yaml' && ['worker.mjs', 'engine.mjs', 'view.mjs', 'samples.mjs'].includes(parts[1])) return true;
 	if(demos.some(d => d.slug === parts[0] && d.runtimeKind === 'package')
 		&& ['example.mjs','runtime/package-info.json'].includes(parts.slice(1).join('/'))) return true;
 	if(parts.length === 2)
@@ -227,10 +267,11 @@ export async function assembleSite(options = {})
 		});
 	}
 	// Validate required inputs before creating or replacing the published directory.
+	const gallery = await readGalleryRuntime(demoRoot);
 	const permittedLean = new Set(execFileSync('git', ['ls-files', '-z', '--', 'demos'], {
 		cwd: root, encoding: 'utf8'
 	}).split('\0').filter(file => file.endsWith('.lean')).map(file => file.slice('demos/'.length)));
-	for(const demo of demos)
+	for(const demo of localDemos)
 	{
 		// React routes supply their own prerendered page and generated artifact alias.
 		if(demo.renderingMode !== 'react') await readFile(resolve(demoRoot, demo.slug, 'index.html'));
@@ -283,7 +324,7 @@ export async function assembleSite(options = {})
 			recursive: true
 			, filter: async source => {
 				const localPath = relative(demoRoot, source).replaceAll('\\', '/');
-				if(!allowedDemoPath(localPath)) return false;
+				if(!allowedDemoPath(localPath, gallery)) return false;
 				if(localPath.endsWith('.lean') && !permittedLean.has(localPath)) return false;
 				if((await lstat(source)).isSymbolicLink())
 					throw new Error(`Public demo inputs cannot be symlinks: ${localPath}`);
@@ -301,6 +342,8 @@ export async function assembleSite(options = {})
 			await mkdir(dirname(resolve(staging, destination)), { recursive: true });
 			await cp(resolve(client, source), resolve(staging, destination));
 		}
+		for(const [source, image] of Object.entries(documentationImages))
+			await cp(resolve(root, source), resolve(staging, image.file));
 		const routes = {
 			prerender: prerenderPaths
 			, docs: docPages
@@ -328,7 +371,7 @@ export async function assembleSite(options = {})
 			, artifacts: {}
 			, staticFiles: {}
 		};
-		for(const demo of demos)
+		for(const demo of localDemos)
 		{
 			const audit = JSON.parse(await readFile(resolve(staging, demo.slug, 'runtime/proof-audit.json'), 'utf8'));
 			for(const [file, expected] of Object.entries(audit.sourceFiles))

@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 
-export const nominalSubtypeDotnetCiBlock = `      - name: Install the isolated nominal C# SDK
+export const nominalSdk = `      - name: Install the isolated nominal C# SDK
         if: matrix.profile == 'dotnet'
         timeout-minutes: 20
         uses: actions/setup-dotnet@v6
@@ -13,7 +13,8 @@ export const nominalSubtypeDotnetCiBlock = `      - name: Install the isolated n
           DOTNET_INSTALL_DIR: \${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424
         with:
           dotnet-version: '8.0.424'
-      - name: Require nominal C# packages on the pinned SDK
+`;
+export const nominalChecks = `      - name: Require nominal C# packages on the pinned SDK
         if: matrix.profile == 'dotnet'
         timeout-minutes: 45
         env:
@@ -32,6 +33,8 @@ export const nominalSubtypeDotnetCiBlock = `      - name: Install the isolated n
           if-no-files-found: error
           retention-days: 30
 `;
+// The historical producer installed and exercised its SDK in adjacent steps.
+const nominalSubtypeDotnetCiBlock = nominalSdk + nominalChecks;
 const anchor = "      - name: Upload the .NET real-Lean type corpus report\n        if: always() && matrix.profile == 'dotnet'\n";
 
 /**
@@ -61,8 +64,9 @@ export const disableNominalSubtypeDotnetWorkflow = source => {
  * @param source - Complete current workflow.
  */
 export const assertNominalSubtypeDotnetWorkflow = source => {
-	assert.equal(enableNominalSubtypeDotnetWorkflow(disableNominalSubtypeDotnetWorkflow(source)), source);
-	const position = source.indexOf(nominalSubtypeDotnetCiBlock);
+	assert.equal(source.split(nominalSdk).length, 2);
+	assert.equal(source.split(nominalChecks + anchor).length, 2);
+	const position = source.indexOf(nominalChecks);
 	const job = [...source.slice(0, position).matchAll(/^ {2}([a-z][a-z0-9-]*):\n/gmu)].at(-1)?.[1];
 	assert.equal(job, "managed-consumers");
 	const body = source.split("\n  managed-consumers:\n")[1]?.split(/\n {2}[a-z][a-z0-9-]*:\n/u)[0];
@@ -75,7 +79,9 @@ export const assertNominalSubtypeDotnetWorkflow = source => {
 	assert.doesNotMatch(body, /^ {4}(?:if:|continue-on-error:)|LEAN_BRIDGE_NOMINAL_SUBTYPE_DOTNET_/mu);
 	const previous = "          test -s build/type-corpus/reviewed-native-dotnet.json\n";
 	assert.ok(body.includes(previous));
-	assert.ok(body.indexOf(previous) < body.indexOf(nominalSubtypeDotnetCiBlock));
+	assert.ok(body.includes(nominalSdk));
+	assert.ok(body.indexOf(nominalSdk) < body.indexOf("        run: npm run test:consumer:managed\n"));
+	assert.ok(body.indexOf(previous) < body.indexOf(nominalChecks));
 	assert.equal(source.split("          bash scripts/run-nominal-subtype-dotnet-ci.sh ").length, 2);
 	assert.match(source.split("\n  support-summary:\n")[1], /^ {6}- managed-consumers$/mu);
 };

@@ -41,7 +41,13 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 </ul>
 <div class="hero-actions"><a class="action-link" href="<?= $url('/demos/') ?>">Explore the demos →</a><a class="text-link" href="<?= $url('/docs/') ?>">Read the documentation →</a></div>
 </div>
+<div class="hero-art">
 <figure class="hero-model" aria-hidden="true" data-hero-model="<?= $url('assets/hero/lean-bridge.glb') ?>"></figure>
+<details class="hero-quote">
+<summary><q>How can the net amount of entropy of the universe be massively decreased?</q><span class="hero-quote-source">Isaac Asimov, <cite>“The Last Question”</cite></span></summary>
+<p>There is now sufficient data for a meaningful answer.</p>
+</details>
+</div>
 </header>
 <section class="home-steps" aria-labelledby="business-title">
 <h2 id="business-title" class="steps-heading">What Lean Bridge does</h2>
@@ -75,8 +81,8 @@ width({ lo: 10n, hi: 3n })
 <section class="home-evidence home-trust" aria-labelledby="trust-title">
 <div>
 <h2 id="trust-title">Releases are reproducible, <span class="nowrap">byte-for-byte</span></h2>
-<p>Nix pins the sources, compilers, and build flags. Lean Bridge builds its own releases twice from clean sources and compares the archives byte-for-byte before anything is published. For your own library, <a href="<?= $url('/docs/lean/setup/') ?>">the build tools depend on the target</a>. For every language, the build writes a receipt that lists each archive with its hash.</p>
-<p class="concept-links"><a href="<?= $url('/docs/lean/setup/') ?>#select-the-build-backend">Select the Nix build engine →</a><a href="<?= $url('/docs/publish/local-handoff/') ?>#reproduce-the-package">Reproduce a package →</a><a href="<?= $url('/docs/consume/receive-package/') ?>#verify-a-local-package-set">Verify a receipt →</a></p>
+<p>By default every build runs a pinned Nix toolchain, in Docker or natively, which fixes the sources, compilers, and build flags. Before <code>lean-bridge publish</code> uploads a package, it builds the package twice from clean checkouts and compares every file byte-for-byte. It refuses packages built with locally installed tools. Lean Bridge’s own releases are checked the same way, and every build writes a receipt that lists each archive with its hash.</p>
+<p class="concept-links"><a href="<?= $url('/docs/lean/setup/') ?>#select-the-build-backend">Choose Docker or Nix →</a><a href="<?= $url('/docs/publish/local-handoff/') ?>#reproduce-the-package">Reproduce a package →</a><a href="<?= $url('/docs/consume/receive-package/') ?>#verify-a-local-package-set">Verify a receipt →</a></p>
 </div>
 <figure><figcaption>Terminal</figcaption><pre><code>lean-bridge verify \
   --receipt \
@@ -112,6 +118,43 @@ theorem bounded (b c i : Nat) :
   Nat.min_le_left _ _
 
 <strong>-- Every base, cap, and attempt.</strong></code></pre></figure>
+</section>
+<section class="home-evidence editor-example" aria-labelledby="editor-title">
+<div>
+<h2 id="editor-title">Lean documentation in your editor</h2>
+<p>Lean Bridge includes parameter names and the Lean author’s notes in the package for your language. Your editor can show them as you write a function call.</p>
+<p>Here, the editor highlights <code>weights</code>, the third argument to <code>prepare</code>. Each weight is the cost of reaching the corresponding node in <code>targets</code>.</p>
+<p>Going straight from node 0 to node 2 costs 5. Going through node 1 costs <code>1 + 2 = 3</code>, so Dijkstra’s algorithm chooses that route.</p>
+<p class="concept-links"><a href="<?= $url('/demos/lean-dijkstra/') ?>#use-it">See the Dijkstra example →</a><a href="<?= $url('/docs/consume/') ?>#choose-your-language">Find your language guide →</a></p>
+</div>
+<?php foreach (['dark' => 'dijkstra-tooltip.png', 'light' => 'dijkstra-tooltip-light.png'] as $theme => $file): ?>
+<a class="editor-shot" data-lightbox data-shot="<?= $theme ?>" href="<?= $url('assets/' . $file) ?>" aria-haspopup="dialog">
+<img src="<?= $url('assets/' . $file) ?>" alt="TypeScript highlights weights in prepare(offsets, targets, weights) from @lean-bridge/dijkstra. The note from ShortestPath.lean says to prepare the graph once and reuse it for multiple queries." width="1380" height="696" loading="lazy" decoding="async">
+</a>
+<?php endforeach ?>
+</section>
+<section class="home-evidence value-example" aria-labelledby="values-title">
+<div>
+<h2 id="values-title">Values are marshaled, not serialized</h2>
+<p>JSON can’t represent a JavaScript function or a <code>bigint</code>. Lean Bridge generates code that converts arguments and results between your language and Lean. This conversion is called marshaling.</p>
+<p>Here, <code>callNat</code> receives a 31-digit integer and a JavaScript function. Lean calls the function while <code>callNat</code> runs, and JavaScript gets the exact sum back. If the function throws, the caller receives that exception.</p>
+<p>The same converters keep every digit of a <code>Nat</code>, embedded NUL characters in a string, and the bytes of a <code>ByteArray</code>. Each crossing copies the data, so a change you make afterward does not reach Lean. A function that Lean returns stays in Lean, and you call it until you dispose of it.</p>
+<p class="concept-links"><a href="<?= $url('/docs/reference/types/') ?>#generated-host-types">How each type converts →</a><a href="<?= $url('/docs/consume/javascript-typescript/') ?>#values-and-cleanup">Pass and return functions →</a><a href="<?= $url('/docs/concepts/ownership/') ?>">Release what Lean returns →</a></p>
+</div>
+<figure><figcaption>Lean</figcaption><pre><code>def callNat (value : Nat)
+    <strong>(callback : Nat → Nat)</strong> :
+    Nat :=
+  callback value</code></pre></figure>
+<figure><figcaption>JavaScript</figcaption><pre><code>callNat(1n &lt;&lt; 100n,
+  value =&gt; value + 1n)
+<strong>// Returns (1n &lt;&lt; 100n) + 1n.
+// Lean called the function.</strong>
+
+JSON.stringify(1n &lt;&lt; 100n)
+<strong class="rejected">// Throws a TypeError</strong>
+JSON.stringify(
+  value =&gt; value + 1n)
+<strong class="rejected">// Returns undefined</strong></code></pre></figure>
 </section>
 <section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><h2 id="start-title">Getting started</h2></div>
 <div class="start-paths">
@@ -154,6 +197,7 @@ theorem bounded (b c i : Nat) :
 <button type="button" aria-pressed="false" data-filter="<?= $escape($group) ?>"><?= $escape($group) ?> <span><?= count(array_filter($site['demos'], static fn($demo) => $demo['group'] === $group)) ?></span></button>
 <?php endforeach ?>
 </div></div>
+<p class="gallery-example" data-search="yaml parsing configuration file"><a class="text-link" href="<?= $url('/docs/concepts/adoption/') ?>#try-l4yaml">Try the L4YAML parser →</a> Compare YAML inputs and outputs in the adoption guide.</p>
 <p class="empty-gallery" role="status" hidden>No demos match. Try an algorithm name or a use case.</p>
 <div class="demo-groups" id="demo-grid">
 <?php foreach ($site['groups'] as $index => $group): ?>

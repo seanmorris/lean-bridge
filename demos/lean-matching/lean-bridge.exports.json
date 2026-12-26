@@ -5,12 +5,13 @@
   ],
   "exports": [
     "Matching.graph",
+    "Matching.check",
     "Matching.solve"
   ],
   "targets": {
     "npm": {
-      "name": "@lean-gallery/matching",
-      "version": "1.0.0"
+      "name": "@lean-bridge/matching",
+      "version": "1.1.0"
     }
   },
   "resources": [

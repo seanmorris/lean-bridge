@@ -5,6 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertBuiltPerlModule } from "./perl-module-identity.mjs";
 import { execFileSync } from "node:child_process";
 import { access, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -132,7 +133,7 @@ for(const route of routes) test(
 			assert.deepEqual(await lakeInputState(projectRoot), sourceBefore);
 			const modelBytes = await readFile(join(outputRoot, "native/component/model.json"));
 			const model = JSON.parse(modelBytes);
-			assert.equal(model.moduleName, dependentCheckedRecordPerlModule);
+			await assertBuiltPerlModule(outputRoot, model, dependentCheckedRecordPerlModule);
 			assert.equal(reviewedContractDifference(selection.expected, model.bindingIr), null);
 			if(selection.reviewed)
 				assert.equal(model.sourceIdentity.reviewedBindingIr.source

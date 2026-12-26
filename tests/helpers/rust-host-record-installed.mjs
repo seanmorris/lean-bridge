@@ -60,7 +60,7 @@ test("installed Cargo records preserve application Rc identity and reclaim incom
 			assert.equal(verified.receipt.packages.find(p=>p.role==="component").name,"inspector");assert.equal(verified.result.archives,2);
 			peer={out: release,receipt: verified.receipt};await writeFile(join(output,"peer.package-set.json"),canonicalJson(peer.receipt));
 		}
-		const app=await installRustHostApp({root,out,receipt,env,source,peer});
+		const app=await installRustHostApp({root,out,receipt,env,source,peer,docs: {route,receipt: result.receiptSha256}});
 		await appendFile(join(app.src,"src/main.rs"),'\nworkshop::bind_objects!(Other{Box=Meter});\nfn wrong(b:&Binding<App>,p:&Pair<Other>){let _=b.flip(p);}\n');
 		await assert.rejects(run(app.cargo,["check","--locked","--offline","-j1"],app.src,app.ce),e=>/mismatched types/u.test(e.message) && /Pair<Other>/u.test(e.message));
 		consumers.push({app,isolated: await app.isolate(),route,evidence,result,receipt});

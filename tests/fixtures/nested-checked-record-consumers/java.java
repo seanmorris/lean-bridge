@@ -46,7 +46,7 @@ final class Consumer {
             invoke.run();
             throw new IllegalStateException("accepted invalid checked record");
         } catch (IllegalArgumentException error) {
-            check(error.getClass() == IllegalArgumentException.class && error.getMessage().equals(expected),
+            check(error.getClass() == org.leanbridge.nestedcheckedrecords.Api.ValidationException.class && error.getMessage().equals(expected),
                 "exact checked-record rejection: " + error);
         }
         same(before, snapshot.get(), "refused input snapshot");

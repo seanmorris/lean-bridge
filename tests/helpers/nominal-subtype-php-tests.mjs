@@ -50,7 +50,9 @@ test("nominal PHP changes only the reserved echo name and preserves both complet
 		assert.deepEqual(actual.targets, { "php-native": { name: "example/nominalsubtypes", version: "1.0.0" } });
 		assert.deepEqual(restored(nominalSubtypePhpReview(mode)), nominalSubtypeInstalledReview(mode === "result-only"));
 		if(mode === "result-only") assert.equal(actual.contracts, undefined);
-		assert.equal(await nominalSubtypePhpCaller("reviewed", mode), (await nominalSubtypePhpCaller("ordinary", mode)).replaceAll(/arg([01])/gu, "value$1"));
+		assert.equal(await nominalSubtypePhpCaller("reviewed", mode), (await nominalSubtypePhpCaller("ordinary", mode))
+			.replaceAll(/arg([01])/gu, "value$1")
+			.replace("const NOMINAL_SCALAR_PARAMETER = 'value';", "const NOMINAL_SCALAR_PARAMETER = 'value0';"));
 	}
 	for(const [route, mode] of [["unknown", "full"], ["ordinary", "unknown"]])
 	{
@@ -189,6 +191,22 @@ test("independent nominal PHP weak and strict callers detect wrong results, cons
 			if(strictness === "strict") source = source.replace("declare(strict_types=0);", "declare(strict_types=1);");
 			const caller = `${route}-${strictness}.php`;
 			await saveLakeFile(directory, caller, source);
+			// Exercise PHP's real parameter check without requiring a native library.
+			const typed = structuredClone(review);
+			const scalar = typed.declarations.find(item => item.name === "scalar");
+			scalar.source.extensions["lean-lang.org/parameter-names"] = [route === "ordinary" ? "value" : "value0"];
+			await saveLakeFile(directory, "src/typed.php", generateCopiedPhpPackage(typed)["src/Api.php"]);
+			const typedRun = await runCopied(php, ["-n", "-r"
+			, String.raw`
+				require "dependencies/brick-math/autoload.php";
+				require "src/typed.php";
+				require $argv[1];
+				echo nominal_scalar_refusals("LeanNominalsubtypes\\scalar", function ($ok, $label) {
+					if (!$ok) throw new RuntimeException($label);
+				});`
+				, caller], directory);
+			assert.equal(typedRun.stderr, "");
+			assert.equal(typedRun.stdout, "7");
 			assert.equal((await runCopied(php, ["-n", "-l", join(directory, caller)], directory)).stderr, "");
 			const run = await runCopied(php, ["-n"
 				, resolve("tests/helpers/nominal-subtype-php-model.php")

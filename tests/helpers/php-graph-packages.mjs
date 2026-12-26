@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { namedPhpGraphConsumer } from "./named-php-graph-consumer.mjs";
 import { readFile, readdir, rm, statfs } from "node:fs/promises";
 import { join } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -111,7 +112,7 @@ throw new RuntimeException('Native tamper was accepted');\n`;
  */
 export const checkPhpGraphPackages = async (directory, diagnostic = () => {}) => {
 	const environment = environmentForPhp(), observations = [];
-	const original = await readFile("tests/fixtures/structured-types/recursive-php-installed.php", "utf8");
+	const original = namedPhpGraphConsumer(await readFile("tests/fixtures/structured-types/recursive-php-installed.php", "utf8"));
 	for(const reviewed of [false, true])
 	{
 		const space = await statfs(directory); assert.ok(Number(space.bavail) * Number(space.bsize) >= 2 * 1024 ** 3, "Recursive Composer acceptance needs 2 GiB free at each source-path start");

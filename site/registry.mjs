@@ -9,13 +9,23 @@ import { demoGroups, wordingFor } from './demo-presentation.mjs';
 
 export const documentationGroups = Object.freeze(['Start', 'Build and publish', 'Use a package', 'Verified data types', 'Concepts', 'Reference', 'Contributing']);
 
-const reactDemoSlugs = new Set(manifest.demos.map(demo => demo.slug));
+// A library entry packages a third-party Lean library. The site shows it beside the algorithm demos.
+// Its Lean sources and proofs are upstream's, so the gallery's package and proof tooling reads `demos` only.
+const entries = [...manifest.demos, ...manifest.libraries];
+const reactDemoSlugs = new Set(entries.map(demo => demo.slug));
 
 export { demoGroups };
 
-export const demos = Object.freeze(manifest.demos.map(demo => Object.freeze({
+/** Upstream project and published runtime location by slug, for library entries only. */
+const upstream = new Map(manifest.libraries.map(({ slug, library, runtimeBase }) => [slug, { library, runtimeBase }]));
+
+export const demos = Object.freeze(entries.map(demo => Object.freeze({
 	...demo
 	, ...wordingFor(demo.slug)
+	// Name, version, repository, and pinned commit of a third-party library; undefined for the gallery's own algorithms.
+	, library: upstream.get(demo.slug)?.library
+	// Site path that holds this demo's runtime files when they are not at the site root.
+	, runtimeBase: upstream.get(demo.slug)?.runtimeBase ?? ''
 	, canonicalPage: reactDemoSlugs.has(demo.slug)
 		? `/demos/${demo.slug}/`
 		: `/${demo.entrypoint}`
@@ -298,5 +308,8 @@ export const prerenderPaths = Object.freeze([
 		.map(demo => demo.canonicalPage)
 ]);
 
-// These initial canonical guides contain no images. New assets require review.
-export const documentationImages = Object.freeze({});
+// Only reviewed, local screenshots may appear in the guides.
+export const documentationImages = Object.freeze({
+	'docs/images/typescript-hover.png': { file: 'assets/typescript-hover.png', width: 1452, height: 828 }
+	, 'docs/images/typescript-signature.png': { file: 'assets/typescript-signature.png', width: 1452, height: 632 }
+});

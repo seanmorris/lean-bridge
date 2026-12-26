@@ -5,6 +5,7 @@
  * @file
  */
 import { witGraphCallableFunctions } from "./callable-graph-session.mjs";
+import { publicSlots } from "../c/editor.mjs";
 
 const scope = name => `lb_graph_scope ${name} = {.memory = {.remaining = LB_GRAPH_BYTES}, .nodes = LB_GRAPH_NODES};`;
 const field = (model, callback) => callback.publicName.slice(model.prefix.length + 1);
@@ -15,7 +16,17 @@ const parameters = (model, nodes) => nodes.map((node, i) => node.kind === "callb
 	? `${model.prefix}_wasmtime_function arg${i}` : `const ${node.name} *arg${i}`);
 const output = (model, node) => `${node.kind === "callback" ? `${model.prefix}_wasmtime_function` : node.name} *out`;
 const recovery = callback => callback.direction === "host" ? `const ${callback.result.name} *recovery` : null;
-const callSignature = (model, fn) => `wasmtime_error_t *${helperName(model, fn)}(${[`${model.prefix}_wasmtime *session`, ...parameters(model, fn.parameters), output(model, fn.result)].join(", ")})`;
+const hasHost = (model, fn) => model.checks?.recovery && !fn.callback && fn.parameters.some(node => node.direction === "host");
+const detailed = (model, fn) => hasHost(model, fn) || (fn.callback?.direction === "closure" && model.checks?.locations);
+const variants = (model, fn) => !detailed(model, fn) ? [""] : hasHost(model, fn) ? ["", "_check", "_checked"] : ["", "_checked"];
+const callSignature = (model, fn, suffix = "", header = false) => {
+	const slots = header && fn.declaration && publicSlots(fn.declaration, model.prefix, true);
+	const params = parameters(model, fn.parameters).map((arg, i) => slots ? arg.replace(/arg\d+$/u, slots[i]) : arg);
+	const signature = [model.prefix + "_wasmtime *session", ...params];
+	if(suffix !== "_check") signature.push(output(model, fn.result));
+	if(suffix) signature.push(model.checks.issue + " *issue");
+	return `wasmtime_error_t *${helperName(model, fn)}${suffix}(${signature.join(", ")})`;
+};
 const copySignature = node => `wasmtime_error_t *${node.name}_wasmtime_copy(const ${node.name} *value, ${node.name} *out)`;
 
 const validateNames = model => {
@@ -26,7 +37,8 @@ const validateNames = model => {
 	};
 	for(const node of model.nodes.filter(node => node.aggregate))
 		for(const name of [node.name, `${node.name}_init`, `${node.name}_clear`, `${node.name}_wasmtime_copy`]) claim(name);
-	for(const fn of witGraphCallableFunctions(model)) claim(helperName(model, fn));
+	for(const fn of witGraphCallableFunctions(model))
+		for(const suffix of variants(model, fn)) claim(helperName(model, fn) + suffix);
 	for(const callback of model.callbacks.values())
 		for(const suffix of ["fn", "create", "context", "release", "invoke"]) claim(`${callbackBase(model, callback)}_${suffix}`);
 };
@@ -47,7 +59,10 @@ extern "C" {
  * values and function tokens; outputs require fresh initialized slots. Copied
  * results own independent storage and use the generated type's _clear function.
  * Returned function tokens use ${model.prefix}_wasmtime_function_close. */
-${witGraphCallableFunctions(model).map(fn => callSignature(model, fn) + ";").join("\n")}
+${model.checks?.enabled ? model.checks.declaration + `
+/* _check tests the fallback without calling your callback. _checked runs
+ * the call. Inspect the returned error even if issue->code is empty. */
+` : ""}${witGraphCallableFunctions(model).flatMap(fn => variants(model, fn).map(suffix => callSignature(model, fn, suffix, true) + ";")).join("\n")}
 /* Make an independently owned copy for callback results. The source may borrow
  * callback arguments. A fresh destination is required; failure leaves it alone. */
 ${model.nodes.filter(node => node.aggregate).map(node => copySignature(node) + ";").join("\n")}
@@ -73,12 +88,43 @@ const attach = (node, value, arena) => node.aggregate
 	? `  ${value}._bridge_owner = ${arena}.memory.allocations; ${value}._bridge_release = ${arena}.memory.allocations ? lb_graph_release : NULL; ${arena}.memory.allocations = NULL;`
 	: "";
 
-const calls = model => witGraphCallableFunctions(model).map(fn => {
+const checkedRecovery = (model, fn) => fn.parameters.map((node, i) => {
+	if(node.kind !== "callback") return "";
+	const tag = model.wire.resources.indexOf(node.resource) + 1;
+	return `  lb_entry *entry${i} = lb_entry_find(session, arg${i});
+  if (!entry${i} || entry${i}->tag != ${tag}${node.direction === "host" ? ` || !entry${i}->recovery` : ""}) {
+    failure = wasmtime_error_new("Expired, foreign or incompatible WIT callback"); goto done;
+  }${node.direction === "host" ? `
+  uint32_t status${i} = ${node.name}_validate_recovery(entry${i}->recovery);
+  if (status${i}) {
+    if (status${i} == 10) *issue = (${model.checks.issue}){.argument = ${i},
+        .code = "validation.callback.recovery", .path = "[\\"recovery\\"]"};
+    failure = wasmtime_error_new("WIT callback recovery check failed"); goto done;
+  }` : ""}`;
+}).filter(Boolean).join("\n");
+
+const calls = model => witGraphCallableFunctions(model).map((fn, index) => {
 	const returned = fn.result.kind === "callback", result = fn.result;
+	const checked = detailed(model, fn);
+	const signature = checked ? `static wasmtime_error_t *lb_typed_call_${index}(${[
+		model.prefix + "_wasmtime *session", ...parameters(model, fn.parameters)
+		, output(model, result), model.checks.issue + " *issue"
+	].join(", ")})` : callSignature(model, fn);
+	const wrappers = checked ? variants(model, fn).map(suffix => {
+		const args = fn.parameters.map((_, i) => "arg" + i);
+		args.push(suffix === "_check" ? "NULL" : "out", suffix ? "issue" : "NULL");
+		return `
+${callSignature(model, fn, suffix)} {${suffix ? `
+  if (!lb_buffer(issue, 1, sizeof(*issue), _Alignof(${model.checks.issue}))) return wasmtime_error_new("Missing WIT diagnostic");
+  *issue = (${model.checks.issue}){0};` : ""}${suffix === "_checked" ? `
+  if (!out) return wasmtime_error_new("Missing WIT output");` : ""}
+  return lb_typed_call_${index}(session, ${args.join(", ")});
+}`;
+	}).join("") : "";
 	return `
-${callSignature(model, fn)} {
+${signature} {
   if (!lb_thread(session) || session->closing) return wasmtime_error_new("Invalid typed WIT session or wrong thread");
-  if (${fresh(model, result)}) return wasmtime_error_new("Typed WIT result requires a fresh initialized slot");
+  if (${hasHost(model, fn) ? `(!issue || out) && (${fresh(model, result)})` : fresh(model, result)}) return wasmtime_error_new("Typed WIT result requires a fresh initialized slot");
   ${scope("input")}
   ${scope("output")}
   ${model.prefix}_wasmtime_value args[${Math.max(1, fn.parameters.length)}] = {0}, value = {0};
@@ -86,7 +132,11 @@ ${callSignature(model, fn)} {
 ${returned ? "" : `  ${result.name} converted = {0};`}
 ${fn.parameters.map((node, i) => node.kind === "callback" ? `  args[${i}].function = arg${i};`
 		: `  if (!lb_graph_encode_${node.index}(arg${i}, &input, &args[${i}].value)) { failure = wasmtime_error_new("Invalid typed WIT input, conversion limit or allocation failure"); goto done; }`).join("\n")}
-  failure = ${model.prefix}_wasmtime_invoke(session, "${fn.wire.witName}", args, ${fn.parameters.length}, &value);
+${hasHost(model, fn) ? `  if (issue) {
+${checkedRecovery(model, fn)}
+    if (!out) goto done;
+  }
+` : ""}  failure = ${checked ? "lb_graph_invoke" : model.prefix + "_wasmtime_invoke"}(session, "${fn.wire.witName}", args, ${fn.parameters.length}, &value${checked ? ", issue" : ""});
   if (failure) goto done;
 ${returned ? "  *out = value.function;" : `  if (!lb_graph_decode_${result.index}(&value.value, &output, &converted)) {
     if (!output.memory.failure) lean_bridge_native_runtime_retire();
@@ -98,7 +148,7 @@ done:
 ${fn.parameters.map((node, i) => node.kind === "callback" ? "" : `  wasmtime_component_val_delete(&args[${i}].value);`).filter(Boolean).join("\n")}
   wasmtime_component_val_delete(&value.value); lb_scope_close(&output.memory); lb_scope_close(&input.memory);
   return failure;
-}`;
+}${wrappers}`;
 }).join("\n");
 
 const copies = model => model.nodes.filter(node => node.aggregate).map(node => `

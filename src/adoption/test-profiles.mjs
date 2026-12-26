@@ -352,6 +352,7 @@ const profileManifest = Object.freeze({
 		, "native-fork-repair-evidence"
 		, "managed-ci-isolation", "managed-ci-isolation-evidence"
 		, "native-ci-isolation"
+		, "ci-build-backend"
 		, "fin-container-entry-ci"
 		, "binding-semantic-parity"
 		, "callback-runtime"

@@ -1,16 +1,44 @@
 {
-  "name": "@lean-gallery/dijkstra",
+  "name": "@lean-bridge/dijkstra",
   "digests": {
     "lean-dijkstra/DijkstraCore.lean": "605598c1fafae16185e2d6483d41b5a62e3e5f6060fdca08844324476f6f8423",
     "lean-dijkstra/ShortestPath.lean": "0460eb5ad03db8262206da17f7a4c2f1076ee771a649a5d65f8906c6e65de851",
     "lean-dijkstra/lakefile.toml": "429720c51f82b262f424d9d872122a3a91cc732408ccfd5e1f5b988d8b395174",
-    "lean-dijkstra/lean-bridge.exports.json": "5634c069db012d811ad5ff0a3270feee5759b57eca6b1a1fff96a77e0b8cd875",
+    "lean-dijkstra/lean-bridge.exports.json": "c784f9780bb73523783e4fa94e479822172e01477bc953fb47a1e934e3590f7a",
     "lean-dijkstra/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-dijkstra/runtime/lean-dijkstra.mjs": "cb1cd9bbcba7bbe22ffcb6145a503d67f6db1970837af29ba86b8b69f1ce92bb",
-    "lean-dijkstra/runtime/lean-dijkstra.wasm": "f3e9632ad7f44c72267f2eaf7d491de0dabb51e9a60c2b405fbbcb2be30830a2",
-    "shared/gallery-C1T0Xxxh.mjs": "1eda85ebf585f960c503eb9e8e838bc29042f96e9e3e16fe0e0ed2b4b3c95ae1",
-    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485"
+    "lean-dijkstra/runtime/lean-dijkstra.mjs": "36ba3b9c9a6d7288ea1afab1e0a261682d743602621252204d12802b694a932a",
+    "lean-dijkstra/runtime/lean-dijkstra.wasm": "997dd1f4e7f0c253328f5cf80bfc568b84cc7779d16ab230e40f6de08ba5a00c",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
+    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
   },
-  "receipt": "4b48def483fae1fd5768d12884fe3a7291eea45d46feb8cdfc11245e83e2bef4",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean ShortestPath.Network. */\nexport interface Network extends LeanLease {\n  readonly [leanResource]: \"lean:ShortestPath.Network\";\n}\n\n/** Prepare a graph once and reuse it for multiple queries.  */\nexport function prepare(arg0: ReadonlyArray<number>, arg1: ReadonlyArray<number>, arg2: ReadonlyArray<number>): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Network }>);\n\n/** Bulk transfer for applications already storing CSR data in typed buffers.  */\nexport function prepareBytes(arg0: Uint8Array, arg1: Uint8Array, arg2: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Network }>);\n\n/** Call ShortestPath.query. */\nexport function query(arg0: Network, arg1: number, arg2: number): ReadonlyArray<number>;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  prepareBytes: typeof prepareBytes;\n  query: typeof query;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "8706a762abad6642b421b3663d0fe96244e932b494635781ffb3a4b2a471fbe7",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "c83792a8f0d57a734c7f541f611a4ebf7a740930ff54ab607030ba3a9f356e41"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "fa5c4431ef28955f5f31c5974f1848b13bc8669a785e22006796076db2dd1ded"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "7e7d66a48c282d4d42555499f4c0d3ff1273132158ead4bb024146e142698ae9"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean ShortestPath.Network. */\nexport interface Network extends LeanLease {\n  readonly [leanResource]: \"lean:ShortestPath.Network\";\n}\n\n/**\n * Prepare a graph once and reuse it for multiple queries.\n *\n * Lean: ShortestPath.prepare (ShortestPath.lean:29). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param offsets array of uint32.\n * @param targets array of uint32.\n * @param weights array of uint32.\n * @returns option of {@link Network}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function prepare(offsets: ReadonlyArray<number>, targets: ReadonlyArray<number>, weights: ReadonlyArray<number>): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Network }>);\n\n/**\n * Bulk transfer for applications already storing CSR data in typed buffers.\n *\n * Lean: ShortestPath.prepareBytes (ShortestPath.lean:42). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param offsets bytes.\n * @param targets bytes.\n * @param weights bytes.\n * @returns option of {@link Network}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function prepareBytes(offsets: Uint8Array, targets: Uint8Array, weights: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Network }>);\n\n/**\n * Call ShortestPath.query.\n *\n * Lean: ShortestPath.query (ShortestPath.lean:47). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param g {@link Network}. Borrowed for the call.\n * @param start uint32.\n * @param target uint32.\n * @returns array of uint32.\n * @throws If an argument fails a boundary check.\n */\nexport function query(g: Network, start: number, target: number): ReadonlyArray<number>;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  prepareBytes: typeof prepareBytes;\n  query: typeof query;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

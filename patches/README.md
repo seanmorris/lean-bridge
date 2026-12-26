@@ -9,8 +9,9 @@ This directory contains reviewed changes applied to the pinned Lean 4.32.2 sourc
 | [`lean4-4.32.2-emscripten-conditional-pthreads.patch`](lean4-4.32.2-emscripten-conditional-pthreads.patch) | Makes pthread-specific build and runtime behavior conditional so the selected Emscripten profile can build without importing the threaded runtime path. |
 | [`lean4-4.32.2-emscripten-runtime-signatures.patch`](lean4-4.32.2-emscripten-runtime-signatures.patch) | Supplies the runtime signatures needed when Lean runtime objects cross the component compilation and linking path. |
 | [`lean4-4.32.2-offline-libuv-source.patch`](lean4-4.32.2-offline-libuv-source.patch) | Replaces an implicit libuv fetch with the pinned source supplied by the Nix derivation. |
+| [`lean4-4.32.2-wasm-string-list-nil.patch`](lean4-4.32.2-wasm-string-list-nil.patch) | Ends character lists with `List.nil` on Wasm32. A boxed `UInt32` zero is a different object on that target. |
 
-The exact patch order and source revision for these profiles are defined in [`../nix/wasm-toolchain.nix`](../nix/wasm-toolchain.nix). The experimental `threaded-task` profile in [the runtime configuration](../scripts/lean-runtime-config.sh) alone adds [the temporary-path ABI correction](lean4-4.32.2-task-io-world.patch). It is not an input to the Nix release graph. See the [strict-link experiment and removal criteria](../docs/evidence/threaded-task-probe.md).
+The [runtime configuration](../scripts/lean-runtime-config.sh) defines the patch order. [Nix](../nix/wasm-toolchain.nix) pins the source revision. The experimental `threaded-task` profile alone adds [the temporary-path ABI correction](lean4-4.32.2-task-io-world.patch). It is not an input to the Nix release graph. See the [strict-link experiment and removal criteria](../docs/evidence/threaded-task-probe.md).
 
 ## Why patches live here
 

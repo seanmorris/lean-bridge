@@ -3,11 +3,38 @@
  *
  * @file
  */
-export const perlCallableGraphRuntime = `
+import { perlGraphPath } from "./copied-graph-runtime.mjs";
+
+/**
+ * Decode a bounded native location, never the text of an exception.
+ *
+ * @param moduleName - CPAN module that owns the error class.
+ */
+export const perlCallableRejection = moduleName => `
+static void lpc_reject(pTHX_ lpc_frame *frame, uint32_t argument, const char *code, const char *path) {
+  lpg_scope *scope = frame->scope;
+  HV *issue = lpg_hash(aTHX_ scope);
+  AV *parts = lpg_array(aTHX_ scope, 0);
+  SV *index = lpg_sv(aTHX_ scope); sv_setuv(index, argument);
+  lpg_store(aTHX_ scope, issue, "argument", index);
+  lpg_store(aTHX_ scope, issue, "code", lpg_text(aTHX_ scope, code, strlen(code), 0));
+  size_t depth = 0;
+${perlGraphPath}
+  lpg_store(aTHX_ scope, issue, "path", lpg_reference(aTHX_ scope, (SV *)parts, NULL));
+  croak_sv(lpg_reference(aTHX_ scope, (SV *)issue, "${moduleName}::Checked::Error"));
+}
+`;
+
+/**
+ * Preserve callback exceptions and guard the active closure.
+ *
+ * @param checked - Track the callback responsible for a rejected reply.
+ */
+export const perlCallableGraphRuntime = checked => `
 typedef struct {
   lpg_scope *scope;
   SV *error;
-  SV *replacement;
+  SV *replacement;${checked ? "\n  const void *last_callback;" : ""}
 } lpc_frame;
 typedef struct lpc_lease lpc_lease;
 typedef struct {
@@ -42,7 +69,7 @@ static lpc_frame *lpc_begin(pTHX_ lpg_scope *scope) {
 static uint32_t lpc_invoke(lpc_callback *callback, const void **arguments, void *output) {
   dTHX; dSP;
   lpc_frame *frame = callback->frame;
-  if (frame->error) return 6;
+  if (frame->error) return 6;${checked ? "\n  frame->last_callback = callback;" : ""}
   lpc_invocation invocation = { callback, arguments, output, 0 }, *previous = lpc_active;
   lpc_active = &invocation;
   PUSHMARK(SP); PUTBACK;

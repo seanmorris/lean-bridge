@@ -9,6 +9,7 @@ import { verifiedRubyAssets } from "./verified-assets.mjs";
 import { generateOwnedRubyConversions } from "./owned-conversions.mjs";
 import { ownedRubyRuntime } from "./owned-runtime.mjs";
 import { ownedRubyAbiHeader } from "./owned-abi.mjs";
+import { ownedRubySignatures } from "./editor.mjs";
 
 /**
  * Bind the public Ruby API to authenticated automatic native loading.
@@ -96,8 +97,10 @@ end
 		, boundarySha256: sha256(generated.cSource)
 		, runtimeSha256: sha256(runtime), abiHeaderSha256: sha256(abiHeader)
 		, limits: generated.c.native.model.limits };
+	const signatures = ownedRubySignatures(generated);
 	const files = {
-		[entry]: `require_relative "${prefix}/owned"\n${generated.valuesSource}\nrequire_relative "${prefix}/native"\n`
+		...signatures ? { [`sig/${requirePath}.rbs`]: signatures } : {}
+		, [entry]: `require_relative "${prefix}/owned"\n${generated.valuesSource}\nrequire_relative "${prefix}/native"\n`
 		, [`lib/${requirePath}/owned.rb`]: `module LeanBridge\n  module ${componentName}\n${runtime}\n  end\nend\n`
 		, [`lib/${requirePath}/native.rb`]: native
 		, "lib/lean_bridge/native_copied_runtime_v1.rb": copiedRubyRuntime
@@ -109,6 +112,12 @@ need no Lean compiler, C declarations, extension build or library paths.
 This native profile requires MRI Ruby 3.3 on little-endian Linux x86-64 with
 1:1 native threads. Ractors and post-fork calls reject. Start a fresh interpreter
 after fork.
+${generated.exports.includes("InputChecks") ? `
+InputChecks offers the same positional arguments as each operation with
+inputs. A successful check returns nil without moving a resource, calling
+the operation, or invoking your callback. It does not keep an owner open.
+The operation checks again. See sig/${requirePath}.rbs for the signatures.
+` : ""}\
 
 Records and variant constructors use frozen classes with required keyword
 fields. Arrays and Lists use ordinary Ruby Arrays and return independent

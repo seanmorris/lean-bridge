@@ -1,0 +1,212 @@
+[
+  {
+    "route": "ordinary",
+    "slot": "group-size",
+    "archive": {
+      "bytes": 59226848,
+      "path": "archives/parties-1.0.0-wit-wasi.tar.gz",
+      "sha256": "cc33bdd1523ce8b0d926e37dde479f17f0427c855c22b92f13e2ea12da63abcf"
+    },
+    "componentSha256": "f709c92ffa3fef2a84b5db3ce36466102c401894814419ae6dc7fc4e04a0567e",
+    "witSha256": "9c8b91c193a2a4ed36705f79634268eee6c0b084e6bfb2ce8fb6fa68aded4f45",
+    "consumerSha256": "1481d4e7de3a9fe4560a8f99b2da26ecee67f89f4f09c2bbef4121b98405b46b",
+    "checks": 24,
+    "deployment": {
+      "installed": {
+        "providers": {
+          "libparties_wasmtime.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libparties_wasmtime.so",
+            "sha256": "0fed7d136ad7ecd229cdbc03d8660883d7876e3732bcb01f73daeb66be78b6af"
+          },
+          "libwasmtime.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libparties.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libparties.so",
+            "sha256": "f02ba31793eee3e76e1fc73065556af443edb0d4039f6eb1d3cf1ad7b5387b32"
+          },
+          "libcomponent_c032db3ef3822e829180.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libcomponent_c032db3ef3822e829180.so",
+            "sha256": "a8aa4d6834b9d57094347e9d8f1ec9026c1973b59601ef753f7b40a00a15564e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "8b6baa83f62092330563447b70a4cc9c078fdabd073eef22fad470bd714cf357",
+        "stdout": "3092602841aa6ea064c1ef8c0d7abd5eb55e6d197b8212655b1a1b32da89e192"
+      },
+      "moved": {
+        "providers": {
+          "libparties_wasmtime.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libparties_wasmtime.so",
+            "sha256": "0fed7d136ad7ecd229cdbc03d8660883d7876e3732bcb01f73daeb66be78b6af"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libparties.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libparties.so",
+            "sha256": "f02ba31793eee3e76e1fc73065556af443edb0d4039f6eb1d3cf1ad7b5387b32"
+          },
+          "libcomponent_c032db3ef3822e829180.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libcomponent_c032db3ef3822e829180.so",
+            "sha256": "a8aa4d6834b9d57094347e9d8f1ec9026c1973b59601ef753f7b40a00a15564e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "8b6baa83f62092330563447b70a4cc9c078fdabd073eef22fad470bd714cf357",
+        "stdout": "3092602841aa6ea064c1ef8c0d7abd5eb55e6d197b8212655b1a1b32da89e192"
+      },
+      "reoccupied": {
+        "providers": {
+          "libparties_wasmtime.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libparties_wasmtime.so",
+            "sha256": "0fed7d136ad7ecd229cdbc03d8660883d7876e3732bcb01f73daeb66be78b6af"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libparties.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libparties.so",
+            "sha256": "f02ba31793eee3e76e1fc73065556af443edb0d4039f6eb1d3cf1ad7b5387b32"
+          },
+          "libcomponent_c032db3ef3822e829180.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libcomponent_c032db3ef3822e829180.so",
+            "sha256": "a8aa4d6834b9d57094347e9d8f1ec9026c1973b59601ef753f7b40a00a15564e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "8b6baa83f62092330563447b70a4cc9c078fdabd073eef22fad470bd714cf357",
+        "stdout": "3092602841aa6ea064c1ef8c0d7abd5eb55e6d197b8212655b1a1b32da89e192"
+      }
+    }
+  },
+  {
+    "route": "reviewed",
+    "slot": "head-count",
+    "archive": {
+      "bytes": 59228034,
+      "path": "archives/parties-1.0.0-wit-wasi.tar.gz",
+      "sha256": "cbb4cba9af5173ae9f78e5e6a0d431ba9ca70e36f57c8b0cb9a7acb89abae12d"
+    },
+    "componentSha256": "9eb71f21356ba18cbf36136acba93fe8632c20602413204725fdb3e3cccb30ca",
+    "witSha256": "6287e528065b1a1ec9070e4bee4b05f7ebb0cda11e3468a37d272f43249cde2f",
+    "consumerSha256": "1481d4e7de3a9fe4560a8f99b2da26ecee67f89f4f09c2bbef4121b98405b46b",
+    "checks": 24,
+    "deployment": {
+      "installed": {
+        "providers": {
+          "libparties_wasmtime.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libparties_wasmtime.so",
+            "sha256": "cd66e5736e1067741892b72cf937f6b81022d8c36ba0b9b7871ad0ae128590dd"
+          },
+          "libwasmtime.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libparties.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libparties.so",
+            "sha256": "9c71124c64bc9ecd3d3d5540a1134182b58b9da4efa3e7e0c1405bab96855072"
+          },
+          "libcomponent_c032db3ef3822e829180.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libcomponent_c032db3ef3822e829180.so",
+            "sha256": "a8aa4d6834b9d57094347e9d8f1ec9026c1973b59601ef753f7b40a00a15564e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "wit-wasi/parties-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "8b6baa83f62092330563447b70a4cc9c078fdabd073eef22fad470bd714cf357",
+        "stdout": "3092602841aa6ea064c1ef8c0d7abd5eb55e6d197b8212655b1a1b32da89e192"
+      },
+      "moved": {
+        "providers": {
+          "libparties_wasmtime.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libparties_wasmtime.so",
+            "sha256": "cd66e5736e1067741892b72cf937f6b81022d8c36ba0b9b7871ad0ae128590dd"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libparties.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libparties.so",
+            "sha256": "9c71124c64bc9ecd3d3d5540a1134182b58b9da4efa3e7e0c1405bab96855072"
+          },
+          "libcomponent_c032db3ef3822e829180.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libcomponent_c032db3ef3822e829180.so",
+            "sha256": "a8aa4d6834b9d57094347e9d8f1ec9026c1973b59601ef753f7b40a00a15564e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "8b6baa83f62092330563447b70a4cc9c078fdabd073eef22fad470bd714cf357",
+        "stdout": "3092602841aa6ea064c1ef8c0d7abd5eb55e6d197b8212655b1a1b32da89e192"
+      },
+      "reoccupied": {
+        "providers": {
+          "libparties_wasmtime.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libparties_wasmtime.so",
+            "sha256": "cd66e5736e1067741892b72cf937f6b81022d8c36ba0b9b7871ad0ae128590dd"
+          },
+          "libwasmtime.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libwasmtime.so",
+            "sha256": "566e57cfeabafd6d44fab1b5e6660b4569a71aae4cff2e4d89563a424ee799f3"
+          },
+          "libparties.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libparties.so",
+            "sha256": "9c71124c64bc9ecd3d3d5540a1134182b58b9da4efa3e7e0c1405bab96855072"
+          },
+          "libcomponent_c032db3ef3822e829180.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libcomponent_c032db3ef3822e829180.so",
+            "sha256": "a8aa4d6834b9d57094347e9d8f1ec9026c1973b59601ef753f7b40a00a15564e"
+          },
+          "liblean_bridge_native.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/liblean_bridge_native.so",
+            "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+          },
+          "libleanshared.so": {
+            "file": "relocated/parties-1.0.0-wit-wasi/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          }
+        },
+        "binary": "8b6baa83f62092330563447b70a4cc9c078fdabd073eef22fad470bd714cf357",
+        "stdout": "3092602841aa6ea064c1ef8c0d7abd5eb55e6d197b8212655b1a1b32da89e192"
+      }
+    }
+  }
+]

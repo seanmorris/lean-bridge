@@ -22,8 +22,28 @@ import {
 	auditJavaScriptPackage,
 } from "../src/backends/javascript/package-audit.mjs";
 import { JavaScriptProjectionError } from "../src/backends/javascript/projection.mjs";
+import { checkedRecordReview } from "./helpers/checked-record-fixture.mjs";
 
 const clone = value => structuredClone(value);
+
+test("native help separates authored text, assurance records, and related theorems", () => {
+	const ir = clone(alpha.bindingIr);
+	const fn = ir.declarations.find(item => item.name === "roundTrip");
+	fn.documentation.summary = "π → 你好 */ export const injected = 1; /*\n@deprecated <script> {@link bad} [x](command:run) /tmp/private/file";
+	fn.source.extensions["lean-lang.org/parameter-names"] = ["record"];
+	fn.source.extensions["lean-lang.org/theorem-references"] = ["Alpha.related"];
+	fn.source.extensions["lean-lang.org/source-position"] = { path: "/home/name/Foo.lean", startLine: 2 };
+	const files = generateJavaScriptPackage(ir);
+	for(const output of [files["index.d.ts"], files["index.mjs"]])
+	{
+		assert.match(output, /π → 你好/u);
+		assert.doesNotMatch(output, /@deprecated|<script>|\{@link bad|command:|\/tmp\/|\/home\/|\*\/ export/u);
+		assert.match(output, /@param record \{@link Payload\}/u);
+		assert.match(output, /Related theorems \(references only\): Alpha\.related/u);
+		assert.match(output, /Declared assurance \(unverified\)/u);
+		assert.match(output, /Assumptions: The current POC/u);
+	}
+});
 
 test("JavaScript model and render stages preserve audited package bytes", () => {
 	const model = compileJavaScriptPackageModel(alpha.bindingIr);
@@ -48,6 +68,56 @@ const withGeneratedPackage = async (files, operation) => {
 		await rm(directory, { recursive: true, force: true });
 	}
 };
+
+test("a result-only package has no input constructors or checked subpath", () => {
+	const ir = checkedRecordReview();
+	ir.declarations = ir.declarations.filter(item => item.name === "repeated");
+	const files = generateJavaScriptPackage(ir);
+	assert.equal(files["checked.mjs"], undefined);
+	assert.deepEqual(Object.keys(JSON.parse(files["package.json"]).exports), ["."]);
+});
+
+test("checked inputs are private snapshots and never invoke the operation during construction", async () => {
+	const ir = checkedRecordReview();
+	const files = generateJavaScriptPackage(ir);
+	const runtime = `
+export const counts = { calls: 0, checks: 0 };
+export const runtime = {
+  check(id, [input]) {
+    counts.checks++;
+    if (input.lo > input.hi) throw new Error("reversed");
+  },
+  call(id, [input]) {
+    counts.calls++;
+    return input.hi - input.lo;
+  }
+};`;
+	await withGeneratedPackage({ ...files, "internal/runtime.mjs": runtime }, async directory => {
+		const load = name => import(pathToFileURL(join(directory, name)));
+		const { counts } = await load("internal/runtime.mjs");
+		const { width, span, repeated } = await load("checked.mjs");
+		assert.equal(repeated, undefined);
+		const value = { lo: 1n, hi: 10n };
+		const inputs = width.create(value);
+		value.hi = 0n;
+		assert.ok(Object.isFrozen(inputs));
+		assert.equal(width.tryCreate(value).ok, false);
+		assert.throws(() => width.create(value), /reversed/u);
+		assert.throws(() => width(value), /checked/u);
+		assert.throws(() => width(structuredClone(inputs)), /checked/u);
+		assert.throws(() => span(inputs), /checked/u);
+		let reads = 0;
+		const access = Object.defineProperty({ hi: 3n }, "lo", {
+			get: () => { reads++; return 2n; }
+		});
+		assert.equal(width.tryCreate(access).ok, false);
+		assert.equal(reads, 0);
+		assert.deepEqual(counts, { calls: 0, checks: 3 });
+		assert.equal(width(inputs), 9n);
+		assert.equal(width(inputs), 9n);
+		assert.equal(counts.calls, 2);
+	});
+});
 
 const runtimeStub = `
 const values = new WeakMap();

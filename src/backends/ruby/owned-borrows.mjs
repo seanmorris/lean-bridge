@@ -189,7 +189,12 @@ export const ownedRubyAnchoredCall = (fn, boundary, access) => {
 			`            raise TypeError, "arg${i} requires a Value owner" unless exact?(arg${i}, Owned::Value)`
 			, `            owner${i} = VALUE_LEASE.bind_call(arg${i}, state)`] : []
 		, `            ${input(node, i, true)}`]);
-	return `      def ${fn.name}(${[...args, ...helper ? ["whole: false"] : []].join(", ")})
+	const checkArgs = ["state.require_open"
+		, ...parameters.flatMap((_, i) => [
+			`input${i}`, ...wraps(i) ? [`owner${i}.owner(state)`] : []
+		])
+	];
+	return `      def ${fn.name}(${[...args, ...helper ? ["whole: false"] : fn.inputCheck ? ["check_only: false"] : []].join(", ")})
         raise RuntimeError, "Build the native adapter before calling this API" unless @runtime
         Owned.atomic do
           state = @runtime.current_state
@@ -202,6 +207,11 @@ ${checks.join("\n")}
 ${moving.length ? `            moves = InputTransfers.new(state, ${moving.length}, scope)
 ${moving.map((i, group) => `            moves.add(owner${i}, ${group})`).join("\n")}\n` : ""}\
 ${inputs.join("\n")}
+${fn.inputCheck ? `            if check_only
+              frame.finish(@functions[:${fn.name}_check].call(${checkArgs.join(", ")}))
+              next nil
+            end
+` : ""}\
             raw = scope.allocate(${result.size})
             state.with_result do |owner|
               session = state.require_open
@@ -247,7 +257,8 @@ export const ownedRubyValueCopies = (model, boundary) => {
 	const copy = id => boundary.calls.find(fn => (fn.copy || fn.retain) && fn.id === id).name;
 	const roots = model.types.filter(node => node.representation !== "copied");
 	const parameters = model.functions.flatMap(fn => fn.parameters.flatMap((id, i) => nodes.get(id).representation === "copied" ? []
-		: [`            [:${fn.publicName}, :arg${i}] => :${copy(id)}`]));
+		: [...new Set(["arg" + i, fn.slots?.[i] ?? "arg" + i])]
+			.map(name => `            [:${fn.publicName}, :${name}] => :${copy(id)}`)));
 	const nominals = roots.flatMap(node => (node.kind === "variant" ? node.cases.map(branch => branch.publicName)
 		: node.identity || node.kind === "record" ? [node.publicType] : [])
 		.map(name => `          copier = :${copy(node.id)} if exact?(value, ::${model.namespace}::${name})`));

@@ -35,7 +35,7 @@ export const nativeGraphProjectionSources = (model, receipt) => {
 	}));
 	const native = abi.callbacks
 		? generateNativeCallableGraphCalls(model.bindingIr, model.copiedGraph, {
-			initializer: receipt.initializer, finDirections: true
+			initializer: receipt.initializer, finDirections: true, nativeRecovery: true
 		})
 		: generateNativeCopiedGraphAdapters(model.bindingIr, abi, {
 			initializer: receipt.initializer, refinementExports

@@ -5,6 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { nativeLayoutRecords } from "./sdk-fixture-layout.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { validateBindingIr } from "../../src/binding-ir/contract.mjs";
@@ -281,6 +282,7 @@ const checkPackages = async ({ read, model, receipt, floor, producerCommit }) =>
 		assert.equal(packaged.componentReceiptSha256, sha256(canonicalJson(component)));
 		assert.equal(packaged.adapterReceiptSha256, sha256(canonicalJson(adapter)));
 		const libraries = {
+			...nativeLayoutRecords(original(producerCommit, "src/release/native-c-family.mjs"), files, packaged),
 			["lib/" + adapter.library]: adapter.files["lib/" + adapter.library]
 			, ["lib/" + component.library]: component.nativeLibrary
 			, ...Object.fromEntries(Object.entries(runtime.files)

@@ -1,10 +1,10 @@
 /** @file Independent augmenting DFS, one left endpoint at a time. */
 /**
- * Count independent pairs using augmenting paths.
+ * Construct an assignment and a tight cover without using the Lean solver.
  *
  * @param edges Compatibility pairs.
  */
-export function maximum(edges)
+export function propose(edges)
 {
 	const lists = new Map()
 		,owners = new Map();
@@ -34,5 +34,21 @@ export function maximum(edges)
 		return false;
 	}
 	for(const x of lists.keys()) assign(x, new Set());
-	return owners.size;
+	const pairs = Array.from(owners, ([right, left]) => ({ left, right }));
+	// From unmatched left endpoints, follow options and then matched edges back.
+	// The unreached left endpoints plus reached right endpoints cover the graph.
+	const matched = new Set(owners.values());
+	const reached = new Set([...lists.keys()].filter(x => !matched.has(x)));
+	const right = new Set();
+	for(const x of reached)
+		for(const y of lists.get(x))
+		{
+			right.add(y);
+			if(owners.has(y)) reached.add(owners.get(y));
+		}
+	return {
+		pairs
+		, left: [...lists.keys()].filter(x => !reached.has(x))
+		, right: [...right]
+	};
 }

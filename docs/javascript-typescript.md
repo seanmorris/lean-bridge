@@ -95,6 +95,114 @@ In the separate `checkedrecords` example, `width({ lo: 3n, hi: 10n })` returns `
 
 [See how dependent types enforce the rule](concepts/dependent-types.md).
 
+### Find the rejected field
+
+The [intervals example](../integrations/guarantees/intervals/Intervals.lean) names the field that failed its check. After installing the example’s npm archives, try this in a JavaScript module:
+
+```js
+import { width, widths } from "intervals";
+
+const valid = { lo: 3n, hi: 10n };
+const reversed = { lo: 10n, hi: 3n };
+
+try {
+  widths([[], [valid, valid, reversed]]);
+} catch (error) {
+  if (error.kind !== "validation" || error.code !== "interval.reversed") {
+    throw error;
+  }
+  console.log(error.argument, error.path); // 0, [1, 2, "hi"]
+}
+
+console.log(width(valid)); // 7n
+```
+
+Count from zero. The error points into the first argument, then the second row, the third interval, and its upper endpoint. Calling `width(reversed)` directly gives the shorter path `["hi"]`. The application chooses how to explain the problem to the user.
+
+The package doesn’t include either endpoint in the error. Its `parameters` object is empty here. A fixed `Fin` limit can appear as a decimal string in `parameters.bound`.
+
+New npm builds report `validation.rejected` when a checked record’s constructor returns `none` without a [specific label](lean/existing-package.md#name-a-rejected-input). Older packages may have only an error message. Don’t interpret the number 5 in that message as a failed input check. Missing fields, copy limits, and runtime failures need separate handling.
+
+### Check inputs before calling a function
+
+Suppose you want to enable a button only when the user enters a valid interval. Import `width` from the package’s `checked` entry. The regular `width` import still accepts ordinary objects.
+
+```js
+import { width } from "intervals/checked";
+
+const form = { lo: 3n, hi: 10n };
+const result = width.tryCreate(form);
+if (result.ok) {
+  // The user changes the form after you checked it.
+  form.hi = 1n;
+  console.log(width(result.value)); // 7n, using the original endpoints
+} else {
+  console.error(result.error);
+}
+```
+
+`tryCreate` copies and checks the arguments without running `width`. A successful result contains a **token**: an object that lets you call this function with that copy. To use the new form values, check them again. If you prefer an exception on failure, use `width.create(form)`.
+
+The token belongs to one function in one loaded package. You can reuse this interval token, but you can’t copy it, send it to a worker, or pass it to `widths`. Send the original data and check it in the worker instead.
+
+This also works in plain JavaScript. For example, `width(structuredClone(result.value))` throws even if you never changed the endpoints. The function recognizes the original token by its identity, not by its fields. If two parts of your app load separate copies of the package, pass the endpoints between them instead of the token.
+
+The package checks all arguments together. For example, if the second argument is an index into a list of a given length, the token also keeps that length. When you use the token, Lean can check the original inputs again. A constructor that adjusts an input always starts from the original, never from its own previous result.
+
+For packages that only copy data, look for synchronous functions with a constraint on an input. A constraint on the return value alone doesn’t create a checked input. If an older compiled component asks for a rebuild, ask the author for a fresh build of the component and its npm archives.
+
+#### Check a resource before transferring it
+
+Suppose a ticket belongs to a reservation. You can check whether you can transfer the ticket without giving it up. Here `api` is the reservation package and `checked` is its `/checked` entry.
+
+```js
+const ticket = api.newTicket(42n, "reservation");
+const transfer = checked.transferTicket.create(ticket);
+console.log(api.serial(ticket)); // 42n: the ticket is still yours.
+const moved = checked.transferTicket(transfer);
+try {
+  console.log(ticket.disposed); // true: the transfer used the original ticket.
+  console.log(api.serial(moved)); // 42n
+} finally {
+  moved.dispose();
+}
+```
+
+Checking copies ordinary fields, such as a list of prices, but keeps a reference to each resource. If two fields refer to the same ticket, they still do after the check. A rejected check leaves the ticket with you.
+
+The package checks ownership again when you use the token. A second transfer fails, as does a read after you close the owner of a borrowed ticket. If you need an independent ticket, call `retain()` while the original is still valid, then check that copy.
+
+#### What if the function takes a callback?
+
+`create` checks that you can pass a callback to Lean. It doesn’t run the callback to find out what it returns. The package checks the reply when Lean asks for it. Use a synchronous function. A promise can’t serve as its reply.
+
+Here’s how that works in the `callables` example package. `twiceNat` calls your function twice, using the first reply as the input to the second call.
+
+```js
+import { twiceNat } from "callables/checked";
+
+let calls = 0;
+const pending = twiceNat.create(3n, value => {
+  calls++;
+  return value + 1n;
+});
+console.log(calls);             // 0
+console.log(twiceNat(pending)); // 5n
+console.log(calls);             // 2
+```
+
+If the first reply is negative, the package rejects it and skips the second call. Some callbacks require a fallback value so Lean can finish cleaning up after a failure. For example, in `callbacksubtypes`, pass `withRecovery(value => value, 1n)` to `callHost.create`. Lean checks that the fallback is positive before issuing a token. A missing or invalid fallback produces `validation.callback.recovery`.
+
+For example, suppose your callback is the second argument and returns a ticket record with a number where Lean expects a `bigint`. The error tells you where to look:
+
+- `code: "validation.callback.result"` identifies the callback’s return value.
+- `argument: 1` identifies the second argument, counting from zero.
+- `path: ["result", "payload", "count"]` points to the `count` field inside `payload`.
+
+If the callback throws, you get the original exception. If you call a function returned by Lean with the wrong field type, look for `validation.closure.argument` instead. When Lean rejects a relationship between fields, the path may identify the whole record. If the check can’t identify a single argument, `argument` is `null`.
+
+Keep borrowed callbacks inside the call. A token doesn’t give Lean permission to run them later. A transfer that already happened before a callback failed still counts. Keep a separate copy with `retain()` if you need to retry.
+
 ### Synchronous Lean IO
 
 Install the component normally. Its declared dependency loads the shared
@@ -391,6 +499,22 @@ node dist/index.js
 ```
 
 The program prints `{"sum":"42","empty":true}`. TypeScript resolves declarations from the installed package.
+
+If a bundler handles your imports, use `"module": "ESNext"` and `"moduleResolution": "Bundler"` instead. Keep `strict` on and `skipLibCheck` off so TypeScript checks the package declarations, too.
+
+New packages that expose `Symbol.dispose` include a reference to its TypeScript definitions. If an older package reports that `dispose` is missing from `SymbolConstructor`, add `"lib": ["ES2022", "DOM", "ESNext.Disposable"]` to the example above. This tells TypeScript about the symbol. It doesn’t add runtime support. You can call `dispose()` directly to release a resource.
+
+### Read the constraints in your editor
+
+In the [dependent index example](lean/existing-package.md#export-a-direct-value-dependent-fin-parameter), `mirror` counts backward from the last index. With eight positions numbered 0 through 7, `mirror(8n, 2n)` returns `5n`.
+
+Hover over `mirror` to see the [Lean author’s description](../integrations/guarantees/mirror/DependentFin.lean), the source location, and the rule for each argument. These screenshots show Monaco reading the installed `dependentfin` package’s TypeScript declarations. No Lean plugin is required.
+
+![Hovering over mirror shows two bigint arguments, the Lean source location, the return type, and when the call throws.](images/typescript-hover.png)
+
+Move the cursor to the second argument to see its constraint. Both arguments are `bigint` values, so TypeScript also accepts `mirror(8n, 8n)`. The package rejects that call at runtime because the index must be smaller than the bound.
+
+![Signature help highlights the second argument, value, and explains that it must be nonnegative and below bound.](images/typescript-signature.png)
 
 ### Check rejected types
 
@@ -843,6 +967,8 @@ these local IO results.
 
 ### Type conversions
 
+In the [interval example](#check-inputs-before-calling-a-function), `width` checks the endpoints and calculates the width in one call. Use `width.tryCreate` to check the input now and calculate later.
+
 Profiles: Node JavaScript, TypeScript, Browser, React, Worker. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 
 The [conversion rules](reference/types.md#full-type-surface) cover ranges, copying, ownership, nulls and errors. The [audit inventory](type-surface.v1.json) records commands, source hashes, limitations and implementation owners.
@@ -1285,6 +1411,8 @@ Invalid text throws `RangeError` before invoking Lean. The sum has no fixed-widt
 
 ## Use the package in a browser
 
+The browser uses the same imports as Node.js. If your package has a [checked entry](#check-inputs-before-calling-a-function), keep its tokens on the page that created them. For example, save the endpoints of an interval in browser storage and check them again after a reload. Saving the token itself won’t preserve the check.
+
 Create a separate application directory:
 
 ```sh
@@ -1429,6 +1557,8 @@ export function LeanSum() {
 
 React development StrictMode runs an extra effect setup and cleanup. ESM shares the import across those effects; the retired effect skips its update. The cleanup flag does not cancel initialization or a synchronous Lean call. The runtime remains available to other consumers in the page.
 
+If an effect creates a ticket or another resource, release it with `dispose()` in that effect’s cleanup. For example, when a user edits a form, a result for the old inputs might arrive after the new ones. Ignore that result and release its ticket. Calling `close()` instead can shut down a component that another part of the page still uses.
+
 For a threaded package, a task *can* be canceled. Keep its original return
 value in a ref before awaiting it; the promise returned by `.then()` is not
 the cancelable handle. If the component owns the work, call `cancel()` from
@@ -1511,6 +1641,8 @@ worker.postMessage({ left: "20", right: "22", text: "" });
 ```
 
 This example installs the message listener *before* loading Lean, so the page can post immediately. If you use static imports that await runtime startup, have the worker send a `ready` message after installing its listener; send the first request in response. A worker's constructor returning does not mean the application handler is ready.
+
+Send the data you want to check, not a checked token. For instance, send `{ lo: 3n, hi: 10n }` and call `width.create` inside the worker. A structured clone of a token loses its identity. A live resource such as a ticket belongs to the runtime that created it. Send the fields needed to create a new ticket instead, and dispose of it in the worker.
 
 ### Terminate the worker with its owner
 

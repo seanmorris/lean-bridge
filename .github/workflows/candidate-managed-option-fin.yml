@@ -33,6 +33,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /.github/actions/temurin/
             /scripts/
             /src/
             /schema/
@@ -63,10 +64,11 @@ jobs:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/managed-option-fin-dotnet
         with:
           dotnet-version: '8.0.424'
-      - uses: actions/setup-java@v4
+      - uses: ./verifier/.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install pinned Lean and downstream managed and PHP tools
         timeout-minutes: 30
         run: |

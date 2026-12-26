@@ -65,6 +65,7 @@ export const rustHostWorkers=(pkg,c)=>{
 		}
 		descriptors.push("w::Methods{start:"+f.start+",take:"+f.take+",poll:"+f.poll+",close:"+f.close+",pull:"+(stream?"Some("+f.pull+")":"None")+",callbacks:"
 			+(retained?"Some(w::CallbackFns{fd:"+f.callbacks+",next:"+f.next+",arg:"+f.arg+",reply:"+f.reply+",fail:"+f.fail+",trap:"+f.trap+"})":"None")+"}");
+		const { names, docs, bind } = c.signature(e);
 		const params=[],words=[],cases=[],generics=[];
 		for(const [j,{type: t}] of e.parameters.entries())
 		{
@@ -73,11 +74,11 @@ export const rustHostWorkers=(pkg,c)=>{
 			{
 				const to=c.ref(t.reply), r=typeof to==="number"?"R"+j:type(t.reply);
 				if(typeof to==="number") generics.push(r+":AsHost<H::Object"+to+">+'static");
-				params.push(v+":impl Fn("+type(t.argument)+")->Result<"+r+",CallbackError>+'static");words.push("[0;3]");
+				params.push(names[j]+":impl Fn("+type(t.argument)+")->Result<"+r+",CallbackError>+'static");words.push("[0;3]");
 				cases.push(j+"=>{let arg=s.arg(slot,|ctx,o|Ok("+decode(t.argument)+"))?;let v="+v+"(arg)?;unsafe{s.reply(slot,|ctx|Ok("+encode(t.reply,"v",true)+"))?;}Ok(())}");continue;
 			}
 			const n=c.track(c.ref(t));
-			params.push(v+":"+(typeof n==="number"?"&impl AsHost<H::Object"+n+">":n==="string"?"&str":n==="bytes"?"&[u8]":(c.isBig(n)?"&":"")+c.primitive(n)));
+			params.push(names[j]+":"+(typeof n==="number"?"&impl AsHost<H::Object"+n+">":n==="string"?"&str":n==="bytes"?"&[u8]":(c.isBig(n)?"&":"")+c.primitive(n)));
 			words.push(encode(t,v));
 		}
 		const factory=!retained && e.effect==="EIO"?type(e.error):"Infallible";
@@ -94,8 +95,8 @@ export const rustHostWorkers=(pkg,c)=>{
 			, ...retained?["14=>{let id=p::single(o.tagged(0)?,u32::MAX as u64)?;Err(Error::Callback{declaration:"+d+",error:errors.get(id.checked_sub(1).ok_or(Fault::Protocol)? as usize).cloned().ok_or(Fault::Protocol)?})}"]:[]
 			, "_=>"+err()];
 		const channel=stream?"Items<"+out+","+late+">":"Task<"+out+","+late+","+host+">";
-		methods.push("#[allow(unused_variables)] pub fn "+name+(generics.length?"<"+generics.join(",")+">":"")+"(&self"+(params.length?","+params.join(","):"")+")->Result<"+channel+",Error<"+factory+">>{"
-			+"let args=|ctx:&mut w::Scope<'_>|Ok(vec!["+words.join(",")+"]);"
+		methods.push(docs+"#[allow(unused_variables)] pub fn "+name+(generics.length?"<"+generics.join(",")+">":"")+"(&self"+(params.length?","+params.join(","):"")+")->Result<"+channel+",Error<"+factory+">>{"
+			+bind+"let args=|ctx:&mut w::Scope<'_>|Ok(vec!["+words.join(",")+"]);"
 			+"let bad:w::DecodeStart<"+factory+">=|ctx,o,rc|match rc{"+bad+"_=>"+err()+"};"
 			+"let take:w::Decode<"+out+","+late+","+host+">=|ctx,o,rc,errors|match rc{"+take.join(",")+"};"
 			+"let handler:Option<Box<w::Handler>>="+(retained?"Some(Box::new(move|s,slot|match slot{"+cases.join(",")+",_=>Err(Fault::Protocol.into())}))":"None")+";"

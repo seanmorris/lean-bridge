@@ -27,6 +27,6 @@ export const executeCorpus = (request, api) => {
 		throw new Error("Wrong inherited checked-record author selection");
 	return {
 		module: request.module, route: request.route, resultOnly: request.resultOnly
-		, ...checkInheritedCheckedRecords(api, { resultOnly: request.resultOnly })
+		, ...checkInheritedCheckedRecords(api, { resultOnly: request.resultOnly, reviewed: request.route.startsWith("reviewed-") })
 	};
 };

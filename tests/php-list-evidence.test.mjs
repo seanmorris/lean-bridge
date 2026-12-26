@@ -10,13 +10,15 @@ import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { listPrimitives, listSignatures } from "./helpers/list-fixture.mjs";
 import { phpListConsumer, phpListRequest } from "./helpers/php-list-fixture.mjs";
 import { phpIsolationFlags } from "./helpers/type-corpus-php.mjs";
+import { beforeInstalledReleaseSource } from "./helpers/installed-release-source-history.mjs";
 
 test("native PHP List FFI compatibility evidence preserves both source paths", async () => {
 	const record = JSON.parse(await readFile("docs/evidence/php-native-lists-ffi-20260921.json"));
 	assert.deepEqual(record.profiles, ["php-native"]); assert.equal(record.wordBits, 64);
 	assert.deepEqual(record.signatures, listSignatures);
 	assert.deepEqual(record.executions.map(run => run.path), ["ordinary-source", "reviewed-ir"]);
-	for(const [path, hash] of Object.entries(record.sourceHashes)) assert.equal(sha256(await readFile(path)), hash, path);
+	for(const [path, hash] of Object.entries(record.sourceHashes))
+		assert.equal(sha256(beforeInstalledReleaseSource(path, await readFile(path), hash)), hash, path);
 	for(const run of record.executions)
 	{
 		assert.equal(run.profile, "php-native");

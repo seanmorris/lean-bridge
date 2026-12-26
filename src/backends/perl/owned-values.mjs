@@ -7,6 +7,7 @@ import { generateOwnedCValues, ownedCProjectionRequiresValueCopies } from "../c/
 import { projectPerlNames, perlStringLiteral } from "./naming.mjs";
 import { ownedPerlBorrowClasses } from "./owned-borrows.mjs";
 import { ownedPerlReceiverClasses } from "./owned-receivers.mjs";
+import { parameterNamesKey, publicParameterNames } from "../../binding-ir/public-parameters.mjs";
 
 const reserved = new Set("new DESTROY CLONE CLONE_SKIP can isa DOES VERSION import unimport AUTOLOAD BEGIN UNITCHECK CHECK INIT END STORABLE_freeze STORABLE_thaw".split(" "));
 const identifier = name => typeof name === "string" && /^[A-Za-z][A-Za-z0-9_]*$/u.test(name);
@@ -53,7 +54,10 @@ ${fields.map(field => `# ${field.publicName}: ${field.contractType}\nsub ${field
  * @param options.hostCallbacks - Enable callback/copy transport independently.
  */
 export const generateOwnedPerlValues = (ir, moduleName, { transferredInputs = false, anchoredResults = false, receiverExports = false, callbackResultAnchors = false, hostCallbacks = true } = {}) => {
-	const options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors };
+	const options = {
+		hostCallbacks, transferredInputs, anchoredResults
+		, receiverExports, callbackResultAnchors
+		, inputChecks: ir.declarations.some(d => d.source.extensions[parameterNamesKey]) };
 	let c = generateOwnedCValues(ir, options);
 	if(!c.copies && ownedCProjectionRequiresValueCopies(c))
 		c = generateOwnedCValues(ir, { ...options, valueCopies: true });
@@ -67,10 +71,16 @@ export const generateOwnedPerlValues = (ir, moduleName, { transferredInputs = fa
 		const publicName = projected.find(item => item.id === fn.id)?.publicName;
 		if(!identifier(publicName) || reserved.has(publicName) || (anchored && publicName === "copy_value"))
 			throw new TypeError(`Invalid or reserved owned Perl function: ${publicName}`);
-		return { ...fn, publicName };
+		const declaration = ir.declarations.find(d => d.id === fn.id);
+		const slots = publicParameterNames(declaration, raw => {
+			const name = raw.replace(/[^a-zA-Z0-9_]/gu, "_");
+			return /^[A-Za-z]/u.test(name) ? name : "arg_" + name;
+		});
+		return { ...fn, publicName, ...slots ? { slots } : {} };
 	});
 	const occupied = new Set(["Some", "Ok", "Err", "Owned", "Runtime"]), names = new Map();
 	if(anchored) occupied.add("Value");
+	if(c.checks?.size) occupied.add("InputChecks");
 	const claim = name => {
 		if(!identifier(name) || reserved.has(name) || occupied.has(name))
 			throw new TypeError(`Invalid, reserved or duplicated owned Perl type: ${name}`);
@@ -126,7 +136,8 @@ export const generateOwnedPerlValues = (ir, moduleName, { transferredInputs = fa
 		}
 		let publicName = functions.find(fn => fn.id === call.id).publicName + "_with_host_fields";
 		while(methodNames.has(publicName)) publicName += "_input";
-		methodNames.add(publicName); alternate.push({ ...call, publicName });
+		const slots = functions.find(fn => fn.id === call.id).slots;
+		methodNames.add(publicName); alternate.push({ ...call, publicName, ...slots ? { slots } : {} });
 	}
 	const aliases = c.native.aliases.map(alias => ({
 		...alias, name: definitions.get(alias.id).name

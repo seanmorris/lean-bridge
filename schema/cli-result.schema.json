@@ -25,7 +25,7 @@
     "schemaVersion": { "const": 2 },
     "command": {
       "oneOf": [
-        { "enum": ["analyze", "build", "publish", "verify"] },
+        { "enum": ["analyze", "build", "publish", "verify", "inspect"] },
         { "type": "null" }
       ]
     },
@@ -115,7 +115,7 @@
   },
   "allOf": [
     {
-      "if": { "properties": { "command": { "const": "verify" } } },
+      "if": { "properties": { "command": { "enum": ["verify", "inspect"] } } },
       "then": { "properties": { "project": { "type": "null" } } },
       "else": { "properties": { "project": { "type": "string", "minLength": 1 } } }
     }
@@ -159,7 +159,7 @@
         "schemaVersion": { "const": 1 },
         "type": { "const": "progress" },
         "sequence": { "type": "integer", "minimum": 1 },
-        "command": { "enum": ["analyze", "build", "publish", "verify"] },
+        "command": { "enum": ["analyze", "build", "publish", "verify", "inspect"] },
         "phase": { "type": "string", "minLength": 1 },
         "state": { "enum": ["started", "completed", "blocked", "failed", "cancelled", "info"] },
         "message": { "type": "string", "minLength": 1 },

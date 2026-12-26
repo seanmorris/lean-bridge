@@ -19,7 +19,7 @@ import {
 	, optionalParameterTargetConfiguration
 } from "./optional-parameter-packages.mjs";
 import {
-	optionalParameterCppPattern
+	legacyOptionalParameterCppPattern, optionalParameterCppPattern
 } from "./optional-parameter-installed-contract.mjs";
 
 export const optionalParameterNativeProfiles = Object.freeze(["c", "cpp"]);
@@ -156,13 +156,17 @@ export const checkOptionalParameterNativeRecords = async (read, options) => {
 		, "package-set-receipt.json", "configuration.json", "Defaults.lean"
 	]) assert.deepEqual(await read(`build-0/${name}`)
 		, await read(`build-1/${name}`), name);
+	const { declarations } = await json("build-0/binding-ir.json");
+	const names = declarations.map(d => d.source.extensions["lean-lang.org/parameter-names"]);
+	const legacy = names.every(value => value === undefined);
+	if(!legacy) for(const slots of names) assert.deepEqual(slots, ["value0"]);
 	const selected = {
 		c: {
 			header: /#define defaults_present\(\.\.\.\).*defaults_present_default_0/u
 			, source: "tests/fixtures/optional-parameter-consumers/c.c"
 		}
 		, cpp: {
-			header: optionalParameterCppPattern(options.route)
+			header: legacy ? legacyOptionalParameterCppPattern(options.route) : optionalParameterCppPattern(options.route)
 			, source: "tests/fixtures/optional-parameter-consumers/cpp.cpp"
 		}
 	};
