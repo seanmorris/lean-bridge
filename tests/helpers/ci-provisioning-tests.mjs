@@ -9,6 +9,7 @@ import { promisify } from "node:util";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { aggregateConsumerMatrix } from "../../scripts/lib/consumer-matrix-report.mjs";
 import "./ci-download-tests.mjs";
+import "./independent-check-tests.mjs";
 
 const run = promisify(execFile);
 const action = name => resolve(".github/actions", name);

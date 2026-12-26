@@ -72,6 +72,18 @@ require authenticated inputs. The summary checks both results: a successful
 installation alone cannot turn a failed test green. For .NET ownership
 commands and reports, look in the `owned-dotnet-values-<sha>` artifact.
 
+A Consumer Matrix or Perl consumer step that runs two or more test commands
+names `.github/actions/independent-checks/run.sh` as its shell. Every test
+command in the step runs, and the step fails at the end if any of them failed,
+so one run lists every failure in the step. The `test`, `rg`, and
+`node scripts/check-` lines after a command are its evidence checks. They are
+skipped, and reported as not run, when that command failed. Any other line,
+such as an export or a bootstrap script, still stops the step when it fails.
+To see how the wrapper reads a step, save the step's script to a file and run
+`bash .github/actions/independent-checks/run.sh --plan FILE`. A new step with
+two or more test commands must use the wrapper or handle each command's status
+itself. `node --test tests/helpers/independent-check-tests.mjs` checks both.
+
 To check a pushed branch before opening a pull request, dispatch just the
 workflow you need. For example:
 

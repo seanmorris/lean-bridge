@@ -284,6 +284,7 @@ jobs:
           node --test tests/helpers/perl-history-checkout-tests.mjs
           node --test --test-name-pattern='^Perl receiver CI ' tests/owned-perl-receiver-ci.test.mjs
           node --test --test-name-pattern='^combined .* CI ' tests/multi-profile-project.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Authenticate the exact type-surface corpus once
         run: |
           node scripts/create-core-type-surface-evidence-receipt.mjs \
@@ -335,6 +336,7 @@ jobs:
           source scripts/env.sh
           npm run test:type-corpus:reviewed
           LEAN_BRIDGE_REVIEWED_SUBTYPE_LEAN_TEST=1 LEAN_BRIDGE_REVIEWED_SOURCE_TEST=1 node --test tests/reviewed-source-build.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Preserve reviewed admission evidence
         if: always()
         uses: actions/upload-artifact@v7
@@ -557,7 +559,7 @@ jobs:
           rg '^# fail 0$' build/owned-javascript-wasm/execution.log
           rg '^# skipped 0$' build/owned-javascript-wasm/execution.log
       - name: Build and install owned npm packages through the standalone CLI
-        shell: bash
+        shell: bash .github/actions/independent-checks/run.sh {0}
         env:
           LEAN_BRIDGE_BUILD_BACKEND: host
           LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
@@ -1922,6 +1924,7 @@ jobs:
           test -s build/checked-records/npm.json
           test -s build/checked-records/reviewed-npm.json
           test -s build/checked-records/result-only-npm.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require ordinary and reviewed structural Subtypes in Node and three browsers
         id: structural_subtype_npm
         timeout-minutes: 60
@@ -2143,6 +2146,7 @@ jobs:
           test -s build/char-npm/report.json
           test -s build/type-corpus/browser-javascript-browser-react-browser-worker-node-javascript-node-typescript.json
           test -s build/type-corpus/reviewed-wasm-browser-javascript-browser-react-browser-worker-node-javascript-node-typescript.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require explicit HostNull in Node, TypeScript and three browsers
         id: host_null_npm
         continue-on-error: true
@@ -2368,6 +2372,7 @@ jobs:
           node --test tests/lake-wasm.test.mjs
           node --test tests/unlocked-component.test.mjs
           node --test --test-name-pattern='npm releases|publication dry run' tests/lake-generated-packages.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
 
   combined-native-projection:
     name: Install one captured API across package ecosystems
@@ -3040,6 +3045,7 @@ jobs:
           test -s build/owned-php-wasm-callback-results/host-packages.json
           test -s build/owned-php-wasm-callback-results/combined-packages.json
           npm run test:owned-php-wasm-callback-evidence
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Preserve PHP-Wasm callback-result acceptance
         if: always()
         uses: actions/upload-artifact@v7
@@ -3224,6 +3230,7 @@ jobs:
           test -s build/lists/php-native.json
           test -s build/type-corpus/php-native.json
           test -s build/type-corpus/reviewed-native-php-native.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Execute owned native PHP values and source-free Composer releases
         id: owned_php
         continue-on-error: true
@@ -3262,6 +3269,7 @@ jobs:
           test -s build/owned-php-borrow-packaging/ordinary.json
           test -s build/owned-php-borrow-packaging/reviewed.json
           test -s build/owned-php-borrow-packaging/documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal native PHP packages
         id: nominal_php
         timeout-minutes: 45
@@ -3550,6 +3558,7 @@ jobs:
           test -s build/owned-php-wasm-transfers/reviewed.json
           test -s build/owned-php-wasm-transfers/packages.json
           test -s build/owned-php-wasm-transfers/documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload owned PHP-Wasm execution evidence
         if: always()
         uses: actions/upload-artifact@v7
@@ -3756,6 +3765,7 @@ jobs:
           test -s build/owned-wasm32/owned-aggregates.json
           test -s build/type-corpus/php-wasm.json
           test -s build/type-corpus/reviewed-wasm-php-wasm.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Compare installed PHP-Wasm graph packages with the shared Lean corpus
         id: type_corpus_php_wasm_graph
         if: matrix.profile == 'values-graph'
@@ -3795,6 +3805,7 @@ jobs:
           LEAN_BRIDGE_PHP_WASM_COLLECTION_TEST=1 node --test --test-concurrency=1 tests/php-wasm-collections.test.mjs tests/php-wasm-collection-contract.test.mjs tests/php-wasm-collection-zend.test.mjs
           test -s build/collections/php-wasm.json
           test -s build/collections/php-wasm-zend-faults.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Compare installed PHP-Wasm refinements with the shared Lean corpus
         id: refinements_php_wasm
         if: matrix.profile == 'refinements'
@@ -3827,6 +3838,7 @@ jobs:
           LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME=build/php-wasm-subtype-entry-input/php-wasm-runtime LEAN_BRIDGE_DEPENDENT_FIN_PROFILES=php-wasm LEAN_BRIDGE_REVIEWED_DEPENDENT_FIN_PROFILES=php-wasm node --test tests/managed-dependent-fin.test.mjs
           test -s build/managed-dependent-fin/php-wasm.json
           test -s build/managed-dependent-fin/reviewed-php-wasm.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload PHP-Wasm value corpus evidence
         if: always() && matrix.profile == 'values'
         uses: actions/upload-artifact@v7
@@ -4073,6 +4085,7 @@ jobs:
           source scripts/env.sh
           node --test tests/php-wasm-multi-profile.test.mjs
           LEAN_BRIDGE_REVIEWED_MULTI_PROFILE_TEST=1 node --test tests/php-wasm-multi-profile.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
 
   native-c-family-values:
     name: C and C++ copied, callback and owned packages
@@ -4270,6 +4283,7 @@ jobs:
           test -s build/recursive/c-family.json
           test -s build/type-corpus/c-cpp.json
           test -s build/type-corpus/reviewed-native-c-cpp.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload copied, callback and owned C/C++ observations
         if: always()
         uses: actions/upload-artifact@v7
@@ -4528,6 +4542,7 @@ jobs:
           npm run test:c-resource-error-owner
           npm run test:c-host-records
           npm run test:cpp-host-records
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Preserve installed task resource releases
         if: ${{ !cancelled() && steps.task_resources.outcome == 'success' }}
         uses: actions/upload-artifact@v7
@@ -4654,6 +4669,7 @@ jobs:
           test -s build/variants/cpp.json
           LEAN_BRIDGE_C_VARIANT_TEST=1 node --test tests/c-variants.test.mjs
           test -s build/variants/c.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload installed C and C++ corpus observations
         if: always() && matrix.profile == 'c-family'
         uses: actions/upload-artifact@v7
@@ -4852,6 +4868,7 @@ jobs:
           test -s build/owned-python-packaging/scalars-reviewed.json
           test -s build/type-corpus/python.json
           test -s build/type-corpus/reviewed-native-python.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal Python packages on both interpreter floors
         if: matrix.profile == 'python'
         timeout-minutes: 45
@@ -4980,6 +4997,7 @@ jobs:
           node scripts/warm-rust-task-deps.mjs
           CARGO_NET_OFFLINE=true node --test --test-concurrency=1 tests/helpers/rust-task-installed.mjs
           CARGO_NET_OFFLINE=true npm run test:rust-host-records
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Retain the installed Rust task release and receipts
         if: ${{ !cancelled() && steps.rust_tasks.outcome == 'success' }}
         uses: actions/upload-artifact@v7
@@ -5107,6 +5125,7 @@ jobs:
           test -s build/collections/rust.json
           test -s build/type-corpus/rust.json
           test -s build/type-corpus/reviewed-native-rust.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal Rust packages on the pinned toolchain
         if: matrix.profile == 'rust'
         timeout-minutes: 45
@@ -5665,6 +5684,7 @@ jobs:
           test -s build/recursive/dotnet-conflicts.json
           test -s build/type-corpus/dotnet.json
           test -s build/type-corpus/reviewed-native-dotnet.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal C# packages on the pinned SDK
         if: matrix.profile == 'dotnet'
         timeout-minutes: 45
@@ -5761,6 +5781,7 @@ jobs:
           export LEAN_BRIDGE_JVM_IO_M2_SEED="$RUNNER_TEMP/jvm-record-m2"
           node scripts/seed-candidate-jvm-maven.mjs "$LEAN_BRIDGE_CONSUMER_MAVEN_FEED" "$LEAN_BRIDGE_JVM_IO_M2_SEED"
           npm run test:jvm-host-records
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Compare isolated Java and Kotlin corpus consumers with fresh Lean
         if: matrix.profile == 'jvm'
         id: type_corpus_jvm
@@ -5865,6 +5886,7 @@ jobs:
           test -s build/collections/jvm.json
           test -s build/type-corpus/java-kotlin.json
           test -s build/type-corpus/reviewed-native-java-kotlin.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal Java and Kotlin packages
         if: matrix.profile == 'jvm'
         id: nominal_jvm
@@ -6089,6 +6111,7 @@ jobs:
           test -s build/collections/ruby.json
           test -s build/type-corpus/ruby.json
           test -s build/type-corpus/reviewed-native-ruby.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal Ruby packages on the pinned interpreter
         if: matrix.profile == 'ruby'
         timeout-minutes: 45
@@ -6510,6 +6533,7 @@ jobs:
           consumer_command="$consumer_command && npm run test:owned-dotnet-borrows"
           consumer_command="$consumer_command && npm run test:owned-dotnet-receivers"
           printf '%s\n' "$consumer_command" > build/owned-dotnet-commands.txt
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload owned NuGet package reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -6716,6 +6740,7 @@ jobs:
           test -s build/owned-jvm-packaging/scalars-reviewed.json
           test -s build/owned-jvm-packaging/coexistence.json
           test -s build/owned-jvm-packaging/documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Preserve owned JVM value acceptance
         if: always()
         uses: actions/upload-artifact@v7
@@ -7127,6 +7152,7 @@ jobs:
           test -s build/recursive-wit/native.json
           test -s build/recursive/wit-packages.json
           test -s build/recursive/wit-reproducibility.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Execute installed WIT structured callbacks and documentation
         id: structured_wit
         continue-on-error: true
@@ -7155,6 +7181,7 @@ jobs:
           test -s build/recursive-callables/wit-faults.json
           test -s build/recursive-callables/wit-packages.json
           test -s build/recursive-callables/wit-mixed-packages.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Check nested WIT borrows and owned graph projections
         id: owned_wit_projection
         continue-on-error: true
@@ -7325,6 +7352,7 @@ jobs:
           LEAN_BRIDGE_WORD_PROFILES=wit-wasi node --test tests/native-words.test.mjs
           test -s build/type-corpus/wit-wasi.json
           test -s build/type-corpus/reviewed-native-wit-wasi.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Record WIT and WASI observations
         if: always()
         shell: bash

@@ -339,6 +339,7 @@ jobs:
           node --test --test-name-pattern='unlocked builds reject (new dependencies|target metadata|export contract)' tests/unlocked-component.test.mjs
           node --test tests/elaborated-metadata.test.mjs tests/compiler-variant-metadata.test.mjs tests/compiler-alias-metadata.test.mjs tests/compiler-callable-aliases.test.mjs tests/reviewed-telemetry-aliases.test.mjs tests/owned-aggregate-metadata.test.mjs
           node --test tests/compiler-analysis.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Check captured Lean text generators and generated Lean/C consumers
         env:
           LEAN_BRIDGE_LAKE_GENERATOR_TEST: "1"
@@ -542,6 +543,7 @@ jobs:
           test -s build/recursive/perl-component-collision.json
           test -s build/recursive/perl-composition.json
           test -s build/recursive/perl-documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Verify owned Perl values and installed CPAN archives
         env:
           LEAN_BRIDGE_BUILD_BACKEND: host
@@ -581,6 +583,7 @@ jobs:
           test -s build/owned-perl-borrow-packaging/ordinary.json
           test -s build/owned-perl-borrow-packaging/reviewed.json
           test -s build/owned-perl-borrow-packaging/documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload this configuration's real-Lean corpus report
         if: always()
         uses: actions/upload-artifact@v7
