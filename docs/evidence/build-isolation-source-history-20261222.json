@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "9530d32efe5ad948c165ae596cbed5ee93fea6e6",
+  "release": "dba79eea07aadf13860b35e8cacaa517283f5942",
   "schemaVersion": 1,
   "updates": [
     {
@@ -32788,7 +32788,7 @@
       "previousSha256": "7fe497a9e224227d686865c2f220ea715981752cd961d342f1877ec7b2277532"
     },
     {
-      "currentSha256": "2485a1a058cc86c7d9af3bc1dcea042e1b7fe36bbe86ffbdb4817d475a213f5a",
+      "currentSha256": "67e8af39453309853daa1495533077ffec30f0e60f6a4e84c641dc0b9a58aa4a",
       "edits": [
         {
           "current": "\t\t\".github\"\n\t\t, \"acceptance\"\n\t\t, \"config\"\n\t\t, \"containers\"\n\t\t, \"demos\"\n\t\t, \"integrations\"\n\t\t, \"nix\"\n\t\t, \"notices\"\n\t\t, \"patches\"\n\t\t, \"poc\"\n\t\t, \"schema\"\n\t\t, \"scripts\"\n\t\t, \"site\"\n\t\t, \"site-smgen\"\n\t\t, \"src\"\n",
@@ -32801,59 +32801,59 @@
           "start": 5141
         },
         {
-          "current": "\tassert.ok(source.includes(\"  quality:\\n    name: ${{ github.event_name == 'workflow_dispatch' && inputs.shard && inputs.shard != 'full' && 'Diagnostic only (no Core qualification)' || 'quality' }}\\n\"\n\t\t+ \"    if: always() && (github.event_name != 'workflow_dispatch' || inputs.shard == 'full' || !inputs.shard)\\n\"\n\t\t+ \"    needs: [static, type_surface, contract]\")\n",
-          "previous": "\tassert.match(source, / {2}quality:\\n {4}name: quality\\n {4}if: always\\(\\)\\n {4}needs: \\[static, type_surface, contract\\]/u\n",
+          "current": "\tassert.ok(source.includes(\"  quality:\\n    name: ${{ github.event_name == 'workflow_dispatch' && inputs.shard && inputs.shard != 'full' && 'Diagnostic only (no Core qualification)' || 'quality' }}\\n\"\n\t\t+ \"    if: always() && (github.event_name != 'workflow_dispatch' || inputs.shard == 'full' || !inputs.shard)\\n\"\n\t\t+ \"    needs: [static, type_surface, contract]\"), \"The stable quality check must aggregate static, shared evidence, and every matrix result\");\n",
+          "previous": "\tassert.match(source, / {2}quality:\\n {4}name: quality\\n {4}if: always\\(\\)\\n {4}needs: \\[static, type_surface, contract\\]/u\n\t\t, \"The stable quality check must aggregate static, shared evidence, and every matrix result\");\n",
           "start": 11934
         },
         {
           "current": "\t\t, source.replace(\"            integrations\\n\", \"\")\n\t\t, source.replace(\"            site-smgen\\n\", \"\")\n\t\t, source.replaceAll(\"            /integrations/guarantees/\\n\", \"\")\n\t\t, source.replaceAll(\"            /site-smgen/templates/gallery.php\\n\", \"\")\n",
           "previous": "",
-          "start": 21989
+          "start": 21986
         },
         {
           "current": "// Force a different placement even when the current schedule already puts\n// HostNull on the first shard. A heavier independent file takes that slot.\nconst moveHostNull = (manifest, onFirstShard) => {\n\tmanifest.costs[\"tests/host-null-npm-installed.test.mjs\"].minutes = 300;\n\tif(onFirstShard) manifest.costs[\"tests/nominal-primitive-subtype.test.mjs\"].minutes = 301;\n};\n\n",
           "previous": "",
-          "start": 28683
+          "start": 28680
         },
         {
           "current": "\tmoveHostNull(moved, plans[0].toolchains.component.required);\n",
           "previous": "\tmoved.costs[\"tests/host-null-npm-installed.test.mjs\"].minutes = 300;\n",
-          "start": 30255
+          "start": 30252
         },
         {
           "current": "\tmoveHostNull(thawed, before[0].files.includes(path));\n",
           "previous": "\tthawed.costs[path].minutes = 300;\n",
-          "start": 31939
+          "start": 31936
         },
         {
           "current": "\tassert.notEqual(after[0].files.includes(path), before[0].files.includes(path));\n",
           "previous": "\tassert.ok(after[0].files.includes(path) && !before[0].files.includes(path));\n",
-          "start": 32084
+          "start": 32081
         },
         {
           "current": "const beforeBrowserSplit = () => {\n\tconst { revision, sha256: digest } = coreContractCostManifest.provenance.previousCostManifest;\n\tassert.equal(digest, \"a333fce37e1445b8a51ab7431a6a718304e7e0f2a0c6fc33c4ebc6fa4303b548\");\n\tconst source = execFileSync(\"git\", [\"show\", revision + \":\" + coreContractCostsPath]);\n\tassert.equal(sha256(source), digest);\n\treturn JSON.parse(source);\n};\n\ntest(\"Core schedules every browser mutation once and accounts for both green timing runs\", async () => {\n",
           "previous": "test(\"the closed set is the recorded predecessor plus every registered test\", async () => {\n",
-          "start": 57752
+          "start": 57749
         },
         {
           "current": "\tconst { costs, provenance } = coreContractCostManifest;\n\tconst { previousContract: previous, comparison } = provenance;\n\tconst browser = \"tests/nominal-primitive-subtype-browser-controls.test.mjs\";\n\tconst former = \"tests/nominal-primitive-subtype.test.mjs\";\n\tconst prior = beforeBrowserSplit();\n\tconst oldPaths = Object.keys(prior.costs).toSorted();\n\tassert.deepEqual(previous, {\n\t\tcount: oldPaths.length\n\t\t, sha256: sha256(canonicalJson(oldPaths))\n\t\t, added: [browser]\n\t\t, removed: []\n\t});\n\tassert.deepEqual(paths, [...oldPaths, browser].toSorted());\n\tconst oldShards = coreContractShardPlan(oldPaths, prior);\n\tfor(const { files, index } of oldShards)\n\t\tfor(const path of files)\n\t\t{\n\t\t\tconst row = costs[path];\n\t\t\tassert.equal(row.sampledInShard, index, path);\n\t\t\tassert.ok([comparison, provenance].some(run => run.jobs[index] === row.job), path);\n\t\t}\n\tconst suite = \"tests/helpers/nominal-primitive-subtype-browser-archive-tests.mjs\";\n\tconst call = \"await checkNominalPrimitiveSubtypeBrowserControls(\";\n\tassert.ok(!(await readFile(suite, \"utf8\")).includes(call));\n\tassert.equal((await readFile(browser, \"utf8\")).split(call).length, 2);\n\tconst plan = coreContractShardPlan(paths);\n\tassert.notEqual(plan.find(row => row.files.includes(browser)), plan.find(row => row.files.includes(former)));\n\tconst minutes = seconds => Math.ceil(seconds * 100 / 60) / 100;\n\tassert.equal(costs[browser].minutes, minutes(Math.max(provenance.browserTapMs, comparison.browserTapMs) / 1000));\n\tassert.equal(costs[browser].attributedFrom, former);\n\tassert.deepEqual(costs[former].attributedAway, [browser]);\n\tconst selected = costs[former].job === provenance.jobs[2] ? provenance : comparison;\n\tassert.equal(costs[former].minutes, minutes(costs[former].etimeSeconds - selected.browserTapMs / 1000));\n\tconst perl = costs[\"tests/owned-perl-xs.test.mjs\"];\n\tassert.equal(perl.formerControlSeconds, provenance.perlTapSeconds);\n\tassert.equal(perl.projectedControlSeconds, perl.formerControlSeconds / 10);\n\tassert.equal(perl.minutes, minutes(perl.etimeSeconds - perl.formerControlSeconds + perl.projectedControlSeconds));\n});\n\ntest(\"the previous Core schedule accounted for all registered tests and attributed minutes\", () => {\n\tconst prior = beforeBrowserSplit();\n\tconst paths = Object.keys(prior.costs).toSorted();\n\tconst previous = prior.provenance.previousContract;\n",
           "previous": "\tconst previous = coreContractCostManifest.provenance.previousContract;\n",
-          "start": 58290
+          "start": 58287
         },
         {
           "current": "\t\t!priorRoots.includes(path) && !prior.costs[path].job\n\t\t&& !prior.costs[path].sampledInShard));\n\tassert.ok(newlyRegistered.every(path => prior.costs[path]?.basis\n",
           "previous": "\t\t!priorRoots.includes(path) && !coreContractCostManifest.costs[path].job\n\t\t&& !coreContractCostManifest.costs[path].sampledInShard));\n\tassert.ok(newlyRegistered.every(path => coreContractCostManifest.costs[path]?.basis\n",
-          "start": 61503
+          "start": 61500
         },
         {
           "current": "\tassert.equal(coreContractShardManifest(paths, \"1/12\", prior).contract.count, paths.length);\n",
           "previous": "\tassert.equal(coreContractShardManifest(paths, \"1/12\").contract.count, paths.length);\n",
-          "start": 61886
+          "start": 61883
         },
         {
           "current": "\tconst { costs } = prior;\n",
           "previous": "\tconst { costs } = coreContractCostManifest;\n",
-          "start": 62049
+          "start": 62046
         }
       ],
       "path": "tests/helpers/core-quality-budget-tests.mjs",
