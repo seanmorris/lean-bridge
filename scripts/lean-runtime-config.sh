@@ -2,21 +2,14 @@
 
 # Shared, content-addressed inputs for Lean runtime profile builds. The caller
 # defines LEAN_WASM_PROJECT_ROOT and sources scripts/env.sh first.
-LEAN_WASM_LEAN_COMMIT=f3b06c705e6c85f5314019d5d3baab0fec5b580c
-LEAN_WASM_LIBUV_COMMIT=e9f29cb984231524e3931aa0ae2c5dae1a32884e
-LEAN_WASM_SIGNATURE_PATCH="$LEAN_WASM_PROJECT_ROOT/patches/lean4-4.32.2-emscripten-runtime-signatures.patch"
-LEAN_WASM_THREADS_PATCH="$LEAN_WASM_PROJECT_ROOT/patches/lean4-4.32.2-emscripten-conditional-pthreads.patch"
-LEAN_WASM_OFFLINE_LIBUV_PATCH="$LEAN_WASM_PROJECT_ROOT/patches/lean4-4.32.2-offline-libuv-source.patch"
+LEAN_WASM_LEAN_COMMIT=6be762c4573d467cf3159beda61a8e74cc269a36
+LEAN_WASM_LIBUV_COMMIT=840404ce8ba7cc0204be52389a6cfff9f2c90fb6
 LEAN_WASM_LEAN_PATCHES=(
-  "$LEAN_WASM_SIGNATURE_PATCH"
-  "$LEAN_WASM_THREADS_PATCH"
-  "$LEAN_WASM_OFFLINE_LIBUV_PATCH"
-  "$LEAN_WASM_PROJECT_ROOT/patches/lean4-4.32.2-wasm-string-list-nil.patch"
+  "$LEAN_WASM_PROJECT_ROOT/patches/lean4-4.37.1-emscripten-conditional-pthreads.patch"
+  "$LEAN_WASM_PROJECT_ROOT/patches/lean4-4.37.1-offline-libuv-source.patch"
+  "$LEAN_WASM_PROJECT_ROOT/patches/lean4-4.37.1-wasm-rename-if-new.patch"
 )
 LEAN_WASM_RUNTIME_PROFILE=${LEAN_WASM_RUNTIME_PROFILE:-browser}
-if [[ "$LEAN_WASM_RUNTIME_PROFILE" == threaded-task ]]; then
-  LEAN_WASM_LEAN_PATCHES+=("$LEAN_WASM_PROJECT_ROOT/patches/lean4-4.32.2-task-io-world.patch")
-fi
 
 LEAN_WASM_PATCH_SET_SHA=$(
   sha256sum "${LEAN_WASM_LEAN_PATCHES[@]}" \
