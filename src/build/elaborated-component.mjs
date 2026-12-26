@@ -13,6 +13,7 @@ import { readNativeReviewedSource, reviewedOwnedSourceSelection } from "../analy
 import { assertExportConfigurationCapabilities, assertExportConfigurationSnapshot, readExportConfiguration, selectSourceModules, compilerExportSelection } from "../analyze/export-configuration.mjs";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
+import { runExportChecker } from "./lean-export-checker.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
 import { generateNativeLeanAdapters } from "./native-model.mjs";
 import { nativeArtifactPaths } from "./native-artifacts.mjs";
@@ -248,7 +249,7 @@ export const buildElaboratedComponent = async ({ projectRoot
 		const extractMetadata = async () => {
 			try
 			{
-				const extracted = await run(lean, ["--run", extractor, "--metadata", join(staging, "request.json")], { env, signal });
+				const extracted = await runExportChecker(runner, { command: lean, args: ["--run", extractor, "--metadata", join(staging, "request.json")], cwd: engineRoot, env, signal });
 				return JSON.parse(extracted.stdout);
 			}
 			catch(error)

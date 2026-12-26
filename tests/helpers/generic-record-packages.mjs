@@ -18,6 +18,36 @@ import { checkGenericRecordRustTypes } from "./generic-record-rust.mjs";
 import { checkGenericRecordManagedTypes } from "./generic-record-managed-types.mjs";
 export { nativeFixtureEnvironment as genericRecordEnvironment } from "./copied-fixture-install.mjs";
 
+const pythonIdentity = async command => {
+	const { stdout } = await processBuildRunner.capture({ command, args: ["-I", "-c", "import sys; print(sys.version.split()[0])"], cwd: tmpdir(), env: { PATH: "/usr/bin:/bin" }, timeoutMs: 60_000 });
+	return { command, version: stdout.trim() };
+};
+
+/**
+ * Assign consumers to the two independent reproducibility builds. In paired
+ * CI each Python version builds and installs in its own clean roots. Neither
+ * report is publishable until both wheels have identical archive digests.
+ *
+ * @param profiles - Requested package targets.
+ * @param environment - Host build tools and interpreter selections.
+ * @param reportPath - First consumer's report path.
+ */
+export const genericRecordConsumers = async (profiles, environment, reportPath) => {
+	const second = environment.LEAN_BRIDGE_GENERIC_RECORD_PYTHON312;
+	const first = { environment, reportPath, reports: [] };
+	if(profiles.includes("python")) first.python = await pythonIdentity(environment.LEAN_BRIDGE_PYTHON ?? "/usr/bin/python3");
+	if(second === undefined) return [first];
+	assert.deepEqual(profiles, ["python"]);
+	assert.match(reportPath, /(?:^|\/)(?:array-|specialized-)?python\.json$/u);
+	assert.match(first.python.version, /^3\.11\./u);
+	const python = await pythonIdentity(second);
+	assert.match(python.version, /^3\.12\./u);
+	return [first, { environment: { ...environment, LEAN_BRIDGE_PYTHON: second }
+		, python
+		, reportPath: reportPath.replace(/python\.json$/u, "python312.json")
+		, reports: [] }];
+};
+
 const fixture = "tests/fixtures/onboarding/generic-records";
 // The WIT host header and the C prefix both derive from this hyphen-free name.
 const coordinate = { name: "genericrecords", version: "1.0.0" };

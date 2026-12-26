@@ -130,6 +130,23 @@ preferring `archive.ubuntu.com` when the runner lists it. Installation
 runs once, without network access. Browser jobs use the same mirror
 preference on retry through `scripts/install-playwright-browsers.sh`.
 
+### What consumer jobs reuse
+
+On Linux x86-64, Lean Bridge can compile its export checker once per Lean
+compiler. It checks the Lean revision, checker source, and compiled module
+against pinned hashes before reuse. The cache lives under
+`$XDG_CACHE_HOME/lean-bridge/checkers` (by default, `~/.cache/lean-bridge/checkers`).
+Each request still reads the project's current interfaces and runs the checker.
+Set `LEAN_BRIDGE_EXPORT_CHECKER_CACHE=off` to run directly from source for comparison.
+
+The generic record tests build Python wheels in two independent directories.
+Python 3.11 and 3.12 each install their own build after the author directory
+is removed. The tests compare the wheel hashes before writing either report.
+
+PHP-Wasm consumer jobs share the Lean target archives from the same workflow
+run. Each job verifies the archive digest and checks the Lean patch stamp
+before linking. Release reproducibility checks still build independently.
+
 ### Retry a failed consumer job
 
 Check the first failed setup step before investigating missing uploads.

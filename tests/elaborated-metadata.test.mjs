@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { access, chmod, cp, readdir, writeFile } from "node:fs/promises";
+import { access, chmod, cp, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { createMetadataRequest, identifyLeanInterface, validateElaboratedMetadata } from "../src/analyze/elaborated-metadata.mjs";
@@ -16,6 +16,7 @@ import { resolveLakeBuildWorkspace } from "../src/build/lake-build-workspace.mjs
 import { elaborateLakeEntryModules } from "../src/build/lake-entry-elaboration.mjs";
 import { generateCompilerAdapters } from "../src/build/compiler-adapters.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
+import { runExportChecker } from "../src/build/lean-export-checker.mjs";
 import { canonicalJson } from "../src/capsule/node.mjs";
 import { lakeWorkspaceFixture, lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
@@ -215,6 +216,56 @@ const inspect = async (context, runner = processBuildRunner, signal) => {
 	finally
 	{ await workspace.dispose(); }
 };
+
+test("injected transports retain the original checker command and cancellation signal", async () => {
+	const request = { command: "lean", args: ["--run", "NativeExports.lean", "--metadata", "request.json"], signal: new AbortController().signal };
+	const runner = { capture: async received => {
+		assert.equal(received, request);
+		return "checked";
+	} };
+	assert.equal(await runExportChecker(runner, request), "checked");
+});
+
+test("precompiled export checker rechecks each input and repairs damaged cache entries", {
+	skip: !enabled || process.platform !== "linux" || process.arch !== "x64"
+}, async t => {
+	const { directory } = await lakeWorkspaceFixture(t);
+	const prefix = await leanPrefix(), command = join(prefix, "bin/lean");
+	const env = { LEAN_SYSROOT: prefix, LEAN_PATH: directory, PATH: join(prefix, "bin") };
+	const checker = join(engineRoot, "src/analyze/NativeExports.lean");
+	const input = join(directory, "request.json"), cache = join(directory, "cache");
+	const previous = process.env.XDG_CACHE_HOME;
+	t.after(() => {
+		if(previous === undefined) delete process.env.XDG_CACHE_HOME;
+		else process.env.XDG_CACHE_HOME = previous;
+	});
+	process.env.XDG_CACHE_HOME = cache;
+	await saveLakeFile(directory, "Sample.lean", "def keep (x : Nat) : Nat := x\n");
+	await processBuildRunner.capture({ command, cwd: directory, env, args: ["-o", "Sample.olean", "Sample.lean"] });
+	// Project search paths must never select the executable checker.
+	await saveLakeFile(directory, "NativeExports.olean", "not a checker");
+	const check = async names => {
+		await writeFile(input, JSON.stringify({ modules: ["Sample"], exports: names, resources: [], arities: [] }));
+		const args = ["--run", checker, "--check-bodies", input];
+		return (await runExportChecker(processBuildRunner, { command, env, args, cwd: directory })).stdout;
+	};
+	const first = await check(["keep"]);
+	assert.deepEqual(JSON.parse(first), { checked: ["keep"] });
+	const modules = (await readdir(cache, { recursive: true })).filter(path => path.endsWith(".olean"));
+	assert.equal(modules.length, 1);
+	const path = join(cache, modules[0]), bytes = await readFile(path), original = await stat(path);
+	await assert.rejects(check([]), error => {
+		assert.equal(error.code, "build-command-failed");
+		assert.match(error.details.stderr, /no exports supplied/u);
+		return true;
+	});
+	assert.equal(await check(["keep"]), first);
+	assert.equal((await stat(path)).ino, original.ino);
+	await chmod(path, 0o600);
+	await writeFile(path, "damaged");
+	assert.equal(await check(["keep"]), first);
+	assert.deepEqual(await readFile(path), bytes);
+});
 
 test("Lean binds selected claims to the exact application and keeps hypotheses", { skip: !enabled }, async t => {
 	const context = await lakeWorkspaceFixture(t);

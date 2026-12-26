@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-if [[ $# -gt 0 && ( $# -ne 1 || "$1" != --check-prerequisites ) ]]; then
-  echo 'Usage: bootstrap-php-wasm-ci.sh [--check-prerequisites]' >&2
+if [[ $# -gt 1 || ( $# -eq 1 && "$1" != --check-prerequisites && "$1" != --compiler-only ) ]]; then
+  echo 'Usage: bootstrap-php-wasm-ci.sh [--check-prerequisites|--compiler-only]' >&2
   exit 2
 fi
 
@@ -51,6 +51,8 @@ if [[ "$LEAN_BRIDGE_EMCC_VERSION" != *" $LEAN_BRIDGE_EMSDK_VERSION ($LEAN_BRIDGE
   echo "PHP-Wasm emcc checkout does not match the package manifest" >&2
   exit 1
 fi
+
+if [[ "${1:-}" == --compiler-only ]]; then exit 0; fi
 
 bash "$fetch_source" "$LEAN_BRIDGE_PHP_WASM_SOURCE" https://github.com/seanmorris/php-wasm.git "$LEAN_BRIDGE_PHP_WASM_COMMIT"
 git -C "$LEAN_BRIDGE_PHP_WASM_SOURCE" checkout --detach "$LEAN_BRIDGE_PHP_WASM_COMMIT"

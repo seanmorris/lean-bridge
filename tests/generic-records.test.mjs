@@ -27,7 +27,7 @@ import { genericRecordDotnetDiagnostics } from "./helpers/generic-record-managed
 import "./helpers/reviewed-scalar-hosts-tests.mjs";
 import { registerRetainedContractTests } from "./helpers/retained-contract-tests.mjs";
 import { genericRecordSpecializations, specializedGenericRecordCase, specializedGenericRecordConsumer } from "./helpers/generic-record-specializations.mjs";
-import { assertGenericRecordIr, checkGenericRecordNpmPackages, genericRecordEnvironment, genericRecordExports, genericRecordInstantiations, genericRecordProvenanceOnly, genericRecordSource, genericRecordTargets, installGenericRecordConsumer } from "./helpers/generic-record-packages.mjs";
+import { assertGenericRecordIr, checkGenericRecordNpmPackages, genericRecordConsumers, genericRecordEnvironment, genericRecordExports, genericRecordInstantiations, genericRecordProvenanceOnly, genericRecordSource, genericRecordTargets, installGenericRecordConsumer } from "./helpers/generic-record-packages.mjs";
 
 await registerRetainedContractTests([
 	() => import("./helpers/browser-install-source-history-tests.mjs")
@@ -314,18 +314,19 @@ test("generic record CI requires every remaining native report and both Python f
 	for(const profiles of ["python", "rust", "ruby", "dotnet", "java,kotlin", "php-native", "wit-wasi", "perl"])
 	{
 		const source = profiles === "perl" ? perl : workflow, report = profiles.replaceAll(",", "-");
-		const command = `LEAN_BRIDGE_GENERIC_RECORD_PROFILES=${profiles} node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs`;
+		const pair = profiles === "python" ? 'LEAN_BRIDGE_GENERIC_RECORD_PYTHON312="${{ steps.collection_python312.outputs.python-path }}" ' : "";
+		const command = `${pair}LEAN_BRIDGE_GENERIC_RECORD_PROFILES=${profiles} node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs`;
 		assert.ok(source.includes(`          ${command}\n          test -s build/generic-records/${report}.json\n`), profiles);
 		assert.ok(source.includes(`            build/generic-records/${report}.json\n`), profiles);
 		assert.ok(source.includes(`          test -s build/generic-records/specialized-${report}.json\n`), profiles);
 		assert.ok(source.includes(`            build/generic-records/specialized-${report}.json\n`), profiles);
-		if(profiles !== "perl") assert.ok(source.split("\n").some(line => /consumer_command=|--command /u.test(line) && line.includes(command)), profiles);
+		if(profiles !== "perl") assert.ok(source.split("\n").some(line => /consumer_command=|--command /u.test(line) && line.includes(command.replaceAll('"', "'"))), profiles);
 	}
 	assert.ok(workflow.includes('LEAN_BRIDGE_PYTHON: ${{ steps.collection_python311.outputs.python-path }}'));
-	assert.ok(workflow.includes('LEAN_BRIDGE_PYTHON="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json'));
+	assert.ok(workflow.includes('LEAN_BRIDGE_GENERIC_RECORD_PYTHON312="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python'));
 	assert.ok(workflow.includes("          test -s build/generic-records/python312.json\n"));
 	assert.ok(workflow.includes("            build/generic-records/python312.json\n"));
-	assert.ok(workflow.split("\n").some(line => line.includes("consumer_command=") && line.includes("LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT=build/generic-records/specialized-python312.json LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python")));
+	assert.ok(workflow.split("\n").some(line => line.includes("consumer_command=") && line.includes("LEAN_BRIDGE_GENERIC_RECORD_PYTHON312='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python")));
 	assert.ok(workflow.includes("          test -s build/generic-records/specialized-python312.json\n"));
 	assert.ok(workflow.includes("            build/generic-records/specialized-python312.json\n"));
 	for(const configuration of ["5.36.3-threaded", "5.36.3-unthreaded", "5.38.2-threaded", "5.38.2-unthreaded"])
@@ -375,17 +376,20 @@ test("generic record specializations name closed aliases in two namespaces and e
 });
 
 const checkInstalledGenericRecords = async (t, specialized = false) => {
-	const reports = [], archives = [];
+	const archives = [];
 	const targets = Object.fromEntries(profiles.map(profile => genericRecordTargets[profile]));
-	const environment = genericRecordEnvironment(profiles);
+	const tools = genericRecordEnvironment(profiles);
 	// CI exports the Ruby toolchain; local runs use the pinned MRI 3.3 beside the other toolchains.
 	if(profiles.includes("ruby"))
 	{
-		environment.LEAN_BRIDGE_RUBY ??= resolve(".toolchains/ruby33/bin/ruby");
-		environment.LEAN_BRIDGE_GEM ??= join(dirname(environment.LEAN_BRIDGE_RUBY), "gem");
+		tools.LEAN_BRIDGE_RUBY ??= resolve(".toolchains/ruby33/bin/ruby");
+		tools.LEAN_BRIDGE_GEM ??= join(dirname(tools.LEAN_BRIDGE_RUBY), "gem");
 	}
+	const report = process.env[specialized ? "LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT" : "LEAN_BRIDGE_GENERIC_RECORD_REPORT"];
+	const consumers = await genericRecordConsumers(profiles, tools, resolve(report ?? `build/generic-records/${specialized ? "specialized-" : ""}${profiles.join("-")}.json`));
 	for(const attempt of [0, 1])
 	{
+		const { environment } = consumers[attempt] ?? consumers[0];
 		const directory = await mkdtemp(join(tmpdir(), "lean-bridge-generic-records-author-"));
 		const consumer = await mkdtemp(join(tmpdir(), "lean-bridge-generic-records-consumer-"));
 		t.after(() => Promise.all([directory, consumer].map(root => rm(root, { recursive: true, force: true }))));
@@ -413,7 +417,8 @@ const checkInstalledGenericRecords = async (t, specialized = false) => {
 			? await prepareRustCorpusDependencies({ rustRoot: join(outputRoot, "native/rust"), directory, handoff: join(consumer, "dependencies"), environment }) : undefined;
 		// Install from prepared archives only. No author workspace or build staging remains.
 		await rm(directory, { recursive: true, force: true });
-		if(attempt === 1) break;
+		if(!consumers[attempt]) break;
+		const { reports } = consumers[attempt];
 		for(const profile of profiles)
 		{
 			t.diagnostic(`installing and checking ${profile}`);
@@ -444,8 +449,8 @@ const checkInstalledGenericRecords = async (t, specialized = false) => {
 		await rm(consumer, { recursive: true, force: true });
 	}
 	assert.deepEqual(archives[1], archives[0]);
-	const reportPath = resolve(process.env[specialized ? "LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT" : "LEAN_BRIDGE_GENERIC_RECORD_REPORT"] ?? `build/generic-records/${specialized ? "specialized-" : ""}${profiles.join("-")}.json`);
-	await saveLakeFile(dirname(reportPath), reportPath.split("/").at(-1), canonicalJson({ schemaVersion: 1, reports, archives: archives[0], reproducible: true }));
+	for(const { reportPath, reports } of consumers)
+		await saveLakeFile(dirname(reportPath), reportPath.split("/").at(-1), canonicalJson({ schemaVersion: 1, reports, archives: archives[0], reproducible: true }));
 };
 
 test("relocated source-free native packages construct and project alias-named generic records", { skip: !profiles.length, timeout: 2_400_000 }, t => checkInstalledGenericRecords(t));

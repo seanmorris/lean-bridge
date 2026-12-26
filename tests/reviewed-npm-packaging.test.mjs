@@ -154,9 +154,18 @@ test("a reviewed npm bundle refuses changed, missing or extra inputs even with a
 		, ["a changed license notice", "source/LICENSE", "Changed License\n", source]
 		, ["a changed non-input snapshot file", "lake/root/README.md", "# Changed\n", /Snapshot files differ from the authorized identity/u]
 		, ["a changed snapshot input", "lake/root/Specialized.lean", "-- changed\n", /Snapshot files differ from the authorized identity/u]];
+	// Each rejection gets a private copy, including executable modes. Never
+	// mutate the original snapshot or reuse a failed pack's output directory.
+	const { directory: root, bundleRoot: pristine } = await reviewedBundle(t);
+	const freshBundle = async () => {
+		const directory = await mkdtemp(join(root, "case-"));
+		const bundleRoot = join(directory, "bundle");
+		await cp(pristine, bundleRoot, { recursive: true });
+		return { directory, bundleRoot };
+	};
 	for(const [label, path, contents, expected] of cases)
 	{
-		const { directory, bundleRoot } = await reviewedBundle(t);
+		const { directory, bundleRoot } = await freshBundle();
 		await tamper(bundleRoot, path, contents);
 		await assert.rejects(() => pack(bundleRoot, directory, "tampered"), error => {
 			assert.match(error.message, expected, label);
@@ -164,7 +173,8 @@ test("a reviewed npm bundle refuses changed, missing or extra inputs even with a
 		}, label);
 	}
 	// A dropped executable bit is a snapshot change the outer manifest cannot hide.
-	const { directory, bundleRoot } = await reviewedBundle(t);
+	const { directory, bundleRoot } = await freshBundle();
+	assert.equal((await stat(join(bundleRoot, "lake/root/tools/check.sh"))).mode & 0o777, 0o755);
 	await chmod(join(bundleRoot, "lake/root/tools/check.sh"), 0o644);
 	await assert.rejects(() => pack(bundleRoot, directory, "mode"), /Snapshot files differ from the authorized identity/u);
 });

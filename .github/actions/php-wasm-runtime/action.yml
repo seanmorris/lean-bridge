@@ -1,0 +1,17 @@
+name: Restore the same-run Lean runtime for PHP-Wasm consumers
+description: Check the producer digest and pinned inputs before linking packages
+inputs:
+  sha256:
+    description: SHA-256 of the archive built by this run
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: php-wasm-runtime-${{ github.sha }}
+        path: ${{ runner.temp }}/php-wasm-runtime
+    - shell: bash
+      env:
+        PHP_RUNTIME_SHA256: ${{ inputs.sha256 }}
+      run: bash .github/actions/php-wasm-runtime/archive.sh restore

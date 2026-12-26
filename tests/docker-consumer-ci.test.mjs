@@ -311,6 +311,8 @@ const assertNixSourceClosures = source => {
 		assert.ok(job, name);
 		if(["combined-native-projection", "reviewed-fin-wasm-entry"].includes(name))
 			assert.match(job, /^ {4}needs: \[type-surface-authentication, projection-runtime\]$/mu, name);
+		else if(["php-wasm-receivers", "php-wasm-callback-results", "php-wasm-corpus", "php-multi-profile"].includes(name))
+			assert.match(job, /^ {4}needs: \[type-surface-authentication, php-wasm-runtime\]$/mu, name);
 		else assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);
 		assert.match(job
 			, /^ {10}sparse-checkout: \$\{\{ env\.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT \}\}$/mu

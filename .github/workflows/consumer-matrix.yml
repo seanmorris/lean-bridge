@@ -197,6 +197,59 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
+  php-wasm-runtime:
+    name: Prepare Lean runtime for PHP-Wasm consumers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      EMCC_CORES: "2"
+      LEAN_WASM_RUNTIME_PROFILE: browser
+      LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
+      LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - *warm-attributes
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
+          sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+      - uses: ./.github/actions/bounded-apt
+      - name: Install runtime build prerequisites
+        timeout-minutes: 20
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential autoconf automake bison flex gperf libtool re2c cmake git jq libgmp-dev libuv1-dev m4 pkg-config python3 ripgrep zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          bash scripts/bootstrap-php-wasm-ci.sh --compiler-only
+          bash scripts/bootstrap-toolchains.sh
+      - name: Compile the PHP-Wasm target archives once
+        id: pack
+        shell: bash
+        run: |
+          mkdir -p build
+          export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
+          bash scripts/build-lean-runtime.sh 2>&1 | tee build/php-wasm-runtime.log
+          bash .github/actions/php-wasm-runtime/archive.sh pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: php-wasm-runtime-${{ github.sha }}
+          path: ${{ runner.temp }}/php-wasm-runtime/runtime.tar.gz
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
+
   type-surface-authentication:
     name: Type-surface evidence authentication
     runs-on: ubuntu-24.04
@@ -2696,7 +2749,7 @@ jobs:
 
   php-wasm-receivers:
     name: PHP-Wasm receiver packages
-    needs: type-surface-authentication
+    needs: [type-surface-authentication, php-wasm-runtime]
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -2761,6 +2814,9 @@ jobs:
             sudo phpdismod -s cli xdebug
           fi
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
+      - uses: ./.github/actions/php-wasm-runtime
+        with:
+          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}
       - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host
         timeout-minutes: 20
         run: |
@@ -2770,7 +2826,6 @@ jobs:
           bash scripts/bootstrap-php-wasm-ci.sh
           bash scripts/bootstrap-toolchains.sh
           export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
-          bash scripts/build-lean-runtime.sh
           source scripts/env.sh
           node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/php-wasm-receiver-input");'
       - name: Verify PHP-Wasm receivers and installed npm and Composer packages
@@ -2813,7 +2868,7 @@ jobs:
 
   php-wasm-callback-results:
     name: PHP-Wasm callback-result packages
-    needs: type-surface-authentication
+    needs: [type-surface-authentication, php-wasm-runtime]
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -2887,6 +2942,9 @@ jobs:
             sudo phpdismod -s cli xdebug
           fi
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
+      - uses: ./.github/actions/php-wasm-runtime
+        with:
+          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}
       - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host
         timeout-minutes: 20
         run: |
@@ -2896,7 +2954,6 @@ jobs:
           bash scripts/bootstrap-php-wasm-ci.sh
           bash scripts/bootstrap-toolchains.sh
           export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
-          bash scripts/build-lean-runtime.sh
           source scripts/env.sh
           node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/php-wasm-callback-result-input");'
       - name: Verify callback-result owners and installed packages
@@ -3495,7 +3552,7 @@ jobs:
 
   php-wasm-corpus:
     name: PHP-Wasm corpus (${{ matrix.profile }})
-    needs: type-surface-authentication
+    needs: [type-surface-authentication, php-wasm-runtime]
     runs-on: ubuntu-24.04
     # The former 330-minute job timed out while compiling its last suite, after all earlier suites passed.
     timeout-minutes: 240
@@ -3579,6 +3636,9 @@ jobs:
             sudo phpdismod -s cli xdebug
           fi
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
+      - uses: ./.github/actions/php-wasm-runtime
+        with:
+          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}
       - name: Install Chromium for installed corpus checks
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium
@@ -3594,7 +3654,7 @@ jobs:
           bash scripts/bootstrap-php-wasm-ci.sh 2>&1 | tee build/php-wasm-corpus-host.log
           bash scripts/bootstrap-toolchains.sh
           export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
-          bash scripts/build-lean-runtime.sh 2>&1 | tee build/php-wasm-corpus-runtime.log
+          cp build/php-wasm-runtime.log build/php-wasm-corpus-runtime.log
       - name: Compare installed PHP-Wasm value packages with the shared Lean corpus
         id: type_corpus_php_wasm
         if: matrix.profile == 'values'
@@ -3862,7 +3922,7 @@ jobs:
 
   php-multi-profile:
     name: PHP-Wasm mixed-profile release
-    needs: type-surface-authentication
+    needs: [type-surface-authentication, php-wasm-runtime]
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -3932,12 +3992,14 @@ jobs:
             sudo phpdismod -s cli xdebug
           fi
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
+      - uses: ./.github/actions/php-wasm-runtime
+        with:
+          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}
       - name: Prepare the pinned PHP-Wasm and Lean runtimes
         run: |
           bash scripts/bootstrap-php-wasm-ci.sh
           bash scripts/bootstrap-toolchains.sh
           export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
-          bash scripts/build-lean-runtime.sh
       - name: Combine PHP-Wasm with native PHP and JavaScript from one captured API
         run: |
           bash scripts/retry-lean-bootstrap-ci.sh nix build .#universal-core-artifacts --out-link build/php-multi-runtime
@@ -4607,15 +4669,13 @@ jobs:
           test -s build/native-fin/python-reviewed.json
           LEAN_BRIDGE_SPECIALIZATION_PROFILES=python node --test tests/native-specializations.test.mjs
           test -s build/native-specializations/python.json
-          LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs
+          LEAN_BRIDGE_GENERIC_RECORD_PYTHON312="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs
           test -s build/generic-records/python.json
           test -s build/generic-records/specialized-python.json
-          LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs
-          test -s build/generic-records/array-python.json
-          LEAN_BRIDGE_PYTHON="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT=build/generic-records/specialized-python312.json LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs
           test -s build/generic-records/python312.json
           test -s build/generic-records/specialized-python312.json
-          LEAN_BRIDGE_PYTHON="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_ARRAY_REPORT=build/generic-records/array-python312.json LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs
+          LEAN_BRIDGE_GENERIC_RECORD_PYTHON312="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs
+          test -s build/generic-records/array-python.json
           test -s build/generic-records/array-python312.json
           LEAN_BRIDGE_DEPENDENT_FIN_PROFILES=python LEAN_BRIDGE_REVIEWED_DEPENDENT_FIN_PROFILES=python node --test tests/managed-dependent-fin.test.mjs
           test -s build/managed-dependent-fin/python.json
@@ -5143,8 +5203,7 @@ jobs:
               consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON_LIST_TEST=1 node --test tests/python-lists.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON_ALIAS_TEST=1 node --test tests/python-aliases.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON_FIN_TEST=1 node --test tests/python-fin.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_SPECIALIZATION_PROFILES=python node --test tests/native-specializations.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT=build/generic-records/specialized-python312.json LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_ARRAY_REPORT=build/generic-records/array-python312.json LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs"
+              consumer_command="$consumer_command && LEAN_BRIDGE_SPECIALIZATION_PROFILES=python node --test tests/native-specializations.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_PYTHON312='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_PYTHON312='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DEPENDENT_FIN_PROFILES=python LEAN_BRIDGE_REVIEWED_DEPENDENT_FIN_PROFILES=python node --test tests/managed-dependent-fin.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_FIN_CONTAINER_PROFILES=python LEAN_BRIDGE_REVIEWED_FIN_CONTAINER_PROFILES=python node --test tests/native-fin-containers.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON='${{ steps.collection_python311.outputs.python-path }}' LEAN_BRIDGE_FIN_CONTAINER_EDGE_PROFILES=python LEAN_BRIDGE_FIN_CONTAINER_EDGE_DISPATCH=1 LEAN_BRIDGE_FIN_CONTAINER_EDGE_REPORT=build/native-fin-container-edges/edges-python311.json node --test --test-concurrency=1 --test-name-pattern='^installed source-free native packages execute zero-bound and nested-position Fin edge cases$' tests/fin-container-edges.test.mjs && node scripts/check-fin-container-foreign-report.mjs python build/native-fin-container-edges/edges-python311.json --python 3.11 && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_FIN_CONTAINER_EDGE_PROFILES=python LEAN_BRIDGE_FIN_CONTAINER_EDGE_DISPATCH=1 LEAN_BRIDGE_FIN_CONTAINER_EDGE_REPORT=build/native-fin-container-edges/edges-python312.json node --test --test-concurrency=1 --test-name-pattern='^installed source-free native packages execute zero-bound and nested-position Fin edge cases$' tests/fin-container-edges.test.mjs && node scripts/check-fin-container-foreign-report.mjs python build/native-fin-container-edges/edges-python312.json --python 3.12 && LEAN_BRIDGE_FIN_PRODUCT_PROFILES=python LEAN_BRIDGE_REVIEWED_FIN_PRODUCT_PROFILES=python node --test tests/native-fin-products.test.mjs && LEAN_BRIDGE_PYTHON='${{ steps.collection_python311.outputs.python-path }}' bash scripts/run-fin-late-native-ci.sh python311 && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' bash scripts/run-fin-late-native-ci.sh python312"

@@ -17,7 +17,8 @@ test("PHP-Wasm receiver CI requires all seventeen tests and thirteen reports", a
 	for(const line of [
 		"          bash scripts/bootstrap-php-wasm-ci.sh\n"
 		, "          bash scripts/install-playwright-browsers.sh chromium\n"
-		, "          bash scripts/build-lean-runtime.sh\n"
+		, "      - uses: ./.github/actions/php-wasm-runtime\n"
+		, "          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}\n"
 		, "          npm run test:owned-php-wasm-receivers > build/owned-php-wasm-receivers.log 2>&1\n"
 		, ...["tests 17", "pass 17", "fail 0", "cancelled 0", "skipped 0"].map(value => `          rg '^# ${value}$' build/owned-php-wasm-receivers.log\n`)
 		, ...ownedPhpWasmReceiverReports.map(path => `          test -s ${path}\n`)

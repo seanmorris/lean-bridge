@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { validateLakeDependencySnapshotDocument, verifyLakeDependencySnapshot, writeLakeDependencySnapshot } from "./lake-dependency-snapshot.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
+import { runExportChecker } from "./lean-export-checker.mjs";
 
 const checker = fileURLToPath(new URL("../analyze/NativeExports.lean", import.meta.url));
 const fail = (message, code = "invalid-lake-generator") => { throw Object.assign(new Error(message), { code }); };
@@ -301,7 +302,7 @@ export const runLakeGenerator = async ({ snapshot, definition, leanPrefix, runne
 		const checkPath = join(working, "check.json");
 		const checkRequest = canonicalJson({ modules: definition.modules.map(source => source.module), exports: [definition.declaration], resources: [], arities: [] });
 		await writeFile(checkPath, checkRequest, { flag: "wx", mode: 0o444 });
-		const checked = await run(["--run", checker, "--check-bodies", checkPath]);
+		const checked = await runExportChecker(runner, { command: lean, args: ["--run", checker, "--check-bodies", checkPath], cwd: sources, env, signal, timeoutMs: 120000 });
 		if(!same(JSON.parse(checked.stdout), { checked: [definition.declaration] })) fail("Generator body checker returned an unexpected result");
 		const driverSource = driver(definition), driverPath = join(sources, "LeanBridgeGeneratorMain.lean"), requestPath = join(working, "input.json");
 		await writeFile(driverPath, driverSource, { flag: "wx", mode: 0o444 });
