@@ -16,6 +16,7 @@ permissions:
   contents: read
 
 env:
+  LEAN_BRIDGE_CI_TIMINGS: build/ci-command-timings
   LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT: ${{ github.workspace }}/build/consumer-type-surface/receipt.json
   # Reusable workflows do not inherit the caller's environment. Perl jobs need
   # current source plus text evidence metadata, never the retained payload
@@ -348,6 +349,16 @@ jobs:
         env:
           LEAN_BRIDGE_LAKE_GENERATED_PACKAGES_TEST: "1"
         run: node --test --test-name-pattern='generated native' tests/lake-generated-packages.test.mjs
+      - &upload-command-timings
+        name: Preserve test command timings
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: command-timings-${{ github.job }}-${{ strategy.job-index || 0 }}-${{ github.run_attempt }}
+          path: build/ci-command-timings/*.jsonl
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
 
   perl:
     if: inputs.suite != 'standalone-resources'
@@ -661,6 +672,7 @@ jobs:
       - name: Enforce scripting HostNull support
         if: always() && matrix.configuration == '5.38.2-threaded' && steps.host_null_scripting.outcome != 'success'
         run: exit 1
+      - *upload-command-timings
 
   perl-receivers:
     if: inputs.suite != 'standalone-resources'

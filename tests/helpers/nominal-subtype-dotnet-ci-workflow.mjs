@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 
 export const nominalSdk = `      - name: Install the isolated nominal C# SDK
         if: matrix.profile == 'dotnet'
@@ -76,7 +77,8 @@ export const assertNominalSubtypeDotnetWorkflow = source => {
 	assert.match(body, /^ {8}profile: \[dotnet, jvm, ruby\]$/mu);
 	assert.match(body, /^ {10}fetch-depth: 0$/mu);
 	assert.match(body, /^ {10}persist-credentials: false$/mu);
-	assert.doesNotMatch(body, /^ {4}(?:if:|continue-on-error:)|LEAN_BRIDGE_NOMINAL_SUBTYPE_DOTNET_/mu);
+	assertRequiredConsumerJob(body, "managed-consumers");
+	assert.doesNotMatch(body, /LEAN_BRIDGE_NOMINAL_SUBTYPE_DOTNET_/mu);
 	const previous = "          test -s build/type-corpus/reviewed-native-dotnet.json\n";
 	assert.ok(body.includes(previous));
 	assert.ok(body.includes(nominalSdk));

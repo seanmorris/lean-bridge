@@ -410,6 +410,8 @@ The host still supplies the browser runtime. The [gallery build](../demos/packag
 
 ### Performance and cleanup
 
+For contributors, we’re measuring which build steps take the most time and whether running two Python versions together shortens a [CI run](contributing/testing.md#measure-individual-commands). We’ll compare the installed package results and memory use before changing the default.
+
 We’re measuring startup separately from repeated calls, including calls that copy large integers, pass nested records, or invoke callbacks. The [benchmark guide](concepts/benchmarks.md) explains how to read the timings.
 
 When two packages [share a runtime](concepts/shared-runtime.md), canceling a task in one package should leave the other usable. We’re checking that both packages release the resources they own, even when a callback fails or an application stops reading a stream early.

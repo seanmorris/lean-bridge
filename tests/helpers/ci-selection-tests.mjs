@@ -68,5 +68,14 @@ test("each consumer selector runs only its profile and authentication, never agg
 		assert.match(jobs.find(job => job.startsWith(id + ":")), /^ {4}needs: type-surface-authentication$/mu);
 	for(const name of ["native", "managed", "labels"])
 		assert.ok(matrix.includes("fromJSON(needs.type-surface-authentication.outputs." + name + ")"));
+	for(const family of ["native", "managed"])
+	{
+		const job = jobs.find(item => item.startsWith(family + "-consumers:"));
+		assert.ok(job.includes("LEAN_BRIDGE_CI_FAMILY: " + family + "\n"));
+		assert.ok(job.includes("LEAN_BRIDGE_CI_PROFILE: ${{ matrix.profile }}"));
+		assert.ok(job.includes("LEAN_BRIDGE_CI_FOCUSED: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' }}"));
+		assert.equal(job.split("run: node scripts/consumer-ci.mjs baseline\n").length, 2);
+	}
+	assert.ok(matrix.includes("LEAN_BRIDGE_PYTHON_WORKERS: ${{ github.event_name == 'workflow_dispatch' && inputs.lane == 'python' && inputs.pair_python && '2' || '1' }}"));
 	assert.ok(matrix.includes("summary --baselines shared"));
 });

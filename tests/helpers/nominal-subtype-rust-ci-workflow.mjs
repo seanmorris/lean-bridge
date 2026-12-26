@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 
 export const nominalSubtypeRustCiBlock = `      - name: Require nominal Rust packages on the pinned toolchain
         if: matrix.profile == 'rust'
@@ -72,7 +73,8 @@ export const assertNominalSubtypeRustWorkflow = source => {
 	assert.match(body, /^ {4}timeout-minutes: 360$/mu);
 	assert.match(body, /^ {8}profile: \[c-family, python, rust\]$/mu);
 	assert.match(body, /^ {10}fetch-depth: 0$/mu);
-	assert.doesNotMatch(body, /^ {4}(?:if:|continue-on-error:)|LEAN_BRIDGE_NOMINAL_SUBTYPE_RUST_/mu);
+	assertRequiredConsumerJob(body, "native-consumers");
+	assert.doesNotMatch(body, /LEAN_BRIDGE_NOMINAL_SUBTYPE_RUST_/mu);
 	const previous = "          test -s build/type-corpus/reviewed-native-rust.json\n";
 	assert.ok(body.includes(previous)); assert.ok(body.indexOf(previous) < body.indexOf(nominalSubtypeRustCiBlock));
 	assert.equal(source.split("          bash scripts/run-nominal-subtype-rust-ci.sh ").length, 2);

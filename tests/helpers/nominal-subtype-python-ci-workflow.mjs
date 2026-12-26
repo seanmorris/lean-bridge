@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 
 export const nominalSubtypePythonCiBlock = `      - name: Require nominal Python packages on both interpreter floors
         if: matrix.profile == 'python'
@@ -70,7 +71,8 @@ export const assertNominalSubtypePythonWorkflow = source => {
 	assert.match(body, /^ {4}runs-on: ubuntu-24\.04$/mu);
 	assert.match(body, /^ {8}profile: \[c-family, python, rust\]$/mu);
 	assert.match(body, /^ {10}fetch-depth: 0$/mu);
-	assert.doesNotMatch(body, /^ {4}(?:if:|continue-on-error:)|LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR|LEAN_BRIDGE_NOMINAL_SUBTYPE_PYTHONS/mu);
+	assertRequiredConsumerJob(body, "native-consumers");
+	assert.doesNotMatch(body, /LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR|LEAN_BRIDGE_NOMINAL_SUBTYPE_PYTHONS/mu);
 	for(const [minor, suffix] of [["3.11", "311"], ["3.12", "312"]])
 	{
 		const setup = `        id: collection_python${suffix}\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${minor}"\n`;

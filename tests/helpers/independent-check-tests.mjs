@@ -1,7 +1,7 @@
 /** @file A workflow step that runs several test commands reports every failure in one run. */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -53,18 +53,67 @@ const scratch = async t => {
  * @param root - Folder from `scratch`.
  * @param lines - Lines of the step's `run` block.
  * @param shell - `wrapper` or `runner`.
+ * @param controls - Optional diagnostic environment.
  */
-const step = async (root, lines, shell = "wrapper") => {
+const step = async (root, lines, shell = "wrapper", controls = {}) => {
 	await writeFile(join(root, "step.sh"), lines.join("\n") + "\n");
 	await rm(join(root, "ran.log"), { force: true });
 	// A step that names no shell runs under `bash -e`, and the wrapper keeps exactly that.
 	const args = shell === "wrapper" ? [wrapper, "step.sh"] : ["-e", "step.sh"];
-	const result = await launch("bash", args, { cwd: root, env: { ...process.env, RUNNER_TEMP: root } });
+	const env = {
+		...process.env, RUNNER_TEMP: root, LEAN_BRIDGE_CI_TIMINGS: ""
+		, LEAN_BRIDGE_PYTHON_WORKERS: "1", ...controls
+	};
+	const result = await launch("bash", args, { cwd: root, env });
 	const ran = await readFile(join(root, "ran.log"), "utf8").then(text => text.trim().split("\n"), () => []);
 	const errors = result.output.split("\n").filter(line => line.startsWith("::error title=Check failed::"));
 	const skipped = result.output.split("\n").filter(line => line.startsWith("::notice title=Check not run::"));
 	return { ...result, ran, errors, skipped };
 };
+
+test("command timing retains both statuses without recording arguments", async t => {
+	const root = await scratch(t);
+	const output = join(root, "measurements");
+	const result = await step(root, [
+		"bash scripts/run-fail.sh private", "bash scripts/run-pass.sh sibling"
+	], "wrapper", { LEAN_BRIDGE_CI_TIMINGS: output });
+	assert.equal(result.code, 1);
+	const [file] = await readdir(output);
+	const raw = await readFile(join(output, file), "utf8");
+	assert.doesNotMatch(raw, /private|sibling|run-fail/u);
+	const rows = raw.trim().split("\n").map(line => JSON.parse(line));
+	assert.deepEqual(rows.map(row => [row.line, row.exitCode]), [[1, 7], [2, 0]]);
+	for(const row of rows)
+	{
+		assert.ok(row.start > 0 && row.elapsedMs >= 0);
+		assert.ok(row.sampledPeakKiB === null || row.sampledPeakKiB > 0);
+	}
+});
+
+test("paired diagnostics overlap only reviewed Python suites and fail if either interpreter fails", async t => {
+	const root = await scratch(t);
+	const suite = "scripts/run-fin-late-native-ci.sh";
+	await writeFile(join(root, suite), [
+		'echo "$TMPDIR" > "$1.temp"'
+		, 'echo "$LEAN_BRIDGE_PYTHON" > "$1.path"'
+		, 'for i in {1..100}; do test -s python311.path && test -s python312.path && break; sleep .02; done'
+		, 'test -s python311.path && test -s python312.path || exit 90'
+		, 'if [ "$1" = python311 ]; then exit 7; fi'
+	].join("\n"));
+	const first = "LEAN_BRIDGE_PYTHON='/bin/bash' bash " + suite + " python311";
+	const second = "LEAN_BRIDGE_PYTHON='/bin/true' bash " + suite + " python312";
+	const env = { LEAN_BRIDGE_PYTHON_WORKERS: "2" };
+	const result = await step(root, [first, second, "bash scripts/run-pass.sh later"], "wrapper", env);
+	assert.equal(result.code, 1, result.output);
+	assert.match(result.output, /"lane":"python311".*"code":7/u);
+	assert.match(result.output, /"lane":"python312".*"code":0/u);
+	assert.deepEqual(result.ran, ["later"]);
+	const read = file => readFile(join(root, file), "utf8");
+	assert.notEqual(await read("python311.temp"), await read("python312.temp"));
+	assert.equal(await read("python311.path"), "/bin/bash\n");
+	assert.equal(await read("python312.path"), "/bin/true\n");
+	assert.equal((await step(root, [first], "wrapper", env)).code, 64);
+});
 
 test("a step runs every test command and reports each failure once", async t => {
 	const root = await scratch(t);
@@ -397,6 +446,7 @@ test("every job with a wrapped step has the wrapper checked out on a runner that
 		for(const job of jobs)
 		{
 			const id = /^[\w-]+/u.exec(job)[0];
+			assert.match(job, /^ {6}- [*&]upload-command-timings$/mu, id);
 			// GNU env restores the default signals, and the wrapper's path is relative to the workspace.
 			assert.match(job, /^ {4}runs-on: ubuntu-24\.04$/mu, id);
 			assert.doesNotMatch(job, /^ {4}container:|^ {4}defaults:/mu, id);

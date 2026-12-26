@@ -72,6 +72,13 @@ require authenticated inputs. The summary checks both results: a successful
 installation alone cannot turn a failed test green. For .NET ownership
 commands and reports, look in the `owned-dotnet-values-<sha>` artifact.
 
+The Rust job runs the complete native installation suite once for C, C++,
+Python, and Rust. The .NET job runs the managed suite for .NET, Java, Kotlin,
+and Ruby. Each profile still runs its own acceptance tests. The summary matches
+their results to the installation measurements from the same run and revision.
+A retry can reuse a successful sibling from an earlier attempt of that run.
+An absent, duplicate, or mismatched observation fails the combined check.
+
 A Consumer Matrix or Perl consumer step that runs two or more test commands
 names `.github/actions/independent-checks/run.sh` as its shell. Every test
 command in the step runs, and the step fails at the end if any of them failed,
@@ -96,7 +103,48 @@ gh workflow run consumer-matrix.yml --ref YOUR_BRANCH
 gh workflow run performance.yml --ref YOUR_BRANCH
 ```
 
+To investigate one failure, select a Core shard or a primary consumer profile:
+
+```sh
+gh workflow run quality.yml --ref YOUR_BRANCH -f shard=10
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=python
+```
+
+These runs include prerequisites. A selected native or managed profile runs
+its family’s installation suite itself. A diagnostic cannot replace the full
+checks or cancel them. Leave the selector at `full` for a complete run.
+
+### Measure individual commands
+
+Download the job’s `command-timings-*` artifact. Match each JSON Lines file to
+the `ci-command step=` marker in the log. Each row identifies a command by
+its line in the step script and gives its start time (Unix seconds), elapsed
+milliseconds, exit code, and sampled peak resident memory in KiB. A short
+command can finish between samples; its peak is then `null`. Shared memory
+can count more than once. Stage counts indicate how often a tool was present,
+not CPU time. Multiple stages can appear in the same sample.
+
+To compare Python 3.11 and 3.12 running together against the serial default,
+wait for the first Python diagnostic to finish, then run the same revision:
+
+```sh
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=python -f pair_python=true
+```
+
+Only four suites run in pairs: late Fin, reviewed subtypes, checked records,
+and structural subtypes. Compare both interpreters’ reports and TAP results,
+peak memory, and elapsed time for the whole job. Keep the serial default
+until the paired run preserves every check and shows a repeatable improvement.
+
 ## Check CI dependencies before a long run
+
+Start with `npm run ci:preflight`. It checks routing, build backends,
+provisioning, command handling, and installation results without building
+packages. For changes to recorded sources or CI budgets, run
+`npm run ci:preflight:full` after committing. It also checks source pins,
+historical evidence, sparse consumer imports, and the Core partition. Use a
+checkout with the referenced evidence or the authenticated receipt for that
+exact revision. Neither command dispatches a workflow.
 
 Run these checks from the repository root. They do not download a compiler
 or start a hosted job.

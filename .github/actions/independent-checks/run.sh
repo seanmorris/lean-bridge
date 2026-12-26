@@ -57,6 +57,7 @@ counts_test=0
 counts_check=0
 counts_blocking=0
 group_open=no
+python_pair="^LEAN_BRIDGE_PYTHON='([^']+)' bash scripts/(run-(fin-late-native|reviewed-subtype-host|checked-record-host|structural-subtype)-ci\.sh) python(311|312)$"
 
 # Quotes that stay open across lines and here-documents put text where a command is expected.
 # This script reads lines, so it refuses both instead of guessing.
@@ -170,6 +171,19 @@ do
 	fi
 
 	handled=no
+	# Only the four reviewed suites write disjoint reports and TAP per interpreter.
+	# Keep shell syntax out of the pair launcher: pass literal paths, never eval.
+	if [[ ${LEAN_BRIDGE_PYTHON_WORKERS:-1} == 2 && $logical =~ $python_pair ]]; then
+		interpreter=${BASH_REMATCH[1]}
+		suite=${BASH_REMATCH[2]}
+		if [[ ${BASH_REMATCH[4]} != 311 || ! ${lines[index]:-} =~ $python_pair || ${BASH_REMATCH[4]} != 312 || ${BASH_REMATCH[2]} != "$suite" ]]; then
+			echo "independent checks: unpaired Python command on line $number" >&2
+			exit 64
+		fi
+		printf -v logical 'node %q %q %q %q' "${BASH_SOURCE[0]%/*}/python-pair.mjs" "$suite" "$interpreter" "${BASH_REMATCH[1]}"
+		index=$(( index + 1 ))
+		kinds+=("$index paired")
+	fi
 	if [[ $logical == *'||'* ]] || [[ $logical =~ \&[[:space:]]*$ ]]
 	then
 		handled=yes
@@ -186,9 +200,10 @@ do
 		else
 			kinds+=("$number test")
 			counts_test=$(( counts_test + 1 ))
+			emit "__lean_bridge_time start $number"
 			emit "if $logical"
-			emit 'then __lean_bridge_group=passed'
-			emit "else __lean_bridge_check_failed $number \"\$?\"; __lean_bridge_group=failed"
+			emit "then __lean_bridge_time end $number 0; __lean_bridge_group=passed"
+			emit "else __lean_bridge_code=\$?; __lean_bridge_time end $number \"\$__lean_bridge_code\"; __lean_bridge_check_failed $number \"\$__lean_bridge_code\"; __lean_bridge_group=failed"
 			emit 'fi'
 		fi
 		group_open=yes
@@ -224,7 +239,13 @@ fi
 
 render() {
 	printf 'readonly __lean_bridge_record=%q\n' "$1"
+	printf 'readonly __lean_bridge_journal=%q\n' "${journal:-}"
 	cat <<'PRELUDE'
+__lean_bridge_time() {
+	if [ -n "$__lean_bridge_journal" ]; then
+		printf '%s %s %s %s\n' "$1" "$2" "$EPOCHREALTIME" "${3:-}" >> "$__lean_bridge_journal"
+	fi
+}
 __lean_bridge_group=passed
 __lean_bridge_last_failure=0
 __lean_bridge_note() {
@@ -273,6 +294,12 @@ fi
 work=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/independent-checks.XXXXXX") || exit 96
 record=$work/record
 : > "$record" || exit 96
+journal=
+if [ -n "${LEAN_BRIDGE_CI_TIMINGS:-}" ]; then
+	mkdir -p "$LEAN_BRIDGE_CI_TIMINGS" || exit 96
+	journal="$work/${work##*/}"
+	: > "$journal" || exit 96
+fi
 render "$record" > "$work/step.sh" || exit 96
 
 echo "independent checks: $counts_test test commands and $counts_check evidence checks record a failure and continue; $counts_blocking other lines stop the step when they fail"
@@ -291,6 +318,11 @@ trap 'forward TERM' TERM
 # they do under the runner's own shell.
 env --default-signal=INT,QUIT bash -e "$work/step.sh" <&0 &
 child=$!
+if [ -n "$journal" ]; then
+	echo "ci-command step=${journal##*/}"
+	node "${BASH_SOURCE[0]%/*}/timings.mjs" "$journal" "$LEAN_BRIDGE_CI_TIMINGS" "$child" &
+	sampler=$!
+fi
 while :
 do
 	status=0
@@ -301,6 +333,10 @@ do
 	fi
 done
 
+if [ -n "$journal" ]; then
+	echo done >> "$journal"
+	wait "$sampler" || echo "::warning::No command memory samples" >&2
+fi
 if [ ! -r "$record" ]
 then
 	echo "independent checks: the failure record is gone" >&2

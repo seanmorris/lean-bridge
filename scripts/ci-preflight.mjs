@@ -19,12 +19,15 @@ if(mode !== "--routing")
 {
 	check("scripts/audit-ci-provisioning.mjs");
 	tests("tests/helpers/ci-provisioning-tests.mjs", "tests/helpers/consumer-baseline-tests.mjs",
+		...["dotnet", "jvm", "ruby", "python", "rust", "php", "wit"]
+			.map(language => "tests/helpers/nominal-subtype-" + language + "-ci-workflow-tests.mjs"),
 		"tests/helpers/bounded-apt-tests.mjs");
 }
 if(mode === "--full")
 {
 	check("scripts/preflight-current-source-pins.mjs");
 	tests("tests/native-ci-isolation.test.mjs", "tests/managed-ci-isolation.test.mjs",
+		"tests/retained-contract-tests.test.mjs",
 		"tests/helpers/core-quality-budget-tests.mjs", "tests/docker-consumer-ci.test.mjs",
 		"tests/helpers/installed-release-source-history-tests.mjs");
 }

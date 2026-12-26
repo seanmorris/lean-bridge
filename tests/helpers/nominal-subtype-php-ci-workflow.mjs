@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 
 export const nominalSubtypePhpCiBlock = `      - name: Require nominal native PHP packages
         id: nominal_php
@@ -79,7 +80,8 @@ export const assertNominalSubtypePhpWorkflow = source => {
 	assert.match(body, /^ {4}timeout-minutes: 240$/mu);
 	assert.match(body, /^ {10}fetch-depth: 0$/mu);
 	assert.match(body, /^ {10}persist-credentials: false$/mu);
-	assert.doesNotMatch(body, /^ {4}(?:if:|continue-on-error:)|LEAN_BRIDGE_NOMINAL_SUBTYPE_PHP_/mu);
+	assertRequiredConsumerJob(body, "php-consumers");
+	assert.doesNotMatch(body, /LEAN_BRIDGE_NOMINAL_SUBTYPE_PHP_/mu);
 	assert.ok(body.includes("php-cli php-dev php-common php-zip php-mbstring composer"));
 	assert.ok(body.includes("          bash scripts/bootstrap-toolchains.sh --lean-only\n"));
 	assert.ok(body.includes(summary.replace("; then", ' || [ "${{ steps.nominal_php.outcome }}" != success ]; then')));

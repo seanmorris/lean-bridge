@@ -43,6 +43,10 @@ on:
           - 'php-wasm'
           - 'wit-wasi'
           - 'documentation'
+      pair_python:
+        description: Compare paired 3.11 and 3.12 checks (Python diagnostic only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -52,6 +56,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  LEAN_BRIDGE_CI_TIMINGS: build/ci-command-timings
   NODE_VERSION: "22"
   LEAN_BRIDGE_CONSUMER_PERFORMANCE_DIR: build/consumer-ci/performance
   # Consumer jobs need current source and evidence metadata, not the
@@ -330,6 +335,16 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 7
+      - &upload-command-timings
+        name: Preserve test command timings
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: command-timings-${{ github.job }}-${{ strategy.job-index || 0 }}-${{ github.run_attempt }}
+          path: build/ci-command-timings/*.jsonl
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
 
   reviewed-ir-admission:
     name: Reviewed IR admission corpus
@@ -378,6 +393,7 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 30
+      - *upload-command-timings
 
   nix-cache:
     name: Signed Nix cache recipes
@@ -2283,6 +2299,7 @@ jobs:
           path: build/documentation-consumer-acceptance
           if-no-files-found: warn
           retention-days: 30
+      - *upload-command-timings
 
   projection-runtime:
     name: Prepare the locked runtime for Fin and combined installations
@@ -2411,6 +2428,7 @@ jobs:
           node --test tests/unlocked-component.test.mjs
           node --test --test-name-pattern='npm releases|publication dry run' tests/lake-generated-packages.test.mjs
         shell: bash .github/actions/independent-checks/run.sh {0}
+      - *upload-command-timings
 
   combined-native-projection:
     name: Install one captured API across package ecosystems
@@ -3098,6 +3116,8 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - *upload-command-timings
+
   php-consumers:
     name: Native PHP
     needs: type-surface-authentication
@@ -3436,6 +3456,7 @@ jobs:
       - name: Enforce PHP support
         if: always() && (steps.consumer.outcome != 'success' || steps.ordinary_php.outcome != 'success' || steps.type_corpus_php_native.outcome != 'success' || steps.owned_php.outcome != 'success' || steps.nominal_php.outcome != 'success')
         run: exit 1
+      - *upload-command-timings
 
   php-wasm-consumers:
     name: PHP-Wasm
@@ -3667,6 +3688,7 @@ jobs:
       - name: Enforce PHP support
         if: always() && (steps.consumer.outcome != 'success' || steps.copied_zend.outcome != 'success' || steps.ordinary_php_wasm.outcome != 'success' || steps.direct_proof_php.outcome != 'success' || steps.optional_parameters_php.outcome != 'success' || steps.owned_php_wasm.outcome != 'success')
         run: exit 1
+      - *upload-command-timings
 
   php-wasm-corpus:
     name: PHP-Wasm corpus (${{ matrix.profile }})
@@ -3985,6 +4007,7 @@ jobs:
       - name: Enforce PHP-Wasm corpus
         if: always() && ((matrix.profile == 'values' && steps.type_corpus_php_wasm.outcome != 'success') || (matrix.profile == 'values-graph' && steps.type_corpus_php_wasm_graph.outcome != 'success') || (matrix.profile == 'refinements' && steps.refinements_php_wasm.outcome != 'success'))
         run: exit 1
+      - *upload-command-timings
 
   php-wasm-observations:
     name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no php-wasm-observations)' || 'Combine PHP-Wasm acceptance observations' }}
@@ -4129,6 +4152,7 @@ jobs:
           node --test tests/php-wasm-multi-profile.test.mjs
           LEAN_BRIDGE_REVIEWED_MULTI_PROFILE_TEST=1 node --test tests/php-wasm-multi-profile.test.mjs
         shell: bash .github/actions/independent-checks/run.sh {0}
+      - *upload-command-timings
 
   native-c-family-values:
     name: C and C++ copied, callback and owned packages
@@ -4385,6 +4409,7 @@ jobs:
             build/recursive/c-family.json
           if-no-files-found: error
           retention-days: 30
+      - *upload-command-timings
 
   native-consumers:
     name: Native consumer (${{ matrix.profile }})
@@ -4768,6 +4793,7 @@ jobs:
         if: matrix.profile == 'python'
         continue-on-error: true
         env:
+          LEAN_BRIDGE_PYTHON_WORKERS: ${{ github.event_name == 'workflow_dispatch' && inputs.lane == 'python' && inputs.pair_python && '2' || '1' }}
           LEAN_BRIDGE_BUILD_BACKEND: host
           LEAN_BRIDGE_PYTHON: ${{ steps.collection_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.collection_python311.outputs.python-path }}", "${{ steps.collection_python312.outputs.python-path }}"]'
@@ -5464,6 +5490,7 @@ jobs:
       - name: Enforce installed C and C++ task results
         if: ${{ !cancelled() && matrix.profile == 'c-family' && (steps.c_tasks.outcome != 'success' || steps.cpp_tasks.outcome != 'success' || steps.task_integers.outcome != 'success' || steps.task_resources.outcome != 'success') }}
         run: exit 1
+      - *upload-command-timings
 
   managed-consumers:
     name: Managed consumer (${{ matrix.profile }})
@@ -6447,6 +6474,7 @@ jobs:
       - name: Enforce managed consumer support
         if: always() && (steps.consumer.outcome != 'success' || (matrix.profile == 'dotnet' && (steps.ordinary_dotnet.outcome != 'success' || steps.type_corpus_dotnet.outcome != 'success' || steps.direct_proof_managed.outcome != 'success' || steps.optional_parameters_managed.outcome != 'success' || steps.host_null_managed.outcome != 'success')) || (matrix.profile == 'jvm' && (steps.ordinary_jvm.outcome != 'success' || steps.type_corpus_jvm.outcome != 'success' || steps.nominal_jvm.outcome != 'success' || steps.direct_proof_managed.outcome != 'success' || steps.optional_parameters_managed.outcome != 'success' || steps.host_null_managed.outcome != 'success')) || (matrix.profile == 'ruby' && (steps.ordinary_ruby.outcome != 'success' || steps.type_corpus_ruby.outcome != 'success' || steps.direct_proof_language.outcome != 'success' || steps.optional_parameters_language.outcome != 'success')))
         run: exit 1
+      - *upload-command-timings
 
   owned-dotnet-values:
     name: Owned .NET values, transfers, borrows, and receivers
@@ -6608,6 +6636,7 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 30
+      - *upload-command-timings
 
   owned-jvm-values:
     name: Owned JVM values, transfers, borrows and receivers
@@ -6815,6 +6844,7 @@ jobs:
             build/owned-jvm-receiver-gc.log
           if-no-files-found: error
           retention-days: 30
+      - *upload-command-timings
 
   host-null-systems:
     name: Systems HostNull acceptance
@@ -7502,6 +7532,7 @@ jobs:
       - name: Enforce WIT and WASI support
         if: always() && (steps.consumer.outcome != 'success' || steps.ordinary_wit.outcome != 'success' || steps.structured_wit.outcome != 'success' || steps.recursive_wit.outcome != 'success' || steps.type_corpus_wit.outcome != 'success' || steps.owned_wit_projection.outcome != 'success' || steps.owned_wit_native.outcome != 'success' || steps.owned_wit_session.outcome != 'success' || steps.owned_wit_package.outcome != 'success' || steps.owned_wit_callback_packages.outcome != 'success' || steps.owned_wit_transfers.outcome != 'success' || steps.owned_wit_borrows.outcome != 'success')
         run: exit 1
+      - *upload-command-timings
 
   docker-engine:
     name: Pinned Docker build path
