@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "404f3ccd3ed6b84b2971ee109cfe3e2760d04249",
+  "release": "5f9cb76aef4f8b07739799657af75b24a28e75f4",
   "schemaVersion": 1,
   "updates": [
     {
@@ -13057,12 +13057,17 @@
       "previousSha256": "390f41e6ca332a3b6e0d8f76daa3117f734a6642063e202cddb364c25e3fd55a"
     },
     {
-      "currentSha256": "235e22c3348bd8b5a890e79d0323f1a6ad52535856a188c1f81e8ce54432774a",
+      "currentSha256": "7f17653ce477676829edcfc1a25ab240f185907947f8931cd83b6dc4956b7118",
       "edits": [
         {
           "current": "[`check-engine-cpan-install.mjs`](check-engine-cpan-install.mjs) checks CPAN archives from the locked native engine, which ship XS as source only, on the four pinned Perl ABIs. It requires `--release`, a new `--output` directory, and `--perls`, and checks that `auto` and `build-xs` installs compile the supplied XS and pass the Perl consumer test, and that `prebuilt-only` stops. Run it where glibc meets the packages' floor (2.38 by default), such as Ubuntu 24.04, with the Perls at the prefixes they were built for.\n\n",
           "previous": "",
           "start": 2510
+        },
+        {
+          "current": "[`retry-lean-bootstrap-ci.sh`](retry-lean-bootstrap-ci.sh) retries a failed bootstrap once for Lean 4.32.2's `MinMaxIdx.lean` simplifier error at 297:12 or 308:8. It keeps both attempts in the log and propagates a second failure. Direct Nix jobs wrap the Nix build. In GitHub Actions, [`build-lean-runtime.sh`](build-lean-runtime.sh) wraps only `make Init` in a source checkout. The runtime build, archive checks, and consumer tests are not repeated. Local and installed package builds do not require the CI helper.\n\n[`test-docker-consumer-ci.sh`](test-docker-consumer-ci.sh) handles the Docker consumer's pinned derivation separately. The PyPI builder copies the repository-free [`python-wheel-preflight.mjs`](../src/release/python-wheel-preflight.mjs) beside its wheel.\n",
+          "previous": "[`test-docker-consumer-ci.sh`](test-docker-consumer-ci.sh) and [`retry-lean-bootstrap-ci.sh`](retry-lean-bootstrap-ci.sh) retry only the observed transient Lean `MinMaxIdx` bootstrap failure and preserve immediate failure for every other diagnostic. The generic wrapper protects direct Nix builds without hiding their output or changing the command. The PyPI builder copies the repository-free [`python-wheel-preflight.mjs`](../src/release/python-wheel-preflight.mjs) beside its wheel.\n",
+          "start": 3679
         }
       ],
       "path": "scripts/README.md",
@@ -13180,6 +13185,18 @@
       ],
       "path": "scripts/build-lean-link-spike.sh",
       "previousSha256": "debd2a407d1473b16ad7bca00d73efcaa667745f133150ae9adcbe8dc40a81c9"
+    },
+    {
+      "currentSha256": "508383996a5dc286ea13f7d2b6a6e6e718ca19ac6297d3afb59d3e2fde357c3c",
+      "edits": [
+        {
+          "current": "# Only the source checkout ships the CI retry helper. Keep installed, local\n# and sandboxed Nix builds independent of it. Retry just Init, not the C++\n# runtime build, archive checks, or downstream consumers.\ninit_build=(make)\nretry_helper=\"$LEAN_WASM_PROJECT_ROOT/scripts/retry-lean-bootstrap-ci.sh\"\nif [[ \"${GITHUB_ACTIONS:-}\" == true && -f \"$retry_helper\" ]]; then\n  init_build=(bash \"$retry_helper\" make)\nfi\n\n# The generated stdlib makefile exports LEAN_CC=emcc; invoking Lake directly\n# would silently produce host objects.\n\"${init_build[@]}\" \\\n",
+          "previous": "# Build only Init's target static facet. The generated stdlib makefile exports\n# LEAN_CC=emcc; invoking Lake directly would silently produce host objects.\nmake \\\n",
+          "start": 5536
+        }
+      ],
+      "path": "scripts/build-lean-runtime.sh",
+      "previousSha256": "9e5d2f592493fe796aaa3c9c2e76af82b10472e3ffbda39f415289a2a6581f40"
     },
     {
       "currentSha256": "e3acad819812c88f03db31d5b22547fdd0d55b2791237dad17e9110659e8fb2d",
@@ -13492,6 +13509,43 @@
       ],
       "path": "scripts/prepare-javascript-task-init.mjs",
       "previousSha256": "7637237ecfa0f7f9e16cdea25d4cc04f9d9218b78cd5abd465794b03abd52c49"
+    },
+    {
+      "currentSha256": "ab12ca9749c01d7fe3c51bc3c84b640e21a42b0adcd01bb7340f499115fe4176",
+      "edits": [
+        {
+          "current": "# Match a single Lean diagnostic, even with a Nix log prefix. A successful\n# MinMaxIdx build followed by a simp failure elsewhere must not trigger this.\n",
+          "previous": "",
+          "start": 312
+        },
+        {
+          "current": "diagnostic='error: ([^ ]*/)?Init/Data/List/MinMaxIdx\\.lean:(297:12|308:8): `simp` made no progress$'\n",
+          "previous": "LEAN_BRIDGE_RETRY_SIMP_MARKER='`simp` made no progress'\n",
+          "start": 544
+        },
+        {
+          "current": "\tstatuses=(\"${PIPESTATUS[@]}\")\n",
+          "previous": "\tstatus=${PIPESTATUS[0]}\n",
+          "start": 765
+        },
+        {
+          "current": "\tif (( statuses[1] != 0 )); then exit \"${statuses[1]}\"; fi\n\tif (( statuses[0] != 0 && attempt == 1 )) \\\n\t\t&& grep -Eq \"$diagnostic\" \"$LEAN_BRIDGE_RETRY_LOG\"; then\n",
+          "previous": "\tif [[ \"$status\" -eq 0 ]]; then\n\t\texit 0\n\tfi\n\tif [[ \"$attempt\" -eq 1 ]] \\\n\t\t&& grep -Fq 'Init/Data/List/MinMaxIdx.lean' \"$LEAN_BRIDGE_RETRY_LOG\" \\\n\t\t&& grep -Fq \"$LEAN_BRIDGE_RETRY_SIMP_MARKER\" \"$LEAN_BRIDGE_RETRY_LOG\"; then\n",
+          "start": 804
+        },
+        {
+          "current": "",
+          "previous": "\t\t: > \"$LEAN_BRIDGE_RETRY_LOG\"\n",
+          "start": 1071
+        },
+        {
+          "current": "\texit \"${statuses[0]}\"\n",
+          "previous": "\texit \"$status\"\n",
+          "start": 1086
+        }
+      ],
+      "path": "scripts/retry-lean-bootstrap-ci.sh",
+      "previousSha256": "d9763c986a373099fcb548eaee5f4f6a5708fc7bb1545bca7c19f2e76b6226e2"
     },
     {
       "currentSha256": "06649ccfa7543bd4fdcc4008515d74dc350c1a03c6cfcfa38ef17d012fec31f3",
@@ -15769,27 +15823,47 @@
       "previousSha256": "7ed8926c33eaf1910c657c4a27c62958bb451bd13e096f442f58c20a9ac7f526"
     },
     {
-      "currentSha256": "08706030eeeb51b58d8966d51ccff5140966b6f3b02d1085113c756140883a7a",
+      "currentSha256": "56523f65350229a9b5156e4a50073d21766070999d90307773c42bfddea9d994",
       "edits": [
+        {
+          "current": "import { access, chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from \"node:fs/promises\";\n",
+          "previous": "import { access, chmod, mkdir, mkdtemp, readFile, rm, writeFile } from \"node:fs/promises\";\n",
+          "start": 163
+        },
         {
           "current": "import \"./helpers/ci-provisioning-tests.mjs\";\n",
           "previous": "",
-          "start": 391
+          "start": 400
+        },
+        {
+          "current": "if [[ \"$LEAN_BRIDGE_RETRY_MODE\" == \"persistent\" ]]; then\n  echo 'build> error: /build/lean/src/Init/Data/List/MinMaxIdx.lean:308:8: \\`simp\\` made no progress' >&2\n  exit 9\nfi\nif [[ \"$LEAN_BRIDGE_RETRY_MODE\" == \"unrelated\" ]]; then\n  echo 'Built Init/Data/List/MinMaxIdx.lean'\n  echo 'error: Other.lean:297:12: \\`simp\\` made no progress' >&2\n  exit 3\nfi\n",
+          "previous": "",
+          "start": 1340
+        },
+        {
+          "current": "test(\"Lean bootstrap retries only a matching diagnostic and preserves a second failure\", async () => {\n",
+          "previous": "test(\"standalone Nix bootstrap retry accepts only the exact transient diagnostic\", async () => {\n",
+          "start": 3953
+        },
+        {
+          "current": "\tconst unrelated = await runStandaloneRetryFixture(\"unrelated\");\n\tassert.equal(unrelated.code, 3);\n\tassert.equal(unrelated.attempts, 1);\n\tconst persistent = await runStandaloneRetryFixture(\"persistent\");\n\tassert.equal(persistent.code, 9);\n\tassert.equal(persistent.attempts, 2);\n\tassert.equal(persistent.stdout.match(/MinMaxIdx\\.lean:308:8/gu)?.length, 2);\n});\n\ntest(\"Wasm runtime builds retry only make Init under GitHub Actions\", async t => {\n\tconst scratch = await mkdtemp(join(tmpdir(), \"lean-bridge-init-retry-\"));\n\tt.after(() => rm(scratch, { recursive: true, force: true }));\n\tconst env = {\n\t\t...process.env, PATH: scratch + \":\" + process.env.PATH\n\t\t, LEAN_WASM_PROJECT_ROOT: process.cwd(), LEAN_WASM_HOST_LEAN_PREFIX: scratch\n\t\t, LEAN_WASM_RUNTIME_CACHE: scratch, LEAN_WASM_LEAN_SOURCE: scratch\n\t\t, LEAN_WASM_EMSDK: scratch, LEAN_WASM_RUNTIME_FACET: \"full\"\n\t};\n\t// Prepare the same cached source and runtime identities the script checks\n\t// before it can run make. No Lean, CMake, or network access is needed.\n\tconst config = [\n\t\t\"source scripts/lean-runtime-config.sh\"\n\t\t, 'echo \"$LEAN_WASM_RUNTIME_BUILD_ID\" \"$LEAN_WASM_LEAN_COMMIT\" \"$LEAN_WASM_PATCH_SET_SHA\" \"$LEAN_WASM_RUNTIME_PROFILE\" \"$LEAN_WASM_LIBUV_COMMIT\"'\n\t].join(\"\\n\");\n\tconst { stdout } = await execute(\"bash\", [\"-c\", config], { env });\n\tconst [id, lean, patches, profile, uv] = stdout.trim().split(\" \");\n\tconst root = join(scratch, id), libuv = join(root, \"cmake/libuv/src/libuv\");\n\tfor(const dir of [libuv, join(root, \"source\"), join(root, \"cmake/lib/lean\")])\n\t\tawait mkdir(dir, { recursive: true });\n\tawait writeFile(join(scratch, \".lean-wasm-source-commit\"), lean);\n\tawait writeFile(join(root, \"source/.lean-wasm-patched\"), [lean, patches, profile].join(\" \"));\n\tawait writeFile(join(libuv, \".lean-wasm-source-commit\"), uv);\n\tawait writeFile(join(root, \"cmake/lib/lean/libleanrt.a\"), \"fixture\");\n\tfor(const name of [\"emcmake\", \"cmake\"]) await symlink(\"/bin/true\", join(scratch, name));\n\tawait writeFile(join(scratch, \"make\"), `#!/usr/bin/env bash\necho \"$*\" >> \"$LEAN_BRIDGE_INIT_TRACE\"\necho 'error: Init/Data/List/MinMaxIdx.lean:297:12: \\`simp\\` made no progress' >&2\nexit 9\n`, { mode: 0o755 });\n\tfor(const actions of [\"true\", \"false\"])\n\t{\n\t\tconst trace = join(scratch, \"trace-\" + actions);\n\t\tawait assert.rejects(execute(\"bash\", [\"scripts/build-lean-runtime.sh\"], {\n\t\t\tenv: { ...env, GITHUB_ACTIONS: actions, LEAN_BRIDGE_INIT_TRACE: trace }\n\t\t}), { code: 9 });\n\t\tconst calls = (await readFile(trace, \"utf8\")).trim().split(\"\\n\");\n\t\tassert.match(calls[0], / Init .* LAKE_EXTRA_ARGS=Init:static$/u);\n\t\tassert.deepEqual(calls, actions === \"true\" ? [calls[0], calls[0]] : [calls[0]]);\n\t}\n",
+          "previous": "",
+          "start": 4450
         },
         {
           "current": "\t, \"/containers/\", \"/demos/\"\n\t, \"/integrations/guarantees/consumers/intervals.binding-ir.json\"\n\t, \"/nix/\", \"/notices/\", \"/patches/\"\n",
           "previous": "\t, \"/containers/\", \"/demos/\", \"/nix/\", \"/notices/\", \"/patches/\"\n",
-          "start": 6940
+          "start": 9966
         },
         {
           "current": "\t\tif([\"combined-native-projection\", \"reviewed-fin-wasm-entry\"].includes(name))\n\t\t\tassert.match(job, /^ {4}needs: \\[type-surface-authentication, projection-runtime\\]$/mu, name);\n\t\telse assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);\n",
           "previous": "\t\tassert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);\n",
-          "start": 9710
+          "start": 12736
         },
         {
           "current": "\t\t// Each wheel must use the selected interpreter. An isolated engine would\n\t\t// use its own Python for both runs and overwrite the first ABI's evidence.\n\t\tconst python = jobs.get(\"native-consumers\")\n\t\t\t.split(\"        id: python_host_imports\\n\")[1].split(\"\\n      - name:\")[0];\n\t\tassert.match(python, /^ {10}LEAN_BRIDGE_BUILD_BACKEND: host$/mu);\n\t\tassert.match(python, /^ {10}LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"$/mu);\n\t\tassert.ok(python.includes('for interpreter in \"$HOST_PYTHON_311\" \"$HOST_PYTHON_312\"'));\n\t\tassert.ok(python.includes('LEAN_BRIDGE_HOST_PYTHON=\"$interpreter\"'));\n",
           "previous": "",
-          "start": 10807
+          "start": 13833
         }
       ],
       "path": "tests/docker-consumer-ci.test.mjs",
