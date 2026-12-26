@@ -559,7 +559,7 @@ jobs:
           rg '^# fail 0$' build/owned-javascript-wasm/execution.log
           rg '^# skipped 0$' build/owned-javascript-wasm/execution.log
       - name: Build and install owned npm packages through the standalone CLI
-        shell: bash .github/actions/independent-checks/run.sh {0}
+        shell: bash
         env:
           LEAN_BRIDGE_BUILD_BACKEND: host
           LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"

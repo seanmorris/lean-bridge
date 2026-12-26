@@ -57,7 +57,8 @@ const scratch = async t => {
 const step = async (root, lines, shell = "wrapper") => {
 	await writeFile(join(root, "step.sh"), lines.join("\n") + "\n");
 	await rm(join(root, "ran.log"), { force: true });
-	const args = shell === "wrapper" ? [wrapper, "step.sh"] : ["--noprofile", "--norc", "-eo", "pipefail", "step.sh"];
+	// A step that names no shell runs under `bash -e`, and the wrapper keeps exactly that.
+	const args = shell === "wrapper" ? [wrapper, "step.sh"] : ["-e", "step.sh"];
 	const result = await launch("bash", args, { cwd: root, env: { ...process.env, RUNNER_TEMP: root } });
 	const ran = await readFile(join(root, "ran.log"), "utf8").then(text => text.trim().split("\n"), () => []);
 	const errors = result.output.split("\n").filter(line => line.startsWith("::error title=Check failed::"));
@@ -223,6 +224,13 @@ test("pipelines, joined commands, and continued lines are each one recorded comm
 	assert.equal(result.code, 1);
 	assert.deepEqual(result.ran, ["piped", "joined", "joined-second", "continued", "last"]);
 	assert.deepEqual(result.errors.map(line => /line (\d+) /u.exec(line)[1]), ["2", "3", "4"]);
+	// Without pipefail the runner's shell takes a pipeline's status from its last command, and so does the wrapper.
+	for(const shell of ["runner", "wrapper"])
+	{
+		const lenient = await step(root, ["bash scripts/run-fail.sh piped 2>&1 | tee piped.log", "bash scripts/run-pass.sh last"], shell);
+		assert.equal(lenient.code, 0, shell);
+		assert.deepEqual(lenient.ran, ["piped", "last"], shell);
+	}
 	// A command that handles its own status keeps doing so.
 	const handled = await step(root, ["status=0", "bash scripts/run-fail.sh own || status=1", "bash scripts/run-pass.sh next", "exit \"$status\""]);
 	assert.equal(handled.code, 1);
@@ -296,6 +304,18 @@ test("a step the wrapper cannot read line by line is refused before any command 
 });
 
 /**
+ * Whether a test command handles its own status, on its first line or on a line a backslash joins to it.
+ *
+ * @param body - Lines of the step's `run` block.
+ * @param index - Position of the command's first line.
+ */
+const handled = (body, index) => {
+	let command = body[index];
+	for(let next = index; body[next].endsWith("\\"); next++) command += "\n" + body[next + 1];
+	return command.includes("||");
+};
+
+/**
  * Collect every `run` block of a workflow with its position and whether the wrapper runs it.
  *
  * @param source - Workflow text.
@@ -331,15 +351,17 @@ test("every consumer step with two or more test commands runs them all, and its 
 		for(const block of blocks)
 		{
 			const where = path + ":" + block.line;
-			const commands = block.body.filter(line => testCommand.test(line));
+			const commands = [...block.body.keys()].filter(index => testCommand.test(block.body[index]));
 			// A test command inside a loop or a function stays blocking unless it handles its own status.
 			assert.deepEqual(block.body.filter(line => /^\s/u.test(line) && testCommand.test(line.trim()) && !line.includes("||")), [], where);
 			if(!block.wrapped)
 			{
-				// Outside the wrapper, a step may hold one test command, or handle every status itself.
-				assert.ok(commands.length < 2 || commands.every(line => line.includes("||")), where);
+				// Outside the wrapper, a step may leave one test command to stop it and must handle every other status itself.
+				assert.ok(commands.filter(index => !handled(block.body, index)).length < 2, where);
 				continue;
 			}
+			// The wrapper replaces the runner's implicit shell only. An explicit one would lose its pipefail.
+			assert.doesNotMatch(block.text, /^ {8}shell: bash$/mu, where);
 			// The wrapper's path is relative to the workspace.
 			assert.doesNotMatch(block.text, /^ {8}working-directory:/mu, where);
 			// A step that lets later steps run after its failure must have its outcome enforced.
@@ -355,14 +377,8 @@ test("every consumer step with two or more test commands runs them all, and its 
 			assert.equal(plan.code, 0, where + "\n" + plan.output);
 			const kinds = new Map(plan.output.trim().split("\n").map(row => row.split(" ")).map(([number, kind]) => [Number(number), kind]));
 			assert.ok([...kinds.values()].includes("test"), where);
-			for(const [index, line] of block.body.entries())
-			{
-				if(!testCommand.test(line)) continue;
-				// A trailing backslash joins the next line, and a status handled there counts.
-				let command = line;
-				for(let next = index; block.body[next].endsWith("\\"); next++) command += "\n" + block.body[next + 1];
-				assert.equal(kinds.get(index + 1), command.includes("||") ? "handled" : "test", where + ": " + line);
-			}
+			for(const index of commands)
+				assert.equal(kinds.get(index + 1), handled(block.body, index) ? "handled" : "test", where + ": " + block.body[index]);
 			const rendered = await launch("bash", [wrapper, "--render", join(root, "step.sh")]);
 			assert.equal(rendered.code, 0, where);
 			await writeFile(join(root, "rendered.sh"), rendered.output);

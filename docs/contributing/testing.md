@@ -79,6 +79,9 @@ so one run lists every failure in the step. The `test`, `rg`, and
 `node scripts/check-` lines after a command are its evidence checks. They are
 skipped, and reported as not run, when that command failed. Any other line,
 such as an export or a bootstrap script, still stops the step when it fails.
+The wrapper runs the step as the runner runs a step with no `shell` key,
+`bash -e`, so a step that needs `pipefail` sets it itself, as `scripts/env.sh`
+does.
 To see how the wrapper reads a step, save the step's script to a file and run
 `bash .github/actions/independent-checks/run.sh --plan FILE`. A new step with
 two or more test commands must use the wrapper or handle each command's status

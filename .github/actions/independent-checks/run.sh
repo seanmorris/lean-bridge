@@ -20,10 +20,11 @@
 #             skipped as a whole when its test command failed, and otherwise each check in it records
 #             its own failure.
 #
-# The step's script runs as a child process under the runner's own flags. This parent decides the
-# result: a child that stopped early, or one recorded failure, fails the step. Nothing the step does to
-# its own exit status, traps or variables can clear a recorded failure. A command ended by SIGINT or
-# SIGTERM stops the step at once, so a cancelled job does not start its remaining commands.
+# The step's script runs as a child process with the flags the runner uses for a step that names no
+# shell, `bash -e`. A step that needs `pipefail` sets it itself, as `scripts/env.sh` does. This parent
+# decides the result: a child that stopped early, or one recorded failure, fails the step. Nothing the
+# step does to its own exit status, traps or variables can clear a recorded failure. A command ended by
+# SIGINT or SIGTERM stops the step at once, so a cancelled job does not start its remaining commands.
 #
 #   run.sh --plan FILE     print each line's number and kind, then exit
 #   run.sh --render FILE   print the script that would run, then exit
@@ -288,7 +289,7 @@ trap 'forward TERM' TERM
 # A shell without job control starts a background command with SIGINT and SIGQUIT ignored, and every
 # process below it inherits that. `env` restores both, so the step's commands see the same signals as
 # they do under the runner's own shell.
-env --default-signal=INT,QUIT bash --noprofile --norc -eo pipefail "$work/step.sh" <&0 &
+env --default-signal=INT,QUIT bash -e "$work/step.sh" <&0 &
 child=$!
 while :
 do
