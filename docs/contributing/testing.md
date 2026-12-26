@@ -57,6 +57,15 @@ Pushing another commit updates those checks without starting a second copy
 on the source branch. A push to `master` checks the integrated revision and
 runs the performance suite. Tag triggers are unchanged.
 
+Core distributes the contract tests across 12 jobs. The scheduling estimates in
+`scripts/core-contract-costs.json` come from the elapsed times recorded by the
+`core-memory` sampler. The manifest names the runs and the adjustments for work
+that moved or changed. Estimates affect placement, not timeouts or which tests
+run. When adding a test file, register its profile in
+`src/adoption/test-profiles.mjs` and, for a contract test, record a cost. Check
+the complete partition with `node --test tests/helpers/core-quality-budget-tests.mjs`
+after committing: its sparse checkout test compares your working tree with HEAD.
+
 To check a pushed branch before opening a pull request, dispatch just the
 workflow you need. For example:
 
