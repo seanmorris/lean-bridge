@@ -67,7 +67,9 @@ test("a failed, cancelled or skipped Wasm entry leg can never be summarized as s
 	// Without the enforcement step the same failure would pass the summary, so the step is what refuses it.
 	const unenforced = workflow.replace(`      - name: Enforce reviewed Fin Wasm entry acceptance\n        if: needs.${wasmEntryCiJobName}.result != 'success'\n        run: exit 1\n`, "");
 	assert.equal(wasmEntryCiSummaryFails(unenforced, { [wasmEntryCiJobName]: "failure" }), false);
-	assert.throws(() => wasmEntryCiSummaryFails(workflow.replace("  support-summary:\n    name: Publish consumer support summary\n    if: always()\n", "  support-summary:\n    name: Publish consumer support summary\n"), {}));
+	const missing = workflow.replace(/(\n {2}support-summary:\n {4}name: .*\n) {4}if: .*\n/u, "$1");
+	assert.notEqual(missing, workflow);
+	assert.throws(() => wasmEntryCiSummaryFails(missing, {}));
 });
 
 // A real original-mode leg from the retained local browser reports.

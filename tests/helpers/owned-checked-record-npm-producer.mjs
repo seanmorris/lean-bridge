@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 
 export const ownedCheckedRecordNpmWorkflow
 	= ".github/workflows/owned-checked-record-npm-browser.yml";
@@ -106,7 +107,10 @@ export const assertOwnedCheckedRecordNpmProducer = (
 		assert.equal(anchors?.length, 1, "Expected a single checkout prefetch step");
 		standalone = job.replace(alias, () => anchors[0]);
 	}
-	const expected = header + standalone.trimEnd().replace(
+	// A manual matrix selector has no meaning in the scoped producer. Validate
+	// the exact selector before replacing it with the standalone trigger.
+	assertRequiredConsumerJob(standalone, "owned-javascript-wasm");
+	const expected = header + standalone.replace(/^ {4}if: .*\n/mu, "").trimEnd().replace(
 		"  owned-javascript-wasm:\n"
 		, "  owned-javascript-wasm:\n    if: " + ownedCheckedRecordNpmGuard + "\n"
 	) + "\n";
