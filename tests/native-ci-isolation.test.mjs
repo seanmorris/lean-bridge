@@ -11,6 +11,7 @@ import test from "node:test";
 import { assertNativeCiIsolation, nativeCiCommands, nativeCiJob, nativeCiProfiles, nativeCiRecordScript, nativeCiSteps } from "./helpers/native-ci-isolation.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { runCopied } from "./helpers/copied-fixture-install.mjs";
+import { selection } from "../scripts/ci-selection.mjs";
 import "./helpers/native-budget-replay-repair-source-history-tests.mjs";
 import "./helpers/native-consumer-budget-tests.mjs";
 import "./helpers/native-consumer-partition-tests.mjs";
@@ -47,10 +48,15 @@ test("native CI isolates C/C++, Python and Rust without dropping acceptance", as
 
 test("native CI rejects incomplete bootstrap, shared artifacts and permissive gates", async () => {
 	const source = await workflow(), old = await baseline(), body = nativeCiJob(source);
+	const labels = selection("consumer", "pull_request").labels;
+	assert.deepEqual(labels, Object.entries(nativeCiProfiles).map(([profile, spec]) =>
+		({ profile, consumers: spec.consumers.join(" ") })));
+	const missingCpp = labels.map(row => row.profile === "c-family" ? { ...row, consumers: "c" } : row);
 	for(const [before, after] of [
 		["profile: [c-family, python, rust]", "profile: [c-family, python]"]
 		, ["fail-fast: false", "fail-fast: true"]
-		, ["consumers: c cpp", "consumers: c"]
+		, ["include: ${{ fromJSON(needs.type-surface-authentication.outputs.labels) }}"
+			, "include: " + JSON.stringify(missingCpp)]
 		, ["if: matrix.profile == 'rust'", "if: matrix.profile == 'python'"]
 		, ["if: always() && matrix.profile == 'python'", "if: always()"]
 		, ["for consumer in ${{ matrix.consumers }}; do", "for consumer in python rust c cpp; do"]
