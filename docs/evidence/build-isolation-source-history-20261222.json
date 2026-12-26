@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "5ab10bc5349b2f38cef0f48b75fdb21f709fca40",
+  "release": "9530d32efe5ad948c165ae596cbed5ee93fea6e6",
   "schemaVersion": 1,
   "updates": [
     {
@@ -35305,24 +35305,39 @@
       "previousSha256": "58c1f00082d7fdeaa6a856c3087f6f31d9f3c5501a6a5c5e3b4ebec31edf704a"
     },
     {
-      "currentSha256": "b0249f68b334c0607cb24c50bb2ce1bee78d6fccf7327f4d8703cd1befc6796d",
+      "currentSha256": "a8dcff376e838f4d8ae2cbd5ed5fe310acb9884c55219b206bd4569c990363a7",
       "edits": [
+        {
+          "current": "import { assertRequiredConsumerSummary } from \"./required-consumer-job.mjs\";\n",
+          "previous": "",
+          "start": 1066
+        },
+        {
+          "current": "\tconst summary = recurring.split(\"\\n  support-summary:\\n\")[1];\n\tassert.ok(summary.startsWith(\"    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no support-summary)' || 'Publish consumer support summary' }}\\n\"));\n\tassertRequiredConsumerSummary(summary);\n",
+          "previous": "\tassert.match(recurring, /^ {2}support-summary:\\n {4}name: Publish consumer support summary\\n {4}if: always\\(\\)/mu);\n",
+          "start": 6707
+        },
         {
           "current": "\t\t, [\"&warm-attributes\", \"*warm-attributes\"]\n\t\t, [\"GIT_NO_LAZY_FETCH=1\", \"GIT_NO_LAZY_FETCH=0\"]\n\t\t, [\"GIT_TEMPLATE_DIR:\", \"OTHER_DIR:\"]\n",
           "previous": "",
-          "start": 8052
+          "start": 8331
         }
       ],
       "path": "tests/helpers/owned-checked-record-npm-producer-tests.mjs",
       "previousSha256": "89a587e0643c2de8979c852adf320470c816fde4af09648548d6de3016164ade"
     },
     {
-      "currentSha256": "b9b9dbcd369dac950f613f5d5c0c476718861af49db1f5d941346e6b762e3d47",
+      "currentSha256": "53a52d34b550d941f679a57f270faf409493cb4c465da4085847429f17768ec4",
       "edits": [
         {
-          "current": "\t// YAML aliases are local to one workflow. The standalone job must use\n\t// the full step from the recurring workflow, including every command.\n\tconst alias = \"      - *warm-attributes\\n\";\n\tlet standalone = job;\n\tif(job.includes(alias))\n\t{\n\t\tconst anchors = recurring.match(/^ {6}- &warm-attributes\\n(?:^ {8}.*\\n)+/gmu);\n\t\tassert.equal(anchors?.length, 1, \"Expected a single checkout prefetch step\");\n\t\tstandalone = job.replace(alias, () => anchors[0]);\n\t}\n\tconst expected = header + standalone.trimEnd().replace(\n",
+          "current": "import { assertRequiredConsumerJob } from \"./required-consumer-job.mjs\";\n",
+          "previous": "",
+          "start": 133
+        },
+        {
+          "current": "\t// YAML aliases are local to one workflow. The standalone job must use\n\t// the full step from the recurring workflow, including every command.\n\tconst alias = \"      - *warm-attributes\\n\";\n\tlet standalone = job;\n\tif(job.includes(alias))\n\t{\n\t\tconst anchors = recurring.match(/^ {6}- &warm-attributes\\n(?:^ {8}.*\\n)+/gmu);\n\t\tassert.equal(anchors?.length, 1, \"Expected a single checkout prefetch step\");\n\t\tstandalone = job.replace(alias, () => anchors[0]);\n\t}\n\t// A manual matrix selector has no meaning in the scoped producer. Validate\n\t// the exact selector before replacing it with the standalone trigger.\n\tassertRequiredConsumerJob(standalone, \"owned-javascript-wasm\");\n\tconst expected = header + standalone.replace(/^ {4}if: .*\\n/mu, \"\").trimEnd().replace(\n",
           "previous": "\tconst expected = header + job.trimEnd().replace(\n",
-          "start": 3137
+          "start": 3210
         }
       ],
       "path": "tests/helpers/owned-checked-record-npm-producer.mjs",
@@ -35571,6 +35586,23 @@
       ],
       "path": "tests/helpers/owned-jvm-callback-result-package-evidence.mjs",
       "previousSha256": "72d87307f72ced8101903d1b6a4e77542e8ea295053982e0f215758a2968c84a"
+    },
+    {
+      "currentSha256": "bbe5ae99bb1811470a1b805357a701f879e934ca1840e594b55ee69c55ce286e",
+      "edits": [
+        {
+          "current": "import { assertRequiredConsumerJob } from \"./required-consumer-job.mjs\";\n",
+          "previous": "",
+          "start": 160
+        },
+        {
+          "current": "\tassertRequiredConsumerJob(job, \"owned-jvm-values\");\n\tassert.doesNotMatch(job, /continue-on-error/u);\n",
+          "previous": "\tassert.doesNotMatch(job, /continue-on-error|^ {4}if:/mu);\n",
+          "start": 1731
+        }
+      ],
+      "path": "tests/helpers/owned-jvm-job.mjs",
+      "previousSha256": "a5349caaef2cab96205f8406dfa28decef6fae1d1b0870ddecad25d97913f70d"
     },
     {
       "currentSha256": "f7c7fa3fd4e68e3b872eb72ae03510d5fe1dcb694a3c414da567eefa037a0e56",
@@ -38748,6 +38780,18 @@
       ],
       "path": "tests/retained-contract-tests.test.mjs",
       "previousSha256": "68380aceabbe83b9bae86e96c6ab9938f2f35409207cbb6b885abadcc15bab74"
+    },
+    {
+      "currentSha256": "fc876ece4b3ed79d0903772a99f66217fb6501d193791c3f3375f58aaee485b8",
+      "edits": [
+        {
+          "current": "\tconst missing = workflow.replace(/(\\n {2}support-summary:\\n {4}name: .*\\n) {4}if: .*\\n/u, \"$1\");\n\tassert.notEqual(missing, workflow);\n\tassert.throws(() => wasmEntryCiSummaryFails(missing, {}));\n",
+          "previous": "\tassert.throws(() => wasmEntryCiSummaryFails(workflow.replace(\"  support-summary:\\n    name: Publish consumer support summary\\n    if: always()\\n\", \"  support-summary:\\n    name: Publish consumer support summary\\n\"), {}));\n",
+          "start": 4846
+        }
+      ],
+      "path": "tests/reviewed-fin-wasm-entry-ci.test.mjs",
+      "previousSha256": "524266b334b909967f58f280e31e0aa1d9c42ff0f835a627d5c5c8bdc5e2b769"
     },
     {
       "currentSha256": "901021171b607d1c12ab905e52567798e664eec708a355c24b51044bafd5744e",
