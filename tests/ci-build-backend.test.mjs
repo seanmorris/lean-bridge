@@ -133,6 +133,7 @@ const hostSteps = [
 	, [".github/workflows/consumer-matrix.yml", "managed-consumers", "Compare isolated Java and Kotlin corpus consumers with fresh Lean", false]
 	, [".github/workflows/consumer-matrix.yml", "managed-consumers", "Verify installed Ruby worker bindings and host-object record fields", true]
 	, [".github/workflows/consumer-matrix.yml", "managed-consumers", "Compare installed Ruby corpus packages with fresh Lean results", false]
+	, [".github/workflows/consumer-matrix.yml", "owned-dotnet-values", "Verify owned NuGet values, transfers, borrows, and receivers", false]
 	, [".github/workflows/consumer-matrix.yml", "wasi-consumer", "Compile ordinary Lean APIs and consume relocated WIT packages", true]
 	, [".github/workflows/consumer-matrix.yml", "wasi-consumer", "Execute recursive WIT callbacks and owned closures", true]
 	, [".github/workflows/consumer-matrix.yml", "wasi-consumer", "Record WIT and WASI observations", false]
