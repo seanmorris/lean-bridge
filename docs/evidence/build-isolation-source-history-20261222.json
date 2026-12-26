@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "2531b058872c596ea4757aee5b8c2163b31b5460",
+  "release": "5ab10bc5349b2f38cef0f48b75fdb21f709fca40",
   "schemaVersion": 1,
   "updates": [
     {
@@ -37536,6 +37536,28 @@
       ],
       "path": "tests/native-c-family.test.mjs",
       "previousSha256": "3efa23d257992047ad49eff36b592bec2bb0514af0cef38a320a94c15be7e7d4"
+    },
+    {
+      "currentSha256": "1a8177750a3d7c1a8b7ba5344df4a13825f983d386d989eac82ddb4bdbe4a9ab",
+      "edits": [
+        {
+          "current": "import { selection } from \"../scripts/ci-selection.mjs\";\n",
+          "previous": "",
+          "start": 596
+        },
+        {
+          "current": "\tconst labels = selection(\"consumer\", \"pull_request\").labels;\n\tassert.deepEqual(labels, Object.entries(nativeCiProfiles).map(([profile, spec]) =>\n\t\t({ profile, consumers: spec.consumers.join(\" \") })));\n\tconst missingCpp = labels.map(row => row.profile === \"c-family\" ? { ...row, consumers: \"c\" } : row);\n",
+          "previous": "",
+          "start": 2567
+        },
+        {
+          "current": "\t\t, [\"include: ${{ fromJSON(needs.type-surface-authentication.outputs.labels) }}\"\n\t\t\t, \"include: \" + JSON.stringify(missingCpp)]\n",
+          "previous": "\t\t, [\"consumers: c cpp\", \"consumers: c\"]\n",
+          "start": 3018
+        }
+      ],
+      "path": "tests/native-ci-isolation.test.mjs",
+      "previousSha256": "03d8fd634246f6406d70021c89bb2cd6c848b15a07717516c74920fa444e8171"
     },
     {
       "currentSha256": "1f71f3b3b46b06c37892dc705f0b3043fc131f2417592d74abc2ad90618d0b18",
