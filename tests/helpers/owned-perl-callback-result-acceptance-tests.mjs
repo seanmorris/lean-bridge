@@ -64,6 +64,8 @@ test("Perl acceptance rejects skipped runs, changed sources and inflated guarant
 		, item => item.sources[Object.keys(item.sources)[0]] = undefined
 		, item => delete item.sources[Object.keys(item.sources)[0]]
 		, item => item.sources["unrecorded-source.mjs"] = "a".repeat(64)
+		// No later step reads this source again, so only the complete source check can refuse it.
+		, item => item.sources["package-lock.json"] = "0".repeat(64)
 		, item => item.runs.pop()
 		, item => item.runs.push(item.runs[0])
 		, item => item.runs.reverse()

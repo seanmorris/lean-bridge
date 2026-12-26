@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { sha256 } from "../../src/capsule/node.mjs";
-import { bytesAtProducer } from "./producer-source.mjs";
+import { authenticateProducerSources, bytesAtProducer } from "./producer-source.mjs";
 import { moduleAtProducerWithSourceReads } from "./producer-module.mjs";
 import { unpackOwnedCallbackReports } from "./owned-callback-result-evidence.mjs";
 import { ownedPerlCallbackBaseline, ownedPerlCallbackChangedPaths
@@ -237,7 +237,9 @@ export const assertOwnedPerlCallbackAcceptance = async record => {
 		if(Object.hasOwn(record.sources, path)) assert.match(digest, /^[a-f0-9]{64}$/u, path);
 		return bytesAtProducer(ownedPerlCallbackProducer, path, digest);
 	};
-	for(const path of Object.keys(record.sources)) await readSource(path);
+	// One tree read and one batched object read cover the whole map. Reading each source alone
+	// started Git once per file, which dominated every rejection that reached this point.
+	authenticateProducerSources(ownedPerlCallbackProducer, record.sources);
 	assert.deepEqual(record.runs.map(({ name, tests }) => ({ name, tests })), ownedPerlCallbackRuns);
 	for(const run of record.runs)
 	{
