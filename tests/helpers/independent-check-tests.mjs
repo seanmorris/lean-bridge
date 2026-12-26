@@ -345,3 +345,28 @@ test("every consumer step with two or more test commands runs them all, and its 
 		}
 	}
 });
+
+test("every job with a wrapped step has the wrapper checked out on a runner that can run it", async () => {
+	for(const path of workflows)
+	{
+		const source = await readFile(path, "utf8");
+		const jobs = source.split("\njobs:\n")[1].split(/^ {2}(?=[\w-]+:$)/mu).filter(job => job.includes(shellLine + "\n"));
+		assert.ok(jobs.length > 0, path);
+		for(const job of jobs)
+		{
+			const id = /^[\w-]+/u.exec(job)[0];
+			// GNU env restores the default signals, and the wrapper's path is relative to the workspace.
+			assert.match(job, /^ {4}runs-on: ubuntu-24\.04$/mu, id);
+			assert.doesNotMatch(job, /^ {4}container:|^ {4}defaults:/mu, id);
+			// The sparse checkout must hold the wrapper, at the workspace root, before the first step that names it.
+			const start = job.search(/^ {6}(?:- | {2})uses: actions\/checkout@/mu);
+			assert.ok(start >= 0 && start < job.indexOf(shellLine), id);
+			const checkout = job.slice(start).split("\n      - ")[0];
+			assert.doesNotMatch(checkout, /^ {10}path:/mu, id);
+			const patterns = /^ {10}sparse-checkout: \$\{\{ env\.(\w+) \}\}$/mu.exec(checkout)?.[1];
+			assert.ok(patterns, id);
+			const block = source.split("\n  " + patterns + ": |\n")[1].split(/^ {2}\S/mu)[0];
+			assert.ok(block.split("\n").includes("    /.github/"), id + ": " + patterns);
+		}
+	}
+});
