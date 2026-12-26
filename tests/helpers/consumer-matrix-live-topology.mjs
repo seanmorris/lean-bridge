@@ -12,6 +12,7 @@ export const consumerMatrixNixJobs = Object.freeze([
 	"nix-cache"
 	, "node-consumers"
 	, "projection-runtime"
+	, "npm-publication"
 	, "combined-native-projection"
 	, "reviewed-fin-wasm-entry", "browser-consumer"
 	, "php-wasm-receivers", "php-wasm-callback-results", "php-consumers"

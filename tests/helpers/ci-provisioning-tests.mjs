@@ -185,6 +185,31 @@ test("the combined projection and both Fin modes require this run's verified inp
 		assert.ok(native.includes(token) && native.indexOf(token) < native.indexOf("nix build"), token);
 });
 
+test("npm publication uses the authenticated runtime and keeps all four gates mandatory", async () => {
+	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
+	const job = id => workflow.split("\n  " + id + ":\n")[1].split(/^ {2}[\w-]+:\n/mu)[0];
+	const publication = job("npm-publication");
+	assert.ok(publication.includes("needs: [type-surface-authentication, projection-runtime]"));
+	assert.doesNotMatch(publication, /continue-on-error:|^ +if:|set \+e|\|\| true|universal-core-artifacts/mu);
+	const restore = publication.indexOf("sha256: ${{ needs.projection-runtime.outputs.sha256 }}");
+	const engine = publication.indexOf("nix build .#component-build-engine --out-link build/locked-lake-engine");
+	assert.ok(restore >= 0 && restore < engine);
+	for(const flag of ["LAKE_WASM_TEST", "LAKE_GENERATED_PACKAGES_TEST"])
+		assert.ok(publication.includes('LEAN_BRIDGE_' + flag + ': "1"'));
+	for(const command of [
+		"node --test tests/component-publication.test.mjs"
+		, "node --test tests/lake-wasm.test.mjs"
+		, "node --test tests/unlocked-component.test.mjs"
+		, "node --test --test-name-pattern='npm releases|publication dry run' tests/lake-generated-packages.test.mjs"
+	]) {
+		assert.ok(publication.indexOf("          " + command + "\n") > engine, command);
+		assert.equal(workflow.split(command + "\n").length, 2, command);
+	}
+	const summary = job("support-summary");
+	assert.ok(summary.includes("      - npm-publication\n"));
+	assert.ok(summary.includes("if: needs.npm-publication.result != 'success'\n        run: exit 1"));
+});
+
 test("a verified Kotlin or Wasmtime cache works offline and damage fails closed", async t => {
 	const root = await scratch(t);
 	const helper = await readFile("scripts/download-pinned-release-asset.sh", "utf8");

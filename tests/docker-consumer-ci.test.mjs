@@ -309,7 +309,7 @@ const assertNixSourceClosures = source => {
 		!["docker-engine", "nix-cache"].includes(item))) {
 		const job = jobs.get(name);
 		assert.ok(job, name);
-		if(["combined-native-projection", "reviewed-fin-wasm-entry"].includes(name))
+		if(["combined-native-projection", "reviewed-fin-wasm-entry", "npm-publication"].includes(name))
 			assert.match(job, /^ {4}needs: \[type-surface-authentication, projection-runtime\]$/mu, name);
 		else if(["php-wasm-receivers", "php-wasm-callback-results", "php-wasm-corpus", "php-multi-profile"].includes(name))
 			assert.match(job, /^ {4}needs: \[type-surface-authentication, php-wasm-runtime\]$/mu, name);
