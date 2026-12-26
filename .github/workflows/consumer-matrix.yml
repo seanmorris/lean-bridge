@@ -5597,44 +5597,6 @@ jobs:
           test -s build/structured-callables/dotnet.json
           LEAN_BRIDGE_DOTNET_RECURSIVE_CALLABLE_TEST=1 node --test tests/dotnet-recursive-callables.test.mjs
           test -s build/recursive-callables/dotnet.json
-          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-runtime.test.mjs tests/owned-dotnet-layout.test.mjs tests/owned-dotnet-values.test.mjs tests/owned-dotnet-conversions.test.mjs
-          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-callables.test.mjs tests/owned-dotnet-callback-signatures.test.mjs tests/owned-dotnet-package.test.mjs
-          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-packaging.test.mjs tests/owned-dotnet-coexistence.test.mjs
-          test -s build/owned-dotnet-packaging/compositions-ordinary.json
-          test -s build/owned-dotnet-packaging/compositions-reviewed.json
-          test -s build/owned-dotnet-packaging/scalars-ordinary.json
-          test -s build/owned-dotnet-packaging/scalars-reviewed.json
-          test -s build/owned-dotnet-packaging/coexistence.json
-          npm run test:owned-dotnet-transfers
-          npm run test:owned-dotnet-borrows > build/owned-dotnet-borrows.log 2>&1
-          cat build/owned-dotnet-borrows.log
-          rg '^# pass 7$' build/owned-dotnet-borrows.log
-          rg '^# fail 0$' build/owned-dotnet-borrows.log
-          rg '^# skipped 0$' build/owned-dotnet-borrows.log
-          test -s build/owned-dotnet-borrows/ordinary.json
-          test -s build/owned-dotnet-borrows/reviewed.json
-          test -s build/owned-dotnet-borrows/borrow-only.json
-          test -s build/owned-dotnet-borrow-packaging/ordinary.json
-          test -s build/owned-dotnet-borrow-packaging/reviewed.json
-          npm run test:owned-dotnet-receivers > build/owned-dotnet-receivers.log 2>&1
-          cat build/owned-dotnet-receivers.log
-          rg '^# tests 10$' build/owned-dotnet-receivers.log
-          rg '^# pass 10$' build/owned-dotnet-receivers.log
-          rg '^# fail 0$' build/owned-dotnet-receivers.log
-          rg '^# cancelled 0$' build/owned-dotnet-receivers.log
-          rg '^# skipped 0$' build/owned-dotnet-receivers.log
-          test -s build/owned-dotnet-receivers/ordinary.json
-          test -s build/owned-dotnet-receivers/ordinary-package.json
-          test -s build/owned-dotnet-receivers/ordinary-plain.json
-          test -s build/owned-dotnet-receivers/ordinary-consuming.json
-          test -s build/owned-dotnet-receivers/reviewed.json
-          test -s build/owned-dotnet-receivers/reviewed-package.json
-          test -s build/owned-dotnet-receivers/reviewed-plain.json
-          test -s build/owned-dotnet-receivers/reviewed-consuming.json
-          test -s build/owned-dotnet-transfers/ordinary.json
-          test -s build/owned-dotnet-transfers/reviewed.json
-          test -s build/owned-dotnet-transfer-packaging/ordinary.json
-          test -s build/owned-dotnet-transfer-packaging/reviewed.json
           LEAN_BRIDGE_DOTNET_COMPOUND_TEST=1 node --test tests/dotnet-compounds.test.mjs tests/dotnet-compound-contract.test.mjs
           test -s build/compounds/dotnet.json
           LEAN_BRIDGE_DOTNET_LIST_TEST=1 node --test tests/dotnet-lists.test.mjs tests/dotnet-list-contract.test.mjs
@@ -5773,21 +5735,6 @@ jobs:
             build/recursive/dotnet-composition.json
             build/recursive/dotnet-reproducibility.json
             build/recursive/dotnet-conflicts.json
-            build/owned-dotnet-runtime/
-            build/owned-dotnet-layout/
-            build/owned-dotnet-values/
-            build/owned-dotnet-conversions/
-            build/owned-dotnet-callables/
-            build/owned-dotnet-callback-signatures/
-            build/owned-dotnet-loading/
-            build/owned-dotnet-packaging/
-            build/owned-dotnet-transfers/
-            build/owned-dotnet-transfer-packaging/
-            build/owned-dotnet-borrows/
-            build/owned-dotnet-borrow-packaging/
-            build/owned-dotnet-borrows.log
-            build/owned-dotnet-receivers/
-            build/owned-dotnet-receivers.log
           if-no-files-found: error
           overwrite: true
           retention-days: 30
@@ -6309,12 +6256,6 @@ jobs:
               consumer_command="$consumer_command && LEAN_BRIDGE_NATIVE_DOTNET_TEST=1 node --test tests/native-dotnet.test.mjs && npm run test:dotnet-host-records && npm run test:type-corpus:dotnet && LEAN_BRIDGE_REVIEWED_NATIVE_PROFILES=dotnet node --test tests/type-corpus-reviewed-native.test.mjs && LEAN_BRIDGE_DOTNET_CALLABLE_TEST=1 node --test tests/dotnet-callables.test.mjs tests/dotnet-callable-contract.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_STRUCTURED_CALLABLE_TEST=1 node --test tests/dotnet-structured-callables.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_RECURSIVE_CALLABLE_TEST=1 node --test tests/dotnet-recursive-callables.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-runtime.test.mjs tests/owned-dotnet-layout.test.mjs tests/owned-dotnet-values.test.mjs tests/owned-dotnet-conversions.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-callables.test.mjs tests/owned-dotnet-callback-signatures.test.mjs tests/owned-dotnet-package.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-packaging.test.mjs tests/owned-dotnet-coexistence.test.mjs"
-              consumer_command="$consumer_command && npm run test:owned-dotnet-transfers"
-              consumer_command="$consumer_command && npm run test:owned-dotnet-borrows"
-              consumer_command="$consumer_command && npm run test:owned-dotnet-receivers"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_COMPOUND_TEST=1 node --test tests/dotnet-compounds.test.mjs tests/dotnet-compound-contract.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_LIST_TEST=1 node --test tests/dotnet-lists.test.mjs tests/dotnet-list-contract.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_ALIAS_TEST=1 node --test tests/dotnet-aliases.test.mjs"
@@ -6435,6 +6376,165 @@ jobs:
       - name: Enforce managed consumer support
         if: always() && (steps.consumer.outcome != 'success' || (matrix.profile == 'dotnet' && (steps.ordinary_dotnet.outcome != 'success' || steps.type_corpus_dotnet.outcome != 'success' || steps.direct_proof_managed.outcome != 'success' || steps.optional_parameters_managed.outcome != 'success' || steps.host_null_managed.outcome != 'success')) || (matrix.profile == 'jvm' && (steps.ordinary_jvm.outcome != 'success' || steps.type_corpus_jvm.outcome != 'success' || steps.nominal_jvm.outcome != 'success' || steps.direct_proof_managed.outcome != 'success' || steps.optional_parameters_managed.outcome != 'success' || steps.host_null_managed.outcome != 'success')) || (matrix.profile == 'ruby' && (steps.ordinary_ruby.outcome != 'success' || steps.type_corpus_ruby.outcome != 'success' || steps.direct_proof_language.outcome != 'success' || steps.optional_parameters_language.outcome != 'success')))
         run: exit 1
+
+  owned-dotnet-values:
+    name: Owned .NET values, transfers, borrows, and receivers
+    needs: type-surface-authentication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
+    steps:
+      - name: Free hosted runner disk before Nix-backed builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - *warm-attributes
+      - name: Check out the exact revision
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
+          sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
+      - name: Confirm the Nix consumer source closure is sparse and bounded
+        run: bash scripts/check-consumer-source-closure.sh
+      - name: Restore the authenticated type-surface receipt
+        uses: actions/download-artifact@v8
+        with:
+          name: consumer-type-surface-${{ github.sha }}
+          path: build/consumer-type-surface
+      - name: Bind the authenticated type-surface receipt
+        run: echo "LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=$GITHUB_WORKSPACE/build/consumer-type-surface/receipt.json" >> "$GITHUB_ENV"
+      - name: Require source history before managed consumer builds
+        run: test "$(git rev-parse --is-shallow-repository)" = false
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install the ordinary C# compiler
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.424'
+      - name: Install Ruby for the combined NuGet transfer build
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+      - name: Install dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Bound apt network waits
+        uses: ./.github/actions/bounded-apt
+        timeout-minutes: 1
+      - name: Install apt dependencies for Prepare the pinned native compiler
+        timeout-minutes: 20
+        run: |
+          sudo apt-get update && sudo apt-get install -y build-essential zstd m4
+      - name: Prepare the pinned native compiler
+        run: |
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Install the TAP log verifier
+        timeout-minutes: 20
+        run: sudo apt-get install -y ripgrep
+      - name: Install dependencies for owned_dotnet_values
+        timeout-minutes: 20
+        run: sudo apt-get install -y python3-venv pkg-config
+      - name: Verify owned NuGet values, transfers, borrows, and receivers
+        id: owned_dotnet_values
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+        run: |
+          bash scripts/bootstrap-rust-ci.sh
+          export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
+          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo"
+          export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+          LEAN_BRIDGE_PYTHON="$(command -v python3)"
+          export LEAN_BRIDGE_PYTHON
+          LEAN_BRIDGE_RUBY="$(command -v ruby)"
+          export LEAN_BRIDGE_RUBY
+          LEAN_BRIDGE_GEM="$(command -v gem)"
+          export LEAN_BRIDGE_GEM
+          LEAN_BRIDGE_DOTNET="$(command -v dotnet)"
+          export LEAN_BRIDGE_DOTNET
+          source scripts/env.sh
+          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-runtime.test.mjs tests/owned-dotnet-layout.test.mjs tests/owned-dotnet-values.test.mjs tests/owned-dotnet-conversions.test.mjs
+          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-callables.test.mjs tests/owned-dotnet-callback-signatures.test.mjs tests/owned-dotnet-package.test.mjs
+          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-packaging.test.mjs tests/owned-dotnet-coexistence.test.mjs
+          test -s build/owned-dotnet-packaging/compositions-ordinary.json
+          test -s build/owned-dotnet-packaging/compositions-reviewed.json
+          test -s build/owned-dotnet-packaging/scalars-ordinary.json
+          test -s build/owned-dotnet-packaging/scalars-reviewed.json
+          test -s build/owned-dotnet-packaging/coexistence.json
+          npm run test:owned-dotnet-transfers
+          npm run test:owned-dotnet-borrows > build/owned-dotnet-borrows.log 2>&1
+          cat build/owned-dotnet-borrows.log
+          rg '^# pass 7$' build/owned-dotnet-borrows.log
+          rg '^# fail 0$' build/owned-dotnet-borrows.log
+          rg '^# skipped 0$' build/owned-dotnet-borrows.log
+          test -s build/owned-dotnet-borrows/ordinary.json
+          test -s build/owned-dotnet-borrows/reviewed.json
+          test -s build/owned-dotnet-borrows/borrow-only.json
+          test -s build/owned-dotnet-borrow-packaging/ordinary.json
+          test -s build/owned-dotnet-borrow-packaging/reviewed.json
+          npm run test:owned-dotnet-receivers > build/owned-dotnet-receivers.log 2>&1
+          cat build/owned-dotnet-receivers.log
+          rg '^# tests 10$' build/owned-dotnet-receivers.log
+          rg '^# pass 10$' build/owned-dotnet-receivers.log
+          rg '^# fail 0$' build/owned-dotnet-receivers.log
+          rg '^# cancelled 0$' build/owned-dotnet-receivers.log
+          rg '^# skipped 0$' build/owned-dotnet-receivers.log
+          test -s build/owned-dotnet-receivers/ordinary.json
+          test -s build/owned-dotnet-receivers/ordinary-package.json
+          test -s build/owned-dotnet-receivers/ordinary-plain.json
+          test -s build/owned-dotnet-receivers/ordinary-consuming.json
+          test -s build/owned-dotnet-receivers/reviewed.json
+          test -s build/owned-dotnet-receivers/reviewed-package.json
+          test -s build/owned-dotnet-receivers/reviewed-plain.json
+          test -s build/owned-dotnet-receivers/reviewed-consuming.json
+          test -s build/owned-dotnet-transfers/ordinary.json
+          test -s build/owned-dotnet-transfers/reviewed.json
+          test -s build/owned-dotnet-transfer-packaging/ordinary.json
+          test -s build/owned-dotnet-transfer-packaging/reviewed.json
+          consumer_command="LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-runtime.test.mjs tests/owned-dotnet-layout.test.mjs tests/owned-dotnet-values.test.mjs tests/owned-dotnet-conversions.test.mjs"
+          consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-callables.test.mjs tests/owned-dotnet-callback-signatures.test.mjs tests/owned-dotnet-package.test.mjs"
+          consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-packaging.test.mjs tests/owned-dotnet-coexistence.test.mjs"
+          consumer_command="$consumer_command && npm run test:owned-dotnet-transfers"
+          consumer_command="$consumer_command && npm run test:owned-dotnet-borrows"
+          consumer_command="$consumer_command && npm run test:owned-dotnet-receivers"
+          printf '%s\n' "$consumer_command" > build/owned-dotnet-commands.txt
+      - name: Upload owned NuGet package reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: owned-dotnet-values-${{ github.sha }}
+          path: |
+            build/owned-dotnet-commands.txt
+            build/owned-dotnet-runtime/
+            build/owned-dotnet-layout/
+            build/owned-dotnet-values/
+            build/owned-dotnet-conversions/
+            build/owned-dotnet-callables/
+            build/owned-dotnet-callback-signatures/
+            build/owned-dotnet-loading/
+            build/owned-dotnet-packaging/
+            build/owned-dotnet-transfers/
+            build/owned-dotnet-transfer-packaging/
+            build/owned-dotnet-borrows/
+            build/owned-dotnet-borrow-packaging/
+            build/owned-dotnet-borrows.log
+            build/owned-dotnet-receivers/
+            build/owned-dotnet-receivers.log
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
 
   owned-jvm-values:
     name: Owned JVM values, transfers, borrows and receivers
@@ -7647,6 +7747,7 @@ jobs:
     if: always()
     needs:
       - callback-runtime
+      - php-wasm-runtime
       - type-surface-authentication
       - projection-runtime
       - npm-publication
@@ -7681,6 +7782,7 @@ jobs:
       - native-consumers
       - native-c-family-values
       - managed-consumers
+      - owned-dotnet-values
       - owned-jvm-values
       - perl-consumer
       - wasi-consumer
@@ -7747,6 +7849,9 @@ jobs:
         run: exit 1
       - name: Enforce JVM callback-result acceptance
         if: needs.owned-jvm-callback-results.result != 'success'
+        run: exit 1
+      - name: Enforce owned .NET acceptance
+        if: needs.owned-dotnet-values.result != 'success'
         run: exit 1
       - name: Enforce owned JVM value acceptance
         if: needs.owned-jvm-values.result != 'success'

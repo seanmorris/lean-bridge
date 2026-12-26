@@ -1063,7 +1063,10 @@ test("Core schedules every browser mutation once and accounts for both green tim
 	const prior = beforeBrowserSplit();
 	const oldPaths = Object.keys(prior.costs).toSorted();
 	assert.deepEqual(previous, {
-		count: oldPaths.length, sha256: sha256(canonicalJson(oldPaths)), added: [browser], removed: []
+		count: oldPaths.length
+		, sha256: sha256(canonicalJson(oldPaths))
+		, added: [browser]
+		, removed: []
 	});
 	assert.deepEqual(paths, [...oldPaths, browser].toSorted());
 	const oldShards = coreContractShardPlan(oldPaths, prior);

@@ -300,7 +300,7 @@ test("native and managed borrow gates install ripgrep before inspecting TAP logs
 
 test("owned C# transfer docs and CI require offline packages and the combined consumer tools", async () => {
 	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
-	const step = workflow.split("- name: Compare installed NuGet corpus packages with fresh Lean results\n")[1].split("      - name:")[0];
+	const step = workflow.split("- name: Verify owned NuGet values, transfers, borrows, and receivers\n")[1].split("      - name:")[0];
 	for(const marker of ["bootstrap-rust-ci.sh"
 		, consumerToolExportLines("PYTHON").join("\n          ")
 		, consumerToolExportLines("RUBY").join("\n          ")
@@ -308,6 +308,7 @@ test("owned C# transfer docs and CI require offline packages and the combined co
 		, "npm run test:owned-dotnet-transfers\n"])
 		assert.ok(step.includes(marker), marker);
 	assertDependencyStep(workflow, "type_corpus_dotnet", "sudo apt-get install -y python3-venv pkg-config", "matrix.profile == 'dotnet'");
+	assertDependencyStep(workflow, "owned_dotnet_values", "sudo apt-get install -y python3-venv pkg-config");
 	assert.ok(workflow.includes("- name: Install Ruby for the combined NuGet transfer build\n"));
 	for(const directory of ["transfers", "transfer-packaging"])
 	{

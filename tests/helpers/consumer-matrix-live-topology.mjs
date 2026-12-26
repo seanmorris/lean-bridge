@@ -18,6 +18,7 @@ export const consumerMatrixNixJobs = Object.freeze([
 	, "php-wasm-receivers", "php-wasm-callback-results", "php-consumers"
 	, "php-wasm-consumers", "php-wasm-corpus", "php-multi-profile"
 	, "native-c-family-values", "native-consumers", "managed-consumers"
+	, "owned-dotnet-values"
 	, "owned-jvm-values", "host-null-systems", "owned-wit-receivers"
 	, "wasi-consumer", "docker-engine", "wasi-qualifications"
 ]);

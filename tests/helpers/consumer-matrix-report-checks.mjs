@@ -95,7 +95,7 @@ export async function checkMatrixReport(comparison)
 	const audit = comparison.processAuditIndex;
 	assert.deepEqual(good.retained.processes, {indexed: audit.indexed, original: audit.original});
 	assert.ok(matrixMarkdown(good).includes("Process evidence: " + audit.indexed + " audited positions"));
-	for(const job of ["node-consumers", "optional-parameter-matrix"])
+	for(const job of ["node-consumers", "optional-parameter-matrix", "npm-publication", "owned-dotnet-values", "php-wasm-runtime"])
 		assert.equal(aggregate({...needs, [job]: {result: "failure"}}).result, "failed");
 	assert.deepEqual(Object.keys(good.jobs).sort(), ids.sort());
 	assert.doesNotMatch(JSON.stringify(good), /do-not-export/u);

@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
 import { sha256 } from "../../src/capsule/node.mjs";
+import { aggregateConsumerMatrix } from "../../scripts/lib/consumer-matrix-report.mjs";
 import "./ci-download-tests.mjs";
 
 const run = promisify(execFile);
@@ -208,6 +209,41 @@ test("npm publication uses the authenticated runtime and keeps all four gates ma
 	const summary = job("support-summary");
 	assert.ok(summary.includes("      - npm-publication\n"));
 	assert.ok(summary.includes("if: needs.npm-publication.result != 'success'\n        run: exit 1"));
+});
+
+test("a split gate cannot leave its consumer rows green or falsify installation facts", async () => {
+	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
+	const summary = workflow.split("\n  support-summary:\n")[1];
+	const ids = [...summary.matchAll(/^ {6}- ([\w-]+)$/gmu)].map(match => match[1]);
+	const jobs = [...workflow.split("\njobs:\n")[1].matchAll(/^ {2}([\w-]+):$/gmu)]
+		.map(match => match[1]).filter(id => id !== "support-summary");
+	assert.deepEqual(ids.toSorted(), jobs.toSorted(), "Every upstream job must report its outcome exactly once");
+	const passed = Object.fromEntries(ids.map(id => [id, {result: "success"}]));
+	const targets = ["node-javascript", "node-typescript", "dotnet", "jvm"];
+	const rows = targets.map(consumer => ({
+		consumer
+		, testResult: "passed"
+		, packageInstallation: true
+		, realLeanExecution: true
+	}));
+	const report = context => aggregateConsumerMatrix({consumers: rows, result: "passed"},
+		workflow, JSON.stringify(context), "a".repeat(40), {});
+	assert.ok(report(passed).complete);
+	for(const [id, affected] of [
+		["npm-publication", ["node-javascript", "node-typescript"]]
+		, ["owned-dotnet-values", ["dotnet"]]
+	]) {
+		assert.ok(summary.includes("if: needs." + id + ".result != 'success'\n        run: exit 1"));
+		for(const result of ["failure", "cancelled", "skipped", undefined])
+		{
+			const bad = report({...passed, [id]: result ? {result} : undefined});
+			assert.equal(bad.complete, false);
+			assert.equal(bad.jobs[id], result ?? "missing");
+			assert.deepEqual(bad.consumers, rows.map(row =>
+				affected.includes(row.consumer) ? {...row, testResult: "failed"} : row));
+		}
+	}
+	assert.ok(rows.every(row => row.testResult === "passed"));
 });
 
 test("a verified Kotlin or Wasmtime cache works offline and damage fails closed", async t => {

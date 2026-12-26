@@ -66,6 +66,12 @@ run. When adding a test file, register its profile in
 the complete partition with `node --test tests/helpers/core-quality-budget-tests.mjs`
 after committing: its sparse checkout test compares your working tree with HEAD.
 
+Consumer Matrix runs the npm publication tests separately from Node and the
+.NET ownership tests separately from the managed package tests. Both jobs
+require authenticated inputs. The summary checks both results: a successful
+installation alone cannot turn a failed test green. For .NET ownership
+commands and reports, look in the `owned-dotnet-values-<sha>` artifact.
+
 To check a pushed branch before opening a pull request, dispatch just the
 workflow you need. For example:
 
