@@ -186,8 +186,7 @@ const assertCoreQualityBudget = source => {
 		, "The aggregate must authenticate shard closure before accepting results");
 	assert.ok(source.includes("  quality:\n    name: ${{ github.event_name == 'workflow_dispatch' && inputs.shard && inputs.shard != 'full' && 'Diagnostic only (no Core qualification)' || 'quality' }}\n"
 		+ "    if: always() && (github.event_name != 'workflow_dispatch' || inputs.shard == 'full' || !inputs.shard)\n"
-		+ "    needs: [static, type_surface, contract]")
-		, "The stable quality check must aggregate static, shared evidence, and every matrix result");
+		+ "    needs: [static, type_surface, contract]"), "The stable quality check must aggregate static, shared evidence, and every matrix result");
 	assert.match(source, /STATIC_RESULT: \$\{\{ needs\.static\.result \}\}/u);
 	assert.match(source, /TYPE_SURFACE_RESULT: \$\{\{ needs\.type_surface\.result \}\}/u);
 	assert.match(source, /CONTRACT_RESULT: \$\{\{ needs\.contract\.result \}\}/u);
