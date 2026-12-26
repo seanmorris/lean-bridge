@@ -16,8 +16,9 @@
 #             its command failed.
 #   blocking  Every other line keeps the runner's behavior and stops the step when it fails: exports,
 #             `source`, bootstrap scripts, loops, functions, and any line that already handles its own
-#             status with `||`. A loop that holds only evidence checks is skipped as one check when its
-#             test command failed.
+#             status with `||`. A `for` loop that holds only evidence checks is the one exception: it is
+#             skipped as a whole when its test command failed, and otherwise each check in it records
+#             its own failure.
 #
 # The step's script runs as a child process under the runner's own flags. This parent decides the
 # result: a child that stopped early, or one recorded failure, fails the step. Nothing the step does to
@@ -101,6 +102,7 @@ do
 	if [[ $first =~ $block_open_pattern ]] && ! [[ $first =~ (^|[ ;])(done|fi|esac)[[:space:]]*$ ]]
 	then
 		block=("$logical")
+		block_numbers=("$number")
 		only_checks=yes
 		closed=no
 		while [ "$index" -lt "$total" ]
@@ -108,13 +110,19 @@ do
 			inner=${lines[index]}
 			index=$(( index + 1 ))
 			block+=("$inner")
+			block_numbers+=("$index")
 			if [[ $inner =~ $block_close_pattern ]]
 			then
 				closed=yes
 				break
 			fi
 			trimmed=${inner#"${inner%%[![:space:]]*}"}
-			if ! [[ $inner =~ $blank_pattern ]] && ! [[ $trimmed =~ $check_pattern ]]
+			if [[ $inner =~ $blank_pattern ]] || [[ $trimmed == do ]]
+			then
+				continue
+			fi
+			# Only plain checks may be recorded one by one: no status handling, no continued line.
+			if ! [[ $trimmed =~ $check_pattern ]] || [[ $inner == *'||'* ]] || [[ $inner == *\\ ]]
 			then
 				only_checks=no
 			fi
@@ -131,9 +139,22 @@ do
 			emit 'if [ "$__lean_bridge_group" = failed ]'
 			emit "then __lean_bridge_check_skipped $number"
 			emit 'else'
-			for inner in "${block[@]}"
+			# Inside the loop each check records its own failure, so one missing report does not hide the next.
+			last=$(( ${#block[@]} - 1 ))
+			for position in "${!block[@]}"
 			do
-				emit "$inner"
+				inner=${block[position]}
+				indent=${inner%%[![:space:]]*}
+				trimmed=${inner#"$indent"}
+				if [ "$position" -eq 0 ] || [ "$position" -eq "$last" ] || ! [[ $trimmed =~ $check_pattern ]]
+				then
+					emit "$inner"
+				else
+					emit "${indent}if $trimmed"
+					emit "${indent}then :"
+					emit "${indent}else __lean_bridge_check_failed ${block_numbers[position]} \"\$?\""
+					emit "${indent}fi"
+				fi
 			done
 			emit 'fi'
 		else
@@ -289,6 +310,7 @@ skipped=0
 while IFS=$'\t' read -r kind number detail
 do
 	text=${lines[number - 1]}
+	text=${text#"${text%%[![:space:]]*}"}
 	text=${text//%/%25}
 	case $kind in
 		failed)
@@ -313,7 +335,7 @@ then
 fi
 if [ "$failed" -ne 0 ]
 then
-	echo "independent checks: $failed commands failed and $skipped evidence checks were not run" >&2
+	echo "independent checks: $failed failures were recorded and $skipped evidence checks were not run" >&2
 	exit 1
 fi
 if [ "$skipped" -ne 0 ]

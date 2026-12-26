@@ -130,6 +130,32 @@ test("evidence checks run for a passing command and are never read for a failed 
 	assert.deepEqual(missing.ran, ["producer", "next"]);
 	assert.deepEqual(missing.errors.map(line => /line (\d+) exited (\d+)/u.exec(line).slice(1)), [["3", "1"], ["4", "1"]]);
 	assert.deepEqual(missing.skipped, []);
+	// Every missing report in a loop of checks is recorded, and the command after the loop still runs.
+	const loop = await step(root, [
+		"bash scripts/run-pass.sh producer"
+		, "for report in absent producer another; do"
+		, "  test -s \"$report.json\""
+		, "done"
+		, "bash scripts/run-pass.sh next"
+	]);
+	assert.equal(loop.code, 1);
+	assert.deepEqual(loop.ran, ["producer", "next"]);
+	assert.deepEqual(loop.errors, [
+		"::error title=Check failed::line 3 exited 1: test -s \"$report.json\""
+		, "::error title=Check failed::line 3 exited 1: test -s \"$report.json\""
+	]);
+	// A loop that does anything besides checks keeps the runner's behavior and stops at its first failure.
+	const mixed = await step(root, [
+		"bash scripts/run-pass.sh producer"
+		, "for report in absent another; do"
+		, "  test -s \"$report.json\""
+		, "  echo \"$report\""
+		, "done"
+		, "bash scripts/run-pass.sh never"
+	]);
+	assert.equal(mixed.code, 1);
+	assert.deepEqual(mixed.ran, ["producer"]);
+	assert.deepEqual(mixed.errors, []);
 	// A check before the first test command is a precondition and still stops the step.
 	const precondition = await step(root, ["test -s absent.json", "bash scripts/run-pass.sh never"]);
 	assert.equal(precondition.code, 1);
