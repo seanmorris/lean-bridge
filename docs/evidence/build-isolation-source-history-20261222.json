@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "5f9cb76aef4f8b07739799657af75b24a28e75f4",
+  "release": "3b5e384e55df0b1cd558ec3c02b2feb671d20556",
   "schemaVersion": 1,
   "updates": [
     {
@@ -619,7 +619,7 @@
       "previousSha256": "2862ac37b55a2ab7a93c6bb8ddae0e214ec21a660b904442aebc3be9b6533132"
     },
     {
-      "currentSha256": "d79dcd5d8165228ecbca19d5e12c735a96e7b70e88b5ea223f6fde7e0dcaf625",
+      "currentSha256": "693b53c8c50e274459550a2daa0e3483ed8738d7e51d28434bb469e9e0a703b5",
       "edits": [
         {
           "current": "    /integrations/guarantees/consumers/intervals.binding-ir.json\n",
@@ -637,859 +637,944 @@
           "start": 5293
         },
         {
+          "current": "  php-wasm-runtime:\n    name: Prepare Lean runtime for PHP-Wasm consumers\n    runs-on: ubuntu-24.04\n    timeout-minutes: 60\n    env:\n      EMCC_CORES: \"2\"\n      LEAN_WASM_RUNTIME_PROFILE: browser\n      LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68\n      LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68\n    outputs:\n      sha256: ${{ steps.pack.outputs.sha256 }}\n    steps:\n      - *warm-attributes\n      - uses: actions/checkout@v6\n        with:\n          persist-credentials: false\n          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}\n          sparse-checkout-cone-mode: false\n        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n      - uses: actions/setup-node@v6\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n          cache: npm\n      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n      - uses: ./.github/actions/bounded-apt\n      - name: Install runtime build prerequisites\n        timeout-minutes: 20\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y build-essential autoconf automake bison flex gperf libtool re2c cmake git jq libgmp-dev libuv1-dev m4 pkg-config python3 ripgrep zstd\n          npm ci --ignore-scripts --no-audit --no-fund\n          bash scripts/bootstrap-php-wasm-ci.sh --compiler-only\n          bash scripts/bootstrap-toolchains.sh\n      - name: Compile the PHP-Wasm target archives once\n        id: pack\n        shell: bash\n        run: |\n          mkdir -p build\n          export LEAN_WASM_EMSDK=\"$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm\"\n          bash scripts/build-lean-runtime.sh 2>&1 | tee build/php-wasm-runtime.log\n          bash .github/actions/php-wasm-runtime/archive.sh pack\n      - uses: actions/upload-artifact@v7\n        with:\n          name: php-wasm-runtime-${{ github.sha }}\n          path: ${{ runner.temp }}/php-wasm-runtime/runtime.tar.gz\n          compression-level: 0\n          retention-days: 7\n          if-no-files-found: error\n          overwrite: true\n\n",
+          "previous": "",
+          "start": 6552
+        },
+        {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 6924
+          "start": 8975
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 7220
+          "start": 9271
         },
         {
           "current": "          node scripts/audit-ci-provisioning.mjs\n          node --test tests/helpers/ci-provisioning-tests.mjs\n",
           "previous": "",
-          "start": 7638
+          "start": 9689
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 8807
+          "start": 10858
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 9103
+          "start": 11154
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 10650
+          "start": 12701
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 11632
+          "start": 13683
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 12565
+          "start": 14616
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 12894
+          "start": 14945
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 15477
+          "start": 17528
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 15801
+          "start": 17852
         },
         {
           "current": "          # Owned npm publication reconstructs the runtime, including its packing identity.\n          node-version-file: config/npm-packing.node-version\n",
           "previous": "          node-version: ${{ env.NODE_VERSION }}\n",
-          "start": 16269
+          "start": 18320
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 17854
+          "start": 19905
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 19860
+          "start": 21911
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 23329
+          "start": 25380
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 29362
+          "start": 31413
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 29658
+          "start": 31709
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 31074
+          "start": 33125
         },
         {
           "current": "          rg '^# tests 29$' build/owned-javascript-receivers.log\n          rg '^# pass 29$' build/owned-javascript-receivers.log\n",
           "previous": "          rg '^# tests 28$' build/owned-javascript-receivers.log\n          rg '^# pass 28$' build/owned-javascript-receivers.log\n",
-          "start": 31354
+          "start": 33405
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 34354
+          "start": 36405
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 34650
+          "start": 36701
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 37149
+          "start": 39200
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 41913
+          "start": 43964
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 42209
+          "start": 44260
         },
         {
           "current": "        uses: ./.github/actions/temurin\n",
           "previous": "        uses: actions/setup-java@v4\n",
-          "start": 42608
+          "start": 44659
         },
         {
           "current": "          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}\n",
           "previous": "",
-          "start": 42727
+          "start": 44778
         },
         {
           "current": "          bash scripts/install-ci-apt.sh build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd\n",
           "previous": "          sudo apt-get update\n          sudo apt-get install -y build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd\n",
-          "start": 43624
+          "start": 45675
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 45987
+          "start": 48038
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 49775
+          "start": 51826
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 51494
+          "start": 53545
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 51790
+          "start": 53841
         },
         {
           "current": "        uses: ./.github/actions/temurin\n",
           "previous": "        uses: actions/setup-java@v4\n",
-          "start": 52189
+          "start": 54240
         },
         {
           "current": "          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}\n",
           "previous": "",
-          "start": 52308
+          "start": 54359
         },
         {
           "current": "          bash scripts/install-ci-apt.sh build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd\n",
           "previous": "          sudo apt-get update\n          sudo apt-get install -y build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd\n",
-          "start": 53203
+          "start": 55254
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 54945
+          "start": 56996
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 59780
+          "start": 61831
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 60076
+          "start": 62127
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 62455
+          "start": 64506
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 65316
+          "start": 67367
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 65612
+          "start": 67663
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 67883
+          "start": 69934
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 70945
+          "start": 72996
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 71241
+          "start": 73292
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 72584
+          "start": 74635
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 75008
+          "start": 77059
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 75304
+          "start": 77355
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 76579
+          "start": 78630
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 78999
+          "start": 81050
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 79295
+          "start": 81346
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 80566
+          "start": 82617
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 83970
+          "start": 86021
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 84294
+          "start": 86345
         },
         {
           "current": "",
           "previous": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          rust: 'true'\n          kotlin: 'true'\n",
-          "start": 85071
+          "start": 87122
         },
         {
           "current": "      - name: Install the disposable npm registry\n        id: registry_tools\n        timeout-minutes: 5\n        run: npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund verdaccio@6.2.0\n",
           "previous": "",
-          "start": 85348
+          "start": 87399
         },
         {
           "current": "      - name: Prepare Lean before the Node package suite\n        timeout-minutes: 20\n        run: bash scripts/bootstrap-toolchains.sh --lean-only\n",
           "previous": "",
-          "start": 85879
+          "start": 87930
         },
         {
           "current": "",
           "previous": "          bash scripts/bootstrap-toolchains.sh --lean-only\n",
-          "start": 98019
+          "start": 100070
         },
         {
           "current": "",
           "previous": "      - name: Install C# for the combined native projection\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Java for the combined native projection\n        uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n      - name: Install Ruby for the combined native projection\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install dependencies for Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations\n        timeout-minutes: 20\n        run: |\n          sudo apt-get update && sudo apt-get install -y build-essential libperl-dev pkg-config python3-venv php-cli php-common composer zstd m4 unzip\n      - name: Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations\n        env:\n          LEAN_BRIDGE_MULTI_PROFILE_TEST: \"1\"\n          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine\n          LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy\n        run: |\n          bash scripts/bootstrap-toolchains.sh --lean-only\n          bash scripts/bootstrap-toolchains.sh --wasm-tools-only\n          bash scripts/bootstrap-rust-ci.sh\n          export LEAN_BRIDGE_RUSTC=\"$PWD/.toolchains/rust-1.90.0/bin/rustc\"\n          export LEAN_BRIDGE_CARGO=\"$PWD/.toolchains/rust-1.90.0/bin/cargo\"\n          (\n            set -euo pipefail\n            test \"$(uname -sm)\" = 'Linux x86_64'\n            mkdir -p build\n            test ! -e build/wasmtime-c-api && test ! -L build/wasmtime-c-api\n            WASMTIME_CAPI_STAGING=$(mktemp -d build/wasmtime-c-api.XXXXXX)\n            trap 'rm -rf -- \"$WASMTIME_CAPI_STAGING\"' EXIT\n            bash scripts/download-pinned-release-asset.sh wasmtime-c-api \"$WASMTIME_CAPI_STAGING/wasmtime.tar.xz\"\n            mkdir \"$WASMTIME_CAPI_STAGING/unpacked\"\n            tar -xJf \"$WASMTIME_CAPI_STAGING/wasmtime.tar.xz\" --strip-components=1 -C \"$WASMTIME_CAPI_STAGING/unpacked\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/include/wasmtime.h\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/include/wasm.h\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.so\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.a\"\n            mv -T \"$WASMTIME_CAPI_STAGING/unpacked\" build/wasmtime-c-api\n          )\n          export LEAN_BRIDGE_WASMTIME_C_API=\"$PWD/build/wasmtime-c-api\"\n          bash scripts/download-pinned-release-asset.sh kotlin-compiler \"build/combined-kotlin-compiler.zip\"\n          unzip -q build/combined-kotlin-compiler.zip -d build/combined-kotlin-tools\n          export LEAN_BRIDGE_JAVAC=\"$JAVA_HOME/bin/javac\"\n          export LEAN_BRIDGE_JAVA=\"$JAVA_HOME/bin/java\"\n          export LEAN_BRIDGE_KOTLINC=\"$PWD/build/combined-kotlin-tools/kotlinc/bin/kotlinc\"\n          source scripts/env.sh\n          node --test tests/multi-profile-project.test.mjs\n",
-          "start": 101719
+          "start": 103770
         },
         {
           "current": "",
           "previous": "      - name: Install the disposable npm registry\n        id: registry_tools\n        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' }}\n        run: npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund verdaccio@6.2.0\n",
-          "start": 102295
+          "start": 104346
         },
         {
           "current": "        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' && steps.registry_tools.outcome == 'success' }}\n",
           "previous": "        if: ${{ !cancelled() && steps.registry_tools.outcome == 'success' }}\n",
-          "start": 102374
+          "start": 104425
         },
         {
           "current": "  projection-runtime:\n    name: Prepare the locked runtime for Fin and combined installations\n    needs: type-surface-authentication\n    runs-on: ubuntu-24.04\n    timeout-minutes: 90\n    outputs:\n      sha256: ${{ steps.pack.outputs.sha256 }}\n    steps:\n      - name: Free hosted runner disk before Nix-backed builds\n        shell: bash\n        run: |\n          set -euo pipefail\n          df -h /\n          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL\n          df -h /\n      - *warm-attributes\n      - name: Check out the exact revision\n        uses: actions/checkout@v6\n        with:\n          persist-credentials: false\n          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}\n          sparse-checkout-cone-mode: false\n        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n      - name: Confirm the Nix consumer source closure is sparse and bounded\n        run: bash scripts/check-consumer-source-closure.sh\n      - name: Restore the authenticated type-surface receipt\n        uses: actions/download-artifact@v8\n        with:\n          name: consumer-type-surface-${{ github.sha }}\n          path: build/consumer-type-surface\n      - name: Bind the authenticated type-surface receipt\n        run: echo \"LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=$GITHUB_WORKSPACE/build/consumer-type-surface/receipt.json\" >> \"$GITHUB_ENV\"\n      - name: Install Node.js\n        uses: actions/setup-node@v6\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n          cache: npm\n      - name: Install Nix\n        uses: cachix/install-nix-action@v31\n      - name: Build and seal the prepared runtime\n        id: pack\n        run: |\n          mkdir -p build\n          bash scripts/retry-lean-bootstrap-ci.sh nix build .#universal-core-artifacts --out-link build/consumer-ci-runtime\n          bash .github/actions/projection-runtime/archive.sh pack\n      - name: Retain this revision's runtime for independent retries\n        uses: actions/upload-artifact@v7\n        with:\n          name: projection-runtime-${{ github.sha }}\n          path: ${{ runner.temp }}/projection-runtime/runtime.tar.gz\n          compression-level: 0\n          retention-days: 7\n          overwrite: true\n          if-no-files-found: error\n\n  combined-native-projection:\n    name: Install one captured API across package ecosystems\n    needs: [type-surface-authentication, projection-runtime]\n    runs-on: ubuntu-24.04\n    timeout-minutes: 120\n    steps:\n      - name: Free hosted runner disk before Nix-backed builds\n        shell: bash\n        run: |\n          set -euo pipefail\n          df -h /\n          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL\n          df -h /\n      - *warm-attributes\n      - name: Check out the exact revision\n        uses: actions/checkout@v6\n        with:\n          persist-credentials: false\n          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}\n          sparse-checkout-cone-mode: false\n        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n      - name: Confirm the Nix consumer source closure is sparse and bounded\n        run: bash scripts/check-consumer-source-closure.sh\n      - name: Restore the authenticated type-surface receipt\n        uses: actions/download-artifact@v8\n        with:\n          name: consumer-type-surface-${{ github.sha }}\n          path: build/consumer-type-surface\n      - name: Bind the authenticated type-surface receipt\n        run: echo \"LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=$GITHUB_WORKSPACE/build/consumer-type-surface/receipt.json\" >> \"$GITHUB_ENV\"\n      - name: Install Node.js\n        uses: actions/setup-node@v6\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n          cache: npm\n      - name: Install C# for the combined native projection\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Java for the combined native projection\n        uses: ./.github/actions/temurin\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}\n      - name: Install Ruby for the combined native projection\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - uses: ./.github/actions/consumer-toolchains\n        with:\n          rust: 'true'\n          kotlin: 'true'\n          wasmtime: 'true'\n      - name: Install Nix\n        uses: cachix/install-nix-action@v31\n      - name: Install dependencies without lifecycle scripts\n        run: npm ci --ignore-scripts\n      - name: Bound apt network waits\n        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n      - name: Install dependencies for Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations\n        timeout-minutes: 20\n        run: |\n          bash scripts/install-ci-apt.sh build-essential libperl-dev pkg-config python3-venv php-cli php-common composer maven xz-utils ripgrep zstd m4 unzip\n      - name: Restore the verified prepared runtime\n        uses: ./.github/actions/projection-runtime\n        with:\n          sha256: ${{ needs.projection-runtime.outputs.sha256 }}\n      - name: Build the locked engine\n        run: nix build .#component-build-engine --out-link build/locked-lake-engine\n      - name: Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations\n        env:\n          LEAN_BRIDGE_MULTI_PROFILE_TEST: \"1\"\n          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine\n          LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy\n        run: |\n          bash scripts/bootstrap-toolchains.sh --lean-only\n          bash scripts/bootstrap-toolchains.sh --wasm-tools-only\n          bash scripts/bootstrap-rust-ci.sh\n          export LEAN_BRIDGE_RUSTC=\"$PWD/.toolchains/rust-1.90.0/bin/rustc\"\n          export LEAN_BRIDGE_CARGO=\"$PWD/.toolchains/rust-1.90.0/bin/cargo\"\n          (\n            set -euo pipefail\n            test \"$(uname -sm)\" = 'Linux x86_64'\n            mkdir -p build\n            test ! -e build/wasmtime-c-api && test ! -L build/wasmtime-c-api\n            WASMTIME_CAPI_STAGING=$(mktemp -d build/wasmtime-c-api.XXXXXX)\n            trap 'rm -rf -- \"$WASMTIME_CAPI_STAGING\"' EXIT\n            bash scripts/download-pinned-release-asset.sh wasmtime-c-api \"$WASMTIME_CAPI_STAGING/wasmtime.tar.xz\"\n            mkdir \"$WASMTIME_CAPI_STAGING/unpacked\"\n            tar -xJf \"$WASMTIME_CAPI_STAGING/wasmtime.tar.xz\" --strip-components=1 -C \"$WASMTIME_CAPI_STAGING/unpacked\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/include/wasmtime.h\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/include/wasm.h\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.so\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.a\"\n            mv -T \"$WASMTIME_CAPI_STAGING/unpacked\" build/wasmtime-c-api\n          )\n          export LEAN_BRIDGE_WASMTIME_C_API=\"$PWD/build/wasmtime-c-api\"\n          bash scripts/download-pinned-release-asset.sh kotlin-compiler \"build/combined-kotlin-compiler.zip\"\n          unzip -q build/combined-kotlin-compiler.zip -d build/combined-kotlin-tools\n          export LEAN_BRIDGE_JAVAC=\"$JAVA_HOME/bin/javac\"\n          export LEAN_BRIDGE_JAVA=\"$JAVA_HOME/bin/java\"\n          export LEAN_BRIDGE_KOTLINC=\"$PWD/build/combined-kotlin-tools/kotlinc/bin/kotlinc\"\n          source scripts/env.sh\n          node --test tests/multi-profile-project.test.mjs\n\n",
           "previous": "",
-          "start": 109657
+          "start": 111708
         },
         {
           "current": "    needs: [type-surface-authentication, projection-runtime]\n",
           "previous": "    needs: type-surface-authentication\n",
-          "start": 117453
+          "start": 119504
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 117939
+          "start": 119990
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 118210
+          "start": 120261
         },
         {
           "current": "      - name: Restore the verified prepared runtime\n        uses: ./.github/actions/projection-runtime\n        with:\n          sha256: ${{ needs.projection-runtime.outputs.sha256 }}\n      - name: Build the locked engine\n        run: nix build .#component-build-engine --out-link build/locked-lake-engine\n",
           "previous": "      - name: Build the locked engine and prepared runtime\n        run: |\n          bash scripts/retry-lean-bootstrap-ci.sh nix build .#universal-core-artifacts --out-link build/consumer-ci-runtime\n          nix build .#component-build-engine --out-link build/locked-lake-engine\n",
-          "start": 119411
+          "start": 121462
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 121510
+          "start": 123561
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 121781
+          "start": 123832
         },
         {
           "current": "          bash scripts/install-playwright-browsers.sh chromium\n",
           "previous": "          npx playwright install --with-deps chromium\n",
-          "start": 122861
+          "start": 124912
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 124521
+          "start": 126572
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 124845
+          "start": 126896
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 126785
+          "start": 128836
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 129310
+          "start": 131361
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 129606
+          "start": 131657
+        },
+        {
+          "current": "    needs: [type-surface-authentication, php-wasm-runtime]\n",
+          "previous": "    needs: type-surface-authentication\n",
+          "start": 134670
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 133159
+          "start": 135230
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 133430
+          "start": 135501
+        },
+        {
+          "current": "      - uses: ./.github/actions/php-wasm-runtime\n        with:\n          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}\n",
+          "previous": "",
+          "start": 137777
         },
         {
           "current": "          bash scripts/install-playwright-browsers.sh chromium\n",
           "previous": "          npx playwright install --with-deps chromium\n",
-          "start": 135839
+          "start": 138036
+        },
+        {
+          "current": "",
+          "previous": "          bash scripts/build-lean-runtime.sh\n",
+          "start": 138354
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 136521
+          "start": 138673
+        },
+        {
+          "current": "    needs: [type-surface-authentication, php-wasm-runtime]\n",
+          "previous": "    needs: type-surface-authentication\n",
+          "start": 140722
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 139110
+          "start": 141282
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 139381
+          "start": 141553
+        },
+        {
+          "current": "      - uses: ./.github/actions/php-wasm-runtime\n        with:\n          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}\n",
+          "previous": "",
+          "start": 144328
         },
         {
           "current": "          bash scripts/install-playwright-browsers.sh chromium\n",
           "previous": "          npx playwright install --with-deps chromium\n",
-          "start": 142289
+          "start": 144587
+        },
+        {
+          "current": "",
+          "previous": "          bash scripts/build-lean-runtime.sh\n",
+          "start": 144905
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 142965
+          "start": 145218
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 144946
+          "start": 147199
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 145270
+          "start": 147523
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 147768
+          "start": 150021
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 148399
+          "start": 150652
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 170189
+          "start": 172442
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 170513
+          "start": 172766
         },
         {
           "current": "      - name: Install dependencies for ordinary_php_wasm\n        timeout-minutes: 20\n        run: |\n          bash scripts/install-playwright-browsers.sh chromium\n",
           "previous": "",
-          "start": 172850
+          "start": 175103
         },
         {
           "current": "",
           "previous": "      - name: Install dependencies for ordinary_php_wasm\n        timeout-minutes: 20\n        run: |\n          npx playwright install --with-deps chromium\n",
-          "start": 173486
+          "start": 175739
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 173642
+          "start": 175895
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 175706
+          "start": 177959
+        },
+        {
+          "current": "    needs: [type-surface-authentication, php-wasm-runtime]\n",
+          "previous": "    needs: type-surface-authentication\n",
+          "start": 183477
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 182029
+          "start": 184302
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 182353
+          "start": 184626
+        },
+        {
+          "current": "      - uses: ./.github/actions/php-wasm-runtime\n        with:\n          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}\n",
+          "previous": "",
+          "start": 187653
         },
         {
           "current": "        run: bash scripts/install-playwright-browsers.sh chromium\n",
           "previous": "        run: npx playwright install --with-deps chromium\n",
-          "start": 185467
+          "start": 187866
+        },
+        {
+          "current": "          cp build/php-wasm-runtime.log build/php-wasm-corpus-runtime.log\n",
+          "previous": "          bash scripts/build-lean-runtime.sh 2>&1 | tee build/php-wasm-corpus-runtime.log\n",
+          "start": 188478
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 200354
+          "start": 202737
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 200814
+          "start": 203197
+        },
+        {
+          "current": "    needs: [type-surface-authentication, php-wasm-runtime]\n",
+          "previous": "    needs: type-surface-authentication\n",
+          "start": 210081
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 208437
+          "start": 210840
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 208761
+          "start": 211164
+        },
+        {
+          "current": "      - uses: ./.github/actions/php-wasm-runtime\n        with:\n          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}\n",
+          "previous": "",
+          "start": 213414
+        },
+        {
+          "current": "",
+          "previous": "          bash scripts/build-lean-runtime.sh\n",
+          "start": 213790
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 212264
+          "start": 214748
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 212588
+          "start": 215072
         },
         {
           "current": "          rg '^# pass 9$' build/owned-borrows-runtime.log\n",
           "previous": "          rg '^# pass 8$' build/owned-borrows-runtime.log\n",
-          "start": 217263
+          "start": 219747
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 226932
+          "start": 229416
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 227256
+          "start": 229740
         },
         {
           "current": "      - name: Select Python 3.11 for backported type aliases\n        id: collection_python311\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.11\"\n      - name: Select Python 3.12 for standard-library type aliases\n        id: collection_python312\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.12\"\n",
           "previous": "",
-          "start": 228169
+          "start": 230653
         },
         {
-          "current": "",
-          "previous": "      - name: Install every package and execute real Lean\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:native\n",
-          "start": 228897
+          "current": "        uses: cachix/install-nix-action@v31\n      - name: Install dependencies without lifecycle scripts\n        run: npm ci --ignore-scripts\n",
+          "previous": "        uses: cachix/install-nix-action@v31\n      - name: Install dependencies without lifecycle scripts\n        run: npm ci --ignore-scripts\n      - name: Install every package and execute real Lean\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:native\n",
+          "start": 231239
         },
         {
           "current": "      - name: Install the TAP log verifier\n        timeout-minutes: 20\n        run: sudo apt-get install -y ripgrep\n      - name: Install dependencies for ordinary_python\n        timeout-minutes: 20\n        if: matrix.profile == 'python'\n        run: |\n          sudo apt-get update && sudo apt-get install -y python3-venv\n      - name: Prepare both Python type checkers and pinned typing wheels\n        if: matrix.profile == 'python'\n        timeout-minutes: 10\n        run: |\n          source scripts/env.sh\n          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.6.0 typing_extensions==4.6.0\n          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0\n          python3 -m venv build/python-collection-typecheck\n          build/python-collection-typecheck/bin/python -m pip install --no-cache-dir mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2\n          python3 -m venv build/python-alias-typecheck\n          build/python-alias-typecheck/bin/python -m pip install --no-cache-dir mypy==1.17.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1\n      - name: Prepare Rust for the selected native profile\n        if: matrix.profile != 'c-family'\n        timeout-minutes: 20\n        run: bash scripts/bootstrap-rust-ci.sh\n      - name: Install every package and execute real Lean\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:native\n",
           "previous": "",
-          "start": 229367
+          "start": 231851
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 231173
+          "start": 233657
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 232134
+          "start": 234618
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 233115
+          "start": 235599
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 234147
+          "start": 236631
         },
         {
           "current": "",
           "previous": "      - name: Install the TAP log verifier\n        timeout-minutes: 20\n        run: sudo apt-get install -y ripgrep\n",
-          "start": 236668
+          "start": 239152
         },
         {
           "current": "",
           "previous": "      - name: Select Python 3.11 for backported type aliases\n        id: collection_python311\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.11\"\n      - name: Select Python 3.12 for standard-library type aliases\n        id: collection_python312\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.12\"\n      - name: Install dependencies for ordinary_python\n        timeout-minutes: 20\n        if: matrix.profile == 'python'\n        run: |\n          sudo apt-get update && sudo apt-get install -y python3-venv\n",
-          "start": 246019
+          "start": 248503
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 246544
+          "start": 249028
         },
         {
           "current": "",
           "previous": "          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.6.0 typing_extensions==4.6.0\n          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0\n          python3 -m venv build/python-collection-typecheck\n          build/python-collection-typecheck/bin/python -m pip install --no-cache-dir mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2\n",
-          "start": 246876
+          "start": 249360
         },
         {
           "current": "",
           "previous": "          python3 -m venv build/python-alias-typecheck\n          build/python-alias-typecheck/bin/python -m pip install --no-cache-dir mypy==1.17.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1\n",
-          "start": 248009
+          "start": 250493
+        },
+        {
+          "current": "          LEAN_BRIDGE_GENERIC_RECORD_PYTHON312=\"${{ steps.collection_python312.outputs.python-path }}\" LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs\n",
+          "previous": "          LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs\n",
+          "start": 250964
+        },
+        {
+          "current": "",
+          "previous": "          LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs\n          test -s build/generic-records/array-python.json\n          LEAN_BRIDGE_PYTHON=\"${{ steps.collection_python312.outputs.python-path }}\" LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT=build/generic-records/specialized-python312.json LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs\n",
+          "start": 251339
+        },
+        {
+          "current": "          LEAN_BRIDGE_GENERIC_RECORD_PYTHON312=\"${{ steps.collection_python312.outputs.python-path }}\" LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs\n          test -s build/generic-records/array-python.json\n",
+          "previous": "          LEAN_BRIDGE_PYTHON=\"${{ steps.collection_python312.outputs.python-path }}\" LEAN_BRIDGE_GENERIC_RECORD_ARRAY_REPORT=build/generic-records/array-python312.json LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs\n",
+          "start": 251461
         },
         {
           "current": "          rg '^# pass 9$' build/owned-python-borrows.log\n",
           "previous": "          rg '^# pass 8$' build/owned-python-borrows.log\n",
-          "start": 259078
+          "start": 261054
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 266370
+          "start": 268346
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 267749
+          "start": 269725
         },
         {
           "current": "          rg '^# pass 7$' build/owned-rust-borrows.log\n",
           "previous": "          rg '^# pass 6$' build/owned-rust-borrows.log\n",
-          "start": 270078
+          "start": 272054
         },
         {
           "current": "          rg '^# tests 11$' build/owned-rust-receivers.log\n          rg '^# pass 11$' build/owned-rust-receivers.log\n",
           "previous": "          rg '^# tests 10$' build/owned-rust-receivers.log\n          rg '^# pass 10$' build/owned-rust-receivers.log\n",
-          "start": 270619
+          "start": 272595
+        },
+        {
+          "current": "              consumer_command=\"$consumer_command && LEAN_BRIDGE_SPECIALIZATION_PROFILES=python node --test tests/native-specializations.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_PYTHON312='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_PYTHON312='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs\"\n",
+          "previous": "              consumer_command=\"$consumer_command && LEAN_BRIDGE_SPECIALIZATION_PROFILES=python node --test tests/native-specializations.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs\"\n              consumer_command=\"$consumer_command && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT=build/generic-records/specialized-python312.json LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_ARRAY_REPORT=build/generic-records/array-python312.json LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs\"\n",
+          "start": 290658
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 305633
+          "start": 307064
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 306948
+          "start": 308379
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 309497
+          "start": 310928
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 309821
+          "start": 311252
         },
         {
           "current": "      - name: Install the ordinary Java compiler\n        if: matrix.profile == 'jvm'\n        uses: ./.github/actions/temurin\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}\n      - name: Install C# for the combined Maven receiver build\n        if: matrix.profile == 'jvm'\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined Maven receiver build\n        if: matrix.profile == 'jvm'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install the isolated nominal C# SDK\n        if: matrix.profile == 'dotnet'\n        timeout-minutes: 20\n        uses: actions/setup-dotnet@v6\n        env:\n          DOTNET_INSTALL_DIR: ${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install the ordinary C# compiler\n        if: matrix.profile == 'dotnet'\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined NuGet transfer build\n        if: matrix.profile == 'dotnet'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install the ordinary Ruby runtime\n        if: matrix.profile == 'ruby'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n",
           "previous": "",
-          "start": 310735
+          "start": 312166
         },
         {
           "current": "",
           "previous": "      - name: Restore packages and execute real Lean\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:managed\n",
-          "start": 312649
+          "start": 314080
         },
         {
           "current": "      - name: Install dependencies for type_corpus_dotnet\n        timeout-minutes: 20\n",
           "previous": "      - name: Install the ordinary C# compiler\n        if: matrix.profile == 'dotnet'\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined NuGet transfer build\n",
-          "start": 313199
+          "start": 314630
         },
         {
           "current": "        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed .NET Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n      - name: Install dependencies for ordinary_jvm\n        timeout-minutes: 20\n        if: matrix.profile == 'jvm'\n        run: |\n          bash scripts/install-ci-apt.sh maven unzip\n      - name: Install dependencies for type_corpus_jvm\n        timeout-minutes: 20\n        if: matrix.profile == 'jvm'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed JVM Fin entry counters run each probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n      - name: Install dependencies for type_corpus_ruby\n        timeout-minutes: 20\n        if: matrix.profile == 'ruby'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed Ruby Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n      - name: Prepare Rust for managed package builds\n        timeout-minutes: 20\n        run: bash scripts/bootstrap-rust-ci.sh\n      - name: Restore packages and execute real Lean\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:managed\n",
           "previous": "        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n",
-          "start": 313324
+          "start": 314755
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 315143
+          "start": 316574
         },
         {
           "current": "",
           "previous": "      - name: Install dependencies for type_corpus_dotnet\n        timeout-minutes: 20\n        if: matrix.profile == 'dotnet'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed .NET Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n",
-          "start": 315492
+          "start": 316923
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 315672
+          "start": 317103
         },
         {
           "current": "",
           "previous": "      - name: Install the isolated nominal C# SDK\n        if: matrix.profile == 'dotnet'\n        timeout-minutes: 20\n        uses: actions/setup-dotnet@v6\n        env:\n          DOTNET_INSTALL_DIR: ${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424\n        with:\n          dotnet-version: '8.0.424'\n",
-          "start": 326242
+          "start": 327673
         },
         {
           "current": "",
           "previous": "      - name: Install C# for the combined Maven receiver build\n        if: matrix.profile == 'jvm'\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined Maven receiver build\n        if: matrix.profile == 'jvm'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install the ordinary Java compiler\n        if: matrix.profile == 'jvm'\n        uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n      - name: Install dependencies for ordinary_jvm\n        timeout-minutes: 20\n        if: matrix.profile == 'jvm'\n        run: |\n          sudo apt-get install -y maven unzip\n",
-          "start": 330234
+          "start": 331665
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 330427
+          "start": 331858
         },
         {
           "current": "",
           "previous": "      - name: Install dependencies for type_corpus_jvm\n        timeout-minutes: 20\n        if: matrix.profile == 'jvm'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed JVM Fin entry counters run each probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n",
-          "start": 331487
+          "start": 332918
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 331663
+          "start": 333094
         },
         {
           "current": "",
           "previous": "      - name: Install the ordinary Ruby runtime\n        if: matrix.profile == 'ruby'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n",
-          "start": 343563
+          "start": 344994
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 344233
+          "start": 345664
         },
         {
           "current": "",
           "previous": "      - name: Install dependencies for type_corpus_ruby\n        timeout-minutes: 20\n        if: matrix.profile == 'ruby'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed Ruby Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n",
-          "start": 344698
+          "start": 346129
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 344873
+          "start": 346304
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 385145
+          "start": 386576
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 385469
+          "start": 386900
         },
         {
           "current": "      - name: Install the ordinary Java compiler\n        uses: ./.github/actions/temurin\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}\n      - name: Install C# for the combined Maven receiver build\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined Maven receiver build\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n",
           "previous": "",
-          "start": 386246
+          "start": 387677
         },
         {
           "current": "",
           "previous": "      - name: Install C# for the combined Maven receiver build\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined Maven receiver build\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install the ordinary Java compiler\n        uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n",
-          "start": 387599
+          "start": 389030
         },
         {
           "current": "          bash scripts/install-ci-apt.sh maven unzip python3-venv pkg-config\n",
           "previous": "          sudo apt-get install -y maven unzip python3-venv pkg-config\n",
-          "start": 387701
+          "start": 389132
         },
         {
           "current": "          rg '^# pass 9$' build/owned-jvm-borrows.log\n",
           "previous": "          rg '^# pass 8$' build/owned-jvm-borrows.log\n",
-          "start": 390321
+          "start": 391752
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 395590
+          "start": 397021
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 395861
+          "start": 397292
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 399768
+          "start": 401199
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 400039
+          "start": 401470
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 406285
+          "start": 407716
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 406609
+          "start": 408040
         },
         {
           "current": "",
           "previous": "      - name: Install the archive and invoke the component through Wasmtime\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:wasi\n",
-          "start": 407687
+          "start": 409118
         },
         {
           "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          wasmtime: 'true'\n      - name: Prepare Lean and Wasm tools before installing the WASI consumer\n        timeout-minutes: 20\n        run: |\n          bash scripts/bootstrap-toolchains.sh --lean-only\n          bash scripts/bootstrap-toolchains.sh --wasm-tools-only\n      - name: Install the archive and invoke the component through Wasmtime\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:wasi\n",
           "previous": "",
-          "start": 407994
+          "start": 409425
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 408647
+          "start": 410078
         },
         {
           "current": "",
           "previous": "          bash scripts/bootstrap-toolchains.sh --lean-only\n          bash scripts/bootstrap-toolchains.sh --wasm-tools-only\n",
-          "start": 408799
+          "start": 410230
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 417657
+          "start": 419088
         },
         {
           "current": "          rg '^# tests 9$' build/wit-owned-borrows.log\n          rg '^# pass 9$' build/wit-owned-borrows.log\n",
           "previous": "          rg '^# tests 8$' build/wit-owned-borrows.log\n          rg '^# pass 8$' build/wit-owned-borrows.log\n",
-          "start": 424404
+          "start": 425835
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 426445
+          "start": 427876
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 438004
+          "start": 439435
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 438627
+          "start": 440058
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 440831
+          "start": 442262
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 441155
+          "start": 442586
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 446328
+          "start": 447759
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 446634
+          "start": 448065
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 448930
+          "start": 450361
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 449234
+          "start": 450665
         },
         {
           "current": "      - callback-runtime\n",
           "previous": "",
-          "start": 450663
+          "start": 452094
         },
         {
           "current": "      - projection-runtime\n      - combined-native-projection\n",
           "previous": "",
-          "start": 450724
+          "start": 452155
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 451890
+          "start": 453321
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 452389
+          "start": 453820
         },
         {
           "current": "      - name: Enforce the combined native projection\n        if: needs.projection-runtime.result != 'success' || needs.combined-native-projection.result != 'success'\n        run: exit 1\n",
           "previous": "",
-          "start": 453522
+          "start": 454953
         }
       ],
       "path": ".github/workflows/consumer-matrix.yml",
@@ -1963,7 +2048,7 @@
       "previousSha256": "5de93bc376232b64a5b9742838ca15762fcea77f1ecfe76663bbb965505f844d"
     },
     {
-      "currentSha256": "50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991",
+      "currentSha256": "1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824",
       "edits": [
         {
           "current": "\t\t{ \"path\": \"src/release/package-set-reproducibility-gate.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
@@ -1971,7 +2056,7 @@
           "start": 47546
         },
         {
-          "current": "\t\t{ \"path\": \"src/build/lean-init-sources.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "current": "\t\t{ \"path\": \"src/build/lean-export-checker.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/build/lean-init-sources.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
           "previous": "",
           "start": 72724
         }
@@ -1980,7 +2065,7 @@
       "previousSha256": "28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4"
     },
     {
-      "currentSha256": "0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264",
+      "currentSha256": "d728115b8da4baa51fcea007a99f7ab1cf7f9b3e8e652a8d4f74a683036da3cd",
       "edits": [
         {
           "current": "    \"config/lean-init-sources.v1.json\",\n",
@@ -2038,14 +2123,14 @@
           "start": 44648
         },
         {
-          "current": "    \"src/build/lean-init-sources.mjs\",\n",
+          "current": "    \"src/build/lean-export-checker.mjs\",\n    \"src/build/lean-init-sources.mjs\",\n",
           "previous": "",
           "start": 45363
         },
         {
           "current": "    \"src/release/package-set-reproducibility-gate.mjs\",\n",
           "previous": "",
-          "start": 51762
+          "start": 51803
         }
       ],
       "path": "config/cli-package.v1.json",
@@ -4947,7 +5032,7 @@
       "previousSha256": "e02f09129e70dd04dfe0e713de549c50353489543a92ee63059601858c9592df"
     },
     {
-      "currentSha256": "ef35969b77dec2724618444962112a8ee09597705ebd99fe6e4cb775e9cc18c4",
+      "currentSha256": "420c8a119cbcf8e9f0ab59c71c19329c218aee2957d9af2cfa6581e3b7abdb30",
       "edits": [
         {
           "current": "## Choose where test packages build\n\nAuthor builds use `auto`: Docker, or native Nix when Docker is unavailable. Many\nrepository tests instead compile with the Lean and compilers this checkout\ninstalls under `.toolchains`, and they must say so. Tests that build through the\nshared fixture helpers already ask for the host. When you run any other native,\nPHP-Wasm, owned npm, or npm-with-effects build test directly, set the host\nyourself:\n\n```sh\nLEAN_BRIDGE_BUILD_BACKEND=host node --test tests/owned-subtype-perl-packaging.test.mjs\n```\n\nWithout it, the build runs in Docker or Nix.\n\nCI declares the host on each step that compiles with host tools, never for a\nwhole workflow. Those steps also set `LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1`,\nso a build inside them that names no backend stops with\n`undeclared-build-backend` instead of quietly taking the default. Steps that run\nrefusal tests, which build from deliberately empty environments, declare the\nhost without that requirement. Set the requirement locally to check a new test:\n\n```sh\nLEAN_BRIDGE_BUILD_BACKEND=host LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1 node --test tests/YOUR.test.mjs\n```\n\n",
@@ -4955,7 +5040,7 @@
           "start": 1384
         },
         {
-          "current": "## Check CI dependencies before a long run\n\nRun these checks from the repository root. They do not download a compiler\nor start a hosted job.\n\n```sh\nnode scripts/audit-ci-provisioning.mjs\nnode scripts/audit-ci-provisioning.mjs --list\nnode --test tests/helpers/ci-provisioning-tests.mjs\nnode --test tests/helpers/bounded-apt-tests.mjs\n```\n\nThe inventory counts matching lines in workflows and local actions. The\nsecond command prints the file, line, job, and dependency. An `after-test`\nentry means the command follows a test in the same job's source. Inspect\nthe matrix condition and the command before assuming it accesses the network:\nsome invocations verify a local copy. The scan cannot see downloads inside\nthird-party tools. The Consumer Matrix blocks live Java discovery and late\nSDK, browser, apt, pip, and test-registry installs before starting its long jobs.\n\nThe Linux JVM jobs check the Temurin 22.0.2+9 archive against a fixed SHA-256\nbefore extraction, including on cache hits. On a miss, the installer tries\nthe release URL, an optional mirror, and the pinned GitHub asset ID. Both\nGitHub routes depend on GitHub. For an independent cold-start fallback, set\nthe repository variable `LEAN_BRIDGE_TEMURIN_MIRROR` to the complete HTTPS\nURL of the same archive on a separate host. Use a public, credential-free\nURL. A different build with the same version number will fail verification.\nEach workflow passes the URL through the Temurin action's optional\n`mirror` input. Read the repository variable in the workflow, since\nthe composite action cannot read the `vars` context directly.\n\n### How CI handles interrupted downloads\n\nGit reads `.gitattributes` even in directories excluded from a sparse\ncheckout. The Consumer Matrix and its Perl workflow fetch those files as\none batch for the requested commit. The checkout template contains their\nGit objects and an empty `info` directory where the checkout action writes\nits sparse patterns. It does not include history, Git settings, or archived\npackages. If the batch fails three times, the checkout action can still\nfetch the files itself. Keep the two prefetch scripts identical: neither\nworkflow has access to a local action before checkout.\n\nEach job needs its own template. Run the prefetch once before each checkout\nthat sets `GIT_TEMPLATE_DIR`. In the support summary, run it first: the\ncheckout runs even if the C or C++ acceptance check fails. Run\n`node --test tests/helpers/ci-provisioning-tests.mjs` to check the order\nin each job and test the fallback offline.\n\nIf a cached Kotlin or Wasmtime archive fails its checksum, the installer\ntries the release URL and then the pinned GitHub asset. Only a verified\ndownload can replace the cached file or the destination. If neither\ndownload passes verification, the job stops and keeps both files intact.\n\nLean, Emscripten, PHP, and PHP-Wasm source builds reuse a checkout at the\nrequired commit. Otherwise, the bootstrap script tries the pinned revision\nup to three times. A revision mismatch stops the build.\n\nIn the Consumer Matrix, Maven setup skips installed system packages and\ncan use Maven 3.9.11 from the runner. If apt needs packages, it downloads\nthem before installation. After a failed download, it retries once,\npreferring `archive.ubuntu.com` when the runner lists it. Installation\nruns once, without network access. Browser jobs use the same mirror\npreference on retry through `scripts/install-playwright-browsers.sh`.\n\n### Retry a failed consumer job\n\nCheck the first failed setup step before investigating missing uploads.\nIf a dependency was unavailable, restore it and rerun the failed jobs on\nthe same commit. The Node and browser suite and the combined native\ninstallation are separate required jobs. A failed native installation does\nnot require rerunning a successful Node suite.\n\nThe combined installation and both Fin checks share the Nix-built runtime\nfor that run. Each checks the archive digest from the producer before\nextracting it and builds its own engine. GitHub retains the archive for\nseven days. If it expires, rerun the runtime producer and its dependent\njobs. Do not substitute an archive from a different run.\n\n## Check both current packages and archived builds\n\nWhen you change a generated parameter name, a type, or a report format,\ntest what a new package exposes and replay what earlier packages shipped.\nFor optional parameters and proof erasure, run these checks from the\nrepository root with the Git history and evidence directories available:\n\n```sh\nnode --test --test-concurrency=1 tests/optional-parameter-installed-contract.test.mjs \\\n  tests/helpers/direct-proof-erasure-php-tests.mjs\nnode --test --test-concurrency=1 tests/optional-parameter-complete-hosted-evidence.test.mjs \\\n  tests/direct-proof-erasure-complete-hosted-evidence.test.mjs\n```\n\nThe first command checks generated signatures and callers. The second\nreplays both authoring routes for each host. The verifier uses the pinned\nproducer commit to choose the expected signatures. For example, both\narchived Ruby callers used `arg0`, while current callers use `value0`.\nDo not let the report choose its own expected format.\n\nIf a route fails, the replay lists the other failing routes before it stops.\nAn invalid archive digest stops replay immediately. Fix the verifier or the\ngenerator responsible for the mismatch; keep the original evidence intact.\n\n## Check a new PHP-Wasm report or replay an old one\n\nUse `--directory` for a new Fin, Subtype, or Subtype entry run. The checker\nrequires the current compiler and runtime pins. An old package does not count\nas a new run, even if the same inputs still give the same answers.\n\nTo repeat the checks on the October 10, 2026 reports, use the dated replay\noption. For example:\n\n```sh\nnode scripts/check-php-wasm-subtype-reports.mjs \\\n  --replay-20261010 docs/evidence/php-wasm-subtype-installed-20261010\n```\n\nThe checker first matches each report to its original SHA-256 digest. It\nthen checks both source routes with the compiler settings from that build.\nThe direct Fin and instrumented Subtype entry checkers accept the same\noption for their own reports.\n\n",
+          "current": "## Check CI dependencies before a long run\n\nRun these checks from the repository root. They do not download a compiler\nor start a hosted job.\n\n```sh\nnode scripts/audit-ci-provisioning.mjs\nnode scripts/audit-ci-provisioning.mjs --list\nnode --test tests/helpers/ci-provisioning-tests.mjs\nnode --test tests/helpers/bounded-apt-tests.mjs\n```\n\nThe inventory counts matching lines in workflows and local actions. The\nsecond command prints the file, line, job, and dependency. An `after-test`\nentry means the command follows a test in the same job's source. Inspect\nthe matrix condition and the command before assuming it accesses the network:\nsome invocations verify a local copy. The scan cannot see downloads inside\nthird-party tools. The Consumer Matrix blocks live Java discovery and late\nSDK, browser, apt, pip, and test-registry installs before starting its long jobs.\n\nThe Linux JVM jobs check the Temurin 22.0.2+9 archive against a fixed SHA-256\nbefore extraction, including on cache hits. On a miss, the installer tries\nthe release URL, an optional mirror, and the pinned GitHub asset ID. Both\nGitHub routes depend on GitHub. For an independent cold-start fallback, set\nthe repository variable `LEAN_BRIDGE_TEMURIN_MIRROR` to the complete HTTPS\nURL of the same archive on a separate host. Use a public, credential-free\nURL. A different build with the same version number will fail verification.\nEach workflow passes the URL through the Temurin action's optional\n`mirror` input. Read the repository variable in the workflow, since\nthe composite action cannot read the `vars` context directly.\n\n### How CI handles interrupted downloads\n\nGit reads `.gitattributes` even in directories excluded from a sparse\ncheckout. The Consumer Matrix and its Perl workflow fetch those files as\none batch for the requested commit. The checkout template contains their\nGit objects and an empty `info` directory where the checkout action writes\nits sparse patterns. It does not include history, Git settings, or archived\npackages. If the batch fails three times, the checkout action can still\nfetch the files itself. Keep the two prefetch scripts identical: neither\nworkflow has access to a local action before checkout.\n\nEach job needs its own template. Run the prefetch once before each checkout\nthat sets `GIT_TEMPLATE_DIR`. In the support summary, run it first: the\ncheckout runs even if the C or C++ acceptance check fails. Run\n`node --test tests/helpers/ci-provisioning-tests.mjs` to check the order\nin each job and test the fallback offline.\n\nIf a cached Kotlin or Wasmtime archive fails its checksum, the installer\ntries the release URL and then the pinned GitHub asset. Only a verified\ndownload can replace the cached file or the destination. If neither\ndownload passes verification, the job stops and keeps both files intact.\n\nLean, Emscripten, PHP, and PHP-Wasm source builds reuse a checkout at the\nrequired commit. Otherwise, the bootstrap script tries the pinned revision\nup to three times. A revision mismatch stops the build.\n\nIn the Consumer Matrix, Maven setup skips installed system packages and\ncan use Maven 3.9.11 from the runner. If apt needs packages, it downloads\nthem before installation. After a failed download, it retries once,\npreferring `archive.ubuntu.com` when the runner lists it. Installation\nruns once, without network access. Browser jobs use the same mirror\npreference on retry through `scripts/install-playwright-browsers.sh`.\n\n### What consumer jobs reuse\n\nOn Linux x86-64, Lean Bridge can compile its export checker once per Lean\ncompiler. It checks the Lean revision, checker source, and compiled module\nagainst pinned hashes before reuse. The cache lives under\n`$XDG_CACHE_HOME/lean-bridge/checkers` (by default, `~/.cache/lean-bridge/checkers`).\nEach request still reads the project's current interfaces and runs the checker.\nSet `LEAN_BRIDGE_EXPORT_CHECKER_CACHE=off` to run directly from source for comparison.\n\nThe generic record tests build Python wheels in two independent directories.\nPython 3.11 and 3.12 each install their own build after the author directory\nis removed. The tests compare the wheel hashes before writing either report.\n\nPHP-Wasm consumer jobs share the Lean target archives from the same workflow\nrun. Each job verifies the archive digest and checks the Lean patch stamp\nbefore linking. Release reproducibility checks still build independently.\n\n### Retry a failed consumer job\n\nCheck the first failed setup step before investigating missing uploads.\nIf a dependency was unavailable, restore it and rerun the failed jobs on\nthe same commit. The Node and browser suite and the combined native\ninstallation are separate required jobs. A failed native installation does\nnot require rerunning a successful Node suite.\n\nThe combined installation and both Fin checks share the Nix-built runtime\nfor that run. Each checks the archive digest from the producer before\nextracting it and builds its own engine. GitHub retains the archive for\nseven days. If it expires, rerun the runtime producer and its dependent\njobs. Do not substitute an archive from a different run.\n\n## Check both current packages and archived builds\n\nWhen you change a generated parameter name, a type, or a report format,\ntest what a new package exposes and replay what earlier packages shipped.\nFor optional parameters and proof erasure, run these checks from the\nrepository root with the Git history and evidence directories available:\n\n```sh\nnode --test --test-concurrency=1 tests/optional-parameter-installed-contract.test.mjs \\\n  tests/helpers/direct-proof-erasure-php-tests.mjs\nnode --test --test-concurrency=1 tests/optional-parameter-complete-hosted-evidence.test.mjs \\\n  tests/direct-proof-erasure-complete-hosted-evidence.test.mjs\n```\n\nThe first command checks generated signatures and callers. The second\nreplays both authoring routes for each host. The verifier uses the pinned\nproducer commit to choose the expected signatures. For example, both\narchived Ruby callers used `arg0`, while current callers use `value0`.\nDo not let the report choose its own expected format.\n\nIf a route fails, the replay lists the other failing routes before it stops.\nAn invalid archive digest stops replay immediately. Fix the verifier or the\ngenerator responsible for the mismatch; keep the original evidence intact.\n\n## Check a new PHP-Wasm report or replay an old one\n\nUse `--directory` for a new Fin, Subtype, or Subtype entry run. The checker\nrequires the current compiler and runtime pins. An old package does not count\nas a new run, even if the same inputs still give the same answers.\n\nTo repeat the checks on the October 10, 2026 reports, use the dated replay\noption. For example:\n\n```sh\nnode scripts/check-php-wasm-subtype-reports.mjs \\\n  --replay-20261010 docs/evidence/php-wasm-subtype-installed-20261010\n```\n\nThe checker first matches each report to its original SHA-256 digest. It\nthen checks both source routes with the compiler settings from that build.\nThe direct Fin and instrumented Subtype entry checkers accept the same\noption for their own reports.\n\n",
           "previous": "",
           "start": 3181
         }
@@ -12741,31 +12826,41 @@
       "previousSha256": "341a39f493572b487aae955488ac90f23bf01e5798d29fb80bf5f661f8159435"
     },
     {
-      "currentSha256": "d1a2092919e6d0e7b425b2bcab204d75e10eb848119d66d3ee4da60e6d1ffc76",
+      "currentSha256": "94593fc7c63260414e2e2448edf430764be3d621bb52358d273be0d347bf1f2a",
       "edits": [
+        {
+          "current": "    \"src/build/lean-export-checker.mjs\",\n",
+          "previous": "",
+          "start": 4107
+        },
         {
           "current": "    \"src/build/owned-refinement-carriers.mjs\",\n    \"src/abi/callback-signature.mjs\",\n    \"src/abi/component-sync-io.mjs\",\n    \"src/abi/error-envelope.mjs\",\n    \"src/abi/initialization.mjs\",\n    \"src/abi/iterator.mjs\",\n    \"src/abi/javascript-task-hosts.mjs\",\n    \"src/abi/javascript-wasm-tasks.mjs\",\n    \"src/abi/overload.mjs\",\n    \"src/abi/pending-operation.mjs\",\n    \"src/abi/resource-lifecycle.mjs\",\n    \"src/abi/value-frame.mjs\",\n    \"src/abi/wasm-host-factories.mjs\",\n    \"src/backends/javascript/copied-validators.mjs\",\n    \"src/backends/javascript/coverage.mjs\",\n    \"src/backends/javascript/default-value.mjs\",\n    \"src/backends/javascript/generate.mjs\",\n    \"src/backends/javascript/host-members.mjs\",\n    \"src/backends/javascript/package-audit.mjs\",\n    \"src/backends/javascript/projection.mjs\",\n    \"src/backends/native/static-host-members.mjs\",\n    \"src/backends/php/host-members.mjs\",\n    \"src/release/component-npm-package.mjs\",\n    \"src/release/deterministic-archive.mjs\",\n    \"src/release/owned-javascript-npm-package.mjs\",\n    \"src/release/package-set-assembly.mjs\",\n    \"src/release/package-set-receipt.mjs\",\n    \"LICENSE\",\n    \"notices/runtime/NOTICE.txt\",\n    \"notices/runtime/emscripten.txt\",\n    \"notices/runtime/lean-bundled.txt\",\n    \"notices/runtime/lean.txt\",\n    \"notices/runtime/libuv.txt\",\n    \"notices/runtime/llvm.txt\",\n    \"notices/runtime/musl.txt\",\n    \"src/abi/component-host-io.mjs\",\n    \"src/release/component-callable-runtime.mjs\",\n    \"src/release/component-copied-codec.mjs\",\n    \"src/release/component-copied-runtime.mjs\",\n    \"src/release/component-immediate-cursors.mjs\",\n    \"src/release/component-recursive-codec.mjs\",\n    \"src/release/component-recursive-ownership.mjs\",\n    \"src/release/component-runtime.mjs\",\n    \"src/release/component-scalar-codec.mjs\",\n    \"src/release/component-structured-callable-runtime.mjs\",\n    \"src/release/component-sync-io-runtime.mjs\",\n    \"src/release/owned-wasm-bindings.mjs\",\n    \"src/release/owned-wasm-borrow-registry.mjs\",\n    \"src/release/owned-wasm-callbacks.mjs\",\n    \"src/release/owned-wasm-calls.mjs\",\n    \"src/release/owned-wasm-component-runtime.mjs\",\n    \"src/release/owned-wasm-registry.mjs\",\n    \"src/release/owned-wasm-scalars.mjs\",\n    \"src/release/owned-wasm-values.mjs\",\n    \"src/release/wasm-word-codecs.mjs\",\n    \"src/runtime/wasm-host-domain.mjs\",\n    \"src/runtime/wasm-host-exports.mjs\",\n    \"src/runtime/wasm-host-functions.mjs\",\n    \"src/runtime/wasm-host-loader.mjs\",\n    \"src/runtime/wasm-host-members.mjs\",\n    \"src/runtime/wasm-host-records.mjs\",\n    \"src/runtime/wasm-host-wire.mjs\"\n",
           "previous": "    \"src/build/owned-refinement-carriers.mjs\"\n",
-          "start": 6313
+          "start": 6354
         }
       ],
       "path": "nix/component-engine-source-boundary.json",
       "previousSha256": "2495598f971909efed83e3833f8e3ab1ec4c7baa86fa90b7017fa8b5822818bd"
     },
     {
-      "currentSha256": "b3c5bd54bfcca41cd52b8a49b9ff4e2a63f7cc111813d813065b321b95c18efd",
+      "currentSha256": "f3c41e80a5ae02dcd77cdceda34b1ef47e06db3325f368ed5205857e418c1411",
       "edits": [
         {
           "current": "    \"src/build/component-engine-failure.mjs\",\n",
           "previous": "",
           "start": 25344
+        },
+        {
+          "current": "    \"src/build/lean-export-checker.mjs\",\n",
+          "previous": "",
+          "start": 26214
         }
       ],
       "path": "nix/perl-engine-source-boundary.json",
       "previousSha256": "568facb8f7ba14a9ffd8a4e22858d9168276fe044df88d87572fcf319b0071d6"
     },
     {
-      "currentSha256": "bf7944667db692f922668284ac9842879d722e5f44943263d8e6457c32ad4e9e",
+      "currentSha256": "5cb227d834eb30d857b5126aae0d9c6a9cf98faaacae1e9a24cc82074e430e4a",
       "edits": [
         {
           "current": "    \"config/lean-init-sources.v1.json\",\n",
@@ -12823,14 +12918,14 @@
           "start": 44527
         },
         {
-          "current": "    \"src/build/lean-init-sources.mjs\",\n",
+          "current": "    \"src/build/lean-export-checker.mjs\",\n    \"src/build/lean-init-sources.mjs\",\n",
           "previous": "",
           "start": 45242
         },
         {
           "current": "    \"src/release/package-set-reproducibility-gate.mjs\",\n",
           "previous": "",
-          "start": 51641
+          "start": 51682
         }
       ],
       "path": "package.json",
@@ -13074,22 +13169,27 @@
       "previousSha256": "e57495e301197a62dfdf89a7027b42809b94cb1eab586ba91315d1f91c69a3e8"
     },
     {
-      "currentSha256": "652a09e2a2eff918b4bb5a9b8f3e0f31f87ba577ae902a4cb90551b537467319",
+      "currentSha256": "b11060c8495c38d7535fec3f9ade70e1d853d0c91b805d114606fc2376026bf7",
       "edits": [
+        {
+          "current": "if [[ $# -gt 1 || ( $# -eq 1 && \"$1\" != --check-prerequisites && \"$1\" != --compiler-only ) ]]; then\n  echo 'Usage: bootstrap-php-wasm-ci.sh [--check-prerequisites|--compiler-only]' >&2\n",
+          "previous": "if [[ $# -gt 0 && ( $# -ne 1 || \"$1\" != --check-prerequisites ) ]]; then\n  echo 'Usage: bootstrap-php-wasm-ci.sh [--check-prerequisites]' >&2\n",
+          "start": 40
+        },
         {
           "current": "fetch_source=\"$LEAN_BRIDGE_PROJECT_ROOT/scripts/fetch-pinned-source.sh\"\nbash \"$fetch_source\" \"$LEAN_BRIDGE_PHP_WASM_EMSDK\" https://github.com/emscripten-core/emsdk.git \"$LEAN_BRIDGE_EMSDK_COMMIT\"\n",
           "previous": "if [[ ! -d \"$LEAN_BRIDGE_PHP_WASM_EMSDK/.git\" ]]; then\n  git clone --filter=blob:none --no-checkout \\\n    https://github.com/emscripten-core/emsdk.git \\\n    \"$LEAN_BRIDGE_PHP_WASM_EMSDK\"\nfi\ngit -C \"$LEAN_BRIDGE_PHP_WASM_EMSDK\" fetch --depth 1 origin \"$LEAN_BRIDGE_EMSDK_COMMIT\"\n",
-          "start": 1332
+          "start": 1375
         },
         {
-          "current": "bash \"$fetch_source\" \"$LEAN_BRIDGE_PHP_WASM_SOURCE\" https://github.com/seanmorris/php-wasm.git \"$LEAN_BRIDGE_PHP_WASM_COMMIT\"\n",
+          "current": "if [[ \"${1:-}\" == --compiler-only ]]; then exit 0; fi\n\nbash \"$fetch_source\" \"$LEAN_BRIDGE_PHP_WASM_SOURCE\" https://github.com/seanmorris/php-wasm.git \"$LEAN_BRIDGE_PHP_WASM_COMMIT\"\n",
           "previous": "if [[ ! -d \"$LEAN_BRIDGE_PHP_WASM_SOURCE/.git\" ]]; then\n  git clone --filter=blob:none --no-checkout \\\n    https://github.com/seanmorris/php-wasm.git \\\n    \"$LEAN_BRIDGE_PHP_WASM_SOURCE\"\nfi\ngit -C \"$LEAN_BRIDGE_PHP_WASM_SOURCE\" fetch --depth 1 origin \"$LEAN_BRIDGE_PHP_WASM_COMMIT\"\n",
-          "start": 2254
+          "start": 2297
         },
         {
           "current": "  bash \"$fetch_source\" \"$LEAN_BRIDGE_PHP_SOURCE\" https://github.com/php/php-src.git \"$LEAN_BRIDGE_PHP_COMMIT\"\n",
           "previous": "  if [[ ! -d \"$LEAN_BRIDGE_PHP_SOURCE/.git\" ]]; then\n    git clone --filter=blob:none --no-checkout \\\n      https://github.com/php/php-src.git \\\n      \"$LEAN_BRIDGE_PHP_SOURCE\"\n  fi\n  git -C \"$LEAN_BRIDGE_PHP_SOURCE\" fetch --depth 1 origin \"$LEAN_BRIDGE_PHP_COMMIT\"\n",
-          "start": 2844
+          "start": 2942
         }
       ],
       "path": "scripts/bootstrap-php-wasm-ci.sh",
@@ -14871,22 +14971,27 @@
       "previousSha256": "d501629fc527df50d3e05436807fa8d2439b2b8558425ad03f04cd2238ddd932"
     },
     {
-      "currentSha256": "2022748072ee4804e8a9ab0f76a4c1ebb355c379ab27123a22436ebbea06e876",
+      "currentSha256": "0d0c2e4dbe5d05989134e9cd4bf7da8ba6c172e38726527036a968747fde80ca",
       "edits": [
         {
-          "current": "import { CanonicalBuildError } from \"./build-error.mjs\";\n",
+          "current": "import { runExportChecker } from \"./lean-export-checker.mjs\";\nimport { CanonicalBuildError } from \"./build-error.mjs\";\n",
           "previous": "",
           "start": 938
         },
         {
           "current": "\t\t\tawait run(lean, [\"-R\", sourceRoot, \"-o\", olean, \"-c\", cPath, path], { cwd: sourceRoot, env, signal }).catch(error => {\n\t\t\t\tsignal?.throwIfAborted();\n\t\t\t\t// A source error is the author's to fix: name the module and keep the compiler's\n\t\t\t\t// text, as the component compiler and the metadata extractor do. Timeouts and output\n\t\t\t\t// limits keep their own codes.\n\t\t\t\tif(error?.code !== \"build-command-failed\") throw error;\n\t\t\t\tthrow new CanonicalBuildError(\"lean-component-compile-failed\", `Lean failed to compile ${name}`, {\n\t\t\t\t\thint: \"Fix the Lean error, then build again. `lake build` in the project shows the full compiler output.\"\n\t\t\t\t\t, details: { module: name, cause: error.message, compilerDetails: error.details ?? null }\n\t\t\t\t});\n\t\t\t});\n",
           "previous": "\t\t\tawait run(lean, [\"-R\", sourceRoot, \"-o\", olean, \"-c\", cPath, path], { cwd: sourceRoot, env, signal });\n",
-          "start": 12596
+          "start": 12658
+        },
+        {
+          "current": "\t\t\t\tconst extracted = await runExportChecker(runner, { command: lean, args: [\"--run\", extractor, \"--metadata\", join(staging, \"request.json\")], cwd: engineRoot, env, signal });\n",
+          "previous": "\t\t\t\tconst extracted = await run(lean, [\"--run\", extractor, \"--metadata\", join(staging, \"request.json\")], { env, signal });\n",
+          "start": 16124
         },
         {
           "current": "\t\t\t// The shared native model stays language-neutral: CPAN adds its namespace and\n\t\t\t// Perl names in its own projection (perlModelView), so other targets' packages do\n\t\t\t// not depend on whether CPAN was selected.\n\t\t\t, moduleName\n",
           "previous": "\t\t\t, moduleName: moduleName ?? (targets.includes(\"cpan\") && request.ownedAggregates === undefined ? config.targets?.cpan?.module\n\t\t\t\t?? `LeanBridge::${analysis.project.name.split(/[^A-Za-z0-9]+/).filter(Boolean).map(part => part[0].toUpperCase() + part.slice(1)).join(\"\")}` : undefined)\n",
-          "start": 17830
+          "start": 17945
         }
       ],
       "path": "src/build/elaborated-component.mjs",
@@ -15055,6 +15160,57 @@
       ],
       "path": "src/build/lake-dependency-snapshot.mjs",
       "previousSha256": "edf7e2d7aa98ed6e16c86e137ad760da0a08824db058d1d90a809cb270bdd5d9"
+    },
+    {
+      "currentSha256": "936545c476b53132a5c1c2261c906968d3911fd991c4004c963f255f89c37dec",
+      "edits": [
+        {
+          "current": "import { runExportChecker } from \"./lean-export-checker.mjs\";\n",
+          "previous": "",
+          "start": 367
+        },
+        {
+          "current": "\t\t\tconst extracted = await runExportChecker(runner, { command: lean, args: [\"--run\", extractor, \"--metadata\", requestPath], cwd: working, env, signal, timeoutMs: 120000 });\n",
+          "previous": "\t\t\tconst extracted = await runner.capture({ command: lean, args: [\"--run\", extractor, \"--metadata\", requestPath], cwd: working, env, signal, timeoutMs: 120000 });\n",
+          "start": 6292
+        }
+      ],
+      "path": "src/build/lake-entry-elaboration.mjs",
+      "previousSha256": "c0b12898ceb9548137c72087dd2482ecd5b0b2fa72db8353b89f16ea36cc6eed"
+    },
+    {
+      "currentSha256": "54f5e68e9893dfa34a566a2163ced7c1e198f7b99d5628962b87765143b324be",
+      "edits": [
+        {
+          "current": "import { runExportChecker } from \"./lean-export-checker.mjs\";\n",
+          "previous": "",
+          "start": 685
+        },
+        {
+          "current": "\t\tconst checked = await runExportChecker(runner, { command: lean, args: [\"--run\", checker, \"--check-bodies\", checkPath], cwd: sources, env, signal, timeoutMs: 120000 });\n",
+          "previous": "\t\tconst checked = await run([\"--run\", checker, \"--check-bodies\", checkPath]);\n",
+          "start": 19772
+        }
+      ],
+      "path": "src/build/lake-generators.mjs",
+      "previousSha256": "7e14cd0fea2f6c717f195c765cbc55a4a3458658f4035f091e7725f950f7284f"
+    },
+    {
+      "currentSha256": "d177124b5a8ec26cd6bda5eda6e829f84dcad2bd64b62a73abc9f6934c98c6d4",
+      "edits": [
+        {
+          "current": "import { runExportChecker } from \"./lean-export-checker.mjs\";\n",
+          "previous": "",
+          "start": 367
+        },
+        {
+          "current": "\t\t\t\tconst checked = await runExportChecker(runner, { command: lean, args: [\"--run\", checker, rich ? \"--metadata\" : \"--check-bodies\", request], cwd: inputs, env: compileEnvironment, timeoutMs: 120000 });\n",
+          "previous": "\t\t\t\tconst checked = await runner.capture({ command: lean, args: [\"--run\", checker, rich ? \"--metadata\" : \"--check-bodies\", request], cwd: inputs, env: compileEnvironment, timeoutMs: 120000 });\n",
+          "start": 15933
+        }
+      ],
+      "path": "src/build/lean-component-compiler.mjs",
+      "previousSha256": "5c154dcbb8ee1816b98e0e7dafe91218c9048addae880d2d387bb707e18df078"
     },
     {
       "currentSha256": "5f64e8dc884a7299c1404eb48e0e1864db9f85be033ec9c97e1d2bfaf4acc8c5",
@@ -15823,7 +15979,7 @@
       "previousSha256": "7ed8926c33eaf1910c657c4a27c62958bb451bd13e096f442f58c20a9ac7f526"
     },
     {
-      "currentSha256": "56523f65350229a9b5156e4a50073d21766070999d90307773c42bfddea9d994",
+      "currentSha256": "7bdeb8bd66e3c2a6e290ecf7e33c7cf06faa5d4cb39f58eaa5f04cb66453b08b",
       "edits": [
         {
           "current": "import { access, chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from \"node:fs/promises\";\n",
@@ -15856,14 +16012,14 @@
           "start": 9966
         },
         {
-          "current": "\t\tif([\"combined-native-projection\", \"reviewed-fin-wasm-entry\"].includes(name))\n\t\t\tassert.match(job, /^ {4}needs: \\[type-surface-authentication, projection-runtime\\]$/mu, name);\n\t\telse assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);\n",
+          "current": "\t\tif([\"combined-native-projection\", \"reviewed-fin-wasm-entry\"].includes(name))\n\t\t\tassert.match(job, /^ {4}needs: \\[type-surface-authentication, projection-runtime\\]$/mu, name);\n\t\telse if([\"php-wasm-receivers\", \"php-wasm-callback-results\", \"php-wasm-corpus\", \"php-multi-profile\"].includes(name))\n\t\t\tassert.match(job, /^ {4}needs: \\[type-surface-authentication, php-wasm-runtime\\]$/mu, name);\n\t\telse assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);\n",
           "previous": "\t\tassert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);\n",
           "start": 12736
         },
         {
           "current": "\t\t// Each wheel must use the selected interpreter. An isolated engine would\n\t\t// use its own Python for both runs and overwrite the first ABI's evidence.\n\t\tconst python = jobs.get(\"native-consumers\")\n\t\t\t.split(\"        id: python_host_imports\\n\")[1].split(\"\\n      - name:\")[0];\n\t\tassert.match(python, /^ {10}LEAN_BRIDGE_BUILD_BACKEND: host$/mu);\n\t\tassert.match(python, /^ {10}LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"$/mu);\n\t\tassert.ok(python.includes('for interpreter in \"$HOST_PYTHON_311\" \"$HOST_PYTHON_312\"'));\n\t\tassert.ok(python.includes('LEAN_BRIDGE_HOST_PYTHON=\"$interpreter\"'));\n",
           "previous": "",
-          "start": 13833
+          "start": 14047
         }
       ],
       "path": "tests/docker-consumer-ci.test.mjs",
@@ -15961,6 +16117,28 @@
       ],
       "path": "tests/dotnet-fin.test.mjs",
       "previousSha256": "0e875c02e5ec5a1e6c4b00c3d51d919b3db5aabd1037945b3cc613686e787b63"
+    },
+    {
+      "currentSha256": "d601a804ffaf79973b6b86268eed2b66e3979749a1c3ddc9193b582044b74f40",
+      "edits": [
+        {
+          "current": "import { access, chmod, cp, readFile, readdir, stat, writeFile } from \"node:fs/promises\";\n",
+          "previous": "import { access, chmod, cp, readdir, writeFile } from \"node:fs/promises\";\n",
+          "start": 152
+        },
+        {
+          "current": "import { runExportChecker } from \"../src/build/lean-export-checker.mjs\";\n",
+          "previous": "",
+          "start": 1069
+        },
+        {
+          "current": "test(\"injected transports retain the original checker command and cancellation signal\", async () => {\n\tconst request = { command: \"lean\", args: [\"--run\", \"NativeExports.lean\", \"--metadata\", \"request.json\"], signal: new AbortController().signal };\n\tconst runner = { capture: async received => {\n\t\tassert.equal(received, request);\n\t\treturn \"checked\";\n\t} };\n\tassert.equal(await runExportChecker(runner, request), \"checked\");\n});\n\ntest(\"precompiled export checker rechecks each input and repairs damaged cache entries\", {\n\tskip: !enabled || process.platform !== \"linux\" || process.arch !== \"x64\"\n}, async t => {\n\tconst { directory } = await lakeWorkspaceFixture(t);\n\tconst prefix = await leanPrefix(), command = join(prefix, \"bin/lean\");\n\tconst env = { LEAN_SYSROOT: prefix, LEAN_PATH: directory, PATH: join(prefix, \"bin\") };\n\tconst checker = join(engineRoot, \"src/analyze/NativeExports.lean\");\n\tconst input = join(directory, \"request.json\"), cache = join(directory, \"cache\");\n\tconst previous = process.env.XDG_CACHE_HOME;\n\tt.after(() => {\n\t\tif(previous === undefined) delete process.env.XDG_CACHE_HOME;\n\t\telse process.env.XDG_CACHE_HOME = previous;\n\t});\n\tprocess.env.XDG_CACHE_HOME = cache;\n\tawait saveLakeFile(directory, \"Sample.lean\", \"def keep (x : Nat) : Nat := x\\n\");\n\tawait processBuildRunner.capture({ command, cwd: directory, env, args: [\"-o\", \"Sample.olean\", \"Sample.lean\"] });\n\t// Project search paths must never select the executable checker.\n\tawait saveLakeFile(directory, \"NativeExports.olean\", \"not a checker\");\n\tconst check = async names => {\n\t\tawait writeFile(input, JSON.stringify({ modules: [\"Sample\"], exports: names, resources: [], arities: [] }));\n\t\tconst args = [\"--run\", checker, \"--check-bodies\", input];\n\t\treturn (await runExportChecker(processBuildRunner, { command, env, args, cwd: directory })).stdout;\n\t};\n\tconst first = await check([\"keep\"]);\n\tassert.deepEqual(JSON.parse(first), { checked: [\"keep\"] });\n\tconst modules = (await readdir(cache, { recursive: true })).filter(path => path.endsWith(\".olean\"));\n\tassert.equal(modules.length, 1);\n\tconst path = join(cache, modules[0]), bytes = await readFile(path), original = await stat(path);\n\tawait assert.rejects(check([]), error => {\n\t\tassert.equal(error.code, \"build-command-failed\");\n\t\tassert.match(error.details.stderr, /no exports supplied/u);\n\t\treturn true;\n\t});\n\tassert.equal(await check([\"keep\"]), first);\n\tassert.equal((await stat(path)).ino, original.ino);\n\tawait chmod(path, 0o600);\n\tawait writeFile(path, \"damaged\");\n\tassert.equal(await check([\"keep\"]), first);\n\tassert.deepEqual(await readFile(path), bytes);\n});\n\n",
+          "previous": "",
+          "start": 12845
+        }
+      ],
+      "path": "tests/elaborated-metadata.test.mjs",
+      "previousSha256": "08e013130c63fe6bdf105bca38fe8685fc3dbddf16f57fa7a122d1e125bb3f3c"
     },
     {
       "currentSha256": "d7cfc69d1208751b89583c65e90344b0db2520794e295c36cb64f72289c84ee6",
@@ -16744,6 +16922,95 @@
       ],
       "path": "tests/fixtures/zero-payload-checked-record-jvm/kotlin.kt",
       "previousSha256": "4841c63fa6f43ea35709630a98ca5f4ad8e459d6da88a5fb598f20b9dc046bee"
+    },
+    {
+      "currentSha256": "4d3d3979016fa05ac6e4200d0ecff9c380c9157ef90f0f3c801e3cb240e4b04a",
+      "edits": [
+        {
+          "current": "const command = profiles => (profiles === \"python\" ? `LEAN_BRIDGE_GENERIC_RECORD_PYTHON312=\"${python312}\" ` : \"\")\n",
+          "previous": "const command = (profiles, name) => (name === \"python312\" ? `LEAN_BRIDGE_PYTHON=\"${python312}\" LEAN_BRIDGE_GENERIC_RECORD_ARRAY_REPORT=build/generic-records/array-python312.json ` : \"\")\n",
+          "start": 2866
+        },
+        {
+          "current": "\t\tconst first = name === \"python312\" ? \"          test -s build/generic-records/array-python.json\\n\" : \"\";\n\t\tconst block = `          ${invocation}\\n${first}          test -s ${report}\\n`;\n",
+          "previous": "\t\tconst block = `          ${invocation}\\n          test -s ${report}\\n`;\n",
+          "start": 3687
+        },
+        {
+          "current": "\tconst python = sources[0].replace(command(\"python\"), command(\"python\").replace(\"collection_python312\", \"collection_python311\"));\n\tassert.notEqual(python, sources[0]);\n",
+          "previous": "\tconst python = sources[0].replace(command(\"python\", \"python312\"), command(\"python\", \"python\"));\n",
+          "start": 7286
+        }
+      ],
+      "path": "tests/generic-record-array-ci.test.mjs",
+      "previousSha256": "dc63c7335afc4c1aea3590f6cf0afbf7d083b7b66c77fb9a28009905b4e04e9f"
+    },
+    {
+      "currentSha256": "ce7622e7403eb6101c7b59e6beb7b07444069b42fd8a726126e0e0b1274b8fc8",
+      "edits": [
+        {
+          "current": "import { assertGenericRecordIr, checkGenericRecordNpmPackages, genericRecordConsumers, genericRecordEnvironment, genericRecordExports, genericRecordInstantiations, genericRecordProvenanceOnly, genericRecordSource, genericRecordTargets, installGenericRecordConsumer } from \"./helpers/generic-record-packages.mjs\";\n",
+          "previous": "import { assertGenericRecordIr, checkGenericRecordNpmPackages, genericRecordEnvironment, genericRecordExports, genericRecordInstantiations, genericRecordProvenanceOnly, genericRecordSource, genericRecordTargets, installGenericRecordConsumer } from \"./helpers/generic-record-packages.mjs\";\n",
+          "start": 1798
+        },
+        {
+          "current": "\t\tconst pair = profiles === \"python\" ? 'LEAN_BRIDGE_GENERIC_RECORD_PYTHON312=\"${{ steps.collection_python312.outputs.python-path }}\" ' : \"\";\n\t\tconst command = `${pair}LEAN_BRIDGE_GENERIC_RECORD_PROFILES=${profiles} node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs`;\n",
+          "previous": "\t\tconst command = `LEAN_BRIDGE_GENERIC_RECORD_PROFILES=${profiles} node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs`;\n",
+          "start": 28644
+        },
+        {
+          "current": "\t\tif(profiles !== \"perl\") assert.ok(source.split(\"\\n\").some(line => /consumer_command=|--command /u.test(line) && line.includes(command.replaceAll('\"', \"'\"))), profiles);\n",
+          "previous": "\t\tif(profiles !== \"perl\") assert.ok(source.split(\"\\n\").some(line => /consumer_command=|--command /u.test(line) && line.includes(command)), profiles);\n",
+          "start": 29408
+        },
+        {
+          "current": "\tassert.ok(workflow.includes('LEAN_BRIDGE_GENERIC_RECORD_PYTHON312=\"${{ steps.collection_python312.outputs.python-path }}\" LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python'));\n",
+          "previous": "\tassert.ok(workflow.includes('LEAN_BRIDGE_PYTHON=\"${{ steps.collection_python312.outputs.python-path }}\" LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json'));\n",
+          "start": 29690
+        },
+        {
+          "current": "\tassert.ok(workflow.split(\"\\n\").some(line => line.includes(\"consumer_command=\") && line.includes(\"LEAN_BRIDGE_GENERIC_RECORD_PYTHON312='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python\")));\n",
+          "previous": "\tassert.ok(workflow.split(\"\\n\").some(line => line.includes(\"consumer_command=\") && line.includes(\"LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT=build/generic-records/specialized-python312.json LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python\")));\n",
+          "start": 30036
+        },
+        {
+          "current": "\tconst archives = [];\n",
+          "previous": "\tconst reports = [], archives = [];\n",
+          "start": 33544
+        },
+        {
+          "current": "\tconst tools = genericRecordEnvironment(profiles);\n",
+          "previous": "\tconst environment = genericRecordEnvironment(profiles);\n",
+          "start": 33659
+        },
+        {
+          "current": "\t\ttools.LEAN_BRIDGE_RUBY ??= resolve(\".toolchains/ruby33/bin/ruby\");\n\t\ttools.LEAN_BRIDGE_GEM ??= join(dirname(tools.LEAN_BRIDGE_RUBY), \"gem\");\n",
+          "previous": "\t\tenvironment.LEAN_BRIDGE_RUBY ??= resolve(\".toolchains/ruby33/bin/ruby\");\n\t\tenvironment.LEAN_BRIDGE_GEM ??= join(dirname(environment.LEAN_BRIDGE_RUBY), \"gem\");\n",
+          "start": 33842
+        },
+        {
+          "current": "\tconst report = process.env[specialized ? \"LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT\" : \"LEAN_BRIDGE_GENERIC_RECORD_REPORT\"];\n\tconst consumers = await genericRecordConsumers(profiles, tools, resolve(report ?? `build/generic-records/${specialized ? \"specialized-\" : \"\"}${profiles.join(\"-\")}.json`));\n",
+          "previous": "",
+          "start": 33988
+        },
+        {
+          "current": "\t\tconst { environment } = consumers[attempt] ?? consumers[0];\n",
+          "previous": "",
+          "start": 34324
+        },
+        {
+          "current": "\t\tif(!consumers[attempt]) break;\n\t\tconst { reports } = consumers[attempt];\n",
+          "previous": "\t\tif(attempt === 1) break;\n",
+          "start": 37221
+        },
+        {
+          "current": "\tfor(const { reportPath, reports } of consumers)\n\t\tawait saveLakeFile(dirname(reportPath), reportPath.split(\"/\").at(-1), canonicalJson({ schemaVersion: 1, reports, archives: archives[0], reproducible: true }));\n",
+          "previous": "\tconst reportPath = resolve(process.env[specialized ? \"LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT\" : \"LEAN_BRIDGE_GENERIC_RECORD_REPORT\"] ?? `build/generic-records/${specialized ? \"specialized-\" : \"\"}${profiles.join(\"-\")}.json`);\n\tawait saveLakeFile(dirname(reportPath), reportPath.split(\"/\").at(-1), canonicalJson({ schemaVersion: 1, reports, archives: archives[0], reproducible: true }));\n",
+          "start": 38681
+        }
+      ],
+      "path": "tests/generic-records.test.mjs",
+      "previousSha256": "0a267b9826a41a359ea6eb47042b601ffa5325776d765625d2eff0f6ecad03a3"
     },
     {
       "currentSha256": "bbf4af4a7a0719797abeb4522cf2a5a48c43598535f59876047c0dce16d860f3",
@@ -17751,6 +18018,75 @@
       ],
       "path": "tests/helpers/fin-record-wit-format-tests.mjs",
       "previousSha256": "4a5029ebc610c857100b0828a7c792ff542eb9bb598e692fe106de0346d9c632"
+    },
+    {
+      "currentSha256": "24c1735e8447c0602b3053080b965f04e8f2bd2de121fbd6f117b912e738fd16",
+      "edits": [
+        {
+          "current": "",
+          "previous": "import { processBuildRunner } from \"../../src/build/process-runner.mjs\";\n",
+          "start": 674
+        },
+        {
+          "current": "import { genericRecordConsumers, genericRecordEnvironment, genericRecordExports, genericRecordInstantiations, genericRecordTargets, installGenericRecordConsumer } from \"./generic-record-packages.mjs\";\n",
+          "previous": "import { genericRecordEnvironment, genericRecordExports, genericRecordInstantiations, genericRecordTargets, installGenericRecordConsumer } from \"./generic-record-packages.mjs\";\n",
+          "start": 1080
+        },
+        {
+          "current": " * Build from two distinct author roots. Remove each author before installation,\n * then compare the archives before releasing any consumer's report.\n",
+          "previous": " * Record which interpreter produced a Python report.\n *\n * @param environment - Installed-test environment.\n */\nconst pythonIdentity = async environment => {\n\tconst command = environment.LEAN_BRIDGE_PYTHON ?? \"/usr/bin/python3\";\n\tconst { stdout } = await processBuildRunner.capture({ command, args: [\"-I\", \"-c\", \"import sys; print(sys.version.split()[0])\"], cwd: tmpdir(), env: { PATH: \"/usr/bin:/bin\" }, timeoutMs: 60_000 });\n\treturn { command, version: stdout.trim() };\n};\n\n/**\n * Build from two distinct author roots, compare their archives, delete each author tree before installing the\n * first build's packages offline, and run the composed consumer per profile. Mirrors the private loop of the\n * accepted native generic-record test.\n",
+          "start": 21149
+        },
+        {
+          "current": "\tconst module = \"GenericRecords\", archives = [], authors = [];\n",
+          "previous": "\tawait claimGenericRecordArrayReport(reportPath);\n\tconst module = \"GenericRecords\", reports = [], archives = [], authors = [];\n",
+          "start": 21631
+        },
+        {
+          "current": "\tconst tools = genericRecordEnvironment(profiles);\n",
+          "previous": "\tconst environment = genericRecordEnvironment(profiles);\n",
+          "start": 21787
+        },
+        {
+          "current": "\t\ttools.LEAN_BRIDGE_RUBY ??= resolve(\".toolchains/ruby33/bin/ruby\");\n\t\ttools.LEAN_BRIDGE_GEM ??= join(dirname(tools.LEAN_BRIDGE_RUBY), \"gem\");\n",
+          "previous": "\t\tenvironment.LEAN_BRIDGE_RUBY ??= resolve(\".toolchains/ruby33/bin/ruby\");\n\t\tenvironment.LEAN_BRIDGE_GEM ??= join(dirname(environment.LEAN_BRIDGE_RUBY), \"gem\");\n",
+          "start": 21970
+        },
+        {
+          "current": "\tconst consumers = await genericRecordConsumers(profiles, tools, reportPath);\n\tfor(const item of consumers) await claimGenericRecordArrayReport(item.reportPath);\n",
+          "previous": "\tconst python = profiles.includes(\"python\") ? await pythonIdentity(environment) : undefined;\n",
+          "start": 22116
+        },
+        {
+          "current": "\t\tconst { environment } = consumers[attempt] ?? consumers[0];\n",
+          "previous": "",
+          "start": 22375
+        },
+        {
+          "current": "\t\tif(!consumers[attempt]) break;\n\t\tconst { reports, python } = consumers[attempt];\n",
+          "previous": "\t\tif(attempt === 1) break;\n",
+          "start": 25370
+        },
+        {
+          "current": "\tconst report = reports => ({ schemaVersion: 1, profiles, reports, archives: archives[0], reproducible: true, authorRoots: 2 });\n\tfor(const item of consumers) await writeGenericRecordArrayReport(item.reportPath, report(item.reports));\n\treturn report(consumers[0].reports);\n",
+          "previous": "\tconst report = { schemaVersion: 1, profiles, reports, archives: archives[0], reproducible: true, authorRoots: 2 };\n\tawait writeGenericRecordArrayReport(reportPath, report);\n\treturn report;\n",
+          "start": 27258
+        }
+      ],
+      "path": "tests/helpers/generic-record-arrays.mjs",
+      "previousSha256": "9951d1ea667e8b2a9ee583111ce0f091bff552e62d62cdb8bda74068a6ee04ca"
+    },
+    {
+      "currentSha256": "2e88d5b01af06d22821fb53e94f67354ba13c8e381cfe64d89f9802512dc959e",
+      "edits": [
+        {
+          "current": "const pythonIdentity = async command => {\n\tconst { stdout } = await processBuildRunner.capture({ command, args: [\"-I\", \"-c\", \"import sys; print(sys.version.split()[0])\"], cwd: tmpdir(), env: { PATH: \"/usr/bin:/bin\" }, timeoutMs: 60_000 });\n\treturn { command, version: stdout.trim() };\n};\n\n/**\n * Assign consumers to the two independent reproducibility builds. In paired\n * CI each Python version builds and installs in its own clean roots. Neither\n * report is publishable until both wheels have identical archive digests.\n *\n * @param profiles - Requested package targets.\n * @param environment - Host build tools and interpreter selections.\n * @param reportPath - First consumer's report path.\n */\nexport const genericRecordConsumers = async (profiles, environment, reportPath) => {\n\tconst second = environment.LEAN_BRIDGE_GENERIC_RECORD_PYTHON312;\n\tconst first = { environment, reportPath, reports: [] };\n\tif(profiles.includes(\"python\")) first.python = await pythonIdentity(environment.LEAN_BRIDGE_PYTHON ?? \"/usr/bin/python3\");\n\tif(second === undefined) return [first];\n\tassert.deepEqual(profiles, [\"python\"]);\n\tassert.match(reportPath, /(?:^|\\/)(?:array-|specialized-)?python\\.json$/u);\n\tassert.match(first.python.version, /^3\\.11\\./u);\n\tconst python = await pythonIdentity(second);\n\tassert.match(python.version, /^3\\.12\\./u);\n\treturn [first, { environment: { ...environment, LEAN_BRIDGE_PYTHON: second }\n\t\t, python\n\t\t, reportPath: reportPath.replace(/python\\.json$/u, \"python312.json\")\n\t\t, reports: [] }];\n};\n\n",
+          "previous": "",
+          "start": 1095
+        }
+      ],
+      "path": "tests/helpers/generic-record-packages.mjs",
+      "previousSha256": "749c6404fde73b89fe03054c40f39b3de20a49c428e8ba3f4e241681546835dd"
     },
     {
       "currentSha256": "c855c6de5b44e611e674ab23342dba91302980769d2afa3c7904b76d7185bd54",
@@ -19536,12 +19872,22 @@
       "previousSha256": "221b6735cf01373d996368753e4a308b64c93b094439e082a44feab99776a18d"
     },
     {
-      "currentSha256": "054d77969eb9a1f5ba1fb661900a7cb79382757c3cbf5af1fbe651293ec42a0e",
+      "currentSha256": "395d3e395b380b319a201db08e67edf6f1ae1e8954f53241e6b765eda8c32bc5",
       "edits": [
         {
           "current": "\tassert.equal(browserSteps[1], \"        timeout-minutes: 20\\n        run: |\\n          bash scripts/install-playwright-browsers.sh chromium\\n\");\n",
           "previous": "\tassert.equal(browserSteps[1], \"        timeout-minutes: 20\\n        run: |\\n          npx playwright install --with-deps chromium\\n\");\n",
           "start": 2085
+        },
+        {
+          "current": "\tassert.ok(browserSteps[0].includes(\"      - uses: ./.github/actions/php-wasm-runtime\\n        with:\\n          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}\\n\"));\n",
+          "previous": "",
+          "start": 2264
+        },
+        {
+          "current": "",
+          "previous": "\t\t, \"bash scripts/build-lean-runtime.sh\"\n",
+          "start": 2680
         }
       ],
       "path": "tests/helpers/owned-php-wasm-receiver-ci.mjs",
@@ -21931,22 +22277,22 @@
       "previousSha256": "a40b0902b37167540ea05d3194eab1ffb003c2f609a3bf2c576a84205cea17ff"
     },
     {
-      "currentSha256": "b448da9019f6a85c2da38701a5467b7be68f0c12e9e2f196ec99a15b9d517a9e",
+      "currentSha256": "d0bca0367c9e7c5e135e9d554843e247004e96052704df17ccd4230415fa84c0",
       "edits": [
         {
-          "current": "\t\t, \"          bash scripts/install-playwright-browsers.sh chromium\\n\"\n",
-          "previous": "\t\t, \"          npx playwright install --with-deps chromium\\n\"\n",
+          "current": "\t\t, \"          bash scripts/install-playwright-browsers.sh chromium\\n\"\n\t\t, \"      - uses: ./.github/actions/php-wasm-runtime\\n\"\n\t\t, \"          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}\\n\"\n",
+          "previous": "\t\t, \"          npx playwright install --with-deps chromium\\n\"\n\t\t, \"          bash scripts/build-lean-runtime.sh\\n\"\n",
           "start": 846
         },
         {
           "current": "\tconst dependency = \"        timeout-minutes: 20\\n        run: |\\n          bash scripts/install-playwright-browsers.sh chromium\\n\";\n",
           "previous": "\tconst dependency = \"        timeout-minutes: 20\\n        run: |\\n          npx playwright install --with-deps chromium\\n\";\n",
-          "start": 2667
+          "start": 2742
         },
         {
           "current": "\t\t, dependency.replace(\"install-playwright-browsers.sh chromium\", \"install-playwright-browsers.sh chromium || true\")\n",
           "previous": "\t\t, dependency.replace(\"--with-deps chromium\", \"--with-deps chromium || true\")\n",
-          "start": 3102
+          "start": 3177
         }
       ],
       "path": "tests/owned-php-wasm-receiver-ci.test.mjs",
@@ -22418,6 +22764,28 @@
       ],
       "path": "tests/reference-documentation.test.mjs",
       "previousSha256": "f2a897708301f10b3d4a7110d27b692228741f6caa0ae8cb49928600e9ad0b31"
+    },
+    {
+      "currentSha256": "901021171b607d1c12ab905e52567798e664eec708a355c24b51044bafd5744e",
+      "edits": [
+        {
+          "current": "\t// Each rejection gets a private copy, including executable modes. Never\n\t// mutate the original snapshot or reuse a failed pack's output directory.\n\tconst { directory: root, bundleRoot: pristine } = await reviewedBundle(t);\n\tconst freshBundle = async () => {\n\t\tconst directory = await mkdtemp(join(root, \"case-\"));\n\t\tconst bundleRoot = join(directory, \"bundle\");\n\t\tawait cp(pristine, bundleRoot, { recursive: true });\n\t\treturn { directory, bundleRoot };\n\t};\n",
+          "previous": "",
+          "start": 9980
+        },
+        {
+          "current": "\t\tconst { directory, bundleRoot } = await freshBundle();\n",
+          "previous": "\t\tconst { directory, bundleRoot } = await reviewedBundle(t);\n",
+          "start": 10498
+        },
+        {
+          "current": "\tconst { directory, bundleRoot } = await freshBundle();\n\tassert.equal((await stat(join(bundleRoot, \"lake/root/tools/check.sh\"))).mode & 0o777, 0o755);\n",
+          "previous": "\tconst { directory, bundleRoot } = await reviewedBundle(t);\n",
+          "start": 10843
+        }
+      ],
+      "path": "tests/reviewed-npm-packaging.test.mjs",
+      "previousSha256": "1777b7e17ea93562f424d58f122c656ffbe5e5a8f3d63c3a0604c3621cd2f35c"
     },
     {
       "currentSha256": "c72124209fcb4567963125cf707696433e0a0b4c33c062e1a68cae7682f73aaa",
