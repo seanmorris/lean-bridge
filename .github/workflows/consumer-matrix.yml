@@ -24,12 +24,31 @@ on:
       - '!docs/**/*.md'
       - 'docs/evidence/**'
   workflow_dispatch:
+    inputs:
+      lane:
+        description: Run all checks or diagnose one lane
+        type: choice
+        default: full
+        options:
+          - full
+          - 'c-family'
+          - 'python'
+          - 'rust'
+          - 'dotnet'
+          - 'jvm'
+          - 'ruby'
+          - 'node'
+          - 'browser'
+          - 'php-native'
+          - 'php-wasm'
+          - 'wit-wasi'
+          - 'documentation'
 
 permissions:
   contents: read
 
 concurrency:
-  group: consumer-contract-${{ github.ref }}
+  group: consumer-contract-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && format('-diagnostic-{0}', inputs.lane) || '' }}
   cancel-in-progress: true
 
 env:
@@ -115,6 +134,7 @@ jobs:
   callback-runtime:
     name: Prepare browser runtime for installed callback tests
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 60
     env:
       EMCC_CORES: "2"
@@ -200,6 +220,7 @@ jobs:
   php-wasm-runtime:
     name: Prepare Lean runtime for PHP-Wasm consumers
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 60
     env:
       EMCC_CORES: "2"
@@ -254,6 +275,10 @@ jobs:
     name: Type-surface evidence authentication
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    outputs:
+      native: ${{ steps.selection.outputs.native }}
+      managed: ${{ steps.selection.outputs.managed }}
+      labels: ${{ steps.selection.outputs.labels }}
     steps:
       - name: Free hosted runner disk for the evidence checkout
         run: |
@@ -275,10 +300,16 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - name: Select the consumer diagnostic
+        id: selection
+        env:
+          CI_SELECTION: ${{ inputs.lane }}
+        run: node scripts/ci-selection.mjs consumer
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
       - name: Check live checkout and package routing before consumer builds
         run: |
+          node scripts/ci-preflight.mjs --routing
           node scripts/audit-ci-provisioning.mjs
           node --test tests/helpers/ci-provisioning-tests.mjs
           node --test tests/helpers/perl-history-checkout-tests.mjs
@@ -304,6 +335,7 @@ jobs:
     name: Reviewed IR admission corpus
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 60
     steps:
       - *warm-attributes
@@ -350,6 +382,7 @@ jobs:
   nix-cache:
     name: Signed Nix cache recipes
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 20
     steps:
       - *warm-attributes
@@ -400,6 +433,7 @@ jobs:
     outputs:
       installed: ${{ steps.coverage.outputs.installed }}
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'documentation'
     steps:
       - name: Free hosted runner disk before history-aware sparse checkout
         run: |
@@ -452,6 +486,7 @@ jobs:
   owned-javascript-wasm:
     name: Owned JavaScript and production Wasm runtime
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     env:
       LEAN_BRIDGE_OWNED_JS_WASM_TEST: "1"
@@ -724,6 +759,7 @@ jobs:
   owned-javascript-receivers:
     name: JavaScript and TypeScript receiver packages
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     env:
       EMCC_CORES: "2"
@@ -1830,6 +1866,7 @@ jobs:
     name: Node and browser npm consumers
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'node'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
     # Exact run 42760217472 reached 330 minutes and was cancelled in its final
@@ -2251,6 +2288,7 @@ jobs:
     name: Prepare the locked runtime for Fin and combined installations
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 90
     outputs:
       sha256: ${{ steps.pack.outputs.sha256 }}
@@ -2564,6 +2602,7 @@ jobs:
     name: Browser npm boundary
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'browser'
     timeout-minutes: 120
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -2633,6 +2672,7 @@ jobs:
   owned-php-callback-results:
     name: Native PHP callback-result acceptance
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     steps:
       - name: Free hosted runner disk before history-aware sparse checkout
@@ -2741,6 +2781,7 @@ jobs:
   php-receivers:
     name: Native PHP receiver methods and properties
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 90
     steps:
       - name: Free hosted runner disk before receiver package builds
@@ -3061,6 +3102,7 @@ jobs:
     name: Native PHP
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'php-native'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
     # Native PHP installed acceptance runs alone; PHP-Wasm has its own job (#1450).
@@ -3399,6 +3441,7 @@ jobs:
     name: PHP-Wasm
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'php-wasm'
     # Transport and ownership ran in 115 minutes in run 38474413393; corpus lanes run independently.
     timeout-minutes: 240
     steps:
@@ -3944,8 +3987,8 @@ jobs:
         run: exit 1
 
   php-wasm-observations:
-    name: Combine PHP-Wasm acceptance observations
-    if: always()
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no php-wasm-observations)' || 'Combine PHP-Wasm acceptance observations' }}
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane)
     needs: [php-wasm-consumers, php-wasm-corpus]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -4091,6 +4134,7 @@ jobs:
     name: C and C++ copied, callback and owned packages
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 240
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -4346,8 +4390,12 @@ jobs:
     name: Native consumer (${{ matrix.profile }})
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'c-family' || inputs.lane == 'python' || inputs.lane == 'rust'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
+      LEAN_BRIDGE_CI_FAMILY: native
+      LEAN_BRIDGE_CI_PROFILE: ${{ matrix.profile }}
+      LEAN_BRIDGE_CI_FOCUSED: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' }}
     # The four-hour job limit interrupted C/C++ (37873560469), Python (42435025687),
     # and Rust (50706722572). Keep the individual step limits within this budget.
     timeout-minutes: 360
@@ -4355,13 +4403,8 @@ jobs:
       fail-fast: false
       matrix:
         profile: [c-family, python, rust]
-        include:
-          - profile: c-family
-            consumers: c cpp
-          - profile: python
-            consumers: python
-          - profile: rust
-            consumers: rust
+        exclude: ${{ fromJSON(needs.type-surface-authentication.outputs.native) }}
+        include: ${{ fromJSON(needs.type-surface-authentication.outputs.labels) }}
     steps:
       - name: Free hosted runner disk before Nix-backed builds
         shell: bash
@@ -4452,7 +4495,7 @@ jobs:
       - name: Install every package and execute real Lean
         id: consumer
         continue-on-error: true
-        run: npm run test:consumer:native
+        run: node scripts/consumer-ci.mjs baseline
       - name: Exercise installed Lean tasks and pull streams through C11
         id: c_tasks
         if: matrix.profile == 'c-family'
@@ -5426,8 +5469,12 @@ jobs:
     name: Managed consumer (${{ matrix.profile }})
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'dotnet' || inputs.lane == 'jvm' || inputs.lane == 'ruby'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
+      LEAN_BRIDGE_CI_FAMILY: managed
+      LEAN_BRIDGE_CI_PROFILE: ${{ matrix.profile }}
+      LEAN_BRIDGE_CI_FOCUSED: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' }}
     # Ruby completed its corpus and nominal package gates after 238 minutes in
     # run 42344727501/job 128323854052; 240 minutes cancelled the first late
     # qualification. Keep the complete matrix below GitHub's six-hour ceiling.
@@ -5436,6 +5483,7 @@ jobs:
       fail-fast: false
       matrix:
         profile: [dotnet, jvm, ruby]
+        exclude: ${{ fromJSON(needs.type-surface-authentication.outputs.managed) }}
     steps:
       - name: Free hosted runner disk before Nix-backed builds
         shell: bash
@@ -5573,7 +5621,7 @@ jobs:
       - name: Restore packages and execute real Lean
         id: consumer
         continue-on-error: true
-        run: npm run test:consumer:managed
+        run: node scripts/consumer-ci.mjs baseline
       - name: Compile ordinary Lean APIs and install relocated NuGet releases
         if: matrix.profile == 'dotnet'
         id: ordinary_dotnet
@@ -6404,6 +6452,7 @@ jobs:
     name: Owned .NET values, transfers, borrows, and receivers
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 240
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
@@ -6564,6 +6613,7 @@ jobs:
     name: Owned JVM values, transfers, borrows and receivers
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 240
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -6770,6 +6820,7 @@ jobs:
     name: Systems HostNull acceptance
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -6865,6 +6916,7 @@ jobs:
     name: WIT receiver methods and properties
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -6989,6 +7041,7 @@ jobs:
     name: WIT and WASI Component Model
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'wit-wasi'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
     # Keep the ordinary, recursive and owned WIT package gates together. The
@@ -7453,6 +7506,7 @@ jobs:
   docker-engine:
     name: Pinned Docker build path
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 180
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -7530,11 +7584,13 @@ jobs:
     name: Perl
     needs: type-surface-authentication
     uses: ./.github/workflows/perl-consumer.yml
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
 
   wasi-qualifications:
     name: WIT nominal, optional and proof-erasure qualifications
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 330
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
@@ -7663,8 +7719,8 @@ jobs:
         run: exit 1
 
   wasi-consumer-finalize:
-    name: Finalize WIT and WASI support observation
-    if: always()
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no wasi-consumer-finalize)' || 'Finalize WIT and WASI support observation' }}
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane)
     needs:
       - wasi-consumer
       - wasi-qualifications
@@ -7718,8 +7774,8 @@ jobs:
         run: exit 1
 
   optional-parameter-matrix:
-    name: Reconcile optional-parameter package matrix
-    if: always()
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no optional-parameter-matrix)' || 'Reconcile optional-parameter package matrix' }}
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane)
     needs:
       - node-consumers
       - php-wasm-consumers
@@ -7771,8 +7827,8 @@ jobs:
           retention-days: 30
 
   support-summary:
-    name: Publish consumer support summary
-    if: always()
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no support-summary)' || 'Publish consumer support summary' }}
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane)
     needs:
       - callback-runtime
       - php-wasm-runtime
@@ -7850,7 +7906,7 @@ jobs:
         if: always()
         env:
           LEAN_BRIDGE_CONSUMER_NEEDS: ${{ toJSON(needs) }}
-        run: node scripts/consumer-ci.mjs summary --results build/consumer-ci/results --output build/consumer-ci/report.json --workflow .github/workflows/consumer-matrix.yml
+        run: node scripts/consumer-ci.mjs summary --baselines shared --results build/consumer-ci/results --output build/consumer-ci/report.json --workflow .github/workflows/consumer-matrix.yml
       - name: Upload the combined support report
         if: always()
         uses: actions/upload-artifact@v7

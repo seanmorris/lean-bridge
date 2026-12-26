@@ -1225,6 +1225,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "ci:preflight": "node scripts/ci-preflight.mjs",
+    "ci:preflight:full": "node scripts/ci-preflight.mjs --full",
     "bootstrap": "bash scripts/bootstrap-toolchains.sh",
     "env:check": "bash scripts/inventory.sh",
     "env:check:core": "bash scripts/inventory.sh --profile core && node --test --test-name-pattern='every repository test receives exactly one named execution profile' tests/test-profiles.test.mjs",

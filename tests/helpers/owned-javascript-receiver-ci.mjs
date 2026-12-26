@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 
 export const ownedJavaScriptReceiverScript = "LEAN_BRIDGE_OWNED_JS_RECEIVER_TEST=1 node --expose-gc --test --test-concurrency=1 tests/owned-javascript-receiver-model.test.mjs tests/owned-javascript-receiver-package.test.mjs tests/owned-javascript-receivers.test.mjs tests/owned-javascript-receiver-unanchored.test.mjs tests/owned-javascript-receiver-gc.test.mjs tests/owned-javascript-receiver-mutants.test.mjs tests/owned-javascript-receiver-coexistence.test.mjs tests/owned-javascript-receiver-packaging.test.mjs tests/owned-javascript-receiver-resource-packaging.test.mjs";
@@ -22,7 +23,7 @@ export const ownedJavaScriptReceiverReports = ["ordinary", "reviewed"].flatMap(m
 export const assertOwnedJavaScriptReceiverCi = (workflow, manifest) => {
 	assert.equal(manifest.scripts["test:owned-javascript-receivers"], ownedJavaScriptReceiverScript);
 	const job = workflow.split("  owned-javascript-receivers:\n")[1]?.split("  node-consumers:\n")[0];
-	assert.ok(job); assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assert.ok(job); assertRequiredConsumerJob(job, "owned-javascript-receivers");
 	assert.match(job, /^ {4}runs-on: ubuntu-24\.04$/mu);
 	assert.match(job, /^ {4}timeout-minutes: 150$/mu);
 	assert.match(job, /sudo apt-get install -y [^\n]*\bripgrep\b/u);

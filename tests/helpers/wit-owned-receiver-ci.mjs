@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 import { assertIsolatedWasmtimeCapiBootstraps } from "./wasmtime-capi-bootstrap.mjs";
 import { assertOwnedWitBorrowCi } from "./wit-owned-borrow-ci.mjs";
@@ -25,7 +26,7 @@ export const assertOwnedWitReceiverCi = (workflow, manifest) => {
 	assert.ok(job, "Missing WIT receiver job");
 	assert.match(job, /^ {4}runs-on: ubuntu-24\.04$/mu);
 	assert.match(job, /^ {4}timeout-minutes: 150$/mu);
-	assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assertRequiredConsumerJob(job, "owned-wit-receivers");
 	for(const required of ["build-essential", "cmake", "pkg-config", "zstd"
 		, "ripgrep", "libgmp-dev"
 		, "bash scripts/bootstrap-toolchains.sh --lean-only"

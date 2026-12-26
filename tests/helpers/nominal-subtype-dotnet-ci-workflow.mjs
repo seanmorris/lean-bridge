@@ -80,7 +80,7 @@ export const assertNominalSubtypeDotnetWorkflow = source => {
 	const previous = "          test -s build/type-corpus/reviewed-native-dotnet.json\n";
 	assert.ok(body.includes(previous));
 	assert.ok(body.includes(nominalSdk));
-	assert.ok(body.indexOf(nominalSdk) < body.indexOf("        run: npm run test:consumer:managed\n"));
+	assert.ok(body.indexOf(nominalSdk) < body.indexOf("        run: node scripts/consumer-ci.mjs baseline\n"));
 	assert.ok(body.indexOf(previous) < body.indexOf(nominalChecks));
 	assert.equal(source.split("          bash scripts/run-nominal-subtype-dotnet-ci.sh ").length, 2);
 	assert.match(source.split("\n  support-summary:\n")[1], /^ {6}- managed-consumers$/mu);

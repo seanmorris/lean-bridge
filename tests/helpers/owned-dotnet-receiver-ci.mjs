@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 import { assertOwnedRubyReceiverCi } from "./owned-ruby-receiver-ci.mjs";
 import { assertOwnedDotnetBorrowCi } from "./owned-dotnet-borrow-evidence.mjs";
@@ -22,7 +23,7 @@ export const assertOwnedDotnetReceiverCi = (workflow, manifest) => {
 	assert.equal(manifest.scripts["test:owned-dotnet-receivers"], ownedDotnetReceiverScript);
 	const job = workflow.split("\n  owned-dotnet-values:\n")[1].split(/^ {2}[\w-]+:\n/mu)[0];
 	assert.match(job, /^ {4}needs: type-surface-authentication$/mu);
-	assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assertRequiredConsumerJob(job, "owned-dotnet-values");
 	const steps = job.split("      - name: ").filter(section => section.split("\n").includes("        id: owned_dotnet_values"));
 	assert.equal(steps.length, 1); const [step] = steps;
 	assert.doesNotMatch(step, /^ {8}(?:if|continue-on-error):/mu);

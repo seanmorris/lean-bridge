@@ -184,7 +184,9 @@ const assertCoreQualityBudget = source => {
 	assert.match(source, /merge-multiple: true/u);
 	assert.equal([...source.matchAll(/^\s+run: node scripts\/check-core-contract-shards\.mjs build\/core-shards\s*$/gmu)].length, 1
 		, "The aggregate must authenticate shard closure before accepting results");
-	assert.match(source, / {2}quality:\n {4}name: quality\n {4}if: always\(\)\n {4}needs: \[static, type_surface, contract\]/u
+	assert.ok(source.includes("  quality:\n    name: ${{ github.event_name == 'workflow_dispatch' && inputs.shard && inputs.shard != 'full' && 'Diagnostic only (no Core qualification)' || 'quality' }}\n"
+		+ "    if: always() && (github.event_name != 'workflow_dispatch' || inputs.shard == 'full' || !inputs.shard)\n"
+		+ "    needs: [static, type_surface, contract]")
 		, "The stable quality check must aggregate static, shared evidence, and every matrix result");
 	assert.match(source, /STATIC_RESULT: \$\{\{ needs\.static\.result \}\}/u);
 	assert.match(source, /TYPE_SURFACE_RESULT: \$\{\{ needs\.type_surface\.result \}\}/u);

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { sha256 } from "./source-history-digest.mjs";
@@ -68,7 +69,7 @@ export const assertOwnedJavaScriptCiBudgetRepair = sources => {
 	assert.match(job, /^ {4}name: Owned JavaScript and production Wasm runtime$/mu);
 	assert.match(job, /^ {4}runs-on: ubuntu-24\.04$/mu);
 	assert.match(job, /^ {4}timeout-minutes: 150$/mu);
-	assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assertRequiredConsumerJob(job, "owned-javascript-wasm");
 	for(const step of [
 		"Verify owned JavaScript engine and archive SDK contracts"
 		, "Verify reproducible signed owned npm publication"

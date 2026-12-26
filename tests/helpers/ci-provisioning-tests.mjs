@@ -1,4 +1,5 @@
 /** @file Exercise CI provisioning offline, before any package build. */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
@@ -169,7 +170,7 @@ test("the combined projection and both Fin modes require this run's verified inp
 	for(const id of ["projection-runtime", "combined-native-projection", "reviewed-fin-wasm-entry"])
 	{
 		assert.ok(summary.includes("      - " + id + "\n"), id);
-		assert.doesNotMatch(job(id), /^ {4}(?:if:|continue-on-error:)/mu);
+		assertRequiredConsumerJob(job(id), id);
 	}
 	assert.ok(summary.includes("if: needs.projection-runtime.result != 'success' || needs.combined-native-projection.result != 'success'\n        run: exit 1"));
 	assert.ok(job("projection-runtime").includes("sha256: ${{ steps.pack.outputs.sha256 }}"));

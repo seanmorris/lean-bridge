@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 import { sha256 } from "../../src/capsule/node.mjs";
 
@@ -66,7 +67,7 @@ export const nativeConsumerValueGate = workflow => {
 			assert.equal(job.match(/^ {4}needs:/gmu)?.length, 1);
 		}
 		else assert.doesNotMatch(job, /^ {4}needs:/mu);
-		assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+		assertRequiredConsumerJob(job, "native-c-family-values");
 		assert.doesNotMatch(step, /^ {8}(?:if|continue-on-error):/mu);
 		assert.ok(commandsAt(step).startsWith("          set -euo pipefail\n          source scripts/env.sh\n"));
 		assert.match(upload, /^ {8}if: always\(\)$/mu);
