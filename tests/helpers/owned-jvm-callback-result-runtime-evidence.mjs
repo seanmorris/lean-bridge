@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
-import { assertCallbackCompilerPins, callbackCompilerInputAtBaseline, callbackCarrierCDigest } from "./callback-compiler-identity.mjs";
+import { assertCallbackCompilerPins, callbackCompilerInputAtBaseline, callbackCompilerCDigests, callbackWitnessSource } from "./callback-compiler-identity.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { createCompiledNativeModel } from "../../src/build/native-graph-model.mjs";
@@ -32,12 +32,6 @@ const compilerOutputs = {
 	, "reviewed-no-host": ["df4862e16d7c77318be1928c3634adea5f5214f43126626ddfa0590321f9f8d7", "94bd2ab8fe0475510f4561fa6ac861f865467d3e6f01bb222095a9cc9b821f84"]
 	, "reviewed-combined": ["444534c11087d9a5c1b0b85ffdfa19861ba285eb0a256c1aa61b513ece6c5ac3", "40a7b574519eedd1643e91b33d86a42bb186cf77a71fe210a9515d99787ca9a1"]
 };
-const witness = `import Owned
-@[export owned_test_record_identity]
-def recordIdentity (_ : Unit) : Array (Owned.Bundle → Owned.Bundle) := #[fun value => value]
-@[export owned_test_tree_identity]
-def treeIdentity (_ : Unit) : Array (Owned.Tree → Owned.Tree) := #[fun value => value]
-`;
 
 const current = {
 	createCompiledNativeModel
@@ -178,13 +172,16 @@ const jvmRuntimeChecker = replay => {
 			, live: 0, identities: 0 };
 		const stdout = JSON.stringify(observed) + "\n";
 		const execution = { stdout, stderr: "", stdoutSha256: sha256(stdout) };
-		const compiledSources = {
-			"Owned.lean": sha256(lean)
-			, "Owned.c": combined ? "548eb1e30a48a01b5b0023c8e4c2e4465231485d023356af3eee84c83f6af7e9" : "e82f27deb6ad1e97b6b2293e0248e566bf8f467fcc8a7061654d97b903e8805e"
-			, [carriers.module + ".lean"]: sha256(carriers.leanSource)
-			, "Carriers.c": await callbackCarrierCDigest(item.input, carriers, compilerOutputs[`${mode}-${variant}`][1])
-			, "Witness.lean": sha256(witness)
+		const compilerC = await callbackCompilerCDigests(item.input, carriers, {
+			"Owned.c": combined ? "548eb1e30a48a01b5b0023c8e4c2e4465231485d023356af3eee84c83f6af7e9" : "e82f27deb6ad1e97b6b2293e0248e566bf8f467fcc8a7061654d97b903e8805e"
+			, "Carriers.c": compilerOutputs[`${mode}-${variant}`][1]
 			, "Witness.c": "02568afb0b8a9ec59623a12d4ddf52f63b0ea79f71c5a312087fa240d0be9d96"
+		});
+		const compiledSources = {
+			...compilerC
+			, "Owned.lean": sha256(lean)
+			, [carriers.module + ".lean"]: sha256(carriers.leanSource)
+			, "Witness.lean": sha256(callbackWitnessSource)
 			, "api.c": sha256(probe.implementation)
 			, "guard.cpp": sha256(probe.cleanup.guardSource)
 			, ...hostCallbacks ? { "Callbacks.c": sha256(carriers.callbackSource) } : {}

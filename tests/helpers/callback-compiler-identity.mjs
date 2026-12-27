@@ -101,18 +101,25 @@ export const assertCallbackCompilerPins = (baseline, route, mode, combined, orig
 };
 
 const compiled = new Map();
+export const callbackWitnessSource = `import Owned
+@[export owned_test_record_identity]
+def recordIdentity (_ : Unit) : Array (Owned.Bundle → Owned.Bundle) := #[fun value => value]
+@[export owned_test_tree_identity]
+def treeIdentity (_ : Unit) : Array (Owned.Tree → Owned.Tree) := #[fun value => value]
+`;
 
 /**
- * Keep historical compiler pins, but independently compile current carrier C.
+ * Keep historical compiler pins, but independently compile all three current modules.
  * Do not accept a new C hash merely because a report claims to have produced it.
  *
  * @param input - Authenticated current or historical compiler input.
  * @param carriers - Independently generated typed Lean carriers.
- * @param historicalDigest - Frozen compiler observation for the original input.
+ * @param historicalDigests - Frozen compiler observations for the original input.
  */
-export const callbackCarrierCDigest = async (input, carriers, historicalDigest) => {
-	if(input.sourceIdentity.extractorSha256 === baselineExtractor) return historicalDigest;
-	const key = sha256(canonicalJson({ identity: input.sourceIdentity, source: carriers.leanSource }));
+export const callbackCompilerCDigests = async (input, carriers, historicalDigests) => {
+	if(input.sourceIdentity.leanVersion === "4.32.2" && input.sourceIdentity.extractorSha256 === baselineExtractor)
+		return historicalDigests;
+	const key = sha256(canonicalJson({ identity: input.sourceIdentity, module: carriers.module, source: carriers.leanSource }));
 	if(!compiled.has(key)) compiled.set(key, (async () => {
 		const identity = input.sourceIdentity;
 		const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
@@ -132,12 +139,17 @@ export const callbackCarrierCDigest = async (input, carriers, historicalDigest) 
 				, env: { ...process.env, LEAN_PATH: directory, PATH: `${join(prefix, "bin")}:${process.env.PATH}` }
 				, timeoutMs: 180000 });
 			await saveLakeFile(directory, "Owned.lean", source);
-			await run(["-o", "Owned.olean", "Owned.lean"]);
+			await run(["-o", "Owned.olean", "-c", "Owned.c", "Owned.lean"]);
 			const measured = await identifyLeanInterface(join(directory, "Owned.olean"));
 			assert.deepEqual(identity.modules[0].interface, { sha256: measured.oleanSha256, interfaceSha256: measured.interfaceSha256 });
 			await saveLakeFile(directory, carriers.module + ".lean", carriers.leanSource);
-			await run(["-c", "Carriers.c", carriers.module + ".lean"]);
-			return sha256(await readFile(join(directory, "Carriers.c")));
+			await run(["-o", carriers.module + ".olean", "-c", "Carriers.c", carriers.module + ".lean"]);
+			await saveLakeFile(directory, "Witness.lean", callbackWitnessSource);
+			await run(["-o", "Witness.olean", "-c", "Witness.c", "Witness.lean"]);
+			const digests = {};
+			for(const path of ["Owned.c", "Carriers.c", "Witness.c"])
+				digests[path] = sha256(await readFile(join(directory, path)));
+			return Object.freeze(digests);
 		}
 		finally
 		{ await rm(directory, { recursive: true, force: true }); }
