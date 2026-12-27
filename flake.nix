@@ -785,6 +785,9 @@
               bash
               clang
               cmake
+              # Lean 4.37 configures Git-backed checker targets even when
+              # only leanrt and Init are built. None of them is fetched.
+              git
               gnumake
               libuv
               llvm
@@ -984,6 +987,7 @@
               bash
               clang
               cmake
+              git # Required at configure time, as in native-core-artifacts.
               gnumake
               libtool
               libuv

@@ -52,6 +52,16 @@ test("the CLI, compiler inputs, and locked builds use the same Lean sources and 
 	}
 });
 
+test("native runtime derivations can configure Lean's optional Git projects offline", async () => {
+	const flake = await readFile("flake.nix", "utf8");
+	for(const target of ["native-core-artifacts", "php-native-package"])
+	{
+		const block = flake.split(target + " = pkgs.stdenvNoCC.mkDerivation {")[1]?.split("dontConfigure =", 1)[0];
+		const inputs = block?.match(/nativeBuildInputs\s*=\s*with pkgs;\s*\[([^\]]+)\]/u)?.[1];
+		assert.ok(inputs?.replace(/#.*$/gmu, "").split(/\s+/u).includes("git"), target);
+	}
+});
+
 const version = `emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) ${pins.emscriptenVersion} (${pins.emscriptenCommit})`;
 const fixture = async (t, archive) => {
 	const root = await mkdtemp(join(tmpdir(), "lean-javascript-sdk-unit-"));
