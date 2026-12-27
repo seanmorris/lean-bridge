@@ -6,33 +6,17 @@ import {join} from "node:path";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
 import {resolveNativeHostEffects} from "../../src/analyze/native-host-effects.mjs";
 import {reconcileHostExports} from "../../src/analyze/host-export-model.mjs";
+import {replayLean432Audit} from "./replay-lean-432-audit.mjs";
 // The immutable f3376a0 Counting project was compiled with Lean 4.32.2.
 const countingLeanCommit="f3b06c705e6c85f5314019d5d3baab0fec5b580c";
 const hash=v=>sha256(canonicalJson(v));
-/**
- * Classify the exact 4.32.2 reference write as the in-memory swap that
- * implements set in 4.37.1. Only the replay sees this view; preserve the
- * original compiler records for all digest, identity, and source checks.
- *
- * @param audit - Native leaves emitted for the historical Counting module.
- */
-const countingAudit=audit=>{
-	const copy=structuredClone(audit);
-	for(const root of copy.roots)for(const leaf of root.leaves)if(leaf.symbol==="lean_st_ref_set")
-	{
-		assert.deepEqual(leaf,{module: "Init.System.ST",name: "ST.Prim.Ref.set",symbol: "lean_st_ref_set"});
-		leaf.name="ST.Prim.Ref.swap";
-		leaf.symbol="lean_st_ref_swap";
-	}
-	return copy;
-};
 /**
  * Check grants and refusals for the original Python iterator.
  *
  * @param selection - Counting exports and native grants.
  * @param audit - Compiler observations, including the changed close operation.
  */
-export const resolveCountingEffects=(selection,audit)=>resolveNativeHostEffects(selection,countingAudit(audit));
+export const resolveCountingEffects=(selection,audit)=>resolveNativeHostEffects(selection,replayLean432Audit(audit));
 /**
  * Reconcile a reviewed API only against the original four Counting builds.
  *
@@ -41,7 +25,7 @@ export const resolveCountingEffects=(selection,audit)=>resolveNativeHostEffects(
 export const reconcileCountingExports=options=>{
 	const {metadata}=options;
 	assert.equal(hash(metadata.nativeEffectAudit),"c516a33f31270c652756d135c74f350386e5a632dfd64fdb35fe0410c5e773b3");
-	return reconcileHostExports({...options,metadata: {...metadata,nativeEffectAudit: countingAudit(metadata.nativeEffectAudit)}});
+	return reconcileHostExports({...options,metadata: {...metadata,nativeEffectAudit: replayLean432Audit(metadata.nativeEffectAudit)}});
 };
 /**
  * Require the actual Lean type error, compiled native-effect audit and stale review refusal, not a source-string simulation.

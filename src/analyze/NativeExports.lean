@@ -1922,7 +1922,8 @@ def loadBuiltinIndex {α β σ : Type} [Inhabited σ]
     (extension : PersistentEnvExtension α β σ) (env : Environment) : IO Environment := do
   let entries := (extension.toEnvExtension.getState env).importedEntries
   let state ← extension.addImportedFn entries { env := env, opts := {} }
-  return extension.setState env state
+  -- Restoring imported state in the analysis environment adds no declaration.
+  return extension.setState env state (log := .unlogged)
 
 /- Only a theorem of the form `Specification subject` can be selected.
    Checking the application structurally keeps a mention, or even an equal
