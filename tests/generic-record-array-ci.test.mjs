@@ -75,9 +75,17 @@ const check = sources => {
 		}
 		else
 		{
-			assert.ok(!run.includes("continue-on-error:"));
+			// The comparison lets the owned package step run after it fails. Its named outcome must then
+			// fail the job on every Perl configuration, through one gate that nothing can skip.
+			assert.ok(run.includes("        id: type_corpus_perl\n        continue-on-error: true\n"), "perl: named, tolerated comparison");
 			assert.ok(run.startsWith("Compare installed Perl corpus packages with fresh Lean results\n"));
 			assert.ok(!/^ {8}if:/mu.test(run));
+			const gates = steps.filter(step => step.includes("steps.type_corpus_perl.outcome"));
+			assert.equal(gates.length, 1, "perl: one failure gate");
+			assert.equal(gates[0].split(/^ {6}- /mu)[0].replaceAll(/^ {8}#.*\n/gmu, "")
+				, "Enforce the Perl corpus comparison\n        if: always() && steps.type_corpus_perl.outcome != 'success'\n        run: exit 1\n"
+				, "perl: unconditional gate on the comparison's outcome");
+			assert.ok(steps.indexOf(gates[0]) > steps.indexOf(run), "perl: the gate follows the comparison");
 			for(const floor of ["5.36.3-threaded", "5.36.3-unthreaded", "5.38.2-threaded", "5.38.2-unthreaded"])
 				assert.ok(job.includes(`          - ${floor}\n`), floor);
 			assert.ok(run.includes('export LEAN_BRIDGE_CORPUS_PERL="$PWD/.toolchains/perl/$CORPUS_PERL_CONFIGURATION/bin/perl"'));
@@ -113,6 +121,36 @@ test("Array CI rejects missing commands, profiles, reports, uploads and swallowe
 			const inputs = [...sources]; inputs[index] = changed;
 			assert.throws(() => check(inputs), name);
 		}
+	}
+});
+
+test("Array CI rejects a tolerated Perl comparison whose gate is missing, conditional or bypassed", async () => {
+	const sources = await Promise.all(paths.map(path => readFile(path, "utf8")));
+	const named = "        id: type_corpus_perl\n        continue-on-error: true\n";
+	const gate = "        if: always() && steps.type_corpus_perl.outcome != 'success'\n        run: exit 1\n";
+	const comparison = "      - name: Compare installed Perl corpus packages with fresh Lean results\n";
+	const mutations = [
+		// No gate at all, so a failed comparison would leave the job green.
+		sources[1].replace(/ {6}- name: Enforce the Perl corpus comparison\n(?: {8}.*\n)+/u, "")
+		// The gate is skipped once any earlier step has failed.
+		, sources[1].replace(gate, gate.replace("always() && ", ""))
+		// The gate covers one of the four configurations.
+		, sources[1].replace(gate, gate.replace("always() && ", "always() && matrix.configuration == '5.38.2-threaded' && "))
+		// The gate reads another step's outcome.
+		, sources[1].replace(gate, gate.replace("type_corpus_perl", "host_null_scripting"))
+		// The gate cannot fail the job.
+		, sources[1].replace(gate, gate.replace("exit 1", "exit 0"))
+		, sources[1].replace(gate, gate + "        continue-on-error: true\n")
+		// The comparison is tolerated under another name, or under none.
+		, sources[1].replace(named, named.replace("type_corpus_perl", "corpus"))
+		, sources[1].replace(named, "        continue-on-error: true\n")
+		// The comparison itself is skipped on three configurations.
+		, sources[1].replace(comparison, comparison + "        if: matrix.configuration == '5.38.2-threaded'\n")
+	];
+	for(const changed of mutations)
+	{
+		assert.notEqual(changed, sources[1]);
+		assert.throws(() => check([sources[0], changed]));
 	}
 });
 
