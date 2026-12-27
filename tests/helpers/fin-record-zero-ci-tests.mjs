@@ -46,9 +46,10 @@ test("Fin 0 CI refuses skipped producers, missing route reports, wrong selection
 				workflow.replace(`        id: ${id}\n`, "")
 				, workflow.replaceAll(`steps.${id}.outcome != 'success'`, "false")
 				, workflow.replaceAll("        run: exit 1\n", "        run: exit 0\n")
+				, workflow.replaceAll("        if: always() && ", "        if: ")
 			]) assert.throws(() => assertFinRecordZeroWorkflow(changed, name), item.label);
 		}
 	}
-	// The Perl corpus comparison is tolerated, so the two refusals above ran at least once.
+	// The Perl corpus comparison is tolerated, so the mutations above ran at least once.
 	assert.ok(tolerated > 0);
 });
