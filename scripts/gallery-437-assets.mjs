@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
 
 const slug = process.argv[2];
-const guide = slug === "constraints" || slug === "l4yaml";
+const guide = slug === "yaml" || slug === "l4yaml";
 const js = resolve("build/gallery/handoffs/" + slug);
 const work = resolve("build/gallery/project-" + slug);
 const root = work + "/source";
@@ -13,7 +13,8 @@ const output = work + "/release";
 const runtime = resolve(guide ? "build/lean-link-spike/lazy" : "build/gallery/runtime");
 const node = (...args) => execFileSync(process.execPath, args, { stdio: "inherit" });
 await mkdir(work, { recursive: true });
-if(slug === "l4yaml") node("integrations/l4yaml/stage.mjs", process.env.YAML_UPSTREAM, root, "--web");
+if(slug === "yaml") node("demos/lean-yaml/stage.mjs", process.env.YAML_UPSTREAM, root);
+else if(slug === "l4yaml") node("integrations/l4yaml/stage.mjs", process.env.YAML_UPSTREAM, root, "--web");
 else
 {
 	await mkdir(root);
@@ -35,7 +36,8 @@ if(guide)
 		return [];
 	})).includes("package-set-receipt.json"))
 		node("scripts/build-component-npm-package.mjs", "--bundle", output + "/bundle", "--runtime", runtime, "--output", output + "/packages/npm");
-	node("demos/package-bundle.mjs", "--" + slug, work);
+	if(slug === "yaml") node("demos/lean-yaml/bundle.mjs", work);
+	else node("demos/package-bundle.mjs", "--" + slug, work);
 }
 else
 {

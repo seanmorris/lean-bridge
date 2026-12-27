@@ -1,4 +1,4 @@
-name: Lean 4.37.1 — isolated gallery and guide rebuild
+name: Lean 4.37.1 — isolated L4YAML packages
 
 on:
   push:
@@ -18,7 +18,7 @@ env:
 
 jobs:
   packages:
-    name: Build and install 21 isolated npm packages
+    name: Compile and install both L4YAML packages
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
@@ -58,17 +58,18 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: 52120374219
-          name: prepared-runtime
-          path: build/gallery/runtime
+          name: guide-runtime
+          path: build/lean-link-spike/lazy
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
-          run-id: 52120374219
-          name: guide-runtime
-          path: build/lean-link-spike/lazy
-      - name: Verify the retained runtime from the passing proof job
-        working-directory: build/gallery/runtime
-        run: sha256sum --check ./*.sha256
+          run-id: 52123224806
+          name: fresh-references-and-guides
+          path: build/reused
+      - name: Select the new shared guide runtime
+        run: |
+          mv site-smgen/constraints/bundle/shared build/previous-runtime
+          cp -r build/reused/site-smgen/constraints/bundle/shared site-smgen/constraints/bundle/shared
       - uses: ./.github/actions/bounded-apt
       - name: Prepare installed consumers
         run: |
@@ -87,105 +88,32 @@ jobs:
           nix build --no-write-lock-file --no-link --print-out-paths \
             "path:$engine#component-build-engine" "path:$engine#npm-effects-build-engine"
           df -h .
-      - name: Capture compiler references
-        id: docs
-        continue-on-error: true
-        run: node scripts/capture-reference-apis.mjs --write
-      - name: Verify receipts, install offline, run examples, and specialize the shared runtime
-        env:
-          GALLERY_ENGINE_ROOT: ${{ runner.temp }}/engine
-        id: npm
-        continue-on-error: true
-        run: node demos/package-build.mjs --gallery
-      - name: Check installed declarations and lazy imports
-        if: steps.npm.outcome == 'success'
-        shell: bash
+      - name: Fetch pinned upstream sources
         run: |
-          set -euo pipefail
-          bundles=(build/gallery/bundle-*)
-          [[ ${#bundles[@]} == 1 && -d "${bundles[0]}/staged" ]]
-          node <<'NODE'
-          const assert = require("node:assert/strict");
-          const { demos } = require("./demos/manifest.json");
-          for (const { slug } of demos) {
-            const info = require("./demos/" + slug + "/runtime/package-info.json");
-            assert.equal(info.builder.mode, "isolated", slug);
-            if (slug === "lean-dijkstra") {
-              assert.equal(info.name, "@lean-bridge/dijkstra");
-              assert.match(info.types, /function prepare\(offsets: [^,]+, targets: [^,]+, weights: /);
-              assert.ok(info.types.includes("Prepare a graph once and reuse it for multiple queries."));
-            }
-          }
-          NODE
-          LEAN_BRIDGE_VITE_FIXTURE="$PWD/${bundles[0]}" npm --prefix integrations/vite test
-          tar -czf build/gallery-bundled.tar.gz -C "${bundles[0]}/staged" .
-      - name: Save the verified gallery
-        if: success() && steps.npm.outcome == 'success'
-        uses: actions/upload-artifact@v7
-        with:
-          name: gallery-bundled
-          path: build/gallery-bundled.tar.gz
-          if-no-files-found: error
-          retention-days: 7
-      - name: Preserve completed packages even if another fails
-        if: always() && hashFiles('build/gallery/handoffs/*/release/packages/npm/package-set-receipt.json') != ''
-        run: tar -czf build/gallery-handoffs.tar.gz -C build/gallery handoffs
-      - uses: actions/upload-artifact@v7
-        if: always() && hashFiles('build/gallery-handoffs.tar.gz') != ''
-        with:
-          name: gallery-handoffs
-          path: build/gallery-handoffs.tar.gz
-          retention-days: 7
-
-      - name: Exercise fresh native packages and guides separately
-        id: extra
-        if: always() && steps.npm.outcome != 'skipped'
+          git init --quiet "$RUNNER_TEMP/l4yaml"
+          git -C "$RUNNER_TEMP/l4yaml" fetch --depth=1 https://github.com/nasa-jpl/L4YAML.git 122064d0c853be8d6c2f4cd255c6fcd67acc4ae8
+          echo "YAML_UPSTREAM=$RUNNER_TEMP/l4yaml" >> "$GITHUB_ENV"
+      - name: Build and verify the YAML demo
+        id: demo
+        run: node scripts/gallery-437-assets.mjs yaml
+      - name: Build and verify the guide pilot
+        if: always() && steps.demo.outcome != 'skipped'
+        run: node scripts/gallery-437-assets.mjs l4yaml
+      - name: Stage changed packages
+        if: always() && steps.demo.outcome != 'skipped'
         run: |
-          set -euo pipefail
-          failed=()
-          for slug in discount policy constraints; do
-            echo "::group::$slug"
-            node scripts/gallery-437-assets.mjs "$slug" || failed+=("$slug")
-            echo "::endgroup::"
-          done
-          if (( ${#failed[@]} )); then
-            echo "::error::Failed builds: ${failed[*]}"
-            exit 1
-          fi
-      - name: Bundle the pinned L4YAML pilot against the same runtime
-        if: always() && steps.extra.outcome != 'skipped'
-        run: |
-          export YAML_UPSTREAM="$RUNNER_TEMP/l4yaml"
-          git init --quiet "$YAML_UPSTREAM"
-          git -C "$YAML_UPSTREAM" fetch --depth=1 https://github.com/nasa-jpl/L4YAML.git 122064d0c853be8d6c2f4cd255c6fcd67acc4ae8
-          node scripts/gallery-437-assets.mjs l4yaml
-      - name: Package only newly generated results
-        if: always() && steps.npm.outcome != 'skipped'
-        run: |
-          mkdir -p build/readback
-          if [[ "${{ steps.docs.outcome }}" == success ]]; then
-            cp -r --parents tests/fixtures/documentation/package-api build/readback/
-          fi
-          for slug in discount policy; do
-            if ! git diff --quiet -- "demos/lean-$slug/installed.json"; then
-              cp --parents "demos/lean-$slug/installed.json" build/readback/
-            fi
-          done
-          for name in constraints yaml-pilot; do
-            dir="build/gallery/project-$name"
-            if [[ "$name" == yaml-pilot ]]; then dir=build/gallery/project-l4yaml; fi
-            if [[ -s "$dir/staged/lean-$name/runtime/package-info.json" ]]; then
-              mkdir -p build/readback/site-smgen/constraints/bundle
-              cp -r "$dir/staged/." build/readback/site-smgen/constraints/bundle/
+          git diff --name-only -- demos/lean-yaml/runtime site-smgen/constraints/bundle/lean-yaml{,-pilot}/runtime
+          mkdir -p build/completed
+          for module in lean-yaml lean-yaml-pilot; do
+            dir=site-smgen/constraints/bundle/$module/runtime
+            if ! git diff --quiet -- "$dir/package-info.json"; then
+              cp -r --parents "$dir" build/completed
             fi
           done
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: fresh-references-and-guides
-          path: build/readback
+          name: fresh-yaml
+          path: build/completed
           if-no-files-found: error
           retention-days: 7
-      - name: Enforce compiler and gallery outcomes
-        if: always() && (steps.docs.outcome != 'success' || steps.npm.outcome != 'success')
-        run: exit 1
