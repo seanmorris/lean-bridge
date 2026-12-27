@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "15fe8bd615032e95b75887a23606ca7ee33fa541",
+  "release": "56a729e2105f598d86c8ad5fb3cfba6b7ebcfd93",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6114,7 +6114,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "3e4bab100a08ace93ce62ce9cfce0665d3e73a6ba4e8c054163bab26a3a6c3b4",
+      "currentSha256": "54b5f35b9ab90ca0e85a7fac9d8c6c1c4228e23f7a1a07a698d21c7a559e9704",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -12602,9 +12602,19 @@
           "start": 55018585
         },
         {
+          "current": "          \"sha256\": \"b421f3f326f1fcaa34f3682279b63c6c22ccaa255adef256e1c3078a74d19709\"\n",
+          "previous": "          \"sha256\": \"2d510d94ab33a4cb51552b78c2a5173578625b04ba32a4f602038fc04a49b1db\"\n",
+          "start": 55019134
+        },
+        {
           "current": "          \"sha256\": \"6a30290769452dbecf3ecb506706b750d1ca204cbe6fa52af12d34ba59baa55d\"\n",
           "previous": "          \"sha256\": \"c2ba49cb36735311116f4c7e943bde6b7386c0b70e42bc44e31731d9b4270fb6\"\n",
           "start": 55449368
+        },
+        {
+          "current": "          \"sha256\": \"b421f3f326f1fcaa34f3682279b63c6c22ccaa255adef256e1c3078a74d19709\"\n",
+          "previous": "          \"sha256\": \"2d510d94ab33a4cb51552b78c2a5173578625b04ba32a4f602038fc04a49b1db\"\n",
+          "start": 55449917
         },
         {
           "current": "          \"sha256\": \"6a30290769452dbecf3ecb506706b750d1ca204cbe6fa52af12d34ba59baa55d\"\n",
@@ -12612,9 +12622,19 @@
           "start": 55880337
         },
         {
+          "current": "          \"sha256\": \"b421f3f326f1fcaa34f3682279b63c6c22ccaa255adef256e1c3078a74d19709\"\n",
+          "previous": "          \"sha256\": \"2d510d94ab33a4cb51552b78c2a5173578625b04ba32a4f602038fc04a49b1db\"\n",
+          "start": 55880886
+        },
+        {
           "current": "          \"sha256\": \"6a30290769452dbecf3ecb506706b750d1ca204cbe6fa52af12d34ba59baa55d\"\n",
           "previous": "          \"sha256\": \"c2ba49cb36735311116f4c7e943bde6b7386c0b70e42bc44e31731d9b4270fb6\"\n",
           "start": 56309493
+        },
+        {
+          "current": "          \"sha256\": \"b421f3f326f1fcaa34f3682279b63c6c22ccaa255adef256e1c3078a74d19709\"\n",
+          "previous": "          \"sha256\": \"2d510d94ab33a4cb51552b78c2a5173578625b04ba32a4f602038fc04a49b1db\"\n",
+          "start": 56310042
         },
         {
           "current": "          \"sha256\": \"c826859a183e5063c42a945ac5d0789e94d00faa8e170136552e9ba1620a5645\"\n",
@@ -37071,6 +37091,38 @@
       "previousSha256": "27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23"
     },
     {
+      "currentSha256": "906c851688818c2a670347ffe39e8d9664333c919494bdee49f71033c1695edb",
+      "edits": [
+        {
+          "current": "import { resolve } from \"node:path\";\n",
+          "previous": "import { posix, resolve } from \"node:path\";\n",
+          "start": 605
+        },
+        {
+          "current": "import { readGitSourceBatch as historicalTypeSurfaceGitSources } from \"./git-source-batch.mjs\";\n\nexport { historicalTypeSurfaceGitSources };\n",
+          "previous": "",
+          "start": 944
+        },
+        {
+          "current": "",
+          "previous": "const objectPattern = /^[a-f0-9]{40,64}$/u;\n",
+          "start": 1129
+        },
+        {
+          "current": "const liveDocuments = new Map();\n",
+          "previous": "const maxObjectBytes = 64 * 1024 * 1024;\nconst maxBatchBytes = 32 * 1024 * 1024;\nconst maxCacheBytes = 64 * 1024 * 1024;\nconst liveDocuments = new Map(), gitSources = new Map();\nlet retainedGitSourceBytes = 0;\n\nconst safePath = path => {\n\tassert.equal(typeof path, \"string\");\n\tassert.equal(posix.normalize(path), path);\n\tassert.ok(path && !path.startsWith(\"/\") && !path.split(\"/\").includes(\"..\"));\n\tassert.doesNotMatch(path, /[:\\0\\r\\n]/u);\n\treturn path;\n};\n",
+          "start": 1170
+        },
+        {
+          "current": "",
+          "previous": "/**\n * Read a bounded set of exact Git blobs with one object query and bounded\n * batches. Callers already hold authenticated expected hashes for HEAD.\n *\n * @param paths - Safe repository-relative paths.\n * @param revision - Exact Git commit.\n * @param root - Repository root.\n */\nexport const historicalTypeSurfaceGitSources = (\n\tpaths, revision, root = resolve(\".\")\n) => {\n\tassert.match(revision, revisionPattern);\n\tassert.ok(Array.isArray(paths));\n\troot = resolve(root);\n\tconst selected = [...new Set(paths.map(safePath))].toSorted();\n\tif(selected.length === 0) return new Map();\n\tconst sources = new Map(), missing = [];\n\tfor(const path of selected)\n\t{\n\t\tconst key = `${root}\\0${revision}\\0${path}`, cached = gitSources.get(key);\n\t\tif(cached === undefined) missing.push(path);\n\t\telse\n\t\t{\n\t\t\tgitSources.delete(key); gitSources.set(key, cached);\n\t\t\tsources.set(path, Buffer.from(cached));\n\t\t}\n\t}\n\tif(missing.length === 0) return sources;\n\tconst expressions = missing.map(path => `${revision}:${path}`);\n\tconst checked = execFileSync(\"git\", [\n\t\t\"-C\", root, \"cat-file\"\n\t\t, \"--batch-check=%(objectname) %(objecttype) %(objectsize)\"\n\t], {\n\t\tinput: `${expressions.join(\"\\n\")}\\n`, encoding: \"utf8\"\n\t\t, maxBuffer: 16 * 1024 * 1024\n\t\t, stdio: [\"pipe\", \"pipe\", \"pipe\"]\n\t}).trimEnd().split(\"\\n\");\n\tassert.equal(checked.length, missing.length);\n\tconst requests = checked.map((line, index) => {\n\t\tconst [object, type, sizeText, ...extra] = line.split(\" \");\n\t\tassert.deepEqual(extra, []); assert.match(object, objectPattern);\n\t\tassert.equal(type, \"blob\", missing[index]);\n\t\tassert.match(sizeText, /^(?:0|[1-9][0-9]*)$/u);\n\t\tconst size = Number(sizeText);\n\t\tassert.ok(Number.isSafeInteger(size) && size <= maxObjectBytes\n\t\t\t, `${missing[index]} exceeds the historical source bound`);\n\t\treturn { expression: expressions[index], object, path: missing[index], size };\n\t});\n\tconst batches = []; let batch = []; let bytes = 0;\n\tfor(const request of requests)\n\t{\n\t\tif(batch.length && bytes + request.size > maxBatchBytes)\n\t\t{ batches.push(batch); batch = []; bytes = 0; }\n\t\tbatch.push(request); bytes += request.size;\n\t}\n\tif(batch.length) batches.push(batch);\n\tfor(const group of batches)\n\t{\n\t\tconst expectedBytes = group.reduce((total, item) => total + item.size, 0);\n\t\tconst output = execFileSync(\"git\", [\"-C\", root, \"cat-file\", \"--batch\"], {\n\t\t\tinput: `${group.map(item => item.expression).join(\"\\n\")}\\n`\n\t\t\t, maxBuffer: expectedBytes + group.length * 256 + 1024\n\t\t\t, stdio: [\"pipe\", \"pipe\", \"pipe\"]\n\t\t});\n\t\tlet offset = 0;\n\t\tfor(const request of group)\n\t\t{\n\t\t\tconst newline = output.indexOf(10, offset);\n\t\t\tassert.ok(newline > offset);\n\t\t\tconst [object, type, sizeText, ...extra] = output.subarray(\n\t\t\t\toffset, newline).toString().split(\" \");\n\t\t\tassert.deepEqual(extra, []); assert.equal(object, request.object);\n\t\t\tassert.equal(type, \"blob\"); assert.equal(Number(sizeText), request.size);\n\t\t\tconst start = newline + 1, end = start + request.size;\n\t\t\tassert.ok(end < output.length); assert.equal(output[end], 10);\n\t\t\tconst source = Buffer.from(output.subarray(start, end));\n\t\t\tsources.set(request.path, Buffer.from(source));\n\t\t\tconst key = `${root}\\0${revision}\\0${request.path}`;\n\t\t\tgitSources.set(key, source); retainedGitSourceBytes += source.length;\n\t\t\twhile(retainedGitSourceBytes > maxCacheBytes)\n\t\t\t{\n\t\t\t\tconst oldest = gitSources.keys().next().value;\n\t\t\t\tconst removed = gitSources.get(oldest);\n\t\t\t\tgitSources.delete(oldest); retainedGitSourceBytes -= removed.length;\n\t\t\t}\n\t\t\toffset = end + 1;\n\t\t}\n\t\tassert.equal(offset, output.length);\n\t}\n\treturn sources;\n};\n\n",
+          "start": 2401
+        }
+      ],
+      "path": "tests/helpers/type-surface-historical-evidence.mjs",
+      "previousSha256": "047e468208ccbfeacb907a8b4e18dcd730605a97b0d677fb5451c06016ad511d"
+    },
+    {
       "currentSha256": "3d6702bffb9a969819197773c7cd6081c86352d8fe95c5f8e188cdd5a0bcb0f6",
       "edits": [
         {
@@ -37197,6 +37249,28 @@
       "previousSha256": "534e006042567b4b847988b89a6a46b74fd64fb109b5a5453986fb63019a7496"
     },
     {
+      "currentSha256": "bd78fb70c46c4c00c6ad7f978d6fa32d5622fd2dea8ddcd76742321072c6038c",
+      "edits": [
+        {
+          "current": "import { readGitSourceBatch } from \"./git-source-batch.mjs\";\n",
+          "previous": "",
+          "start": 301
+        },
+        {
+          "current": "const originalKey = (revision, path) => {\n\tassert.match(revision, /^[a-f0-9]{40}$/u);\n\tassert.equal(posix.normalize(path), path);\n\tassert.ok(!path.startsWith(\"/\") && !path.split(\"/\").includes(\"..\"));\n\tassert.ok(allowedFiles.has(path)\n\t\t|| allowedRoots.some(root => path.startsWith(root)), path);\n\treturn `${revision}:${path}`;\n};\n\n/**\n * Warm the original-byte cache without changing how closures are discovered.\n *\n * @param revision - Full immutable Git revision.\n * @param paths - Source paths from an authenticated archive index.\n */\nexport const preloadZeroPayloadHostedOriginals = (revision, paths) => {\n\tconst missing = paths.filter(path => !originals.has(originalKey(revision, path)));\n\tfor(const [path, bytes] of readGitSourceBatch(missing, revision))\n\t\toriginals.set(originalKey(revision, path), bytes);\n};\n\n",
+          "previous": "",
+          "start": 689
+        },
+        {
+          "current": "\tconst key = originalKey(revision, path);\n",
+          "previous": "\tassert.match(revision, /^[a-f0-9]{40}$/u);\n\tassert.equal(posix.normalize(path), path);\n\tassert.ok(!path.startsWith(\"/\") && !path.split(\"/\").includes(\"..\"));\n\tassert.ok(allowedFiles.has(path)\n\t\t|| allowedRoots.some(root => path.startsWith(root)), path);\n\tconst key = `${revision}:${path}`;\n",
+          "start": 1755
+        }
+      ],
+      "path": "tests/helpers/zero-payload-checked-record-hosted-evidence-sources.mjs",
+      "previousSha256": "79efb50d39e456560fc1c5c1175187b7f6ea09e93a3eb038199535a2f86eb6da"
+    },
+    {
       "currentSha256": "67cbf141cab76782703a540e901b60b198e30b15363d039d92c701c347498cd4",
       "edits": [
         {
@@ -37229,6 +37303,28 @@
       ],
       "path": "tests/helpers/zero-payload-checked-record-jvm-ci-workflow.mjs",
       "previousSha256": "bc368da7462c590796c25d48b1066730f51f58b39fbc08c4b2ed010b18aae6df"
+    },
+    {
+      "currentSha256": "b421f3f326f1fcaa34f3682279b63c6c22ccaa255adef256e1c3078a74d19709",
+      "edits": [
+        {
+          "current": "\tpreloadZeroPayloadHostedOriginals, zeroPayloadHostedOriginal\n\t, zeroPayloadJvmEvidenceSources\n",
+          "previous": "\tzeroPayloadHostedOriginal, zeroPayloadJvmEvidenceSources\n",
+          "start": 540
+        },
+        {
+          "current": "// A cold hosted replay of the 1,888 files took 204 seconds on a shared runner.\nexport const zeroPayloadJvmReplayTimeout = 300_000;\n",
+          "previous": "",
+          "start": 704
+        },
+        {
+          "current": "\t\t// Use the pinned index only to batch reads. Still derive every role's\n\t\t// closure from Git and compare the archived bytes for each occurrence.\n\t\tpreloadZeroPayloadHostedOriginals(revision, index.selectedSources.map(\n\t\t\tsource => source.path));\n",
+          "previous": "",
+          "start": 4019
+        }
+      ],
+      "path": "tests/helpers/zero-payload-checked-record-jvm-evidence.mjs",
+      "previousSha256": "2d510d94ab33a4cb51552b78c2a5173578625b04ba32a4f602038fc04a49b1db"
     },
     {
       "currentSha256": "24333c05fc39ad782b39a4ed2065843d15b9c1770f2db893c2c562c5c9ba0fa8",
@@ -38509,6 +38605,23 @@
       "previousSha256": "7615e79b0c4accb2fc848bfefc3f00afd864bb87772d840f7efc3f72a917ef13"
     },
     {
+      "currentSha256": "93b0ecd7eca1f5d6016e9f65605ac50ff7c7752c2fa63fe3773a0f7d702a53a7",
+      "edits": [
+        {
+          "current": "\t// Every step the job tolerates is named here, so each one has an id and an enforced outcome.\n\tassert.equal([...matrix.matchAll(/^ {8}continue-on-error: true$/gmu)].length, 4);\n",
+          "previous": "\tassert.equal([...matrix.matchAll(/^ {8}continue-on-error: true$/gmu)].length, 3);\n",
+          "start": 12012
+        },
+        {
+          "current": "\t\t, \"optional_parameters_language\", \"type_corpus_perl\"\n",
+          "previous": "\t\t, \"optional_parameters_language\"\n",
+          "start": 12258
+        }
+      ],
+      "path": "tests/perl-contract.test.mjs",
+      "previousSha256": "978ba8f9c0086ebaccc2134ab5949efd895b20bceaf8cdb448c9ef605453e9a1"
+    },
+    {
       "currentSha256": "1ff014ab95313266a9820ab4e1aa7c9ad9032c7711ce0ac7003530451497f76f",
       "edits": [
         {
@@ -39129,6 +39242,50 @@
       ],
       "path": "tests/wit-owned-transfers.test.mjs",
       "previousSha256": "7fd64ee2abab81b66580fcaef94b2404fb533794c99733167965e3fd516d79c3"
+    },
+    {
+      "currentSha256": "26265b27fcc814fceac0c476b7ca7b6b0e9b56fd7d1d7459ea4a6eda902caf9a",
+      "edits": [
+        {
+          "current": "\tpreloadZeroPayloadHostedOriginals\n} from \"./helpers/zero-payload-checked-record-hosted-evidence-sources.mjs\";\nimport {\n\tcheckZeroPayloadJvmEvidence, zeroPayloadJvmEvidence, zeroPayloadJvmReplayTimeout\n",
+          "previous": "\tcheckZeroPayloadJvmEvidence, zeroPayloadJvmEvidence\n",
+          "start": 207
+        },
+        {
+          "current": "test(\"JVM source batches reject paths outside the archive boundary\", () => {\n\tconst revision = \"a6173cade3bbe158baa1a5695e3e93e1037359b0\";\n\tfor(const path of [\"README.md\", \"tests/../package.json\", \"tests/a\\nHEAD:package.json\"])\n\t\tassert.throws(() => preloadZeroPayloadHostedOriginals(revision, [path])\n\t\t\t, { code: \"ERR_ASSERTION\" });\n});\n\n",
+          "previous": "",
+          "start": 475
+        },
+        {
+          "current": "\ttimeout: zeroPayloadJvmReplayTimeout\n",
+          "previous": "\ttimeout: 120_000\n",
+          "start": 900
+        },
+        {
+          "current": "\t\tif(path === `${zeroPayloadJvmEvidence}/${target}`) bytes[0] ^= 1;\n\t\treturn bytes;\n\t}), error => error.code === \"ERR_ASSERTION\" && error.message.split(\"\\n\")[0] === target);\n",
+          "previous": "\t\treturn path === `${zeroPayloadJvmEvidence}/${target}`\n\t\t\t? Buffer.concat([bytes, Buffer.from(\"changed\")]) : bytes;\n\t}));\n",
+          "start": 1562
+        }
+      ],
+      "path": "tests/zero-payload-checked-record-jvm-evidence.test.mjs",
+      "previousSha256": "d9b9284ec61139f11cd5eff3e9b957fc0095f79f347117d477e5fa10f5c3a860"
+    },
+    {
+      "currentSha256": "f029bece30e94fe08b4ee52275bd918c6c70c308cb5b8d75cf1537cf1dd355a8",
+      "edits": [
+        {
+          "current": "import { zeroPayloadJvmReplayTimeout } from \"./helpers/zero-payload-checked-record-jvm-evidence.mjs\";\n",
+          "previous": "",
+          "start": 281
+        },
+        {
+          "current": "\ttimeout: zeroPayloadJvmReplayTimeout\n",
+          "previous": "\ttimeout: 120_000\n",
+          "start": 1266
+        }
+      ],
+      "path": "tests/zero-payload-checked-record-jvm-promotion.test.mjs",
+      "previousSha256": "1c39d9d9195649e7fd626a43a9bffc4643ffae90aea74b0ecb21dce65f3b8940"
     }
   ]
 }
