@@ -12,7 +12,7 @@ source "$REPOSITORY_ROOT/scripts/env.sh"
 GENERATED_DIR="$REPOSITORY_ROOT/build/demos/lean-token-bucket/generated"
 mkdir -p "$GENERATED_DIR"
 export LEAN_PATH="$GENERATED_DIR${LEAN_PATH:+:$LEAN_PATH}"
-for module in TokenBucketCore TokenBucket GalleryWords RateLimit; do
+for module in TokenBucketCore GalleryWords RateLimit TokenBucket; do
   lean -R "$DEMO_ROOT" -o "$GENERATED_DIR/$module.olean" "$DEMO_ROOT/$module.lean"
 done
 lean -R "$DEMO_ROOT" "$DEMO_ROOT/Tests.lean"

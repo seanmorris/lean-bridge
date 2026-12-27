@@ -16,12 +16,13 @@ const proofConfig = {
 	, "proof": "TokenBucket.lean"
 	, "namespace": "LeanTokenBucket"
 	, "comparator": "exportedRun_no_over_admission"
-	, "dependencies": []
+	, "dependencies": ["GalleryWords.lean", "RateLimit.lean"]
 	, "theorems": [
 		"LeanTokenBucket.refill_eq"
 		, "LeanTokenBucket.exportedStep_admitted_iff"
 		, "LeanTokenBucket.exportedRun_no_over_admission"
 		, "LeanTokenBucket.retryDelay_earliest"
+		, "RateLimit.replay_eq"
 	]
 	, "description": "Lean checks the bucket's capacity, elapsed-time refill, and admission decisions. A backward timestamp leaves the state unchanged. The returned retry delay comes from the same implementation."
 	, "coreTab": "TokenBucketCore.lean"
