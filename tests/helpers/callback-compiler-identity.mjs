@@ -66,6 +66,40 @@ export const callbackCompilerInputAtBaseline = async (input, readSource = readFi
 	return copy;
 };
 
+// Recompiled the authored Owned fixtures and the same projects with CPAN
+// metadata under 4.37.1. Hash after the same binder/extractor normalization as
+// the original compiler, without projecting away toolchain or interface changes.
+const upgradedCallbacks = {
+	"direct-ordinary-basic": ["3e4d703cbb7cdc21195c36f50b3a5dd774892719763f5109fdb6dcafceffbd86", "15fed1c84e840344ef68f5c6917dba15f8832d9464c0462025b3d28c17906dc8"]
+	, "package-ordinary-basic": ["9bd5bb10b6984217fe5991229d10d4b328238e371d8a37746164cd4a97efe2d4", "e5761c13d3928dd9aad196c9fb12578fcbe84c6f54ca40da2d0eb26a66865723"]
+	, "direct-reviewed-basic": ["9aae5ee023281e2284285c4395b07c06b0b3bbe420891647dad76b88e147691b", "8219c6f50b2831b0ce9b324e5174232c448ec696e889b8c9b0ce948b3cd7f341"]
+	, "package-reviewed-basic": ["9aae5ee023281e2284285c4395b07c06b0b3bbe420891647dad76b88e147691b", "c437cc919ae17ecbe1cc6035472eb834bceee53c8a09410240e1cd8295c10007"]
+	, "direct-ordinary-combined": ["5a365ceeae260b754b4fe414b49cf7b9efc8d95d7cae206f8514f7c1a8b33e67", "ac549995894d7e9df3702039a332ea1d361f2ca1cbe5fe49dda31995d9c33c9b"]
+	, "package-ordinary-combined": ["7ff407e5aee3d30f71f3284af287bf7cf3bd0f3131a20feb7c219606654b9030", "aede2d4ad543b77cc540b2ba7fc48427b5bd579aef3829ac1872331156dc17dd"]
+	, "direct-reviewed-combined": ["2ffcc9bb8f6ab27c2851c3b83dc7a60fb9a732e4abc7d7bdf2513a4ab94d0f8d", "e423a3db996c4816ef13c33c5cec7b5921f2edf21411fe753a86ece7c46cfdac"]
+	, "package-reviewed-combined": ["2ffcc9bb8f6ab27c2851c3b83dc7a60fb9a732e4abc7d7bdf2513a4ab94d0f8d", "9dc87fe8fd2ea585327f3ec1293d8c19ec25784703fa1fbc92465dad58c28a8a"]
+};
+
+/**
+ * Keep the original compiler observations separate from the new artifacts.
+ *
+ * @param baseline - Independently checked and normalized compiler input.
+ * @param route - Direct fixture or installed package.
+ * @param mode - Ordinary or reviewed source.
+ * @param combined - Whether the fixture includes the extra transports.
+ * @param original - Original metadata and optional identity hashes.
+ */
+export const assertCallbackCompilerPins = (baseline, route, mode, combined, original) => {
+	const identity = baseline.sourceIdentity;
+	const current = identity.leanVersion === "4.37.1";
+	assert.equal(identity.leanVersion, current ? "4.37.1" : "4.32.2");
+	assert.equal(identity.leanCommit, current ? "6be762c4573d467cf3159beda61a8e74cc269a36" : "f3b06c705e6c85f5314019d5d3baab0fec5b580c");
+	assert.equal(identity.leanCompilerSha256, current ? "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490" : "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550");
+	const [metadata, source] = current ? upgradedCallbacks[`${route}-${mode}-${combined ? "combined" : "basic"}`] : original;
+	assert.equal(sha256(canonicalJson(baseline.metadata)), metadata);
+	if(source !== undefined) assert.equal(sha256(canonicalJson(identity)), source);
+};
+
 const compiled = new Map();
 
 /**

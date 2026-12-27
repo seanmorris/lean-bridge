@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { beforeWitPackageIntegration } from "./wit-package-source-history.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { inspectLeanProject } from "../../src/analyze/lean-project.mjs";
+import { historicalCompoundInputs } from "./historical-compound-inputs.mjs";
 import { nativeAllocationGuardHeader } from "../../src/build/native-allocation-guard.mjs";
 import { compoundReviewedIr as expandedCompounds } from "./compound-fixture.mjs";
 import { compoundReviewedIr as namedCompounds } from "./compound-source-fixture.mjs";
@@ -36,7 +36,7 @@ export const dotnetRegressionExecutions = report => report.reports.map(({ signat
 
 /** Reconstruct the exact NuGet source trees around the earlier named-Deep fix. */
 export const dotnetCompoundSourceTrees = async () => {
-	const base = (await inspectLeanProject("tests/fixtures/onboarding/npm-compounds")).inputs.filter(input => input.path !== "lean-bridge.exports.json");
+	const base = await historicalCompoundInputs();
 	const configuration = canonicalJson({ schemaVersion: 1, modules: ["Compounds"]
 		, targets: { nuget: { name: "Lean.Compounds", version: "1.0.0" } } });
 	const entry = (path, source) => ({ path, bytes: Buffer.byteLength(source), sha256: sha256(source) });

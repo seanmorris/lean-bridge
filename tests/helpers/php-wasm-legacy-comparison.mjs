@@ -56,13 +56,17 @@ const changedPaths = [
 ];
 
 /**
- * Give the predecessor reader the Lean patch set of the runtime under test. The reader accepts only
- * a runtime whose pins equal its own, and the patch set is the one pin that has moved since it was
- * recorded. Every other byte stays as recorded.
+ * Use the live Lean revision and patch set to compare readers on the same new runtime.
+ * Keep every other byte of the authenticated predecessor reader unchanged.
  *
  * @param source - Authenticated predecessor reader source.
  */
 export const withCurrentLeanPatchSet = source => {
+	const revisions = [...source.matchAll(/^\tleanCommit: "([a-f0-9]{40})"$/gmu)];
+	assert.equal(revisions.length, 1, "The predecessor reader must pin one Lean revision");
+	const [[declaration, revision]] = revisions;
+	assert.equal(source.split(revision).length, 2);
+	source = source.replace(declaration, declaration.replace(revision, phpWasmCopiedPins.leanCommit));
 	const pins = [...source.matchAll(/^\t, patchSetSha256: "([a-f0-9]{64})"$/gmu)];
 	assert.equal(pins.length, 1, "The predecessor reader must pin one Lean patch set");
 	const [line, recorded] = pins[0];

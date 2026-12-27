@@ -62,6 +62,17 @@ const interveningScopes = Object.freeze([
 export const phpWasmEntryReplaySourceScopes = Object.freeze([
 	...interveningScopes, ...declaredBuildInputs
 ]);
+// Preserve the older manifest order exactly. The 4.37 runtime dropped
+// three downstream repairs and added the Wasm renameIfNew implementation.
+const upgradedPatches = [
+	"patches/lean4-4.37.1-emscripten-conditional-pthreads.patch"
+	, "patches/lean4-4.37.1-offline-libuv-source.patch"
+	, "patches/lean4-4.37.1-wasm-rename-if-new.patch"
+];
+export const upgradedEntryScopes = Object.freeze([
+	...interveningScopes.filter(path => !path.startsWith("patches/"))
+	, ...upgradedPatches
+]);
 const runtimeConfigurationPath = "scripts/lean-runtime-config.sh";
 export const phpWasmEntryReplaySourceSupplementPath
 	= "docs/evidence/php-wasm-entry-source-supplement-20261025.json";
@@ -114,6 +125,11 @@ export const phpWasmEntryReplaySourceScopesAt = revision => {
 		return originalScopes;
 	const declared = [...recordedRuntimeConfiguration(revision)
 		.matchAll(/\$LEAN_WASM_PROJECT_ROOT\/(patches\/[^"\n]+)/gu)].map(match => match[1]);
+	if(declared.some(path => upgradedPatches.includes(path)))
+	{
+		assert.deepEqual(declared, upgradedPatches, "Unexpected Lean 4.37 runtime patch set");
+		return upgradedEntryScopes;
+	}
 	const scopes = declaredBuildInputs.every(path => declared.includes(path))
 		? phpWasmEntryReplaySourceScopes : interveningScopes;
 	for(const path of declared)
@@ -299,9 +315,9 @@ export const assertPhpWasmEntryReplayCheckout = async (root, revision) => {
 	assert.match(process.versions.node, /^22\./u, "original verifier requires Node 22");
 	assert.equal(git(["rev-parse", "--show-toplevel"], root).trim(), root);
 	assert.equal(git(["rev-parse", "HEAD"], root).trim(), revision, "exact original producer checkout");
-	assert.equal(git(["diff", "--name-only", "HEAD", "--", ...phpWasmEntryReplaySourceScopes], root), "");
+	assert.equal(git(["diff", "--name-only", "HEAD", "--", ...phpWasmEntryReplaySourceScopes, ...upgradedPatches], root), "");
 	// Include ignored files: replay must not acquire hidden code/dependency inputs.
-	assert.equal(git(["ls-files", "--others", "--", ...phpWasmEntryReplaySourceScopes], root), "");
+	assert.equal(git(["ls-files", "--others", "--", ...phpWasmEntryReplaySourceScopes, ...upgradedPatches], root), "");
 	const files = await phpWasmEntryReplaySourceManifest(revision);
 	await checkSources(root, files); return files;
 };

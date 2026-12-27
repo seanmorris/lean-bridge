@@ -57,7 +57,7 @@ const transitions = () => {
 			assert.equal(chain[i - 1].previousSha256, chain[i].currentSha256, path);
 	const producer = new Map(history.producerUpdates.map(update => [update.path, update]));
 	assert.equal(producer.size, history.producerUpdates.length);
-	index = { grouped, producer };
+	index = { grouped, producer, upgrade: new Map(upgrade.updates.map(update => [update.path, update])) };
 	return index;
 };
 
@@ -100,4 +100,16 @@ export const beforeInstalledReleaseSource = (path, source, expected) => {
 		assert.equal(digest, update.previousSha256, path);
 	}
 	return current;
+};
+
+/**
+ * Restore only the upgrade edge before replaying earlier fixture-specific edits.
+ *
+ * @param path - Original repository path.
+ * @param source - Current bytes or text.
+ */
+export const beforeLeanUpgrade = (path, source) => {
+	const edge = transitions().upgrade.get(path);
+	return edge && sha256(source) === edge.currentSha256
+		? beforeInstalledReleaseSource(path, source, edge.previousSha256) : source;
 };

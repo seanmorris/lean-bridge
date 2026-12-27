@@ -26,7 +26,7 @@ const pinnedReader = record => async path => {
 	assert.ok(source, `${path} is not a pinned source`);
 	const bytes = beforeFinRefinementSource(path, await readFile(path), source.sha256);
 	assert.equal(sha256(bytes), source.sha256, path);
-	return bytes;
+	return Buffer.from(bytes);
 };
 const readOriginal = async reference => {
 	const bytes = await readFile(reference.path);

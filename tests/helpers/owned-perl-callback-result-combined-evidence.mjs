@@ -71,7 +71,7 @@ Compile Lean libraries into packages with generated native-language APIs.
 
 ## Use the CLI
 
-Run \`lean-bridge --help\` after installation. Copied-value npm authors need Node 22, Git, and Nix or Docker for isolated compilation. Owned-value npm authors use Lean 4.32.2 and the pinned Emscripten 6.0.6 SDK. Other targets use the tools listed in the author guide.
+Run \`lean-bridge --help\` after installation. Copied-value npm authors need Node 22, Git, and Nix or Docker for isolated compilation. Owned-value npm authors use Lean ${config.files.includes("patches/lean4-4.37.1-offline-libuv-source.patch") ? "4.37.1" : "4.32.2"} and the pinned Emscripten 6.0.6 SDK. Other targets use the tools listed in the author guide.
 
 \`lean-bridge analyze --project . --target npm --check\` inspects an ordinary Lake project.
 

@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
-import { callbackCompilerInputAtBaseline, callbackCarrierCDigest } from "./callback-compiler-identity.mjs";
+import { assertCallbackCompilerPins, callbackCompilerInputAtBaseline, callbackCarrierCDigest } from "./callback-compiler-identity.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { createCompiledNativeModel } from "../../src/build/native-graph-model.mjs";
@@ -146,12 +146,9 @@ const jvmRuntimeChecker = replay => {
 			hostCallbacks, callbackResultAnchors: true, valueCopies: true
 			, ...combined ? { transferredInputs: true, anchoredResults: true, receiverExports: true } : {} });
 		assert.deepEqual(component, { id: "owned-aggregates@1.0.0", name: "owned-aggregates", version: "1.0.0" });
-		assert.equal(identity.leanVersion, "4.32.2");
-		assert.equal(identity.leanCommit, "f3b06c705e6c85f5314019d5d3baab0fec5b580c");
-		assert.equal(identity.leanCompilerSha256, "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550");
 		assert.equal(identity.extractorSha256, sha256(beforeFinRefinementSource("src/analyze/NativeExports.lean", await readFile("src/analyze/NativeExports.lean"), identity.extractorSha256)));
 		const baseline = await callbackCompilerInputAtBaseline(item.input, readFile);
-		assert.equal(hash(baseline.metadata), compilerOutputs[`${mode}-${variant}`][0]);
+		assertCallbackCompilerPins(baseline, "direct", mode, combined, [compilerOutputs[`${mode}-${variant}`][0]]);
 		const lean = (await readFile("tests/fixtures/onboarding/owned-aggregates/Owned.lean", "utf8"))
 			+ (combined ? ownedDotnetCallbackResultCombinedSource : ownedDotnetCallbackResultSource);
 		assert.equal(identity.sourceTreeSha256, sha256(lean));

@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { inspectLeanProject } from "../../src/analyze/lean-project.mjs";
+import { historicalCompoundInputs } from "./historical-compound-inputs.mjs";
 import { nativeAllocationGuardHeader } from "../../src/build/native-allocation-guard.mjs";
 import { compoundReviewedIr as expandedCompounds } from "./compound-fixture.mjs";
 import { compoundReviewedIr as namedCompounds } from "./compound-source-fixture.mjs";
@@ -43,7 +43,7 @@ const callableProvenance = ["README.md", "binding-manifest.json"
 
 /** Reconstruct the independently recorded expanded and named reviewed compound inputs. */
 export const phpCompoundSourceTrees = async () => {
-	const base = (await inspectLeanProject("tests/fixtures/onboarding/npm-compounds")).inputs.filter(input => input.path !== "lean-bridge.exports.json");
+	const base = await historicalCompoundInputs();
 	const configuration = canonicalJson({ schemaVersion: 1, modules: ["Compounds"]
 		, targets: { "php-native": { name: "lean-bridge-compounds/api", version: "1.0.0" } } });
 	const entry = (path, source) => ({ path, bytes: Buffer.byteLength(source), sha256: sha256(source) });

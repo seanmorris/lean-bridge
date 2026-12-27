@@ -7,6 +7,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import test from "node:test";
+import {beforeLeanUpgrade} from "./helpers/installed-release-source-history.mjs";
 import {inspectLeanProject} from "../src/analyze/lean-project.mjs";
 import {canonicalJson} from "../src/capsule/node.mjs";
 import {perlPairHistory,perlPairReview,perlPairTrees,stagePerlPairProject} from "../scripts/lib/candidate-perl-pair-project.mjs";
@@ -14,7 +15,7 @@ import {checkPerlPairRelease,perlPairSites} from "../scripts/lib/candidate-perl-
 import {checkPerlEvidenceModule} from "../scripts/lib/candidate-perl-proof.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url)),review=readFileSync(new URL("./fixtures/candidate-perl-pair/Gauge.binding-ir.json",import.meta.url));
-const read=path=>execFileSync("git",["-C",root,"show","HEAD:"+path]);
+const read=path=>Buffer.from(beforeLeanUpgrade(path,execFileSync("git",["-C",root,"show","HEAD:"+path])));
 test("the archive gate requires the original Perl host fields, direction, author tree and CPAN runtime dependency",()=>{
 	const api=JSON.parse(review);assert.deepEqual(perlPairSites(api,false),{record: "lean:Gauge.Pair",fields: ["lead","spare"],member: "host:meter.Box",operation: "lean:Gauge.flip",position: "field"});
 	for(const mutate of [

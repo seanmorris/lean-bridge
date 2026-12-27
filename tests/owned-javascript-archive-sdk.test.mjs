@@ -14,6 +14,7 @@ import { buildOwnedJavaScriptWasmComponent } from "../src/build/javascript-wasm-
 import { readVerifiedOwnedJavaScriptWasmComponent } from "../src/build/javascript-wasm-owned-artifacts.mjs";
 import { buildOwnedJavaScriptNpmPackages } from "../src/release/owned-javascript-npm-package.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
+import { browserRuntimePath as target } from "./helpers/lean-toolchain.mjs";
 import { ownedAnalysisFixture } from "./helpers/owned-analysis.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 
@@ -22,7 +23,7 @@ const archive = { schemaVersion: 1, kind: "emscripten-release-archive"
 	, release: "833aa203ba2283fc2b6adb504a79a3a0d692df81"
 	, sha256: "sha256-bLfPRa2FsLm0ZqRMxLtl7zgOR/BAznPm+Va954J4f0Y=" };
 const marker = JSON.stringify(JSON.parse(canonicalJson(archive))) + "\n";
-const target = "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser";
+
 
 for(const reviewed of [false, true]) test(`${reviewed ? "reviewed" : "ordinary"} owned npm compilation accepts a pinned archive SDK without inventing Git provenance`, {
 	skip: process.env.LEAN_BRIDGE_OWNED_JS_WASM_BUILD_TEST !== "1", timeout: 600000

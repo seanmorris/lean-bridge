@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { beforeLeanUpgrade } from "./helpers/installed-release-source-history.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -69,7 +70,8 @@ test("inventory ordering retains original receipts and exact verifier predecesso
 		assert.equal(before.files.length, 441); assert.equal(new Set(before.files).size, 441);
 		assert.equal(new Set(files).size, files.length);
 		assert.deepEqual(files, [...files].sort());
-		assert.ok(before.files.every(file => files.includes(file)));
+		const predecessor = JSON.parse(beforeLeanUpgrade(path, source));
+		assert.ok(before.files.every(file => predecessor.files.includes(file)));
 		await assertAdministrativeSourceUpdate(path, before.sha256);
 	}
 	for(const [path, before] of Object.entries(record.verifiers))
