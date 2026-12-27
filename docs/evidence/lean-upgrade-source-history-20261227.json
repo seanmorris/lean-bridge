@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "1793fa71a1dd33329288579d6482e0c7761b76e9",
+  "release": "87d12914b0b672c81c37aa34fffc5887f498eac6",
   "schemaVersion": 1,
   "updates": [
     {
@@ -13549,7 +13549,7 @@
       "previousSha256": "df58b10bbfb8a92c357b48c130dcacbff817f3ba166ccf4abc8ffd455ff3b1ef"
     },
     {
-      "currentSha256": "c6afcb62b85a2d43fe55fc7e236611377c99d9cdf2d2f9ce96537d7fea96d3c0",
+      "currentSha256": "7baa72241c56841491591ea89575cd7d042defbb4c5b6c5cef304b310201a7bb",
       "edits": [
         {
           "current": "import { leanToolchainPrefix } from \"./lean-toolchain.mjs\";\n",
@@ -13562,9 +13562,39 @@
           "start": 3715
         },
         {
+          "current": "export const callbackWitnessSource = `import Owned\n@[export owned_test_record_identity]\ndef recordIdentity (_ : Unit) : Array (Owned.Bundle → Owned.Bundle) := #[fun value => value]\n@[export owned_test_tree_identity]\ndef treeIdentity (_ : Unit) : Array (Owned.Tree → Owned.Tree) := #[fun value => value]\n`;\n",
+          "previous": "",
+          "start": 6603
+        },
+        {
+          "current": " * Keep historical compiler pins, but independently compile all three current modules.\n",
+          "previous": " * Keep historical compiler pins, but independently compile current carrier C.\n",
+          "start": 6914
+        },
+        {
+          "current": " * @param historicalDigests - Frozen compiler observations for the original input.\n",
+          "previous": " * @param historicalDigest - Frozen compiler observation for the original input.\n",
+          "start": 7222
+        },
+        {
+          "current": "export const callbackCompilerCDigests = async (input, carriers, historicalDigests) => {\n\tif(input.sourceIdentity.leanVersion === \"4.32.2\" && input.sourceIdentity.extractorSha256 === baselineExtractor)\n\t\treturn historicalDigests;\n\tconst key = sha256(canonicalJson({ identity: input.sourceIdentity, module: carriers.module, source: carriers.leanSource }));\n",
+          "previous": "export const callbackCarrierCDigest = async (input, carriers, historicalDigest) => {\n\tif(input.sourceIdentity.extractorSha256 === baselineExtractor) return historicalDigest;\n\tconst key = sha256(canonicalJson({ identity: input.sourceIdentity, source: carriers.leanSource }));\n",
+          "start": 7309
+        },
+        {
           "current": "\t\tconst prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);\n",
           "previous": "\t\tconst prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? \".toolchains/elan/toolchains/leanprover--lean4---v4.32.2\");\n",
-          "start": 7366
+          "start": 7762
+        },
+        {
+          "current": "\t\t\tawait run([\"-o\", \"Owned.olean\", \"-c\", \"Owned.c\", \"Owned.lean\"]);\n",
+          "previous": "\t\t\tawait run([\"-o\", \"Owned.olean\", \"Owned.lean\"]);\n",
+          "start": 8707
+        },
+        {
+          "current": "\t\t\tawait run([\"-o\", carriers.module + \".olean\", \"-c\", \"Carriers.c\", carriers.module + \".lean\"]);\n\t\t\tawait saveLakeFile(directory, \"Witness.lean\", callbackWitnessSource);\n\t\t\tawait run([\"-o\", \"Witness.olean\", \"-c\", \"Witness.c\", \"Witness.lean\"]);\n\t\t\tconst digests = {};\n\t\t\tfor(const path of [\"Owned.c\", \"Carriers.c\", \"Witness.c\"])\n\t\t\t\tdigests[path] = sha256(await readFile(join(directory, path)));\n\t\t\treturn Object.freeze(digests);\n",
+          "previous": "\t\t\tawait run([\"-c\", \"Carriers.c\", carriers.module + \".lean\"]);\n\t\t\treturn sha256(await readFile(join(directory, \"Carriers.c\")));\n",
+          "start": 9067
         }
       ],
       "path": "tests/helpers/callback-compiler-identity.mjs",
@@ -14864,22 +14894,42 @@
       "previousSha256": "e479e5a6c04b22b212cb29f7dd096aed94cdcfcd6f3d998ca757d524ac174f03"
     },
     {
-      "currentSha256": "dd9eae90a1474259ad87e0d3c999cd8ba6e274a405bd4818e388ab098c8b244f",
+      "currentSha256": "9d825fd1046380e81272b97d43560bc7ed0477801486151bb22ffd076da1ed8e",
       "edits": [
         {
-          "current": "import { assertCallbackCompilerPins, callbackCompilerInputAtBaseline, callbackCarrierCDigest } from \"./callback-compiler-identity.mjs\";\n",
+          "current": "import { assertCallbackCompilerPins, callbackCompilerInputAtBaseline, callbackCompilerCDigests, callbackWitnessSource } from \"./callback-compiler-identity.mjs\";\n",
           "previous": "import { callbackCompilerInputAtBaseline, callbackCarrierCDigest } from \"./callback-compiler-identity.mjs\";\n",
           "start": 223
         },
         {
           "current": "",
+          "previous": "const witness = `import Owned\n@[export owned_test_record_identity]\ndef recordIdentity (_ : Unit) : Array (Owned.Bundle → Owned.Bundle) := #[fun value => value]\n@[export owned_test_tree_identity]\ndef treeIdentity (_ : Unit) : Array (Owned.Tree → Owned.Tree) := #[fun value => value]\n`;\n",
+          "start": 2743
+        },
+        {
+          "current": "",
           "previous": "\t\tassert.equal(identity.leanVersion, \"4.32.2\");\n\t\tassert.equal(identity.leanCommit, \"f3b06c705e6c85f5314019d5d3baab0fec5b580c\");\n\t\tassert.equal(identity.leanCompilerSha256, \"e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550\");\n",
-          "start": 8158
+          "start": 7898
         },
         {
           "current": "\t\tassertCallbackCompilerPins(baseline, \"direct\", mode, combined, [compilerOutputs[`${mode}-${variant}`][0]]);\n",
           "previous": "\t\tassert.equal(hash(baseline.metadata), compilerOutputs[`${mode}-${variant}`][0]);\n",
-          "start": 8425
+          "start": 8165
+        },
+        {
+          "current": "\t\tconst compilerC = await callbackCompilerCDigests(item.input, carriers, {\n\t\t\t\"Owned.c\": combined ? \"548eb1e30a48a01b5b0023c8e4c2e4465231485d023356af3eee84c83f6af7e9\" : \"e82f27deb6ad1e97b6b2293e0248e566bf8f467fcc8a7061654d97b903e8805e\"\n\t\t\t, \"Carriers.c\": compilerOutputs[`${mode}-${variant}`][1]\n\t\t\t, \"Witness.c\": \"02568afb0b8a9ec59623a12d4ddf52f63b0ea79f71c5a312087fa240d0be9d96\"\n\t\t});\n",
+          "previous": "",
+          "start": 10242
+        },
+        {
+          "current": "\t\t\t...compilerC\n\t\t\t, \"Owned.lean\": sha256(lean)\n",
+          "previous": "\t\t\t\"Owned.lean\": sha256(lean)\n\t\t\t, \"Owned.c\": combined ? \"548eb1e30a48a01b5b0023c8e4c2e4465231485d023356af3eee84c83f6af7e9\" : \"e82f27deb6ad1e97b6b2293e0248e566bf8f467fcc8a7061654d97b903e8805e\"\n",
+          "start": 10657
+        },
+        {
+          "current": "\t\t\t, \"Witness.lean\": sha256(callbackWitnessSource)\n",
+          "previous": "\t\t\t, \"Carriers.c\": await callbackCarrierCDigest(item.input, carriers, compilerOutputs[`${mode}-${variant}`][1])\n\t\t\t, \"Witness.lean\": sha256(witness)\n\t\t\t, \"Witness.c\": \"02568afb0b8a9ec59623a12d4ddf52f63b0ea79f71c5a312087fa240d0be9d96\"\n",
+          "start": 10767
         }
       ],
       "path": "tests/helpers/owned-jvm-callback-result-runtime-evidence.mjs",
@@ -14940,6 +14990,33 @@
       ],
       "path": "tests/helpers/owned-perl-callback-result-runtime-evidence.mjs",
       "previousSha256": "f4a23ed85c310a92633104f8a35428656f844c62e4b877c0dfccdc8ecaecfb80"
+    },
+    {
+      "currentSha256": "f36be885ef58e7e1006f51fcd2334d00f13dad35b91da003d98f6afa19f22e3a",
+      "edits": [
+        {
+          "current": "import { callbackCompilerCDigests } from \"./callback-compiler-identity.mjs\";\n",
+          "previous": "import { callbackCarrierCDigest } from \"./callback-compiler-identity.mjs\";\n",
+          "start": 141
+        },
+        {
+          "current": "// Archived Lean 4.32.2 observations. New reports must match a fresh compile.\nconst originalCompilerC = {\n",
+          "previous": "// Observed compiler-output baselines, NOT independently rerun compilers. The\n// reconstructed source identity binds these bytes to their authored inputs.\nconst compilerC = {\n",
+          "start": 2905
+        },
+        {
+          "current": "\tconst compilerC = await callbackCompilerCDigests(item.input, carriers, { ...originalCompilerC, \"Carriers.c\": carrierC[mode] });\n\tfor(const [path, digest] of Object.entries(compilerC))\n",
+          "previous": "\tfor(const [path, digest] of Object.entries({ ...compilerC, \"Carriers.c\": await callbackCarrierCDigest(item.input, carriers, carrierC[mode]) }))\n",
+          "start": 8201
+        },
+        {
+          "current": "\tassert.equal(manifest.leanCommit, item.input.sourceIdentity.leanCommit);\n\tassert.equal(hash(manifest), item.input.sourceIdentity.leanVersion === \"4.37.1\"\n\t\t? \"b4e6240b72da665748c1fa1a38ca4fb59a85e3145213f6780eb1b00e4e20f71c\"\n\t\t: \"255677ee1518fb843080d403dab0bc01fc01625ebcb1acb062b80e591239cdba\");\n",
+          "previous": "\tassert.equal(hash(manifest), \"255677ee1518fb843080d403dab0bc01fc01625ebcb1acb062b80e591239cdba\");\n",
+          "start": 9889
+        }
+      ],
+      "path": "tests/helpers/owned-perl-callback-result-sanitizer-evidence.mjs",
+      "previousSha256": "ed81e20bd452c98ad954efd4237d0e688cfdb36fad2d4901a51e03778b340a63"
     },
     {
       "currentSha256": "39f5e59cb6d2940522b646de596af83c89810aa8dee16a07a0a8361a1f7234c2",
