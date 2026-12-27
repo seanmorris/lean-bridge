@@ -3,7 +3,7 @@
  *
  * @file
  */
-import { execFileSync } from "node:child_process";
+import { readGitSource } from "./git-source-batch.mjs";
 import { extname, posix } from "node:path";
 import { moduleSpecifiers } from "./module-closure.mjs";
 
@@ -26,9 +26,7 @@ export const recursiveCheckedRecordPerlEvidenceCases = Object.freeze([
  * @param revision - Full Git commit identity.
  * @param path - Repository-relative file path.
  */
-export const recursiveCheckedRecordPerlOriginal = (revision, path) => execFileSync(
-	"git", ["show", `${revision}:${path}`], { maxBuffer: 64 * 1024 * 1024 }
-);
+export const recursiveCheckedRecordPerlOriginal = (revision, path) => readGitSource(revision, path);
 
 const historicalClosure = (revision, entries) => {
 	const files = new Set();

@@ -24,6 +24,44 @@ const safePath = path => {
 };
 
 /**
+ * Read a single immutable source. A preload is only a hint: discovery of
+ * an unlisted dependency still reads its actual Git bytes.
+ *
+ * @param revision - Full Git commit.
+ * @param path - Repository-relative source path.
+ * @param limit - Preserve narrower per-reader file limits, including on a hit.
+ */
+export const readGitSource = (revision, path, limit = maxObjectBytes) => {
+	assert.match(revision, revisionPattern);
+	safePath(path);
+	assert.ok(Number.isSafeInteger(limit) && limit > 0 && limit <= maxObjectBytes);
+	const hit = gitSources.get(`${resolve(".")}\0${revision}\0${path}`);
+	if(hit === undefined)
+		return execFileSync("git", ["cat-file", "blob", `${revision}:${path}`]
+			, { maxBuffer: limit });
+	assert.ok(hit.length <= limit, path);
+	return Buffer.from(hit);
+};
+
+/**
+ * Prime the cache from an archive's source list. The caller must still
+ * discover the closure independently and compare every archived byte.
+ *
+ * @param index - Index with pinned producer and checker revisions.
+ */
+export const preloadGitSources = index => {
+	const allowed = [index.producerCommit, index.checkerCommit, index.archiveCommit];
+	const groups = Map.groupBy(index.selectedSources, item =>
+		typeof item === "string" ? index.producerCommit : item.revision);
+	for(const [revision, entries] of groups)
+	{
+		assert.ok(allowed.includes(revision), "Unexpected archive source revision");
+		readGitSourceBatch(entries.map(item =>
+			typeof item === "string" ? item : item.path), revision);
+	}
+};
+
+/**
  * Read a bounded set of exact Git blobs with one object query and bounded
  * batches. Callers authenticate the returned bytes against their evidence.
  *

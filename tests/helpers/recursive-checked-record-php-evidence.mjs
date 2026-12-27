@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { preloadGitSources } from "./git-source-batch.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { checkRecursiveCheckedRecordPhpControls } from "./recursive-checked-record-php-controls.mjs";
@@ -99,6 +100,7 @@ export const checkRecursiveCheckedRecordPhpEvidence = async (read = readFile, { 
 		assert.equal(sha256(toolchainLog), recursiveCheckedRecordPhpEvidenceToolchainLogSha256);
 		assert.equal(index.toolchainLogSha256, sha256(toolchainLog));
 		assert.match(toolchainLog.toString(), /Lean \(version 4\.32\.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release\)/u);
+		preloadGitSources(index);
 		const selectedSources = await recursiveCheckedRecordPhpEvidenceSources();
 		assert.deepEqual(index.selectedSources, selectedSources);
 		for(const source of selectedSources)

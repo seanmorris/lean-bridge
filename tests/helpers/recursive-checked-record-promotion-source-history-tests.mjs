@@ -9,6 +9,7 @@ import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
+import { preloadGitSources, readGitSource } from "./git-source-batch.mjs";
 import { finRefinementNormalizationPaths } from "./fin-refinement-source-history.mjs";
 import {
 	beforeRecursiveCheckedRecordPromotionSource
@@ -98,8 +99,32 @@ test("recursive checked-record promotion closes additions", async () => {
 	}
 });
 
+test("recursive source batches keep revision, path, byte and copy boundaries", () => {
+	const producerCommit = recursiveCheckedRecordPromotionPredecessor;
+	const path = "package.json";
+	const index = { producerCommit, selectedSources: [path] };
+	const expected = Buffer.from(git(["show", `${producerCommit}:${path}`]));
+	preloadGitSources(index);
+	const copy = readGitSource(producerCommit, path);
+	assert.deepEqual(copy, expected);
+	copy.fill(0);
+	assert.deepEqual(readGitSource(producerCommit, path), expected);
+	assert.throws(() => readGitSource(producerCommit, path, expected.length - 1)
+		, { code: "ERR_ASSERTION" });
+	for(const bad of ["../package.json", "/package.json", "package.json\nHEAD:README.md"])
+		assert.throws(() => preloadGitSources({ ...index, selectedSources: [bad] })
+			, { code: "ERR_ASSERTION" });
+	assert.throws(() => preloadGitSources({ ...index
+		, selectedSources: [{ revision: "0".repeat(40), path }] })
+	, /Unexpected archive source revision/u);
+	// Preloading is not an allowlist. The closure can discover more sources.
+	assert.deepEqual(readGitSource(producerCommit, "lean-toolchain")
+		, Buffer.from(git(["show", `${producerCommit}:lean-toolchain`])));
+});
+
 test("recursive checked-record inventory equals authenticated promotion", {
-	timeout: 900_000
+	// The cold, unbatched 11-lane replay took 935 s on a shared runner.
+	timeout: 1_200_000
 }, async () => {
 	const inventoryPath = "docs/type-surface.v1.json";
 	const original = JSON.parse(git(["show"

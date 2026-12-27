@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { preloadGitSources } from "./git-source-batch.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { checkRecursiveCheckedRecordPhpWasmCiRecords } from "./recursive-checked-record-php-wasm-ci-report.mjs";
@@ -67,6 +68,7 @@ export const checkRecursiveCheckedRecordPhpWasmEvidence = async (read = readFile
 			const value = files.get(path); assert.ok(Buffer.isBuffer(value), path); return value;
 		};
 		const expectedPaths = [];
+		preloadGitSources(index);
 		assert.deepEqual(index.selectedSources, recursiveCheckedRecordPhpWasmEvidenceSources());
 		for(const source of index.selectedSources)
 		{

@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { readGitSource } from "./git-source-batch.mjs";
 import { extname, posix } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { moduleSpecifiers } from "./module-closure.mjs";
@@ -101,9 +101,7 @@ export const recursiveCheckedRecordPhpEvidenceOriginal = (revision, path) => {
 		&& path.split("/").every(part => part && part !== "." && part !== "..")
 	, path);
 	const key = `${revision}:${path}`;
-	if(!sources.has(key)) sources.set(key, execFileSync(
-		"git", ["show", key], { maxBuffer: 64 * 1024 * 1024 }
-	));
+	if(!sources.has(key)) sources.set(key, readGitSource(revision, path));
 	return Buffer.from(sources.get(key));
 };
 

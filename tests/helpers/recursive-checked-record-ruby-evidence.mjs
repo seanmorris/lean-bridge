@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { preloadGitSources } from "./git-source-batch.mjs";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -53,6 +54,7 @@ export const checkRecursiveCheckedRecordRubyEvidence = async (reader = readFile,
 	assert.equal(index.loadCeiling, recursiveCheckedRecordRubyLoadCeiling);
 	assert.deepEqual(index.runtime, recursiveCheckedRecordRubyRuntime);
 	assert.deepEqual(index.interpreter, recursiveCheckedRecordRubyInterpreter);
+	preloadGitSources(index);
 	assert.deepEqual(index.selectedSources, recursiveCheckedRecordRubyEvidenceSources());
 	assert.deepEqual(index.files.map(file => file.path)
 		, (await treeFiles(root)).filter(path => path !== "index.json"));

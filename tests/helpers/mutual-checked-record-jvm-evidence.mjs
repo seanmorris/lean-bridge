@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { readGitSourceBatch } from "./git-source-batch.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import {
@@ -71,6 +72,8 @@ export const checkMutualCheckedRecordJvmEvidence = async (read = readFile) => {
 		assert.equal(sha256(bytes), entry.sha256, entry.path);
 		files.set(entry.path, bytes);
 	}
+	for(const { paths, commit } of index.sourceSnapshots)
+		readGitSourceBatch(paths, commit);
 	const snapshots = [
 		{ role: "producer", commit: mutualCheckedRecordJvmProducer
 			, paths: mutualCheckedRecordJvmProducerSources() }

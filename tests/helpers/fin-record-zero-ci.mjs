@@ -8,7 +8,7 @@ import { finContainerEdgeCiSelections } from "./fin-container-edge-ci.mjs";
 
 export const finRecordZeroCiSelections = Object.freeze([
 	...finContainerEdgeCiSelections.map(item => ({ ...item, workflow: "consumer-matrix.yml" }))
-	, { job: "perl", profiles: "perl", label: "perl", workflow: "perl-consumer.yml" }
+	, { job: "perl", profiles: "perl", label: "perl", workflow: "perl-consumer.yml", step: "type_corpus_perl" }
 ]);
 const flag = "LEAN_BRIDGE_FIN_RECORD_ZERO_PROFILES=";
 const paths = item => ["", "reviewed-"].map(prefix => `build/native-fin-record-zero/${prefix}${item.label}.json`);
@@ -106,18 +106,14 @@ export const assertFinRecordZeroWorkflow = (workflow, name) => {
 		assert.equal(job, item.job);
 		const step = workflow.slice(workflow.lastIndexOf("\n      - name: ", index), workflow.indexOf("\n      - name: ", index));
 		assert.doesNotMatch(step, /set \+e|\|\| true/u);
-		if(item.step)
-		{
-			assert.ok(step.includes(`\n        id: ${item.step}\n`));
-			assert.ok(workflow.includes(`steps.${item.step}.outcome != 'success'`));
-		}
-		else
-		{
-			// A step may be tolerated only when it has an id and a later step fails the job on its outcome.
-			const id = step.match(/\n {8}id: ([a-z][a-z0-9_]*)\n/u)?.[1];
-			assert.ok(!step.includes("continue-on-error:")
-				|| Boolean(id) && workflow.includes(`steps.${id}.outcome != 'success'`));
-		}
+		assert.ok(step.includes(`\n        id: ${item.step}\n`));
+		// A reference in a comment, a reporting step, or another job is not enforcement.
+		const later = workflow.slice(workflow.indexOf("\n      - name: ", index))
+			.split(/\n {2}[a-z][a-z0-9-]*:\n/u, 1)[0];
+		const guard = `steps.${item.step}.outcome != 'success'`;
+		assert.ok(later.split("\n").some((line, at, lines) =>
+			line.startsWith("        if: always() && ") && line.includes(guard)
+			&& lines[at + 1] === "        run: exit 1"), `Missing enforcement for ${item.label}`);
 		for(const path of paths(item))
 		{
 			const at = workflow.indexOf(`            ${path}\n`);

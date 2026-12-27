@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { preloadGitSources } from "./git-source-batch.mjs";
 import { readFile } from "node:fs/promises";
 import { posix } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -101,6 +102,7 @@ export const checkRecursiveCheckedRecordRustEvidence = async (
 			assert.ok(Buffer.isBuffer(value), path); return value;
 		};
 		const expectedPaths = [];
+		preloadGitSources(index);
 		const selectedSources = await recursiveCheckedRecordRustEvidenceSources();
 		assert.deepEqual(index.selectedSources, selectedSources);
 		for(const source of selectedSources)

@@ -45,6 +45,7 @@ test("Fin 0 CI refuses skipped producers, missing route reports, wrong selection
 			for(const changed of [
 				workflow.replace(`        id: ${id}\n`, "")
 				, workflow.replaceAll(`steps.${id}.outcome != 'success'`, "false")
+				, workflow.replaceAll("        run: exit 1\n", "        run: exit 0\n")
 			]) assert.throws(() => assertFinRecordZeroWorkflow(changed, name), item.label);
 		}
 	}
