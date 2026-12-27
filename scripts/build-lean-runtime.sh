@@ -133,10 +133,13 @@ fi
 
 # The generated stdlib makefile exports LEAN_CC=emcc; invoking Lake directly
 # would silently produce host objects.
+# Lake does not inherit CMake's archiver from LEANMAKE_OPTS. Use the target
+# SDK to index its own LTO bitcode instead of Lean's bundled host llvm-ar.
 "${init_build[@]}" \
   -C "$PATCHED_SOURCE/src" \
   -f "$CMAKE_BUILD/stdlib.make" \
   Init \
+  LEAN_AR="$LEAN_WASM_EMSDK/upstream/bin/llvm-ar" \
   LEAN_BASH="$(command -v bash)" \
   LAKE_EXTRA_ARGS=Init:static
 
