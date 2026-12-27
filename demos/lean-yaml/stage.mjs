@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { scannerProofs } from "../../integrations/l4yaml/scanner-proofs.mjs";
 
 const revision = "122064d0c853be8d6c2f4cd255c6fcd67acc4ae8";
 const [checkout, destination] = process.argv.slice(2);
@@ -110,7 +111,7 @@ for(const name of queue)
 	const file = join(root, path);
 	if(name !== entry)
 	{
-		const upstream = source(path);
+		const upstream = scannerProofs(name, source(path));
 		const original = path === backport.path ? applyBackport(upstream) : upstream;
 		const body = browserSource(name, original);
 		bytes += body.length;
