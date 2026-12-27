@@ -8,7 +8,7 @@ import { beforeWitPackageIntegration } from "./wit-package-source-history.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { historicalCompoundInputs } from "./historical-compound-inputs.mjs";
-import { nativeAllocationGuardHeader } from "../../src/build/native-allocation-guard.mjs";
+import { historicalGuardSha256 } from "./historical-native-guard.mjs";
 import { compoundReviewedIr as expandedCompounds } from "./compound-fixture.mjs";
 import { compoundReviewedIr as namedCompounds } from "./compound-source-fixture.mjs";
 import { assertRepeatedDotnetFamilies } from "./dotnet-repeat-observations.mjs";
@@ -72,7 +72,7 @@ const collection = (run, previous) => {
 	const api = "lean-bridge/dotnet/src/LeanBridge.Collections/Api.cs";
 	assert.deepEqual(run.installedFiles[api], previous.installedFiles[api]);
 	assert.equal(run.installedFiles[api].sha256, run.faults.apiSourceSha256);
-	assert.equal(run.installedFiles[guard].sha256, sha256(nativeAllocationGuardHeader));
+	assert.equal(run.installedFiles[guard].sha256, historicalGuardSha256);
 	assert.deepEqual(run.nativeLibraries, Object.fromEntries(Object.entries(run.deployment).filter(([path]) => path.startsWith("runtimes/"))));
 	for(const [path, file] of Object.entries(run.nativeLibraries))
 	{
@@ -130,7 +130,7 @@ export const assertDotnetInstalledRegressions = (runs, baselines, compoundSource
 				nativeFaults(run.nativeFaults, previous.nativeFaults);
 				const guard = "lean-bridge/component/allocation-guard.h";
 				assert.deepEqual(Object.keys(run.installedFiles), [...Object.keys(previous.installedFiles), guard].sort());
-				assert.equal(run.installedFiles[guard].sha256, sha256(nativeAllocationGuardHeader));
+				assert.equal(run.installedFiles[guard].sha256, historicalGuardSha256);
 			}
 			if(family !== "callables")
 			{

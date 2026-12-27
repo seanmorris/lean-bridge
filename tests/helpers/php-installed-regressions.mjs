@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { historicalCompoundInputs } from "./historical-compound-inputs.mjs";
-import { nativeAllocationGuardHeader } from "../../src/build/native-allocation-guard.mjs";
+import { historicalGuardSha256 } from "./historical-native-guard.mjs";
 import { compoundReviewedIr as expandedCompounds } from "./compound-fixture.mjs";
 import { compoundReviewedIr as namedCompounds } from "./compound-source-fixture.mjs";
 import { phpIsolationFlags } from "./type-corpus-php.mjs";
@@ -135,7 +135,7 @@ export const assertPhpFamilyExecutions = (runs, baselines, compoundTrees) => {
 			assert.equal(receipt.sourceIdentity.sourceTreeSha256, run.sourceTreeSha256);
 			assert.equal(receipt.runtimeIdentity, run.packages[0].runtimeIdentity);
 			assert.deepEqual(Object.keys(files).sort(), [...Object.keys(old.php.packageReceipt.files), "lean-bridge/component/allocation-guard.h", ...family === "callables" ? callableProvenance : []].sort());
-			assert.equal(files["lean-bridge/component/allocation-guard.h"].sha256, sha256(nativeAllocationGuardHeader));
+			assert.equal(files["lean-bridge/component/allocation-guard.h"].sha256, historicalGuardSha256);
 			assert.equal(files["native/linux-x64/libleanshared.so"].sha256, old.php.packageReceipt.files["native/linux-x64/libleanshared.so"].sha256);
 			assert.equal(files["src/Api.php"].sha256, php.declarationsSha256);
 			assert.equal(run.packages.length, 1);

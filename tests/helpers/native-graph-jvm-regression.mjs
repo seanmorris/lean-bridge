@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { checkGraphSources } from "./graph-receipt-pass.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { nativeAllocationGuardHeader } from "../../src/build/native-allocation-guard.mjs";
+import { historicalGuardSha256 } from "./historical-native-guard.mjs";
 import { assertCargoGraphSourceUpdate } from "./native-cargo-graph-regression.mjs";
 import { beforeWitPackageIntegration } from "./wit-package-source-history.mjs";
 
@@ -58,7 +58,7 @@ export const assertNativeGraphJvmRegression = async (lineage, original) => {
 		assert.equal(run.jvm.deployment["package.jar"].sha256, run.jvm.archiveSha256);
 		const guard = "META-INF/lean-bridge/component/allocation-guard.h";
 		assert.deepEqual(Object.keys(run.installedFiles).sort(), [...Object.keys(previous.installedFiles), guard].sort());
-		assert.equal(run.installedFiles[guard].sha256, sha256(nativeAllocationGuardHeader));
+		assert.equal(run.installedFiles[guard].sha256, historicalGuardSha256);
 		for(const [path, file] of Object.entries(run.installedFiles))
 			if(/\.(java|kt|class|kotlin_module)$/.test(path) && !/\/NativeAssets\.(java|class)$/.test(path))
 				assert.deepEqual(file, previous.installedFiles[path], path);
