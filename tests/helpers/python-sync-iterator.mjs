@@ -1,4 +1,5 @@
 /** @file Publish real immediate Lean cursors and install both Python wheel routes. */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import {execFile} from "node:child_process";
 import {copyFile,cp,mkdir,mkdtemp,readFile,rename,rm,writeFile} from "node:fs/promises";
@@ -49,7 +50,7 @@ test("synchronous iterators publish and run without a task or event loop",async 
 	const src=join(root,"producer");await mkdir(src);
 	await copyFile(join(fixture,"Counting.lean"),join(src,"Counting.lean"));
 	await copyFile("LICENSE",join(src,"LICENSE"));
-	await writeFile(join(src,"lean-toolchain"),"leanprover/lean4:v4.32.2\n");
+	await writeFile(join(src,"lean-toolchain"),leanToolchain + "\n");
 	await writeFile(join(src,"lakefile.toml"),'name = "counting"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Counting"\n');
 	const iterators=[p("numbers","next"),p("checked","checkedNext"),{...p("units","nextUnit"),close: "Counting.writes"}];
 	const cfg={

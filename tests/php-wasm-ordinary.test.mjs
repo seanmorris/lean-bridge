@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { chmod, cp, mkdir, mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -31,7 +32,7 @@ import { comparePhpWasmPreGraphArtifacts } from "./helpers/php-wasm-legacy-compa
 import { buildPhpWasmBrokerSnapshot } from "./helpers/php-wasm-broker-snapshot.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_PHP_WASM_ORDINARY_TEST === "1";
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), leanToolchainPrefix);
 const emsdkRoot = process.env.LEAN_BRIDGE_PHP_EMSDK ?? join(process.cwd(), ".toolchains/emsdk-php-wasm");
 const phpSource = process.env.LEAN_BRIDGE_PHP_SOURCE ?? join(process.cwd(), "build/php-wasm-sdk/php8.4-src");
 const leanRuntimeRoot = process.env.LEAN_BRIDGE_PHP_LEAN_RUNTIME ?? join(process.cwd(), `build/lean-runtime/${pins.leanCommit}-${pins.patchSetSha256}-browser-php-wasm-3.1.68`);

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile, readdir, realpath, rename, rm, statfs, symlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -129,7 +130,7 @@ const install = async (root, packages, host, diagnostic) => {
 export const preparePhpWasmGraphLoading = async (root, diagnostic) => {
 	const emsdkRoot = resolve(process.env.LEAN_BRIDGE_PHP_EMSDK ?? ".toolchains/emsdk-php-wasm");
 	const phpSource = resolve(process.env.LEAN_BRIDGE_PHP_SOURCE ?? "build/php-wasm-sdk/php8.4-src");
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const space = await statfs(root); assert.ok(Number(space.bavail) * Number(space.bsize) > 1024 ** 3, "PHP-Wasm loading gate needs 1 GiB of scratch headroom");
 	diagnostic("Building a fresh wasm32 runtime for multi-package loading");
 	const runtime = await buildPhpWasmCopiedRuntime({ emsdkRoot
@@ -158,7 +159,7 @@ def echo (value : Parcel) : Parcel := value
 end ${module}
 `;
 		await saveLakeFile(projectRoot, `${module}.lean`, source);
-		await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(projectRoot, "lakefile.toml", `name = "${name}"\nversion = "1.0.0"\n[[lean_lib]]\nname = "${module}"\n`);
 		await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({
 			schemaVersion: 1, modules: [module]

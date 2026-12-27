@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -36,7 +37,7 @@ for(const mode of ["ordinary", "reviewed"])
 		const componentRoot = join(author, "component"), releaseRoot = join(author, "packages");
 		const runtime = await prepareOwnedPhpWasmRuntime(directory), runtimeRoot = runtime.root;
 		const consuming = mode === "reviewed";
-		const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+		const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 		const emsdkRoot = resolve(process.env.LEAN_BRIDGE_PHP_EMSDK ?? ".toolchains/emsdk-php-wasm");
 		const phpSource = resolve(process.env.LEAN_BRIDGE_PHP_SOURCE ?? "build/php-wasm-sdk/php8.4-src");
 		const host = resolve(process.env.LEAN_BRIDGE_PHP_WASM_HOST ?? "build/php-wasm-host/node_modules/php-wasm");

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -80,7 +81,7 @@ export const callbackCarrierCDigest = async (input, carriers, historicalDigest) 
 	const key = sha256(canonicalJson({ identity: input.sourceIdentity, source: carriers.leanSource }));
 	if(!compiled.has(key)) compiled.set(key, (async () => {
 		const identity = input.sourceIdentity;
-		const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+		const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 		const lean = join(prefix, "bin/lean");
 		assert.equal(sha256(await readFile(lean)), identity.leanCompilerSha256);
 		const base = await readFile("tests/fixtures/onboarding/owned-aggregates/Owned.lean", "utf8");

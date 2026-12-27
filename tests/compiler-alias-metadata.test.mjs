@@ -3,8 +3,10 @@
  *
  * @file
  */
+import { fixtureLeanVersion, leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { assertRecursiveSourceHistory } from "./helpers/recursive-source-history.mjs";
+import { beforeInstalledReleaseSource } from "./helpers/installed-release-source-history.mjs";
 import test from "node:test";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -63,15 +65,20 @@ test("recorded aliases cover installed source paths and all npm execution contex
 	const bytes = await readFile("docs/evidence/npm-aliases-20260921.json");
 	assert.equal(sha256(bytes), "b169dc438ff64f0f823db733aa7d9f0beaa8ef97f502b5ff700a5f986b46c9d0");
 	const record = JSON.parse(bytes);
-	const lineage = JSON.parse(await readFile("docs/evidence/recursive-copied-metadata-20260922.json"));
+	const lineageBytes = await readFile("docs/evidence/recursive-copied-metadata-20260922.json");
+	assert.equal(sha256(lineageBytes), "6e7ef127631ae69456fce57250b37dca8b9a517a8fd67d09e31caa000cc0309d");
+	const lineage = JSON.parse(lineageBytes);
 	assert.equal(lineage.schemaVersion, 1);
 	assert.deepEqual(lineage.historicalReceipt, { path: "docs/evidence/npm-aliases-20260921.json", sha256: sha256(bytes) });
 	assert.deepEqual(Object.keys(lineage.sources), ["tests/compiler-alias-metadata.test.mjs"]);
 	for(const [path, previousSha256] of Object.entries(record.sourceHashes))
 	{
-		const currentSha256 = sha256(await readFile(path));
 		if(path === "tests/compiler-alias-metadata.test.mjs")
+		{
+			const source = beforeInstalledReleaseSource(path, await readFile(path), lineage.sources[path].currentSha256);
+			const currentSha256 = sha256(source);
 			assert.deepEqual(lineage.sources[path], { previousSha256, currentSha256 });
+		}
 		else await assertRecursiveSourceHistory("npm-aliases-20260921", path, previousSha256);
 	}
 	assert.deepEqual(record.runs.map(run => run.path), ["ordinary-source", "reviewed-ir"]);
@@ -103,12 +110,12 @@ test("fresh alias metadata agrees across profiles and rejects changed reviewed i
 		, timeoutMs: 120000 });
 	await cp(join(root, "tests/fixtures/onboarding/npm-aliases/Aliases.lean"), join(directory, "Aliases.lean"));
 	await capture(["-o", "Aliases.olean", "Aliases.lean"]);
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, modules: [{ name: "Aliases", sourcePath: "Aliases.lean", sourceSha256: sha256(await readFile(join(directory, "Aliases.lean"))), interfaceSha256: (await identifyLeanInterface(join(directory, "Aliases.olean"))).interfaceSha256 }]
 		, extractorSha256: sha256(await readFile(extractor))
 		, leanCompilerSha256: sha256(await readFile(lean)) };
 	const nativeIdentity = {
-		leanVersion: "4.32.2"
+		leanVersion: fixtureLeanVersion
 		, leanCommit: (await capture(["--githash"])).stdout.trim()
 		, sourceTreeSha256: sha256(canonicalJson(context.modules))
 		, leanCompilerSha256: context.leanCompilerSha256

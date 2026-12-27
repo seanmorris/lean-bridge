@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import "./helpers/reviewed-subtype-build-tests.mjs";
 import { lstat, mkdtemp, readFile, rm } from "node:fs/promises";
@@ -61,7 +62,7 @@ test("fresh Lean checks review identities, record layouts, selection and drift b
 	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-reviewed-source-test-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));
 	const root = join(directory, "project"), outputRoot = join(directory, "component");
-	await saveLakeFile(root, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(root, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(root, "lakefile.toml", 'name = "sample"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Entry"\n');
 	await saveLakeFile(root, "Elsewhere.lean", "namespace Elsewhere\ndef secret : UInt32 := 9\nend Elsewhere\n");
 	await saveLakeFile(root, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1, modules: ["Entry"] }));
@@ -100,7 +101,7 @@ test("fresh Lean checks review identities, record layouts, selection and drift b
 			return result;
 		} };
 		const options = { projectRoot: root, outputRoot
-			, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+			, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 			, targets: ["c"], profile: "native-library-v1"
 			, receiptName: "native-component.json"
 			, createModel: createNativeModel, runner
@@ -130,8 +131,8 @@ test("fresh scalar compilation binds reviewed requests and rejects disagreement 
 	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-reviewed-scalar-test-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));
 	const root = join(directory, "project"), engineRoot = process.cwd();
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
-	await saveLakeFile(root, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
+	await saveLakeFile(root, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(root, "lakefile.toml", 'name = "sample"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Entry"\n');
 	await saveLakeFile(root, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1, modules: ["Entry"] }));
 	await saveLakeFile(root, "Entry.lean", source);

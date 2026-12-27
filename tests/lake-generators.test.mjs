@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, chmod, cp, lstat, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -15,7 +16,7 @@ import { lakeGeneratorFixture as fixture } from "./helpers/lake-generator.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_LAKE_GENERATOR_TEST === "1";
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), leanToolchainPrefix);
 const errorText = error => `${error.message}\n${JSON.stringify(error.details)}`;
 
 for(const variant of ["shop", "telemetry"]) test(`${variant} generates identical relocated Lean/header outputs and compiles them`, { skip: !enabled }, async t => {

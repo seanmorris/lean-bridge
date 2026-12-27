@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -159,7 +160,7 @@ size_t owned_test_identities(void) {
 	}
 	else
 	{
-		const prefix = resolve(".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+		const prefix = resolve(leanToolchainPrefix);
 		const { metadata: captured, ...selection } = compiled.sourceIdentity.request;
 		const borrowed = { ownership: "borrow", lifetime: { scope: "receiver", anchor: "receiver" } };
 		for(const [name, contract] of [

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion, leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -56,7 +57,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`fresh Lean preserves callable 
 }, async t => {
 	const root = process.cwd(), directory = await mkdtemp(join(tmpdir(), "lean-bridge-callback-result-metadata-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));
-	const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const lean = join(prefix, "bin/lean"), extractor = join(root, "src/analyze/NativeExports.lean");
 	const run = args => processBuildRunner.capture({
 		command: lean, args, cwd: directory
@@ -66,7 +67,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`fresh Lean preserves callable 
 	await saveLakeFile(directory, "Owned.lean", source); await run(["-o", "Owned.olean", "Owned.lean"]);
 	const compiledInterface = await identifyLeanInterface(join(directory, "Owned.olean"));
 	const configuration = await ownedCallbackResultConfiguration(), review = capture(ownedCallbackResultReviewedIr());
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, extractorSha256: sha256(await readFile(extractor))
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, ...mode === "reviewed" ? { reviewedBindingIrSha256: sha256(canonicalJson(review)) } : {}
@@ -88,7 +89,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`fresh Lean preserves callable 
 	for(const type of callbacks.filter(type => type.callable.result.ownership === "borrow"))
 		assert.equal(type.callable.result.lifetime.anchor, `arg${type.callable.parameters.length - 1}`);
 	const config = mode === "reviewed" ? { schemaVersion: 1, modules: ["Owned"] } : configuration;
-	const sourceIdentity = { request, leanVersion: "4.32.2"
+	const sourceIdentity = { request, leanVersion: fixtureLeanVersion
 		, leanCommit: (await run(["--githash"])).stdout.trim()
 		, leanCompilerSha256: context.leanCompilerSha256
 		, extractorSha256: context.extractorSha256

@@ -1,4 +1,5 @@
 /** @file Verify which parts of a CPAN worker can carry an object and which can call Perl. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { appendFile, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -17,7 +18,7 @@ test("a CPAN worker can carry a Perl object but cannot call its members on a Lea
 	const root=await mkdtemp(join(tmpdir(),"perl-worker-source-"));
 	t.after(()=>rm(root,{recursive: true,force: true}));
 	const project=join(root,"source"), cfg=await preparePerlWorkerProject(project);
-	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??leanToolchainPrefix);
 	const build=async ()=>{
 		const inventory=await inspectLeanProject(project), component=elaboratedComponent(inventory.project);
 		const source=await openHostProjectSource({project,inventory,component,targets: ["cpan"],leanPrefix});

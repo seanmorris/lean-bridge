@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -34,7 +35,7 @@ test("recursive WIT calls real Lean through the Component Model on both authorin
 	{
 		const root = join(directory, reviewed ? "reviewed" : "ordinary"), project = join(root, "project");
 		await saveLakeFile(project, "Recursive.lean", original);
-		await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(project, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
 		await saveLakeFile(project, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1, modules: ["Recursive"], ...reviewed ? {} : { exports: reviewedIr.declarations.map(item => item.source.declaration) } }));
 		if(reviewed) await saveLakeFile(project, "reviewed.binding-ir.json", canonicalJson(reviewedIr));

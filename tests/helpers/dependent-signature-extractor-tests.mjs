@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import {
@@ -49,7 +50,7 @@ test("fresh Lean extracts the live earlier Nat dependency on both author routes"
 	));
 	t.after(() => rm(directory, { recursive: true, force: true }));
 	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX
-		?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2", "bin/lean");
+		?? leanToolchainPrefix, "bin/lean");
 	const extractor = resolve("src/analyze/NativeExports.lean");
 	const source = resolve(dependentSignatureFixture, "DependentSignatures.lean");
 	await copyFile(source, join(directory, "DependentSignatures.lean"));
@@ -79,7 +80,7 @@ test("fresh Lean extracts the live earlier Nat dependency on both author routes"
 	));
 	const sourceBytes = await readFile(source);
 	const context = {
-		toolchain: "leanprover/lean4:v4.32.2"
+		toolchain: leanToolchain
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, extractorSha256: sha256(await readFile(extractor))
 		, modules: [{

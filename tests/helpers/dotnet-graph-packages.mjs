@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, readFile, readdir, realpath, rename, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -30,7 +31,7 @@ const select = values => values.sort((a, b) => a.localeCompare(b, undefined, { n
 const prepare = async ({ author, handoff, environment, reviewed, diagnostic }) => {
 	const projectRoot = join(author, "project"), outputRoot = join(author, "release"), ir = nativeRecursiveReviewedIr();
 	await saveLakeFile(projectRoot, "Recursive.lean", await nativeRecursiveSource());
-	await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(projectRoot, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
 	await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({
 		schemaVersion: 1, modules: ["Recursive"]

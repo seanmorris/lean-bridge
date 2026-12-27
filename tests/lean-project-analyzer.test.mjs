@@ -4,6 +4,7 @@
  * @file
  */
 
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -37,7 +38,7 @@ const snapshot = async root => {
 const makePureProject = async () => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-analyze-pure-"));
 	await writeFile(join(root, "lakefile.toml"), 'name = "sample"\nversion = "1.2.3"\n');
-	await writeFile(join(root, "lean-toolchain"), "leanprover/lean4:v4.32.2\n");
+	await writeFile(join(root, "lean-toolchain"), leanToolchain + "\n");
 	await writeFile(join(root, "Main.lean"), `namespace Sample.Api
 
 /-- Cap a natural number at a limit. -/

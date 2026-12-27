@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -100,7 +101,7 @@ export const checkNativeRecursiveTransport = async (directory, { component = fal
 	{
 		const project = join(directory, "project");
 		await saveLakeFile(project, "Recursive.lean", original);
-		await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(project, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
 		await saveLakeFile(project, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1, modules: ["Recursive"], ...reviewed ? {} : { exports: selection.exports } }));
 		if(reviewed) await saveLakeFile(project, "reviewed.binding-ir.json", canonicalJson(nativeRecursiveReviewedIr()));
@@ -119,7 +120,7 @@ export const checkNativeRecursiveTransport = async (directory, { component = fal
 	{
 		await run(lean, ["-o", "Recursive.olean", "-c", "Recursive.c", "Recursive.lean"]);
 		const identity = {
-			toolchain: "leanprover/lean4:v4.32.2"
+			toolchain: leanToolchain
 			, modules: [{ name: "Recursive", sourcePath: "Recursive.lean", sourceSha256: sha256(original), interfaceSha256: (await identifyLeanInterface(join(directory, "Recursive.olean"))).interfaceSha256 }]
 			, extractorSha256: sha256(await readFile(extractor))
 			, leanCompilerSha256: sha256(await readFile(lean))

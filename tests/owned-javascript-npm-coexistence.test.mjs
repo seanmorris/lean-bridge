@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { browserRuntimePath, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -45,14 +46,14 @@ for(const reviewed of [false, true]) test(`installed ${reviewed ? "reviewed" : "
 		, exports: ["Compounds.classify", "Compounds.next", "Compounds.transform", "Compounds.duplicate"]
 		, targets: { npm: { name: copiedName, version: "1.0.0" } } }));
 	const sourceStates = await Promise.all([ownedProject, copiedProject].map(lakeInputState));
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const runtimeRoot = resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy");
 	const ownedRoot = join(producer, "owned-compiled"), copiedRoot = join(producer, "copied-compiled");
 	try
 	{
 		await buildOwnedJavaScriptWasmComponent({ projectRoot: ownedProject
 			, outputRoot: ownedRoot, leanPrefix
-			, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser")
+			, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? browserRuntimePath)
 			, emsdkRoot: resolve(process.env.LEAN_WASM_EMSDK ?? ".toolchains/emsdk") });
 		const entryIntent = await prepareLakeEntryIntent({ projectRoot: copiedProject });
 		const inputRoot = join(producer, "copied-input"), requestPath = join(producer, "request.json");

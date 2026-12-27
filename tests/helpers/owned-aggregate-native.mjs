@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion, leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -32,7 +33,7 @@ export const compileOwnedAggregateFixture = async (t, options = {}) => {
 		, env: { ...process.env, ...env }
 		, timeoutMs: options.stepTimeoutMs ?? 180000 })
 		.catch(error => { throw new Error(`${error.message}\n${JSON.stringify(error.details ?? {})}`, { cause: error }); });
-	const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(root, ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2"));
+	const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(root, leanToolchainPrefix));
 	const lean = join(prefix, "bin/lean"), extractor = join(root, "src/analyze/NativeExports.lean");
 	const capture = args => run(lean, args, { LEAN_PATH: directory, PATH: `${join(prefix, "bin")}:${process.env.PATH}` });
 	const fixture = join(root, "tests/fixtures/onboarding", options.fixture ?? "owned-aggregates");
@@ -56,7 +57,7 @@ export const compileOwnedAggregateFixture = async (t, options = {}) => {
 	await saveLakeFile(directory, "Owned.lean", source);
 	await capture(["-o", "Owned.olean", "-c", "Owned.c", "Owned.lean"]);
 	const identity = await identifyLeanInterface(join(directory, "Owned.olean"));
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, ...(reviewedBindingIr ? { reviewedBindingIrSha256: sha256(canonicalJson(reviewedBindingIr)) } : {})
 		, extractorSha256: sha256(await readFile(extractor))
 		, leanCompilerSha256: sha256(await readFile(lean))
@@ -71,7 +72,7 @@ export const compileOwnedAggregateFixture = async (t, options = {}) => {
 	const metadata = JSON.parse((await capture(["--run", extractor, "--metadata", "request.json"])).stdout);
 	assert.deepEqual(metadata.diagnostics, []);
 	const capturedConfiguration = reviewedBindingIr ? reviewedConfiguration : options.configuration ? config : null;
-	const sourceIdentity = { request, leanVersion: "4.32.2"
+	const sourceIdentity = { request, leanVersion: fixtureLeanVersion
 		, ...(reviewedBindingIr ? { reviewedBindingIr } : {})
 		, ...(capturedConfiguration ? {
 			exportConfigurationSource: canonicalJson(capturedConfiguration)

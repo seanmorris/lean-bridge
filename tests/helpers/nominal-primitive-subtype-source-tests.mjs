@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -38,7 +39,7 @@ test("fresh Lean nominal primitives preserve nineteen bases and reject false con
 	});
 	const reports = process.env.LEAN_BRIDGE_NOMINAL_PRIMITIVE_SUBTYPE_REPORTS;
 	if(reports) await mkdir(reports, { recursive: false });
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2", "bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix, "bin/lean");
 	const extractor = resolve("src/analyze/NativeExports.lean");
 	const environment = { ...process.env, LEAN_PATH: directory
 		, LEAN_NUM_THREADS: "1", OMP_NUM_THREADS: "1", MAKEFLAGS: "-j1"
@@ -77,7 +78,7 @@ test("fresh Lean nominal primitives preserve nineteen bases and reject false con
 			, interfaceSha256: identity.interfaceSha256 };
 	};
 	const module = await compileModule(nominalPrimitiveSubtypeModule, await readFile(join(nominalPrimitiveSubtypeFixture, `${nominalPrimitiveSubtypeModule}.lean`), "utf8"));
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, extractorSha256: sha256(await readFile(extractor)), modules: [module] };
 	const extract = async (profile, route, selected, review, context) => {

@@ -1,4 +1,5 @@
 /** @file Compile the JVM class-worker contract and challenge its selection, effects and ownership. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { appendFile, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -21,7 +22,7 @@ test("real JVM workers carry classes but cannot call their members on Lean threa
 	const root = await mkdtemp(join(tmpdir(), "jvm-worker-source-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const project = join(root, "source"), cfg = await prepareJvmWorkerProject(project);
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const build = async () => {
 		const inventory = await inspectLeanProject(project), component = elaboratedComponent(inventory.project);
 		const source = await openHostProjectSource({ project, inventory, component, targets: ["maven"], leanPrefix });

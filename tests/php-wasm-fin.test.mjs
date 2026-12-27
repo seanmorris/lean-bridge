@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -191,7 +192,7 @@ test("PHP-Wasm preserves scalar, structural and owned checks while mixed copied 
 				?? value.metadata.modules[0].declarations.map(item => item.identity)
 		});
 		const modules = value.sourceIdentity.request.metadata.modules;
-		const identity = { toolchain: "leanprover/lean4:v4.32.2", modules, leanCompilerSha256: value.sourceIdentity.leanCompilerSha256, extractorSha256: value.sourceIdentity.extractorSha256 };
+		const identity = { toolchain: leanToolchain, modules, leanCompilerSha256: value.sourceIdentity.leanCompilerSha256, extractorSha256: value.sourceIdentity.extractorSha256 };
 		value.sourceIdentity.request = { ...selection, metadata: createMetadataRequest(selection, identity).metadata };
 		value.metadata.producer.invocationIdentitySha256 = value.sourceIdentity.request.metadata.invocationIdentitySha256;
 		return { ...value, component: value.component ?? component };
@@ -284,7 +285,7 @@ test("relocated PHP-Wasm packages check Fin before Lean in Node and browser host
 });
 
 const reviewedLean = process.env.LEAN_BRIDGE_PHP_WASM_REVIEWED_FIN_LEAN_TEST === "1";
-const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 /**
  * Elaborate a fixture with a review into the wasm32 model and compile its Lean adapter, stopping before any C or
  * Emscripten step; the model, or the refusal, comes from fresh Lean.

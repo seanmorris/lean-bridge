@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion, leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -54,7 +55,7 @@ test("fresh Lean extracts structural Subtypes with exact per-site choices and re
 	const reports = process.env.LEAN_BRIDGE_STRUCTURAL_SUBTYPE_EXTRACTOR_REPORTS;
 	if(reports) await mkdir(reports, { recursive: false });
 	const source = "tests/fixtures/onboarding/structural-subtypes/StructuralSubtypes.lean";
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2", "bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix, "bin/lean");
 	const extractor = resolve("src/analyze/NativeExports.lean");
 	const environment = { ...process.env, LEAN_PATH: directory, PATH: `${dirname(lean)}:${process.env.PATH ?? "/usr/bin:/bin"}` };
 	const run = async (args, command = lean) => {
@@ -70,7 +71,7 @@ test("fresh Lean extracts structural Subtypes with exact per-site choices and re
 		, sourcePath: "StructuralSubtypes.lean"
 		, sourceSha256: sha256(await readFile(source))
 		, interfaceSha256: interfaceIdentity.interfaceSha256 };
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, extractorSha256: sha256(await readFile(extractor))
 		, modules: [moduleIdentity] };
@@ -109,7 +110,7 @@ test("fresh Lean extracts structural Subtypes with exact per-site choices and re
 				const leanCommit = /commit ([a-f0-9]{40})/.exec(version.stdout)?.[1];
 				assert.ok(leanCommit, version.stdout);
 				const olean = await readFile(join(directory, "StructuralSubtypes.olean"));
-				const sourceIdentity = { leanVersion: "4.32.2", leanCommit
+				const sourceIdentity = { leanVersion: fixtureLeanVersion, leanCommit
 					, leanCompilerSha256: context.leanCompilerSha256
 					, extractorSha256: context.extractorSha256
 					, sourceTreeSha256: sha256(canonicalJson([moduleIdentity]))

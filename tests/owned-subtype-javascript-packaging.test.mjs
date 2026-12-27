@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { browserRuntimePath, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -24,7 +25,7 @@ import {
 
 const enabled = process.env.LEAN_BRIDGE_OWNED_SUBTYPE_JS_TEST === "1";
 const target = resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME
-	?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser");
+	?? browserRuntimePath);
 const prepared = resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT
 	?? "build/lean-link-spike", "lazy");
 const output = resolve("build/owned-subtype-javascript-packaging/report.json");
@@ -115,7 +116,7 @@ for(const reviewed of [false, true]) test(`installed ${reviewed ? "reviewed" : "
 		const built = await buildOwnedJavaScriptWasmComponent({
 			projectRoot: project, outputRoot: componentRoot
 			, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX
-				?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+				?? leanToolchainPrefix)
 			, leanRuntimeRoot: target
 			, emsdkRoot: resolve(process.env.LEAN_WASM_EMSDK ?? ".toolchains/emsdk")
 		});

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rm, statfs, symlink } from "node:fs/promises";
@@ -154,7 +155,7 @@ export const runNpmCorpusLibrary = async (t, library, profiles, { path = "ordina
 	assert.ok(profiles.length > 0 && profiles.every(profile => corpusProfiles[profile]?.transport === "wasm"));
 	const space = await statfs(tmpdir());
 	assert.ok(Number(space.bavail) * Number(space.bsize) >= 3 * 1024 ** 3, "Corpus builds need 3 GiB of free scratch space");
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const environment = { ...process.env, LEAN_BRIDGE_LEAN: join(leanPrefix, "bin/lean") };
 	const runtimeRoot = resolve(process.env.LEAN_BRIDGE_LAKE_RUNTIME_ROOT ?? "build/lean-link-spike/lazy");
 	const signatures = corpusProfileSignatures(library, profiles[0]);

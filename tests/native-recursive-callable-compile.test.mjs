@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -179,7 +180,7 @@ test("fresh ordinary and reviewed native recursive callback carriers execute on 
 		command, args, cwd, env: { ...process.env, ...env }, timeoutMs: 180_000
 	})
 		.catch(error => { throw new Error(JSON.stringify(error.details ?? error.message), { cause: error }); });
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const runtime = await buildNativeSharedRuntime({ outputRoot: join(root, "runtime"), leanPrefix });
 	const reports = [];
 	for(const reviewed of [false, true])

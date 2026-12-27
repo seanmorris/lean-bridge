@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -62,7 +63,7 @@ test("Cargo packages all retained-task templates and does not opt an unspecified
 		, selection
 		, metadata: { kind: "lean-bridge-host-export-metadata"
 			, schemaVersion: 1
-			, leanVersion: "4.32.2"
+			, leanVersion: fixtureLeanVersion
 			, entries: [{ ...entry, module: "Lab", hostMembers: [] }] } };
 	const api = reconcileHostExports(facts).api;
 	const optionsWithDocs = { api, prefix: gen.prefix, entries: [entry]

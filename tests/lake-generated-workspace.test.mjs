@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, chmod, cp, mkdir, readFile, readdir, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -19,7 +20,7 @@ import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_LAKE_GENERATOR_TEST === "1";
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.37.1");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), leanToolchainPrefix);
 const errorText = error => `${error.message}\n${JSON.stringify(error.details)}`;
 const owned = async () => (await readdir(tmpdir())).filter(name => new RegExp(`^lean-bridge-generated-(workspace|resolution)-${process.pid}-`).test(name)).sort();
 const prepare = async (t, context) => {

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, cp, mkdir, mkdtemp, readFile, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -111,7 +112,7 @@ for(const reviewed of [false, true]) test(`installed ${reviewed ? "reviewed" : "
 		, canonicalJson(ownedSubtypeCallbackPackageReviewedIr()));
 	const perls = perlGraphCommands(), before = await lakeInputState(author);
 	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX
-		?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+		?? leanToolchainPrefix);
 	const environment = { ...process.env, LEAN_BRIDGE_PERLS: JSON.stringify(perls)
 		, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix };
 	const cli = resolve("scripts/lean-bridge.mjs");

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { runSdkApplication } from "./helpers/installed-sdk-application.mjs";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
@@ -24,7 +25,7 @@ import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { checkGmpCopiedFaults } from "./helpers/c-gmp-faults.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_NATIVE_C_TEST === "1";
-const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2"), LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
+const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), leanToolchainPrefix), LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
 const run = (command, args, cwd, env = environment) => processBuildRunner.capture({ command, args, cwd, env });
 const json = async path => JSON.parse(await readFile(path, "utf8"));
 const scalars = [
@@ -39,7 +40,7 @@ const scalars = [
 ];
 
 const project = async (root, name) => {
-	await saveLakeFile(root, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(root, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(root, "lakefile.toml", `name = "${name.toLowerCase()}"\nversion = "1.0.0"\n[[lean_lib]]\nname = "${name}"\n`);
 	await saveLakeFile(root, `${name}.lean`, `namespace ${name}
 structure ZLeaf where

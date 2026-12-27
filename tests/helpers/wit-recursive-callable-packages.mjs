@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { link, mkdir, readFile, readdir, rename, rm, statfs, symlink } from "node:fs/promises";
 import { basename, join } from "node:path";
@@ -35,7 +36,7 @@ const prepare = async ({ author, handoff, environment, reviewed, diagnostic, fix
 	await saveLakeFile(author, "Documentation.lean", documentation.author);
 	await runCopied(join(environment.LEAN_BRIDGE_LEAN_PREFIX, "bin/lean"), ["Documentation.lean"], author, environment);
 	await saveLakeFile(projectRoot, "Structured.lean", fixture.source);
-	await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(projectRoot, "lakefile.toml", 'name = "structured"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Structured"\n');
 	await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1
 		, modules: ["Structured"]

@@ -1,4 +1,5 @@
 /** @file Execute generated host member adapters against real public JDK classes. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -71,7 +72,7 @@ test("compiled Lean calls a real Java method and preserves faults across the ser
 	const root = await mkdtemp(join(tmpdir(), "jvm-native-members-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const fixture = resolve("tests/fixtures/jvm-host-members"), backend = resolve("src/backends/jvm");
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const java = process.env.JAVA_HOME ?? dirname(dirname(await realpath((await run("which", ["javac"], root, process.env)).trim())));
 	const env = { ...process.env, LEAN_NUM_THREADS: "1", LEAN_PATH: root, LEAN_SRC_PATH: root, LEAN_SYSROOT: lean };
 	const tool = (name, args) => run(name, args, root, env);

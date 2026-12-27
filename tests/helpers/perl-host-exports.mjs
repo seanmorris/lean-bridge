@@ -1,4 +1,5 @@
 /** @file Run generated application-facing Perl calls against a single precompiled Lean library. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import {execFile} from "node:child_process";
 import {appendFile,copyFile,mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
@@ -20,7 +21,7 @@ test("compiler-selected public Perl operations share one non-Perl Lean ELF acros
 	const root=await mkdtemp(join(tmpdir(),"public-perl-host-"));
 	t.after(()=>rm(root,{recursive: true,force: true}));
 	const project=join(root,"project"), app=join(root,"xs"), cc=process.env.CC??"cc";
-	const lean=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const lean=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??leanToolchainPrefix);
 	const sdk=process.env.LEAN_BRIDGE_TEST_NATIVE_RUNTIME??join(root,"runtime");
 	if(!process.env.LEAN_BRIDGE_TEST_NATIVE_RUNTIME) await buildNativeSharedRuntime({outputRoot: sdk,leanPrefix: lean,cc});
 	const call=async(cmd,args,cwd=app,env=process.env)=>{

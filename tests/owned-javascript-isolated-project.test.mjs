@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { browserRuntimePath, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -21,9 +22,9 @@ for(const reviewed of [false, true]) test(`public ${reviewed ? "reviewed" : "ord
 	const { root, directory } = await ownedAnalysisFixture(t, reviewed);
 	const before = await lakeInputState(root), invocations = [];
 	const compilerEnvironment = { ...process.env
-		, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk")
-		, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser") };
+		, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? browserRuntimePath) };
 	const runner = { capture: async request => {
 		if(request.command === "unavailable-docker") throw Object.assign(new Error("Test Docker is unavailable"), { code: "ENOENT" });
 		assert.equal(request.command, "test-nix");

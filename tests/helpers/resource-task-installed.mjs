@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { runSdkApplication } from "./installed-sdk-application.mjs";
 import { execFile } from "node:child_process";
@@ -28,7 +29,7 @@ const run = async (bin, args, cwd, env) => {
 	{ throw new Error(`${e.message}\n${e.stdout}\n${e.stderr}`, { cause: e }); }
 };
 const on = process.env.LEAN_BRIDGE_TASK_RESOURCE_TEST === "1", replay = process.env.LEAN_BRIDGE_TASK_RESOURCE_REPLAY;
-const env = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2"), LEAN_NUM_THREADS: "1" };
+const env = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix), LEAN_NUM_THREADS: "1" };
 const scratch = async t => {
 	const root = await mkdtemp(join(tmpdir(), "resource-task-")); t.after(() => rm(root, { recursive: true, force: true })); return root;
 };

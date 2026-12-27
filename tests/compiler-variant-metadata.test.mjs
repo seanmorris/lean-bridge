@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -402,7 +403,7 @@ test("fresh Lean constructor facts agree across profiles and with independent re
 	await cp(join(root, "tests/fixtures/structured-types/Shapes.lean"), join(directory, "Shapes.lean"));
 	await capture(["-o", "Shapes.olean", "Shapes.lean"]);
 	const source = await readFile(join(directory, "Shapes.lean"));
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, modules: [{ name: "Shapes", sourcePath: "Shapes.lean"
 			, sourceSha256: sha256(source)
 			, interfaceSha256: (await identifyLeanInterface(join(directory, "Shapes.olean"))).interfaceSha256 }]
@@ -483,7 +484,7 @@ test("fresh Lean recursive graphs preserve mutual recursion, aliases and reviewe
 	await writeFile(join(directory, "Recursive.lean"), fixture + stress);
 	await capture(["-o", "Recursive.olean", "Recursive.lean"]);
 	const source = await readFile(join(directory, "Recursive.lean"));
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, modules: [{ name: "Recursive", sourcePath: "Recursive.lean"
 			, sourceSha256: sha256(source)
 			, interfaceSha256: (await identifyLeanInterface(join(directory, "Recursive.olean"))).interfaceSha256 }]

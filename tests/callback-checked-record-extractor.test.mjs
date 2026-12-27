@@ -5,6 +5,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -40,7 +41,7 @@ test("fresh Lean extracts opposite callback checked-record directions", { skip: 
 	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-callback-checked-record-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));
 	const source = `${callbackCheckedRecordFixture}/${module}.lean`;
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2", "bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix, "bin/lean");
 	const extractor = resolve("src/analyze/NativeExports.lean");
 	const environment = { ...process.env, LEAN_PATH: directory, PATH: `${dirname(lean)}:${process.env.PATH ?? "/usr/bin:/bin"}` };
 	const run = async args => {
@@ -58,7 +59,7 @@ test("fresh Lean extracts opposite callback checked-record directions", { skip: 
 	const moduleIdentity = { name: module, sourcePath: `${module}.lean`
 		, sourceSha256: sha256(await readFile(source))
 		, interfaceSha256: identity.interfaceSha256 };
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, extractorSha256: sha256(await readFile(extractor))
 		, modules: [moduleIdentity] };

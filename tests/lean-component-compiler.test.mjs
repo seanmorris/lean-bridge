@@ -15,6 +15,8 @@ import { prepareComponentBuildPlan } from "../src/build/component-plan.mjs";
 import { generateCompilerAdapters } from "../src/build/compiler-adapters.mjs";
 import { prepareComponentCompilationPlan, writeComponentCompilationInputs } from "../src/build/component-compilation-plan.mjs";
 import { LeanComponentCompilerError, compileLeanComponentSources } from "../src/build/lean-component-compiler.mjs";
+import { pinnedCompiledLean } from "../src/build/elaborated-component.mjs";
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 
 const fixture = async ({ root, scratch }) => {
 	const analysis = await analyzeLeanProject(root);
@@ -29,7 +31,7 @@ const fixture = async ({ root, scratch }) => {
 const fakeRunner = calls => ({
 	capture: async request => {
 		calls.push(request);
-		if(request.args[0] === "--version") return { stdout: "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)\n", stderr: "", code: 0 };
+		if(request.args[0] === "--version") return { stdout: `Lean (version ${fixtureLeanVersion}, x86_64-unknown-linux-gnu, commit ${pinnedCompiledLean}, Release)\n`, stderr: "", code: 0 };
 		const olean = request.args[request.args.indexOf("-o") + 1];
 		const c = request.args[request.args.indexOf("-c") + 1];
 		await mkdir(dirname(olean), { recursive: true });
@@ -64,7 +66,7 @@ test("the compiler rejects a Lean commit that differs from the shared runtime", 
   try
 {
     const prepared = await fixture({ root: "tests/fixtures/onboarding/small", scratch });
-    const runner = { capture: async () => ({ stdout: `Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit ${"0".repeat(40)}, Release)\n`, stderr: "", code: 0 }) };
+    const runner = { capture: async () => ({ stdout: `Lean (version ${fixtureLeanVersion}, x86_64-unknown-linux-gnu, commit ${"0".repeat(40)}, Release)\n`, stderr: "", code: 0 }) };
     await assert.rejects(
       compileLeanComponentSources({ inputRoot: prepared.inputs, outputRoot: join(scratch, "target-c"), engineRoot: process.cwd(), compilationPlan: prepared.compilationPlan, runner }),
       error => error instanceof LeanComponentCompilerError && error.code === "lean-compiler-drift",

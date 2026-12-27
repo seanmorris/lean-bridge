@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, copyFile, mkdir, mkdtemp, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -73,7 +74,7 @@ test("Ruby instrumentation preserves original assertions and the historical GDB 
 test("Ruby normal deep-binding loader executes every edge call under verified address breakpoints", { skip: process.env.LEAN_BRIDGE_FIN_CONTAINER_EDGE_SOURCE_TEST !== "1" }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-fin-edge-ruby-public-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const { model, prefix } = await compileFinContainerEdgeSplitFixture(root, lean);
 	const site = join(root, "ruby"), directory = join(site, "lib/lean_bridge/fincontainers/native/linux-x64");
 	await mkdir(directory, { recursive: true });

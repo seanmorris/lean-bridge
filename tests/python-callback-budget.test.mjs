@@ -1,4 +1,5 @@
 /** @file Check the Python worker's admission table against the author's real binder positions. */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {reconcileHostExports} from "../src/analyze/host-export-model.mjs";
@@ -12,7 +13,7 @@ test("Python assigns a one-call budget to a registration, not a shared codec or 
 	const entry={declaration: name,module: "Budget",hostMembers: []
 		, effect: "BaseIO",delivery: "task",result: uint,taskIO: true,parameters};
 	const metadata={kind: "lean-bridge-host-export-metadata",schemaVersion: 1
-		, leanVersion: "4.32.2",entries: [entry]};
+		, leanVersion: fixtureLeanVersion,entries: [entry]};
 	const selection={exports: [name],exportModules: ["Budget"],members: []
 		, taskExports: [name],taskIOErrors: [name],pythonTaskCallbacks: true};
 	const checked={...selection,taskCallbackPolicies: [{declaration: name,parameter: "checkedArg",invocation: "once"}]};

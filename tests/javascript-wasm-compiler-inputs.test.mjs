@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -18,7 +19,7 @@ const fixture = async t => {
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const target = join(root, "target");
 	for(const name of javascriptWasmTargetHeaders) await saveLakeFile(target, `cmake/include/lean/${name}`, name === "lean_libuv.h" ? "" : "/* fixture header */\n");
-	await saveLakeFile(target, "cmake/include/lean/version.h", '#define LEAN_VERSION_STRING "4.32.2"\n#define LEAN_PLATFORM_TARGET "wasm32-unknown-emscripten"\n');
+	await saveLakeFile(target, "cmake/include/lean/version.h", `#define LEAN_VERSION_STRING "${fixtureLeanVersion}"\n#define LEAN_PLATFORM_TARGET "wasm32-unknown-emscripten"\n`);
 	await saveLakeFile(target, "source/LICENSE", "Lean compiler input fixture license\n");
 	await saveLakeFile(target, "source/.lean-wasm-patched", `${pins.leanCommit} ${pins.patchSetSha256} browser\n`);
 	const built = await buildJavaScriptWasmCompilerInputs({ leanRuntimeRoot: target, outputRoot: join(root, "one") });

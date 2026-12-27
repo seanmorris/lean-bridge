@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { browserRuntimePath } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, chmod, cp, mkdir, mkdtemp, readFile, readdir, rename, rm, statfs, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -71,7 +72,7 @@ export const runOwnedCallbackCombinedRelease = async (t, options) => {
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const runtimeRoot = resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy");
 	const inputs = await buildJavaScriptWasmCompilerInputs({ outputRoot: join(root, "inputs")
-		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser") });
+		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? browserRuntimePath) });
 	const candidate = await buildCliNpmPackage({ outputRoot: join(root, "candidate"), javascriptWasmInputsRoot: inputs.directory, runtimeRoot });
 	assert.equal(candidate.report.javascriptWasmInputsIncluded, true);
 	const cliArchive = await readFile(candidate.archive);

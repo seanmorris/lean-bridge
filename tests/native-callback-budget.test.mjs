@@ -1,4 +1,5 @@
 /** @file Keep native worker callback allowances attached to the checked binder. */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {reconcileHostExports,taskWorkerInterface} from "../src/analyze/host-export-model.mjs";
@@ -27,7 +28,7 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 	const selection={exports: [name],exportModules: ["Budget"],members: []
 		, taskExports: [name],taskIOErrors: [name],[target+"TaskCallbacks"]: true};
 	const metadata={kind: "lean-bridge-host-export-metadata",schemaVersion: 1
-		, leanVersion: "4.32.2",entries: [entry]};
+		, leanVersion: fixtureLeanVersion,entries: [entry]};
 	if(target==="wit")
 	{
 		Object.assign(selection,{nativeEffectPolicy,nativeEffects: [],modules: ["Budget"],asyncIterators: []});

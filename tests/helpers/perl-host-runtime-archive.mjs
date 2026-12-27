@@ -1,4 +1,5 @@
 /** @file Verify the shared Perl host registry in the actual distributable runtime archive. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
@@ -17,7 +18,7 @@ test("the CPAN runtime archive contains the identity-bound Perl registry sources
 	t.after(() => rm(root,{recursive: true,force: true}));
 	const stage = await mkdtemp(join(process.env.LEAN_BRIDGE_TEST_CPAN_STAGE_PARENT ?? root,"perl-domain-stage-"));
 	t.after(() => rm(stage,{recursive: true,force: true}));
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const sdk = process.env.LEAN_BRIDGE_TEST_NATIVE_RUNTIME ?? join(root,"sdk");
 	if(!process.env.LEAN_BRIDGE_TEST_NATIVE_RUNTIME) await buildNativeSharedRuntime({outputRoot: sdk,leanPrefix: lean});
 	const perls = process.env.LEAN_BRIDGE_PERLS ? JSON.parse(process.env.LEAN_BRIDGE_PERLS) : [process.env.LEAN_BRIDGE_PERL ?? "perl"];

@@ -1,4 +1,5 @@
 /** @file Check JS-side ticket publication rollback independently of Wasm compilation. */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
@@ -90,7 +91,7 @@ test("worker factory and private application agree on one native kind without ex
 		, javascriptTaskCallbacks: true};
 	const metadata={kind: "lean-bridge-host-export-metadata"
 		, schemaVersion: 1
-		, leanVersion: "4.32.2"
+		, leanVersion: fixtureLeanVersion
 		, entries: [
 		{declaration: first,module: "Workshop",parameters: [{name: "v",type: box}],result: {kind: "io-closure",argument: box,reply: box},effect: "IO",hostMembers: [read]}
 		, {declaration: next,module: "Workshop",parameters: [{name: "v",type: box}],result: box,effect: "BaseIO",delivery: "task",hostMembers: []}

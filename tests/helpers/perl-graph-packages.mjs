@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { perlModelView } from "../../src/backends/perl/naming.mjs";
 import { mkdir, readFile, rename, rm, symlink } from "node:fs/promises";
@@ -77,7 +78,7 @@ export const checkPerlGraphPackages = async (directory, diagnostic = () => {}) =
 		diagnostic(`${reviewed ? "reviewed" : "ordinary"}: independent build ${iteration + 1}, CPAN-only archives`);
 		const root = join(directory, `independent-${iteration}`, reviewed ? "reviewed" : "ordinary"), project = join(root, "project"), output = join(root, "output");
 		await saveLakeFile(project, "Recursive.lean", original);
-		await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(project, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
 		const configuration = { schemaVersion: 1, modules: ["Recursive"]
 			, targets: { cpan: { module: "LeanBridge::Recursive" } }

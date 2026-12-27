@@ -1,4 +1,5 @@
 /** @file Run real XS against the compiled object-worker library, independently of CPAN packaging. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -30,7 +31,7 @@ test("the Perl interpreter, not the Lean worker, owns application objects and sc
 	const root=await mkdtemp(join(tmpdir(),"perl-worker-transport-"));
 	t.after(()=>rm(root,{recursive: true,force: true}));
 	const project=join(root,"source"), cfg=await preparePerlWorkerProject(project), name=cfg.targets.cpan.module;
-	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??leanToolchainPrefix);
 	const sdk=process.env.LEAN_BRIDGE_TEST_NATIVE_RUNTIME??join(root,"runtime"), cc=process.env.CC??"cc";
 	if(!process.env.LEAN_BRIDGE_TEST_NATIVE_RUNTIME) await buildNativeSharedRuntime({outputRoot: sdk,leanPrefix,cc});
 	const inventory=await inspectLeanProject(project), component=elaboratedComponent(inventory.project);

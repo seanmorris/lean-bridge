@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -139,7 +140,7 @@ test("the compiler separates ambient OS families from an IO signature and authen
 		, sources
 		, projectContract: { ...projectContract, component }
 		, environment: env
-		, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.37.1")
+		, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 		, run: (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env }) });
 	const names = ["clock", "entropy", "pid", "say", "plain"];
 	const source = `namespace Probe
@@ -183,7 +184,7 @@ test("existing retained callbacks, leased resources and scheduler-only packages 
 			, target
 			, python: target === "pypi"
 			, environment: env
-			, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.37.1")
+			, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 			, sources: await Promise.all(modules.map(async module => ({ module, source: await readFile(join(base, module + ".lean"), "utf8") })))
 			, projectContract: { ...config, component: { id: "fixture@1.0.0", name: "fixture", version: "1.0.0" }, leanResources: config.resources?.toSorted() ?? [] }
 			, run: (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env }) });

@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -71,7 +72,7 @@ test("PHP probe preserves every original assertion and caller strictness", async
 test("PHP observer measures real Lean through guarded Composer in both relocated caller modes", { skip: process.env.LEAN_BRIDGE_FIN_CONTAINER_EDGE_SOURCE_TEST !== "1" }, async t => {
 	const fixture = await finContainerEdgePhpFixture(t), { root, payload } = fixture;
 	const compiled = join(root, "compiled"); await mkdir(compiled);
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const { model, prefix } = await compileFinContainerEdgeSplitFixture(compiled, lean);
 	const directory = join(payload, "native/linux-x64"); await mkdir(directory, { recursive: true });
 	const libraries = {};

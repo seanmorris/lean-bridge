@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -23,7 +24,7 @@ import { seedConsumerMaven } from "../scripts/lib/consumer-maven-feed.mjs";
 import "./helpers/maven-prerequisite-tests.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_NATIVE_JVM_TEST === "1";
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), leanToolchainPrefix);
 const javac = process.env.LEAN_BRIDGE_JAVAC ?? "javac", java = process.env.LEAN_BRIDGE_JAVA ?? "java";
 const kotlinc = process.env.LEAN_BRIDGE_KOTLINC ?? "kotlinc", kotlin = process.env.LEAN_BRIDGE_KOTLIN ?? "kotlin", mvn = process.env.LEAN_BRIDGE_MAVEN ?? "mvn";
 const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
@@ -70,7 +71,7 @@ test("ordinary JVM admission rejects name collisions and non-release coordinates
 });
 
 const project = async (root, name) => {
-	await saveLakeFile(root, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(root, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(root, "lakefile.toml", `name = "${name.toLowerCase()}"\n[[lean_lib]]\nname = "${name}"\n`);
 	await saveLakeFile(root, `${name}.lean`, `namespace ${name}
 structure Leaf where

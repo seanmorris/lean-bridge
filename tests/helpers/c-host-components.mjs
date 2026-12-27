@@ -1,4 +1,5 @@
 /** @file Link an ordinary C application to two independently compiled Lean components. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import {copyFile,link,mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -18,7 +19,7 @@ for(const target of ["c","cpp"]) test("public "+(target==="c"?"C":"C++")+" consu
 	const cpp=target==="cpp";
 	const root=await mkdtemp(join(tmpdir(),"c-host-components-"));
 	t.after(()=>rm(root,{recursive: true,force: true}));
-	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??leanToolchainPrefix);
 	const sdk=process.env.LEAN_BRIDGE_C_HOST_SDK, runtimeRoot=sdk?resolve(sdk):join(root,"runtime");
 	if(!sdk) await buildNativeSharedRuntime({leanPrefix,outputRoot: runtimeRoot});
 	const prefix=join(root,"client"), producer=join(root,"producer");
