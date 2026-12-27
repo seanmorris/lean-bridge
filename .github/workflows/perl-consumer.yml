@@ -555,6 +555,8 @@ jobs:
           test -s build/recursive/perl-composition.json
           test -s build/recursive/perl-documentation.json
         shell: bash .github/actions/independent-checks/run.sh {0}
+        id: type_corpus_perl
+        continue-on-error: true
       - name: Verify owned Perl values and installed CPAN archives
         env:
           LEAN_BRIDGE_BUILD_BACKEND: host
@@ -671,6 +673,10 @@ jobs:
         run: exit 1
       - name: Enforce scripting HostNull support
         if: always() && matrix.configuration == '5.38.2-threaded' && steps.host_null_scripting.outcome != 'success'
+        run: exit 1
+      - name: Enforce the Perl corpus comparison
+        # The comparison lets the owned package step run after it fails. Its own result still decides the job.
+        if: always() && steps.type_corpus_perl.outcome != 'success'
         run: exit 1
       - *upload-command-timings
 
