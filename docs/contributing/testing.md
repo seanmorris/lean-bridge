@@ -79,20 +79,21 @@ their results to the installation measurements from the same run and revision.
 A retry can reuse a successful sibling from an earlier attempt of that run.
 An absent, duplicate, or mismatched observation fails the combined check.
 
-A Consumer Matrix or Perl consumer step that runs two or more test commands
-names `.github/actions/independent-checks/run.sh` as its shell. Every test
-command in the step runs, and the step fails at the end if any of them failed,
-so one run lists every failure in the step. The `test`, `rg`, and
-`node scripts/check-` lines after a command are its evidence checks. They are
-skipped, and reported as not run, when that command failed. Any other line,
-such as an export or a bootstrap script, still stops the step when it fails.
-The wrapper runs the step as the runner runs a step with no `shell` key,
-`bash -e`, so a step that needs `pipefail` sets it itself, as `scripts/env.sh`
-does.
-To see how the wrapper reads a step, save the step's script to a file and run
-`bash .github/actions/independent-checks/run.sh --plan FILE`. A new step with
-two or more test commands must use the wrapper or handle each command's status
-itself. `node --test tests/helpers/independent-check-tests.mjs` checks both.
+In Consumer Matrix and the Perl workflow, a step with two or more test commands
+must use `.github/actions/independent-checks/run.sh` as its shell or handle each
+command's exit status itself. The wrapper records each failure, runs the
+remaining independent tests, and fails the step at the end.
+
+If a test fails, the wrapper skips its report checks (`test`, `rg`, and
+`node scripts/check-`) and lists them as not run. This prevents a report from
+an earlier test from passing the check. A failed setup command still stops
+the step immediately. The wrapper uses `bash -e`, so enable `pipefail`
+explicitly if you need it, as `scripts/env.sh` does.
+
+To see how the wrapper classifies each line, save the step's script to a file
+and run `bash .github/actions/independent-checks/run.sh --plan FILE`. Run
+`node --test tests/helpers/independent-check-tests.mjs` to check the workflow
+steps and the wrapper's behavior.
 
 To check a pushed branch before opening a pull request, dispatch just the
 workflow you need. For example:
