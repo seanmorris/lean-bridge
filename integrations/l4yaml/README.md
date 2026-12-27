@@ -1,6 +1,6 @@
 # L4YAML compatibility pilot
 
-This independent experiment uses [L4YAML 0.6.0](https://github.com/nasa-jpl/L4YAML/tree/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8). It is not an upstream release or endorsement. The pinned revision targets Lean 4.32.0. Both paths here use the bridge's Lean 4.32.2. The [0.7.0 tree](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/lean-toolchain) targets 4.36.0 and is outside this test.
+This independent experiment uses [L4YAML 0.6.0](https://github.com/nasa-jpl/L4YAML/tree/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8). It is not an upstream release or endorsement. The pinned revision targets Lean 4.32.0. The staging script copies Lean Bridge’s `lean-toolchain` file, which now selects Lean 4.37.1. The earlier Python results were recorded with Lean 4.32.2. The [0.7.0 tree](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/lean-toolchain) targets 4.36.0 and is outside this test.
 
 The pilot and web trees carry one patch to an upstream file, [dump-keys.patch](dump-keys.patch). The comparison tree does not. See [Carried dumper fixes](#carried-dumper-fixes).
 

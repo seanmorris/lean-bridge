@@ -12,7 +12,7 @@ The repository may build, rehearse, install, and measure local artifacts. No rep
 
 ## Evidence completed after POC approval
 
-- A pinned Lean 4.32.2 toolchain builds the browser, threaded Wasm, native, and Component Model artifact profiles used by the fixtures.
+- A pinned Lean 4.37.1 toolchain builds the browser, threaded Wasm, native, and Component Model artifact profiles used by the fixtures.
 - Independently compiled Alpha, Beta, and Gamma components share the declared runtime, memory, table, initialization, and identity domains.
 - Startup, lazy, final-static, native, managed, browser, and WIT/WASI consumers use reviewed graph, runtime, package, and receipt identities.
 - Binding IR produces direct generated APIs for JavaScript, TypeScript, PHP, Python, Rust, C, C++, .NET, JVM, Ruby, and WIT.

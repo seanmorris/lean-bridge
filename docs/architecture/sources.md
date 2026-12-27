@@ -16,7 +16,7 @@ The key observed PHP-Wasm shape is version-aware ESM descriptors exposing `getLi
 
 ## Lean
 
-- Lean stable baseline: [`leanprover/lean4@f3b06c705e6c85f5314019d5d3baab0fec5b580c`](https://github.com/leanprover/lean4/tree/f3b06c705e6c85f5314019d5d3baab0fec5b580c) (`v4.32.2`)
+- Lean stable baseline: [`leanprover/lean4@6be762c4573d467cf3159beda61a8e74cc269a36`](https://github.com/leanprover/lean4/tree/6be762c4573d467cf3159beda61a8e74cc269a36) (`v4.37.1`)
 - [Lean Language Reference](https://lean-lang.org/doc/reference/latest/)
 - [Lean foreign-function interface](https://lean-lang.org/doc/reference/latest/Runtime-Code/Foreign-Function-Interface/)
 - [Lake build and distribution](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)

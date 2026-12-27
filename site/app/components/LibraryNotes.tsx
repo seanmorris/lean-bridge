@@ -116,7 +116,7 @@ export function LibraryProof({ slug, details, description }: { slug: string; det
 			<dl><div><dt>Library</dt><dd>{library!.name} {library!.version}</dd></div>
 				<div><dt>Pinned commit</dt><dd><a href={library!.repository + "/tree/" + library!.commit}
 					target="_blank" rel="noopener noreferrer">{library!.commit.slice(0, 12)} ↗</a></dd></div>
-				<div><dt>Checker</dt><dd>Lean v4.32.2</dd></div>
+				<div><dt>Checker</dt><dd>Lean v4.37.1</dd></div>
 				<div><dt>Upstream modules compiled</dt><dd>{details.modules}</dd></div></dl>
 			<p className="audit-copy">{details.scope}</p>
 		</aside></div>

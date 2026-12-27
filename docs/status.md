@@ -23,7 +23,7 @@ The component build path prepares a closed compilation request from project sour
 
 The implemented build chain includes:
 
-- one pinned Lean 4.32.2 compiler input and one patched shared runtime;
+- one pinned Lean 4.37.1 compiler input and one patched shared runtime;
 - runtime-free Emscripten side modules with imported memory and table;
 - startup, lazy, and final-static composition profiles;
 - a component artifact manifest and structural Wasm audit;

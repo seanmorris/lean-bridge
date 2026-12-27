@@ -65,11 +65,11 @@ The checkout's bootstrap installs the pinned compiler locally. To use that copy:
 ```sh
 cd "$LEAN_BRIDGE_CHECKOUT"
 npm run bootstrap
-export PATH="$LEAN_BRIDGE_CHECKOUT/.toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin:$PATH"
+export PATH="$LEAN_BRIDGE_CHECKOUT/.toolchains/elan/toolchains/leanprover--lean4---v4.37.1/bin:$PATH"
 lean --version
 ```
 
-Expect version `4.32.2`. The local check verifies the tutorial's proof before packaging; the isolated builder also checks its compiler identity against the shared runtime.
+Expect version `4.37.1`. The local check verifies the tutorial's proof before packaging; the isolated builder also checks its compiler identity against the shared runtime.
 
 ## Confirm the runtime files
 
@@ -82,7 +82,7 @@ Both commands must succeed for the checkout-based setup. If either fails, finish
 
 ## Package JavaScript-Wasm compiler inputs
 
-Owned npm exports use Lean 4.32.2 and Emscripten 6.0.6. After the checkout's
+Owned npm exports use Lean 4.37.1 and Emscripten 6.0.6. After the checkout's
 bootstrap and shared-runtime build, package its configured Lean headers:
 
 ```sh
@@ -123,7 +123,7 @@ and the [installed-package tests](testing.md#javascript-ownership-transport-and-
 
 ## PHP-Wasm
 
-Ordinary PHP-Wasm builds use Lean 4.32.2, Emscripten 3.1.68 and PHP 8.4.1 headers. Authors can use [prepared PHP-Wasm inputs](../publish/php.md#build-an-ordinary-php-wasm-package) without a Lean Bridge checkout. The steps below produce those inputs from source. The CLI's JavaScript runtime cannot substitute for this ABI.
+Ordinary PHP-Wasm builds use Lean 4.37.1, Emscripten 3.1.68 and PHP 8.4.1 headers. Authors can use [prepared PHP-Wasm inputs](../publish/php.md#build-an-ordinary-php-wasm-package) without a Lean Bridge checkout. The steps below produce those inputs from source. The CLI's JavaScript runtime cannot substitute for this ABI.
 
 Install the prerequisites listed by [the PHP-Wasm bootstrap](../../scripts/bootstrap-php-wasm-ci.sh), including the PHP configure tools. From the checkout:
 
@@ -142,7 +142,7 @@ bash scripts/bootstrap-php-wasm-ci.sh
   printf 'LEAN_BRIDGE_PHP_LEAN_RUNTIME=%s/build/lean-runtime/%s\n' \
     "$PWD" "$LEAN_WASM_RUNTIME_BUILD_ID"
 )
-export LEAN_BRIDGE_LEAN_PREFIX="$PWD/.toolchains/elan/toolchains/leanprover--lean4---v4.32.2"
+export LEAN_BRIDGE_LEAN_PREFIX="$PWD/.toolchains/elan/toolchains/leanprover--lean4---v4.37.1"
 export LEAN_BRIDGE_PHP_EMSDK="$PWD/.toolchains/emsdk-php-wasm"
 export LEAN_BRIDGE_PHP_SOURCE="$PWD/build/php-wasm-sdk/php8.4-src"
 ```
