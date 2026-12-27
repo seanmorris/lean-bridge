@@ -16,7 +16,7 @@ import {
 	, coreContractDocumentationReferences, coreContractEvidenceBaseline
 	, coreContractEvidenceDirectoryReferences, coreContractExecutableEvidenceFiles
 	, coreContractEvidenceFragments, coreContractReadsTypeSurface
-	, coreSparseCheckoutMode
+	, coreSparseCheckoutMode, materializeCoreEvidence
 	, coreTypeSurfaceEvidenceDirectories, coreTypeSurfaceEvidenceReceipt
 } from "../../scripts/core-contract-evidence.mjs";
 import { readTypeSurface } from "../../src/adoption/type-surface.mjs";
@@ -500,8 +500,34 @@ test("Core evidence materializer refuses a non-sparse checkout", async () => {
 	assert.match(source, /const sparse = coreSparseCheckoutMode\(\)/u);
 	assert.match(source, /assert\.equal\(sparse\.sparse, true/u);
 	assert.match(source, /assert\.equal\(sparse\.cone, false/u);
-	assert.match(source, /execFileSync\("git", \["sparse-checkout", "add", "--stdin"\]/u);
+	assert.match(source, /materializeCoreEvidence\(plan\.evidence\.patterns\)/u);
 	assert.match(source, /await writeFile\(manifestPath, canonicalJson\(plan\)\)/u);
+});
+
+test("Core evidence retries only a stalled or disconnected sparse checkout, once", () => {
+	const calls = [], paths = ["/docs/evidence/payload/"];
+	const failure = stderr => Object.assign(new Error("fetch failed"), { stderr: Buffer.from(stderr) });
+	materializeCoreEvidence([], () => assert.fail());
+	materializeCoreEvidence(paths, (command, args, options) => {
+		calls.push({ command, args, input: options.input });
+		if(calls.length === 1) throw failure("fetch-pack: unexpected disconnect while reading sideband packet");
+	});
+	assert.equal(calls.length, 2);
+	assert.deepEqual(calls[0], calls[1]);
+	assert.deepEqual(calls[0], { command: "git", input: paths[0] + "\n"
+		, args: ["-c", "http.lowSpeedLimit=1024", "-c", "http.lowSpeedTime=120", "sparse-checkout", "add", "--stdin"] });
+	const failures = [
+		["curl 28 Operation too slow", 2]
+		, ["6275 bytes of body are still expected", 2]
+		, ["fatal: bad revision", 1]
+		, ["no space left: fetch-pack: unexpected disconnect", 1]
+	];
+	for(const [reason, expected] of failures)
+	{
+		let count = 0;
+		assert.throws(() => materializeCoreEvidence(paths, () => { count++; throw failure(reason); }), /fetch failed/u);
+		assert.equal(count, expected);
+	}
 });
 
 test("type surface binds every live nominal browser workflow pin", async () => {
