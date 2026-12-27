@@ -462,3 +462,26 @@ test("every job with a wrapped step has the wrapper checked out on a runner that
 		}
 	}
 });
+
+test("a failed Perl corpus comparison still lets the owned package step run and still fails the job", async () => {
+	const source = await readFile(".github/workflows/perl-consumer.yml", "utf8");
+	const job = source.split("\n  perl:\n")[1].split(/^ {2}(?=[\w-]+:$)/mu)[0];
+	const steps = job.split("\n      - ").slice(1);
+	const named = name => steps.findIndex(step => step.startsWith("name: " + name + "\n"));
+	const install = named("Test both install paths on this Perl configuration");
+	const corpus = named("Compare installed Perl corpus packages with fresh Lean results");
+	const owned = named("Verify owned Perl values and installed CPAN archives");
+	const enforce = named("Enforce the Perl corpus comparison");
+	assert.ok(install >= 0 && install < corpus && corpus + 1 === owned && owned < enforce);
+	// The install step prepares what both later steps use, so its failure still ends the job.
+	assert.doesNotMatch(steps[install], /continue-on-error/u);
+	assert.match(steps[corpus], /^ {8}id: type_corpus_perl\n {8}continue-on-error: true$/mu);
+	// The owned step has no condition of its own, so it runs unless an untolerated step failed.
+	assert.doesNotMatch(steps[owned], /^ {8}(?:if|continue-on-error):/mu);
+	assert.equal(steps[enforce].trimEnd().split("\n").slice(-2).join("\n")
+		, "        if: always() && steps.type_corpus_perl.outcome != 'success'\n        run: exit 1");
+	// The two steps share no report folder, so nothing the comparison writes is evidence for the owned step.
+	const folders = step => new Set(step.match(/build\/[\w.-]+/gu));
+	assert.ok(folders(steps[corpus]).size > 0 && folders(steps[owned]).size > 0);
+	assert.deepEqual([...folders(steps[corpus])].filter(folder => folders(steps[owned]).has(folder)), []);
+});
