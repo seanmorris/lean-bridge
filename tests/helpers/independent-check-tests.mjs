@@ -44,6 +44,9 @@ const scratch = async t => {
 	await writeFile(join(root, "scripts/run-pass.sh"), "echo \"$1\" >> ran.log\necho \"report $1\" > \"$1.json\"\n");
 	await writeFile(join(root, "scripts/run-fail.sh"), "echo \"$1\" >> ran.log\nexit 7\n");
 	await writeFile(join(root, "scripts/run-wait.sh"), "echo \"$1\" >> ran.log\nsleep 60\n");
+	// Not every job that runs these tests has ripgrep, so the sample steps get a stand-in with the same exit statuses.
+	await mkdir(join(root, "bin"));
+	await writeFile(join(root, "bin/rg"), "#!/bin/sh\nexec grep \"$@\"\n", { mode: 0o755 });
 	return root;
 };
 
@@ -62,7 +65,8 @@ const step = async (root, lines, shell = "wrapper", controls = {}) => {
 	const args = shell === "wrapper" ? [wrapper, "step.sh"] : ["-e", "step.sh"];
 	const env = {
 		...process.env, RUNNER_TEMP: root, LEAN_BRIDGE_CI_TIMINGS: ""
-		, LEAN_BRIDGE_PYTHON_WORKERS: "1", ...controls
+		, LEAN_BRIDGE_PYTHON_WORKERS: "1"
+		, PATH: join(root, "bin") + ":" + process.env.PATH, ...controls
 	};
 	const result = await launch("bash", args, { cwd: root, env });
 	const ran = await readFile(join(root, "ran.log"), "utf8").then(text => text.trim().split("\n"), () => []);
