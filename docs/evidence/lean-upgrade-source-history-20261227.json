@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "d26df6d8c323c15ec8a4cc9d2776f7dc7c0dc224",
+  "release": "c06321f13a69d7962ef266f1ec53af5c74350096",
   "schemaVersion": 1,
   "updates": [
     {
@@ -12588,12 +12588,17 @@
       "previousSha256": "f3e6637ecb8b161ffb92a618ca9fd5ca568a1d6f9cf02d1abcde928d3c6ca4d3"
     },
     {
-      "currentSha256": "6d58b3efad94c8cf3dffd68f095deeda9a27e68a1302071b70f4c27de7adc86c",
+      "currentSha256": "b84dea67bb3eb511962f512659dec564ebf5024de4b3135a0a81ec0d423bb2e4",
       "edits": [
         {
           "current": "\t\tassert.ok(calls[0].includes(\" Init LEAN_AR=\" + scratch + \"/upstream/bin/llvm-ar \"));\n",
           "previous": "",
           "start": 6954
+        },
+        {
+          "current": "\t\t// A companion download cannot stand in for the type-surface receipt.\n\t\tconst receipt = job.split(/^ {6}- /mu).filter(step =>\n\t\t\t/^ {10}name: consumer-type-surface-\\$\\{\\{ github[.]sha \\}\\}$/mu.test(step));\n\t\tassert.equal(receipt.length, 1, name);\n\t\tassert.match(receipt[0], /^ {8}uses: actions\\/download-artifact@v8$/mu, name);\n",
+          "previous": "\t\tassert.match(job, /^ {8}uses: actions\\/download-artifact@v8$/mu\n\t\t\t, name);\n\t\tassert.match(job\n\t\t\t, /^ {10}name: consumer-type-surface-\\$\\{\\{ github[.]sha \\}\\}$/mu\n\t\t\t, name);\n",
+          "start": 13600
         }
       ],
       "path": "tests/docker-consumer-ci.test.mjs",
@@ -15448,6 +15453,18 @@
       "previousSha256": "1622120cbac068f454ff8403cc89b83fa10677daedc744bc22d32464d40f2d0a"
     },
     {
+      "currentSha256": "a04cf10b61904e3e85e49a20cc9d5ecca6cf09060e2f9d7d30a5e796bd68a59e",
+      "edits": [
+        {
+          "current": "\t// Only the primary records consumer results. Verify the exact routing\n\t// and outcome inputs before comparing its shell script with the original.\n\tif(workflow.includes(\"        part: [main]\\n\"))\n\t{\n\t\tconst header = id => \" && matrix.part != 'extra'\\n        env:\\n\"\n\t\t\t+ \"          LEAN_BRIDGE_COMPANION: ${{ steps.collect_type_corpus_\" + id + \".outcome }}\\n\";\n\t\tconst primary = first + \" && matrix.profile == 'c-family'\";\n\t\tworkflow = once(workflow, primary + header(\"c_family\"), primary + \"\\n\");\n\t\tworkflow = once(workflow, secondHeader.replace(\")\\n\", \")\" + header(\"python\")), secondHeader);\n\t}\n",
+          "previous": "",
+          "start": 1629
+        }
+      ],
+      "path": "tests/helpers/native-observation-split.mjs",
+      "previousSha256": "cf168c95103c47320cb5005956a164508c645406d9441a93963f1ff2a8b32d46"
+    },
+    {
       "currentSha256": "b6f769da2b32c77ecc9db5c7e61b1fcd665bcf71e9c159e5607a7844e4912dfd",
       "edits": [
         {
@@ -16850,7 +16867,7 @@
       "previousSha256": "44b855f00a8ef77b5632936cc53f39a62671b1b82838a58554294463cde3ef5f"
     },
     {
-      "currentSha256": "391c5022884ca0fa57dfe8fbef1245ef1eb89789d97c442c5e410cd20166a8fc",
+      "currentSha256": "25c2cc7f40e0d713bd95175ec5e6c98b66fa9bd3e5222ce5a14dc1e0bd9dc834",
       "edits": [
         {
           "current": "const requireUpload = (source, splitProfile) => {\n\tif(splitProfile) assert.ok(source.includes(`\\n        if: always() && matrix.profile == '${splitProfile}' && matrix.part != 'extra'\\n`));\n\telse assert.match(source, /\\n {8}if: always\\(\\)(?: && matrix\\.profile == '[a-z-]+')?\\n/u);\n",
@@ -16858,7 +16875,7 @@
           "start": 9247
         },
         {
-          "current": "\t\t\trequireUpload(stepAt(job, job.indexOf(structuralSubtypeWorkflowUpload(lane))),\n\t\t\t\t[\"python\", \"c-family\"].includes(profile) ? profile : null);\n",
+          "current": "\t\t\trequireUpload(stepAt(job, job.indexOf(structuralSubtypeWorkflowUpload(lane))),\n\t\t\t\tjob.includes(\"        part: [main]\\n\") && [\"python\", \"c-family\"].includes(profile) ? profile : null);\n",
           "previous": "\t\t\trequireUpload(stepAt(job, job.indexOf(structuralSubtypeWorkflowUpload(lane))));\n",
           "start": 12999
         }
