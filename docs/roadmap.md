@@ -18,7 +18,7 @@ The project has tested the release archives in clean applications across 17 lang
 
 ### Lean compiler upgrade
 
-We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). The upgrade also changes the compiled libraries that packages load. Before switching releases, we need to rebuild those libraries, check that independent builds produce the same bytes, and run the installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
+We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
 
 ### Library pilots
 
