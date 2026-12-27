@@ -55,12 +55,16 @@ private def fillBlocks : Nat → ByteArray → ByteArray
 def buffer (size : Nat) : ByteArray :=
   fillBlocks (size / 16384) (block.copySlice 0 (ByteArray.emptyWithCapacity size) 0 (size % 16384))
 
+/-- Write into four fresh zero bytes. Most credits and flags fit in one byte. -/
 @[inline] def writeWord (bytes : ByteArray) (offset value : Nat) : ByteArray :=
   let w := value.toUInt32
-  let bytes := bytes.set! offset w.toUInt8
-  let bytes := bytes.set! (offset + 1) (w >>> 8).toUInt8
-  let bytes := bytes.set! (offset + 2) (w >>> 16).toUInt8
-  bytes.set! (offset + 3) (w >>> 24).toUInt8
+  if w == 0 then bytes else
+    let bytes := bytes.set! offset w.toUInt8
+    if w >>> 8 == 0 then bytes else
+      let bytes := bytes.set! (offset + 1) (w >>> 8).toUInt8
+      if w >>> 16 == 0 then bytes else
+        let bytes := bytes.set! (offset + 2) (w >>> 16).toUInt8
+        bytes.set! (offset + 3) (w >>> 24).toUInt8
 
 @[inline] def writeRecord (bytes : ByteArray) (pos : Nat) (c : Change) : ByteArray :=
   let bytes := writeWord bytes pos c.status
