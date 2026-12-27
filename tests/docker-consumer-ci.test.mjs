@@ -322,11 +322,11 @@ const assertNixSourceClosures = source => {
 		assert.match(job
 			, /^ {8}run: bash scripts\/check-consumer-source-closure\.sh$/mu
 			, name);
-		assert.match(job, /^ {8}uses: actions\/download-artifact@v8$/mu
-			, name);
-		assert.match(job
-			, /^ {10}name: consumer-type-surface-\$\{\{ github[.]sha \}\}$/mu
-			, name);
+		// A companion download cannot stand in for the type-surface receipt.
+		const receipt = job.split(/^ {6}- /mu).filter(step =>
+			/^ {10}name: consumer-type-surface-\$\{\{ github[.]sha \}\}$/mu.test(step));
+		assert.equal(receipt.length, 1, name);
+		assert.match(receipt[0], /^ {8}uses: actions\/download-artifact@v8$/mu, name);
 		assert.match(job
 			, /LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=\$GITHUB_WORKSPACE\/build\/consumer-type-surface\/receipt[.]json/u
 			, name);

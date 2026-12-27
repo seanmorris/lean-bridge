@@ -24,6 +24,16 @@ const once = (source, old, replacement) => {
  * @param workflow - Complete current workflow text.
  */
 export const joinNativeObservations = workflow => {
+	// Only the primary records consumer results. Verify the exact routing
+	// and outcome inputs before comparing its shell script with the original.
+	if(workflow.includes("        part: [main]\n"))
+	{
+		const header = id => " && matrix.part != 'extra'\n        env:\n"
+			+ "          LEAN_BRIDGE_COMPANION: ${{ steps.collect_type_corpus_" + id + ".outcome }}\n";
+		const primary = first + " && matrix.profile == 'c-family'";
+		workflow = once(workflow, primary + header("c_family"), primary + "\n");
+		workflow = once(workflow, secondHeader.replace(")\n", ")" + header("python")), secondHeader);
+	}
 	assert.equal(workflow.split(secondHeader).length, 2, "require exactly one second recording step");
 	return once(once(workflow, recorder + secondHeader + prefix, "")
 		, first + " && matrix.profile == 'c-family'\n", first + "\n");

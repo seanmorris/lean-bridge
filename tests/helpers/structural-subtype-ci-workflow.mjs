@@ -222,7 +222,7 @@ export const assertStructuralSubtypeWorkflow = (source, name) => {
 		{
 			assert.equal(source.split(structuralSubtypeWorkflowCommand(lane)).length, 3);
 			requireUpload(stepAt(job, job.indexOf(structuralSubtypeWorkflowUpload(lane))),
-				["python", "c-family"].includes(profile) ? profile : null);
+				job.includes("        part: [main]\n") && ["python", "c-family"].includes(profile) ? profile : null);
 		}
 		if(group.lanes.includes("php-wasm")) phpWasmProducerJob = job;
 	}
