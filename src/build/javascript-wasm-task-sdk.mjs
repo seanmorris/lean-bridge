@@ -86,6 +86,8 @@ export const prepareTaskSdk=async options => {
 		const valueNames=await symbolNames(nm,init,(n,t) => ["T","D"].includes(t) && (scalar.test(n) || initValues.test(n)) && !n.includes("___at"));
 		if(!valueNames.includes("initialize_Init_Data_SInt_Basic"))
 			throw new Error("Pthread Init archive lacks signed scalar support; rebuild with prepare-javascript-task-init.mjs");
+		if(!valueNames.includes("lean_nat_extended_gcd_fallback"))
+			throw new Error("Pthread Init archive lacks Lean's non-GMP runtime fallback; rebuild with prepare-javascript-task-init.mjs");
 		const roots=[...new Set([...names,...valueNames,...broker.exports,...broker.supportExports,"lean_bridge_wasm_task_subscribe_v1","emscripten_is_main_runtime_thread","emscripten_builtin_memalign","realloc","memmove","memcmp"])].sort();
 		for(const op of ["create","borrow","release"]) roots.push(wasmLeasePrefix+op);
 		roots.push("lean_bridge_wasm_task_ready_v1","lean_register_external_class","pthread_mutex_init","pthread_mutex_destroy","pthread_mutex_lock","pthread_mutex_unlock","pthread_once");

@@ -27,7 +27,7 @@ const output = resolve(options.get("--output") ?? join(repository, "build/docume
 const backend = options.get("--backend") ?? "docker";
 const runtime = resolve(options.get("--runtime") ?? join(repository, "build/lean-link-spike/lazy"));
 const lean = options.get("--lean") ?? process.env.LEAN_BRIDGE_LEAN
-	?? join(repository, ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	?? join(repository, ".toolchains/elan/toolchains/leanprover--lean4---v4.37.1/bin/lean");
 const fixture = join(repository, "tests/fixtures/documentation/lean-author");
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 await assert.rejects(access(output), { code: "ENOENT" }, "Use a fresh acceptance output directory");

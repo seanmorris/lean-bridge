@@ -3,8 +3,8 @@
   "id": "poc/lean-beta@0.0.0",
   "runtime": {
     "abiVersion": 1,
-    "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
-    "patchSetSha256": "03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98",
+    "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "patchSetSha256": "cde3b5c909c1da0cfedf80f8b7abe7b5202dada2dd1add0d1be46b3eb2297e7d",
     "profiles": ["side-startup", "side-lazy", "final-static"],
     "sharedRuntime": true
   },
@@ -15,13 +15,13 @@
         "sideModule": {
           "file": "beta.so.wasm",
           "mediaType": "application/wasm",
-        "sha256": "aaee59f1ec973e56275e46f7f7dab4f08642b0a4e0c088297a319c4f695071e8"
+        "sha256": "e4f05f7992382ecf7372eb31ffd3acd05f11a5e64255d523c1f28528713b98c6"
         },
         "staticObjects": [
           {
             "file": "beta.generated.o",
             "mediaType": "application/wasm-object",
-            "sha256": "467f35782cf0c5fe5a4941466d8e76f0f50c1b01ccce5151a75bc83223663c21"
+            "sha256": "fb11056851780773c996350be057c7fddfca604a8fe917b279b37c7c9a48913c"
           },
           {
             "file": "beta.shim.o",

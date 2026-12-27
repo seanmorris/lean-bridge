@@ -16,7 +16,8 @@ import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_NATIVE_RECURSIVE_TEST === "1";
-const prefix = join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const toolchain = (await readFile("lean-toolchain", "utf8")).trim();
+const prefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains", toolchain.replace("/", "--").replace(":", "---"));
 const run = (command, args, cwd) => processBuildRunner.capture({ command, args, cwd, timeoutMs: 180000 });
 
 test("native constructor guard uses allocator headers and retains the original allocation call", () => {
@@ -59,7 +60,7 @@ test("fresh native packages authenticate the guard and reject oversized Lean con
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const runtime = await buildNativeSharedRuntime({ outputRoot: join(root, "runtime"), leanPrefix: prefix });
 	const project = join(root, "project");
-	await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(project, "lean-toolchain", toolchain + "\n");
 	await saveLakeFile(project, "lakefile.toml", 'name = "allocation"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Allocation"\n');
 	await saveLakeFile(project, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1, modules: ["Allocation"], exports: ["Allocation.make"] }));
 	const source = type => `set_option maxRecDepth 10000\nnamespace Allocation\nstructure Wide where\n${Array.from({ length: 255 }, (_, i) => `  field${i} : ${type}`).join("\n")}\ndef make (value : ${type}) : Wide := ⟨${Array(255).fill("value").join(", ")}⟩\nend Allocation\n`;

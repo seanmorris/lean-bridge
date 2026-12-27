@@ -8,6 +8,7 @@
 
 extern void lean_initialize_runtime_module(void);
 extern lean_object *initialize_Init_System_Promise(uint8_t);
+extern lean_object *initialize_Init_Data_Nat_ExtendedGcd(uint8_t);
 extern void lb_jst_collect_v1(void);
 extern void lb_jst_retire_all_v1(void);
 static uint32_t state, runs;
@@ -23,6 +24,10 @@ uint32_t bridge_lean_runtime_init(void) {
   lean_init_task_manager_using(2);
   lean_object *r = initialize_Init_System_Promise(1);
   int ok = lean_io_result_is_ok(r); lean_dec(r);
+  if (ok) {
+    r = initialize_Init_Data_Nat_ExtendedGcd(1);
+    ok = lean_io_result_is_ok(r); lean_dec(r);
+  }
   if (ok) lean_io_mark_end_initialization();
   state = ok ? 2 : 3;
   return ok;

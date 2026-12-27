@@ -8,9 +8,13 @@
       "sha256": "df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2"
     },
     "lean": {
-      "version": "v4.32.2",
-      "commit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
-      "patches": ["patches/lean4-4.32.2-emscripten-runtime-signatures.patch"]
+      "version": "v4.37.1",
+      "commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "patches": [
+        "patches/lean4-4.37.1-emscripten-conditional-pthreads.patch",
+        "patches/lean4-4.37.1-offline-libuv-source.patch",
+        "patches/lean4-4.37.1-wasm-rename-if-new.patch"
+      ]
     },
     "emsdk": {
       "version": "6.0.6",
@@ -21,8 +25,8 @@
       "commit": "ce75e06884093bcefb86a6b8fd56a5d62a4cc245"
     },
     "libuv": {
-      "version": "v1.48.0",
-      "commit": "e9f29cb984231524e3931aa0ae2c5dae1a32884e"
+      "version": "v1.53.0",
+      "commit": "840404ce8ba7cc0204be52389a6cfff9f2c90fb6"
     }
   },
   "composition": {

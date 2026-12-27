@@ -44,6 +44,16 @@ test("owner-dispatched workers refuse explicit waits, but permit nonblocking com
 	for(const symbol of ["lean_io_basemutex_try_lock","lean_io_basesharedmutex_try_read","lean_task_map","lean_task_bind","lean_io_as_task"])
 		for(const [,host] of hosts)assert.deepEqual(resolveLeaf({name: "primitive",module: "Init.System.IO",symbol},host).capabilities,[]);
 });
+test("Lean reference operations stay local and exclusive rename requires filesystem access", () => {
+	const noGrants = { nativeEffects: [] };
+	const ref = op => ({ name: "ST.Prim.Ref." + op, module: "Init.System.ST", symbol: "lean_st_ref_" + op });
+	for(const op of ["take", "put", "swap"]) assert.deepEqual(resolveLeaf(ref(op), noGrants).capabilities, []);
+	assert.throws(() => resolveLeaf(ref("set"), noGrants), /unclassified native operation/);
+	const rename = { name: "IO.FS.renameIfNew", module: "Init.System.IO", symbol: "lean_io_rename_if_new" };
+	assert.throws(() => resolveLeaf(rename, noGrants), /requires nativeEffects "filesystem"/);
+	assert.deepEqual(resolveLeaf(rename, { nativeEffects: ["filesystem"] }).capabilities.map(c => c.id), ["capability:native.filesystem"]);
+});
+
 test("the exact list-to-array and target word-width leaves require no OS grant",()=>{
 	const mk={name: "Array.mk",module: "Init.Prelude",symbol: "lean_array_mk"};
 	const bits={name: "System.Platform.getNumBits",module: "Init.Prelude",symbol: "lean_system_platform_nbits"};
@@ -129,7 +139,7 @@ test("the compiler separates ambient OS families from an IO signature and authen
 		, sources
 		, projectContract: { ...projectContract, component }
 		, environment: env
-		, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.37.1")
 		, run: (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env }) });
 	const names = ["clock", "entropy", "pid", "say", "plain"];
 	const source = `namespace Probe
@@ -173,7 +183,7 @@ test("existing retained callbacks, leased resources and scheduler-only packages 
 			, target
 			, python: target === "pypi"
 			, environment: env
-			, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+			, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.37.1")
 			, sources: await Promise.all(modules.map(async module => ({ module, source: await readFile(join(base, module + ".lean"), "utf8") })))
 			, projectContract: { ...config, component: { id: "fixture@1.0.0", name: "fixture", version: "1.0.0" }, leanResources: config.resources?.toSorted() ?? [] }
 			, run: (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env }) });

@@ -21,7 +21,7 @@ import { customLakeRoot, elaboratedLakeApi, lakeGit, lakeInputState, lakeWorkspa
 import { assertArchiveBytesEqual } from "./helpers/archive-bytes.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_LAKE_WORKSPACE_TEST === "1";
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.37.1");
 const perl = process.env.LEAN_BRIDGE_TEST_PERL ?? "/usr/bin/perl";
 const floor = process.env.LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR ?? "2.38";
 const errorText = error => `${error.message}\n${JSON.stringify(error.details)}`;

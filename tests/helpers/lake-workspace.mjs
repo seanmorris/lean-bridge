@@ -56,8 +56,9 @@ export const lakeWorkspaceFixture = async (t, variant = "shop") => {
 		: { root: "Telemetry", local: "Metrics", remote: "Reading", operation: "measure" };
 	const cached = join(root, `.lake/packages/${names.remote}`);
 	const url = `https://example.invalid/locked/${names.remote}.git`;
+	const toolchain = await readFile(new URL("../../lean-toolchain", import.meta.url));
 	for(const path of [root, local, cached])
-		await saveLakeFile(path, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(path, "lean-toolchain", toolchain);
 	await saveLakeFile(root, "LICENSE", `Source notice fixture: ${names.root}\n`);
 	await saveLakeFile(root, "legal/NOTICE.txt", `Nested source notice fixture: ${names.root}\n`);
 	await saveLakeFile(local, "COPYRIGHT", `Source notice fixture: ${names.local}\n`);

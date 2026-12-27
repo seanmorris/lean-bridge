@@ -34,7 +34,7 @@ const checkHeaders = files => {
 		fail("JavaScript compiler inputs require the pinned browser target");
 	const version = files.get("cmake/include/lean/version.h")?.toString() ?? "";
 	if(!/^#define LEAN_PLATFORM_TARGET "wasm32-unknown-emscripten"\r?$/m.test(version)
-		|| !/^#define LEAN_VERSION_STRING "4\.32\.2"\r?$/m.test(version)) fail("JavaScript compiler inputs require Lean 4.32.2 wasm32 headers");
+		|| !/^#define LEAN_VERSION_STRING "4\.37\.1"\r?$/m.test(version)) fail("JavaScript compiler inputs require Lean 4.37.1 wasm32 headers");
 	for(const path of paths.filter(path => !path.endsWith("/lean_libuv.h")))
 		if(!files.get(path)?.length) fail(`Empty JavaScript compiler input: ${path}`);
 };

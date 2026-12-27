@@ -1,17 +1,16 @@
 # Upstream patches
 
-This directory contains reviewed changes applied to the pinned Lean 4.32.2 source during the Nix build. Each patch addresses a concrete Wasm or offline-build requirement that the pinned upstream tree does not yet satisfy.
+The runtime builds apply these patches to Lean 4.37.1 in the order set by [the runtime configuration](../scripts/lean-runtime-config.sh). [Nix](../nix/wasm-toolchain.nix) pins the Lean and libuv sources. Browser and threaded profiles now share the patch set, but use different compiler flags.
 
 ## Patch inventory
 
 | Patch | Purpose |
 |---|---|
-| [`lean4-4.32.2-emscripten-conditional-pthreads.patch`](lean4-4.32.2-emscripten-conditional-pthreads.patch) | Makes pthread-specific build and runtime behavior conditional so the selected Emscripten profile can build without importing the threaded runtime path. |
-| [`lean4-4.32.2-emscripten-runtime-signatures.patch`](lean4-4.32.2-emscripten-runtime-signatures.patch) | Supplies the runtime signatures needed when Lean runtime objects cross the component compilation and linking path. |
-| [`lean4-4.32.2-offline-libuv-source.patch`](lean4-4.32.2-offline-libuv-source.patch) | Replaces an implicit libuv fetch with the pinned source supplied by the Nix derivation. |
-| [`lean4-4.32.2-wasm-string-list-nil.patch`](lean4-4.32.2-wasm-string-list-nil.patch) | Ends character lists with `List.nil` on Wasm32. A boxed `UInt32` zero is a different object on that target. |
+| [Conditional pthreads](lean4-4.37.1-emscripten-conditional-pthreads.patch) | Enable pthreads only when the runtime profile requests them. |
+| [Offline libuv source](lean4-4.37.1-offline-libuv-source.patch) | Accept the pinned libuv source without a network fetch. Use libuv's unsupported-operation path for thread naming on Emscripten. |
+| [Exclusive rename](lean4-4.37.1-wasm-rename-if-new.patch) | Report an unsupported operation on Emscripten instead of simulating an atomic no-overwrite rename with a racy check followed by a rename. |
 
-The [runtime configuration](../scripts/lean-runtime-config.sh) defines the patch order. [Nix](../nix/wasm-toolchain.nix) pins the source revision. The experimental `threaded-task` profile alone adds [the temporary-path ABI correction](lean4-4.32.2-task-io-world.patch). It is not an input to the Nix release graph. See the [strict-link experiment and removal criteria](../docs/evidence/threaded-task-probe.md).
+The 4.32.2 patches remain for historical builds. Lean 4.37.1 already declares the temporary-file and temporary-directory entry points without a world argument and no longer uses the old C++ string-to-list implementation. The CLI ships only the current patch set.
 
 ## Why patches live here
 
