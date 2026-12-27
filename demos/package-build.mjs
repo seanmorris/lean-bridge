@@ -58,7 +58,7 @@ if(slug === "--gallery")
 	{
 		console.log("::group::" + name);
 		try
-		{ args.push(await handoff(name)); }
+		{ args.push(name === "token-bucket" ? await handoff(name) : resolve("build/gallery/handoffs/" + name)); }
 		catch(error)
 		{
 			failures.push(name);

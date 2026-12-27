@@ -11,8 +11,7 @@ theorem refill_eq (capacity tokens rate elapsed : Nat) :
   · rename_i notFull
     split
     · rename_i zero
-      simp [zero]
-      omega
+      rcases zero with h | h <;> simp [h] <;> omega
     · rename_i positive
       have ratePositive : 0 < rate := by omega
       split

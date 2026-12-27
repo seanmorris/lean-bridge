@@ -1,4 +1,4 @@
-name: Lean 4.37.1 — isolated L4YAML packages
+name: Lean 4.37.1 — isolated token bucket
 
 on:
   push:
@@ -18,9 +18,9 @@ env:
 
 jobs:
   packages:
-    name: Compile and install both L4YAML packages
+    name: Rebuild and verify the token bucket
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 45
     env:
       LEAN_BRIDGE_BUILD_BACKEND: nix
     steps:
@@ -51,30 +51,27 @@ jobs:
             /schema/
       - uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "22.23.2"
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm ci --prefix integrations/vite --ignore-scripts --no-audit --no-fund
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
           run-id: 52120374219
-          name: guide-runtime
-          path: build/lean-link-spike/lazy
+          name: prepared-runtime
+          path: build/gallery/runtime
       - uses: actions/download-artifact@v5
         with:
           github-token: ${{ github.token }}
           run-id: 52123224806
-          name: fresh-references-and-guides
-          path: build/reused
-      - name: Select the new shared guide runtime
+          name: gallery-handoffs
+          path: build/retained
+      - name: Verify the retained runtime from the passing proof job
+        working-directory: build/gallery/runtime
+        run: sha256sum --check ./*.sha256
+      - name: Restore the other 20 handoffs
         run: |
-          mv site-smgen/constraints/bundle/shared build/previous-runtime
-          cp -r build/reused/site-smgen/constraints/bundle/shared site-smgen/constraints/bundle/shared
-      - uses: ./.github/actions/bounded-apt
-      - name: Prepare installed consumers
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y php-cli php-zip composer python3-pip jq
+          tar -xzf build/retained/gallery-handoffs.tar.gz -C build/gallery --exclude='handoffs/token-bucket'
           echo "GALLERY_ENGINE_ROOT=$RUNNER_TEMP/engine" >> "$GITHUB_ENV"
       - uses: cachix/install-nix-action@v31
       - name: Build both locked Nix engines from the CLI files
@@ -88,32 +85,17 @@ jobs:
           nix build --no-write-lock-file --no-link --print-out-paths \
             "path:$engine#component-build-engine" "path:$engine#npm-effects-build-engine"
           df -h .
-      - name: Fetch pinned upstream sources
-        run: |
-          git init --quiet "$RUNNER_TEMP/l4yaml"
-          git -C "$RUNNER_TEMP/l4yaml" fetch --depth=1 https://github.com/nasa-jpl/L4YAML.git 122064d0c853be8d6c2f4cd255c6fcd67acc4ae8
-          echo "YAML_UPSTREAM=$RUNNER_TEMP/l4yaml" >> "$GITHUB_ENV"
-      - name: Build and verify the YAML demo
-        id: demo
-        run: node scripts/gallery-437-assets.mjs yaml
-      - name: Build and verify the guide pilot
-        if: always() && steps.demo.outcome != 'skipped'
-        run: node scripts/gallery-437-assets.mjs l4yaml
-      - name: Stage changed packages
-        if: always() && steps.demo.outcome != 'skipped'
-        run: |
-          git diff --name-only -- demos/lean-yaml/runtime site-smgen/constraints/bundle/lean-yaml{,-pilot}/runtime
-          mkdir -p build/completed
-          for module in lean-yaml lean-yaml-pilot; do
-            dir=site-smgen/constraints/bundle/$module/runtime
-            if ! git diff --quiet -- "$dir/package-info.json"; then
-              cp -r --parents "$dir" build/completed
-            fi
-          done
+      - name: Install and specialize against the same verified gallery
+        run: node demos/package-build.mjs --gallery
+      - name: Exercise token bucket and full trace equivalence
+        run: node --test demos/lean-token-bucket/test.mjs
       - uses: actions/upload-artifact@v7
-        if: always()
         with:
-          name: fresh-yaml
-          path: build/completed
+          name: token-bucket
+          path: |
+            demos/lean-token-bucket/runtime/
+            demos/shared/gallery-*
           if-no-files-found: error
           retention-days: 7
+      - name: Measure both request workloads
+        run: node demos/lean-token-bucket/benchmark.mjs --assert
