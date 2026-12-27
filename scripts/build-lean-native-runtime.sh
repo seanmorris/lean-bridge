@@ -9,6 +9,20 @@ source "$LEAN_NATIVE_PROJECT_ROOT/scripts/env.sh"
 LEAN_NATIVE_COMMIT=6be762c4573d467cf3159beda61a8e74cc269a36
 LEAN_NATIVE_SOURCE_INPUT=${LEAN_NATIVE_SOURCE:-$LEAN_NATIVE_PROJECT_ROOT/.toolchains/lean4-src}
 LEAN_NATIVE_HOST_PREFIX=${LEAN_NATIVE_HOST_PREFIX:-$(lean --print-prefix)}
+libuv_source=${LEAN_WASM_LIBUV_SOURCE:-$LEAN_NATIVE_PROJECT_ROOT/.toolchains/libuv-src}
+libuv_commit=$(awk -F= '/^LEAN_WASM_LIBUV_COMMIT=/{print $2}' "$LEAN_NATIVE_PROJECT_ROOT/scripts/lean-runtime-config.sh")
+if [[ -d "$libuv_source/.git" ]]; then
+  actual_libuv_commit=$(git -C "$libuv_source" rev-parse HEAD)
+elif [[ -f "$libuv_source/.lean-wasm-source-commit" ]]; then
+  actual_libuv_commit=$(<"$libuv_source/.lean-wasm-source-commit")
+else
+  echo "Missing pinned libuv source; run npm run bootstrap or set LEAN_WASM_LIBUV_SOURCE." >&2
+  exit 1
+fi
+if [[ ! "$libuv_commit" =~ ^[0-9a-f]{40}$ || "$actual_libuv_commit" != "$libuv_commit" || ! -f "$libuv_source/include/uv.h" ]]; then
+  echo "Expected libuv headers at $libuv_commit; got $actual_libuv_commit" >&2
+  exit 1
+fi
 LEAN_NATIVE_CONFIG_SHA=$(
   printf '%s\n' \
     "$LEAN_NATIVE_COMMIT" \
@@ -17,7 +31,7 @@ LEAN_NATIVE_CONFIG_SHA=$(
     position-independent \
     initial-exec-tls \
     multi-thread \
-    system-libuv \
+    "$libuv_commit" \
     reproducible-prefix-map \
     | sha256sum \
     | awk '{print $1}'
@@ -97,8 +111,8 @@ cmake \
   -DINSTALL_CADICAL=OFF \
   -DINSTALL_LEANTAR=OFF \
   -DWFAIL=OFF \
-  "-DCMAKE_C_FLAGS=-ffile-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -fdebug-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -fmacro-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -ffile-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace -fdebug-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace -fmacro-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace" \
-  "-DCMAKE_CXX_FLAGS=-ffile-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -fdebug-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -fmacro-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -ffile-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace -fdebug-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace -fmacro-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace"
+  "-DCMAKE_C_FLAGS=-I\"$libuv_source/include\" -ffile-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -fdebug-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -fmacro-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -ffile-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace -fdebug-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace -fmacro-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace" \
+  "-DCMAKE_CXX_FLAGS=-I\"$libuv_source/include\" -ffile-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -fdebug-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -fmacro-prefix-map=$LEAN_NATIVE_SOURCE=/workspace/lean4 -ffile-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace -fdebug-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace -fmacro-prefix-map=$LEAN_NATIVE_PROJECT_ROOT=/workspace"
 
 cmake --build "$LEAN_NATIVE_CMAKE_BUILD" --target leanrt_initial-exec --parallel "$(nproc)"
 
@@ -124,7 +138,7 @@ BUILD_FACTS_TEMP="$AUDIT_DIR/build-facts.txt.$$"
   printf 'lean_commit=%s\n' "$LEAN_NATIVE_COMMIT"
   printf 'config_sha256=%s\n' "$LEAN_NATIVE_CONFIG_SHA"
   printf 'clang_version=%s\n' "$(clang --version | head -n 1)"
-  printf 'libuv_version=%s\n' "$(pkg-config --modversion libuv)"
+  printf 'libuv_commit=%s\n' "$libuv_commit"
   printf 'tls_model=initial-exec\n'
   printf 'position_independent=true\n'
   printf 'multi_thread=true\n'

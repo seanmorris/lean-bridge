@@ -1,10 +1,13 @@
 {
   "schemaVersion": 1,
   "includedDirectoryPrefixes": [
-    "patches",
     "poc/lean-link-spike/capsules"
   ],
   "includedFiles": [
+    "patches/README.md",
+    "patches/lean4-4.37.1-emscripten-conditional-pthreads.patch",
+    "patches/lean4-4.37.1-offline-libuv-source.patch",
+    "patches/lean4-4.37.1-wasm-rename-if-new.patch",
     "config/lean-init-sources.v1.json",
     "poc/lean-link-spike/Alpha.lean",
     "poc/lean-link-spike/Beta.lean",

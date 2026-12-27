@@ -167,6 +167,12 @@ if [[ "$actual_lean_source_commit" != "$LEAN_COMMIT" ]]; then
   exit 1
 fi
 
+# Match Lean's static libuv. Ubuntu's headers can predate Lean's error codes.
+libuv_commit=$(awk -F= '/^LEAN_WASM_LIBUV_COMMIT=/{print $2}' "$LEAN_WASM_PROJECT_ROOT/scripts/lean-runtime-config.sh")
+bash "$LEAN_WASM_PROJECT_ROOT/scripts/fetch-pinned-source.sh" "$LEAN_WASM_TOOLCHAINS/libuv-src" \
+  https://github.com/libuv/libuv.git "$libuv_commit"
+git -C "$LEAN_WASM_TOOLCHAINS/libuv-src" checkout --detach "$libuv_commit"
+
 bash "$LEAN_WASM_PROJECT_ROOT/scripts/fetch-pinned-source.sh" "$LEAN_WASM_TOOLCHAINS/emsdk" \
   https://github.com/emscripten-core/emsdk.git "$EMSDK_COMMIT"
 git -C "$LEAN_WASM_TOOLCHAINS/emsdk" checkout --detach "$EMSDK_COMMIT"

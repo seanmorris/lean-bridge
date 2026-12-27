@@ -279,6 +279,7 @@ jobs:
             .toolchains/elan
             .toolchains/elan-installer
             .toolchains/lean4-src
+            .toolchains/libuv-src
             .toolchains/emsdk
             .toolchains/wabt
           key: core-component-toolchain-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'flake.lock', 'scripts/bootstrap-toolchains.sh') }}
