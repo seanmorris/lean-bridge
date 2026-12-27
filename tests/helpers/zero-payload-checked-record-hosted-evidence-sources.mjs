@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { extname, posix } from "node:path";
+import { readGitSourceBatch } from "./git-source-batch.mjs";
 import { moduleSpecifiers } from "./module-closure.mjs";
 
 const originals = new Map();
@@ -19,6 +20,27 @@ const allowedFiles = new Set([
 	, "package-lock.json", "package.json"
 ]);
 
+const originalKey = (revision, path) => {
+	assert.match(revision, /^[a-f0-9]{40}$/u);
+	assert.equal(posix.normalize(path), path);
+	assert.ok(!path.startsWith("/") && !path.split("/").includes(".."));
+	assert.ok(allowedFiles.has(path)
+		|| allowedRoots.some(root => path.startsWith(root)), path);
+	return `${revision}:${path}`;
+};
+
+/**
+ * Warm the original-byte cache without changing how closures are discovered.
+ *
+ * @param revision - Full immutable Git revision.
+ * @param paths - Source paths from an authenticated archive index.
+ */
+export const preloadZeroPayloadHostedOriginals = (revision, paths) => {
+	const missing = paths.filter(path => !originals.has(originalKey(revision, path)));
+	for(const [path, bytes] of readGitSourceBatch(missing, revision))
+		originals.set(originalKey(revision, path), bytes);
+};
+
 /**
  * Read one exact Git blob without consulting mutable worktree bytes.
  *
@@ -26,12 +48,7 @@ const allowedFiles = new Set([
  * @param path - Normalized repository-relative path.
  */
 export const zeroPayloadHostedOriginal = (revision, path) => {
-	assert.match(revision, /^[a-f0-9]{40}$/u);
-	assert.equal(posix.normalize(path), path);
-	assert.ok(!path.startsWith("/") && !path.split("/").includes(".."));
-	assert.ok(allowedFiles.has(path)
-		|| allowedRoots.some(root => path.startsWith(root)), path);
-	const key = `${revision}:${path}`;
+	const key = originalKey(revision, path);
 	if(!originals.has(key)) originals.set(key, execFileSync(
 		"git", ["cat-file", "blob", key], { maxBuffer: 64 * 1024 ** 2 }
 	));

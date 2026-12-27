@@ -15,9 +15,12 @@ import {
 	zeroPayloadJvmRoutes, zeroPayloadJvmSelection
 } from "./zero-payload-checked-record-jvm-fixture.mjs";
 import {
-	zeroPayloadHostedOriginal, zeroPayloadJvmEvidenceSources
+	preloadZeroPayloadHostedOriginals, zeroPayloadHostedOriginal
+	, zeroPayloadJvmEvidenceSources
 } from "./zero-payload-checked-record-hosted-evidence-sources.mjs";
 
+// A cold hosted replay of the 1,888 files took 204 seconds on a shared runner.
+export const zeroPayloadJvmReplayTimeout = 300_000;
 export const zeroPayloadJvmEvidence
 	= "docs/evidence/zero-payload-checked-record-jvm-20261021";
 export const zeroPayloadJvmEvidenceSha256
@@ -92,6 +95,10 @@ export const checkZeroPayloadJvmEvidence = async (read = readFile) => {
 			assert.ok(Buffer.isBuffer(value), path);
 			return value;
 		};
+		// Use the pinned index only to batch reads. Still derive every role's
+		// closure from Git and compare the archived bytes for each occurrence.
+		preloadZeroPayloadHostedOriginals(revision, index.selectedSources.map(
+			source => source.path));
 		assert.deepEqual(index.selectedSources, zeroPayloadJvmEvidenceSources(revisions));
 		const expectedPaths = [], expectedMembers = [];
 		for(const source of index.selectedSources)

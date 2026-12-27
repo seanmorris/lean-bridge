@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
 import "./helpers/zero-payload-jvm-promotion-source-history-tests.mjs";
+import { zeroPayloadJvmReplayTimeout } from "./helpers/zero-payload-checked-record-jvm-evidence.mjs";
 import {
 	promoteZeroPayloadJvm, zeroPayloadJvmPromotionConversion
 	, zeroPayloadJvmPromotionHostTypes, zeroPayloadJvmPromotionLimit
@@ -28,7 +29,7 @@ const ids = [
 ];
 
 test("hosted JVM zero-payload evidence derives four exact references", {
-	timeout: 120_000
+	timeout: zeroPayloadJvmReplayTimeout
 }, async () => {
 	const references = await zeroPayloadJvmPromotionReferences();
 	assert.deepEqual(references.map(item => item.id), ids);
