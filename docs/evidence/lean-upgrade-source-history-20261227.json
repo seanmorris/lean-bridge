@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "f0ceb316764b45a3682e5624e3024ee36ecb8cfb",
+  "release": "1793fa71a1dd33329288579d6482e0c7761b76e9",
   "schemaVersion": 1,
   "updates": [
     {
@@ -10582,6 +10582,18 @@
       "previousSha256": "f83c7d1a4abb4950359c85c2d15b7ab19e4bf6bc7866b1280ebb88adda5edb6a"
     },
     {
+      "currentSha256": "df24ce31a5a4424e9665fca154d375a51464b09790270c25e81b8cd355f3de1e",
+      "edits": [
+        {
+          "current": "    \"fileSha256\": \"9f8a153717545592a7b644955d37a1619c98d54b0e26f6b7cd1452f6ee8a0925\",\n",
+          "previous": "    \"fileSha256\": \"b77cbce3636efd16b7a5239c9a39b56b987d3181ed51d06b36343748c52022e6\",\n",
+          "start": 403
+        }
+      ],
+      "path": "poc/lean-link-spike/bindings/php-wasm.package.json",
+      "previousSha256": "42a8170d53a04e8e3881e05e4132a07fa6d5d2a7ba061ceb6ebd783ff78e55fd"
+    },
+    {
       "currentSha256": "91ae44c50caf126d3ae3f8d890d70c96ac7afb338834341843b1988f0f3b1553",
       "edits": [
         {
@@ -10690,7 +10702,7 @@
       "previousSha256": "b77cbce3636efd16b7a5239c9a39b56b987d3181ed51d06b36343748c52022e6"
     },
     {
-      "currentSha256": "0cff1a4176d3c58d7902ae8ab17e8d30c9d7767d98d5787ea15eee562fbaa01b",
+      "currentSha256": "8b9e7217e631ab0b401cfab6bbec4670f22212a3f8ececa5c87f39f02891e96a",
       "edits": [
         {
           "current": "    \"leanVersion\": \"4.37.1\",\n    \"leanCommit\": \"6be762c4573d467cf3159beda61a8e74cc269a36\",\n    \"leanPatchSetSha256\": \"cde3b5c909c1da0cfedf80f8b7abe7b5202dada2dd1add0d1be46b3eb2297e7d\",\n",
@@ -10701,6 +10713,11 @@
           "current": "    \"libuvCommit\": \"840404ce8ba7cc0204be52389a6cfff9f2c90fb6\",\n",
           "previous": "    \"libuvCommit\": \"e9f29cb984231524e3931aa0ae2c5dae1a32884e\",\n",
           "start": 2634
+        },
+        {
+          "current": "      \"sha256\": \"9f8a153717545592a7b644955d37a1619c98d54b0e26f6b7cd1452f6ee8a0925\"\n",
+          "previous": "      \"sha256\": \"b77cbce3636efd16b7a5239c9a39b56b987d3181ed51d06b36343748c52022e6\"\n",
+          "start": 3070
         }
       ],
       "path": "poc/performance/methodology.v1.json",
@@ -14197,6 +14214,23 @@
       ],
       "path": "tests/helpers/host-object-project.mjs",
       "previousSha256": "ad4771952f88cf74824a45df0c2c75c89705666d516ff0dce7e40a2fda0bfc9c"
+    },
+    {
+      "currentSha256": "5d161fc9bf6f92711144e01364466abb01a06a8d58df804e038c357e4239ab04",
+      "edits": [
+        {
+          "current": "// The original, String.toList/Float.pow, and Lean 4.37.1 lazy runtimes use legacy Wasm EH.\n",
+          "previous": "// Both the original and the String.toList/Float.pow runtime use legacy Wasm EH.\n",
+          "start": 250
+        },
+        {
+          "current": "\t, \"4e1d73bc8838747a13b6fa056807f0b0b3d0b47e11d9d8cc1fc00434fedbad0c\"\n",
+          "previous": "",
+          "start": 513
+        }
+      ],
+      "path": "tests/helpers/installed-browser-diagnostics.mjs",
+      "previousSha256": "c02986fd531e0467f32dcffc67c39779680fa3d40afd9a093ffac11a40bcadc6"
     },
     {
       "currentSha256": "20036009599fba51d59316f2986b1fe7ba5ef98354cc8e98573d163bff14ad9a",
@@ -17969,6 +18003,23 @@
       ],
       "path": "tests/source-inventory-order.test.mjs",
       "previousSha256": "c3db36ec962e9d79f0aa7f99816b473bc9c24e62dba32eeda4229a278cdb244f"
+    },
+    {
+      "currentSha256": "a6e98ddd51a2bf54ba417eacebe071b362b1a3233c768842baa051d9d50f4067",
+      "edits": [
+        {
+          "current": "\tconst check=({engine=\"firefox\",assets,url=\"\",lineNumber=0,columnNumber=1,kind=\"warning\",content=text})=>{\n",
+          "previous": "\tconst asset={status: 200,sha256: \"a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95\"};\n\tconst check=({engine=\"firefox\",assets=[asset],url=\"\",lineNumber=0,columnNumber=1,kind=\"warning\",content=text}={})=>{\n",
+          "start": 4420
+        },
+        {
+          "current": "\tfor(const sha256 of [\n\t\t\"a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95\"\n\t\t, \"4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc\"\n\t\t, \"4e1d73bc8838747a13b6fa056807f0b0b3d0b47e11d9d8cc1fc00434fedbad0c\"\n\t]) {\n\t\tconst asset={status: 200,sha256};\n\t\tcheck({assets: [asset]});\n\t\tfor(const change of [\n\t\t\t{engine: \"webkit\"},{engine: \"chromium\"},{assets: []}\n\t\t\t, {assets: [{...asset,status: 404}]}\n\t\t\t, {assets: [{...asset,sha256: (sha256[0]===\"0\"?\"1\":\"0\")+sha256.slice(1)}]}\n\t\t\t, {assets: [{...asset,sha256: \"0\".repeat(64)}]}\n\t\t\t, {url: \"http://local/app.js\"},{lineNumber: 1},{columnNumber: 2}\n\t\t\t, {kind: \"error\"},{content: text+\" \"}\n\t\t])assert.throws(()=>check({assets: [asset],...change}),/unexpected console or execution diagnostics/u);\n\t}\n",
+          "previous": "\tcheck();\n\tconst patched={status: 200,sha256: \"4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc\"};\n\tcheck({assets: [patched]});\n\tfor(const change of [\n\t\t{engine: \"webkit\"},{engine: \"chromium\"},{assets: []}\n\t\t, {assets: [{...patched,status: 404}]}\n\t\t, {assets: [{...patched,sha256: patched.sha256.slice(0,-1)+\"0\"}]}\n\t\t, {assets: [patched],url: \"http://local/app.js\"}\n\t\t, {assets: [{...asset,status: 404}]}\n\t\t, {assets: [{...asset,sha256: \"0\".repeat(64)}]}\n\t\t, {url: \"http://local/app.js\"},{lineNumber: 1},{columnNumber: 2}\n\t\t, {kind: \"error\"},{content: text+\" \"}\n\t])assert.throws(()=>check(change),/unexpected console or execution diagnostics/u);\n",
+          "start": 4828
+        }
+      ],
+      "path": "tests/stock-browser-diagnostics.test.mjs",
+      "previousSha256": "17f2e76883450f3f4d9ed59db709477a7e767d46aab3baa0ea90853ab27c5be1"
     },
     {
       "currentSha256": "4e3188959278beb4630c4702ffe1bfa7653162ab42d250ac7e2d33e5d33c77fc",
