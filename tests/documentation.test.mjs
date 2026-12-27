@@ -1036,9 +1036,9 @@ retainedTest("consumer CI history preserves every consumer and pinned build path
   assert.match(reviewedJob, /name: type-corpus-reviewed-ir-\$\{\{ github\.sha \}\}/);
   assert.match(reviewedJob, /path: build\/type-corpus\/reviewed-ir\.json\n\s*if-no-files-found: error/);
   const phpWasmObservations = liveWorkflow.split("  php-wasm-observations:\n")[1].split("  php-multi-profile:\n")[0];
-  assert.match(phpWasmObservations, /fetch-depth: 1\n {10}persist-credentials: false\n {10}# The aggregator executes only this reporter and its support contract\.\n {10}sparse-checkout: \|\n {12}\/scripts\/consumer-ci\.mjs\n {12}\/src\/adoption\/consumer-support\.mjs\n {12}\/docs\/consumer-support\.v1\.json\n {10}sparse-checkout-cone-mode: false/u);
+  assert.match(phpWasmObservations, /fetch-depth: 1\n {10}persist-credentials: false\n {10}# The aggregator executes only this reporter and its support contract\.\n {10}sparse-checkout: \|\n {12}\/scripts\/consumer-ci\.mjs\n {12}\/scripts\/lib\/consumer-baselines\.mjs\n {12}\/src\/adoption\/consumer-support\.mjs\n {12}\/docs\/consumer-support\.v1\.json\n {10}sparse-checkout-cone-mode: false/u);
   assert.doesNotMatch(phpWasmObservations, /^\s+filter:/mu);
-  for(const required of ["scripts/consumer-ci.mjs", "src/adoption/consumer-support.mjs", "docs/consumer-support.v1.json"])
+  for(const required of ["scripts/consumer-ci.mjs", "scripts/lib/consumer-baselines.mjs", "src/adoption/consumer-support.mjs", "docs/consumer-support.v1.json"])
     assert.ok(phpWasmObservations.includes(`/${required}`), required);
   for(const forbidden of ["docs/evidence", "package.json", "package-lock.json", "tests/"])
     assert.ok(!phpWasmObservations.includes(`/${forbidden}`), forbidden);

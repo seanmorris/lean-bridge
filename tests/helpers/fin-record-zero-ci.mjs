@@ -111,7 +111,13 @@ export const assertFinRecordZeroWorkflow = (workflow, name) => {
 			assert.ok(step.includes(`\n        id: ${item.step}\n`));
 			assert.ok(workflow.includes(`steps.${item.step}.outcome != 'success'`));
 		}
-		else assert.ok(!step.includes("continue-on-error:"));
+		else
+		{
+			// A step may be tolerated only when it has an id and a later step fails the job on its outcome.
+			const id = step.match(/\n {8}id: ([a-z][a-z0-9_]*)\n/u)?.[1];
+			assert.ok(!step.includes("continue-on-error:")
+				|| Boolean(id) && workflow.includes(`steps.${id}.outcome != 'success'`));
+		}
 		for(const path of paths(item))
 		{
 			const at = workflow.indexOf(`            ${path}\n`);

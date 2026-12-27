@@ -4025,6 +4025,7 @@ jobs:
           # The aggregator executes only this reporter and its support contract.
           sparse-checkout: |
             /scripts/consumer-ci.mjs
+            /scripts/lib/consumer-baselines.mjs
             /src/adoption/consumer-support.mjs
             /docs/consumer-support.v1.json
           sparse-checkout-cone-mode: false
