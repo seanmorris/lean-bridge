@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "cfa86c16f27b9a416855789285fbd1875fd9e95b",
+  "release": "6fc88eff984a99c9ab7dbdada3d7c0ade5708b38",
   "schemaVersion": 1,
   "updates": [
     {
@@ -9060,6 +9060,62 @@
       ],
       "path": "tests/helpers/fin-record-model.mjs",
       "previousSha256": "b6fec1465d78b6e76c1a1646bf30fceb05903b413b2fd5622605f8b280e11bb0"
+    },
+    {
+      "currentSha256": "55757dd309b442d138bf6a3d3ba07469529150de56480e7df5cff861303b5cb0",
+      "edits": [
+        {
+          "current": "",
+          "previous": "\t\tassertFinRecordZeroWorkflow(current, name);\n",
+          "start": 3903
+        },
+        {
+          "current": "\t\tassertFinRecordZeroWorkflow(current, name, { atMilestone: true });\n\t\tassert.throws(() => assertFinRecordZeroWorkflow(current, name), path);\n",
+          "previous": "",
+          "start": 4004
+        }
+      ],
+      "path": "tests/helpers/fin-record-zero-ci-history-tests.mjs",
+      "previousSha256": "372f1d648574677c73d10ce7ea2a14fab0770e1c20441f7b2bba3b6ef5058123"
+    },
+    {
+      "currentSha256": "31f5b492f36923a303333ee120b689247676ce683434f2f0c7dc24f58427ddba",
+      "edits": [
+        {
+          "current": "\t\t\t\t, workflow.replaceAll(\"        if: always() && \", \"        if: \")\n",
+          "previous": "",
+          "start": 2835
+        },
+        {
+          "current": "\t// The Perl corpus comparison is tolerated, so the mutations above ran at least once.\n",
+          "previous": "\t// The Perl corpus comparison is tolerated, so the two refusals above ran at least once.\n",
+          "start": 2995
+        }
+      ],
+      "path": "tests/helpers/fin-record-zero-ci-tests.mjs",
+      "previousSha256": "f39a5184275f611497a3ab0056640bdc86a6f3aa3b6eddb61314517aaceff66e"
+    },
+    {
+      "currentSha256": "2ca1764823b58168101ba3da2429582f67cc36a9bc5b0dd5755a7069484231bb",
+      "edits": [
+        {
+          "current": " * @param options - Which workflow rules to check.\n * @param options.atMilestone - True only for the authenticated original Fin 0 workflows.\n",
+          "previous": "",
+          "start": 4579
+        },
+        {
+          "current": "export const assertFinRecordZeroWorkflow = (workflow, name, { atMilestone = false } = {}) => {\n",
+          "previous": "export const assertFinRecordZeroWorkflow = (workflow, name) => {\n",
+          "start": 4724
+        },
+        {
+          "current": "\t\t// Perl originally failed the job directly. PHP and WIT checked the outcome\n\t\t// in a later step, but did not yet run it after another step failed.\n\t\tif(atMilestone && item.job === \"perl\") assert.doesNotMatch(step, /continue-on-error:/u);\n\t\telse\n\t\t{\n\t\t\tassert.ok(step.includes(`\\n        id: ${item.step}\\n`));\n\t\t\tconst later = workflow.slice(workflow.indexOf(\"\\n      - name: \", index))\n\t\t\t\t.split(/\\n {2}[a-z][a-z0-9-]*:\\n/u, 1)[0];\n\t\t\tconst guard = `steps.${item.step}.outcome != 'success'`;\n\t\t\tconst prefix = atMilestone && [\"php-native\", \"wit-wasi\"].includes(item.label)\n\t\t\t\t? \"        if: steps.\" : \"        if: always() && \";\n\t\t\tassert.ok(later.split(\"\\n\").some((line, at, lines) =>\n\t\t\t\tline.startsWith(prefix) && line.split(\"#\", 1)[0].includes(guard)\n\t\t\t\t&& lines[at + 1] === \"        run: exit 1\"), `Missing enforcement for ${item.label}`);\n\t\t}\n",
+          "previous": "\t\tassert.ok(step.includes(`\\n        id: ${item.step}\\n`));\n\t\t// A reference in a comment, a reporting step, or another job is not enforcement.\n\t\tconst later = workflow.slice(workflow.indexOf(\"\\n      - name: \", index))\n\t\t\t.split(/\\n {2}[a-z][a-z0-9-]*:\\n/u, 1)[0];\n\t\tconst guard = `steps.${item.step}.outcome != 'success'`;\n\t\tassert.ok(later.split(\"\\n\").some((line, at, lines) =>\n\t\t\tline.startsWith(\"        if: always() && \") && line.includes(guard)\n\t\t\t&& lines[at + 1] === \"        run: exit 1\"), `Missing enforcement for ${item.label}`);\n",
+          "start": 5547
+        }
+      ],
+      "path": "tests/helpers/fin-record-zero-ci.mjs",
+      "previousSha256": "151963f80ac1cdcae8b2ed15d5989cfbee1a6beae2215ee2799ee4bc20d42cad"
     },
     {
       "currentSha256": "8707276efb787f14e07c5ab015e3d791564e2f8c12280424198a7803ff16e61a",
