@@ -2,10 +2,11 @@
 import assert from "node:assert/strict";
 import {nominalSubtypeEntryBrowserWarnings} from "./nominal-subtype-entry.mjs";
 
-// Both the original and the String.toList/Float.pow runtime use legacy Wasm EH.
+// The original, String.toList/Float.pow, and Lean 4.37.1 lazy runtimes use legacy Wasm EH.
 const legacyEhRuntimes=new Set([
 	"a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
 	, "4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc"
+	, "4e1d73bc8838747a13b6fa056807f0b0b3d0b47e11d9d8cc1fc00434fedbad0c"
 ]);
 const threadedRuntime="85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3";
 const instantiateThread="\t\tif (ENVIRONMENT_IS_PTHREAD) return receiveInstance(new WebAssembly.Instance(wasmModule, getWasmImports()), wasmModule);";
