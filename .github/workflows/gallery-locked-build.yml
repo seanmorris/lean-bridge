@@ -89,12 +89,21 @@ jobs:
         run: node demos/package-build.mjs --gallery
       - name: Exercise token bucket and full trace equivalence
         run: node --test demos/lean-token-bucket/test.mjs
+      - name: Preserve the 21 bundles with their single specialized runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundles=(build/gallery/bundle-*)
+          test "${#bundles[@]}" = 1
+          test "$(find "${bundles[0]}/staged" -name package-info.json | wc -l)" -eq 21
+          tar -czf build/gallery-bundled.tar.gz -C "${bundles[0]}/staged" .
+          tar -czf build/token-handoff.tar.gz -C build/gallery handoffs/token-bucket
       - uses: actions/upload-artifact@v7
         with:
-          name: token-bucket
+          name: replay-gallery
           path: |
-            demos/lean-token-bucket/runtime/
-            demos/shared/gallery-*
+            build/gallery-bundled.tar.gz
+            build/token-handoff.tar.gz
           if-no-files-found: error
           retention-days: 7
       - name: Measure both request workloads
