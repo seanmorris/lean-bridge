@@ -35,7 +35,7 @@ if(process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
 	if(args.length > 1 || (args.length && args[0] !== "--write")) throw new Error("Usage: node scripts/capture-reference-apis.mjs [--write]");
 	for(const [name, path] of [["lean-author", "documentation/lean-author"], ["scalars", "onboarding/scalars"]])
 	{
-		const analysis = await analyzeCompilerProject(join(root, "tests/fixtures", path));
+		const analysis = await analyzeCompilerProject(join(root, "tests/fixtures", path), { engineRoot: process.env.GALLERY_ENGINE_ROOT });
 		const bytes = renderReferenceApiCapture(analysis);
 		const output = join(root, "tests/fixtures/documentation/package-api", `${name}.json`);
 		if(args[0] === "--write") await writeFile(output, bytes);
