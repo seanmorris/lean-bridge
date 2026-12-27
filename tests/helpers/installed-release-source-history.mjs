@@ -12,6 +12,7 @@ export const installedReleaseHistoryPath = "docs/evidence/installed-release-sour
 export const replayHistoryPath = "docs/evidence/installed-release-replay-history-20261215.json";
 export const nativeCiHistoryPath = "docs/evidence/native-ci-scope-history-20261221.json";
 export const buildIsolationHistoryPath = "docs/evidence/build-isolation-source-history-20261222.json";
+export const leanUpgradeHistoryPath = "docs/evidence/lean-upgrade-source-history-20261227.json";
 let index;
 const transitions = () => {
 	if(index) return index;
@@ -44,6 +45,12 @@ const transitions = () => {
 	const isolation = JSON.parse(isolationBytes);
 	assert.equal(isolation.schemaVersion, 1);
 	for(const update of [...isolation.updates].reverse())
+		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
+	const upgradeBytes = readFileSync(new URL("../../" + leanUpgradeHistoryPath, import.meta.url));
+	assert.equal(sha256(upgradeBytes), "a797d699fe2b5023266431c4b9023971845d60d8ae2ed8cc754c7f8213768aab");
+	const upgrade = JSON.parse(upgradeBytes);
+	assert.equal(upgrade.schemaVersion, 1);
+	for(const update of upgrade.updates.toReversed())
 		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
 	for(const [path, chain] of grouped)
 		for(let i = 1; i < chain.length; ++i)

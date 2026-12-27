@@ -13,7 +13,7 @@ import test from "node:test";
 import { installedReleaseStyle } from "../../scripts/lib/installed-release-style.mjs";
 import { resolveDotnetHost, runNativeTool } from "./native-effect-consumers.mjs";
 import { beforeFinRefinementSource, finRefinementNormalizationPaths } from "./fin-refinement-source-history.mjs";
-import { beforeInstalledReleaseSource, buildIsolationHistoryPath, installedReleaseHistoryPath, nativeCiHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
+import { beforeInstalledReleaseSource, buildIsolationHistoryPath, installedReleaseHistoryPath, leanUpgradeHistoryPath, nativeCiHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
 import { sha256, withInventoryDigest } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
@@ -37,8 +37,8 @@ const liveSource = async path => {
 // A file as an older layer left it: newer recorded edits, such as #2511's, are rewound first.
 const asRecorded = async (path, digest) => beforeInstalledReleaseSource(path, await liveSource(path), digest);
 
-test("the build isolation ledger rewinds exactly its recorded edits and the base edit it found unrecorded", async () => {
-	const { baseline, release, updates } = JSON.parse(await readFile(buildIsolationHistoryPath, "utf8"));
+const checkLedger = async ledger => {
+	const { baseline, release, updates } = JSON.parse(await readFile(ledger, "utf8"));
 	assert.match(baseline, /^[a-f0-9]{40}$/u);
 	assert.match(release, /^[a-f0-9]{40}$/u);
 	const newest = new Map();
@@ -46,13 +46,22 @@ test("the build isolation ledger rewinds exactly its recorded edits and the base
 	assert.ok(newest.size > 0);
 	for(const [path, { currentSha256, previousSha256 }] of newest)
 	{
-		const live = await liveSource(path);
+		const live = ledger === leanUpgradeHistoryPath ? await liveSource(path) : await asRecorded(path, currentSha256);
 		assert.equal(sha256(live), currentSha256, path);
 		assert.equal(sha256(beforeInstalledReleaseSource(path, live, previousSha256)), previousSha256, path);
 		const drift = live + "\n";
 		assert.equal(beforeInstalledReleaseSource(path, drift, previousSha256), drift, path);
 		assert.ok(finRefinementNormalizationPaths.includes(path), path);
 	}
+	return updates;
+};
+
+test("the Lean upgrade ledger rewinds only exact live sources", async () => {
+	await checkLedger(leanUpgradeHistoryPath);
+});
+
+test("the build isolation ledger rewinds exactly its recorded edits and the base edit it found unrecorded", async () => {
+	const updates = await checkLedger(buildIsolationHistoryPath);
 	// Both files also changed on the base without a ledger. Replay past that second edit.
 	for(const path of ["docs/lean/setup.md", "scripts/generate-site-content.mjs"])
 	{
