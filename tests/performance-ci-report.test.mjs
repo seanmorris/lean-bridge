@@ -292,15 +292,15 @@ test("bootstrap pins the Wasm audit tools absent from clean GitHub runners", asy
 
 test("bootstrap retains a checksummed Lean release fallback", async () => {
   const bootstrap = await readFile("scripts/bootstrap-toolchains.sh", "utf8");
-  assert.match(bootstrap, /^LEAN_ARCHIVE=lean-4\.32\.2-linux\.tar\.zst$/m);
+  assert.match(bootstrap, /^LEAN_ARCHIVE=lean-4\.37\.1-linux\.tar\.zst$/m);
   assert.match(bootstrap
-    , /^LEAN_ARCHIVE_URL="https:\/\/github\.com\/leanprover\/lean4\/releases\/download\/v4\.32\.2\/\$LEAN_ARCHIVE"$/m);
+    , /^LEAN_ARCHIVE_URL="https:\/\/github\.com\/leanprover\/lean4\/releases\/download\/v4\.37\.1\/\$LEAN_ARCHIVE"$/m);
   assert.match(bootstrap
     , /^ELAN_API_URL=https:\/\/api\.github\.com\/repos\/leanprover\/elan\/releases\/assets\/441516216$/m);
   assert.match(bootstrap
-    , /^LEAN_ARCHIVE_API_URL=https:\/\/api\.github\.com\/repos\/leanprover\/lean4\/releases\/assets\/492935897$/m);
+    , /^LEAN_ARCHIVE_API_URL=https:\/\/api\.github\.com\/repos\/leanprover\/lean4\/releases\/assets\/896056344$/m);
   assert.match(bootstrap
-    , /^LEAN_ARCHIVE_SHA256=5f2069e6f5db73780f374ccb49ce8ea649aa20a0cebf0116816744c999ce72aa$/m);
+    , /^LEAN_ARCHIVE_SHA256=dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1$/m);
   assert.match(bootstrap
     , /download_archive "\$LEAN_ARCHIVE_URL" "\$LEAN_ARCHIVE_API_URL" "\$archive"/u);
   assert.match(bootstrap, /install_lean_release_fallback/u);
@@ -317,11 +317,11 @@ test("shell and Nix toolchain downloads retain a pinned GitHub API route", async
   assert.match(bootstrap
     , /if ! curl[\s\S]+Primary release URL failed; trying the pinned GitHub asset API route[\s\S]+--header 'Accept: application\/octet-stream'[\s\S]+"\$api_url" -o "\$partial"/u);
   assert.match(nix
-    , /urls = \[[\s\S]+leanprover\/lean4\/releases\/download\/v\$\{leanVersion\}[\s\S]+api\.github\.com\/repos\/leanprover\/lean4\/releases\/assets\/492935897[\s\S]+\];/u);
+    , /urls = \[[\s\S]+leanprover\/lean4\/releases\/download\/v\$\{leanVersion\}[\s\S]+api\.github\.com\/repos\/leanprover\/lean4\/releases\/assets\/896056344[\s\S]+\];/u);
   assert.match(nix
     , /curlOptsList = \[ "-H" "Accept: application\/octet-stream" \];/u);
   assert.match(nix
-    , /hash = "sha256-XyBp5vXbc3gPN0zLSc6OpkmqIKDOvwEWgWdEyZnOcqo=";/u);
+    , /hash = "sha256-3TVNjxJBTePKnFMpDHDDj0JyvW1sm2Wdok\/TQ4hzvqE=";/u);
 });
 
 test("every direct workflow release asset uses one checksummed API failover", async () => {

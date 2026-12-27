@@ -12,9 +12,9 @@ import { processBuildRunner } from "./process-runner.mjs";
 // An .olean is executable code. Its expected digest belongs here, not in a
 // writable cache manifest. A different toolchain or source uses --run as before.
 const pin = {
-	commit: "f3b06c705e6c85f5314019d5d3baab0fec5b580c"
+	commit: "6be762c4573d467cf3159beda61a8e74cc269a36"
 	, source: "cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0"
-	, module: "991ca6c835b868e2aa8d42069e45746185c2edb975e1e1ff7745c44d24f0c117"
+	, module: "ea6b02a4a789e4a50e687f87b2310337694ab25b5fce158156a1c3f52025552a"
 };
 
 const readModule = async path => {
@@ -80,7 +80,8 @@ export const runExportChecker = async (runner, request) => {
 		await writeFile(driver, "import NativeExports\n", { flag: "wx", mode: 0o400 });
 		const header = { name: "LeanBridgeCheck"
 			, isModule: false
-			, importArts: { NativeExports: [modulePath] }
+			// Lean.ImportArtifacts separates the .olean paths from optional IR files.
+			, importArts: { NativeExports: [[modulePath], []] }
 			, plugins: []
 			, dynlibs: []
 			, options: {} };

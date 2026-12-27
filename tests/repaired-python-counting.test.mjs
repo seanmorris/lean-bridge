@@ -12,10 +12,7 @@ import {checkImmediatePythonSites} from "../scripts/lib/candidate-python-immedia
 import {pythonJournalInstalledFiles} from "../scripts/lib/stock-python-journal.mjs";
 import {checkTrialBuildOrder} from "../scripts/lib/candidate-trial-origin.mjs";
 import {pythonCountingOriginSpec} from "../scripts/lib/repaired-python-counting-origin.mjs";
-import {checkCountingProtocolObservation} from "../scripts/lib/python-counting-protocols.mjs";
-import {resolveNativeHostEffects} from "../src/analyze/native-host-effects.mjs";
-import {reconcileHostExports} from "../src/analyze/host-export-model.mjs";
-import {pinnedCompiledLean} from "../src/build/elaborated-component.mjs";
+import {checkCountingProtocolObservation,resolveCountingEffects,reconcileCountingExports} from "../scripts/lib/python-counting-protocols.mjs";
 import {runCheckedStockChild} from "../scripts/lib/stock-checked-child.mjs";
 const raw=readFileSync(new URL("../docs/evidence/package-repair-f3376a0/python-counting-control.json",import.meta.url)),control=JSON.parse(raw),reviewRaw=readFileSync(new URL("./fixtures/candidate-python-counting/Counting.binding-ir.json",import.meta.url)),review=JSON.parse(reviewRaw),hash=v=>sha256(canonicalJson(v));
 test("complete Counting controls retain both independent ABI uploads, original callers and all deployed cursor executions",()=>{
@@ -72,11 +69,20 @@ for(const [name,mutate] of Object.entries(mutations))test("Counting original con
 test("hosted Counting authentication requires both independent builds of both authors on both interpreter floors in order",()=>{
 	const s=pythonCountingOriginSpec,h=sha256("unit-test log control");assert.deepEqual(s.groups,["311-ordinary","311-reviewed","312-ordinary","312-reviewed"]);const events=s.groups.flatMap(g=>["first","second"].flatMap(pass=>[g+"/"+pass+": "+s.start,g+"/"+pass+" verified "+h]));events.push(s.finish+h);checkTrialBuildOrder(events,s.groups,s.start,s.finish);for(const bad of [events.slice(4),[...events.slice(4,8),...events.slice(0,4),...events.slice(8)],events.filter(e=>!e.startsWith("312-reviewed/second"))])assert.throws(()=>checkTrialBuildOrder(bad,s.groups,s.start,s.finish));
 });
+test("Counting replay recognizes only the original local reference write and preserves its evidence",()=>{
+	const e=control.records.reviewed.abis["311"].data.elaboration;
+	const audit=structuredClone(e.metadata.nativeEffectAudit);
+	resolveCountingEffects(e.selection,audit);
+	assert.deepEqual(audit,e.metadata.nativeEffectAudit);
+	const write=audit.roots.flatMap(root=>root.leaves).find(leaf=>leaf.symbol==="lean_st_ref_set");
+	write.module="Std.Shadow";
+	assert.throws(()=>resolveCountingEffects(e.selection,audit),assert.AssertionError);
+});
 test("protocol observation validation checks actual effect-audit semantics, stale review and compiler/source identity",()=>{
 	// This is an explicit validation-test control, not a recorded hosted Lean invocation.
 	const d=control.records.reviewed.abis["311"].data,e=d.elaboration,changed=field=>({...e.selection,iterators: e.selection.iterators.map(s=>s.open==="Counting.numbers"?{...s,...field}:s)}),ungranted={...changed({close: "Counting.writes"}),nativeEffects: []},errorOf=fn=>{try
 	{fn();}catch(x)
-	{return {name: x.name,message: x.message};}assert.fail("expected refusal");},refused=errorOf(()=>resolveNativeHostEffects(ungranted,e.metadata.nativeEffectAudit)),{phases}=resolveNativeHostEffects({...ungranted,nativeEffects: ["filesystem"]},e.metadata.nativeEffectAudit),stale=structuredClone(d.ir);stale.declarations.find(d=>d.source.declaration==="Counting.numbers").source.extensions["lean-bridge.dev/pull-protocol"].next="Counting.threaded";const r={lean: e.lake.resolution.leanCompilerSha256,source: "73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5",version: "Lean 4.32.2 commit "+pinnedCompiledLean,threaded: {selection: hash(changed({next: "Counting.threaded"})),status: 1,stdout: "",stderr: "unit-test diagnostic: immediate Option, not a Task"},effects: {selection: hash(ungranted),metadata: e.metadata,refused,granted: Object.fromEntries(phases)},stale: {review: hash(stale),refused: errorOf(()=>reconcileHostExports({ir: null,selection: e.selection,metadata: e.metadata,component: d.ir.component,review: {source: canonicalJson(stale)}}))}};checkCountingProtocolObservation(r,e,d.ir);for(const mutate of [x=>{x.lean="0".repeat(64);},x=>{x.source="0".repeat(64);},x=>{x.threaded.status=0;},x=>{x.threaded.stderr="unrelated failure";},x=>{x.effects.refused={name: "Error",message: "different"};},x=>{x.effects.granted={};},x=>{x.stale.review="0".repeat(64);}])
+	{return {name: x.name,message: x.message};}assert.fail("expected refusal");},refused=errorOf(()=>resolveCountingEffects(ungranted,e.metadata.nativeEffectAudit)),{phases}=resolveCountingEffects({...ungranted,nativeEffects: ["filesystem"]},e.metadata.nativeEffectAudit),stale=structuredClone(d.ir);stale.declarations.find(d=>d.source.declaration==="Counting.numbers").source.extensions["lean-bridge.dev/pull-protocol"].next="Counting.threaded";const r={lean: e.lake.resolution.leanCompilerSha256,source: "73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5",version: "Lean 4.32.2 commit f3b06c705e6c85f5314019d5d3baab0fec5b580c",threaded: {selection: hash(changed({next: "Counting.threaded"})),status: 1,stdout: "",stderr: "unit-test diagnostic: immediate Option, not a Task"},effects: {selection: hash(ungranted),metadata: e.metadata,refused,granted: Object.fromEntries(phases)},stale: {review: hash(stale),refused: errorOf(()=>reconcileCountingExports({ir: null,selection: e.selection,metadata: e.metadata,component: d.ir.component,review: {source: canonicalJson(stale)}}))}};checkCountingProtocolObservation(r,e,d.ir);for(const mutate of [x=>{x.version="Lean 4.32.2 commit "+"0".repeat(40);},x=>{x.lean="0".repeat(64);},x=>{x.source="0".repeat(64);},x=>{x.threaded.status=0;},x=>{x.threaded.stderr="unrelated failure";},x=>{x.effects.refused={name: "Error",message: "different"};},x=>{x.effects.granted={};},x=>{x.stale.review="0".repeat(64);}])
 	{const bad=structuredClone(r);mutate(bad);assert.throws(()=>checkCountingProtocolObservation(bad,e,d.ir));}
 });
 test("the stock caller runner refuses successful exits with hidden shutdown diagnostics as well as failed exits",()=>{

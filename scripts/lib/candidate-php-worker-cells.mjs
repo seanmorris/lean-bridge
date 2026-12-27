@@ -26,8 +26,12 @@ export function phpWorkerKeys(r)
 	// Replay the receipt verifier that was shipped with this worker candidate.
 	const receipt="src/release/package-set-receipt.mjs";
 	const receiptPin="5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e";
+	// This worker predates discovery of the compiler prefix from lean-toolchain.
+	const imports="tests/helpers/native-host-import-check.mjs";
+	const importPin="2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193";
 	const sources=phpWorkerSources(path=>{
 		const bytes=readFileSync(new URL("../../"+path,import.meta.url));
+		if(path===imports)return beforeInstalledReleaseSource(path,bytes,importPin);
 		if(path===phpWorkerTest)return beforeInstalledReleaseSource(path,bytes,client);
 		if(path===receipt)return beforeInstalledReleaseSource(path,bytes,receiptPin);
 		return path===runner?beforeInstalledReleaseSource(path,bytes,repaired):bytes;
@@ -35,6 +39,7 @@ export function phpWorkerKeys(r)
 	assert.equal(sources[phpWorkerTest],client);
 	assert.equal(sources[receipt],receiptPin);
 	assert.equal(sources[runner],repaired);
+	assert.equal(sources[imports],importPin);
 	assert.deepEqual(c.pins,{...sources,[runner]: "7a2b3469f976d29de40b044f48317576d5553e331f2b2b1d87d294a6c1801651"});
 	const keys=["control",...["first","second"].flatMap(p=>routes.map(v=>p+"-"+v))];
 	assert.deepEqual(Object.keys(hosted.uploads).sort(),keys.sort());

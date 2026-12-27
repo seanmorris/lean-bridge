@@ -890,14 +890,14 @@ retainedTest("consumer CI history preserves every consumer and pinned build path
   assertReviewedSubtypeHostWorkflow(currentWorkflow, "consumer-matrix.yml");
   assertReviewedSubtypeHostWorkflow(currentPerlWorkflow, "perl-consumer.yml");
   assertFinContainerEdgeWorkflow(currentWorkflow, historicalFinContainerTimeouts);
-  assertFinRecordZeroWorkflow(currentWorkflow, "consumer-matrix.yml");
+  assertFinRecordZeroWorkflow(currentWorkflow, "consumer-matrix.yml", { atMilestone: true });
   assertPhpWasmEntryWorkflow(currentWorkflow);
   const withoutEntry = disablePhpWasmEntryWorkflow(disableReviewedSubtypeHostWorkflow(currentWorkflow, "consumer-matrix.yml"));
   assertPhpWasmSubtypeWorkflow(withoutEntry);
   const withoutSubtype = disablePhpWasmSubtypeWorkflow(withoutEntry);
   assertPhpWasmDirectFinWorkflow(withoutSubtype);
   const workflow = disablePhpWasmDirectFinWorkflow(disableFinContainerEdgeWorkflow(disableFinRecordZeroWorkflow(withoutSubtype, "consumer-matrix.yml")));
-  assertFinRecordZeroWorkflow(currentPerlWorkflow, "perl-consumer.yml");
+  assertFinRecordZeroWorkflow(currentPerlWorkflow, "perl-consumer.yml", { atMilestone: true });
   const perlWorkflow = disableFinRecordZeroWorkflow(disableReviewedSubtypeHostWorkflow(currentPerlWorkflow, "perl-consumer.yml"), "perl-consumer.yml");
   assert.match(workflow, /^\s*push:\s*$/m);
   assert.match(workflow, /^\s*pull_request:\s*$/m);
