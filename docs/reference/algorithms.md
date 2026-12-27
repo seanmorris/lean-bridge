@@ -223,7 +223,7 @@ Watch a request burst spend available tokens, then refill over time. Exact integ
 
 Selected theorems: `refill_eq`, `request_valid`, `exportedRun_no_over_admission`, `exportedStep_admitted_iff`.
 
-The [proof receipt](../../demos/lean-token-bucket/runtime/proof-audit.json) records 25 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-token-bucket/runtime/proof-audit.json) records 26 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-token-bucket/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-token-bucket/test.mjs)
 
