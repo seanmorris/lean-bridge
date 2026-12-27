@@ -23,6 +23,16 @@ if [[ ! "$libuv_commit" =~ ^[0-9a-f]{40}$ || "$actual_libuv_commit" != "$libuv_c
   echo "Expected libuv headers at $libuv_commit; got $actual_libuv_commit" >&2
   exit 1
 fi
+if [[ ! -f "$LEAN_NATIVE_HOST_PREFIX/lib/libuv.a" ]]; then
+  echo "The pinned Lean toolchain does not contain static libuv: $LEAN_NATIVE_HOST_PREFIX/lib/libuv.a" >&2
+  exit 1
+fi
+# PHP records the version of the pinned headers, not the system pkg-config version.
+libuv_version=$(awk '/^#define UV_VERSION_MAJOR / { major=$3 }
+  /^#define UV_VERSION_MINOR / { minor=$3 }
+  /^#define UV_VERSION_PATCH / { patch=$3 }
+  END { print major "." minor "." patch }' "$libuv_source/include/uv/version.h")
+[[ "$libuv_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid pinned libuv version" >&2; exit 1; }
 LEAN_NATIVE_CONFIG_SHA=$(
   printf '%s\n' \
     "$LEAN_NATIVE_COMMIT" \
@@ -139,6 +149,7 @@ BUILD_FACTS_TEMP="$AUDIT_DIR/build-facts.txt.$$"
   printf 'config_sha256=%s\n' "$LEAN_NATIVE_CONFIG_SHA"
   printf 'clang_version=%s\n' "$(clang --version | head -n 1)"
   printf 'libuv_commit=%s\n' "$libuv_commit"
+  printf 'libuv_version=%s\n' "$libuv_version"
   printf 'tls_model=initial-exec\n'
   printf 'position_independent=true\n'
   printf 'multi_thread=true\n'

@@ -15,6 +15,7 @@ import test from "node:test";
 
 import { alpha } from "../poc/lean-link-spike/descriptors.mjs";
 import { generatePhpBindingPackage } from "../src/backends/php/generate.mjs";
+import { nativeRuntimeLinkInputs } from "../scripts/lib/lean-native-link.mjs";
 import {
 	PhpNativeRuntimeGenerationError,
 	generatePhpNativeRuntimePackage,
@@ -252,12 +253,8 @@ test("two native PHP components execute through one real Lean runtime and identi
     const runtimeLibrary = join(runtimeLibraryDirectory, "liblean_bridge_native.so");
     await run("clang++", [
       "-shared", brokerObject
-      , "-Wl,--whole-archive"
-      , facts.lean_init_archive
-      , facts.native_runtime_archive
-      , "-Wl,--no-whole-archive"
+      , ...nativeRuntimeLinkInputs(facts)
       , "-pthread"
-      , "-luv"
       , "-ldl"
       , "-Wl,-z,nodelete"
       , "-Wl,-soname,liblean_bridge_native.so"

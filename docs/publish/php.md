@@ -1052,7 +1052,7 @@ node scripts/build-php-native-package.mjs \
 export LEAN_ALPHA_NATIVE_ROOT=$(realpath build/publish-php-native-local)
 ```
 
-This compiles the extension and runtime from the PHP package manifest; it does not consume a universal `--bundle`.
+This compiles the extension and runtime from the PHP package manifest; it does not consume a universal `--bundle`. The runtime links libuv from the pinned Lean toolchain, so consumers do not need a separate libuv installation. The release manifest records the version and commit of the libuv headers used at build time.
 
 Keep the package's `share/lean-bridge/release-manifest.json` and `sha256.txt`. Contributors reviewing changes across native and both PHP-Wasm profiles can run the [PHP release regression checks](../contributing/testing.md#consumer-acceptance). The [native release record](../evidence/native-php-release-package.md) describes the original package inventory.
 

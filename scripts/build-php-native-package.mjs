@@ -29,6 +29,7 @@ import {
 	generatePhpNativePackageSources,
 	readPhpNativePackageInputs,
 } from "../src/backends/php/native-package.mjs";
+import { nativeRuntimeLinkInputs } from "./lib/lean-native-link.mjs";
 
 const execute = promisify(execFile);
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -164,6 +165,7 @@ const observedTarget = async facts => {
 		, leanRuntimeConfigSha256: runtimeFacts.config_sha256
 		, clangVersion: runtimeFacts.clang_version
 		, libuvVersion: runtimeFacts.libuv_version
+		, libuvCommit: runtimeFacts.libuv_commit
 	};
 };
 
@@ -217,12 +219,8 @@ const build = async ({ manifest: manifestPath, output: outputPath }) => {
 			"-shared"
 			, runtimeObject
 			, "-Wl,--build-id=none"
-			, "-Wl,--whole-archive"
-			, facts.lean_init_archive
-			, facts.native_runtime_archive
-			, "-Wl,--no-whole-archive"
+			, ...nativeRuntimeLinkInputs(facts)
 			, "-pthread"
-			, "-luv"
 			, "-ldl"
 			// Zend dlcloses extensions at shutdown. Lean's process-wide libuv
 			// thread can still be executing this DSO after the last request.
