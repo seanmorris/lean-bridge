@@ -203,10 +203,11 @@ test("Perl CI runs four independent ABI jobs and gates its single observation on
 	assert.deepEqual([...matrix.matchAll(/^ {10}- ([\w.-]+)$/gm)].map(match => match[1]), perlConfigurations.map(item => item.label));
 	assert.match(matrix, /fail-fast: false/);
 	assert.doesNotMatch(matrix, /needs:|lake-workspace\.test/);
-	assert.equal([...matrix.matchAll(/^ {8}continue-on-error: true$/gmu)].length, 3);
+	// Every step the job tolerates is named here, so each one has an id and an enforced outcome.
+	assert.equal([...matrix.matchAll(/^ {8}continue-on-error: true$/gmu)].length, 4);
 	for(const id of [
 		"direct_proof_language", "host_null_scripting"
-		, "optional_parameters_language"
+		, "optional_parameters_language", "type_corpus_perl"
 	]) {
 		assert.match(matrix
 			, new RegExp(`id: ${id}\\n {8}continue-on-error: true`, "u"));
