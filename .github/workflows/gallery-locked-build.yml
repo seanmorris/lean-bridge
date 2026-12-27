@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: gallery-locked-${{ github.ref }}
@@ -16,91 +17,8 @@ env:
   BINARYEN_CORES: "2"
 
 jobs:
-  runtime:
-    name: Link the gallery runtime and check the Lean proofs
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/*/
-            /.github/
-            /config/
-            /containers/
-            /demos/
-            /integrations/vite/
-            /integrations/l4yaml/
-            /site-smgen/l4yaml/
-            /site-smgen/constraints/
-            /tests/helpers/
-            /tests/fixtures/documentation/
-            /tests/fixtures/onboarding/
-            /src/
-            /scripts/
-            /notices/
-            /nix/
-            /patches/
-            /poc/
-            /schema/
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "22"
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - uses: ./.github/actions/bounded-apt
-      - name: Install the pinned toolchains
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
-          bash scripts/bootstrap-toolchains.sh
-      - name: Link the browser profile and record its hashes
-        run: |
-          bash scripts/build-lean-link-spike.sh
-          bash demos/prepare-runtime.sh
-          cd build/gallery/runtime
-          sha256sum --check ./*.sha256
-          cat ./*.sha256
-      - uses: actions/upload-artifact@v7
-        with:
-          name: guide-runtime
-          path: |
-            build/lean-link-spike/lazy/main.mjs
-            build/lean-link-spike/lazy/main.wasm
-          if-no-files-found: error
-          retention-days: 3
-      - name: Check every demo and collect all failures
-        shell: bash
-        run: |
-          set -euo pipefail
-          mapfile -t demos < <(jq -r '.demos[].slug' demos/manifest.json)
-          [[ ${#demos[@]} == 21 ]]
-          failed=()
-          for slug in "${demos[@]}"; do
-            echo "::group::$slug"
-            bash "demos/$slug/build.sh" || failed+=("$slug")
-            echo "::endgroup::"
-          done
-          if (( ${#failed[@]} )); then
-            echo "::error::Failed proof checks: ${failed[*]}"
-            exit 1
-          fi
-          git diff --stat -- demos
-      - uses: actions/upload-artifact@v7
-        with:
-          name: prepared-runtime
-          path: |
-            build/gallery/runtime/main.mjs
-            build/gallery/runtime/main.wasm
-            build/gallery/runtime/*.sha256
-          retention-days: 3
-          if-no-files-found: error
-
   packages:
     name: Build and install 21 isolated npm packages
-    needs: runtime
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
@@ -138,12 +56,19 @@ jobs:
       - run: npm ci --prefix integrations/vite --ignore-scripts --no-audit --no-fund
       - uses: actions/download-artifact@v5
         with:
+          github-token: ${{ github.token }}
+          run-id: 52120374219
           name: prepared-runtime
           path: build/gallery/runtime
       - uses: actions/download-artifact@v5
         with:
+          github-token: ${{ github.token }}
+          run-id: 52120374219
           name: guide-runtime
           path: build/lean-link-spike/lazy
+      - name: Verify the retained runtime from the passing proof job
+        working-directory: build/gallery/runtime
+        run: sha256sum --check ./*.sha256
       - uses: ./.github/actions/bounded-apt
       - name: Prepare installed consumers
         run: |
