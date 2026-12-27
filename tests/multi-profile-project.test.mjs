@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -113,7 +114,7 @@ test("PHP-Wasm/native agreement retains distinct widths and rejects source or AP
 	const input = nativeMetadataFixture(), snapshot = "6".repeat(64);
 	input.sourceIdentity.lakeDependencies = { snapshotSha256: snapshot };
 	const component = { id: "sample@1.0.0", name: "sample", version: "1.0.0" };
-	const options = { intent: { document: { component, source: { treeSha256: input.sourceIdentity.sourceTreeSha256, toolchain: "leanprover/lean4:v4.32.2", lakeSnapshotSha256: snapshot } } }
+	const options = { intent: { document: { component, source: { treeSha256: input.sourceIdentity.sourceTreeSha256, toolchain: leanToolchain, lakeSnapshotSha256: snapshot } } }
 		, configurationSha256: input.sourceIdentity.exportConfigurationSha256
 		, models: [createNativeModel({ ...input, component }), createPhpWasmCopiedModel({ ...structuredClone(input), component })] };
 	assert.match(assertCompiledProfileApiAgreement(options), /^[a-f0-9]{64}$/);

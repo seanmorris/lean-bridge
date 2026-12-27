@@ -1,4 +1,5 @@
 /** @file Keep binding-owned Lean functions nominal on both sides of the WIT adapter. */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import {execFile} from "node:child_process";
 import {mkdir, mkdtemp, readFile, rm, writeFile} from "node:fs/promises";
@@ -34,7 +35,7 @@ const fixture = async () => {
 	const roots = entries.map(e => ({declaration: e.declaration, leaves: e.hostMembers.map(leaf)}));
 	const metadata = {kind: "lean-bridge-host-export-metadata"
 		, schemaVersion: 1
-		, leanVersion: "4.32.2"
+		, leanVersion: fixtureLeanVersion
 		, entries
 		, nativeEffectAudit: {policy, initializers: [], roots}};
 	const selection = {...owner

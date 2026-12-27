@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, readFile, readdir, realpath, rename, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -89,7 +90,7 @@ def value : UInt32 := ${value}
 end Collision
 `;
 		await saveLakeFile(projectRoot, "Collision.lean", lean);
-		await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(projectRoot, "lakefile.toml", 'name = "graph_collision"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Collision"\n');
 		await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({
 			schemaVersion: 1, modules: ["Collision"]

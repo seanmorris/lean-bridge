@@ -6,7 +6,7 @@ import {javascriptWasmOwnedPins as pins,javascriptWasmTargetHeaders,validJavaScr
 import {readReceiptBytes} from "./package-set-receipt.mjs";
 
 export const taskProfile="javascript-wasm-threaded-task-v1";
-export const threadedTaskPatch="da7af7ce7f1e9a0f5e9d0f322583036b9249bfea996696d2063d175a8e933fd4";
+export const threadedTaskPatch=pins.patchSetSha256;
 export const taskStamp=pins.leanCommit+" "+threadedTaskPatch+" threaded-task";
 export const taskInputsName="javascript-wasm-task-inputs.json";
 export const taskInputPaths=["task.mjs","task.wasm","LICENSE.lean",...javascriptWasmTargetHeaders].sort();
@@ -47,7 +47,7 @@ export const readTaskInputs=async (root,options={}) => {
 		files.set(name,data);
 	}
 	if(!files.get("version.h").includes(Buffer.from('#define LEAN_PLATFORM_TARGET "wasm32-unknown-emscripten"'))
-		|| !files.get("version.h").includes(Buffer.from('#define LEAN_VERSION_STRING "4.32.2"'))) fail("Expected pinned wasm32 Lean headers");
+		|| !files.get("version.h").includes(Buffer.from('#define LEAN_VERSION_STRING "4.37.1"'))) fail("Expected pinned wasm32 Lean headers");
 	const exports=WebAssembly.Module.exports(new WebAssembly.Module(files.get("task.wasm")));
 	for(const entry of ["malloc","free","bridge_owned_runtime_identities","lb_js_task_call","lb_js_task_load","lean_bridge_wasm_task_subscribe_v1"])
 		if(!exports.some(s => s.name===entry && s.kind==="function")) fail("Threaded SDK lacks runtime entry: "+entry);

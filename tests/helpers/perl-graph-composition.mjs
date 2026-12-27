@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile, rename, rm, symlink } from "node:fs/promises";
 import { join } from "node:path";
@@ -44,7 +45,7 @@ def stamp (value : UInt32) : UInt32 := value + ${increment}
 end ${module}
 `;
 		await saveLakeFile(project, `${module}.lean`, source);
-		await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(project, "lakefile.toml", `name = "${name}"\nversion = "1.0.0"\n[[lean_lib]]\nname = "${module}"\n`);
 		await saveLakeFile(project, "lean-bridge.exports.json", canonicalJson({
 			schemaVersion: 1, modules: [module]

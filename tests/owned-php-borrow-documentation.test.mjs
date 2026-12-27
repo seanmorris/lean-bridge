@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -36,7 +37,7 @@ test("native PHP borrowed-result author and consumer guides work in installed C/
 	const producer = join(author, "release"), handoff = join(directory, "handoff");
 	await saveLakeFile(project, "Owned.lean", lean);
 	await saveLakeFile(project, "lean-bridge.exports.json", config);
-	await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(project, "lakefile.toml", 'name = "owned-aggregates"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Owned"\n');
 	const before = await lakeInputState(project), environment = nativeFixtureEnvironment([]), cli = resolve("scripts/lean-bridge.mjs");
 	const invocation = await processBuildRunner.capture({ command: process.execPath

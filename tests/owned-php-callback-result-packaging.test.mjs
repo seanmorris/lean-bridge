@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, cp, mkdir, mkdtemp, readFile, realpath, rename, rm, statfs } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -52,7 +53,7 @@ export const ownedPhpCallbackPackageEnvironment = (source = process.env) => ({
 	LEAN_BRIDGE_BUILD_BACKEND: "host"
 	, PATH: "/usr/bin:/bin", LC_ALL: "C", TZ: "UTC"
 	, CC: "/usr/bin/cc", CXX: "/usr/bin/c++"
-	, LEAN_BRIDGE_LEAN_PREFIX: resolve(source.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+	, LEAN_BRIDGE_LEAN_PREFIX: resolve(source.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 	, LEAN_BRIDGE_PHP: source.LEAN_BRIDGE_PHP ?? "/usr/bin/php"
 	, LEAN_BRIDGE_COMPOSER: source.LEAN_BRIDGE_COMPOSER ?? "/usr/bin/composer"
 	, ...(source.LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR === undefined ? {}

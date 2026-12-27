@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -33,7 +34,7 @@ test("reviewed Telemetry preserves its Word alias through a function alias on bo
 	// Same declared aliases and inferred signature as elaboratedLakeApi's Telemetry fixture.
 	const source = "namespace Telemetry\nabbrev Word := UInt32\nabbrev Unary := Word → Word\ndef measure : Unary := fun value => value + 1\nend Telemetry\n";
 	await saveLakeFile(directory, "Telemetry.lean", source); await capture(["-o", "Telemetry.olean", "Telemetry.lean"]);
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, extractorSha256: sha256(await readFile(extractor))
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, modules: [{ name: "Telemetry", sourcePath: "Telemetry.lean"

@@ -94,6 +94,7 @@ theorem cutCheck_eq (input : Input) (closed : Array Bool) :
     cutCheck input closed = graphCutCheck input.graph
       (fun vertex => arrayGet closed vertex false) input.start input.target := by
   simp only [cutCheck, graphCutCheck, Input.graph, csrGraph, cutFrom_eq]
+  rfl
 
 theorem cutCheck_sound (input : Input) (closed : Array Bool)
     (checked : cutCheck input closed = true) :

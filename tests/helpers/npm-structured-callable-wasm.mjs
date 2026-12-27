@@ -5,6 +5,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -57,7 +58,7 @@ export const compileStructuredCallableWasm = async directory => {
 	const capture = async (command, args) => processBuildRunner.capture({ command, args, cwd: directory, timeoutMs: 180_000 }).catch(error => {
 		throw new Error(JSON.stringify(error.details ?? error.message), { cause: error });
 	});
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2", "bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix, "bin/lean");
 	await capture(lean, ["-o", "NpmStructuredTransport.olean", "-c", "NpmStructuredTransport.c", "NpmStructuredTransport.lean"]);
 	const lock = JSON.parse(await readFile("poc/lean-link-spike/graph-lock.json"));
 	const runtimeRoot = resolve(process.env.LEAN_BRIDGE_LAKE_RUNTIME_ROOT ?? "build/lean-link-spike/lazy");

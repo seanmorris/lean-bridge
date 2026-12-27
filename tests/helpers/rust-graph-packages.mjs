@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { chmod, mkdir, readFile, readdir, rename, rm, symlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -76,7 +77,7 @@ const prepare = async ({ author, handoff, environment, reviewed, diagnostic }) =
 		joinTrees.documentation.summary = "Create a branch with two children, in the order supplied.";
 	}
 	await saveLakeFile(projectRoot, "Recursive.lean", await nativeRecursiveSource());
-	await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(projectRoot, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
 	await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({
 		schemaVersion: 1, modules: ["Recursive"]
@@ -139,7 +140,7 @@ const prepare = async ({ author, handoff, environment, reviewed, diagnostic }) =
 const preparePeer = async ({ author, handoff, environment }) => {
 	const projectRoot = join(author, "project"), outputRoot = join(author, "release");
 	await saveLakeFile(projectRoot, "Peer.lean", "namespace Peer\ndef answer : UInt32 := 42\nend Peer\n");
-	await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(projectRoot, "lakefile.toml", 'name = "peer"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Peer"\n');
 	await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({
 		schemaVersion: 1, modules: ["Peer"], exports: ["Peer.answer"]

@@ -69,7 +69,7 @@ Compile Lean libraries into packages with generated native-language APIs.
 
 ## Use the CLI
 
-Run \`lean-bridge --help\` after installation. Copied-value npm authors need Node 22, Git, and Nix or Docker for isolated compilation. Owned-value npm authors use Lean 4.32.2 and the pinned Emscripten 6.0.6 SDK. Other targets use the tools listed in the author guide.
+Run \`lean-bridge --help\` after installation. Copied-value npm authors need Node 22, Git, and Nix or Docker for isolated compilation. Owned-value npm authors use Lean 4.37.1 and the pinned Emscripten 6.0.6 SDK. Other targets use the tools listed in the author guide.
 
 \`lean-bridge analyze --project . --target npm --check\` inspects an ordinary Lake project.
 
@@ -81,7 +81,7 @@ This candidate is \`${config.name}@${config.version}\`. ${runtimeIncluded ? "It 
 
 ${javascriptWasmInputsIncluded ? "It includes the pinned JavaScript-Wasm Lean headers. Set LEAN_BRIDGE_LEAN_PREFIX and LEAN_BRIDGE_JS_EMSDK to your author SDK installations; no Lean Bridge checkout or Lean target build is needed." : "It does not include the owned JavaScript compiler headers. Supply their prepared bundle through LEAN_BRIDGE_JS_INPUTS when building owned npm exports."}
 
-${phpWasmInputsIncluded ? "It includes the PHP-Wasm runtime and configured headers. PHP-Wasm authors need Lean 4.32.2 and the pinned Emscripten 3.1.68 SDK, but no Lean Bridge checkout or PHP configure tools." : "It does not include PHP-Wasm compiler inputs. Supply a prepared bundle through LEAN_BRIDGE_PHP_INPUTS to build that target."}
+${phpWasmInputsIncluded ? "It includes the PHP-Wasm runtime and configured headers. PHP-Wasm authors need Lean 4.37.1 and the pinned Emscripten 3.1.68 SDK, but no Lean Bridge checkout or PHP configure tools." : "It does not include PHP-Wasm compiler inputs. Supply a prepared bundle through LEAN_BRIDGE_PHP_INPUTS to build that target."}
 
 ## Documentation
 

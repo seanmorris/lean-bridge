@@ -260,7 +260,7 @@ const describeHostToolchain = async ({ routes, targets, environment, runner, pro
 		const lean = await executableOnPath("lean", environment).catch(error => {
 			if(!["ENOENT", "ENOTDIR"].includes(error.code)) throw error;
 			return fail("host-tool-unavailable", "The host build needs lean, which does not exist", {
-				hint: "Install Lean 4.32.2, set LEAN_BRIDGE_LEAN_PREFIX, or build in Docker or Nix."
+				hint: "Install Lean 4.37.1, set LEAN_BRIDGE_LEAN_PREFIX, or build in Docker or Nix."
 			});
 		});
 		return (await runner.capture({ command: lean, args: ["--print-prefix"], cwd: project, env: environment, signal })).stdout.trim();

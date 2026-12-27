@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -17,7 +18,7 @@ import { saveLakeFile } from "./lake-workspace.mjs";
 
 const execute = promisify(execFile);
 const enabled = process.env.LEAN_BRIDGE_HOST_OBJECT_TEST === "1";
-const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 const lean = join(prefix, "bin/lean");
 const fixture = resolve("tests/fixtures/host-object");
 const scratch = async t => {

@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import { createMetadataRequest } from "../../src/analyze/elaborated-metadata.mjs";
 import { createNativeModel } from "../../src/build/native-model.mjs";
 import { nativeMetadataFixture } from "./native-metadata.mjs";
@@ -69,7 +70,7 @@ export const finRecordCompilerInput = (options = {}, signatures = finRecordSigna
 	void metadata;
 	selection.exports = module.declarations.map(item => item.identity);
 	const modules = [{ name: "Sample", sourcePath: "Sample.lean", sourceSha256: "e".repeat(64), interfaceSha256: "1".repeat(64) }];
-	const identity = { toolchain: "leanprover/lean4:v4.32.2", modules, leanCompilerSha256: input.sourceIdentity.leanCompilerSha256, extractorSha256: input.sourceIdentity.extractorSha256 };
+	const identity = { toolchain: leanToolchain, modules, leanCompilerSha256: input.sourceIdentity.leanCompilerSha256, extractorSha256: input.sourceIdentity.extractorSha256 };
 	input.sourceIdentity.request = { ...selection, metadata: createMetadataRequest(selection, identity).metadata };
 	input.metadata.producer.invocationIdentitySha256 = input.sourceIdentity.request.metadata.invocationIdentitySha256;
 	return { ...input, ...options, component: { id: "finrecords@1.0.0", name: "finrecords", version: "1.0.0" } };

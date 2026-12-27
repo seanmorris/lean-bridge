@@ -1,4 +1,5 @@
 /** @file Check nominal request identities and phase-specific callback errors in the Wasmtime world. */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { reconcileHostExports } from "../src/analyze/host-export-model.mjs";
@@ -14,7 +15,7 @@ const selection={witTaskCallbacks: true,exports,exportModules: ["Jobs"]
 	, modules: ["Jobs"],taskExports: exports,taskIOErrors: exports
 	, asyncIterators: [],members: [],nativeEffects: [],nativeEffectPolicy};
 const metadata={kind: "lean-bridge-host-export-metadata",schemaVersion: 1
-	, leanVersion: "4.32.2"
+	, leanVersion: fixtureLeanVersion
 	, nativeEffectAudit: {policy: nativeEffectPolicy,initializers: [],roots: exports.map(declaration=>({declaration,leaves: []}))}
 	, entries: exports.map(declaration=>({declaration,module: "Jobs"
 		, delivery: "task",effect: "IO",taskIO: true,result: str,hostMembers: []

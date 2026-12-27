@@ -6,6 +6,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -262,7 +263,7 @@ test("reviewed owned callback carriers elaborate against their proof-carrying Le
 		, "def withClaimCallback (_callback : Claim → Claim) : Nat := 0"
 	));
 	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX
-		?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+		?? leanToolchainPrefix);
 	const lean = join(leanPrefix, "bin/lean");
 	const env = { ...process.env, LEAN_PATH: directory
 		, PATH: `${join(leanPrefix, "bin")}:${process.env.PATH}` };
@@ -299,7 +300,7 @@ test("complete owned checked-record carriers compile in full and result-only mod
 	);
 	await writeFile(join(directory, `${module}.lean`), await readFile(fixture));
 	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX
-		?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+		?? leanToolchainPrefix);
 	const env = { ...process.env, LEAN_PATH: directory
 		, PATH: `${join(leanPrefix, "bin")}:${process.env.PATH}` };
 	const run = async input => {

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion, leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, chmod, cp, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -30,7 +31,7 @@ const leanPrefix = async () => (await processBuildRunner.capture({ command: lean
 const sample = () => {
 	const selection = { modules: ["Sample"], exportModules: ["Sample"], exports: ["Sample.keep"], resources: [], arities: [] };
 	const source = { name: "Sample", sourcePath: "root/Sample.lean", sourceSha256: "a".repeat(64), interfaceSha256: "b".repeat(64) };
-	const request = createMetadataRequest(selection, { toolchain: "leanprover/lean4:v4.32.2", modules: [source], leanCompilerSha256: "c".repeat(64), extractorSha256: "d".repeat(64) });
+	const request = createMetadataRequest(selection, { toolchain: leanToolchain, modules: [source], leanCompilerSha256: "c".repeat(64), extractorSha256: "d".repeat(64) });
 	const type = { kind: "primitive", name: "uint32" };
 	const declaration = { identity: "Sample.keep"
 		, kind: "definition"
@@ -47,7 +48,7 @@ const sample = () => {
 	const report = { schemaVersion: 2
 		, kind: "lean-bridge-elaborated-exports"
 		, profile: "component-scalars-v1"
-		, producer: { adapter: "lean-bridge-elaborator", adapterVersion: 2, tool: "Lean", toolVersion: "4.32.2", toolchain: request.metadata.toolchain, invocationIdentitySha256: request.metadata.invocationIdentitySha256 }
+		, producer: { adapter: "lean-bridge-elaborator", adapterVersion: 2, tool: "Lean", toolVersion: fixtureLeanVersion, toolchain: request.metadata.toolchain, invocationIdentitySha256: request.metadata.invocationIdentitySha256 }
 		, modules: [{ ...source, directImports: ["Init"], declarations: [declaration] }]
 		, diagnostics: [] };
 	return { request, report };
@@ -78,7 +79,7 @@ test("shared compiler report closes fields, context identities, binders and runt
 
 test("Binding IR uses structural compiler types and never parses rendered expressions", () => {
 	const { request, report } = sample();
-	const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain, toolVersion: "4.32.2" };
+	const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain, toolVersion: fixtureLeanVersion };
 	const analysis = () => projectElaboratedMetadata({ project, inputs: [], sourceTreeSha256: "e".repeat(64) }, [{ module: "Sample", path: "Sample.lean" }], { request, metadata: report });
 	report.modules[0].declarations[0].typeExpression = "Printed text is not an ABI description";
 	assert.deepEqual(analysis().bindingIr.document.declarations[0].parameters[0].type, { kind: "primitive", name: "uint32" });
@@ -424,7 +425,7 @@ test("component nominal metadata preserves per-use Subtypes and constructor-free
 		assert.equal(validateElaboratedMetadata(report, request), true);
 		await assertJsonSchema("elaborated-export-metadata", report);
 		assert.equal(canonicalJson(report), before);
-		const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain, toolVersion: "4.32.2" };
+		const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain, toolVersion: fixtureLeanVersion };
 		const analysis = projectElaboratedMetadata({ project, inputs: [], sourceTreeSha256: "e".repeat(64) }, [{ module: "Sample", path: "Sample.lean" }], { request, metadata: report });
 		const selection = analysis.bindingIr.document.declarations[0].source.extensions["lean-lang.org/refinements"];
 		const expected = JSON.stringify({ kind: "subtype", constructor: result ? null : "Sample.checked" });

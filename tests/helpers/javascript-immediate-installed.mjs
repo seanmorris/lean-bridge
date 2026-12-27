@@ -1,4 +1,5 @@
 /** @file Build two real npm releases and exercise their immediate Lean pulls in five consumer profiles. */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile} from "node:fs/promises";
@@ -109,7 +110,7 @@ test("immediate npm iterators install and close in Node JS/TS, browser, React an
 		const dir=join(root,route),source=join(dir,"source"),out=join(dir,"release"),app=join(dir,"app");
 		await mkdir(source,{recursive: true});await mkdir(app);
 		await copyFile(join(fixture,"Pulls.lean"),join(source,"Pulls.lean"));
-		await writeFile(join(source,"lean-toolchain"),"leanprover/lean4:v4.32.2\n");
+		await writeFile(join(source,"lean-toolchain"),leanToolchain + "\n");
 		await writeFile(join(source,"lakefile.toml"),'name="pulls"\nversion="1.0.0"\n[[lean_lib]]\nname="Pulls"\n');
 		const iterators=[["sequence","next"],["checked","nextChecked"],["units","nextUnit"],["replies","nextReply"]].map(([open,next])=>({open: "Pulls."+open,next: "Pulls."+next,close: "Pulls.finish"}));
 		const cfg={schemaVersion: 1,modules: ["Pulls"],nativeEffects: [],iterators,targets: {npm: {name: pkg,version: "1.0.0"}}};

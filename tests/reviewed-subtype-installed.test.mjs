@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, lstat, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -115,7 +116,7 @@ test("fresh Lean compiles the reviewed zero-argument Subtype result and both gen
 	await authorProject(projectRoot, { c: nativeSubtypeTargets.c[1] }, review);
 	let checked = false;
 	await assert.rejects(() => buildElaboratedComponent({ projectRoot, outputRoot
-		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 		, targets: ["c"], profile: "native-library-v1"
 		, receiptName: "native-component.json"
 		, createModel: input => {

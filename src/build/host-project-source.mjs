@@ -69,7 +69,7 @@ const captureContracts = async (project, inventory, target) => {
  * @param inventory - The inspected Lean project.
  */
 export const assertHostToolchain = inventory => {
-	if(inventory.project.toolchain !== "leanprover/lean4:v4.32.2") fail("Host source and runtime require the same pinned Lean toolchain");
+	if(inventory.project.toolchain !== "leanprover/lean4:v4.37.1") fail("Host source and runtime require the same pinned Lean toolchain");
 };
 
 /**

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -46,7 +47,7 @@ export const ownedAnalysisTransport = ({ execute, after, observed = [] } = {}) =
 	const options = { requestPath: arg("--request"), inputRoot: arg("--component")
 		, outputRoot: arg("--output"), engineRoot: arg("--engine")
 		, backend: "native-nix", signal: command.signal
-		, environment: { ...process.env, LEAN_BRIDGE_LEAN: resolve(".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean") }
+		, environment: { ...process.env, LEAN_BRIDGE_LEAN: resolve(leanToolchainPrefix + "/bin/lean") }
 		, runner: { capture: invocation => {
 			assert.equal(invocation.command.endsWith("/lean"), true, "Analysis must not run C compilers or package adapters");
 			assert.equal(invocation.args.includes("-c"), false, "Analysis must not emit C");

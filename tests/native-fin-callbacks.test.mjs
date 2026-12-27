@@ -5,6 +5,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import "./helpers/fin-reply-compiled-tests.mjs";
 import "./helpers/fin-reply-installed-tests.mjs";
@@ -486,7 +487,7 @@ test("the C reply walk and Lean's reconstruction are independent, and packages w
 });
 
 const lean = process.env.LEAN_BRIDGE_NATIVE_FIN_CALLBACK_LEAN_TEST === "1";
-const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 const fixture = "tests/fixtures/onboarding/native-fin-callbacks";
 const leasedArities = Object.fromEntries(["branch", "counter", "digits", "impossible", "maybeTiles", "pick", "scaler", "shaped", "tileMaker", "tiles", "wide"].map(name => [`FinCallbacks.${name}`, 1]));
 // Fresh extraction and a Lean compile of the generated adapter, stopping before any C or package step.

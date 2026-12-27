@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { chmod, cp, mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -36,7 +37,7 @@ import { prepareLakeEntryIntent, writeLakeEntryInputs } from "../src/build/lake-
 
 const enabled = process.env.LEAN_BRIDGE_LAKE_GENERATED_PACKAGES_TEST === "1";
 const engineRoot = process.cwd();
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(engineRoot, ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(engineRoot, leanToolchainPrefix);
 const perl = process.env.LEAN_BRIDGE_TEST_PERL ?? "/usr/bin/perl";
 const floor = process.env.LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR ?? "2.38";
 const runtimeRoot = process.env.LEAN_BRIDGE_LAKE_RUNTIME_ROOT ?? "build/lean-link-spike/lazy";

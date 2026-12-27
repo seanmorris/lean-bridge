@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -122,7 +123,7 @@ for(const route of ["ordinary-source", "reviewed-ir", "result-only-ordinary-sour
 		let compiled;
 		await assert.rejects(() => buildElaboratedComponent({
 			projectRoot, outputRoot: join(directory, "out"), moduleName
-			, leanPrefix: resolve(".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+			, leanPrefix: resolve(leanToolchainPrefix)
 			, targets: ["cpan"], profile: "native-library-v1"
 			, receiptName: "native-component.json"
 			, createModel: input => createCompiledNativeModel(input, { nativeRefinements: true })

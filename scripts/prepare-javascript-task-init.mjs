@@ -1,4 +1,4 @@
-/** @file Prepare the pinned PIC Promise and signed-scalar dependencies for the threaded npm SDK. */
+/** @file Prepare the pinned PIC Init dependencies for the threaded npm SDK. */
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -40,6 +40,9 @@ const visit = async name => {
 };
 await visit("Init.System.Promise");
 await visit("Init.Data.SInt.Basic");
+// Lean's non-GMP runtime calls this export from object.cpp. It is a native
+// dependency, so the Lean imports above do not bring it into the archive.
+await visit("Init.Data.Nat.ExtendedGcd");
 await mkdir(out);
 const prefix = join(sdk, "upstream/emscripten");
 const env = {...process.env, EMSDK: sdk, EM_CONFIG: join(sdk, ".emscripten"), EMCC_CORES: "1", BINARYEN_CORES: "1"};

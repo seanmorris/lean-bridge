@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, lstat, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -31,7 +32,7 @@ import { assertGenericInheritanceIr, checkGenericInheritanceNpmPackages, expecte
 
 const module = "GenericInheritance";
 const exports = genericInheritanceExports.map(name => `${module}.${name}`);
-const leanPrefix = join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = join(process.cwd(), leanToolchainPrefix);
 
 /**
  * A Binding IR with exactly the expected types and export signatures, for the pure controls.

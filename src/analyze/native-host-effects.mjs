@@ -1,5 +1,5 @@
 /**
- * Classify the native leaves of pinned Lean 4.32.2 compiler IR on the canonical
+ * Classify the native leaves of pinned Lean 4.37.1 compiler IR on the canonical
  * native host-export route. A new primitive needs review, not a naming heuristic.
  * This is a build-time contract, not a sandbox for the compiler or caller.
  *
@@ -25,7 +25,7 @@ const ownerBlocking = new Set(["lean_task_get_own", "lean_io_wait"
 	, "lean_io_wait_any", "lean_dbg_sleep", "lean_io_condvar_wait"
 	, "lean_io_basemutex_lock", "lean_io_baserecmutex_lock"
 	, "lean_io_basesharedmutex_read", "lean_io_basesharedmutex_write"]);
-// Lean 4.32.2: runtime/object.cpp dispatches this constructor to
+// Lean 4.37.1: runtime/object.cpp dispatches this constructor to
 // Init/Data/List/ToArrayImpl.lean (allocate, then push each element).
 // Authenticate both ends of the shim; a similar symbol is not a grant.
 // runtime/platform.cpp returns 32 or 64 from sizeof(void*), not a host OS query.
@@ -41,7 +41,7 @@ const group = (capability, prefix, words) => {
 		catalog.set(symbol, capability);
 	}
 };
-group("filesystem", "lean_io_", "metadata symlink_metadata read_dir realpath remove_file remove_dir create_dir create_tempdir create_tempfile rename hard_link");
+group("filesystem", "lean_io_", "metadata symlink_metadata read_dir realpath remove_file remove_dir create_dir create_tempdir create_tempfile rename rename_if_new hard_link");
 group("filesystem", "lean_io_prim_handle_", "mk read write flush get_line is_tty lock try_lock unlock put_str rewind truncate");
 group("filesystem", "lean_", "chmod");
 group("environment", "lean_io_", "getenv");
@@ -54,7 +54,9 @@ group("process-info", "lean_", "io_app_path io_current_dir io_process_get_curren
 // Memory, copied carriers and the in-process scheduler don't grant ambient OS access.
 group(null, "lean_", "dbg_sleep mk_empty_array_with_capacity mk_empty_byte_array mk_empty_float_array");
 group(null, "lean_task_", "pure bind get_own map spawn");
-group(null, "lean_st_", "mk_ref ref_get ref_set ref_swap ref_take ref_ptr_eq");
+// Init.System.ST implements set with swap. The take/put pair updates an
+// in-memory reference; neither operation accesses host resources.
+group(null, "lean_st_", "mk_ref ref_get ref_swap ref_take ref_put ref_ptr_eq");
 group(null, "lean_io_", "as_task bind_task map_task cancel check_canceled get_task_state wait wait_any promise_new promise_resolve promise_result_opt");
 for(const m of ["basemutex", "baserecmutex"]) group(null, `lean_io_${m}_`, "lock new try_lock unlock");
 group(null, "lean_io_basesharedmutex_", "new read write try_read try_write unlock_read unlock_write");

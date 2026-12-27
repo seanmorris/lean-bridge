@@ -8,7 +8,7 @@ Component archives retain [source-library and dependency notices](../publishing.
 
 ## Build an ordinary Lean project
 
-Use the native Perl row in [author setup](../lean/setup.md): Node 22, Lean 4.32.2, a C compiler, and the selected Perl interpreters. This path does not use the npm Wasm runtime. Add the shared `lean-bridge.exports.json` at the Lean project root:
+Use the native Perl row in [author setup](../lean/setup.md): Node 22, Lean 4.37.1, a C compiler, and the selected Perl interpreters. This path does not use the npm Wasm runtime. Add the shared `lean-bridge.exports.json` at the Lean project root:
 
 ```json
 {
@@ -39,9 +39,9 @@ Build on x86-64 Linux with glibc 2.38 or newer:
 lean-bridge build --project /path/to/project --target cpan --output /path/to/new-release
 ```
 
-By default the build runs in Docker or native Nix, which supply Lean 4.32.2, the C compiler, and Perl; see [select the build backend](../lean/setup.md#select-the-build-backend). These builds ship the XS as source, as CPAN distributions usually do. Installing a distribution compiles its XS with a C compiler and the headers for the installing Perl, so `LEAN_BRIDGE_PERL_INSTALL_MODE=prebuilt-only` fails for them.
+By default the build runs in Docker or native Nix, which supply Lean 4.37.1, the C compiler, and Perl; see [select the build backend](../lean/setup.md#select-the-build-backend). These builds ship the XS as source, as CPAN distributions usually do. Installing a distribution compiles its XS with a C compiler and the headers for the installing Perl, so `LEAN_BRIDGE_PERL_INSTALL_MODE=prebuilt-only` fails for them.
 
-To build with this machine's tools instead, set `LEAN_BRIDGE_BUILD_BACKEND=host`. A host build is for local work and cannot be published. `LEAN_BRIDGE_LEAN_PREFIX` can select the installed Lean 4.32.2 toolchain. Set `LEAN_BRIDGE_PERLS` to a JSON array of absolute interpreter paths to include several prebuilt ABIs. The build compiles the Lean component once and reuses it for every XS variant. With no override it uses `perl` from `PATH`.
+To build with this machine's tools instead, set `LEAN_BRIDGE_BUILD_BACKEND=host`. A host build is for local work and cannot be published. `LEAN_BRIDGE_LEAN_PREFIX` can select the installed Lean 4.37.1 toolchain. Set `LEAN_BRIDGE_PERLS` to a JSON array of absolute interpreter paths to include several prebuilt ABIs. The build compiles the Lean component once and reuses it for every XS variant. With no override it uses `perl` from `PATH`.
 
 Contributors working in a Lean Bridge checkout can run the same locked engine directly from the checkout's root:
 
@@ -406,7 +406,7 @@ Keep the reviewed `lake-manifest.json` beside `lean-toolchain`. Supply each loca
 
 For a project with a lock, the native builder captures the root project and every locked dependency, including inherited entries. It stages those inputs privately, evaluates the captured Lake configuration, and uses Lean's import parser to resolve module ownership and compilation order. It compiles imported dependency modules from source before extracting the selected public API from fresh interfaces. Existing `.lake` build caches do not supply compiled interfaces.
 
-Both `lakefile.toml` and `lakefile.lean` work. Root and dependency libraries may use custom source directories; a Git subdirectory package can use sibling source files inside its captured checkout. Select actual Lean module names in the shared configuration, as described under [custom source directories](../lean/existing-package.md#select-modules-in-a-custom-source-directory). Dependency toolchains must match Lean 4.32.2.
+Both `lakefile.toml` and `lakefile.lean` work. Root and dependency libraries may use custom source directories; a Git subdirectory package can use sibling source files inside its captured checkout. Select actual Lean module names in the shared configuration, as described under [custom source directories](../lean/existing-package.md#select-modules-in-a-custom-source-directory). Dependency toolchains must match Lean 4.37.1.
 
 This build path supports Lean dependencies and [declared C inputs](../lean/existing-package.md#declare-c-link-inputs). Each selected C file compiles once for `native-library-v1` and is reused across the package's XS variants. `native-component.json` records its compiler, include closure, and object hashes under `nativeCompilation`. See the [C-input acceptance record](../evidence/lake-c-inputs-20260911.md).
 

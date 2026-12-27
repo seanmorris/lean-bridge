@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -34,7 +35,7 @@ export const checkComponentSubtypeSource = async options => {
 	if(review) inputs.push({ path: review.path, bytes: Buffer.byteLength(review.source), sha256: review.sourceSha256 });
 	const inventory = {
 		project: { name: expected.component.name, version: expected.component.version
-			, toolchain: context.toolchain, toolVersion: "4.32.2" }
+			, toolchain: context.toolchain, toolVersion: fixtureLeanVersion }
 		, configurationRecord: { configuration, sha256: sha256(canonicalJson(configuration)) }
 		, inputs, sourceTreeSha256: sha256(canonicalJson(inputs)) };
 	const elaboration = { request, metadata: report
@@ -100,7 +101,7 @@ export const checkRecursiveComponentSubtypeSource = async options => {
 		assert.equal(sha256(source), module.sourceSha256);
 		inputs.push({ path: module.sourcePath, bytes: source.length, sha256: sha256(source) });
 	}
-	const inventory = { project: { ...component, toolchain: context.toolchain, toolVersion: "4.32.2" }
+	const inventory = { project: { ...component, toolchain: context.toolchain, toolVersion: fixtureLeanVersion }
 		, configurationRecord: { configuration, sha256: sha256(canonicalJson(configuration)) }
 		, inputs, sourceTreeSha256: sha256(canonicalJson(inputs)) };
 	const elaboration = { request, metadata: report
@@ -178,7 +179,7 @@ export const checkRecursivePhpWasmSubtypeSource = async options => {
 		metadata: report
 		, component
 		, sourceIdentity: {
-			leanVersion: "4.32.2", leanCommit
+			leanVersion: fixtureLeanVersion, leanCommit
 			, leanCompilerSha256: context.leanCompilerSha256
 			, extractorSha256: context.extractorSha256
 			, sourceTreeSha256: sha256(canonicalJson(modules))

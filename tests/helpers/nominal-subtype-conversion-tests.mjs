@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -91,7 +92,7 @@ test("fresh Lean compiles distinct nominal conversions, active variants and resu
 	});
 	const reports = process.env.LEAN_BRIDGE_NOMINAL_SUBTYPE_CONVERSION_REPORTS;
 	if(reports) await mkdir(reports, { recursive: false });
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2", "bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix, "bin/lean");
 	const source = "tests/fixtures/nominal-subtype-conversion/NominalConversion.lean";
 	await cp(source, join(directory, "NominalConversion.lean"));
 	const run = async args => {

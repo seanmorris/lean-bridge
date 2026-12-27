@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -33,7 +34,7 @@ for(const consuming of [false, true]) test("installed CLI compiles the ownership
 	const cli = await installOwnedPhpWasmCli({ directory: join(directory, "cli")
 		, runtimeRoot: runtime.root
 		, phpSource: resolve(process.env.LEAN_BRIDGE_PHP_SOURCE ?? "build/php-wasm-sdk/php8.4-src")
-		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 		, emsdkRoot: resolve(process.env.LEAN_BRIDGE_PHP_EMSDK ?? ".toolchains/emsdk-php-wasm") });
 	const authorGuide = await readFile("docs/publish/php.md", "utf8");
 	const authorSection = authorGuide.split("### Export resource-containing values\n")[1].split("\n### ")[0];
@@ -46,7 +47,7 @@ for(const consuming of [false, true]) test("installed CLI compiles the ownership
 	const author = join(directory, "author"), project = join(author, "project"), output = join(author, "output");
 	await saveLakeFile(project, "Owned.lean", lean);
 	await saveLakeFile(project, "lean-bridge.exports.json", configuration);
-	await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(project, "lakefile.toml", 'name = "owned-aggregates"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Owned"\n');
 	const targets = consuming ? ["c", "php-wasm"] : ["php-wasm"];
 	const before = await lakeInputState(project), build = await cli.build(project, output, targets);

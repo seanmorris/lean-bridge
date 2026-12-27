@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { constants } from "node:fs";
@@ -21,7 +22,7 @@ import {checkPythonHostErrors,policyClient} from "./python-host-error-client.mjs
 const exec = promisify(execFile), enabled = process.env.LEAN_BRIDGE_HOST_OBJECT_TEST === "1";
 const kinds = process.env.LEAN_BRIDGE_PYTHON_HOST_KINDS === "1";
 const kindsEvidence = kinds && process.env.LEAN_BRIDGE_PYTHON_HOST_KINDS_EVIDENCE;
-const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 const python = resolve(process.env.LEAN_BRIDGE_HOST_PYTHON ?? ".toolchains/python311/bin/python3");
 const fixture = resolve("tests/fixtures/host-object");
 const contract = source => {
@@ -99,7 +100,7 @@ test(kinds ? "installed CPython wheels stage strong and weak nominal arguments a
 		const files = ["lean-toolchain", "lakefile.toml", "lean-bridge.hosts.json", "lean-bridge.exports.json", "Workshop.lean", "LICENSE"];
 		await mkdir(project);
 		await copyFile("LICENSE", join(project, "LICENSE"));
-		await writeFile(join(project, "lean-toolchain"), "leanprover/lean4:v4.32.2\n");
+		await writeFile(join(project, "lean-toolchain"), leanToolchain + "\n");
 		await writeFile(join(project, "lakefile.toml"), `name = "${name}"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Workshop"\n`);
 		await writeFile(join(project, "Workshop.lean"), corpus.source + `\ndef Workshop.componentMark : IO UInt32 := pure ${mark}\ndef Workshop.taskMark : Task UInt32 := Task.pure ${mark}\n`);
 		await writeFile(join(project, "lean-bridge.hosts.json"), canonicalJson(corpus.ir));

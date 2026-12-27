@@ -10,8 +10,8 @@ import { join, resolve } from "node:path";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 
 export const javascriptWasmOwnedPins = Object.freeze({
-	leanCommit: "f3b06c705e6c85f5314019d5d3baab0fec5b580c"
-	, patchSetSha256: "03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98"
+	leanCommit: "6be762c4573d467cf3159beda61a8e74cc269a36"
+	, patchSetSha256: "cde3b5c909c1da0cfedf80f8b7abe7b5202dada2dd1add0d1be46b3eb2297e7d"
 	, emscriptenVersion: "6.0.6"
 	, emscriptenCommit: "ce75e06884093bcefb86a6b8fd56a5d62a4cc245"
 	, emsdkCommit: "9981799f744be74ac67b1c1813ff172f63be0630"

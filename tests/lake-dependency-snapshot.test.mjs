@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { chmod, cp, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile } from "node:fs/promises";
@@ -16,7 +17,7 @@ import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
 
 const execute = promisify(execFile);
-const toolchain = "leanprover/lean4:v4.32.2\n";
+const toolchain = leanToolchain + "\n";
 const save = async (root, path, bytes) => {
 	await mkdir(dirname(join(root, path)), { recursive: true });
 	await writeFile(join(root, path), bytes);

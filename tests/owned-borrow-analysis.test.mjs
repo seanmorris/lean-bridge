@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -77,7 +78,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`${mode} fresh Lean preserves a
 	const rejected = [];
 	if(mode === "ordinary")
 	{
-		const prefix = resolve(".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+		const prefix = resolve(leanToolchainPrefix);
 		const { metadata: captured, ...selection } = compiled.sourceIdentity.request;
 		for(const [name, contract] of [
 			["Owned.echoRecord", { result: borrowed("arg99") }]

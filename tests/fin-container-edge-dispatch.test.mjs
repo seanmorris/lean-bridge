@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -165,7 +166,7 @@ const enabled = process.env.LEAN_BRIDGE_FIN_CONTAINER_EDGE_SOURCE_TEST === "1";
 test("fresh Lean preserves the measured calls and executes all raw cases with actual counters", { skip: !enabled }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-fin-edge-boundaries-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const environment = { ...copiedCleanEnvironment, LEAN_PATH: root, LEAN_NUM_THREADS: "1" };
 	const erased = tree => tree.kind === "fin" ? { kind: "primitive", name: "nat", lean: "Nat", abi: { cType: "lean_object*", box: "lean_box", unbox: "lean_unbox", heap: false } }
 		: { kind: tree.kind, element: erased(tree.arguments[0]) };
@@ -266,7 +267,7 @@ test("fresh Lean preserves the measured calls and executes all raw cases with ac
 test("raw and public edge probes compile against the pinned Lean API and generated GMP header", { skip: !enabled }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-fin-edge-dispatch-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const prefix = (await runCopied(lean, ["--print-prefix"], root)).stdout.trim();
 	for(const [path, source] of Object.entries(generateGmpProjection(finContainerEdgeReviewedIr()).files)) await saveLakeFile(root, path, source);
 	for(const [name, source] of [["raw", finContainerEdgeRawProbe(base, base.component)], ["interposer", finContainerEdgeInterposer(base, base.component)], ["public", await finContainerEdgePublicProbe(base, base.component)]])

@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, lstat, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -57,7 +58,7 @@ test("independent Subtype reviews select typed constructors, authenticate specia
 			return createNativeModel(input, { refinements: true });
 		};
 		const options = { projectRoot, outputRoot
-			, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+			, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 			, targets: ["c"], profile: "native-library-v1"
 			, receiptName: "native-component.json", createModel
 			, compileComponent: async ({ model, adapters, compileOrder }) => {

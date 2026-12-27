@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -33,7 +34,7 @@ export const checkRubyNativeGraphs = async directory => {
 	{
 		const root = join(directory, reviewed ? "reviewed" : "ordinary"), project = join(root, "project");
 		await saveLakeFile(project, "Recursive.lean", original);
-		await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(project, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
 		await saveLakeFile(project, "lean-bridge.exports.json", canonicalJson({
 			schemaVersion: 1

@@ -26,7 +26,7 @@ import { createMetadataRequest, identifyLeanInterface } from "../analyze/elabora
 import { captureSourceNotices } from "../release/source-notices.mjs";
 
 const engineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-export const pinnedCompiledLean = "f3b06c705e6c85f5314019d5d3baab0fec5b580c";
+export const pinnedCompiledLean = "6be762c4573d467cf3159beda61a8e74cc269a36";
 const json = value => canonicalJson(value);
 const namePattern = /^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*$/;
 const absent = async path => {

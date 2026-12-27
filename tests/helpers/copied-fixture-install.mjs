@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, readFile, rm, symlink } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -25,7 +26,7 @@ export const nativeFixtureEnvironment = profiles => ({ ...process.env
 	// These fixtures build with the pinned host toolchains below, so they ask for a host build.
 	// An explicit outer choice, such as a CI job's, still wins.
 	, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host"
-	, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+	, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 	, LEAN_BRIDGE_PERLS: JSON.stringify(profiles.includes("perl") ? [process.env.LEAN_BRIDGE_CORPUS_PERL ?? "/usr/bin/perl"] : ["/unavailable/perl"])
 	, LEAN_BRIDGE_DOTNET: resolve(process.env.LEAN_BRIDGE_DOTNET ?? ".toolchains/dotnet/dotnet")
 	, LEAN_BRIDGE_JAVA: resolve(process.env.LEAN_BRIDGE_JAVA ?? ".toolchains/jdk22/bin/java")

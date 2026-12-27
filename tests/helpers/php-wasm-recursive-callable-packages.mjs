@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile, readdir, rm, statfs } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -31,7 +32,7 @@ import { runCopied } from "./copied-fixture-install.mjs";
  */
 export const checkPhpWasmRecursivePackages = async (directory, diagnostic = () => {}, mixed = false) => {
 	const sdk = resolve(process.env.LEAN_BRIDGE_PHP_EMSDK ?? ".toolchains/emsdk-php-wasm");
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const host = resolve(process.env.LEAN_BRIDGE_PHP_WASM_HOST ?? "build/php-wasm-host/node_modules/php-wasm");
 	const documentation = await phpRecursiveCallableDocumentation();
 	const docRoot = join(directory, "documentation");
@@ -65,7 +66,7 @@ export const checkPhpWasmRecursivePackages = async (directory, diagnostic = () =
 		const path = reviewed ? "reviewed" : "ordinary", root = join(directory, path), author = join(root, "author");
 		const projectRoot = join(author, "project"), outputRoot = join(author, "release");
 		await saveLakeFile(projectRoot, "Structured.lean", fixture.source);
-		await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(projectRoot, "lakefile.toml", 'name = "structured"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Structured"\n');
 		await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({
 			schemaVersion: 1, modules: ["Structured"]

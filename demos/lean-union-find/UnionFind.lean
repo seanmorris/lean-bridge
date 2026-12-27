@@ -456,7 +456,7 @@ theorem fastUnion_correct {count : Nat} {links : Array Nat} {edge : Nat} {state 
         (rightPath.connected correct.sound))
   change FastCorrect count links (edge + 1)
     (fastUnion count (links.size / 2) left right state)
-  rw [fastUnion, leftFound, rightFound]
+  simp only [fastUnion, leftFound, rightFound]
   by_cases sameRoot : leftRoot = rightRoot
   · simp only [sameRoot, if_true]
     apply correct.advanceSame

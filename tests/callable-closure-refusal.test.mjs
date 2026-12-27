@@ -6,6 +6,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { access, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -31,7 +32,7 @@ import "./helpers/callable-closure-refusal-source-history-tests.mjs";
 
 const run = promisify(execFile);
 const initializer = "initialize_LeanBridgeNative0123456789abcdef";
-const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 const refinements = (closure, value) => { closure.source.extensions["lean-lang.org/refinements"] = value; };
 // Two checked arguments: the closure converts value0 before value1.
 const twoArguments = () => {

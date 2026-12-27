@@ -16,6 +16,10 @@ The project has tested the release archives in clean applications across 17 lang
 
 ## In progress
 
+### Lean compiler upgrade
+
+We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The upgrade also changes the compiled libraries that packages load. Before switching releases, we need to rebuild those libraries, check that independent builds produce the same bytes, and run the installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
+
 ### Library pilots
 
 The checkout examples use `@lean-bridge/discount` in JavaScript, `lean-bridge/discount` in PHP, and `lean-bridge-discount` in Python. We tested local archives, not public registry listings.

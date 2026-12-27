@@ -1,4 +1,5 @@
 /** @file Exercise one native JVM host registry from independently compiled components. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -14,7 +15,7 @@ import { runNativeTool as run } from "./native-effect-consumers.mjs";
 test("two independently linked JVM components share nominal Lean wrappers across isolated classloaders", { timeout: 300_000 }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "jvm-shared-host-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	const fixture = resolve("tests/fixtures/jvm-host-members"), lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const fixture = resolve("tests/fixtures/jvm-host-members"), lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const java = process.env.JAVA_HOME ?? dirname(dirname(await realpath(await run("which", ["javac"], root, process.env))));
 	const cc = process.env.CC ?? "cc", flags = ["-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-Xmx96m"];
 	const shared = join(root, "shared"), sdk = join(root, "sdk"), install = join(root, "install"), client = join(root, "client");

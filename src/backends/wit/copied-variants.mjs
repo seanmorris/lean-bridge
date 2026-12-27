@@ -98,7 +98,7 @@ Each Lean family becomes a named WIT variant. Empty constructors have no payload
 
 Use named Wasmtime variant discriminants and the selected payload record. Constructor numbers, native C union layouts and Lean object layouts are not the public WIT contract. Conversions reject unknown cases, missing or extra payloads, wrong field names, types and order. Returned variants own independent copies and remain valid after closing the session. Compare constructor names and selected fields recursively, not allocation addresses. Only the selected constructor's payload is read or released.
 
-Variants compose with named aliases, arrays, Lists, records, options, results and products under the existing 32-level shape limit and conversion budgets. Callable payloads, recursive copied values and identity-bearing fields are not admitted by this profile yet. The compiler's own datatype limits still apply: Lean 4.32.2 supports boxed constructor tags through 243; empty constructors can use higher tags.
+Variants compose with named aliases, arrays, Lists, records, options, results and products under the existing 32-level shape limit and conversion budgets. Callable payloads, recursive copied values and identity-bearing fields are not admitted by this profile yet. The compiler's own datatype limits still apply: Lean 4.37.1 supports boxed constructor tags through 243; empty constructors can use higher tags.
 
 | Lean family | WIT name | Constructors |
 | --- | --- | --- |

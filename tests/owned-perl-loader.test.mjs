@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -24,7 +25,7 @@ test("installed Perl loaders prefer private dependencies and balance mapped-libr
 }, async t => {
 	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-owned-perl-loader-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const runtimeRoot = join(directory, "native"), packageRoot = join(directory, "package");
 	const perls = perlGraphCommands(), environment = { PATH: "/usr/bin:/bin", CC: "/usr/bin/cc", LD: "/usr/bin/cc" };
 	await buildNativeSharedRuntime({ outputRoot: runtimeRoot, leanPrefix, cc: "/usr/bin/cc" });

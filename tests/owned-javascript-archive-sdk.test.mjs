@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, lstat, readFile, rm, symlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -36,7 +37,7 @@ for(const reviewed of [false, true]) test(`${reviewed ? "reviewed" : "ordinary"}
 	const componentRoot = join(directory, "component");
 	const built = await buildOwnedJavaScriptWasmComponent({ projectRoot: root
 		, outputRoot: componentRoot
-		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? target)
 		, emsdkRoot: sdk
 		, runner: { capture: request => {

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion, leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -71,7 +72,7 @@ test("aggregate author policy is explicit, closed, source-bound and unavailable 
 	assert.throws(() => validateOwnedAggregatePolicy(Object.create(policy)), /explicit/);
 	assert.throws(() => validateOwnedAggregatePolicy(Object.defineProperty({ ...policy }, "fallback", { get: () => { throw Error("getter ran"); } })), /explicit/);
 	await assert.rejects(() => analyzeLeanProject(fixture), { code: "ownership-requires-elaboration" });
-	const selection = { ownedAggregates: policy }, context = { toolchain: "leanprover/lean4:v4.32.2", modules: [] };
+	const selection = { ownedAggregates: policy }, context = { toolchain: leanToolchain, modules: [] };
 	assert.notEqual(createMetadataRequest(selection, context).metadata.invocationIdentitySha256
 		, createMetadataRequest({ ownedAggregates: { ...policy, fallback: "none" } }, context).metadata.invocationIdentitySha256);
 });
@@ -227,7 +228,7 @@ test("fresh Lean owned graphs match the independent resource contract, including
 	await capture(["-o", "NativeExports.olean", "NativeExports.lean"]);
 	await saveLakeFile(directory, "RunExtractor.lean", "import NativeExports\n");
 	const interfaceIdentity = await identifyLeanInterface(join(directory, "Owned.olean"));
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, extractorSha256: sha256(await readFile(extractor))
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, modules: [{ name: "Owned", sourcePath: "Owned.lean", sourceSha256: sha256(source), interfaceSha256: interfaceIdentity.interfaceSha256 }] };
@@ -258,7 +259,7 @@ test("fresh Lean owned graphs match the independent resource contract, including
 	assert.deepEqual(comparable(actual), comparable(expected));
 	assert.equal(actual.bindingIrSha256, semantic.semanticSha256);
 	assert.ok(semantic.document.declarations.find(item => item.name === "bundle").source.extensions["lean-lang.org/theorem-references"].includes("Owned.primary_bundle"));
-	const sourceIdentity = { request, leanVersion: "4.32.2"
+	const sourceIdentity = { request, leanVersion: fixtureLeanVersion
 		, leanCommit: (await capture(["--githash"])).stdout.trim()
 		, leanCompilerSha256: context.leanCompilerSha256
 		, extractorSha256: context.extractorSha256

@@ -6,7 +6,7 @@ For ordinary-source builds, declare the library's [description, authors, and URL
 
 ## Build an ordinary Lean project
 
-Install Node 22, Lean 4.32.2, a C11 compiler, Make, m4, tar, xz, and `readelf` from binutils on Linux x86-64. Add a C++20 compiler if you also select `cpp`. Consumers need no Lean installation.
+Install Node 22, Lean 4.37.1, a C11 compiler, Make, m4, tar, xz, and `readelf` from binutils on Linux x86-64. Add a C++20 compiler if you also select `cpp`. Consumers need no Lean installation.
 
 Use the [shared export configuration](../lean/existing-package.md#configure-exports) to select functions. The synchronous C/C++ adapters accept all 19 primitive types, arrays, and acyclic records, including nested combinations. `Char` maps to a checked `uint32_t` code point in C and `char32_t` in C++. Both adapters accept synchronous primitive callbacks and returned closures. Resource-containing C values require the [explicit ownership policy](#resource-containing-c-values). For real Lean tasks and pull streams, select the [C11 task profile](#export-tasks-and-pull-streams) separately.
 

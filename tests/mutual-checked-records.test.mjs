@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -196,7 +197,7 @@ for(const route of ["ordinary", "reviewed"])
 		await assert.rejects(buildElaboratedComponent({
 			projectRoot, outputRoot
 			, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX
-				?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+				?? leanToolchainPrefix)
 			, targets: ["php-wasm"], profile: "php-wasm-copied-v1"
 			, receiptName: "php-wasm-component.json"
 			, createModel: createCompiledPhpWasmModel

@@ -1,4 +1,5 @@
 /** @file Execute compiled Lean against real CLR methods; do not confuse a managed reflection test with a native call. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -15,7 +16,7 @@ test("compiled Lean calls a bound CLR member without unwinding a managed excepti
 	await writeFile(join(root, "host-frame.c"), await wordHostFrame("dotnet"));
 	const app = join(root, "app"); await mkdir(app);
 	const fixture = resolve("tests/fixtures/dotnet-host-meter"), backend = resolve("src/backends/dotnet");
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const dotnet = await resolveDotnetHost();
 	const env = { ...process.env, LEAN_NUM_THREADS: "1", LEAN_PATH: root
 		, LEAN_SRC_PATH: root, LEAN_SYSROOT: lean

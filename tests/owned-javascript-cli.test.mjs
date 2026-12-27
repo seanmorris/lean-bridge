@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { browserRuntimePath, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -64,7 +65,7 @@ test("installed CLI builds ordinary and reviewed owned npm packages from bundled
 	const root = await mkdtemp(join(tmpdir(), "lean-owned-javascript-installed-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const inputs = await buildJavaScriptWasmCompilerInputs({ outputRoot: join(root, "inputs")
-		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser") });
+		, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? browserRuntimePath) });
 	const candidate = await buildCliNpmPackage({ outputRoot: join(root, "candidate")
 		, javascriptWasmInputsRoot: inputs.directory
 		, runtimeRoot: resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy") });
@@ -75,7 +76,7 @@ test("installed CLI builds ordinary and reviewed owned npm packages from bundled
 	await rm(candidate.output, { recursive: true }); await rm(inputs.output, { recursive: true });
 	// Bundled headers serve host builds; auto would build the locked engine instead.
 	const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: "host"
-		, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk") };
 	for(const key of ["LEAN_BRIDGE_RUNTIME_ROOT", "LEAN_BRIDGE_JS_INPUTS", "LEAN_BRIDGE_JS_TARGET_RUNTIME", "NODE_PATH", "NODE_OPTIONS"]) delete environment[key];
 	const run = async (command, args, cwd = author, timeoutMs = 300000) => {
