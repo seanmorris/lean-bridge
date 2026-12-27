@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "dba79eea07aadf13860b35e8cacaa517283f5942",
+  "release": "0854c3abb0db6de9c0736d93010981b8c80cb365",
   "schemaVersion": 1,
   "updates": [
     {
@@ -2276,7 +2276,7 @@
       "previousSha256": "984acfa2b66039361a19b081d295641522a614f448889c33643570fc6e0edc24"
     },
     {
-      "currentSha256": "9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf",
+      "currentSha256": "390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46",
       "edits": [
         {
           "current": "  LEAN_BRIDGE_CI_TIMINGS: build/ci-command-timings\n",
@@ -2344,44 +2344,44 @@
           "start": 16044
         },
         {
-          "current": "        shell: bash .github/actions/independent-checks/run.sh {0}\n",
+          "current": "        shell: bash .github/actions/independent-checks/run.sh {0}\n        id: type_corpus_perl\n        continue-on-error: true\n",
           "previous": "",
           "start": 26441
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 26587
+          "start": 26648
         },
         {
           "current": "        shell: bash .github/actions/independent-checks/run.sh {0}\n",
           "previous": "",
-          "start": 28955
+          "start": 29016
         },
         {
-          "current": "      - *upload-command-timings\n",
+          "current": "      - name: Enforce the Perl corpus comparison\n        # The comparison lets the owned package step run after it fails. Its own result still decides the job.\n        if: always() && steps.type_corpus_perl.outcome != 'success'\n        run: exit 1\n      - *upload-command-timings\n",
           "previous": "",
-          "start": 32695
-        },
-        {
-          "current": "      - *warm-attributes\n",
-          "previous": "",
-          "start": 33107
-        },
-        {
-          "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
-          "previous": "",
-          "start": 33384
+          "start": 32756
         },
         {
           "current": "      - *warm-attributes\n",
           "previous": "",
-          "start": 37155
+          "start": 33416
         },
         {
           "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
           "previous": "",
-          "start": 37432
+          "start": 33693
+        },
+        {
+          "current": "      - *warm-attributes\n",
+          "previous": "",
+          "start": 37464
+        },
+        {
+          "current": "        env:\n          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template\n",
+          "previous": "",
+          "start": 37741
         }
       ],
       "path": ".github/workflows/perl-consumer.yml",
@@ -6114,7 +6114,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "0b396c07e4b31c7a6097cd8c70aa29b8fd287f462b31f1935be0873619898854",
+      "currentSha256": "ae773fba5e03326175340bb540a874fe7b394ab8c8d43e1d304f09731af202a8",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -6182,7 +6182,7 @@
           "start": 49941
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 55576
         },
@@ -6747,7 +6747,7 @@
           "start": 262368
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 266782
         },
@@ -6857,7 +6857,7 @@
           "start": 305205
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 308045
         },
@@ -7112,7 +7112,7 @@
           "start": 406088
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 408126
         },
@@ -7272,7 +7272,7 @@
           "start": 459040
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 459205
         },
@@ -7432,7 +7432,7 @@
           "start": 510872
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 513045
         },
@@ -7637,7 +7637,7 @@
           "start": 600090
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 602246
         },
@@ -8202,7 +8202,7 @@
           "start": 814131
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 814296
         },
@@ -8212,7 +8212,7 @@
           "start": 823753
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 823918
         },
@@ -8267,7 +8267,7 @@
           "start": 844749
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 844914
         },
@@ -8912,7 +8912,7 @@
           "start": 1123050
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 1125925
         },
@@ -9387,7 +9387,7 @@
           "start": 1285045
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 1285210
         },
@@ -9487,7 +9487,7 @@
           "start": 1324846
         },
         {
-          "current": "          \"sha256\": \"9285e91204fac250e1f0f41c291fa26c5707f45dee83c1888ecb616036d851bf\"\n",
+          "current": "          \"sha256\": \"390980e241c11c0acad22e105c459d82c134de6c627a8bc29b19882132d2bb46\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 1325011
         },
