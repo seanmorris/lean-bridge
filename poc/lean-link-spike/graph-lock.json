@@ -9,7 +9,7 @@
   "roots": [
     {
       "id": "poc/lean-gamma@0.0.0",
-      "sha256": "5193cbb675b6cf9bba459a22109dbaf241f69c042872c8ac3ce8c2de63fd09a6"
+      "sha256": "62fae15459464878e6911af162c59238ce578e1acbf0e9aec9457aad5372cecd"
     }
   ],
   "libraries": [
@@ -18,7 +18,7 @@
       "module": "Alpha",
       "capsule": {
         "path": "capsules/alpha.json",
-        "sha256": "91ae44c50caf126d3ae3f8d890d70c96ac7afb338834341843b1988f0f3b1553"
+        "sha256": "003b05e9dd20583372c4681b326fedcd8e94baad7d6c4055daa41114fb089ade"
       },
       "dependencies": [],
       "source": {
@@ -40,12 +40,12 @@
       "module": "Beta",
       "capsule": {
         "path": "capsules/beta.json",
-        "sha256": "66a2a5c18bf343f7700706a0f9cb18d65f3734db27ee5659900ef5ccb77258b9"
+        "sha256": "632c954eb384f4ac5d8f2490a91349a8bfbf81924e1d753ce99e50b4e98d4035"
       },
       "dependencies": [
         {
           "id": "poc/lean-alpha@0.0.0",
-          "sha256": "91ae44c50caf126d3ae3f8d890d70c96ac7afb338834341843b1988f0f3b1553"
+          "sha256": "003b05e9dd20583372c4681b326fedcd8e94baad7d6c4055daa41114fb089ade"
         }
       ],
       "source": {
@@ -63,12 +63,12 @@
       "module": "Gamma",
       "capsule": {
         "path": "capsules/gamma.json",
-        "sha256": "5193cbb675b6cf9bba459a22109dbaf241f69c042872c8ac3ce8c2de63fd09a6"
+        "sha256": "62fae15459464878e6911af162c59238ce578e1acbf0e9aec9457aad5372cecd"
       },
       "dependencies": [
         {
           "id": "poc/lean-beta@0.0.0",
-            "sha256": "66a2a5c18bf343f7700706a0f9cb18d65f3734db27ee5659900ef5ccb77258b9"
+            "sha256": "632c954eb384f4ac5d8f2490a91349a8bfbf81924e1d753ce99e50b4e98d4035"
         }
       ],
       "source": {
