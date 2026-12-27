@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "86922a0eef35a2160ff23949c51593c109058f33",
+  "release": "42c21677244213ad635b957a81623f747dd83041",
   "schemaVersion": 1,
   "updates": [
     {
@@ -10171,6 +10171,28 @@
       ],
       "path": "docs/type-surface.v1.json",
       "previousSha256": "2a5b3d16126b778aca96603e90d6dbcabfaa0c40c639d0066c7c6838d4b6b320"
+    },
+    {
+      "currentSha256": "54aa153456745a04c4bbece75d9c842a34349a162088f54dee274baa8c5ca59b",
+      "edits": [
+        {
+          "current": "import { createHash } from 'node:crypto';\nimport { existsSync, readFileSync } from 'node:fs';\n",
+          "previous": "",
+          "start": 128
+        },
+        {
+          "current": "// Only the exact generated shared loader is minified. Keep handwritten\n// gallery code and any unrecognized or modified files under normal lint.\nconst galleryRecord = new URL('./demos/lean-dijkstra/runtime/package-info.json', import.meta.url);\nconst galleryLoader = existsSync(galleryRecord)\n\t? Object.entries(JSON.parse(readFileSync(galleryRecord, 'utf8')).digests)\n\t\t.filter(([path, digest]) => {\n\t\t\tif(!/^shared\\/gallery-[\\w-]{8}\\.mjs$/u.test(path)) return false;\n\t\t\tconst file = new URL('./demos/' + path, import.meta.url);\n\t\t\treturn existsSync(file) && createHash('sha256').update(readFileSync(file)).digest('hex') === digest;\n\t\t}).map(([path]) => 'demos/' + path)\n\t: [];\n\n",
+          "previous": "",
+          "start": 595
+        },
+        {
+          "current": "\t\t\t, ...galleryLoader\n",
+          "previous": "\t\t\t, 'demos/shared/gallery-tLjZp-PJ.mjs'\n",
+          "start": 5190
+        }
+      ],
+      "path": "eslint.config.mjs",
+      "previousSha256": "df0b7bea9541af0e5975cd2396e7310137f48f9f8b0b42c6994db181f184e7b2"
     },
     {
       "currentSha256": "f34702ba0afc583ee9d92f13b097b2c5414d614ee7937cf888dc018d2e4cb53b",
