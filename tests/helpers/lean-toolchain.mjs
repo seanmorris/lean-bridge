@@ -4,6 +4,7 @@ import { javascriptWasmOwnedPins as pins } from "../../src/build/javascript-wasm
 
 export const leanToolchain = readFileSync(new URL("../../lean-toolchain", import.meta.url), "utf8").trim();
 export const fixtureLeanVersion = leanToolchain.split(":v")[1];
+export const fixtureLeanCommit = pins.leanCommit;
 export const browserRuntimeStamp = [pins.leanCommit, pins.patchSetSha256, "browser"].join(" ");
 export const browserRuntimePath = "build/lean-runtime/" + browserRuntimeStamp.replaceAll(" ", "-");
 // Elan encodes the slash and colon in owner/repository:tag. Keep this

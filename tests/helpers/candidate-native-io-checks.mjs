@@ -6,7 +6,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
-import { pinnedCompiledLean } from "../../src/build/elaborated-component.mjs";
 import { addNativeIoCells } from "../../scripts/lib/candidate-native-io-cells.mjs";
 import { checkJournalObservation,checkJournalWheel,checkNativeIoPass,checkWorkshopPolicy,nativeIoSuites,workshopTitle } from "../../scripts/lib/candidate-native-io.mjs";
 import { assertNativeIoOrigin,ioProducer,nativeIoOrigin } from "../../scripts/lib/candidate-native-io-origin.mjs";
@@ -15,6 +14,7 @@ import { checkIoTools,nativeIoCallers } from "../../scripts/lib/candidate-native
 import { corpusCandidate } from "../../scripts/lib/candidate-npm-corpus.mjs";
 
 const original=p=>execFileSync("git",["show",corpusCandidate+":"+p]),json=p=>JSON.parse(original("docs/evidence/"+p+".json"));
+const recordedLean = JSON.parse(original("bridge.config.json")).toolchains.lean;
 const workshop=h=>Object.fromEntries(["ordinary","reviewed"].map(route=>[route,json(h+"-host-error-policy-20261126/"+route)]));
 test("selected native IO step must be green even if its partial archive uploaded successfully",()=>{
 	const {run: id,job: jobId,verifier}=nativeIoOrigin,suite="journal-python311",repo={full_name: "seanmorris/lean-bridge"};
@@ -36,8 +36,9 @@ test("selected native IO step must be green even if its partial archive uploaded
 	assert.throws(()=>assertNativeIoOrigin(rust,{...retry,conclusion: "failure"},{...rjob,conclusion: "failure"},zip));
 });
 test("tool versions cannot be substituted between Python floor, Rust or C suites",()=>{
-	const t={node: "v22.1.2",lean: "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit "+pinnedCompiledLean+", Release)",cc: "cc (Ubuntu 13)",cxx: "c++ (Ubuntu 13)",cmake: "cmake version 3.28",glibc: "glibc 2.39"};
+	const t={node: "v22.1.2",lean: `Lean (version ${recordedLean.version.slice(1)}, x86_64-unknown-linux-gnu, commit ${recordedLean.commit}, Release)`,cc: "cc (Ubuntu 13)",cxx: "c++ (Ubuntu 13)",cmake: "cmake version 3.28",glibc: "glibc 2.39"};
 	const p={...t,python: "Python 3.11.18"},r={...t,rust: "rustc 1.90.0 (abc)",cargo: "cargo 1.90.0 (abc)"};
+	assert.throws(()=>checkIoTools("journal-c",{...t,lean: t.lean.replace(recordedLean.commit,"0".repeat(40))}));
 	checkIoTools("journal-c",t);checkIoTools("journal-python311",p);checkIoTools("journal-rust",r);
 	for(const [s,v] of [["journal-python312",p],["journal-rust",t],["journal-c",p],["journal-rust",{...r,rust: "rustc 1.91.0 (abc)"}],["journal-c",{...t,glibc: "glibc 2.38"}]])
 		assert.throws(()=>checkIoTools(s,v));
@@ -65,7 +66,7 @@ test("the Python IO profile is awarded once, only for both installed ABI wheels 
 		const m=new Map();addNativeIoCells(m,{candidate: corpusCandidate,nativeIoCorpus: pins},s=>Buffer.from(canonicalJson(entries[s])));return [...m.keys()];
 	};
 	const set=(abi,upload)=>{
-		const suite=suiteOf(abi),versions={node: "v22.23.5",lean: "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit "+pinnedCompiledLean+", Release)",cc: "cc (Ubuntu 13)",cxx: "c++ (Ubuntu 13)",cmake: "cmake version 3.28",glibc: "glibc 2.39",python: abi==="311" ? "Python 3.11.18" : "Python 3.12.16"};
+		const suite=suiteOf(abi),versions={node: "v22.23.5",lean: `Lean (version ${recordedLean.version.slice(1)}, x86_64-unknown-linux-gnu, commit ${recordedLean.commit}, Release)`,cc: "cc (Ubuntu 13)",cxx: "c++ (Ubuntu 13)",cmake: "cmake version 3.28",glibc: "glibc 2.39",python: abi==="311" ? "Python 3.11.18" : "Python 3.12.16"};
 		const routes=["ordinary","reviewed"].map(route=>({route,receipt: sha256(abi+route),sourceTree: sha256(route),binding: digest,runtime: digest,profile: "native-python-io-v1",review: route==="reviewed" ? digest : null,executed: digest,artifacts: [{path: "archives/runtime.whl",bytes: 10,sha256: digest},{path: "archives/lean_journal-1.0.0-cp"+abi+"-cp"+abi+"-linux_x86_64.whl",bytes: 10,sha256: sha256("archive"+abi+route)}]}));
 		const hosted={run: nativeIoOrigin.run,job: nativeIoOrigin.job,attempt: 1,upload,bytes: 100,conclusion: "success",digest: "sha256:"+sha256(abi)};
 		const r=entries[suite]={schemaVersion: 1,scope: "installed-native-io",candidate: corpusCandidate,verifier: nativeIoOrigin.verifier,suite,target: "pypi",source: nativeIoCallers[suite],log: digest,comparison: digest,observations: digest,toolchain: sha256(canonicalJson(versions)),versions,hosted,routes,originals: {first: {observations: digest},second: {observations: digest}},packages: routes.map(v=>({route: v.route,archive: v.artifacts[1].sha256,manifest: digest,model: digest,elaboration: digest,component: digest}))};

@@ -16,6 +16,7 @@ import { corpusCoverage, corpusIdentity, corpusProfiles } from "./type-corpus.mj
 import { corpusReviewedIr } from "./type-corpus-reviewed-ir.mjs";
 import { leanCorpusOracle, prepareCorpusSources } from "./type-corpus-source.mjs";
 import { lakeInputState, saveLakeFile } from "./lake-workspace.mjs";
+import { fixtureLeanCommit, fixtureLeanVersion } from "./lean-toolchain.mjs";
 import { corpusOracleKeys } from "../fixtures/type-corpus/cases.mjs";
 
 const repository = resolve(import.meta.dirname, "../..");
@@ -186,7 +187,8 @@ export const reviewedCorpusCoverage = (inventory, catalog, libraries) => {
 		for(const input of run.analysis.inputs) assert.ok(run.snapshot.document.rootInputs.some(file =>
 			file.path === input.path && file.bytes === input.bytes && file.sha256 === input.sha256));
 		for(const field of ["sourceSha256", "resultSha256", "leanCompilerSha256"]) hash(run.oracle[field]);
-		assert.match(run.oracle.version, /version 4\.32\.2,.*commit f3b06c705e6c85f5314019d5d3baab0fec5b580c/);
+		const compiler = /^Lean \(version ([^,]+), .*commit ([a-f0-9]{40})[,)]/u.exec(run.oracle.version);
+		assert.deepEqual(compiler?.slice(1), [fixtureLeanVersion, fixtureLeanCommit], run.oracle.version);
 		assert.equal(run.oracle.resultSha256, sha256(canonicalJson(run.oracle.result)));
 		assert.deepEqual(Object.keys(run.oracle.result).sort(), corpusOracleKeys(catalog.cases.filter(entry => entry.library === library.id)));
 		for(const name of [library.module, library.pendingModule])

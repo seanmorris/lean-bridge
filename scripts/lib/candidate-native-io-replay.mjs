@@ -3,12 +3,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { canonicalJson,sha256 } from "../../src/capsule/node.mjs";
-import { pinnedCompiledLean } from "../../src/build/elaborated-component.mjs";
 import { checkNativeIoPass,nativeIoSuites } from "./candidate-native-io.mjs";
 import { ioProducer } from "./candidate-native-io-origin.mjs";
 import { inspectNativeIoPackage } from "./candidate-native-io-package.mjs";
 import { corpusCandidate } from "./candidate-npm-corpus.mjs";
 
+// This verifier replays the original candidate, not the checkout running it.
+const candidateLeanCommit = "f3b06c705e6c85f5314019d5d3baab0fec5b580c";
 export const nativeIoCallers={
 	"journal-c": "15bbb0c9f1a7a7a1b1d407f3eb3e691a3acb794e53fdf736efc39859645b2969"
 	, "journal-cpp": "7bdd844574dc356d0642c39393a7c0d49bed72d6c8cd4c448fcc84b910810998"
@@ -27,7 +28,7 @@ export const nativeIoCallers={
 export function checkIoTools(suite,t)
 {
 	assert.ok(Object.hasOwn(nativeIoSuites,suite));const target=nativeIoSuites[suite];
-	assert.match(t.node,/^v22\.\d+\.\d+$/u);assert.equal(t.lean,"Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit "+pinnedCompiledLean+", Release)");assert.equal(t.glibc,"glibc 2.39");
+	assert.match(t.node,/^v22\.\d+\.\d+$/u);assert.equal(t.lean,"Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit "+candidateLeanCommit+", Release)");assert.equal(t.glibc,"glibc 2.39");
 	assert.match(t.cc,/^cc \(Ubuntu /u);assert.match(t.cxx,/^c\+\+ \(Ubuntu /u);assert.match(t.cmake,/^cmake version \d+\./u);
 	const extra=target==="pypi" ? ["python"] : target==="cargo" ? ["rust","cargo"] : [];
 	assert.deepEqual(Object.keys(t).sort(),["cc","cxx","node","lean","glibc","cmake",...extra].sort());

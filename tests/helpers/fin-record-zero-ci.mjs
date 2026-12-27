@@ -94,7 +94,7 @@ export const disableFinRecordZeroWorkflow = (workflow, name) => {
  * @param workflow - Workflow with the supplement enabled.
  * @param name - Explicit workflow filename.
  * @param options - Which workflow rules to check.
- * @param options.atMilestone - True only for the authenticated original Fin 0 workflows.
+ * @param options.atMilestone - For authenticated snapshots predating the live failure gates.
  */
 export const assertFinRecordZeroWorkflow = (workflow, name, { atMilestone = false } = {}) => {
 	const selected = finRecordZeroCiSelections.filter(item => item.workflow === name);

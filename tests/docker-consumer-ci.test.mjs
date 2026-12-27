@@ -177,6 +177,7 @@ exit 9
 			env: { ...env, GITHUB_ACTIONS: actions, LEAN_BRIDGE_INIT_TRACE: trace }
 		}), { code: 9 });
 		const calls = (await readFile(trace, "utf8")).trim().split("\n");
+		assert.ok(calls[0].includes(" Init LEAN_AR=" + scratch + "/upstream/bin/llvm-ar "));
 		assert.match(calls[0], / Init .* LAKE_EXTRA_ARGS=Init:static$/u);
 		assert.deepEqual(calls, actions === "true" ? [calls[0], calls[0]] : [calls[0]]);
 	}

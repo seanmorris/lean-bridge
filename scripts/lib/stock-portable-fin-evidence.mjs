@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {beforeInstalledReleaseSource} from "../../tests/helpers/installed-release-source-history.mjs";
 import {finReplayLane} from "./candidate-fin-replay-lanes.mjs";
 import {finLanguages} from "./candidate-language-fin.mjs";
 import {checkStockFinApplications} from "./stock-portable-fin-handoff.mjs";
@@ -53,7 +54,14 @@ export async function checkStockFinRoute(suite,route,r,authenticated=null,roots=
 		else await checkStockFinApplications(suite,p,b,pkg,r.vendor,p==="python"?r.producerRuns[p]:[r.producerRuns[p]]);
 		await checkStockFinApplications(suite,p,b,pkg,r.vendor,app.trials,repair?r.producerRuns[p]:undefined);
 	}
-	for(const p of paths)sources[p]=sha256(await readFile(new URL("../../"+p,import.meta.url)));
+	// Both historical installers used Lean 4.32.2. Rewind only the recorded
+	// toolchain transition; the aggregate source-set digest still checks every byte.
+	const toolchain=lane.fixture+"/lean-toolchain";
+	for(const p of paths)
+	{
+		const bytes=await readFile(new URL("../../"+p,import.meta.url));
+		sources[p]=sha256(p===toolchain?beforeInstalledReleaseSource(p,bytes,sha256("leanprover/lean4:v4.32.2\n")):bytes);
+	}
 	assert.equal(hash(sources),lane.sourceSet);
 	const names=Object.keys(targets).sort();keys(r.release.archives,names);
 	const archives=names.map(k=>r.release.archives[k]),identity={sourceTree: b.sourceTree,receipt: b.receipt,model: b.model,binding: b.binding,archives};

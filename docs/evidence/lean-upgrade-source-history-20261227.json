@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "6fc88eff984a99c9ab7dbdada3d7c0ade5708b38",
+  "release": "e5e48698931c7c3e98e33253e213bc6b3002f2f4",
   "schemaVersion": 1,
   "updates": [
     {
@@ -3588,6 +3588,101 @@
       "previousSha256": "4413a7876819659663464196b9bbfc1e25a13ec5901b7efc7f49830c2f18896c"
     },
     {
+      "currentSha256": "30fe1afac184d6d5d8d2da66f807948725624093fa3226267594a592e8db9679",
+      "edits": [
+        {
+          "current": "- A pinned Lean 4.37.1 toolchain builds the browser, threaded Wasm, native, and Component Model artifact profiles used by the fixtures.\n",
+          "previous": "- A pinned Lean 4.32.2 toolchain builds the browser, threaded Wasm, native, and Component Model artifact profiles used by the fixtures.\n",
+          "start": 802
+        }
+      ],
+      "path": "docs/architecture/approval.md",
+      "previousSha256": "b639f07665a2552d60d976eac1217ba17ec9ffde5e1c94106b2b282b267e373f"
+    },
+    {
+      "currentSha256": "1c241629b50e1b2d897d51869669b54ceeb9e55c65fd56b204cbb799f2bd8fd1",
+      "edits": [
+        {
+          "current": "The [runtime build](../../scripts/lean-runtime-config.sh) applies three patches to a disposable copy of Lean 4.37.1. Their order and contents are part of the runtime’s build identity.\n",
+          "previous": "**The pinned Lean 4.32.2 build currently requires three minimal Emscripten-runtime patches and one build-only offline-source patch.** They are version-locked, applied to disposable content-addressed source copies, and kept independent so each can be removed when upstream catches up:\n",
+          "start": 57
+        },
+        {
+          "current": "- [Conditional pthreads](../../patches/lean4-4.37.1-emscripten-conditional-pthreads.patch) enables `-pthread` only when the profile requests it. This lets a single-threaded browser load the runtime without shared memory.\n- [Offline libuv](../../patches/lean4-4.37.1-offline-libuv-source.patch) lets CMake copy the pinned libuv source from `LEAN_WASM_LIBUV_SOURCE` instead of fetching it. On Emscripten, libuv reports that getting and setting thread names are unsupported.\n- [Exclusive rename](../../patches/lean4-4.37.1-wasm-rename-if-new.patch) returns `ENOSYS` when Emscripten cannot provide an atomic rename that preserves an existing destination. Checking for a file before renaming it would allow another writer to create the file between the two operations.\n",
+          "previous": "- [`lean4-4.32.2-emscripten-runtime-signatures.patch`](../../patches/lean4-4.32.2-emscripten-runtime-signatures.patch) corrects two Emscripten stub signatures and is required to compile the runtime;\n- [`lean4-4.32.2-emscripten-conditional-pthreads.patch`](../../patches/lean4-4.32.2-emscripten-conditional-pthreads.patch) makes Emscripten's `-pthread` setting follow Lean's existing `MULTI_THREAD` option and is required for the ordinary non-threaded browser profile;\n- [`lean4-4.32.2-wasm-string-list-nil.patch`](../../patches/lean4-4.32.2-wasm-string-list-nil.patch) fixes the end of the character list returned by `String.toList` on Wasm32; and\n- [`lean4-4.32.2-offline-libuv-source.patch`](../../patches/lean4-4.32.2-offline-libuv-source.patch) optionally copies a caller-supplied libuv source tree into Lean's existing external-project build, allowing a network-disabled Nix derivation to use the exact fixed-output source.\n",
+          "start": 242
+        },
+        {
+          "current": "Lean 4.37.1 no longer needs the earlier signature patches. The [threaded task probe](../evidence/threaded-task-probe.md) records the original temporary-file ABI problem. The [patch inventory](../../patches/README.md) distinguishes those historical inputs from the current build.\n",
+          "previous": "The stock build reaches the runtime's Emscripten stubs and fails because two definitions disagree with their headers and generated Lean ABI:\n\n- `lean_uv_event_loop_alive` is declared as returning `uint8_t` for `BaseIO Bool`, but its Emscripten definition returns `lean_obj_res`;\n- `lean_uv_os_get_group` is declared and called with a `uint64_t gid`, but its Emscripten definition accepts no argument.\n\nThe signature patch changes only those two Emscripten stubs. The same mismatches were still present on upstream `master` commit `f29e9e488ea8242c875806e4b0564820c2d553b2` when checked on 2026-08-08, so there is not yet an accepted upstream equivalent to prefer.\n\nThe conditional-pthreads patch changes three lines of policy around the existing `EMSCRIPTEN_SETTINGS`: base Wasm settings remain common, while `-pthread` is appended only when `MULTI_THREAD` is true. It adds no bridge-specific option and preserves stock threaded behavior. Without it, `MULTI_THREAD=OFF` still imports shared memory, requires SharedArrayBuffer/cross-origin isolation in browsers, emits experimental dynamic-linking warnings, and imposes pthread memory-growth costs. With it, the default `browser` profile owns one unshared growable memory while side modules import that same memory; the `threaded` opt-in profile retains one shared memory. Profile and complete ordered patch-set identity are part of the build cache key.\n\nThe offline-libuv patch changes build acquisition only. When `LEAN_WASM_LIBUV_SOURCE` is unset, the stock pinned Git path remains in effect. When it is set, CMake copies that immutable source into the disposable external-project directory, makes the copy writable, and then runs Lean's existing libuv Emscripten patch/configure/build steps. The Nix derivation verifies the libuv commit through the fixed-output source identity and a generated marker before configuring Lean. No libuv or Lean runtime implementation is changed by this patch.\n\nThe browser and threaded builds use all four patches. A separate, experimental `threaded-task` profile also corrects the Wasm signatures of two temporary-path functions. Its [reproducer and admission record](../evidence/threaded-task-probe.md) explain why the initial task probe exposed an ABI error even though it did not call those functions. Do not substitute this experimental runtime for the ordinary browser or threaded runtime.\n",
+          "start": 1007
+        },
+        {
+          "current": "Upstream [replaced this conversion](https://github.com/leanprover/lean4/pull/15533). Lean 4.37.1 uses the replacement, so we dropped the patch and kept the installed-package test. The same test exercises `Float.pow`, which needs a separate `pow` export from the shared runtime, not a Lean source patch.\n",
+          "previous": "Upstream [replaced this conversion](https://github.com/leanprover/lean4/pull/15533). Drop the patch when upgrading to a release with that change and rerun the installed-package test. The same test exercises `Float.pow`, which needs a separate `pow` export from the shared runtime, not a Lean source patch.\n",
+          "start": 3048
+        }
+      ],
+      "path": "docs/architecture/patches.md",
+      "previousSha256": "c86839af22a6008d8548e9b7e7b6667aaf17b307e090458f516ead58edc71a5f"
+    },
+    {
+      "currentSha256": "8c8ac564e9ae60f31024e40c48dba8fca94cd796af7855c44f94aa105da104bb",
+      "edits": [
+        {
+          "current": "- Lean stable baseline: [`leanprover/lean4@6be762c4573d467cf3159beda61a8e74cc269a36`](https://github.com/leanprover/lean4/tree/6be762c4573d467cf3159beda61a8e74cc269a36) (`v4.37.1`)\n",
+          "previous": "- Lean stable baseline: [`leanprover/lean4@f3b06c705e6c85f5314019d5d3baab0fec5b580c`](https://github.com/leanprover/lean4/tree/f3b06c705e6c85f5314019d5d3baab0fec5b580c) (`v4.32.2`)\n",
+          "start": 1611
+        }
+      ],
+      "path": "docs/architecture/sources.md",
+      "previousSha256": "bcb809b58a3e4d2ff8e583ce6107b7aeccbf472b188ee39770e0797488b79d89"
+    },
+    {
+      "currentSha256": "f26d0a8a00e824f95f14c2036fa07e5345c852f41a3fbf8f060075334a9bcfe9",
+      "edits": [
+        {
+          "current": "export PATH=\"$LEAN_BRIDGE_CHECKOUT/.toolchains/elan/toolchains/leanprover--lean4---v4.37.1/bin:$PATH\"\n",
+          "previous": "export PATH=\"$LEAN_BRIDGE_CHECKOUT/.toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin:$PATH\"\n",
+          "start": 2224
+        },
+        {
+          "current": "Expect version `4.37.1`. The local check verifies the tutorial's proof before packaging; the isolated builder also checks its compiler identity against the shared runtime.\n",
+          "previous": "Expect version `4.32.2`. The local check verifies the tutorial's proof before packaging; the isolated builder also checks its compiler identity against the shared runtime.\n",
+          "start": 2346
+        },
+        {
+          "current": "Owned npm exports use Lean 4.37.1 and Emscripten 6.0.6. After the checkout's\n",
+          "previous": "Owned npm exports use Lean 4.32.2 and Emscripten 6.0.6. After the checkout's\n",
+          "start": 2906
+        },
+        {
+          "current": "Ordinary PHP-Wasm builds use Lean 4.37.1, Emscripten 3.1.68 and PHP 8.4.1 headers. Authors can use [prepared PHP-Wasm inputs](../publish/php.md#build-an-ordinary-php-wasm-package) without a Lean Bridge checkout. The steps below produce those inputs from source. The CLI's JavaScript runtime cannot substitute for this ABI.\n",
+          "previous": "Ordinary PHP-Wasm builds use Lean 4.32.2, Emscripten 3.1.68 and PHP 8.4.1 headers. Authors can use [prepared PHP-Wasm inputs](../publish/php.md#build-an-ordinary-php-wasm-package) without a Lean Bridge checkout. The steps below produce those inputs from source. The CLI's JavaScript runtime cannot substitute for this ABI.\n",
+          "start": 5064
+        },
+        {
+          "current": "export LEAN_BRIDGE_LEAN_PREFIX=\"$PWD/.toolchains/elan/toolchains/leanprover--lean4---v4.37.1\"\n",
+          "previous": "export LEAN_BRIDGE_LEAN_PREFIX=\"$PWD/.toolchains/elan/toolchains/leanprover--lean4---v4.32.2\"\n",
+          "start": 6080
+        }
+      ],
+      "path": "docs/contributing/author-toolchain.md",
+      "previousSha256": "ba5b2b1e4aeaeb4ec3dd24e28458a1c4e7690e4cb962187079ae7eddc0d65d53"
+    },
+    {
+      "currentSha256": "4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44",
+      "edits": [
+        {
+          "current": "This five-test gate requires Lean 4.37.1, wasm-tools 1.245.1, the pinned Wasmtime\n",
+          "previous": "This five-test gate requires Lean 4.32.2, wasm-tools 1.245.1, the pinned Wasmtime\n",
+          "start": 162425
+        }
+      ],
+      "path": "docs/contributing/testing.md",
+      "previousSha256": "d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a"
+    },
+    {
       "currentSha256": "0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2",
       "edits": [
         {
@@ -3773,10 +3868,10 @@
       "previousSha256": "67ec4b4e08ebe0dd596716c5e685c87d9d2ee3dba7350a9bacd9746c93a75919"
     },
     {
-      "currentSha256": "2a00084733c71316ff54e7608d6377810afbd4e5311dcf34f8a4db3421c5c0f3",
+      "currentSha256": "f76b5758c13954caf374fa527813f1e003f5d3a618eed345fc5f32dc4f04360c",
       "edits": [
         {
-          "current": "### Lean compiler upgrade\n\nWe’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The upgrade also changes the compiled libraries that packages load. Before switching releases, we need to rebuild those libraries, check that independent builds produce the same bytes, and run the installed packages in their host languages. Existing release receipts still identify the compiler that produced them.\n\n",
+          "current": "### Lean compiler upgrade\n\nWe’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). The upgrade also changes the compiled libraries that packages load. Before switching releases, we need to rebuild those libraries, check that independent builds produce the same bytes, and run the installed packages in their host languages. Existing release receipts still identify the compiler that produced them.\n\n",
           "previous": "",
           "start": 1444
         }
@@ -3785,7 +3880,19 @@
       "previousSha256": "ab229a4e3920b7f9d0ad318e93d8ff70121fae7f3f300c91e2f1291672fdce60"
     },
     {
-      "currentSha256": "b8ad4ec7258efce01337428f39c18bcedbe5d2a31b6478be1b91f159b7db2ef0",
+      "currentSha256": "6322720f33fc0d8efa2217e2ab591c03838fb08e6546518970e345d246b1f578",
+      "edits": [
+        {
+          "current": "- one pinned Lean 4.37.1 compiler input and one patched shared runtime;\n",
+          "previous": "- one pinned Lean 4.32.2 compiler input and one patched shared runtime;\n",
+          "start": 2294
+        }
+      ],
+      "path": "docs/status.md",
+      "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
+    },
+    {
+      "currentSha256": "85bca4ba477423d68fef02096373dd7ebac6bf3c34f8ea8e8cf2ace2b6d3e942",
       "edits": [
         {
           "current": "          \"sha256\": \"640aaa75aec02d3ce2a6498018c0dbd50eba702ef269c47cc7444b0c4c63df64\"\n",
@@ -4843,6 +4950,11 @@
           "start": 757874
         },
         {
+          "current": "          \"sha256\": \"53e5590a8b3326c7902e3840f188c9b11ee73976b0c26e979ad921bf16041e01\"\n",
+          "previous": "          \"sha256\": \"530ac31818c6adc1ceced2747df22bb78328a450fefd3a3a982e0149eed4c5c2\"\n",
+          "start": 759516
+        },
+        {
           "current": "          \"sha256\": \"2c8783d5405073acf05474fe01706ccc0936d75f942015c3462674a7dd5bc15d\"\n",
           "previous": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "start": 769441
@@ -4886,6 +4998,16 @@
           "current": "          \"sha256\": \"2c8783d5405073acf05474fe01706ccc0936d75f942015c3462674a7dd5bc15d\"\n",
           "previous": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "start": 813305
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 813971
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 832346
         },
         {
           "current": "          \"sha256\": \"8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205\"\n",
@@ -5138,6 +5260,11 @@
           "start": 1057263
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1058553
+        },
+        {
           "current": "          \"sha256\": \"2c8783d5405073acf05474fe01706ccc0936d75f942015c3462674a7dd5bc15d\"\n",
           "previous": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "start": 1061050
@@ -5188,6 +5315,11 @@
           "start": 1073216
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1075670
+        },
+        {
           "current": "          \"sha256\": \"8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205\"\n",
           "previous": "          \"sha256\": \"2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273\"\n",
           "start": 1076243
@@ -5203,9 +5335,19 @@
           "start": 1080807
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1083444
+        },
+        {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1087100
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1088876
         },
         {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
@@ -5218,9 +5360,19 @@
           "start": 1094517
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1095977
+        },
+        {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1101702
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1103143
         },
         {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
@@ -5228,9 +5380,19 @@
           "start": 1108758
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1110200
+        },
+        {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1116359
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1118452
         },
         {
           "current": "          \"sha256\": \"09d113480a2bfeafa3d67a5576e8afbafc57fe379024fd72a942d55391e2a3ef\"\n",
@@ -5246,6 +5408,11 @@
           "current": "          \"sha256\": \"00441af3190e479a8a3b570df07e627b92cdc649b8898063b54a21c3a8267932\"\n",
           "previous": "          \"sha256\": \"364018e80182841e85e1515f6db4a2f4af38c7587d66e8bfa8f2760d22652b1c\"\n",
           "start": 1126949
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1127915
         },
         {
           "current": "          \"sha256\": \"640aaa75aec02d3ce2a6498018c0dbd50eba702ef269c47cc7444b0c4c63df64\"\n",
@@ -5268,6 +5435,11 @@
           "start": 1139594
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1144926
+        },
+        {
           "current": "          \"sha256\": \"782dfa772e5a04cf32cfd0c0c56435d4bbd36f49348326e3afbe02b21e7b3ad5\"\n",
           "previous": "          \"sha256\": \"88286926026c098a2209850ea73f656486e9e3b4fc9d8cac430e1e86dfa7c638\"\n",
           "start": 1145658
@@ -5283,9 +5455,19 @@
           "start": 1150369
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1152001
+        },
+        {
           "current": "          \"sha256\": \"d389ac9ece47d9f178f343a8bf23bf22ae947e9bc796245d9637b6e952f82f86\"\n",
           "previous": "          \"sha256\": \"16b0406dcbe3ad1166eddd111b4f894ed43f5e9e2bc3d53550d8866a76cc00a4\"\n",
           "start": 1158255
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1159898
         },
         {
           "current": "          \"sha256\": \"c7c859c496982000d7f72fc8f88aee3420e129a5ae251b0eaf6f8661cba6ed91\"\n",
@@ -5298,6 +5480,11 @@
           "start": 1167660
         },
         {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1167818
+        },
+        {
           "current": "          \"sha256\": \"7e8eec5a1447ba9cb94a0b284ccaf77c59f3015e3e0ff0e2187c615962e0eeda\"\n",
           "previous": "          \"sha256\": \"67ec4b4e08ebe0dd596716c5e685c87d9d2ee3dba7350a9bacd9746c93a75919\"\n",
           "start": 1168684
@@ -5308,6 +5495,11 @@
           "start": 1168992
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1170778
+        },
+        {
           "current": "          \"sha256\": \"1f9bb78710d915622399b83f03470fafa1caa1deb5b59adfa3f80d89adad7d0e\"\n",
           "previous": "          \"sha256\": \"7e4abcc0302a65d50569671622fc7ea156ec2298ca074949644061be9d3039a5\"\n",
           "start": 1173340
@@ -5316,6 +5508,11 @@
           "current": "          \"sha256\": \"640aaa75aec02d3ce2a6498018c0dbd50eba702ef269c47cc7444b0c4c63df64\"\n",
           "previous": "          \"sha256\": \"d728115b8da4baa51fcea007a99f7ab1cf7f9b3e8e652a8d4f74a683036da3cd\"\n",
           "start": 1177774
+        },
+        {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1177932
         },
         {
           "current": "          \"sha256\": \"f3976a6b5c46d57d7dd0cecc403a64ab73a3e09591d9211196f56cdfb06f7b32\"\n",
@@ -5333,6 +5530,11 @@
           "start": 1179252
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1182940
+        },
+        {
           "current": "          \"sha256\": \"fd6f632318d8005573818e1ddfc5731eb4782744bce519b823b2279193de73b9\"\n",
           "previous": "          \"sha256\": \"aeaa99bb8f9d156f652255fe9da78fdbebb89178a1aa64a726191be3ed8c5ce0\"\n",
           "start": 1185844
@@ -5346,6 +5548,11 @@
           "current": "          \"sha256\": \"640aaa75aec02d3ce2a6498018c0dbd50eba702ef269c47cc7444b0c4c63df64\"\n",
           "previous": "          \"sha256\": \"d728115b8da4baa51fcea007a99f7ab1cf7f9b3e8e652a8d4f74a683036da3cd\"\n",
           "start": 1189535
+        },
+        {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1189868
         },
         {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
@@ -5383,6 +5590,11 @@
           "start": 1202208
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1206466
+        },
+        {
           "current": "          \"sha256\": \"2c8783d5405073acf05474fe01706ccc0936d75f942015c3462674a7dd5bc15d\"\n",
           "previous": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "start": 1211012
@@ -5418,6 +5630,11 @@
           "start": 1222096
         },
         {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1222429
+        },
+        {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1224975
@@ -5446,6 +5663,11 @@
           "current": "          \"sha256\": \"5844311e6e1555dc8e38cee5e5967c0ebf9b626968fc2190ef58a8dc712cf19e\"\n",
           "previous": "          \"sha256\": \"8afef64367c009b05953a08b4a92d97c0a2f5fc7b47443ff2051784394f2c174\"\n",
           "start": 1233885
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1237821
         },
         {
           "current": "          \"sha256\": \"2c8783d5405073acf05474fe01706ccc0936d75f942015c3462674a7dd5bc15d\"\n",
@@ -5483,6 +5705,11 @@
           "start": 1252375
         },
         {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1252708
+        },
+        {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1255254
@@ -5511,6 +5738,11 @@
           "current": "          \"sha256\": \"5844311e6e1555dc8e38cee5e5967c0ebf9b626968fc2190ef58a8dc712cf19e\"\n",
           "previous": "          \"sha256\": \"8afef64367c009b05953a08b4a92d97c0a2f5fc7b47443ff2051784394f2c174\"\n",
           "start": 1266212
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1270621
         },
         {
           "current": "          \"sha256\": \"2c8783d5405073acf05474fe01706ccc0936d75f942015c3462674a7dd5bc15d\"\n",
@@ -5548,6 +5780,11 @@
           "start": 1285526
         },
         {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1285859
+        },
+        {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1288221
@@ -5581,6 +5818,11 @@
           "current": "          \"sha256\": \"5844311e6e1555dc8e38cee5e5967c0ebf9b626968fc2190ef58a8dc712cf19e\"\n",
           "previous": "          \"sha256\": \"8afef64367c009b05953a08b4a92d97c0a2f5fc7b47443ff2051784394f2c174\"\n",
           "start": 1300992
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1305721
         },
         {
           "current": "          \"sha256\": \"2c8783d5405073acf05474fe01706ccc0936d75f942015c3462674a7dd5bc15d\"\n",
@@ -5638,6 +5880,11 @@
           "start": 1325327
         },
         {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1325962
+        },
+        {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1329631
@@ -5658,6 +5905,11 @@
           "start": 1330686
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1336567
+        },
+        {
           "current": "          \"sha256\": \"fd6f632318d8005573818e1ddfc5731eb4782744bce519b823b2279193de73b9\"\n",
           "previous": "          \"sha256\": \"aeaa99bb8f9d156f652255fe9da78fdbebb89178a1aa64a726191be3ed8c5ce0\"\n",
           "start": 1347094
@@ -5673,6 +5925,11 @@
           "start": 1351897
         },
         {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1352382
+        },
+        {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1355479
@@ -5683,6 +5940,11 @@
           "start": 1356238
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1359864
+        },
+        {
           "current": "          \"sha256\": \"09d113480a2bfeafa3d67a5576e8afbafc57fe379024fd72a942d55391e2a3ef\"\n",
           "previous": "          \"sha256\": \"b188ae372c445d9da92c2cd5e133c525d3e884361cd6a071c88a4ee7e3c5b295\"\n",
           "start": 1370530
@@ -5691,6 +5953,11 @@
           "current": "          \"sha256\": \"640aaa75aec02d3ce2a6498018c0dbd50eba702ef269c47cc7444b0c4c63df64\"\n",
           "previous": "          \"sha256\": \"d728115b8da4baa51fcea007a99f7ab1cf7f9b3e8e652a8d4f74a683036da3cd\"\n",
           "start": 1374275
+        },
+        {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1375062
         },
         {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
@@ -5708,9 +5975,19 @@
           "start": 1378775
         },
         {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1381755
+        },
+        {
           "current": "          \"sha256\": \"640aaa75aec02d3ce2a6498018c0dbd50eba702ef269c47cc7444b0c4c63df64\"\n",
           "previous": "          \"sha256\": \"d728115b8da4baa51fcea007a99f7ab1cf7f9b3e8e652a8d4f74a683036da3cd\"\n",
           "start": 1393942
+        },
+        {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1394729
         },
         {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
@@ -5726,6 +6003,11 @@
           "current": "          \"sha256\": \"4e25ff7df893a8e9f2eff84a3ff5e83b600b5d520eba79f8dc229a3dd252157e\"\n",
           "previous": "          \"sha256\": \"cd5c8cfa55d0ac196c914f72d831f94770ac280dd0a4f02b7d19d7ad264e6feb\"\n",
           "start": 1398467
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1401828
         },
         {
           "current": "          \"sha256\": \"da8054858148e9b867e631a8f1a78fafec28ffb157ed74bf59d0a5ad80f8b0c8\"\n",
@@ -5753,6 +6035,11 @@
           "start": 1417330
         },
         {
+          "current": "          \"sha256\": \"4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44\"\n",
+          "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
+          "start": 1417817
+        },
+        {
           "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1418336
@@ -5766,6 +6053,11 @@
           "current": "          \"sha256\": \"4e25ff7df893a8e9f2eff84a3ff5e83b600b5d520eba79f8dc229a3dd252157e\"\n",
           "previous": "          \"sha256\": \"cd5c8cfa55d0ac196c914f72d831f94770ac280dd0a4f02b7d19d7ad264e6feb\"\n",
           "start": 1418957
+        },
+        {
+          "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
+          "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
+          "start": 1421608
         },
         {
           "current": "          \"sha256\": \"40d41e0424489bb12c17983abb73efe3eca682cb8405561157d65e3ecf6f9638\"\n",
@@ -6397,6 +6689,23 @@
       "previousSha256": "2a5b3d16126b778aca96603e90d6dbcabfaa0c40c639d0066c7c6838d4b6b320"
     },
     {
+      "currentSha256": "53e5590a8b3326c7902e3840f188c9b11ee73976b0c26e979ad921bf16041e01",
+      "edits": [
+        {
+          "current": "              # Lean 4.37 configures Git-backed checker targets even when\n              # only leanrt and Init are built. None of them is fetched.\n              git\n",
+          "previous": "",
+          "start": 37742
+        },
+        {
+          "current": "              git # Required at configure time, as in native-core-artifacts.\n",
+          "previous": "",
+          "start": 45039
+        }
+      ],
+      "path": "flake.nix",
+      "previousSha256": "530ac31818c6adc1ceced2747df22bb78328a450fefd3a3a982e0149eed4c5c2"
+    },
+    {
       "currentSha256": "ea5b01cc77fbdd6b7c6e6c57aaf02a2b1166e54187b625b0fca94c982dbab3a7",
       "edits": [
         {
@@ -6441,6 +6750,18 @@
       ],
       "path": "integrations/guarantees/mirror/lean-toolchain",
       "previousSha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+    },
+    {
+      "currentSha256": "800f1441369eb0667a48eb2993396a7e22894953e6bd39dff38addda9368091c",
+      "edits": [
+        {
+          "current": "This independent experiment uses [L4YAML 0.6.0](https://github.com/nasa-jpl/L4YAML/tree/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8). It is not an upstream release or endorsement. The pinned revision targets Lean 4.32.0. The staging script copies Lean Bridge’s `lean-toolchain` file, which now selects Lean 4.37.1. The earlier Python results were recorded with Lean 4.32.2. The [0.7.0 tree](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/lean-toolchain) targets 4.36.0 and is outside this test.\n",
+          "previous": "This independent experiment uses [L4YAML 0.6.0](https://github.com/nasa-jpl/L4YAML/tree/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8). It is not an upstream release or endorsement. The pinned revision targets Lean 4.32.0. Both paths here use the bridge's Lean 4.32.2. The [0.7.0 tree](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/lean-toolchain) targets 4.36.0 and is outside this test.\n",
+          "start": 30
+        }
+      ],
+      "path": "integrations/l4yaml/README.md",
+      "previousSha256": "098362933648c963303043e0711ee41edfebfd888cc2ed22267a8b0d61e77e1c"
     },
     {
       "currentSha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
@@ -6692,6 +7013,23 @@
       "previousSha256": "107787370e1f580ac26f02aaee57ef794c6d9b77556f1bf7b452ca73d8477216"
     },
     {
+      "currentSha256": "fd13ad7f6a80a819dae3097956e805b613f3fc50a67748d4a7cd759f8a168db7",
+      "edits": [
+        {
+          "current": "# Lake does not inherit CMake's archiver from LEANMAKE_OPTS. Use the target\n# SDK to index its own LTO bitcode instead of Lean's bundled host llvm-ar.\n",
+          "previous": "",
+          "start": 6065
+        },
+        {
+          "current": "  LEAN_AR=\"$LEAN_WASM_EMSDK/upstream/bin/llvm-ar\" \\\n",
+          "previous": "",
+          "start": 6309
+        }
+      ],
+      "path": "scripts/build-lean-runtime.sh",
+      "previousSha256": "508383996a5dc286ea13f7d2b6a6e6e718ca19ac6297d3afb59d3e2fde357c3c"
+    },
+    {
       "currentSha256": "1bd80fe63d6e5f8a40c1238799c7156d0adb18b0101195543c53db9b5eb73790",
       "edits": [
         {
@@ -6724,6 +7062,87 @@
       ],
       "path": "scripts/lean-runtime-config.sh",
       "previousSha256": "b458b4b8454c3b4d22a5761f2e1258aea7de02d528eb589ecb1a01d91da7229c"
+    },
+    {
+      "currentSha256": "14b9177bdf637eea55873ba35ab13d2b9b285ad1c88081f65f16c6a9fb405028",
+      "edits": [
+        {
+          "current": "",
+          "previous": "import { pinnedCompiledLean } from \"../../src/build/elaborated-component.mjs\";\n",
+          "start": 301
+        },
+        {
+          "current": "// This verifier replays the original candidate, not the checkout running it.\nconst candidateLeanCommit = \"f3b06c705e6c85f5314019d5d3baab0fec5b580c\";\n",
+          "previous": "",
+          "start": 581
+        },
+        {
+          "current": "\tassert.match(t.node,/^v22\\.\\d+\\.\\d+$/u);assert.equal(t.lean,\"Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit \"+candidateLeanCommit+\", Release)\");assert.equal(t.glibc,\"glibc 2.39\");\n",
+          "previous": "\tassert.match(t.node,/^v22\\.\\d+\\.\\d+$/u);assert.equal(t.lean,\"Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit \"+pinnedCompiledLean+\", Release)\");assert.equal(t.glibc,\"glibc 2.39\");\n",
+          "start": 1672
+        }
+      ],
+      "path": "scripts/lib/candidate-native-io-replay.mjs",
+      "previousSha256": "337b1ba1209a4284588a7407465d35a5d3fbba4e48d6f9d8e26c678ccada4df0"
+    },
+    {
+      "currentSha256": "db94323f86a8ef8aedbd60e8b7545bbcb6dc346d85877e3ada41aa8964afff64",
+      "edits": [
+        {
+          "current": "\t// This worker predates discovery of the compiler prefix from lean-toolchain.\n\tconst imports=\"tests/helpers/native-host-import-check.mjs\";\n\tconst importPin=\"2e7dc0e8e22d54a9544a91f647e9df7326618d4a14a51134e738034fbcf11193\";\n",
+          "previous": "",
+          "start": 1904
+        },
+        {
+          "current": "\t\tif(path===imports)return beforeInstalledReleaseSource(path,bytes,importPin);\n",
+          "previous": "",
+          "start": 2237
+        },
+        {
+          "current": "\tassert.equal(sources[imports],importPin);\n",
+          "previous": "",
+          "start": 2694
+        }
+      ],
+      "path": "scripts/lib/candidate-php-worker-cells.mjs",
+      "previousSha256": "81d1093cb9a6c2a36e3d53477948cafed1082c4f30c3133d62d8d7081a3addbb"
+    },
+    {
+      "currentSha256": "0b001786dcdc6a4876cf6cac2174e2d07e5ba2ec1b04b0679b7a306296e9bac5",
+      "edits": [
+        {
+          "current": "",
+          "previous": "import {pinnedCompiledLean} from \"../../src/build/elaborated-component.mjs\";\n",
+          "start": 360
+        },
+        {
+          "current": "// The immutable f3376a0 Counting project was compiled with Lean 4.32.2.\nconst countingLeanCommit=\"f3b06c705e6c85f5314019d5d3baab0fec5b580c\";\n",
+          "previous": "",
+          "start": 522
+        },
+        {
+          "current": "/**\n * Classify the exact 4.32.2 reference write as the in-memory swap that\n * implements set in 4.37.1. Only the replay sees this view; preserve the\n * original compiler records for all digest, identity, and source checks.\n *\n * @param audit - Native leaves emitted for the historical Counting module.\n */\nconst countingAudit=audit=>{\n\tconst copy=structuredClone(audit);\n\tfor(const root of copy.roots)for(const leaf of root.leaves)if(leaf.symbol===\"lean_st_ref_set\")\n\t{\n\t\tassert.deepEqual(leaf,{module: \"Init.System.ST\",name: \"ST.Prim.Ref.set\",symbol: \"lean_st_ref_set\"});\n\t\tleaf.name=\"ST.Prim.Ref.swap\";\n\t\tleaf.symbol=\"lean_st_ref_swap\";\n\t}\n\treturn copy;\n};\n/**\n * Check grants and refusals for the original Python iterator.\n *\n * @param selection - Counting exports and native grants.\n * @param audit - Compiler observations, including the changed close operation.\n */\nexport const resolveCountingEffects=(selection,audit)=>resolveNativeHostEffects(selection,countingAudit(audit));\n/**\n * Reconcile a reviewed API only against the original four Counting builds.\n *\n * @param options - Compiled exports and the API under review.\n */\nexport const reconcileCountingExports=options=>{\n\tconst {metadata}=options;\n\tassert.equal(hash(metadata.nativeEffectAudit),\"c516a33f31270c652756d135c74f350386e5a632dfd64fdb35fe0410c5e773b3\");\n\treturn reconcileHostExports({...options,metadata: {...metadata,nativeEffectAudit: countingAudit(metadata.nativeEffectAudit)}});\n};\n",
+          "previous": "",
+          "start": 704
+        },
+        {
+          "current": "\tassert.equal(sha256(await readFile(join(project,\"Counting.lean\"))),\"73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5\");const lean=join(process.env.LEAN_BRIDGE_LEAN_PREFIX,\"bin/lean\"),version=execFileSync(lean,[\"--version\"],{encoding: \"utf8\"}).trim();assert.ok(version.includes(countingLeanCommit)&&version.includes(\"4.32.2\"));const env={...process.env,LEAN_PATH: project},request=join(project,\"request.json\"),changed=field=>({...evidence.selection,iterators: evidence.selection.iterators.map(s=>s.open===\"Counting.numbers\"?{...s,...field}:s)});execFileSync(lean,[\"-j1\",\"-o\",\"Counting.olean\",\"Counting.lean\"],{cwd: project,env});\n",
+          "previous": "\tassert.equal(sha256(await readFile(join(project,\"Counting.lean\"))),\"73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5\");const lean=join(process.env.LEAN_BRIDGE_LEAN_PREFIX,\"bin/lean\"),version=execFileSync(lean,[\"--version\"],{encoding: \"utf8\"}).trim();assert.ok(version.includes(pinnedCompiledLean)&&version.includes(\"4.32.2\"));const env={...process.env,LEAN_PATH: project},request=join(project,\"request.json\"),changed=field=>({...evidence.selection,iterators: evidence.selection.iterators.map(s=>s.open===\"Counting.numbers\"?{...s,...field}:s)});execFileSync(lean,[\"-j1\",\"-o\",\"Counting.olean\",\"Counting.lean\"],{cwd: project,env});\n",
+          "start": 2600
+        },
+        {
+          "current": "\t\t{resolveCountingEffects(ungranted,metadata.nativeEffectAudit);}catch(e)\n\t\t{refused={name: e.name,message: e.message};}assert.match(refused?.message,/Counting\\.writes requires nativeEffects \"filesystem\"/u);const granted={...ungranted,nativeEffects: [\"filesystem\"]},{phases}=resolveCountingEffects(granted,metadata.nativeEffectAudit);assert.deepEqual(phases.get(\"Counting.numbers\"),{close: [\"capability:native.filesystem\"]});const stale=structuredClone(api);stale.declarations.find(d=>d.source.declaration===\"Counting.numbers\").source.extensions[\"lean-bridge.dev/pull-protocol\"].next=\"Counting.threaded\";let staleRefusal;try\n\t\t{reconcileCountingExports({ir: null,selection: evidence.selection,metadata: evidence.metadata,component: api.component,review: {source: canonicalJson(stale)}});}catch(e)\n",
+          "previous": "\t\t{resolveNativeHostEffects(ungranted,metadata.nativeEffectAudit);}catch(e)\n\t\t{refused={name: e.name,message: e.message};}assert.match(refused?.message,/Counting\\.writes requires nativeEffects \"filesystem\"/u);const granted={...ungranted,nativeEffects: [\"filesystem\"]},{phases}=resolveNativeHostEffects(granted,metadata.nativeEffectAudit);assert.deepEqual(phases.get(\"Counting.numbers\"),{close: [\"capability:native.filesystem\"]});const stale=structuredClone(api);stale.declarations.find(d=>d.source.declaration===\"Counting.numbers\").source.extensions[\"lean-bridge.dev/pull-protocol\"].next=\"Counting.threaded\";let staleRefusal;try\n\t\t{reconcileHostExports({ir: null,selection: evidence.selection,metadata: evidence.metadata,component: api.component,review: {source: canonicalJson(stale)}});}catch(e)\n",
+          "start": 4060
+        },
+        {
+          "current": "\tassert.deepEqual(Object.keys(r).sort(),[\"effects\",\"lean\",\"source\",\"stale\",\"threaded\",\"version\"]);assert.equal(r.source,\"73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5\");assert.equal(r.lean,evidence.lake.resolution.leanCompilerSha256);assert.ok(r.version.includes(countingLeanCommit)&&r.version.includes(\"4.32.2\"));const changed=field=>({...evidence.selection,iterators: evidence.selection.iterators.map(s=>s.open===\"Counting.numbers\"?{...s,...field}:s)}),threaded=changed({next: \"Counting.threaded\"});assert.deepEqual(Object.keys(r.threaded).sort(),[\"selection\",\"status\",\"stderr\",\"stdout\"]);assert.equal(r.threaded.selection,hash(threaded));assert.ok(Number.isInteger(r.threaded.status)&&r.threaded.status>0);assert.equal(typeof r.threaded.stdout,\"string\");assert.equal(typeof r.threaded.stderr,\"string\");assert.match(r.threaded.stderr+r.threaded.stdout,/immediate Option, not a Task/u);const ungranted={...changed({close: \"Counting.writes\"}),nativeEffects: []};assert.equal(r.effects.selection,hash(ungranted));assert.deepEqual(Object.keys(r.effects).sort(),[\"granted\",\"metadata\",\"refused\",\"selection\"]);let refused;try\n\t{resolveCountingEffects(ungranted,r.effects.metadata.nativeEffectAudit);}catch(e)\n\t{refused={name: e.name,message: e.message};}assert.match(refused?.message,/Counting\\.writes requires nativeEffects \"filesystem\"/u);assert.deepEqual(r.effects.refused,refused);const {phases}=resolveCountingEffects({...ungranted,nativeEffects: [\"filesystem\"]},r.effects.metadata.nativeEffectAudit);assert.deepEqual(phases.get(\"Counting.numbers\"),{close: [\"capability:native.filesystem\"]});assert.deepEqual(r.effects.granted,Object.fromEntries(phases));const stale=structuredClone(api);stale.declarations.find(d=>d.source.declaration===\"Counting.numbers\").source.extensions[\"lean-bridge.dev/pull-protocol\"].next=\"Counting.threaded\";let staleRefusal;try\n\t{reconcileCountingExports({ir: null,selection: evidence.selection,metadata: evidence.metadata,component: api.component,review: {source: canonicalJson(stale)}});}catch(e)\n",
+          "previous": "\tassert.deepEqual(Object.keys(r).sort(),[\"effects\",\"lean\",\"source\",\"stale\",\"threaded\",\"version\"]);assert.equal(r.source,\"73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5\");assert.equal(r.lean,evidence.lake.resolution.leanCompilerSha256);assert.ok(r.version.includes(pinnedCompiledLean)&&r.version.includes(\"4.32.2\"));const changed=field=>({...evidence.selection,iterators: evidence.selection.iterators.map(s=>s.open===\"Counting.numbers\"?{...s,...field}:s)}),threaded=changed({next: \"Counting.threaded\"});assert.deepEqual(Object.keys(r.threaded).sort(),[\"selection\",\"status\",\"stderr\",\"stdout\"]);assert.equal(r.threaded.selection,hash(threaded));assert.ok(Number.isInteger(r.threaded.status)&&r.threaded.status>0);assert.equal(typeof r.threaded.stdout,\"string\");assert.equal(typeof r.threaded.stderr,\"string\");assert.match(r.threaded.stderr+r.threaded.stdout,/immediate Option, not a Task/u);const ungranted={...changed({close: \"Counting.writes\"}),nativeEffects: []};assert.equal(r.effects.selection,hash(ungranted));assert.deepEqual(Object.keys(r.effects).sort(),[\"granted\",\"metadata\",\"refused\",\"selection\"]);let refused;try\n\t{resolveNativeHostEffects(ungranted,r.effects.metadata.nativeEffectAudit);}catch(e)\n\t{refused={name: e.name,message: e.message};}assert.match(refused?.message,/Counting\\.writes requires nativeEffects \"filesystem\"/u);assert.deepEqual(r.effects.refused,refused);const {phases}=resolveNativeHostEffects({...ungranted,nativeEffects: [\"filesystem\"]},r.effects.metadata.nativeEffectAudit);assert.deepEqual(phases.get(\"Counting.numbers\"),{close: [\"capability:native.filesystem\"]});assert.deepEqual(r.effects.granted,Object.fromEntries(phases));const stale=structuredClone(api);stale.declarations.find(d=>d.source.declaration===\"Counting.numbers\").source.extensions[\"lean-bridge.dev/pull-protocol\"].next=\"Counting.threaded\";let staleRefusal;try\n\t{reconcileHostExports({ir: null,selection: evidence.selection,metadata: evidence.metadata,component: api.component,review: {source: canonicalJson(stale)}});}catch(e)\n",
+          "start": 5846
+        }
+      ],
+      "path": "scripts/lib/python-counting-protocols.mjs",
+      "previousSha256": "7ed28a93dfa925d6c44050203280b05a885329522e5b065062556b013f551d32"
     },
     {
       "currentSha256": "027e306d2cf9e87e5269130a8ad4f354a8c9208805361ae750c4a6e166645f2d",
@@ -6785,6 +7204,42 @@
       ],
       "path": "site-smgen/constraints/lean-toolchain",
       "previousSha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+    },
+    {
+      "currentSha256": "4848e65b393bf0bfb5bf39e64f6bd04889a19d06a67e243485250b66a2e1b07c",
+      "edits": [
+        {
+          "current": "<div class=\"yaml-footer\"><span>L4YAML 0.6.0 with key fixes · Lean 4.37.1</span>\n",
+          "previous": "<div class=\"yaml-footer\"><span>L4YAML 0.6.0 with key fixes · Lean 4.32.2</span>\n",
+          "start": 737
+        }
+      ],
+      "path": "site-smgen/l4yaml/lab.html",
+      "previousSha256": "848508ebbee576ab244cfcfa3c2b973402861d7ca7f21d67eb252b7456b0fb59"
+    },
+    {
+      "currentSha256": "717cc1382790c8a43038c433899a823a7f560947ea371c0192a9cca0eb049094",
+      "edits": [
+        {
+          "current": "\t\t\t\t<div><dt>Checker</dt><dd>Lean v4.37.1</dd></div>\n",
+          "previous": "\t\t\t\t<div><dt>Checker</dt><dd>Lean v4.32.2</dd></div>\n",
+          "start": 5206
+        }
+      ],
+      "path": "site/app/components/LibraryNotes.tsx",
+      "previousSha256": "10595b55492a3da93b080d4ae8f791a4735b0b10d2cf941e50de7999976719e4"
+    },
+    {
+      "currentSha256": "e5b7a84aec619b3d3adba8ab955344dcdf0fe878cef75d515cbdf8a2a22c95c0",
+      "edits": [
+        {
+          "current": "\tawait mkdir(path.join(root, 'build'), { recursive: true });\n",
+          "previous": "",
+          "start": 13374
+        }
+      ],
+      "path": "site/content.test.mjs",
+      "previousSha256": "3ba6b35f16486b89e80c9e161824a630ef84a83dabd6e3211dcf184fd217c494"
     },
     {
       "currentSha256": "1f24cfb43c9cad0fb21de3528087e54871e2096531cb8110e96a9b97fe389a37",
@@ -6949,6 +7404,28 @@
       ],
       "path": "src/build/javascript-wasm-toolchain.mjs",
       "previousSha256": "1edb5847cd3f914904e0a976e499032a3e99b2af227db5cc14d730cee65f9089"
+    },
+    {
+      "currentSha256": "e919a08a0026255f978cdd0fc0df559c42306d0e03983ee02fe6921bf5ca2634",
+      "edits": [
+        {
+          "current": "\tcommit: \"6be762c4573d467cf3159beda61a8e74cc269a36\"\n",
+          "previous": "\tcommit: \"f3b06c705e6c85f5314019d5d3baab0fec5b580c\"\n",
+          "start": 576
+        },
+        {
+          "current": "\t, module: \"ea6b02a4a789e4a50e687f87b2310337694ab25b5fce158156a1c3f52025552a\"\n",
+          "previous": "\t, module: \"991ca6c835b868e2aa8d42069e45746185c2edb975e1e1ff7745c44d24f0c117\"\n",
+          "start": 706
+        },
+        {
+          "current": "\t\t\t// Lean.ImportArtifacts separates the .olean paths from optional IR files.\n\t\t\t, importArts: { NativeExports: [[modulePath], []] }\n",
+          "previous": "\t\t\t, importArts: { NativeExports: [modulePath] }\n",
+          "start": 3641
+        }
+      ],
+      "path": "src/build/lean-export-checker.mjs",
+      "previousSha256": "fa7a3718e1b992c78d31ed5fa7c471139a688f22c8b4f3815fe0969c1f4ae9da"
     },
     {
       "currentSha256": "5844311e6e1555dc8e38cee5e5967c0ebf9b626968fc2190ef58a8dc712cf19e",
@@ -7210,6 +7687,35 @@
       ],
       "path": "tests/compiler-variant-metadata.test.mjs",
       "previousSha256": "f3e6637ecb8b161ffb92a618ca9fd5ca568a1d6f9cf02d1abcde928d3c6ca4d3"
+    },
+    {
+      "currentSha256": "6d58b3efad94c8cf3dffd68f095deeda9a27e68a1302071b70f4c27de7adc86c",
+      "edits": [
+        {
+          "current": "\t\tassert.ok(calls[0].includes(\" Init LEAN_AR=\" + scratch + \"/upstream/bin/llvm-ar \"));\n",
+          "previous": "",
+          "start": 6954
+        }
+      ],
+      "path": "tests/docker-consumer-ci.test.mjs",
+      "previousSha256": "110e2f711c577b32ce7fd3ef9bb6ecb1479afcc0560ce25bb1caa91071defa14"
+    },
+    {
+      "currentSha256": "fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac",
+      "edits": [
+        {
+          "current": "  assertFinRecordZeroWorkflow(currentWorkflow, \"consumer-matrix.yml\", { atMilestone: true });\n",
+          "previous": "  assertFinRecordZeroWorkflow(currentWorkflow, \"consumer-matrix.yml\");\n",
+          "start": 49204
+        },
+        {
+          "current": "  assertFinRecordZeroWorkflow(currentPerlWorkflow, \"perl-consumer.yml\", { atMilestone: true });\n",
+          "previous": "  assertFinRecordZeroWorkflow(currentPerlWorkflow, \"perl-consumer.yml\");\n",
+          "start": 49793
+        }
+      ],
+      "path": "tests/documentation.test.mjs",
+      "previousSha256": "d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b"
     },
     {
       "currentSha256": "ca5349bbb27491912dce211e6f7e576dcd26ba232b2e855f5f44a137ab649529",
@@ -8634,6 +9140,50 @@
       "previousSha256": "6710680a7d0ce9e0b6facf14ead9985e8a20eca5de5df4e18592f6dec7c84eb4"
     },
     {
+      "currentSha256": "06a02e6e0367256b6e57595c5f5153a055edea6c919fbf3804bb8f0fc60a826c",
+      "edits": [
+        {
+          "current": "",
+          "previous": "import { pinnedCompiledLean } from \"../../src/build/elaborated-component.mjs\";\n",
+          "start": 459
+        },
+        {
+          "current": "const recordedLean = JSON.parse(original(\"bridge.config.json\")).toolchains.lean;\n",
+          "previous": "",
+          "start": 1238
+        },
+        {
+          "current": "\tconst t={node: \"v22.1.2\",lean: `Lean (version ${recordedLean.version.slice(1)}, x86_64-unknown-linux-gnu, commit ${recordedLean.commit}, Release)`,cc: \"cc (Ubuntu 13)\",cxx: \"c++ (Ubuntu 13)\",cmake: \"cmake version 3.28\",glibc: \"glibc 2.39\"};\n",
+          "previous": "\tconst t={node: \"v22.1.2\",lean: \"Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit \"+pinnedCompiledLean+\", Release)\",cc: \"cc (Ubuntu 13)\",cxx: \"c++ (Ubuntu 13)\",cmake: \"cmake version 3.28\",glibc: \"glibc 2.39\"};\n",
+          "start": 4397
+        },
+        {
+          "current": "\tassert.throws(()=>checkIoTools(\"journal-c\",{...t,lean: t.lean.replace(recordedLean.commit,\"0\".repeat(40))}));\n",
+          "previous": "",
+          "start": 4745
+        },
+        {
+          "current": "\t\tconst suite=suiteOf(abi),versions={node: \"v22.23.5\",lean: `Lean (version ${recordedLean.version.slice(1)}, x86_64-unknown-linux-gnu, commit ${recordedLean.commit}, Release)`,cc: \"cc (Ubuntu 13)\",cxx: \"c++ (Ubuntu 13)\",cmake: \"cmake version 3.28\",glibc: \"glibc 2.39\",python: abi===\"311\" ? \"Python 3.11.18\" : \"Python 3.12.16\"};\n",
+          "previous": "\t\tconst suite=suiteOf(abi),versions={node: \"v22.23.5\",lean: \"Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit \"+pinnedCompiledLean+\", Release)\",cc: \"cc (Ubuntu 13)\",cxx: \"c++ (Ubuntu 13)\",cmake: \"cmake version 3.28\",glibc: \"glibc 2.39\",python: abi===\"311\" ? \"Python 3.11.18\" : \"Python 3.12.16\"};\n",
+          "start": 6787
+        }
+      ],
+      "path": "tests/helpers/candidate-native-io-checks.mjs",
+      "previousSha256": "97610b810aaf075843b252eaa9819c4138561953d505cc54d307118284afe0f4"
+    },
+    {
+      "currentSha256": "5fabc601aa80001287b48c9ce5802c17e9111c0ebd79fb022abbca96c79d1335",
+      "edits": [
+        {
+          "current": "\t\t, x=>{x.pins[\"tests/helpers/native-host-import-check.mjs\"]=sha256(readFileSync(\"tests/helpers/native-host-import-check.mjs\"));}\n",
+          "previous": "",
+          "start": 2511
+        }
+      ],
+      "path": "tests/helpers/candidate-php-worker-ledger-checks.mjs",
+      "previousSha256": "2ab543a017321ea21e1fcf7329e1d663838a324d4b3d31504072aa5b0cc74f34"
+    },
+    {
       "currentSha256": "2e5658d3a1de4ed7ff2a1568ba3b806650ae10f853b44d832fcbeba75c82b867",
       "edits": [
         {
@@ -9096,22 +9646,22 @@
       "previousSha256": "f39a5184275f611497a3ab0056640bdc86a6f3aa3b6eddb61314517aaceff66e"
     },
     {
-      "currentSha256": "2ca1764823b58168101ba3da2429582f67cc36a9bc5b0dd5755a7069484231bb",
+      "currentSha256": "e09ea9b7b3a67d2abcc23dcee755bd39b6be8121b3359b8f45dedeea427a8868",
       "edits": [
         {
-          "current": " * @param options - Which workflow rules to check.\n * @param options.atMilestone - True only for the authenticated original Fin 0 workflows.\n",
+          "current": " * @param options - Which workflow rules to check.\n * @param options.atMilestone - For authenticated snapshots predating the live failure gates.\n",
           "previous": "",
           "start": 4579
         },
         {
           "current": "export const assertFinRecordZeroWorkflow = (workflow, name, { atMilestone = false } = {}) => {\n",
           "previous": "export const assertFinRecordZeroWorkflow = (workflow, name) => {\n",
-          "start": 4724
+          "start": 4728
         },
         {
           "current": "\t\t// Perl originally failed the job directly. PHP and WIT checked the outcome\n\t\t// in a later step, but did not yet run it after another step failed.\n\t\tif(atMilestone && item.job === \"perl\") assert.doesNotMatch(step, /continue-on-error:/u);\n\t\telse\n\t\t{\n\t\t\tassert.ok(step.includes(`\\n        id: ${item.step}\\n`));\n\t\t\tconst later = workflow.slice(workflow.indexOf(\"\\n      - name: \", index))\n\t\t\t\t.split(/\\n {2}[a-z][a-z0-9-]*:\\n/u, 1)[0];\n\t\t\tconst guard = `steps.${item.step}.outcome != 'success'`;\n\t\t\tconst prefix = atMilestone && [\"php-native\", \"wit-wasi\"].includes(item.label)\n\t\t\t\t? \"        if: steps.\" : \"        if: always() && \";\n\t\t\tassert.ok(later.split(\"\\n\").some((line, at, lines) =>\n\t\t\t\tline.startsWith(prefix) && line.split(\"#\", 1)[0].includes(guard)\n\t\t\t\t&& lines[at + 1] === \"        run: exit 1\"), `Missing enforcement for ${item.label}`);\n\t\t}\n",
           "previous": "\t\tassert.ok(step.includes(`\\n        id: ${item.step}\\n`));\n\t\t// A reference in a comment, a reporting step, or another job is not enforcement.\n\t\tconst later = workflow.slice(workflow.indexOf(\"\\n      - name: \", index))\n\t\t\t.split(/\\n {2}[a-z][a-z0-9-]*:\\n/u, 1)[0];\n\t\tconst guard = `steps.${item.step}.outcome != 'success'`;\n\t\tassert.ok(later.split(\"\\n\").some((line, at, lines) =>\n\t\t\tline.startsWith(\"        if: always() && \") && line.includes(guard)\n\t\t\t&& lines[at + 1] === \"        run: exit 1\"), `Missing enforcement for ${item.label}`);\n",
-          "start": 5547
+          "start": 5551
         }
       ],
       "path": "tests/helpers/fin-record-zero-ci.mjs",
@@ -10550,6 +11100,40 @@
       "previousSha256": "2fbbbad13d8cd1d351d8f62fe9fe2e57c500d3e9cfdb550dc74485f607838aeb"
     },
     {
+      "currentSha256": "14148732cd424f9c1532d3cbce511c04b966e1169d419ee99f0bed98ee4ef129",
+      "edits": [
+        {
+          "current": "import { fixtureLeanCommit, fixtureLeanVersion } from \"./lean-toolchain.mjs\";\n",
+          "previous": "",
+          "start": 545
+        },
+        {
+          "current": "\tassert.equal(identity.leanVersion, fixtureLeanVersion);\n\tassert.equal(identity.leanCommit, fixtureLeanCommit);\n",
+          "previous": "\tassert.equal(identity.leanVersion, \"4.32.2\");\n\tassert.equal(identity.leanCommit, \"f3b06c705e6c85f5314019d5d3baab0fec5b580c\");\n",
+          "start": 4614
+        }
+      ],
+      "path": "tests/helpers/type-corpus-reviewed-native.mjs",
+      "previousSha256": "d9270dcb8a071c07daa5b186e4cf29e9e14b5f0bafd2f2ddc345d70b22274ee6"
+    },
+    {
+      "currentSha256": "c5d4d8742ebe0dcae5494a2e81ed388ebe6ef21cc4f40281ee57ec5501b318be",
+      "edits": [
+        {
+          "current": "import { fixtureLeanCommit, fixtureLeanVersion } from \"./lean-toolchain.mjs\";\n",
+          "previous": "",
+          "start": 922
+        },
+        {
+          "current": "\t\tconst compiler = /^Lean \\(version ([^,]+), .*commit ([a-f0-9]{40})[,)]/u.exec(run.oracle.version);\n\t\tassert.deepEqual(compiler?.slice(1), [fixtureLeanVersion, fixtureLeanCommit], run.oracle.version);\n",
+          "previous": "\t\tassert.match(run.oracle.version, /version 4\\.32\\.2,.*commit f3b06c705e6c85f5314019d5d3baab0fec5b580c/);\n",
+          "start": 9289
+        }
+      ],
+      "path": "tests/helpers/type-corpus-reviewed.mjs",
+      "previousSha256": "a6902fbe16b3133ed7a6c531a1a858e65c286163509835c126cd602bc4cd6c46"
+    },
+    {
       "currentSha256": "0bcbdab8752f4710f8d9a7a4853ab00c291a2ad82859228d33c493bd4735c043",
       "edits": [
         {
@@ -10752,10 +11336,10 @@
       "previousSha256": "4c2accf65f4ef9c701832cf98ba78cba091c7dfd42b45930a0a3406ed8423114"
     },
     {
-      "currentSha256": "a0c81cff8054ef50f876c7d2a34e991e626e515f2c03955ce638cb4e6e4ab227",
+      "currentSha256": "8256f3c6cec66e0ed2d93e73b79bed34108fafd0341d42b828c54ed11b72b8c6",
       "edits": [
         {
-          "current": "import { phpWasmCopiedPins } from \"../src/build/php-wasm-copied-artifacts.mjs\";\nimport { pinnedCompiledLean } from \"../src/build/elaborated-component.mjs\";\nimport { threadedTaskPatch } from \"../src/release/javascript-wasm-task-inputs.mjs\";\n\ntest(\"the CLI, compiler inputs, and locked builds use the same Lean sources and patch order\", async () => {\n\tconst file = path => readFile(path, \"utf8\");\n\tconst json = async path => JSON.parse(await file(path));\n\tconst { lean, libuv } = (await json(\"bridge.config.json\")).toolchains;\n\tconst bootstrap = await file(\"scripts/bootstrap-toolchains.sh\");\n\tconst nix = await file(\"nix/wasm-toolchain.nix\");\n\tconst runtime = await file(\"scripts/lean-runtime-config.sh\");\n\tconst toolchain = \"leanprover/lean4:\" + lean.version;\n\tassert.equal((await file(\"lean-toolchain\")).trim(), toolchain);\n\tassert.ok(bootstrap.includes(\"LEAN_TOOLCHAIN=\" + toolchain + \"\\n\"));\n\tassert.ok(bootstrap.includes(\"LEAN_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.ok(nix.includes(`leanVersion = \"${lean.version.slice(1)}\";`));\n\tassert.ok(nix.includes(`leanCommit = \"${lean.commit}\";`));\n\tassert.ok(nix.includes(`libuvCommit = \"${libuv.commit}\";`));\n\tconst archive = bootstrap.match(/^LEAN_ARCHIVE_SHA256=([0-9a-f]{64})$/mu)[1];\n\tassert.ok(nix.includes(`hash = \"sha256-${Buffer.from(archive, \"hex\").toString(\"base64\")}\";`));\n\tassert.ok(nix.includes(bootstrap.match(/^LEAN_ARCHIVE_API_URL=(.+)$/mu)[1]));\n\tassert.ok(runtime.includes(\"LEAN_WASM_LEAN_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.ok(runtime.includes(\"LEAN_WASM_LIBUV_COMMIT=\" + libuv.commit + \"\\n\"));\n\tassert.ok((await file(\"scripts/build-lean-native-runtime.sh\")).includes(\"LEAN_NATIVE_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.equal((await json(\"config/lean-init-sources.v1.json\")).leanCommit, lean.commit);\n\tassert.equal(pinnedCompiledLean, lean.commit);\n\tassert.deepEqual([...runtime.matchAll(/\"\\$LEAN_WASM_PROJECT_ROOT\\/(patches\\/[^\"]+\\.patch)\"/gu)].map(m => m[1]), lean.patches);\n\tfor(const path of [\"package.json\", \"config/cli-package.v1.json\"])\n\t\tassert.deepEqual((await json(path)).files.filter(name => name.endsWith(\".patch\")), lean.patches);\n\tconst digests = await Promise.all(lean.patches.map(async path => sha256(await readFile(path)) + \"\\n\"));\n\tconst patchSet = sha256(digests.join(\"\"));\n\tassert.equal(threadedTaskPatch, patchSet);\n\tfor(const target of [pins, phpWasmCopiedPins, (await json(\"poc/lean-link-spike/graph-lock.json\")).runtime])\n\t{\n\t\tassert.equal(target.leanCommit, lean.commit);\n\t\tassert.equal(target.patchSetSha256, patchSet);\n\t}\n});\n",
+          "current": "import { phpWasmCopiedPins } from \"../src/build/php-wasm-copied-artifacts.mjs\";\nimport { pinnedCompiledLean } from \"../src/build/elaborated-component.mjs\";\nimport { threadedTaskPatch } from \"../src/release/javascript-wasm-task-inputs.mjs\";\n\ntest(\"the CLI, compiler inputs, and locked builds use the same Lean sources and patch order\", async () => {\n\tconst file = path => readFile(path, \"utf8\");\n\tconst json = async path => JSON.parse(await file(path));\n\tconst { lean, libuv } = (await json(\"bridge.config.json\")).toolchains;\n\tconst bootstrap = await file(\"scripts/bootstrap-toolchains.sh\");\n\tconst nix = await file(\"nix/wasm-toolchain.nix\");\n\tconst runtime = await file(\"scripts/lean-runtime-config.sh\");\n\tconst toolchain = \"leanprover/lean4:\" + lean.version;\n\tassert.equal((await file(\"lean-toolchain\")).trim(), toolchain);\n\tassert.ok(bootstrap.includes(\"LEAN_TOOLCHAIN=\" + toolchain + \"\\n\"));\n\tassert.ok(bootstrap.includes(\"LEAN_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.ok(nix.includes(`leanVersion = \"${lean.version.slice(1)}\";`));\n\tassert.ok(nix.includes(`leanCommit = \"${lean.commit}\";`));\n\tassert.ok(nix.includes(`libuvCommit = \"${libuv.commit}\";`));\n\tconst archive = bootstrap.match(/^LEAN_ARCHIVE_SHA256=([0-9a-f]{64})$/mu)[1];\n\tassert.ok(nix.includes(`hash = \"sha256-${Buffer.from(archive, \"hex\").toString(\"base64\")}\";`));\n\tassert.ok(nix.includes(bootstrap.match(/^LEAN_ARCHIVE_API_URL=(.+)$/mu)[1]));\n\tassert.ok(runtime.includes(\"LEAN_WASM_LEAN_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.ok(runtime.includes(\"LEAN_WASM_LIBUV_COMMIT=\" + libuv.commit + \"\\n\"));\n\tassert.ok((await file(\"scripts/build-lean-native-runtime.sh\")).includes(\"LEAN_NATIVE_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.equal((await json(\"config/lean-init-sources.v1.json\")).leanCommit, lean.commit);\n\tassert.equal(pinnedCompiledLean, lean.commit);\n\tassert.deepEqual([...runtime.matchAll(/\"\\$LEAN_WASM_PROJECT_ROOT\\/(patches\\/[^\"]+\\.patch)\"/gu)].map(m => m[1]), lean.patches);\n\tfor(const path of [\"package.json\", \"config/cli-package.v1.json\"])\n\t\tassert.deepEqual((await json(path)).files.filter(name => name.endsWith(\".patch\")), lean.patches);\n\tconst digests = await Promise.all(lean.patches.map(async path => sha256(await readFile(path)) + \"\\n\"));\n\tconst patchSet = sha256(digests.join(\"\"));\n\tassert.equal(threadedTaskPatch, patchSet);\n\tfor(const target of [pins, phpWasmCopiedPins, (await json(\"poc/lean-link-spike/graph-lock.json\")).runtime])\n\t{\n\t\tassert.equal(target.leanCommit, lean.commit);\n\t\tassert.equal(target.patchSetSha256, patchSet);\n\t}\n});\n\ntest(\"native runtime derivations can configure Lean's optional Git projects offline\", async () => {\n\tconst flake = await readFile(\"flake.nix\", \"utf8\");\n\tfor(const target of [\"native-core-artifacts\", \"php-native-package\"])\n\t{\n\t\tconst block = flake.split(target + \" = pkgs.stdenvNoCC.mkDerivation {\")[1]?.split(\"dontConfigure =\", 1)[0];\n\t\tconst inputs = block?.match(/nativeBuildInputs\\s*=\\s*with pkgs;\\s*\\[([^\\]]+)\\]/u)?.[1];\n\t\tassert.ok(inputs?.replace(/#.*$/gmu, \"\").split(/\\s+/u).includes(\"git\"), target);\n\t}\n});\n",
           "previous": "",
           "start": 707
         }
@@ -12248,6 +12832,43 @@
       "previousSha256": "d7ec55e872ff3ebba1cb67aa5041b80588e4cebc1a51ddd7908a558f1428fd99"
     },
     {
+      "currentSha256": "0918521fc5e7d395d5cee7d903bbb830f6c40fa9ce1cb25c564348e71fd896b6",
+      "edits": [
+        {
+          "current": "  assert.match(bootstrap, /^LEAN_ARCHIVE=lean-4\\.37\\.1-linux\\.tar\\.zst$/m);\n",
+          "previous": "  assert.match(bootstrap, /^LEAN_ARCHIVE=lean-4\\.32\\.2-linux\\.tar\\.zst$/m);\n",
+          "start": 11862
+        },
+        {
+          "current": "    , /^LEAN_ARCHIVE_URL=\"https:\\/\\/github\\.com\\/leanprover\\/lean4\\/releases\\/download\\/v4\\.37\\.1\\/\\$LEAN_ARCHIVE\"$/m);\n",
+          "previous": "    , /^LEAN_ARCHIVE_URL=\"https:\\/\\/github\\.com\\/leanprover\\/lean4\\/releases\\/download\\/v4\\.32\\.2\\/\\$LEAN_ARCHIVE\"$/m);\n",
+          "start": 11963
+        },
+        {
+          "current": "    , /^LEAN_ARCHIVE_API_URL=https:\\/\\/api\\.github\\.com\\/repos\\/leanprover\\/lean4\\/releases\\/assets\\/896056344$/m);\n",
+          "previous": "    , /^LEAN_ARCHIVE_API_URL=https:\\/\\/api\\.github\\.com\\/repos\\/leanprover\\/lean4\\/releases\\/assets\\/492935897$/m);\n",
+          "start": 12240
+        },
+        {
+          "current": "    , /^LEAN_ARCHIVE_SHA256=dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1$/m);\n",
+          "previous": "    , /^LEAN_ARCHIVE_SHA256=5f2069e6f5db73780f374ccb49ce8ea649aa20a0cebf0116816744c999ce72aa$/m);\n",
+          "start": 12381
+        },
+        {
+          "current": "    , /urls = \\[[\\s\\S]+leanprover\\/lean4\\/releases\\/download\\/v\\$\\{leanVersion\\}[\\s\\S]+api\\.github\\.com\\/repos\\/leanprover\\/lean4\\/releases\\/assets\\/896056344[\\s\\S]+\\];/u);\n",
+          "previous": "    , /urls = \\[[\\s\\S]+leanprover\\/lean4\\/releases\\/download\\/v\\$\\{leanVersion\\}[\\s\\S]+api\\.github\\.com\\/repos\\/leanprover\\/lean4\\/releases\\/assets\\/492935897[\\s\\S]+\\];/u);\n",
+          "start": 13436
+        },
+        {
+          "current": "    , /hash = \"sha256-3TVNjxJBTePKnFMpDHDDj0JyvW1sm2Wdok\\/TQ4hzvqE=\";/u);\n",
+          "previous": "    , /hash = \"sha256-XyBp5vXbc3gPN0zLSc6OpkmqIKDOvwEWgWdEyZnOcqo=\";/u);\n",
+          "start": 13721
+        }
+      ],
+      "path": "tests/performance-ci-report.test.mjs",
+      "previousSha256": "00c9f1b4117075dee186aac99321f2288155ab361940f1a77b22cff2dd2281b2"
+    },
+    {
       "currentSha256": "65977a7468471915f96af32dbda4686764a266fe5ccf6f3c30eea43c87e482f8",
       "edits": [
         {
@@ -12394,6 +13015,28 @@
       "previousSha256": "432b87a8bdaf53a17faa5d84740844eda29262e0f43ccaf1674c56138fe02e10"
     },
     {
+      "currentSha256": "73bb783ec14e9183e9159286444f8bcf15b5ab1fe0f57f676817e310e06bc52c",
+      "edits": [
+        {
+          "current": "import {checkCountingProtocolObservation,resolveCountingEffects,reconcileCountingExports} from \"../scripts/lib/python-counting-protocols.mjs\";\n",
+          "previous": "import {checkCountingProtocolObservation} from \"../scripts/lib/python-counting-protocols.mjs\";\nimport {resolveNativeHostEffects} from \"../src/analyze/native-host-effects.mjs\";\nimport {reconcileHostExports} from \"../src/analyze/host-export-model.mjs\";\nimport {pinnedCompiledLean} from \"../src/build/elaborated-component.mjs\";\n",
+          "start": 1201
+        },
+        {
+          "current": "test(\"Counting replay recognizes only the original local reference write and preserves its evidence\",()=>{\n\tconst e=control.records.reviewed.abis[\"311\"].data.elaboration;\n\tconst audit=structuredClone(e.metadata.nativeEffectAudit);\n\tresolveCountingEffects(e.selection,audit);\n\tassert.deepEqual(audit,e.metadata.nativeEffectAudit);\n\tconst write=audit.roots.flatMap(root=>root.leaves).find(leaf=>leaf.symbol===\"lean_st_ref_set\");\n\twrite.module=\"Std.Shadow\";\n\tassert.throws(()=>resolveCountingEffects(e.selection,audit),assert.AssertionError);\n});\n",
+          "previous": "",
+          "start": 9968
+        },
+        {
+          "current": "\t{return {name: x.name,message: x.message};}assert.fail(\"expected refusal\");},refused=errorOf(()=>resolveCountingEffects(ungranted,e.metadata.nativeEffectAudit)),{phases}=resolveCountingEffects({...ungranted,nativeEffects: [\"filesystem\"]},e.metadata.nativeEffectAudit),stale=structuredClone(d.ir);stale.declarations.find(d=>d.source.declaration===\"Counting.numbers\").source.extensions[\"lean-bridge.dev/pull-protocol\"].next=\"Counting.threaded\";const r={lean: e.lake.resolution.leanCompilerSha256,source: \"73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5\",version: \"Lean 4.32.2 commit f3b06c705e6c85f5314019d5d3baab0fec5b580c\",threaded: {selection: hash(changed({next: \"Counting.threaded\"})),status: 1,stdout: \"\",stderr: \"unit-test diagnostic: immediate Option, not a Task\"},effects: {selection: hash(ungranted),metadata: e.metadata,refused,granted: Object.fromEntries(phases)},stale: {review: hash(stale),refused: errorOf(()=>reconcileCountingExports({ir: null,selection: e.selection,metadata: e.metadata,component: d.ir.component,review: {source: canonicalJson(stale)}}))}};checkCountingProtocolObservation(r,e,d.ir);for(const mutate of [x=>{x.version=\"Lean 4.32.2 commit \"+\"0\".repeat(40);},x=>{x.lean=\"0\".repeat(64);},x=>{x.source=\"0\".repeat(64);},x=>{x.threaded.status=0;},x=>{x.threaded.stderr=\"unrelated failure\";},x=>{x.effects.refused={name: \"Error\",message: \"different\"};},x=>{x.effects.granted={};},x=>{x.stale.review=\"0\".repeat(64);}])\n",
+          "previous": "\t{return {name: x.name,message: x.message};}assert.fail(\"expected refusal\");},refused=errorOf(()=>resolveNativeHostEffects(ungranted,e.metadata.nativeEffectAudit)),{phases}=resolveNativeHostEffects({...ungranted,nativeEffects: [\"filesystem\"]},e.metadata.nativeEffectAudit),stale=structuredClone(d.ir);stale.declarations.find(d=>d.source.declaration===\"Counting.numbers\").source.extensions[\"lean-bridge.dev/pull-protocol\"].next=\"Counting.threaded\";const r={lean: e.lake.resolution.leanCompilerSha256,source: \"73520a9340c6ed7e0e2b052616b6044068ddedd91461af71c9e04ec06817e2b5\",version: \"Lean 4.32.2 commit \"+pinnedCompiledLean,threaded: {selection: hash(changed({next: \"Counting.threaded\"})),status: 1,stdout: \"\",stderr: \"unit-test diagnostic: immediate Option, not a Task\"},effects: {selection: hash(ungranted),metadata: e.metadata,refused,granted: Object.fromEntries(phases)},stale: {review: hash(stale),refused: errorOf(()=>reconcileHostExports({ir: null,selection: e.selection,metadata: e.metadata,component: d.ir.component,review: {source: canonicalJson(stale)}}))}};checkCountingProtocolObservation(r,e,d.ir);for(const mutate of [x=>{x.lean=\"0\".repeat(64);},x=>{x.source=\"0\".repeat(64);},x=>{x.threaded.status=0;},x=>{x.threaded.stderr=\"unrelated failure\";},x=>{x.effects.refused={name: \"Error\",message: \"different\"};},x=>{x.effects.granted={};},x=>{x.stale.review=\"0\".repeat(64);}])\n",
+          "start": 11016
+        }
+      ],
+      "path": "tests/repaired-python-counting.test.mjs",
+      "previousSha256": "150cf719eec1ab2ca1f8a14c0a805ebc3f2107a5a1a1dcd52b2322f511685236"
+    },
+    {
       "currentSha256": "72fddcb9f619fadd7beb2b5eb683eac993405e1151f6dcffd1416ba8b1c5c828",
       "edits": [
         {
@@ -12487,6 +13130,18 @@
       ],
       "path": "tests/structural-subtype-entry.test.mjs",
       "previousSha256": "f53519d156253056eb76cf497434e3227d56b2f8816e190fc8e5fc6dd461acb3"
+    },
+    {
+      "currentSha256": "61a679cb2afbb1ee007df5be43e21ea02c9a38a94b0879b3fdd0eafe85b93e37",
+      "edits": [
+        {
+          "current": "\t\t, value => { value[0].oracle.version = value[0].oracle.version.replace(/commit [a-f0-9]{40}/u, \"commit \" + \"0\".repeat(40)); }\n",
+          "previous": "",
+          "start": 9821
+        }
+      ],
+      "path": "tests/type-corpus-reviewed.test.mjs",
+      "previousSha256": "5b1a7c98f75b0d68b69fc884885ca50a3c8569592c7eae89c567e71f2173998d"
     },
     {
       "currentSha256": "c31b3c908095b9e25590c68f28cf98d63fe36d1bf2978686287c2190ca17d487",

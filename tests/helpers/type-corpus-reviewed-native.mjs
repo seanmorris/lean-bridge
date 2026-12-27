@@ -9,6 +9,7 @@ import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { createNativeModel, createPhpWasmCopiedModel } from "../../src/build/native-model.mjs";
 import { validateReviewedSource, verifyReviewedSourceInputs } from "../../src/analyze/reviewed-source.mjs";
 import { corpusReviewedIr } from "./type-corpus-reviewed-ir.mjs";
+import { fixtureLeanCommit, fixtureLeanVersion } from "./lean-toolchain.mjs";
 import { compilerProjectAnalysis, validateCompilerProjectAnalysis } from "../../src/analyze/project-analysis.mjs";
 import { corpusSignatures } from "../fixtures/type-corpus/cases.mjs";
 
@@ -71,8 +72,8 @@ export const validateReviewedCorpusBuild = (run, library) => {
 	assert.equal(identity.sourceTreeSha256, sha256(inputs.map(input => `${input.sha256}  ${input.path}\n`).join("")));
 	assert.equal(identity.lakeDependencies.snapshotSha256, run.lakeSnapshotSha256);
 	assert.equal(identity.leanCompilerSha256, run.oracleEvidence.leanCompilerSha256);
-	assert.equal(identity.leanVersion, "4.32.2");
-	assert.equal(identity.leanCommit, "f3b06c705e6c85f5314019d5d3baab0fec5b580c");
+	assert.equal(identity.leanVersion, fixtureLeanVersion);
+	assert.equal(identity.leanCommit, fixtureLeanCommit);
 	for(const module of identity.modules)
 		assert.equal(module.source.sha256, run.oracleEvidence.modules.find(input => input.module === module.module)?.sha256);
 	assert.equal(run.independentBuilds, 2);
