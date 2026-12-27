@@ -325,6 +325,11 @@ decreasing_by omega
 def checkedWF (n : UInt32) := halve n.toNat
 private partial def loop (n : UInt32) : UInt32 := loop n
 def viaPartial (n : UInt32) := loop n
+inductive Flag where | enabled | disabled
+def checkedTag (b : Bool) := (if b then Flag.enabled else Flag.disabled).ctorIdx
+unsafe def custom (n : UInt32) := n + 1
+@[implemented_by custom] def replacement (n : UInt32) := n
+def viaReplacement (n : UInt32) := replacement n
 @[extern "foreign_word"] opaque other : UInt32 → UInt32
 private def callsOther : Nat → UInt32
   | 0 => other 0
@@ -332,7 +337,7 @@ private def callsOther : Nat → UInt32
 def viaForeign (n : UInt32) := callsOther n.toNat
 end Shop
 `);
-	const names = ["checked", "checkedWF", "viaPartial", "viaForeign"];
+	const names = ["checked", "checkedWF", "checkedTag", "viaPartial", "viaForeign", "viaReplacement"];
 	await saveLakeFile(context.root, "lean-bridge.exports.json", canonicalJson({
 		schemaVersion: 1, modules: ["Shop"]
 		, exports: names.map(name => "Shop." + name)

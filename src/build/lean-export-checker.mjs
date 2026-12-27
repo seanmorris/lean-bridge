@@ -13,8 +13,8 @@ import { processBuildRunner } from "./process-runner.mjs";
 // writable cache manifest. A different toolchain or source uses --run as before.
 const pin = {
 	commit: "6be762c4573d467cf3159beda61a8e74cc269a36"
-	, source: "cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0"
-	, module: "ea6b02a4a789e4a50e687f87b2310337694ab25b5fce158156a1c3f52025552a"
+	, source: "c8801c7ee8994209b2a7807f03b1690ed4c9147284d0f28caf9b76054a30ea6f"
+	, module: "9b4dc871ad9fe23713fe4543284f10a6ea8a25db55abfa7c3ba426c394b258e0"
 };
 
 const readModule = async path => {

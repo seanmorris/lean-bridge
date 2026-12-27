@@ -92,6 +92,21 @@ def nativeIdentifier (name : String) : Bool :=
     !part.isEmpty && part.toList.head!.isAlpha && part.toList.head!.toNat < 128 &&
       part.toList.all (fun c => c.toNat < 128 && (c.isAlphanum || c == '_'))
 
+-- Lean 4.37 implements the kernel-checked tag function for multi-constructor
+-- inductives with getObjTagNat. Check the actual worker, not just its suffix.
+private def hasCustomImplementation (env : Environment) (name : Name) : MetaM Bool := do
+  let some worker := Compiler.getImplementedBy? env name | return false
+  let some ind := isCtorIdxCore? env name | return true
+  if ind.numCtors < 2 || worker != name.str "_impl" || !isProtected env name ||
+      !isProtected env worker || isExtern env worker || (Compiler.getImplementedBy? env worker).isSome then
+    return true
+  let .defnInfo impl ← getConstInfo worker | return true
+  unless impl.safety == .unsafe && impl.type == (← getConstInfo name).type do return true
+  lambdaTelescope impl.value fun args body => do
+    let some discr := args.back? | return true
+    let ty ← inferType discr
+    return !ty.isAppOf ind.name || body != mkApp2 (mkConst ``getObjTagNat [← getLevel ty]) ty discr
+
 partial def checkBody (request : Request) (name : Name) (seen : NameSet := {}) : MetaM NameSet := do
   if seen.contains name then return seen
   let mut seen := seen.insert name
@@ -104,7 +119,7 @@ partial def checkBody (request : Request) (name : Name) (seen : NameSet := {}) :
   let partialImplementation := (env.find? (Compiler.mkUnsafeRecName name)).any (·.isPartial) &&
     (Elab.Structural.eqnInfoExt.find? env name (level := .private)).isNone &&
     (Elab.WF.eqnInfoExt.find? env name (level := .private)).isNone
-  if info.isUnsafe || info.isPartial || partialImplementation || isExtern env name || (Compiler.getImplementedBy? env name).isSome then
+  if info.isUnsafe || info.isPartial || partialImplementation || isExtern env name || (← hasCustomImplementation env name) then
     throwError "{name} needs a reviewed unsafe, partial or foreign implementation contract"
   if let some value := info.value? then
     for dependency in value.getUsedConstants do
