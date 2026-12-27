@@ -804,6 +804,7 @@
               runHook preInstall
               export LEAN_NATIVE_HOST_PREFIX='${wasmToolchain.leanHost}'
               export LEAN_NATIVE_SOURCE='${wasmToolchain.leanSource}'
+              export LEAN_AR='${pkgs.lib.getBin pkgs.llvm}/bin/llvm-ar'
               node scripts/build-native-ffi-artifacts.mjs --output "$out"
               runHook postInstall
             '';
@@ -1006,6 +1007,7 @@
               runHook preInstall
               export LEAN_NATIVE_HOST_PREFIX='${wasmToolchain.leanHost}'
               export LEAN_NATIVE_SOURCE='${wasmToolchain.leanSource}'
+              export LEAN_AR='${pkgs.lib.getBin pkgs.llvm}/bin/llvm-ar'
               node scripts/build-php-native-package.mjs \
                 --manifest poc/lean-link-spike/bindings/php-native.package.json \
                 --output "$out"
