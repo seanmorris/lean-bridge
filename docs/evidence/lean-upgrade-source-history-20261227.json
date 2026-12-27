@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "6b4302edca7f90424c27c91863391f4cbac90385",
+  "release": "86922a0eef35a2160ff23949c51593c109058f33",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6166,7 +6166,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "5a8c2225ec1f762cf93ce9391020de6232bae2fddbad8c316fcaf67d9bc41803",
+      "currentSha256": "eb28b982e72dab17d217ad4cbc2fcdab03ceaf24837482d9793bd66386939975",
       "edits": [
         {
           "current": "          \"sha256\": \"c8801c7ee8994209b2a7807f03b1690ed4c9147284d0f28caf9b76054a30ea6f\"\n",
@@ -6439,6 +6439,11 @@
           "start": 132405
         },
         {
+          "current": "          \"sha256\": \"b5f5bb9a024d549ebbf5e120ce040df64fc40feb3e1f43b6dca9daa6b0f614f4\"\n",
+          "previous": "          \"sha256\": \"bb303b75df3e620a4958449877b9098e0bdfe84498c4ebeeab26da3e4ad47f03\"\n",
+          "start": 132769
+        },
+        {
           "current": "          \"sha256\": \"b6f769da2b32c77ecc9db5c7e61b1fcd665bcf71e9c159e5607a7844e4912dfd\"\n",
           "previous": "          \"sha256\": \"0d97625c27f2bcbb2d454e09900208e56e6a986d534901ab5299abc69762839b\"\n",
           "start": 133829
@@ -6497,6 +6502,11 @@
           "current": "          \"sha256\": \"98628e73528781e70bbb1da968fad810ca54a094001c27b7f3a6e61be714f223\"\n",
           "previous": "          \"sha256\": \"6341334d44cd9b5c10cd285ebe9bf5b201b5d2fa1036e9519bf99e95a5d198c7\"\n",
           "start": 164956
+        },
+        {
+          "current": "          \"sha256\": \"b5f5bb9a024d549ebbf5e120ce040df64fc40feb3e1f43b6dca9daa6b0f614f4\"\n",
+          "previous": "          \"sha256\": \"bb303b75df3e620a4958449877b9098e0bdfe84498c4ebeeab26da3e4ad47f03\"\n",
+          "start": 165320
         },
         {
           "current": "          \"sha256\": \"b6f769da2b32c77ecc9db5c7e61b1fcd665bcf71e9c159e5607a7844e4912dfd\"\n",
@@ -7889,6 +7899,11 @@
           "start": 832346
         },
         {
+          "current": "          \"sha256\": \"691fa52d20c52a1e3b30332d0a8c002e88ca1cbeeffa3d6b063122d1eb83435e\"\n",
+          "previous": "          \"sha256\": \"9790fbd1aad091ed26ed0913bbbaf1eaa434c73f71f12742f5bd17aef767469f\"\n",
+          "start": 832529
+        },
+        {
           "current": "          \"sha256\": \"8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205\"\n",
           "previous": "          \"sha256\": \"2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273\"\n",
           "start": 833066
@@ -8239,7 +8254,7 @@
           "start": 1061050
         },
         {
-          "current": "          \"sha256\": \"7122896155a5354da14ab5045b0ffd0bf8ce1c5651f98f4187d2664e8d4fb4c1\"\n",
+          "current": "          \"sha256\": \"4d13de58c99b8f8346113645181515b6baf070e51849d706b93c116f67f8151b\"\n",
           "previous": "          \"sha256\": \"d60885edb0d2a26241680ccd0c97e5912652267cceb4153e47b1b6a35cfbca5b\"\n",
           "start": 1061923
         },
@@ -8247,6 +8262,11 @@
           "current": "          \"sha256\": \"ef33736157ca86b9000bbee6c6d87bd53d14db9fef41dc9034fabccd5a008cfb\"\n",
           "previous": "          \"sha256\": \"56d4cb8097c41158f01ef4ae6ea0542dc188afab50894a49586528e366d3f082\"\n",
           "start": 1062262
+        },
+        {
+          "current": "          \"sha256\": \"b5f5bb9a024d549ebbf5e120ce040df64fc40feb3e1f43b6dca9daa6b0f614f4\"\n",
+          "previous": "          \"sha256\": \"bb303b75df3e620a4958449877b9098e0bdfe84498c4ebeeab26da3e4ad47f03\"\n",
+          "start": 1062792
         },
         {
           "current": "          \"sha256\": \"b6f769da2b32c77ecc9db5c7e61b1fcd665bcf71e9c159e5607a7844e4912dfd\"\n",
@@ -8259,7 +8279,7 @@
           "start": 1063651
         },
         {
-          "current": "          \"sha256\": \"19cdb8fbb3cd30de6eee7e043f921becc1488920b532b3af3ade671b59ac0204\"\n",
+          "current": "          \"sha256\": \"0b74e682e4a43d755769d58bd150b0a64b31e5c6362446b1ce950eef563bef74\"\n",
           "previous": "          \"sha256\": \"85a6d7f6f70364f78425b22a6bc2a6d29000b2ff370035531066a286ff6f2d79\"\n",
           "start": 1064506
         },
@@ -13631,17 +13651,27 @@
       "previousSha256": "cba2318813c95ce235bb262d07e4673ccff330923c8018b3f8e0ccf5adc4a095"
     },
     {
-      "currentSha256": "7122896155a5354da14ab5045b0ffd0bf8ce1c5651f98f4187d2664e8d4fb4c1",
+      "currentSha256": "4d13de58c99b8f8346113645181515b6baf070e51849d706b93c116f67f8151b",
       "edits": [
         {
-          "current": "import { historicalCompoundInputs } from \"./historical-compound-inputs.mjs\";\n",
-          "previous": "import { inspectLeanProject } from \"../../src/analyze/lean-project.mjs\";\n",
+          "current": "import { historicalCompoundInputs } from \"./historical-compound-inputs.mjs\";\nimport { historicalGuardSha256 } from \"./historical-native-guard.mjs\";\n",
+          "previous": "import { inspectLeanProject } from \"../../src/analyze/lean-project.mjs\";\nimport { nativeAllocationGuardHeader } from \"../../src/build/native-allocation-guard.mjs\";\n",
           "start": 335
         },
         {
           "current": "\tconst base = await historicalCompoundInputs();\n",
           "previous": "\tconst base = (await inspectLeanProject(\"tests/fixtures/onboarding/npm-compounds\")).inputs.filter(input => input.path !== \"lean-bridge.exports.json\");\n",
-          "start": 1975
+          "start": 1955
+        },
+        {
+          "current": "\tassert.equal(run.installedFiles[guard].sha256, historicalGuardSha256);\n",
+          "previous": "\tassert.equal(run.installedFiles[guard].sha256, sha256(nativeAllocationGuardHeader));\n",
+          "start": 4692
+        },
+        {
+          "current": "\t\t\t\tassert.equal(run.installedFiles[guard].sha256, historicalGuardSha256);\n",
+          "previous": "\t\t\t\tassert.equal(run.installedFiles[guard].sha256, sha256(nativeAllocationGuardHeader));\n",
+          "start": 8038
         }
       ],
       "path": "tests/helpers/dotnet-installed-regressions.mjs",
@@ -14137,6 +14167,23 @@
       ],
       "path": "tests/helpers/native-effect-policy.mjs",
       "previousSha256": "c902bd67d6d0d06a17a4f8468b31b2a09e91b103abebc1828a025930b9d47c9d"
+    },
+    {
+      "currentSha256": "b5f5bb9a024d549ebbf5e120ce040df64fc40feb3e1f43b6dca9daa6b0f614f4",
+      "edits": [
+        {
+          "current": "import { historicalGuardSha256 } from \"./historical-native-guard.mjs\";\n",
+          "previous": "import { nativeAllocationGuardHeader } from \"../../src/build/native-allocation-guard.mjs\";\n",
+          "start": 315
+        },
+        {
+          "current": "\t\tassert.equal(run.installedFiles[guard].sha256, historicalGuardSha256);\n",
+          "previous": "\t\tassert.equal(run.installedFiles[guard].sha256, sha256(nativeAllocationGuardHeader));\n",
+          "start": 4367
+        }
+      ],
+      "path": "tests/helpers/native-graph-jvm-regression.mjs",
+      "previousSha256": "bb303b75df3e620a4958449877b9098e0bdfe84498c4ebeeab26da3e4ad47f03"
     },
     {
       "currentSha256": "a6ed070f30fad6adda01493298dac609854327c281e67ec72ee7ede2c2518581",
@@ -14948,17 +14995,22 @@
       "previousSha256": "6fb3e4badb1540b6b2307fc7d087b7bea02cbe6fbff429d0ae4ac33c79c4fc10"
     },
     {
-      "currentSha256": "19cdb8fbb3cd30de6eee7e043f921becc1488920b532b3af3ade671b59ac0204",
+      "currentSha256": "0b74e682e4a43d755769d58bd150b0a64b31e5c6362446b1ce950eef563bef74",
       "edits": [
         {
-          "current": "import { historicalCompoundInputs } from \"./historical-compound-inputs.mjs\";\n",
-          "previous": "import { inspectLeanProject } from \"../../src/analyze/lean-project.mjs\";\n",
+          "current": "import { historicalCompoundInputs } from \"./historical-compound-inputs.mjs\";\nimport { historicalGuardSha256 } from \"./historical-native-guard.mjs\";\n",
+          "previous": "import { inspectLeanProject } from \"../../src/analyze/lean-project.mjs\";\nimport { nativeAllocationGuardHeader } from \"../../src/build/native-allocation-guard.mjs\";\n",
           "start": 258
         },
         {
           "current": "\tconst base = await historicalCompoundInputs();\n",
           "previous": "\tconst base = (await inspectLeanProject(\"tests/fixtures/onboarding/npm-compounds\")).inputs.filter(input => input.path !== \"lean-bridge.exports.json\");\n",
-          "start": 2580
+          "start": 2560
+        },
+        {
+          "current": "\t\t\tassert.equal(files[\"lean-bridge/component/allocation-guard.h\"].sha256, historicalGuardSha256);\n",
+          "previous": "\t\t\tassert.equal(files[\"lean-bridge/component/allocation-guard.h\"].sha256, sha256(nativeAllocationGuardHeader));\n",
+          "start": 8538
         }
       ],
       "path": "tests/helpers/php-installed-regressions.mjs",
