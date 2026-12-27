@@ -1,111 +1,96 @@
 {
-  "schemaVersion": 1,
   "inputs": [
     {
-      "path": "lakefile.toml",
       "bytes": 83,
+      "path": "lakefile.toml",
       "sha256": "9e1cbd2a7a690c0d0e5e04da187b9908a877d5d9d42f4d73a12bdc530350cd4b"
     },
     {
-      "path": "lean-toolchain",
       "bytes": 25,
-      "sha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+      "path": "lean-toolchain",
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
     },
     {
-      "path": "LICENSE",
       "bytes": 1093,
+      "path": "LICENSE",
       "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
     },
     {
-      "path": "OnboardingSmall.lean",
       "bytes": 425,
+      "path": "OnboardingSmall.lean",
       "sha256": "d4f4b4fe9141a24726b11bc665420909f4ab3aa875c661e1371a66d4c2af2816"
     },
     {
-      "path": "package.json",
       "bytes": 21,
+      "path": "package.json",
       "sha256": "da95e2337da313ce561e519365e3d7279532abcfe0bb1d59946269d4a5e92187"
     }
   ],
   "ir": {
-    "schemaVersion": 3,
+    "assurance": [],
+    "capabilities": [],
     "component": {
       "id": "onboarding-small@1.0.0",
       "name": "onboarding-small",
       "version": "1.0.0"
     },
-    "producers": [
-      {
-        "id": "lean",
-        "adapter": "lean-bridge-elaborator",
-        "adapterVersion": 2,
-        "tool": "Lean",
-        "toolVersion": "4.32.2",
-        "extensions": {
-          "lean-lang.org/toolchain": "leanprover/lean4:v4.32.2"
-        }
-      }
-    ],
-    "types": [],
     "declarations": [
       {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Add two natural numbers."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
         "id": "lean:OnboardingSmall.add",
-        "name": "add",
         "kind": "function",
-        "owner": null,
+        "mutability": "immutable",
+        "name": "add",
         "overloadKey": "OnboardingSmall.add",
-        "typeParameters": [],
-        "receiver": null,
+        "owner": null,
         "parameters": [
           {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
             "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
             "type": {
               "kind": "primitive",
               "name": "nat"
-            },
-            "ownership": "copy",
-            "lifetime": null,
-            "mutability": "immutable",
-            "optional": false,
-            "default": null
+            }
           },
           {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
             "name": "arg1",
+            "optional": false,
+            "ownership": "copy",
             "type": {
               "kind": "primitive",
               "name": "nat"
-            },
-            "ownership": "copy",
-            "lifetime": null,
-            "mutability": "immutable",
-            "optional": false,
-            "default": null
+            }
           }
         ],
+        "receiver": null,
         "result": {
+          "lifetime": null,
+          "ownership": "copy",
           "type": {
             "kind": "primitive",
             "name": "nat"
-          },
-          "ownership": "copy",
-          "lifetime": null
-        },
-        "mutability": "immutable",
-        "effects": [],
-        "failure": {
-          "mode": "none",
-          "errors": [],
-          "unexpected": "poison-runtime"
+          }
         },
         "resultMode": "value",
-        "capabilities": [],
-        "assurance": [],
-        "documentation": {
-          "summary": "Add two natural numbers. ",
-          "details": ""
-        },
         "source": {
-          "producer": "lean",
           "declaration": "OnboardingSmall.add",
           "extensions": {
             "lean-lang.org/parameter-names": [
@@ -115,71 +100,86 @@
             "lean-lang.org/theorem-references": [
               "OnboardingSmall.add_commutative"
             ]
-          }
-        }
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
       },
       {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Return whether a copied UTF-8 string is empty."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
         "id": "lean:OnboardingSmall.isEmpty",
-        "name": "isEmpty",
         "kind": "function",
-        "owner": null,
+        "mutability": "immutable",
+        "name": "isEmpty",
         "overloadKey": "OnboardingSmall.isEmpty",
-        "typeParameters": [],
-        "receiver": null,
+        "owner": null,
         "parameters": [
           {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
             "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
             "type": {
               "kind": "primitive",
               "name": "string"
-            },
-            "ownership": "copy",
-            "lifetime": null,
-            "mutability": "immutable",
-            "optional": false,
-            "default": null
+            }
           }
         ],
+        "receiver": null,
         "result": {
+          "lifetime": null,
+          "ownership": "copy",
           "type": {
             "kind": "primitive",
             "name": "bool"
-          },
-          "ownership": "copy",
-          "lifetime": null
-        },
-        "mutability": "immutable",
-        "effects": [],
-        "failure": {
-          "mode": "none",
-          "errors": [],
-          "unexpected": "poison-runtime"
+          }
         },
         "resultMode": "value",
-        "capabilities": [],
-        "assurance": [],
-        "documentation": {
-          "summary": "Return whether a copied UTF-8 string is empty. ",
-          "details": ""
-        },
         "source": {
-          "producer": "lean",
           "declaration": "OnboardingSmall.isEmpty",
           "extensions": {
             "lean-lang.org/parameter-names": [
               "value"
             ],
             "lean-lang.org/theorem-references": []
-          }
-        }
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
       }
     ],
-    "errors": [],
-    "capabilities": [],
-    "assurance": [],
     "documentation": {
-      "summary": "Compiler-checked exports for onboarding-small.",
-      "details": ""
-    }
-  }
+      "details": "",
+      "summary": "Compiler-checked exports for onboarding-small."
+    },
+    "errors": [],
+    "producers": [
+      {
+        "adapter": "lean-bridge-elaborator",
+        "adapterVersion": 2,
+        "extensions": {
+          "lean-lang.org/toolchain": "leanprover/lean4:v4.37.1"
+        },
+        "id": "lean",
+        "tool": "Lean",
+        "toolVersion": "4.37.1"
+      }
+    ],
+    "schemaVersion": 3,
+    "types": []
+  },
+  "schemaVersion": 1
 }

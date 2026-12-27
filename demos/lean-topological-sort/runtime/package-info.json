@@ -11,16 +11,16 @@
     "lean-topological-sort/TopologicalSortTotal.lean": "b3ca8c2849400ae96db702c7bff9d1c50b87865287bff7c2358c5b6d5b07df01",
     "lean-topological-sort/lakefile.toml": "51c25c6b19a1ca82912b8244f1bd46455ec857d9bf46a792579633651998ec1f",
     "lean-topological-sort/lean-bridge.exports.json": "a6ee3e6c5f248822cdd0cabd0bccc52b5627e22871e839f988a53d26b7719906",
-    "lean-topological-sort/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-topological-sort/runtime/lean-topological-sort.mjs": "4bd17659bd63d4d1c06e29a6e50369b5b6d3b10e902360266a0f7fa76b55d40a",
-    "lean-topological-sort/runtime/lean-topological-sort.wasm": "c20c06fc9ca7de77a0967488cf7a8d7b84cd78814f60f094914162e6e62c2a0f",
-    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
-    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
+    "lean-topological-sort/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "lean-topological-sort/runtime/lean-topological-sort.mjs": "363e05a92664d866d987fa8e329c2e12e989046e65863ffd2f8d07e025b6c6fc",
+    "lean-topological-sort/runtime/lean-topological-sort.wasm": "e4f55cde2fa7f1f7355cbef30d026d84f8745849fb7228986828f691c477196d",
+    "shared/gallery-5z5lc6SF.mjs": "e16e72014e1201793aafa8686a8b472e77bb82dce9a31c552e87d10335e9a793",
+    "shared/gallery-B3UJ164r.wasm": "6b823d394cb10895c7048d46affb6f9b843aabd586886e95b7f47d3465945684"
   },
-  "receipt": "4fb519f36e1f7d66408b5cc709b75c6d2955658b5c8cef1b61b2855e3d3f5aec",
+  "receipt": "3aa92a9c91e22a5d1948cf34d50f1d12cc28783ef298f2689f7dd7c8bf77a4c1",
   "builder": {
     "definition": {
-      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "engineIdentitySha256": "d5ca725ed736f0505bd0c7bdddd519387c8b8095121fb6543198d2c9009557b2",
       "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
       "outputs": [
         "component-build-engine"
@@ -28,18 +28,18 @@
     },
     "kind": "lean-bridge-builder-identity",
     "lakeSnapshot": {
-      "sha256": "a91f38f13bc09a8a4df0d97207e9c176869dd174897d0671bc5a6a630d325faa"
+      "sha256": "a71ecf895a5580dca70423626ae80e3923dd756da40fc5ae4a187dc74f76a897"
     },
     "mode": "isolated",
     "packageSetReceipt": {
-      "sha256": "2dc7997ab384be40fee856a24d44f41e5e655d5edfe3e14175db4ea8db786360"
+      "sha256": "b6170150f1130d48c5e947d06a09f30a24fd62175e5ffaad359b43e71c93d11f"
     },
     "routes": [
       "owned-npm"
     ],
     "schemaVersion": 1,
     "source": {
-      "treeSha256": "558147168f0432b84e0372672834e2bf7aed9c0ee402b669bfffbedf540b287f"
+      "treeSha256": "bd4f7e2418babbbd7e3a6034b609913d4f214872a9dbc2f502cf1f8c39386825"
     },
     "targets": [
       "npm"

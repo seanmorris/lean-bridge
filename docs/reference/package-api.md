@@ -9,7 +9,7 @@ This reference runs the package declaration generator against compiler-captured 
 The [tutorial source](../../tests/fixtures/documentation/lean-author/OnboardingSmall.lean) becomes this declaration file:
 
 ```ts
-// Generated from Binding IR SHA-256 22b822f7bea9f00184ce9bcf704146837d08d801a7107b3b344104e99b9cebae.
+// Generated from Binding IR SHA-256 9d4a00fd1b6c0247a3971c01de680fcf9c00f05bb5f858cd003915cdc2cdeaf8.
 /**
  * Add two natural numbers.
  *
@@ -52,7 +52,7 @@ The package exports the functions, not its commutativity theorem. [Proofs and as
 The [scalar fixture](../../tests/fixtures/onboarding/scalars/OnboardingScalars.lean) covers zero-argument functions, all supported primitive types, and a mixed four-argument function. Its generated declarations are:
 
 ```ts
-// Generated from Binding IR SHA-256 e77d25217cae198e0cf2691442608a60cf2c6ece90af356c6eb6ded7e896f416.
+// Generated from Binding IR SHA-256 bde3f8825f21981824c90ac3dbdcf8b02eb02514b2d3d4b8d4e014d7eaaaafd9.
 /**
  * Add arbitrary-precision natural numbers.
  * @param left Nonnegative integer.
