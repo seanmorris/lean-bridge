@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checker": "Lean v4.32.2",
+  "checker": "Lean v4.37.1",
   "assurance": "Every accepted split assigns the exact discount within eligible prices. Cumulative refunds never exceed what the customer paid for a line when each request uses the saved return count.",
   "sourceFiles": {
     "Discount.lean": {

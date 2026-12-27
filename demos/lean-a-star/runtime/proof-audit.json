@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checker": "Lean v4.32.2",
+  "checker": "Lean v4.37.1",
   "assurance": "Lean checked total return, shortest paths, and unreachable outcomes before compiling this implementation",
   "sourceFiles": {
     "DijkstraCore.lean": {
@@ -20,8 +20,8 @@
       "sha256": "7c0867cb2961e8f7a9960e92da83035d559f03ca7ac13e3f7a1c9900be584de4"
     },
     "AStarChecks.lean": {
-      "bytes": 4399,
-      "sha256": "3311f69d534f641ced6d0aaa008ca152bbdc176f63df0b7f7bcb169db702a401"
+      "bytes": 4405,
+      "sha256": "f4179bd828ba28fe36b62b44848bce70bb5cf896a90f60ef70e4157443491568"
     },
     "AStarTotal.lean": {
       "bytes": 12660,
