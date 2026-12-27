@@ -20,6 +20,10 @@ The project has tested the release archives in clean applications across 17 lang
 
 We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
 
+### Faster consumer checks
+
+We’re [testing two extra runners](contributing/testing.md#compare-consumer-matrix-schedules) for Python and C/C++. Replaying the timings of [a 254-minute run](https://github.com/seanmorris/lean-bridge/actions/runs/52117995510) suggests they could save 22 minutes. We’ll compare runs at the same revision before changing the default. Our goal is to cut elapsed time by 25% while preserving every check and using at most 10% more runner minutes.
+
 ### Library pilots
 
 The checkout examples use `@lean-bridge/discount` in JavaScript, `lean-bridge/discount` in PHP, and `lean-bridge-discount` in Python. We tested local archives, not public registry listings.

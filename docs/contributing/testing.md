@@ -137,6 +137,76 @@ and structural subtypes. Compare both interpreters’ reports and TAP results,
 peak memory, and elapsed time for the whole job. Keep the serial default
 until the paired run preserves every check and shows a repeatable improvement.
 
+### Compare Consumer Matrix schedules
+
+Use one branch at a fixed commit. For each lane, run the default and the
+trial separately. Confirm the same head SHA on both runs. Rerun both jobs
+of a split together so their reports share the same run and attempt.
+
+```sh
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=python
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=python -f split_native=true
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=c-family
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=c-family -f split_native=true
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=ruby
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=ruby -f reuse_gmp=true
+```
+
+The Python companion runs ownership, leased closures, transfers, borrows
+and receivers. The C/C++ companion runs dependent types and checked records.
+Both retain the original shell line numbers. The main runner waits for
+a successful companion, downloads its reports and publishes the combined
+corpus. Missing or failed jobs and missing uploads fail the diagnostic.
+Inspect the companion artifact for partial reports after a failure.
+
+The Ruby trial builds both public and isolated GMP from source with upstream
+tests. Each producer verifies the separate step output before copying a kit.
+Only transfer and borrow packaging opt in. Reproducibility checks, GMP tests
+and release qualification still build from source. Compare installed and
+relocated behavior, package digests and receipts. Count setup time once per
+runner, including both builds.
+
+Compare command lines and outcomes, TAP counts, evidence files, negative
+controls, peak memory and memory-related failures. Measure Python pairing
+separately. After the focused checks, compare a complete default run with
+`lane=full` and `split_native=true`. Keep automatic runs unchanged until
+the full workflow is at least 25% faster with at most 10% more runner
+minutes, equivalent coverage and no increase in memory-related failures.
+
+To model a completed unsplit run, fetch its commit, job list and timing
+artifacts. Run these commands from the repository root before artifacts
+expire. The job list must fit on one page.
+
+```sh
+id=52117995510
+dir=$(mktemp -d)
+gh api "repos/{owner}/{repo}/actions/runs/$id" > "$dir/run.json"
+gh api "repos/{owner}/{repo}/actions/runs/$id/jobs?per_page=100" > "$dir/jobs.json"
+gh run download "$id" -p 'command-timings-*' -D "$dir/timings"
+node scripts/model-consumer-matrix.mjs "$dir"
+```
+
+[Run 52117995510](https://github.com/seanmorris/lean-bridge/actions/runs/52117995510)
+had failures. Its 59 jobs took 253.68 minutes and used 3,714.90 runner
+minutes. The model keeps observed queue delays and downstream joins,
+assigns new jobs to the next free slots and charges for repeated setup
+and waiting. It assumes unchanged command speeds and excludes new artifact
+transfer overhead. These are estimates for that run.
+
+| Schedule | Elapsed minutes | Runner minutes |
+| --- | ---: | ---: |
+| Recorded | 253.68 | 3,714.90 |
+| Split Python | 235.37 | 3,719.05 |
+| Split Python and C/C++ | 231.95 | 3,723.33 |
+| Also split Ruby | 231.95 | 3,728.40 |
+
+Local comparisons found identical ZIP bytes. CPU time for a complete
+wheel fell from 13.52 to 10.65 seconds, a JAR from 13.30 to 10.85, a
+NuGet package from 13.14 to 10.61 and the Lean 4.37.1 runtime archive
+from 21.13 to 16.88. The ordinary Ruby transfer fixture fell from 282 to
+141 seconds with identical receipts and archive bytes. Preparing both
+kits took another 243 seconds once on that host.
+
 ## Check CI dependencies before a long run
 
 Start with `npm run ci:preflight`. It checks routing, build backends,

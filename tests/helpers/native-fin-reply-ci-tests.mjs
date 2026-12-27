@@ -33,7 +33,7 @@ const validate = workflow => {
 	for(const assertion of assertions) assert.ok(commands.includes(assertion));
 	for(const report of reports) assert.ok(commands.includes(`          test -s ${report}\n`));
 	const upload = steps.find(step => step.name === "Upload installed C and C++ corpus observations");
-	assert.equal(upload.condition, "always() && matrix.profile == 'c-family'");
+	assert.equal(upload.condition, "always() && matrix.profile == 'c-family' && matrix.part != 'extra'");
 	assert.match(upload.text, /^ {12}build\/native-fin-replies\/\n/mu);
 	assert.match(upload.text, /^ {10}if-no-files-found: error$/mu);
 	assert.ok(nativeCiRecordScript(workflow, "c-family").includes(command));

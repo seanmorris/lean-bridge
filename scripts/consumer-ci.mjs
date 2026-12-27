@@ -90,8 +90,9 @@ if(command === "baseline")
 		, command: options.get("--command") ?? declared.testCommand
 	};
 	if(!family) validateConsumerResult(result, contract, { allowFailed: true });
-	await writeJson(output, family ? await profileEvidence(result, contract) : result);
-	process.stdout.write(`${id}: ${result.testResult}\n`);
+	const record = family ? await profileEvidence(result, contract) : result;
+	await writeJson(output, record);
+	process.stdout.write(`${id}: ${(record.checks ?? record).testResult}\n`);
 } else if(command === "summary")
 {
 	const root = resolve(options.get("--results") ?? "build/consumer-ci/results");

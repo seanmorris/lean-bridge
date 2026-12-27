@@ -156,8 +156,9 @@ const stepAt = (source, index) => {
 };
 const jobAt = (source, index) => [...source.slice(0, index).matchAll(/^ {2}([a-z][a-z0-9-]*):\n/gmu)].at(-1)?.[1];
 const jobBody = (source, name) => source.split(`\n  ${name}:\n`)[1]?.split(/\n {2}[a-z][a-z0-9-]*:\n/u)[0];
-const requireUpload = source => {
-	assert.match(source, /\n {8}if: always\(\)(?: && matrix\.profile == '[a-z-]+')?\n/u);
+const requireUpload = (source, splitProfile) => {
+	if(splitProfile) assert.ok(source.includes(`\n        if: always() && matrix.profile == '${splitProfile}' && matrix.part != 'extra'\n`));
+	else assert.match(source, /\n {8}if: always\(\)(?: && matrix\.profile == '[a-z-]+')?\n/u);
 	assert.match(source, /\n {8}uses: actions\/upload-artifact@v7\n/u);
 	assert.match(source, /\n {10}if-no-files-found: error\n/u);
 	assert.doesNotMatch(source, /continue-on-error:/u);
@@ -220,7 +221,8 @@ export const assertStructuralSubtypeWorkflow = (source, name) => {
 		for(const lane of group.lanes)
 		{
 			assert.equal(source.split(structuralSubtypeWorkflowCommand(lane)).length, 3);
-			requireUpload(stepAt(job, job.indexOf(structuralSubtypeWorkflowUpload(lane))));
+			requireUpload(stepAt(job, job.indexOf(structuralSubtypeWorkflowUpload(lane))),
+				["python", "c-family"].includes(profile) ? profile : null);
 		}
 		if(group.lanes.includes("php-wasm")) phpWasmProducerJob = job;
 	}

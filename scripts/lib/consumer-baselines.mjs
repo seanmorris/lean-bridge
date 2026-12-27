@@ -16,6 +16,8 @@ const identity = env => {
 	assert.match(attempt, /^[1-9]\d*$/u);
 	return { revision, run, attempt };
 };
+const needsCompanion = (profile, env) => env.LEAN_BRIDGE_SPLIT_NATIVE === "true"
+	&& (profile === "python" || profile === "c-family");
 const load = async path => JSON.parse(await readFile(path, "utf8"));
 const expected = family => Object.values(families[family].profiles).flat();
 const checkMeasurements = (family, measurements) => {
@@ -56,6 +58,13 @@ export async function profileEvidence(row, contract, env = process.env)
 	const group = families[family];
 	assert.ok(group.profiles[profile].includes(row.consumer));
 	const source = { ...identity(env), family, profile };
+	const extra = {};
+	if(needsCompanion(profile, env))
+	{
+		extra.companion = env.LEAN_BRIDGE_COMPANION === "success" ? "success" : "failed";
+		if(extra.companion !== "success")
+			row = { ...row, testResult: "failed", packageInstallation: false, realLeanExecution: false };
+	}
 	const owner = env.LEAN_BRIDGE_CI_FOCUSED === "true" || group.owner === profile;
 	let baseline = null;
 	if(owner)
@@ -80,7 +89,7 @@ export async function profileEvidence(row, contract, env = process.env)
 		validateConsumerResult(result, contract, { allowFailed: true });
 		return result;
 	}
-	return { kind: "consumer-profile-v1", ...source, consumer: row.consumer, checks: row, baseline };
+	return { kind: "consumer-profile-v1", ...source, ...extra, consumer: row.consumer, checks: row, baseline };
 }
 
 /**
@@ -113,6 +122,10 @@ export function joinBaselines(observations, contract, env = process.env)
 			assert.ok(Number(item.attempt) <= Number(current.attempt));
 			assert.ok(profiles[item.profile]?.includes(item.consumer));
 			assert.equal(item.checks.consumer, item.consumer);
+			if(needsCompanion(item.profile, env))
+				assert.ok(item.companion === "success" || (item.companion === "failed" && item.checks.testResult === "failed"),
+					"Missing or failed companion for " + item.profile);
+			else assert.equal(item.companion, undefined);
 			assert.equal(item.checks.performance, null);
 			if(item !== producer) assert.equal(item.baseline, null);
 			const row = { ...item.checks, performance: baseline?.[item.consumer] ?? null };

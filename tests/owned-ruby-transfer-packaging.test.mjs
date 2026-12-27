@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { consumerGmpEnvironment } from "./helpers/consumer-gmp.mjs";
 import { access, cp, mkdir, mkdtemp, readFile, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
@@ -78,6 +79,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`installed Ruby inputs preserve
 	if(combined) await saveLakeFile(project, "api.binding-ir.json", canonicalJson(ownedRustTransferReviewedIr()));
 	const before = await lakeInputState(project);
 	const environment = { ...nativeFixtureEnvironment(combined ? ["ruby", "python", "rust"] : ["ruby"])
+		, ...consumerGmpEnvironment()
 		, LEAN_BRIDGE_RUBY: resolve(process.env.LEAN_BRIDGE_RUBY ?? ".toolchains/ruby33/bin/ruby")
 		, LEAN_BRIDGE_GEM: resolve(process.env.LEAN_BRIDGE_GEM ?? ".toolchains/ruby33/bin/gem")
 		, LEAN_BRIDGE_PYTHON: resolve(process.env.LEAN_BRIDGE_PYTHON ?? ".toolchains/python311/bin/python3.11")

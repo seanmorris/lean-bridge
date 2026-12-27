@@ -35,7 +35,7 @@ const validate = workflow => {
 	assert.equal(gate.condition, "matrix.profile == 'c-family'");
 	assert.ok(nativeCiCommands(gate).includes(block));
 	const upload = steps.find(step => step.name === "Upload installed C and C++ corpus observations");
-	assert.equal(upload.condition, "always() && matrix.profile == 'c-family'");
+	assert.equal(upload.condition, "always() && matrix.profile == 'c-family' && matrix.part != 'extra'");
 	assert.match(upload.text, /^ {12}build\/reviewed-fin-refusals\/$/mu);
 	assert.match(upload.text, /^ {10}if-no-files-found: error$/mu);
 	assert.ok(nativeCiRecordScript(workflow, "c-family").includes(`consumer_command="$consumer_command && ${command}"`));

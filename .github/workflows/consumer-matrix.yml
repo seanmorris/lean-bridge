@@ -43,6 +43,14 @@ on:
           - 'php-wasm'
           - 'wit-wasi'
           - 'documentation'
+      split_native:
+        description: Compare separate Python ownership and C/C++ dependent checks
+        type: boolean
+        default: false
+      reuse_gmp:
+        description: Compare verified GMP reuse in Ruby transfer and borrow fixtures
+        type: boolean
+        default: false
       pair_python:
         description: Compare paired 3.11 and 3.12 checks (Python diagnostic only)
         type: boolean
@@ -52,7 +60,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: consumer-contract-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && format('-diagnostic-{0}', inputs.lane) || '' }}
+  group: consumer-contract-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && format('-diagnostic-{0}', inputs.lane) || '' }}${{ github.event_name == 'workflow_dispatch' && (inputs.split_native || inputs.reuse_gmp) && '-trial' || '' }}
   cancel-in-progress: true
 
 env:
@@ -309,6 +317,9 @@ jobs:
         id: selection
         env:
           CI_SELECTION: ${{ inputs.lane }}
+          CI_SPLIT: ${{ inputs.split_native }}
+          CI_GMP: ${{ inputs.reuse_gmp }}
+          CI_PAIR: ${{ inputs.pair_python }}
         run: node scripts/ci-selection.mjs consumer
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
@@ -4413,13 +4424,17 @@ jobs:
       - *upload-command-timings
 
   native-consumers:
-    name: Native consumer (${{ matrix.profile }})
+    name: Native consumer (${{ matrix.profile }})${{ matrix.part == 'extra' && ' (companion)' || '' }}
+    permissions:
+      contents: read
+      actions: read
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
     if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'c-family' || inputs.lane == 'python' || inputs.lane == 'rust'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
       LEAN_BRIDGE_CI_FAMILY: native
+      LEAN_BRIDGE_SPLIT_NATIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.split_native }}
       LEAN_BRIDGE_CI_PROFILE: ${{ matrix.profile }}
       LEAN_BRIDGE_CI_FOCUSED: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' }}
     # The four-hour job limit interrupted C/C++ (37873560469), Python (42435025687),
@@ -4429,6 +4444,7 @@ jobs:
       fail-fast: false
       matrix:
         profile: [c-family, python, rust]
+        part: [main]
         exclude: ${{ fromJSON(needs.type-surface-authentication.outputs.native) }}
         include: ${{ fromJSON(needs.type-surface-authentication.outputs.labels) }}
     steps:
@@ -4520,11 +4536,12 @@ jobs:
         run: bash scripts/bootstrap-rust-ci.sh
       - name: Install every package and execute real Lean
         id: consumer
+        if: matrix.part != 'extra'
         continue-on-error: true
         run: node scripts/consumer-ci.mjs baseline
       - name: Exercise installed Lean tasks and pull streams through C11
         id: c_tasks
-        if: matrix.profile == 'c-family'
+        if: matrix.profile == 'c-family' && matrix.part != 'extra'
         continue-on-error: true
         timeout-minutes: 12
         env:
@@ -4547,7 +4564,7 @@ jobs:
           retention-days: 14
       - name: Exercise installed Lean tasks and pull streams through C++20
         id: cpp_tasks
-        if: matrix.profile == 'c-family'
+        if: matrix.profile == 'c-family' && matrix.part != 'extra'
         continue-on-error: true
         timeout-minutes: 15
         env:
@@ -4570,7 +4587,7 @@ jobs:
           retention-days: 14
       - name: Exercise exact integer task and stream releases in C and C++
         id: task_integers
-        if: matrix.profile == 'c-family'
+        if: matrix.profile == 'c-family' && matrix.part != 'extra'
         continue-on-error: true
         timeout-minutes: 35
         env:
@@ -4593,7 +4610,7 @@ jobs:
           retention-days: 14
       - name: Exercise resource identity across installed task components and synchronous C errors
         id: task_resources
-        if: matrix.profile == 'c-family'
+        if: matrix.profile == 'c-family' && matrix.part != 'extra'
         continue-on-error: true
         timeout-minutes: 35
         env:
@@ -4623,13 +4640,13 @@ jobs:
           retention-days: 14
       - name: Execute direct proof erasure through prepared C and C++ packages
         id: direct_proof_native
-        if: matrix.profile == 'c-family'
+        if: matrix.profile == 'c-family' && matrix.part != 'extra'
         continue-on-error: true
         run: |
           source scripts/env.sh
           bash scripts/run-direct-proof-erasure-native-ci.sh
       - name: Preserve direct proof-erasure C and C++ packages
-        if: always() && matrix.profile == 'c-family'
+        if: always() && matrix.profile == 'c-family' && matrix.part != 'extra'
         uses: actions/upload-artifact@v7
         with:
           name: direct-proof-erasure-native-${{ github.sha }}
@@ -4639,13 +4656,13 @@ jobs:
           retention-days: 30
       - name: Execute optional parameters through prepared C and C++ packages
         id: optional_parameters_native
-        if: matrix.profile == 'c-family'
+        if: matrix.profile == 'c-family' && matrix.part != 'extra'
         continue-on-error: true
         run: |
           source scripts/env.sh
           bash scripts/run-optional-parameter-native-ci.sh
       - name: Preserve optional-parameter C and C++ packages
-        if: always() && matrix.profile == 'c-family'
+        if: always() && matrix.profile == 'c-family' && matrix.part != 'extra'
         uses: actions/upload-artifact@v7
         with:
           name: optional-parameter-native-${{ github.sha }}
@@ -4655,7 +4672,7 @@ jobs:
           retention-days: 30
       - name: Compile ordinary Lean APIs once for relocated C and C++ consumers
         id: ordinary_c
-        if: matrix.profile == 'c-family'
+        if: matrix.profile == 'c-family' && matrix.part != 'extra'
         continue-on-error: true
         env:
           LEAN_BRIDGE_NATIVE_C_TEST: "1"
@@ -4666,6 +4683,8 @@ jobs:
         id: type_corpus_c_family
         if: matrix.profile == 'c-family'
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_CORPUS_PART: ${{ github.event_name == 'workflow_dispatch' && inputs.split_native && matrix.part || '' }}
         run: |
           source scripts/env.sh
           npm run test:native-fin
@@ -4739,8 +4758,40 @@ jobs:
           LEAN_BRIDGE_C_VARIANT_TEST=1 node --test tests/c-variants.test.mjs
           test -s build/variants/c.json
         shell: bash .github/actions/independent-checks/run.sh {0}
+      - name: Preserve c-family companion reports
+        if: always() && matrix.part == 'extra' && matrix.profile == 'c-family'
+        uses: actions/upload-artifact@v7
+        with:
+          name: corpus-c-family-${{ github.sha }}-${{ github.run_attempt }}-${{ steps.type_corpus_c_family.outcome }}
+          path: |
+            build/managed-dependent-fin
+            build/native-fin-containers
+            build/native-fin-container-edges
+            build/fin-late-native-ci
+            build/native-fin-products
+            build/native-fin-product-arrays
+            build/native-fin-records
+            build/native-fin-record-zero
+            build/checked-records
+          if-no-files-found: error
+          retention-days: 30
+      - name: Wait for the c-family companion in this attempt
+        if: ${{ !cancelled() && matrix.part == 'main' && matrix.profile == 'c-family' && github.event_name == 'workflow_dispatch' && inputs.split_native }}
+        id: wait_c_family
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/wait-consumer-companion.sh
+      - name: Collect c-family companion reports before the combined upload
+        if: always() && steps.wait_c_family.outcome == 'success'
+        id: collect_type_corpus_c_family
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: corpus-c-family-${{ github.sha }}-${{ github.run_attempt }}-success
+          path: build
       - name: Upload installed C and C++ corpus observations
-        if: always() && matrix.profile == 'c-family'
+        if: always() && matrix.profile == 'c-family' && matrix.part != 'extra'
         uses: actions/upload-artifact@v7
         with:
           name: type-corpus-c-family-${{ github.sha }}
@@ -4782,7 +4833,7 @@ jobs:
           retention-days: 30
       - name: Build ordinary Lean APIs and install relocated Python wheels
         id: ordinary_python
-        if: matrix.profile == 'python'
+        if: matrix.profile == 'python' && matrix.part != 'extra'
         continue-on-error: true
         env:
           LEAN_BRIDGE_NATIVE_PYTHON_TEST: "1"
@@ -4794,6 +4845,7 @@ jobs:
         if: matrix.profile == 'python'
         continue-on-error: true
         env:
+          LEAN_BRIDGE_CORPUS_PART: ${{ github.event_name == 'workflow_dispatch' && inputs.split_native && matrix.part || '' }}
           LEAN_BRIDGE_PYTHON_WORKERS: ${{ github.event_name == 'workflow_dispatch' && inputs.lane == 'python' && inputs.pair_python && '2' || '1' }}
           LEAN_BRIDGE_BUILD_BACKEND: host
           LEAN_BRIDGE_PYTHON: ${{ steps.collection_python311.outputs.python-path }}
@@ -4939,8 +4991,33 @@ jobs:
           test -s build/type-corpus/python.json
           test -s build/type-corpus/reviewed-native-python.json
         shell: bash .github/actions/independent-checks/run.sh {0}
+      - name: Preserve python companion reports
+        if: always() && matrix.part == 'extra' && matrix.profile == 'python'
+        uses: actions/upload-artifact@v7
+        with:
+          name: corpus-python-${{ github.sha }}-${{ github.run_attempt }}-${{ steps.type_corpus_python.outcome }}
+          path: |
+            build/owned-python-*
+            build/leased-closure-fields-python
+          if-no-files-found: error
+          retention-days: 30
+      - name: Wait for the python companion in this attempt
+        if: ${{ !cancelled() && matrix.part == 'main' && matrix.profile == 'python' && github.event_name == 'workflow_dispatch' && inputs.split_native }}
+        id: wait_python
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/wait-consumer-companion.sh
+      - name: Collect python companion reports before the combined upload
+        if: always() && steps.wait_python.outcome == 'success'
+        id: collect_type_corpus_python
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: corpus-python-${{ github.sha }}-${{ github.run_attempt }}-success
+          path: build
       - name: Require nominal Python packages on both interpreter floors
-        if: matrix.profile == 'python'
+        if: matrix.profile == 'python' && matrix.part != 'extra'
         timeout-minutes: 45
         env:
           LEAN_NUM_THREADS: "2"
@@ -4950,7 +5027,7 @@ jobs:
           source scripts/env.sh
           bash scripts/run-nominal-subtype-python-ci.sh "$NOMINAL_PYTHON_311" "$NOMINAL_PYTHON_312"
       - name: Preserve complete and partial nominal Python records
-        if: always() && matrix.profile == 'python'
+        if: always() && matrix.profile == 'python' && matrix.part != 'extra'
         uses: actions/upload-artifact@v7
         with:
           name: nominal-subtype-python-${{ github.sha }}
@@ -4958,7 +5035,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Upload the real-Lean type corpus report
-        if: always() && matrix.profile == 'python'
+        if: always() && matrix.profile == 'python' && matrix.part != 'extra'
         uses: actions/upload-artifact@v7
         with:
           name: type-corpus-python-${{ github.sha }}
@@ -5277,13 +5354,13 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Qualify direct proof erasure in prepared language packages
-        if: matrix.profile == 'python' || matrix.profile == 'rust'
+        if: (matrix.profile == 'python' || matrix.profile == 'rust') && matrix.part != 'extra'
         id: direct_proof_language
         continue-on-error: true
         timeout-minutes: 100
         run: bash scripts/run-direct-proof-erasure-language-ci.sh "${{ matrix.profile }}"
       - name: Preserve direct proof-erasure language acceptance
-        if: always() && (matrix.profile == 'python' || matrix.profile == 'rust')
+        if: always() && (matrix.profile == 'python' || matrix.profile == 'rust') && matrix.part != 'extra'
         uses: actions/upload-artifact@v7
         with:
           name: direct-proof-erasure-language-${{ matrix.profile }}-${{ github.sha }}
@@ -5292,13 +5369,13 @@ jobs:
           overwrite: true
           retention-days: 30
       - name: Qualify optional parameters in prepared language packages
-        if: matrix.profile == 'python' || matrix.profile == 'rust'
+        if: (matrix.profile == 'python' || matrix.profile == 'rust') && matrix.part != 'extra'
         id: optional_parameters_language
         continue-on-error: true
         timeout-minutes: 100
         run: bash scripts/run-optional-parameter-language-ci.sh "${{ matrix.profile }}"
       - name: Preserve optional-parameter language acceptance
-        if: always() && (matrix.profile == 'python' || matrix.profile == 'rust')
+        if: always() && (matrix.profile == 'python' || matrix.profile == 'rust') && matrix.part != 'extra'
         uses: actions/upload-artifact@v7
         with:
           name: optional-parameter-language-${{ matrix.profile }}-${{ github.sha }}
@@ -5307,7 +5384,9 @@ jobs:
           overwrite: true
           retention-days: 30
       - name: Record native consumer observations
-        if: always() && matrix.profile == 'c-family'
+        if: always() && matrix.profile == 'c-family' && matrix.part != 'extra'
+        env:
+          LEAN_BRIDGE_COMPANION: ${{ steps.collect_type_corpus_c_family.outcome }}
         shell: bash
         run: |
           test_result="${{ steps.consumer.outcome == 'success' && 'passed' || 'failed' }}"
@@ -5340,7 +5419,9 @@ jobs:
             node scripts/consumer-ci.mjs record --consumer "$consumer" --output "build/consumer-ci/results/native-${{ matrix.profile }}/$consumer.json" --performance "build/consumer-ci/performance/$consumer.json" --test-result "$result" --package-installation "$installed" --real-lean-execution "$installed" --command "$consumer_command"
           done
       - name: Record native Python and Rust consumer observations
-        if: always() && (matrix.profile == 'python' || matrix.profile == 'rust')
+        if: always() && (matrix.profile == 'python' || matrix.profile == 'rust') && matrix.part != 'extra'
+        env:
+          LEAN_BRIDGE_COMPANION: ${{ steps.collect_type_corpus_python.outcome }}
         shell: bash
         run: |
           test_result="${{ steps.consumer.outcome == 'success' && 'passed' || 'failed' }}"
@@ -5421,7 +5502,7 @@ jobs:
             node scripts/consumer-ci.mjs record --consumer "$consumer" --output "build/consumer-ci/results/native-${{ matrix.profile }}/$consumer.json" --performance "build/consumer-ci/performance/$consumer.json" --test-result "$result" --package-installation "$installed" --real-lean-execution "$installed" --command "$consumer_command"
           done
       - name: Upload native consumer observations
-        if: always()
+        if: always() && matrix.part != 'extra'
         uses: actions/upload-artifact@v7
         with:
           name: consumer-results-native-${{ matrix.profile }}-${{ github.sha }}
@@ -5429,13 +5510,22 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 30
+      - name: Require both parts of each split corpus
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.split_native && matrix.profile != 'rust'
+        env:
+          PART: ${{ matrix.part }}
+          CORPUS: ${{ matrix.profile == 'python' && steps.type_corpus_python.outcome || steps.type_corpus_c_family.outcome }}
+          COMPANION: ${{ matrix.profile == 'python' && steps.collect_type_corpus_python.outcome || steps.collect_type_corpus_c_family.outcome }}
+        run: |
+          test "$CORPUS" = success
+          test "$PART" = extra || test "$COMPANION" = success
       - name: Enforce native consumer support
-        if: always() && (steps.consumer.outcome != 'success' || (matrix.profile == 'c-family' && (steps.ordinary_c.outcome != 'success' || steps.type_corpus_c_family.outcome != 'success' || steps.direct_proof_native.outcome != 'success' || steps.optional_parameters_native.outcome != 'success')) || (matrix.profile == 'python' && (steps.ordinary_python.outcome != 'success' || steps.type_corpus_python.outcome != 'success' || steps.direct_proof_language.outcome != 'success' || steps.optional_parameters_language.outcome != 'success')) || (matrix.profile == 'rust' && (steps.ordinary_rust.outcome != 'success' || steps.type_corpus_rust.outcome != 'success' || steps.direct_proof_language.outcome != 'success' || steps.optional_parameters_language.outcome != 'success')))
+        if: always() && (steps.consumer.outcome != 'success' || (matrix.profile == 'c-family' && (steps.ordinary_c.outcome != 'success' || steps.type_corpus_c_family.outcome != 'success' || steps.direct_proof_native.outcome != 'success' || steps.optional_parameters_native.outcome != 'success')) || (matrix.profile == 'python' && (steps.ordinary_python.outcome != 'success' || steps.type_corpus_python.outcome != 'success' || steps.direct_proof_language.outcome != 'success' || steps.optional_parameters_language.outcome != 'success')) || (matrix.profile == 'rust' && (steps.ordinary_rust.outcome != 'success' || steps.type_corpus_rust.outcome != 'success' || steps.direct_proof_language.outcome != 'success' || steps.optional_parameters_language.outcome != 'success'))) && matrix.part != 'extra'
         run: exit 1
 
       - name: Install and exercise compiled Lean host objects and asyncio tasks
         id: python_host_imports
-        if: ${{ !cancelled() && matrix.profile == 'python' && steps.collection_python311.outcome == 'success' && steps.collection_python312.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part != 'extra' && matrix.profile == 'python' && steps.collection_python311.outcome == 'success' && steps.collection_python312.outcome == 'success' }}
         timeout-minutes: 25
         env:
           LEAN_BRIDGE_BUILD_BACKEND: host
@@ -5459,7 +5549,7 @@ jobs:
           done
           exit "$status"
       - name: Verify installed Python worker bindings and host-object record fields
-        if: ${{ !cancelled() && matrix.profile == 'python' && steps.collection_python311.outcome == 'success' && steps.collection_python312.outcome == 'success' }}
+        if: ${{ !cancelled() && matrix.part != 'extra' && matrix.profile == 'python' && steps.collection_python311.outcome == 'success' && steps.collection_python312.outcome == 'success' }}
         timeout-minutes: 20
         env:
           LEAN_BRIDGE_BUILD_BACKEND: host
@@ -5489,7 +5579,7 @@ jobs:
         if: ${{ !cancelled() && matrix.profile == 'rust' && steps.rust_tasks.outcome != 'success' }}
         run: exit 1
       - name: Enforce installed C and C++ task results
-        if: ${{ !cancelled() && matrix.profile == 'c-family' && (steps.c_tasks.outcome != 'success' || steps.cpp_tasks.outcome != 'success' || steps.task_integers.outcome != 'success' || steps.task_resources.outcome != 'success') }}
+        if: ${{ !cancelled() && matrix.part != 'extra' && matrix.profile == 'c-family' && (steps.c_tasks.outcome != 'success' || steps.cpp_tasks.outcome != 'success' || steps.task_integers.outcome != 'success' || steps.task_resources.outcome != 'success') }}
         run: exit 1
       - *upload-command-timings
 
@@ -6065,11 +6155,21 @@ jobs:
           npm run test:ruby-host-workers || status=1
           npm run test:ruby-host-records || status=1
           exit "$status"
+      - name: Build and check both GMP variants for selected Ruby fixtures
+        if: github.event_name == 'workflow_dispatch' && inputs.lane == 'ruby' && inputs.reuse_gmp && matrix.profile == 'ruby'
+        id: fixture_gmp
+        run: node scripts/prepare-consumer-gmp.mjs
+      - name: Reject damaged and swapped GMP kits before reuse
+        if: steps.fixture_gmp.outcome == 'success'
+        env:
+          LEAN_BRIDGE_CONSUMER_GMP: ${{ steps.fixture_gmp.outputs.kits }}
+        run: node --test tests/helpers/private-gmp-kit.mjs
       - name: Compare installed Ruby corpus packages with fresh Lean results
         if: matrix.profile == 'ruby'
         id: type_corpus_ruby
         continue-on-error: true
         env:
+          LEAN_BRIDGE_CONSUMER_GMP: ${{ steps.fixture_gmp.outputs.kits }}
           LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           bash scripts/bootstrap-rust-ci.sh
@@ -7937,6 +8037,7 @@ jobs:
       - name: Validate all fourteen targets and publish the table
         if: always()
         env:
+          LEAN_BRIDGE_SPLIT_NATIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.split_native }}
           LEAN_BRIDGE_CONSUMER_NEEDS: ${{ toJSON(needs) }}
         run: node scripts/consumer-ci.mjs summary --baselines shared --results build/consumer-ci/results --output build/consumer-ci/report.json --workflow .github/workflows/consumer-matrix.yml
       - name: Upload the combined support report

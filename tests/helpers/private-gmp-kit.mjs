@@ -6,10 +6,11 @@ import {join} from "node:path";
 import test from "node:test";
 import {privateGmpKit,taskGmpKit} from "../../src/build/task-gmp.mjs";
 import {canonicalJson,sha256} from "../../src/capsule/node.mjs";
+import {consumerGmpEnvironment} from "./consumer-gmp.mjs";
 import {runNativeTool} from "./native-effect-consumers.mjs";
 
 test("public and isolated GMP are not interchangeable, even with a mislabeled ELF",async t=>{
-	const env=process.env,dir=await mkdtemp(join(tmpdir(),"private-linkage-"));
+	const env={...process.env,...consumerGmpEnvironment()},dir=await mkdtemp(join(tmpdir(),"private-linkage-"));
 	t.after(()=>rm(dir,{recursive: true,force: true}));
 	const root=env.LEAN_BRIDGE_PRIVATE_GMP_ROOT,pin=env.LEAN_BRIDGE_PRIVATE_GMP_SHA256,publicRoot=env.LEAN_BRIDGE_TASK_GMP_ROOT;
 	assert.ok(root&&pin&&publicRoot&&env.LEAN_BRIDGE_TASK_GMP_SHA256,"supply separately pinned private and public GMP producer kits");
@@ -50,4 +51,40 @@ int main(void) {
 	await writeFile(join(dir,"fixture.c"),"int identity_fixture(void) { return 1; }\n");
 	await runNativeTool(env.CC??"cc",["-shared","-fPIC","-Wl,-soname,libgmp-lean-bridge.so.10","fixture.c","-o","no-symbolic.so"],dir,env);
 	await wrongElf(await readFile(join(dir,"no-symbolic.so")),"missing-symbolic");
+});
+
+test("separate consumers stage byte-identical kits and reject damaged sources before writing", async t => {
+	const parent = await mkdtemp(join(tmpdir(), "consumer-kits-"));
+	t.after(() => rm(parent, { recursive: true, force: true }));
+	const environment = { ...process.env, ...consumerGmpEnvironment() };
+	for(const [name, stage] of [["TASK", taskGmpKit], ["PRIVATE", privateGmpKit]])
+	{
+		const variable = "LEAN_BRIDGE_" + name + "_GMP_ROOT";
+		const source = environment[variable], pin = environment["LEAN_BRIDGE_" + name + "_GMP_SHA256"];
+		assert.ok(source && pin);
+		const roots = [0, 1].map(i => join(parent, name + i));
+		const copies = await Promise.all(roots.map(root => stage({ root, environment })));
+		assert.deepEqual(copies.map(copy => copy.identity), [pin, pin]);
+		for(const [file, expected] of copies[0].files)
+		{
+			assert.deepEqual(await readFile(join(source, file)), expected);
+			for(const root of roots) assert.deepEqual(await readFile(join(root, file)), expected);
+		}
+		const file = "include/gmp.h", receipt = "share/lean-bridge/gmp.json";
+		const clone = roots[0], destination = join(parent, name + "-refused");
+		const refuse = async error => {
+			await assert.rejects(stage({ root: destination, environment: { ...environment, [variable]: clone } }), error);
+			await assert.rejects(readFile(join(destination, receipt)), { code: "ENOENT" });
+		};
+		await writeFile(join(clone, receipt), "{}");
+		await refuse(/receipt digest mismatch/u);
+		await writeFile(join(clone, receipt), copies[0].files.get(receipt));
+		const corrupt = Buffer.from(copies[0].files.get(file));
+		corrupt[0] ^= 1;
+		await writeFile(join(clone, file), corrupt);
+		await refuse(/payload differs/u);
+		await rm(join(clone, file));
+		await refuse({ code: "ENOENT" });
+		for(const root of [source, roots[1]]) assert.deepEqual(await readFile(join(root, file)), copies[0].files.get(file));
+	}
 });

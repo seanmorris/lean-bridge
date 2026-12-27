@@ -67,6 +67,14 @@ test("the CLI runs only two family suites, joins fourteen consumers, and reruns 
 	const diagnostic = join(root, "diagnostic.json");
 	await record(focus, "python", diagnostic);
 	assert.equal(JSON.parse(await readFile(diagnostic, "utf8")).schemaVersion, 2);
+	for(const status of ["success", "failure", "skipped", ""])
+	{
+		const path = join(root, "split-" + status + ".json");
+		await record({ ...focus, LEAN_BRIDGE_SPLIT_NATIVE: "true", LEAN_BRIDGE_COMPANION: status }, "python", path);
+		const result = JSON.parse(await readFile(path, "utf8"));
+		assert.equal(result.testResult, status === "success" ? "passed" : "failed");
+		assert.equal(result.performance.consumer, "python");
+	}
 	assert.equal(await readFile(calls, "utf8"),
 		"run test:consumer:native\nrun test:consumer:managed\nrun test:consumer:native\n");
 });
@@ -115,6 +123,28 @@ test("join fresh family measurements to exactly the originating profile", async 
 	assert.equal(joinBaselines(items, contract, { ...context, GITHUB_RUN_ATTEMPT: "2" }).length, 7);
 	assert.throws(() => collect(items.slice(1)));
 	assert.throws(() => collect([...items, items[0]]));
+	const trial = { ...context, LEAN_BRIDGE_SPLIT_NATIVE: "true" };
+	assert.throws(() => joinBaselines(items, contract, trial), /companion/u);
+	const split = items.map(item => ["python", "c-family"].includes(item.profile)
+		? { ...item, companion: "success" } : item);
+	assert.equal(joinBaselines(split, contract, trial).length, 7);
+	assert.throws(() => collect(split));
+	for(const item of split.filter(row => row.companion))
+	{
+		for(const companion of [undefined, "failed", "skipped", "cancelled", "unknown"])
+		{
+			const changed = split.map(row => row === item ? { ...item, companion } : row);
+			assert.throws(() => joinBaselines(changed, contract, trial), /companion/u);
+			const recorded = await profileEvidence(item.checks, contract, {
+				...trial, LEAN_BRIDGE_CI_FAMILY: "native"
+				, LEAN_BRIDGE_CI_PROFILE: item.profile
+				, LEAN_BRIDGE_COMPANION: companion
+			});
+			assert.equal(recorded.checks.testResult, "failed");
+			assert.equal(recorded.checks.realLeanExecution, false);
+			assert.equal(recorded.checks.packageInstallation, false);
+		}
+	}
 	const owner = items.find(row => row.profile === "rust");
 	for(const mutate of [
 		row => row.run = "16"

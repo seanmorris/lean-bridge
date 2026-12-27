@@ -50,7 +50,13 @@ block_open_pattern='^(for|while|until|if|case|select) '
 block_close_pattern='^(done|fi|esac)([ ;&|>]|$)'
 blank_pattern='^[[:space:]]*(#|$)'
 
-mapfile -t lines < "$source_script"
+if [[ -n ${LEAN_BRIDGE_CORPUS_PART:-} ]]; then
+	# Preserve original line numbers in failures and timings on both runners.
+	selected=$(node "${BASH_SOURCE[0]%/*}/../../../scripts/lib/consumer-partition.mjs" "$source_script") || exit 64
+	mapfile -t lines <<< "$selected"
+else
+	mapfile -t lines < "$source_script"
+fi
 kinds=()
 generated=()
 counts_test=0

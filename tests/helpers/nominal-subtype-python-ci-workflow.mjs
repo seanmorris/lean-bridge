@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 
-export const nominalSubtypePythonCiBlock = `      - name: Require nominal Python packages on both interpreter floors
+const originalBlock = `      - name: Require nominal Python packages on both interpreter floors
         if: matrix.profile == 'python'
         timeout-minutes: 45
         env:
@@ -25,7 +25,10 @@ export const nominalSubtypePythonCiBlock = `      - name: Require nominal Python
           if-no-files-found: error
           retention-days: 30
 `;
-const anchor = "      - name: Upload the real-Lean type corpus report\n        if: always() && matrix.profile == 'python'\n";
+const primary = " && matrix.part != 'extra'";
+export const nominalSubtypePythonCiBlock = originalBlock.replaceAll("matrix.profile == 'python'\n", "matrix.profile == 'python'" + primary + "\n");
+const split = source => source.includes("        part: [main]\n");
+const originalAnchor = "      - name: Upload the real-Lean type corpus report\n        if: always() && matrix.profile == 'python'\n";
 
 /**
  * Add required acceptance without replacing any older producer or upload.
@@ -34,8 +37,9 @@ const anchor = "      - name: Upload the real-Lean type corpus report\n        i
  */
 export const enableNominalSubtypePythonWorkflow = source => {
 	assert.ok(!source.includes("run-nominal-subtype-python-ci.sh"));
+	const anchor = split(source) ? originalAnchor.trimEnd() + primary + "\n" : originalAnchor;
 	assert.equal(source.split(anchor).length, 2);
-	return source.replace(anchor, () => nominalSubtypePythonCiBlock + anchor);
+	return source.replace(anchor, () => (split(source) ? nominalSubtypePythonCiBlock : originalBlock) + anchor);
 };
 
 /**
@@ -44,8 +48,9 @@ export const enableNominalSubtypePythonWorkflow = source => {
  * @param source - Complete current workflow.
  */
 export const disableNominalSubtypePythonWorkflow = source => {
-	assert.equal(source.split(nominalSubtypePythonCiBlock).length, 2);
-	return source.replace(nominalSubtypePythonCiBlock, "");
+	const block = split(source) ? nominalSubtypePythonCiBlock : originalBlock;
+	assert.equal(source.split(block).length, 2);
+	return source.replace(block, "");
 };
 
 /**
