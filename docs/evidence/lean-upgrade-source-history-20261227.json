@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "e5e48698931c7c3e98e33253e213bc6b3002f2f4",
+  "release": "8b87dd664d4324a10143e8798fac52a972627e5e",
   "schemaVersion": 1,
   "updates": [
     {
@@ -3892,7 +3892,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "85bca4ba477423d68fef02096373dd7ebac6bf3c34f8ea8e8cf2ace2b6d3e942",
+      "currentSha256": "ca50852fd62b7653635e48360f6757dba665aa587619a0d420214e0059e6fec2",
       "edits": [
         {
           "current": "          \"sha256\": \"640aaa75aec02d3ce2a6498018c0dbd50eba702ef269c47cc7444b0c4c63df64\"\n",
@@ -4950,7 +4950,7 @@
           "start": 757874
         },
         {
-          "current": "          \"sha256\": \"53e5590a8b3326c7902e3840f188c9b11ee73976b0c26e979ad921bf16041e01\"\n",
+          "current": "          \"sha256\": \"c4548d7800316a5c143fd7882cb13c2753b2f860f484924ff070e1ba14855722\"\n",
           "previous": "          \"sha256\": \"530ac31818c6adc1ceced2747df22bb78328a450fefd3a3a982e0149eed4c5c2\"\n",
           "start": 759516
         },
@@ -6689,7 +6689,7 @@
       "previousSha256": "2a5b3d16126b778aca96603e90d6dbcabfaa0c40c639d0066c7c6838d4b6b320"
     },
     {
-      "currentSha256": "53e5590a8b3326c7902e3840f188c9b11ee73976b0c26e979ad921bf16041e01",
+      "currentSha256": "c4548d7800316a5c143fd7882cb13c2753b2f860f484924ff070e1ba14855722",
       "edits": [
         {
           "current": "              # Lean 4.37 configures Git-backed checker targets even when\n              # only leanrt and Init are built. None of them is fetched.\n              git\n",
@@ -6697,9 +6697,19 @@
           "start": 37742
         },
         {
+          "current": "              export LEAN_AR='${pkgs.lib.getBin pkgs.llvm}/bin/llvm-ar'\n",
+          "previous": "",
+          "start": 38378
+        },
+        {
           "current": "              git # Required at configure time, as in native-core-artifacts.\n",
           "previous": "",
-          "start": 45039
+          "start": 45111
+        },
+        {
+          "current": "              export LEAN_AR='${pkgs.lib.getBin pkgs.llvm}/bin/llvm-ar'\n",
+          "previous": "",
+          "start": 45705
         }
       ],
       "path": "flake.nix",
@@ -7143,6 +7153,23 @@
       ],
       "path": "scripts/lib/python-counting-protocols.mjs",
       "previousSha256": "7ed28a93dfa925d6c44050203280b05a885329522e5b065062556b013f551d32"
+    },
+    {
+      "currentSha256": "4da22a53b4426a3a9266b823fb790c1bcb5a867457be05084c7656b2c46feb2d",
+      "edits": [
+        {
+          "current": "import {beforeInstalledReleaseSource} from \"../../tests/helpers/installed-release-source-history.mjs\";\n",
+          "previous": "",
+          "start": 265
+        },
+        {
+          "current": "\t// Both historical installers used Lean 4.32.2. Rewind only the recorded\n\t// toolchain transition; the aggregate source-set digest still checks every byte.\n\tconst toolchain=lane.fixture+\"/lean-toolchain\";\n\tfor(const p of paths)\n\t{\n\t\tconst bytes=await readFile(new URL(\"../../\"+p,import.meta.url));\n\t\tsources[p]=sha256(p===toolchain?beforeInstalledReleaseSource(p,bytes,sha256(\"leanprover/lean4:v4.32.2\\n\")):bytes);\n\t}\n",
+          "previous": "\tfor(const p of paths)sources[p]=sha256(await readFile(new URL(\"../../\"+p,import.meta.url)));\n",
+          "start": 4060
+        }
+      ],
+      "path": "scripts/lib/stock-portable-fin-evidence.mjs",
+      "previousSha256": "ba83d35858827f4351d8a5fdd8cc8190457446fd2541f0f76882e692148e8c67"
     },
     {
       "currentSha256": "027e306d2cf9e87e5269130a8ad4f354a8c9208805361ae750c4a6e166645f2d",
@@ -11336,10 +11363,10 @@
       "previousSha256": "4c2accf65f4ef9c701832cf98ba78cba091c7dfd42b45930a0a3406ed8423114"
     },
     {
-      "currentSha256": "8256f3c6cec66e0ed2d93e73b79bed34108fafd0341d42b828c54ed11b72b8c6",
+      "currentSha256": "376f87341cb9d6976b4493d2ed9c193fb3c83f0da4784eb4792c2eff3513a0f4",
       "edits": [
         {
-          "current": "import { phpWasmCopiedPins } from \"../src/build/php-wasm-copied-artifacts.mjs\";\nimport { pinnedCompiledLean } from \"../src/build/elaborated-component.mjs\";\nimport { threadedTaskPatch } from \"../src/release/javascript-wasm-task-inputs.mjs\";\n\ntest(\"the CLI, compiler inputs, and locked builds use the same Lean sources and patch order\", async () => {\n\tconst file = path => readFile(path, \"utf8\");\n\tconst json = async path => JSON.parse(await file(path));\n\tconst { lean, libuv } = (await json(\"bridge.config.json\")).toolchains;\n\tconst bootstrap = await file(\"scripts/bootstrap-toolchains.sh\");\n\tconst nix = await file(\"nix/wasm-toolchain.nix\");\n\tconst runtime = await file(\"scripts/lean-runtime-config.sh\");\n\tconst toolchain = \"leanprover/lean4:\" + lean.version;\n\tassert.equal((await file(\"lean-toolchain\")).trim(), toolchain);\n\tassert.ok(bootstrap.includes(\"LEAN_TOOLCHAIN=\" + toolchain + \"\\n\"));\n\tassert.ok(bootstrap.includes(\"LEAN_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.ok(nix.includes(`leanVersion = \"${lean.version.slice(1)}\";`));\n\tassert.ok(nix.includes(`leanCommit = \"${lean.commit}\";`));\n\tassert.ok(nix.includes(`libuvCommit = \"${libuv.commit}\";`));\n\tconst archive = bootstrap.match(/^LEAN_ARCHIVE_SHA256=([0-9a-f]{64})$/mu)[1];\n\tassert.ok(nix.includes(`hash = \"sha256-${Buffer.from(archive, \"hex\").toString(\"base64\")}\";`));\n\tassert.ok(nix.includes(bootstrap.match(/^LEAN_ARCHIVE_API_URL=(.+)$/mu)[1]));\n\tassert.ok(runtime.includes(\"LEAN_WASM_LEAN_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.ok(runtime.includes(\"LEAN_WASM_LIBUV_COMMIT=\" + libuv.commit + \"\\n\"));\n\tassert.ok((await file(\"scripts/build-lean-native-runtime.sh\")).includes(\"LEAN_NATIVE_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.equal((await json(\"config/lean-init-sources.v1.json\")).leanCommit, lean.commit);\n\tassert.equal(pinnedCompiledLean, lean.commit);\n\tassert.deepEqual([...runtime.matchAll(/\"\\$LEAN_WASM_PROJECT_ROOT\\/(patches\\/[^\"]+\\.patch)\"/gu)].map(m => m[1]), lean.patches);\n\tfor(const path of [\"package.json\", \"config/cli-package.v1.json\"])\n\t\tassert.deepEqual((await json(path)).files.filter(name => name.endsWith(\".patch\")), lean.patches);\n\tconst digests = await Promise.all(lean.patches.map(async path => sha256(await readFile(path)) + \"\\n\"));\n\tconst patchSet = sha256(digests.join(\"\"));\n\tassert.equal(threadedTaskPatch, patchSet);\n\tfor(const target of [pins, phpWasmCopiedPins, (await json(\"poc/lean-link-spike/graph-lock.json\")).runtime])\n\t{\n\t\tassert.equal(target.leanCommit, lean.commit);\n\t\tassert.equal(target.patchSetSha256, patchSet);\n\t}\n});\n\ntest(\"native runtime derivations can configure Lean's optional Git projects offline\", async () => {\n\tconst flake = await readFile(\"flake.nix\", \"utf8\");\n\tfor(const target of [\"native-core-artifacts\", \"php-native-package\"])\n\t{\n\t\tconst block = flake.split(target + \" = pkgs.stdenvNoCC.mkDerivation {\")[1]?.split(\"dontConfigure =\", 1)[0];\n\t\tconst inputs = block?.match(/nativeBuildInputs\\s*=\\s*with pkgs;\\s*\\[([^\\]]+)\\]/u)?.[1];\n\t\tassert.ok(inputs?.replace(/#.*$/gmu, \"\").split(/\\s+/u).includes(\"git\"), target);\n\t}\n});\n",
+          "current": "import { phpWasmCopiedPins } from \"../src/build/php-wasm-copied-artifacts.mjs\";\nimport { pinnedCompiledLean } from \"../src/build/elaborated-component.mjs\";\nimport { threadedTaskPatch } from \"../src/release/javascript-wasm-task-inputs.mjs\";\n\ntest(\"the CLI, compiler inputs, and locked builds use the same Lean sources and patch order\", async () => {\n\tconst file = path => readFile(path, \"utf8\");\n\tconst json = async path => JSON.parse(await file(path));\n\tconst { lean, libuv } = (await json(\"bridge.config.json\")).toolchains;\n\tconst bootstrap = await file(\"scripts/bootstrap-toolchains.sh\");\n\tconst nix = await file(\"nix/wasm-toolchain.nix\");\n\tconst runtime = await file(\"scripts/lean-runtime-config.sh\");\n\tconst toolchain = \"leanprover/lean4:\" + lean.version;\n\tassert.equal((await file(\"lean-toolchain\")).trim(), toolchain);\n\tassert.ok(bootstrap.includes(\"LEAN_TOOLCHAIN=\" + toolchain + \"\\n\"));\n\tassert.ok(bootstrap.includes(\"LEAN_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.ok(nix.includes(`leanVersion = \"${lean.version.slice(1)}\";`));\n\tassert.ok(nix.includes(`leanCommit = \"${lean.commit}\";`));\n\tassert.ok(nix.includes(`libuvCommit = \"${libuv.commit}\";`));\n\tconst archive = bootstrap.match(/^LEAN_ARCHIVE_SHA256=([0-9a-f]{64})$/mu)[1];\n\tassert.ok(nix.includes(`hash = \"sha256-${Buffer.from(archive, \"hex\").toString(\"base64\")}\";`));\n\tassert.ok(nix.includes(bootstrap.match(/^LEAN_ARCHIVE_API_URL=(.+)$/mu)[1]));\n\tassert.ok(runtime.includes(\"LEAN_WASM_LEAN_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.ok(runtime.includes(\"LEAN_WASM_LIBUV_COMMIT=\" + libuv.commit + \"\\n\"));\n\tassert.ok((await file(\"scripts/build-lean-native-runtime.sh\")).includes(\"LEAN_NATIVE_COMMIT=\" + lean.commit + \"\\n\"));\n\tassert.equal((await json(\"config/lean-init-sources.v1.json\")).leanCommit, lean.commit);\n\tassert.equal(pinnedCompiledLean, lean.commit);\n\tassert.deepEqual([...runtime.matchAll(/\"\\$LEAN_WASM_PROJECT_ROOT\\/(patches\\/[^\"]+\\.patch)\"/gu)].map(m => m[1]), lean.patches);\n\tfor(const path of [\"package.json\", \"config/cli-package.v1.json\"])\n\t\tassert.deepEqual((await json(path)).files.filter(name => name.endsWith(\".patch\")), lean.patches);\n\tconst digests = await Promise.all(lean.patches.map(async path => sha256(await readFile(path)) + \"\\n\"));\n\tconst patchSet = sha256(digests.join(\"\"));\n\tassert.equal(threadedTaskPatch, patchSet);\n\tfor(const target of [pins, phpWasmCopiedPins, (await json(\"poc/lean-link-spike/graph-lock.json\")).runtime])\n\t{\n\t\tassert.equal(target.leanCommit, lean.commit);\n\t\tassert.equal(target.patchSetSha256, patchSet);\n\t}\n});\n\ntest(\"native runtime derivations configure offline and use the native LLVM archiver\", async () => {\n\tconst flake = await readFile(\"flake.nix\", \"utf8\");\n\tfor(const target of [\"native-core-artifacts\", \"php-native-package\"])\n\t{\n\t\tconst block = flake.split(target + \" = pkgs.stdenvNoCC.mkDerivation {\")[1]?.split(\"\\n          };\", 1)[0];\n\t\tconst inputs = block?.match(/nativeBuildInputs\\s*=\\s*with pkgs;\\s*\\[([^\\]]+)\\]/u)?.[1];\n\t\tassert.ok(inputs?.replace(/#.*$/gmu, \"\").split(/\\s+/u).includes(\"git\"), target);\n\t\tassert.ok(block.includes(\"export LEAN_AR='${pkgs.lib.getBin pkgs.llvm}/bin/llvm-ar'\"), target);\n\t}\n});\n",
           "previous": "",
           "start": 707
         }
