@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "6d5295e92a9a4327649c9b9775b94b3b60472340",
+  "release": "6e57ec76a3141255f58057e0df0a63f648e69556",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6334,7 +6334,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "82e54658fdd1c9d16107e4ca7998f48c3876dc3d2e709a8c770660b75c80ffd6",
+      "currentSha256": "221be2730ad7faccc04cf537acb3897bf8e2d7e70cfafe39aaded83f0388fc28",
       "edits": [
         {
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
@@ -8405,6 +8405,11 @@
           "current": "          \"sha256\": \"455beb0c5a5d8ba156b993bebba03d2298ead9c34b04cca588094f4c59cda6b6\"\n",
           "previous": "          \"sha256\": \"4d65293ee8f790d613ef899d540c7149eda5144c5fcbd01e67bfc4506efe832c\"\n",
           "start": 1051066
+        },
+        {
+          "current": "          \"sha256\": \"3d3cbc15b760b7b0e0e14f3682ac7d3b46ba78ecec04f58872f506df337a32ff\"\n",
+          "previous": "          \"sha256\": \"d4ad36273ade6791a45c2952fe6b0e55fc048851e6913cd8e842313838798244\"\n",
+          "start": 1054846
         },
         {
           "current": "          \"sha256\": \"965e083a79adec4dc0ac4d7b296422eb6b0fac6df751ac385b14969f051fa593\"\n",
@@ -11565,6 +11570,28 @@
       ],
       "path": "src/release/cli-npm-package.mjs",
       "previousSha256": "bf9ca0e1a9021208982511c3c11d8d0ee294ccb8ac28cc3a1160f157166b6508"
+    },
+    {
+      "currentSha256": "3d3cbc15b760b7b0e0e14f3682ac7d3b46ba78ecec04f58872f506df337a32ff",
+      "edits": [
+        {
+          "current": "import zlib, { deflateRawSync } from \"node:zlib\";\n",
+          "previous": "import { deflateRawSync } from \"node:zlib\";\n",
+          "start": 90
+        },
+        {
+          "current": "const crc32 = zlib.crc32 ?? (bytes => {\n",
+          "previous": "const crc32 = bytes => {\n",
+          "start": 443
+        },
+        {
+          "current": "});\n",
+          "previous": "};\n",
+          "start": 617
+        }
+      ],
+      "path": "src/release/deterministic-zip.mjs",
+      "previousSha256": "d4ad36273ade6791a45c2952fe6b0e55fc048851e6913cd8e842313838798244"
     },
     {
       "currentSha256": "00aad0c7ac8731e21691f9abd942f224cddccbaa54bf5ca29140b4c0eb88e59b",
@@ -16470,6 +16497,28 @@
       ],
       "path": "tests/lean-project-analyzer.test.mjs",
       "previousSha256": "51d5ffefa8960f9591e1995df294bcab986398553a6943e2ecd03721363facd2"
+    },
+    {
+      "currentSha256": "6cd22fc5ec67b3e4c2768b156b921922ddd350f7dd1430dd84dc7221b1bb2263",
+      "edits": [
+        {
+          "current": "import { mkdir, mkdtemp, readFile, rm, writeFile } from \"node:fs/promises\";\n",
+          "previous": "import { mkdtemp, readFile, rm } from \"node:fs/promises\";\n",
+          "start": 110
+        },
+        {
+          "current": "import zlib from \"node:zlib\";\n",
+          "previous": "",
+          "start": 284
+        },
+        {
+          "current": "test(\"native and fallback CRC32 produce identical complete package archives\", async t => {\n\tconst directory = await mkdtemp(join(tmpdir(), \"lean-bridge-zip-\"));\n\tt.after(() => rm(directory, { recursive: true, force: true }));\n\tconst input = { directory, sourceDateEpoch: 1786261809 };\n\t// Load the writer once with each API surface, without changing other imports.\n\tconst native = zlib.crc32;\n\tlet fallback;\n\ttry\n\t{\n\t\tzlib.crc32 = undefined;\n\t\tfallback = (await import(\"../src/release/deterministic-zip.mjs?fallback\")).createDeterministicZip;\n\t}\n\tfinally\n\t{ zlib.crc32 = native; }\n\tconst { createDeterministicZip } = await import(\"../src/release/deterministic-zip.mjs\");\n\tawait writeFile(join(directory, \"123\"), \"123456789\");\n\tassert.equal((await fallback(input)).readUInt32LE(14), 0xcbf43926);\n\tfor(const [folder, file] of [[\"demo.dist-info\", \"RECORD\"], [\"META-INF\", \"MANIFEST.MF\"], [\"lib\", \"λ.dll\"]])\n\t{\n\t\tawait mkdir(join(directory, folder));\n\t\tawait writeFile(join(directory, folder, file), file === \"RECORD\" ? \"\" : Buffer.from([0, 255, 128, 1]));\n\t\tassert.deepEqual(await createDeterministicZip(input), await fallback(input));\n\t}\n});\n\n",
+          "previous": "",
+          "start": 925
+        }
+      ],
+      "path": "tests/managed-registry-package.test.mjs",
+      "previousSha256": "6673d7fc9539a24dad9b0fa903397aa7fb9ba664aa8b090327c51fab40079528"
     },
     {
       "currentSha256": "face743a0256bc2b45bddf43181db91fed86271bec51cc488c7f92a5e27ea925",
