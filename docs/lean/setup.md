@@ -1,20 +1,20 @@
 # Set up the author tools
 
-By default every target builds in Docker or native Nix, which supply Lean 4.32.2 and every compiler a package needs. Install Node 22, Git, and either Docker or, on x86-64 Linux, Nix. [Select the build backend](#select-the-build-backend) explains the choice. The table lists the tools a build needs only with `LEAN_BRIDGE_BUILD_BACKEND=host`, which builds with this machine's tools for local work and cannot be published.
+By default every target builds in Docker or native Nix, which supply Lean 4.37.1 and every compiler a package needs. Install Node 22, Git, and either Docker or, on x86-64 Linux, Nix. [Select the build backend](#select-the-build-backend) explains the choice. The table lists the tools a build needs only with `LEAN_BRIDGE_BUILD_BACKEND=host`, which builds with this machine's tools for local work and cannot be published.
 
 | Target | Host build tools | Runtime preparation |
 | --- | --- | --- |
 | [JavaScript / TypeScript (npm)](../publish/npm.md) | The local author SDK, for [owned values](../publish/npm.md#build-owned-value-npm-packages), IO, host imports, tasks, and async iterators. npm packages of primitive values have no host build. | Use the runtime for your npm profile. The isolated engine supplies its own compiler. |
-| Perl (CPAN) | Lean 4.32.2, a C compiler, and the selected Perl interpreters on x86-64 Linux with glibc 2.38 or newer | A host build prepares XS variants for the selected Perls. Docker and Nix builds ship the XS as source, compiled when the package installs. |
+| Perl (CPAN) | Lean 4.37.1, a C compiler, and the selected Perl interpreters on x86-64 Linux with glibc 2.38 or newer | A host build prepares XS variants for the selected Perls. Docker and Nix builds ship the XS as source, compiled when the package installs. |
 | Python | The C author tools plus Python 3.11 or newer; see [PyPI](../publish/pypi.md#build-an-ordinary-lean-project) | The wheel includes its native libraries and loads a shared runtime automatically. |
 | Rust | The C author tools, Rust 1.90+ and Cargo; see [Cargo](../publish/cargo.md#build-an-ordinary-lean-project) | The crate embeds its native libraries and loads a shared runtime automatically. |
-| C | Lean 4.32.2, a C11 compiler, and binutils on Linux x86-64; see [C packages](../publish/c.md) | The native build includes the matching runtime in the archive. |
+| C | Lean 4.37.1, a C11 compiler, and binutils on Linux x86-64; see [C packages](../publish/c.md) | The native build includes the matching runtime in the archive. |
 | C++ | The C author tools plus a C++20 compiler; see [C++ packages](../publish/cpp.md) | C and C++ share one native component and runtime. |
 | C# / .NET | The C author tools plus .NET SDK 8; see [NuGet](../publish/nuget.md#build-an-ordinary-lean-project) | The package includes the matching native library and runtime. |
 | Java and Kotlin | The C author tools plus JDK 22; Maven and Kotlin tooling for their examples; see [Maven](../publish/maven.md#build-an-ordinary-lean-project) | The JAR includes the matching native library and runtime. |
 | Ruby | The C author tools plus Ruby 3.3 and RubyGems; see [RubyGems](../publish/rubygems.md#build-an-ordinary-lean-project) | The gem includes the matching native library and runtime. |
 | Native PHP | The C author tools and PHP 8.2+; see [PHP](../publish/php.md#build-an-ordinary-lean-project). Composer and FFI for installed acceptance. | Ordinary CLI packages bundle native libraries and load them automatically. The Alpha Zend recipe additionally needs PHP headers. |
-| PHP-Wasm | Lean 4.32.2 and the pinned Emscripten 3.1.68 installation; see [PHP](../publish/php.md#build-an-ordinary-php-wasm-package) | Use the CLI's bundled runtime and configured PHP headers, or a separate prepared compiler-input bundle. |
+| PHP-Wasm | Lean 4.37.1 and the pinned Emscripten 3.1.68 installation; see [PHP](../publish/php.md#build-an-ordinary-php-wasm-package) | Use the CLI's bundled runtime and configured PHP headers, or a separate prepared compiler-input bundle. |
 | WIT / WASI | The C author tools, wasm-tools 1.245.1 and Wasmtime C API 42.0.1; see [WIT / WASI](../publish/wit-wasi.md#build-an-ordinary-lean-project) | The archive includes the executable adapter, native host, and runtime. |
 
 For Perl, use the [native build configuration and toolchain selection](../publish/cpan.md#build-an-ordinary-lean-project). The Nix `perl-build-engine` supplies the pinned compiler environment. The Wasm runtime checks below apply to npm only.
@@ -108,11 +108,11 @@ df -h "$LEAN_BRIDGE_WORK"
 If your Lean development environment uses elan, install and check the tutorial's compiler:
 
 ```sh
-elan toolchain install leanprover/lean4:v4.32.2
-elan run leanprover/lean4:v4.32.2 lean --version
+elan toolchain install leanprover/lean4:v4.37.1
+elan run leanprover/lean4:v4.37.1 lean --version
 ```
 
-The tutorial's `lean-toolchain` file selects that version when you run `lean` from its project directory. If you use a direct compiler installation, check `lean --version` and confirm `4.32.2`.
+The tutorial's `lean-toolchain` file selects that version when you run `lean` from its project directory. If you use a direct compiler installation, check `lean --version` and confirm `4.37.1`.
 
 Continue with [a new component](first-component.md) or [an existing library](existing-package.md). The checkout setup has moved to Contributing; the links below preserve its existing bookmarks.
 
