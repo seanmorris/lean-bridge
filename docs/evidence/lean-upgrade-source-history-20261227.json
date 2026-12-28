@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "196443c5cc7387615d21a6b2f4164b3b3e6bb742",
+  "release": "b0f04f962bc0d42e8498d9c5fc8640af113bb502",
   "schemaVersion": 1,
   "updates": [
     {
@@ -14,6 +14,66 @@
       ],
       "path": ".github/actions/consumer-toolchains/action.yml",
       "previousSha256": "f9385535568d3292ed2db96bdb4355bdbb3f9ca44f4bffe6ee7648266a1ff2b7"
+    },
+    {
+      "currentSha256": "358e9e136297fee3adb71f8860ef9485965be506aca3940c74c0f123ba02e2ba",
+      "edits": [
+        {
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n            /docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json\n",
+          "previous": "",
+          "start": 1029
+        }
+      ],
+      "path": ".github/workflows/php-wasm-callback-entry.yml",
+      "previousSha256": "08f38ef3afca691b4c5dec539cb7d99e8ff6ce1b654e9eae3811049b81697c63"
+    },
+    {
+      "currentSha256": "9c77244636ee92a48cccc1e55139dbb132df25fddc90fccab254a3f8b2bf34d5",
+      "edits": [
+        {
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": "",
+          "start": 1206
+        }
+      ],
+      "path": ".github/workflows/php-wasm-indexed-refinement-entry.yml",
+      "previousSha256": "8669ae01e85a097f0f8845b741008e0989b9779fdd57e697410ca47c8af5210e"
+    },
+    {
+      "currentSha256": "1419a17bdd586359097626e903bb62271c1db2566108f54ba8ccaa23774cb8f4",
+      "edits": [
+        {
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": "",
+          "start": 1075
+        }
+      ],
+      "path": ".github/workflows/php-wasm-owned-refinement-entry.yml",
+      "previousSha256": "d3c85be930eecf88100f9312b7467fbbfda628d000935da9748d96112781d4c2"
+    },
+    {
+      "currentSha256": "a152d6c49b0ae61a53a176bdfe2102eacbf7c0c15357226214cad6a1c6b2a93b",
+      "edits": [
+        {
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": "",
+          "start": 2407
+        }
+      ],
+      "path": ".github/workflows/php-wasm-refinement-entry-promotion.yml",
+      "previousSha256": "0a480f5a9829f95902fcdee35f122cce3e3bfe82a13e71d24762ff31847817d5"
+    },
+    {
+      "currentSha256": "ae5b2eb79dc578d8046d487960f499c165846266a10da12c0634c20daa5cdc7d",
+      "edits": [
+        {
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": "",
+          "start": 1128
+        }
+      ],
+      "path": ".github/workflows/php-wasm-refinement-entry.yml",
+      "previousSha256": "1c88256991e99519e66fbf38af596c1d4911e3102babcd0009062d48bc9033fc"
     },
     {
       "currentSha256": "b913e8883feda7f136a6e53d74b52f35808d7219147cf147339492b6aeb6ac45",
@@ -6334,7 +6394,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "221be2730ad7faccc04cf537acb3897bf8e2d7e70cfafe39aaded83f0388fc28",
+      "currentSha256": "d1861018db69dc756f4262cfd4c6d4a1ebe7aa7b1de7cf0bc46e789a01fbb59e",
       "edits": [
         {
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
@@ -10335,6 +10395,16 @@
           "current": "          \"sha256\": \"062b33cc8174a14e7fe4d09126cd27513c5d910c9ee8de57cff7b5b8588e7922\"\n",
           "previous": "          \"sha256\": \"3f054c7bf2c363df154282faf60d6c5c568b1d915597a9ceb44c6472a2a8a924\"\n",
           "start": 75732195
+        },
+        {
+          "current": "          \"sha256\": \"a152d6c49b0ae61a53a176bdfe2102eacbf7c0c15357226214cad6a1c6b2a93b\"\n",
+          "previous": "          \"sha256\": \"0a480f5a9829f95902fcdee35f122cce3e3bfe82a13e71d24762ff31847817d5\"\n",
+          "start": 75740340
+        },
+        {
+          "current": "          \"sha256\": \"25bc42341a58f5fe5d1483e84996864130e325709ed865370175010ce6b57ccc\"\n",
+          "previous": "          \"sha256\": \"a67313f82b83a07932efa51b4307d89634cc7588ea9344ea6016b6050f34dfa9\"\n",
+          "start": 75740894
         },
         {
           "current": "          \"sha256\": \"efb0b058f53f008cb85f7508a586f2bf8a72b70ee06cd0787765478d4907a732\"\n",
@@ -15574,6 +15644,23 @@
       "previousSha256": "edb2376bff9ce17a245ea14a58ba11be662f914a7d3b1dc5a357803d71658c7c"
     },
     {
+      "currentSha256": "2872acecab536357678d302f1a4816236cc6313ac199f591ed68f643c20621a0",
+      "edits": [
+        {
+          "current": "import { assertPhpWasmEntryCheckout } from \"./php-wasm-refinement-ci-matrix.mjs\";\n",
+          "previous": "",
+          "start": 205
+        },
+        {
+          "current": "\t// The checkout includes a single historical callback model. Only the\n\t// exact checkout may refer to it, never a command in this workflow.\n\tconst checkout = assertPhpWasmEntryCheckout(entryWorkflow, true);\n\tassert.doesNotMatch(entryWorkflow.replace(checkout, \"\")\n\t\t, /php-wasm-callback-entry-installed|callback-refinements-php-wasm/u);\n",
+          "previous": "\tassert.doesNotMatch(entryWorkflow, /php-wasm-callback-entry-installed|callback-refinements-php-wasm/u);\n",
+          "start": 3845
+        }
+      ],
+      "path": "tests/helpers/php-wasm-callback-entry-ci-tests.mjs",
+      "previousSha256": "e5e2e180b5a81a2f25fee2c2a760ca61470762d590ee8bb436b76bdd8946b975"
+    },
+    {
       "currentSha256": "3ad5b1e67065208e63446f0a0d8c5fd4602122143bf467108795246da43a27c7",
       "edits": [
         {
@@ -15691,6 +15778,40 @@
       "previousSha256": "61fd78e4eb065a4e26298b360aab579c0710d55b46a0ef810c3d9ba1b18604fc"
     },
     {
+      "currentSha256": "e8645a1b561e74b42d4f055a014ee36ea1f8f1c88e528e74219d2f5f190c94be",
+      "edits": [
+        {
+          "current": "\t\t\tmutations.push(source.replace(\"          filter: blob:none\\n\", \"\"));\n\t\t\tmutations.push(source.replace(\"sparse-checkout-cone-mode: false\", \"sparse-checkout-cone-mode: true\"));\n\t\t\tmutations.push(source.replace(\"            !/docs/evidence/*\\n\", \"\"));\n\t\t\tmutations.push(source.replace(\"            /docs/evidence/*/index.json\\n\", \"\"));\n\t\t\tmutations.push(source.replace(\"            /docs/evidence/*.md\\n\", \"            /docs/evidence/\\n\"));\n\t\t\tif(lane.id === \"php-wasm-callback-entry\")\n\t\t\t\tmutations.push(source.replace(\"/build-0/model.json\", \"/build-1/model.json\"));\n",
+          "previous": "",
+          "start": 5016
+        },
+        {
+          "current": "\tassert.equal(controls, 519);\n",
+          "previous": "\tassert.equal(controls, 498);\n",
+          "start": 8559
+        }
+      ],
+      "path": "tests/helpers/php-wasm-refinement-ci-matrix-tests.mjs",
+      "previousSha256": "a4add98b01c3885bd47ac6f32de966ce751cdf69f556890de36ff8c31fd122e5"
+    },
+    {
+      "currentSha256": "4b1f8b21df7103df6153582f7d5b26a4816dc4e22e8d1cc8c623496b7feb6d62",
+      "edits": [
+        {
+          "current": "/**\n * Entry probes and promotion use this run's packages and reports. Keep\n * history and the shared indexes without checking out old release payloads.\n *\n * @param job - One entry producer or its promotion job.\n * @param [callback] - Include the reviewed model read by the callback selection tests.\n * @returns {string} The exact checkout block for tests that inspect the other steps.\n */\nexport const assertPhpWasmEntryCheckout = (job, callback = false) => {\n\tconst model = \"/docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json\";\n\tconst checkout = job.match(/^ {8}uses: actions\\/checkout@v6\\n {8}with:\\n((?: {10}.*\\n)+)/mu);\n\tassert.ok(checkout, \"PHP-Wasm entry checkout\");\n\tassert.equal(checkout[1], `          fetch-depth: 0\n          persist-credentials: false\n          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n${callback ? \"            \" + model + \"\\n\" : \"\"}`);\n\treturn checkout[0];\n};\n\n",
+          "previous": "",
+          "start": 16305
+        },
+        {
+          "current": "\t\tassertPhpWasmEntryCheckout(job, lane.id === \"php-wasm-callback-entry\");\n",
+          "previous": "",
+          "start": 19665
+        }
+      ],
+      "path": "tests/helpers/php-wasm-refinement-ci-matrix.mjs",
+      "previousSha256": "3c17404e62e194d76e119247cce554be4d3c80d1ae6bdc1bab9327cf448c8ac3"
+    },
+    {
       "currentSha256": "42a4f045f8a7dd627eed15feb229d8aeb691f098383a2445d6f119c2aa2ac85e",
       "edits": [
         {
@@ -15743,6 +15864,35 @@
       ],
       "path": "tests/helpers/php-wasm-refinement-entry-hosted-replay.mjs",
       "previousSha256": "6c4dc1c9a21a1ef70ae289fcbe5a2d848adaaad06699a6d985d8f709f22dca55"
+    },
+    {
+      "currentSha256": "03b280e55462c052e92d906f5b205745c822cfcc5766fd3985d918039431db96",
+      "edits": [
+        {
+          "current": "\t\t, [\"          filter: blob:none\\n\", \"\"]\n\t\t, [\"          sparse-checkout-cone-mode: false\\n\", \"\"]\n\t\t, [\"            !/docs/evidence/*\\n\", \"\"]\n\t\t, [\"            /docs/evidence/*.json\\n\", \"\"]\n\t\t, [\"            /docs/evidence/*/index.json\\n\", \"            /docs/evidence/*/\\n\"]\n",
+          "previous": "",
+          "start": 3614
+        }
+      ],
+      "path": "tests/helpers/php-wasm-refinement-entry-promotion-ci-tests.mjs",
+      "previousSha256": "2d889eb8faa9a4e8e51f59bc566bf46093b0798e7a5f19ca7d8edebedb696902"
+    },
+    {
+      "currentSha256": "25bc42341a58f5fe5d1483e84996864130e325709ed865370175010ce6b57ccc",
+      "edits": [
+        {
+          "current": "import { assertPhpWasmEntryCheckout, phpWasmRefinementCiMatrix } from \"./php-wasm-refinement-ci-matrix.mjs\";\n",
+          "previous": "import { phpWasmRefinementCiMatrix } from \"./php-wasm-refinement-ci-matrix.mjs\";\n",
+          "start": 156
+        },
+        {
+          "current": "\tassertPhpWasmEntryCheckout(promote);\n",
+          "previous": "",
+          "start": 3241
+        }
+      ],
+      "path": "tests/helpers/php-wasm-refinement-entry-promotion-ci.mjs",
+      "previousSha256": "a67313f82b83a07932efa51b4307d89634cc7588ea9344ea6016b6050f34dfa9"
     },
     {
       "currentSha256": "3faaec7455df9164018555cbb5f8a70d5d1bae243ed767335ea7cb1cf802391e",
