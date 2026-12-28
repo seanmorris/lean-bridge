@@ -41,11 +41,11 @@
       "input": "? >\n  one\n  two\n: v\n",
       "upstream": [
         "ok",
-        "one two: v"
+        ">\n  one two\n: v"
       ],
       "pilot": [
         "ok",
-        "one two: v"
+        "\"one two\\n\": v"
       ]
     },
     {

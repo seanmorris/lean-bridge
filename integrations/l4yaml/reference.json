@@ -1,0 +1,53 @@
+{
+  "expected": [
+    [
+      "ok",
+      "!!null \"\""
+    ],
+    [
+      "ok",
+      "hello"
+    ],
+    [
+      "ok",
+      "build:\n  tasks:\n    - lint\n    - test\n  jobs: 2"
+    ],
+    [
+      "ok",
+      "greeting: \"Bonjour, 世界\""
+    ],
+    [
+      "ok",
+      "roles: [read, write]"
+    ],
+    [
+      "ok",
+      "note: |\n  one\n  two\n"
+    ],
+    [
+      "ok",
+      "base: [a, b]\ncopy: [a, b]"
+    ],
+    [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ],
+    [
+      "error",
+      "under-indented continuation line in double-quoted scalar at line 1"
+    ],
+    [
+      "error",
+      "unterminated double-quoted scalar at line 0"
+    ],
+    [
+      "error",
+      "expected single document, found 2"
+    ],
+    [
+      "error",
+      "undefined alias '*missing' at line 0, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ]
+  ],
+  "safeDifferences": []
+}

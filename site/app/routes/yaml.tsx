@@ -2,7 +2,7 @@
 import PackagePage from "../demos/PackagePage";
 import "./yaml.css";
 
-const commit = "122064d0c853be8d6c2f4cd255c6fcd67acc4ae8";
+const commit = "d5cf364dd623863b4c4ccae06bb6753e2c12df72";
 const spec = {
 	id: "yaml"
 	, module: "Yaml"
@@ -17,8 +17,8 @@ const spec = {
 			+ "git -C \"$work/upstream\" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git " + commit + "\n"
 			+ "node demos/lean-yaml/stage.mjs \"$work/upstream\" \"$work/source\"\n"
 			+ "lean-bridge build --project \"$work/source\" --target npm --output \"$work/release\""
-		, buildNote: "Run from the repository root with Lean, Lake, and Lean Bridge on PATH. The script prepares L4YAML 0.6.0 for the browser and applies two fixes to its writer. This independent Lean Bridge demo uses a local build without a reproducibility record."
-		, modules: 18
+		, buildNote: "Run from the repository root with Lean, Lake, and Lean Bridge on PATH. The script prepares L4YAML 0.7.0 for the browser and applies two fixes to its writer. This independent Lean Bridge demo uses a local build without a reproducibility record."
+		, modules: 21
 		, compiled: false
 		, usage: <>To load settings, call <code>parse</code>. It returns one typed value per document or an error.
 			In <code>port: "8080"</code>, the port is a string. In <code>port: 8080</code>, it’s an integer.</>
@@ -28,7 +28,7 @@ const spec = {
 				, <>Use <code>normalize</code> for block style or
 					{" "}<code>canonical</code> for one line per document.
 					Both check text and structure, but quotes can change.
-					Check the types before saving a configuration.</>
+					Check the types before saving a configuration. Empty block scalars can gain or lose a newline, and writing a folded block may return an error.</>
 			]
 			, [
 				"Aliases"
@@ -42,7 +42,7 @@ const spec = {
 		, sources: [
 			{
 				file: "L4YAML/Proofs/Output/EmitterScannability.lean"
-				, lines: [1552, 1556]
+				, lines: [1568, 1572]
 				, text: "@[capstone]\n"
 					+ "theorem universal_roundtrip (v : YamlValue) (hg : Grammable v false) :\n"
 					+ "    ∃ docs, parseYaml (emit v) = .ok docs ∧\n"
@@ -51,7 +51,7 @@ const spec = {
 			}
 			, {
 				file: "L4YAML/Output/Emitter.lean"
-				, lines: [163, 172]
+				, lines: [168, 177]
 				, text: "def contentEq : YamlValue → YamlValue → Bool\n"
 					+ "  | .scalar s₁, .scalar s₂ => s₁.content == s₂.content\n"
 					+ "  | .sequence _ items₁ .., .sequence _ items₂ .. =>\n"
@@ -64,7 +64,7 @@ const spec = {
 					+ "  | _, _ => false"
 			}
 		]
-		, scope: "Lean checks the wrapper’s proofs that its faster scanner produces the same tokens or errors as L4YAML’s. The upstream theorem covers the canonical writer, not the block writer or alias expansion."
+		, scope: "Lean checks the wrapper’s proofs that its scanner loop produces the same tokens or errors as L4YAML’s. The upstream theorem covers the canonical writer, not the block writer or alias expansion."
 	}
 } as const;
 
