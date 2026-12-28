@@ -9,7 +9,7 @@
  */
 
 /** Scheme and host that serve the site, without a trailing slash. */
-export const siteOrigin = "https://seanmorris.github.io";
+export const siteOrigin = "https://lean-bridge.seanmorr.is";
 
 /** Path under the origin where the site starts, with both slashes. */
-export const siteBase = "/lean-bridge/";
+export const siteBase = "/";
