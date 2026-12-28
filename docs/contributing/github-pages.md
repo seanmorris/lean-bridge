@@ -19,7 +19,7 @@ npm ci --ignore-scripts
 npm --prefix site-smgen ci --ignore-scripts
 npm --prefix integrations/vite ci --ignore-scripts
 npx playwright install chromium
-export LEAN_BRIDGE_SITE_BASE=/lean-bridge/
+export $(node site/deployment-env.mjs)
 npm run site:typecheck
 npm run site:test
 npm run bootstrap
@@ -30,7 +30,9 @@ git diff --exit-code -- demos
 npm run site:check
 ```
 
-The base path must match the deployed URL. `/lean-bridge/` is the checked-in project-site setting. Use `/` for a domain-root deployment, or the actual repository path for another project site. Set the value before building, then test that same artifact.
+The base path must match the deployed URL. [`site/deployment.mjs`](../../site/deployment.mjs) holds the published origin and base. The Pages workflow builds with that base, and canonical links, the sitemap, and social cards use that origin. To move the site, change only that file. Use `/` for a custom domain or another domain-root deployment. A custom domain also needs a DNS `CNAME` record that points to `<owner>.github.io` and the domain entered in the repository's Pages settings. Set the value before building, then test that same artifact.
+
+On the published origin, every page loads the Google Tag Manager container named in [`site/analytics.mjs`](../../site/analytics.mjs). Previews and test servers run on other origins, so they never load it.
 
 `test:docs:proof` checks the tutorial theorem with the pinned Lean compiler, confirms that it has no axioms, and rejects both a changed implementation and a `sorry` proof. It does not build a package or modify the tutorial fixture.
 

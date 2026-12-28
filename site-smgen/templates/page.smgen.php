@@ -35,6 +35,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09111f">
 <script><?= $site['themeScript'] ?></script>
+<script><?= $site['analyticsScript'] ?></script>
 <title><?= $escape($searchTitle) ?> | Lean Bridge</title>
 <?php if ($context->llmsEnabled()): ?>
 <link rel="describedby" type="text/markdown" href="<?= $url('llms.txt') ?>">
