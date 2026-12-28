@@ -97,6 +97,7 @@ The demo and guide share [scanner proof updates](../../integrations/l4yaml/scann
 
 ```sh
 node --test demos/lean-yaml/test.mjs
+node demos/lean-yaml/browser-parity.mjs
 ```
 
 [expected.json](expected.json) captures the [native wrapper results](Expect.lean) from Lean 4.37.1 and L4YAML 0.7.0 with the two writer fixes and no browser transformations. The 24 inputs include 11 demo samples, ten [guide inputs](scenario.mjs) and three documents of tags and scalar types. The test compares all three functions, 72 results in all. Chromium 151, Firefox 153 and WebKit 26.5 each matched all 72.
