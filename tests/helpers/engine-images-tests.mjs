@@ -85,6 +85,11 @@ const complete=()=>[...imageEngines,"mixed"].map((engine,index)=>({
 		, profiles: expectedClients(scenario,targets)
 		, browsers: scenario==="copied"?[...browserEngines]:[]
 		, transports: ["docker","nix"]
+		, installed: ["docker","nix"].map(transport=>({
+			transport
+			, profiles: expectedClients(scenario,targets)
+			, browsers: scenario==="copied"?[...browserEngines]:[]
+		}))
 		, cleanBuilds: 4
 		, refusals: true
 		, inventory: hash
@@ -110,6 +115,10 @@ test("qualification requires the same CLI, all 17 clients, and real checks in bo
 		, r=>r[0].rows[0].browsers.pop()
 		, r=>r[5].rows[0].status="skipped"
 		, r=>r[3].rows[0].transports=["docker","docker"]
+		, r=>r[0].rows[0].installed.pop()
+		, r=>r[0].rows[0].installed[1].profiles.pop()
+		, r=>r[0].rows[0].installed[0].transport="nix"
+		, r=>r[3].rows.splice(r[3].rows.findIndex(row=>row.scenario==="streams"),1)
 		, r=>r[0].rows[0].refusals=false
 		, r=>r[0].rows[0].runs=0
 		, r=>r.at(-1).rows[0].cleanBuilds=2

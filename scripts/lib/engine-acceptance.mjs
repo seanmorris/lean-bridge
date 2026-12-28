@@ -7,7 +7,7 @@ const cases = {
 	"component-build-engine": { copied: ["npm"], owned: ["npm"] }
 	, [native]: { wheel: ["pypi"], perl: ["cpan"], pair: ["pypi", "cpan"], sdk: ["c", "cpp"] }
 	, "php-wasm-build-engine": { zend: ["php-wasm"] }
-	, "npm-effects-build-engine": { imports: ["npm"], tasks: ["npm"] }
+	, "npm-effects-build-engine": { imports: ["npm"], tasks: ["npm"], streams: ["npm"] }
 	, [native + "-managed"]: { managed: ["rubygems", "php-native", "nuget"] }
 	, [native + "-jvm"]: { jvm: ["maven"] }
 	, [native + "-rust"]: { rust: ["cargo"] }
@@ -56,7 +56,7 @@ export const browserEngines = ["chromium", "firefox", "webkit"];
  * @param targets - Selected package ecosystems.
  */
 export const expectedClients = (scenario,targets) =>
-	["owned","imports","tasks","mixed"].includes(scenario)
+	["owned","imports","tasks","streams","mixed"].includes(scenario)
 		? [...profileSet(targets.filter(t => t !== "npm")), "node-javascript"].sort()
 		: profileSet(targets);
 const digest = /^[a-f0-9]{64}$/u;
@@ -108,6 +108,9 @@ export const qualify = (reports, identity) => {
 				assert.match(row.source,/^[a-f0-9]{40}$/u);
 				assert.deepEqual(row.transports,["docker","nix"]);
 				assert.equal(row.cleanBuilds,4);
+				assert.deepEqual(row.installed,["docker","nix"].map(transport=>({
+					transport,profiles: row.profiles,browsers: row.browsers
+				})));
 				assert.equal(row.refusals,true);
 				if(engine!=="mixed")assert.ok(Number.isInteger(row.runs)&&row.runs>=2);
 				assert.equal(row.elapsedMs.length,2);

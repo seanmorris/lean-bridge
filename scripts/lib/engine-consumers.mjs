@@ -1,7 +1,7 @@
 /** @file Exercise applications outside the producer checkout with only the delivered archives. */
 import assert from "node:assert/strict";
 import {execFile} from "node:child_process";
-import {mkdir,symlink,writeFile} from "node:fs/promises";
+import {copyFile,mkdir,symlink,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {promisify} from "node:util";
 import {pathToFileURL} from "node:url";
@@ -81,9 +81,12 @@ export const runConsumers=async ({root,packages,targets,scenario,consumer})=>{
 	if(targets.includes("npm"))
 	{
 		const name=JSON.stringify(packages.find(pkg=>pkg.target==="npm").name);
+		if(scenario==="streams")
+			await copyFile("tests/fixtures/javascript-wasm-task-runtime/public-consumer.mjs",join(consumer,"exercise.mjs"));
 		const source={
 			owned: `import api from ${name};const t=api.newTicket(1n<<120n,"nix");assert.equal(api.serial(t),1n<<120n);t.dispose();api.close();`
 			, imports: `import {withHosts} from ${name};class Box{constructor(n){this.level=n} read(){return this.level} identity(){return this}} const api=withHosts({Box});assert.equal(await api.read(await api.make(46)),46);`
+			, streams: 'import {exercise} from "./exercise.mjs";assert.equal((await exercise()).checks,47);'
 			, tasks: `import * as api from ${name};import {closeTaskRuntime} from "@lean-bridge/runtime";try{assert.equal(await api.factory(41,api.add),42);}finally{await closeTaskRuntime();}`
 		}[scenario]??'import {quote} from "@example/shop";assert.equal(quote(20),46);';
 		await save("call.mjs",`import assert from "node:assert/strict";${source}`);
@@ -92,7 +95,7 @@ export const runConsumers=async ({root,packages,targets,scenario,consumer})=>{
 		if(scenario==="copied")
 		{
 			await save("typed.mts",'import {quote} from "@example/shop"; const n:number=quote(20); if(n!==46) throw Error(String(n));');
-			await run(resolve("node_modules/.bin/tsc"),["--strict","--module","nodenext","--target","es2022","typed.mts"]);
+			await run(resolve("node_modules/.bin/tsc"),["--strict","--module","nodenext","--target","es2022","--typeRoots","./node_modules/@types","typed.mts"]);
 			await run(process.execPath,["typed.mjs"]);
 			browsers=await browserConsumers(consumer);
 			profiles.push("node-typescript","browser-javascript","browser-react","browser-worker");

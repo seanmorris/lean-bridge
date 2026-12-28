@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import {execFile} from "node:child_process";
 import {createHash} from "node:crypto";
-import {copyFile,cp,mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
+import {access,copyFile,cp,mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {dirname,join,resolve} from "node:path";
 import {promisify} from "node:util";
@@ -13,7 +13,7 @@ import {runConsumers} from "./lib/engine-consumers.mjs";
 
 const execute=promisify(execFile);
 const json=async path=>JSON.parse(await readFile(path,"utf8"));
-const fixture={owned: "onboarding/owned-dotnet-callables",imports: "javascript-host-meter",tasks: "javascript-wasm-retained-tasks"};
+const fixture={owned: "onboarding/owned-dotnet-callables",imports: "javascript-host-meter",tasks: "javascript-wasm-retained-tasks",streams: "javascript-wasm-generated-tasks"};
 const prepare=async (cwd,scenario,targets)=>{
 	if(Object.hasOwn(fixture,scenario))await cp(join("tests/fixtures",fixture[scenario]),cwd,{recursive: true});
 	else
@@ -94,6 +94,7 @@ const check=async (directory,scenario,targets)=>{
 	const source=await prepare(project,scenario,targets);
 	const publish=output=>["publish","--dry-run","--project",project,...targets.flatMap(t=>["--target",t]),"--output",output];
 	await refusal(publish(join(directory,"forbidden")),/host-build-not-publishable/u);
+	await assert.rejects(access(join(directory,"forbidden/release")),{code: "ENOENT"});
 	const builds=[],transports=[],elapsedMs=[];
 	for(const transport of ["docker","nix"])
 	{
@@ -109,16 +110,24 @@ const check=async (directory,scenario,targets)=>{
 	assert.deepEqual(docker.artifacts,nix.artifacts);
 	assert.deepEqual(docker.source,nix.source);
 	assert.equal(docker.candidate.inventorySha256,nix.candidate.inventorySha256);
-	const root=join(directory,"docker/release",["copied","owned"].includes(scenario)?"packages/npm":".");
-	const receipt=join(root,scenario==="copied"?"component-package-receipt.json":"package-set-receipt.json");
-	const verify=["verify","--receipt",receipt];
-	await call(verify,"nix");
-	const packages=await archives(receipt,targets);
-	const result=await runConsumers({root,packages,targets,scenario,consumer: join(directory,"consumer")});
-	// Only damage the disposable copy, after all installations.
-	await writeFile(join(root,packages[0].archives[0].path),"broken");
-	await refusal(verify,/package-set-artifact-mismatch|archive differs from the receipt/u);
-	return {scenario,targets,source,...result,status: "passed",outputs: docker.builds[0].builder.outputs??engineOutputs(engine),inventory: docker.candidate.inventorySha256,transports,cleanBuilds: builds.flatMap(e=>e.builds).length,refusals: true,elapsedMs,buildMs: builds.flatMap(e=>e.builds.map(b=>b.durationMs))};
+	const installed=[];
+	for(const transport of transports)
+	{
+		const root=join(directory,transport,"release",["copied","owned"].includes(scenario)?"packages/npm":".");
+		const receipt=join(root,scenario==="copied"?"component-package-receipt.json":"package-set-receipt.json");
+		const verify=["verify","--receipt",receipt];
+		await call(verify,transport);
+		const packages=await archives(receipt,targets);
+		const consumer=join(directory,transport+"-consumer");
+		const calls=await runConsumers({root,packages,targets,scenario,consumer});
+		installed.push({transport,...calls});
+		await rm(consumer,{recursive: true,force: true});
+		// Damage only this transport's disposable release after its calls finish.
+		await writeFile(join(root,packages[0].archives[0].path),"broken");
+		await refusal(verify,/package-set-artifact-mismatch|archive differs from the receipt/u);
+	}
+	const {profiles,browsers}=installed[0];
+	return {scenario,targets,source,profiles,browsers,installed,status: "passed",outputs: docker.builds[0].builder.outputs??engineOutputs(engine),inventory: docker.candidate.inventorySha256,transports,cleanBuilds: builds.flatMap(e=>e.builds).length,refusals: true,elapsedMs,buildMs: builds.flatMap(e=>e.builds.map(b=>b.durationMs))};
 };
 
 try
