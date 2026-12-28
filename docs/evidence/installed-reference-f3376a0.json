@@ -1,0 +1,1700 @@
+{
+  "revision": "f3376a057d6bef9e0a88ea157d7e21c4245dfcf9",
+  "pendingIdsSha256": "606851b6e3cafe1b47fe24aeb941e90f590c2dbbc4aa6ce668762d7c9dd762ab",
+  "groups": {
+    "exact-install": "docs/evidence/package-repair-f3376a0/exact-install-process-audit.json",
+    "managed-clr-workers": "docs/evidence/package-repair-f3376a0/managed-clr-workers-process-audit.json",
+    "managed-jvm-workers": "docs/evidence/package-repair-f3376a0/managed-jvm-workers-process-audit.json",
+    "managed-ownership": "docs/evidence/package-repair-f3376a0/managed-ownership-process-audit.json",
+    "managed-ticket": "docs/evidence/package-repair-f3376a0/managed-ticket-process-audit.json",
+    "managed-ticket-fields": "docs/evidence/package-repair-f3376a0/managed-ticket-fields-process-audit.json",
+    "native-contracts": "docs/evidence/package-repair-f3376a0/native-contracts-process-audit.json",
+    "native-deployment": "docs/evidence/package-repair-f3376a0/native-deployment-process-audit.json",
+    "native-effects": "docs/evidence/package-repair-f3376a0/native-effects-process-audit.json",
+    "native-signature": "docs/evidence/package-repair-f3376a0/native-signature-process-audit.json",
+    "perl-worker": "docs/evidence/package-repair-f3376a0/perl-worker-process-audit.json",
+    "php-exact": "docs/evidence/package-repair-f3376a0/php-exact-process-audit.json",
+    "portable-owner-fields": "docs/evidence/package-repair-f3376a0/portable-owner-fields-process-audit.json",
+    "portable-perl-cursor": "docs/evidence/package-repair-f3376a0/portable-perl-cursor-process-audit.json",
+    "portable-perl-owned": "docs/evidence/package-repair-f3376a0/portable-perl-owned-process-audit.json",
+    "portable-perl-pair": "docs/evidence/package-repair-f3376a0/portable-perl-pair-process-audit.json",
+    "portable-perl-tariff": "docs/evidence/package-repair-f3376a0/portable-perl-tariff-process-audit.json",
+    "portable-rust-workers": "docs/evidence/package-repair-f3376a0/portable-rust-workers-process-audit.json",
+    "portable-ticket": "docs/evidence/package-repair-f3376a0/portable-ticket-process-audit.json",
+    "rust": "docs/evidence/package-repair-f3376a0/rust-stderr-audit.json",
+    "wit-objects": "docs/evidence/package-repair-f3376a0/wit-objects-process-audit.json",
+    "zend-gauge": "docs/evidence/package-repair-f3376a0/zend-gauge-process-audit.json.gz",
+    "zend-owners": "docs/evidence/package-repair-f3376a0/zend-owners-process-audit.json.gz",
+    "zend-workers": "docs/evidence/package-repair-f3376a0/zend-workers-process-audit.json"
+  },
+  "clients": {
+    "c": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/native-functions.json",
+          "docs/evidence/package-repair-f3376a0/native-tariff-fields.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-application-function.c": "docs/evidence/package-repair-f3376a0/native-functions.json",
+          "tests/fixtures/structured-types/tariff-ticket-exchange.c": "docs/evidence/package-repair-f3376a0/native-functions.json",
+          "tests/fixtures/successor-tariff/consumer.c": "docs/evidence/package-repair-f3376a0/native-tariff-fields.json"
+        },
+        "uploads": {
+          "16633482759": "5be4b9fdc292390226edf6989fffded5a9db8a21203b4a2c681530ecde403205"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/native-ownership.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-installed.c": "docs/evidence/package-repair-f3376a0/native-ownership.json"
+        },
+        "uploads": {
+          "16634222781": "385ecc8f5a358713053b0c102b4c1a9cdf89ff775f22db8ffea54a95b48aa5e1"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/native-host-worker-c-installs.json",
+          "docs/evidence/package-repair-f3376a0/native-host-worker-c-producer.json",
+          "docs/evidence/package-repair-f3376a0/native-journal.json",
+          "docs/evidence/package-repair-f3376a0/native-pulse.json"
+        ],
+        "clients": {
+          "tests/fixtures/static-host-workers/consumer.c": "docs/evidence/package-repair-f3376a0/native-host-worker-c-installs.json",
+          "tests/fixtures/native-sync-io-clients/consumer.c": "docs/evidence/package-repair-f3376a0/native-journal.json",
+          "tests/fixtures/c-lean-tasks/consumer.c": "docs/evidence/package-repair-f3376a0/native-pulse.json"
+        },
+        "uploads": {
+          "16661196766": "9c36f08a5e18cc6311999f904d9139f51ff43c09b21e4d0e97d85f45a57ea294",
+          "16648216011": "82ba432baff848fa7b086317f2faafcf393960c63a1057f32db3d44d80fc81f3",
+          "16648465435": "9db9cdbc816ccbc58536c4b435961a5c069f5e09431cfe79ccea43c55583554a"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/native-gauge-installs.json",
+          "docs/evidence/package-repair-f3376a0/native-gauge-producer.json"
+        ],
+        "clients": {
+          "tests/fixtures/c-host-record/consumer.c": "docs/evidence/package-repair-f3376a0/native-gauge-installs.json"
+        },
+        "uploads": {
+          "16660872172": "e7e071319e1ca3776023e8c6c3af8d4cb5575b0738fc7814c5631094fb060971"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/iterator-sdks.json"
+        ],
+        "clients": {
+          "tests/fixtures/native-immediate-cursor/consumer.c": "docs/evidence/package-repair-f3376a0/iterator-sdks.json"
+        },
+        "uploads": {
+          "16653243011": "156d92d868537d1fc0c6280abafafa7bc08b2fe9b39fc3cfefeaa75c10acec97"
+        }
+      }
+    },
+    "cpp": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/native-functions.json",
+          "docs/evidence/package-repair-f3376a0/native-tariff-fields.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-application.cpp": "docs/evidence/package-repair-f3376a0/native-functions.json",
+          "tests/fixtures/successor-tariff/consumer.cpp": "docs/evidence/package-repair-f3376a0/native-tariff-fields.json"
+        },
+        "uploads": {
+          "16633482759": "5be4b9fdc292390226edf6989fffded5a9db8a21203b4a2c681530ecde403205"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/native-ownership.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-installed.cpp": "docs/evidence/package-repair-f3376a0/native-ownership.json"
+        },
+        "uploads": {
+          "16634222781": "385ecc8f5a358713053b0c102b4c1a9cdf89ff775f22db8ffea54a95b48aa5e1"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/native-host-worker-cpp-installs.json",
+          "docs/evidence/package-repair-f3376a0/native-host-worker-cpp-producer.json",
+          "docs/evidence/package-repair-f3376a0/native-journal.json",
+          "docs/evidence/package-repair-f3376a0/native-pulse.json"
+        ],
+        "clients": {
+          "tests/fixtures/static-host-workers/consumer.cpp": "docs/evidence/package-repair-f3376a0/native-host-worker-cpp-installs.json",
+          "tests/fixtures/native-sync-io-clients/consumer.cpp": "docs/evidence/package-repair-f3376a0/native-journal.json",
+          "tests/fixtures/cpp-lean-tasks/consumer.cpp": "docs/evidence/package-repair-f3376a0/native-pulse.json"
+        },
+        "uploads": {
+          "16661506994": "7aec40b59635c092448b69f16bc1ee9a04ddbfef46de402e9cdc567e303626a1",
+          "16648216011": "82ba432baff848fa7b086317f2faafcf393960c63a1057f32db3d44d80fc81f3",
+          "16648465435": "9db9cdbc816ccbc58536c4b435961a5c069f5e09431cfe79ccea43c55583554a"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/native-gauge-installs.json",
+          "docs/evidence/package-repair-f3376a0/native-gauge-producer.json"
+        ],
+        "clients": {
+          "tests/fixtures/cpp-host-record/consumer.cpp": "docs/evidence/package-repair-f3376a0/native-gauge-installs.json"
+        },
+        "uploads": {
+          "16660872172": "e7e071319e1ca3776023e8c6c3af8d4cb5575b0738fc7814c5631094fb060971"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/iterator-sdks.json"
+        ],
+        "clients": {
+          "tests/fixtures/native-immediate-cursor/consumer.cpp": "docs/evidence/package-repair-f3376a0/iterator-sdks.json"
+        },
+        "uploads": {
+          "16653243011": "156d92d868537d1fc0c6280abafafa7bc08b2fe9b39fc3cfefeaa75c10acec97"
+        }
+      }
+    },
+    "dotnet": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/managed-exchange.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-application.cs": "docs/evidence/package-repair-f3376a0/managed-exchange.json",
+          "scripts/fixtures/candidate-managed-fields/Fields.cs": "docs/evidence/package-repair-f3376a0/managed-exchange.json"
+        },
+        "uploads": {
+          "16627841836": "6373ae5bc5b12b973c359472682797de139ba15bf2173ec014af6e69a5924e25",
+          "16627877514": "4d06dc9565beae607c9dec1ec5029aa5da178704dab77919718283c59b2afaec",
+          "16627602590": "3df3990d5533fa64bd333f25456dc08617424230621995b0fa2fcec2cd122a1d",
+          "16628520187": "01407c4bc2127e961eb1262381072cce2ade3f2741eac068f39c1e7e50bbe018",
+          "16627791847": "a0199c6a9fa769d8e5599be5a93305094e2459024d4a62d046b728cc889a4ddc",
+          "16627633401": "54879b27663be060ef5023cdb79b1077d9a849bf5a63470c5da90f8ea8d11301",
+          "16627816858": "bb91b2e06d758cec02433feec972172695e5b4d7c45ccff6df7f9472f8b29080"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/owned-nuget.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-dotnet.cs": "docs/evidence/package-repair-f3376a0/owned-nuget.json"
+        },
+        "uploads": {
+          "16635157729": "257670ad145f7ad80a81b47008fce94ce4d19a6a1e206ea8ad02c780042b10f6",
+          "16635432026": "1e151746a099b41af639c39c0b13cbc2591da055397ca7bfc69eed55ffbbe9a3",
+          "16635307385": "18e6d58c0bda059060e25cc4796dee95a0eeaace6e9168734229cad4f1e6e219",
+          "16635476945": "d7a3c2f5424ad27c38bc40c5278900207705d2ae4014f7fff6e761dd12acfb20",
+          "16635407041": "942d857f98bcd492fb49272266f5d100e77074505008aa01ca180dda7df10148"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/clr-worker-builds.json",
+          "docs/evidence/package-repair-f3376a0/clr-worker-delivery.json"
+        ],
+        "clients": {
+          "tests/fixtures/dotnet-host-workers/Installed.cs": "docs/evidence/package-repair-f3376a0/clr-worker-builds.json",
+          "tests/fixtures/candidate-clr-worker-delivery/Delivery.cs": "docs/evidence/package-repair-f3376a0/clr-worker-delivery.json"
+        },
+        "uploads": {
+          "16656775871": "e29f345e88f97a4f79da672e2050a9b9a6651d98dbbc5f4ddc5c9b84ec5f5e74",
+          "16655913865": "e3d50b3a8fe34b3abb104c72495b82894f4fc56d75f7a5e2fdb0925c40332033",
+          "16656098486": "e3c03ea7a17629c087203c490f06807b911af4bf4fc8fc1ccf202004ab7b434e",
+          "16658241457": "ee521f8f8b73f3fe712dbaefb9f381881f8c960dba10f196ece63a80306bf8c1"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/nuget-host-field-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/dotnet-host-record/Program.cs": "docs/evidence/package-repair-f3376a0/nuget-host-field-installs.json"
+        },
+        "uploads": {
+          "16709781380": "aeb3fdd51cdf23ec77664e48745c70912a9726efca60c630cbc9afaa30e25758",
+          "16710060690": "fe5dc89bdc9f01ace2940c36c8d6eeeec8d3a6b15d25171fa25dae45ee7c30ca",
+          "16708963759": "83a0826ec54b3fadc143fa4d563324afe4eefe266ab8ca7a95846a2fb1d9d41d",
+          "16709412570": "c5fbee8b8df0fdc7cb6783b051d0e80d04dab5d954355afe26a75d8287855599"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/nuget-iterator-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/native-immediate-cursor/InstalledCursor.cs": "docs/evidence/package-repair-f3376a0/nuget-iterator-installs.json"
+        },
+        "uploads": {
+          "16709586732": "09078ada8dda1d0286a0affa79d30d8735bf6d4d4a4ba7891a86e908562e6924",
+          "16709313892": "435247bec1d1d998698313959d2519d89e5626e0d168b8e6483e0fd932c9f619",
+          "16710100214": "8b0ee94dcf2309271ed39b9f5c98ae82e2f4d76407af3e8eeb20d9f09db22c3e"
+        }
+      }
+    },
+    "java": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/managed-exchange.json",
+          "docs/evidence/package-repair-f3376a0/jvm-fields.json"
+        ],
+        "clients": {
+          "tests/fixtures/jvm-tariff/JavaApplication.java": "docs/evidence/package-repair-f3376a0/managed-exchange.json",
+          "tests/fixtures/jvm-tariff/Ownership.java": "docs/evidence/package-repair-f3376a0/managed-exchange.json",
+          "scripts/fixtures/candidate-managed-fields/Fields.java": "docs/evidence/package-repair-f3376a0/managed-exchange.json"
+        },
+        "uploads": {
+          "16627841836": "6373ae5bc5b12b973c359472682797de139ba15bf2173ec014af6e69a5924e25",
+          "16627877514": "4d06dc9565beae607c9dec1ec5029aa5da178704dab77919718283c59b2afaec",
+          "16627602590": "3df3990d5533fa64bd333f25456dc08617424230621995b0fa2fcec2cd122a1d",
+          "16628520187": "01407c4bc2127e961eb1262381072cce2ade3f2741eac068f39c1e7e50bbe018",
+          "16627791847": "a0199c6a9fa769d8e5599be5a93305094e2459024d4a62d046b728cc889a4ddc",
+          "16627633401": "54879b27663be060ef5023cdb79b1077d9a849bf5a63470c5da90f8ea8d11301",
+          "16627816858": "bb91b2e06d758cec02433feec972172695e5b4d7c45ccff6df7f9472f8b29080",
+          "16626843677": "e9afb6bb50e4acb4341e88f58a8af4724e8ac0aafc54ff0c0d61e4a583f32294"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/owned-maven.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-java.java": "docs/evidence/package-repair-f3376a0/owned-maven.json"
+        },
+        "uploads": {
+          "16646267602": "862e6d796c73761f7c3b873bdb04e7ebcf76b6f0373a49be49954cd86e59a049",
+          "16645878946": "4a17324c1b2b3245949ce7338728e53830ee34a2b438f8ab697d05e09a0972bc",
+          "16646745586": "4e9eecaccab1b7e9ce72977306bfde53bf22df26f9326e96319f27a9da34a64f",
+          "16645933596": "5c3b353911f57ee0076a4580524dc3016c38e379e5cba795e2c4ce833f75dff7",
+          "16646571317": "91507a4b905cdb96f67f343dd19cac9083ced3d2c26c190c524a5842888a4322"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/jvm-worker-builds.json",
+          "docs/evidence/package-repair-f3376a0/jvm-worker-installs.json",
+          "docs/evidence/package-repair-f3376a0/jvm-worker-cursor-interfaces.json"
+        ],
+        "clients": {
+          "tests/fixtures/jvm-host-workers/Installed.java": "docs/evidence/package-repair-f3376a0/jvm-worker-builds.json",
+          "tests/fixtures/jvm-host-workers/Jobs.lean": "docs/evidence/package-repair-f3376a0/jvm-worker-builds.json",
+          "tests/fixtures/candidate-jvm-worker-delivery/DeliveryJava.java": "docs/evidence/package-repair-f3376a0/jvm-worker-installs.json"
+        },
+        "uploads": {
+          "16634841174": "d4c0d2212cde40adcfdd2d6e08a2c6fe69d67edcae17a1048653de4f333099af",
+          "16634631381": "d41c169980dfe3f912007c3f643832bed8fbda0066f2e26e7d11d476b4f865dd",
+          "16634960917": "0f9255ec8bec17031fbc9b53390f68951b7951395a2c7b362c89db9289b2d827",
+          "16633664263": "94cac6f785cfc9d3319b0e7e0b530de22677e548c5693576f67923858c00e5f3"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/maven-host-field-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/jvm-host-record/Installed.java": "docs/evidence/package-repair-f3376a0/maven-host-field-installs.json"
+        },
+        "uploads": {
+          "16710915528": "f3f19b9e3373d9fd3e3c64183240d2b0423a2ccd625e81403d9a16f6519d9074",
+          "16710870683": "a21e443dd36132f8ef7170241899f1535e214573ecc0203ab97fe4c329fdca6e",
+          "16710800986": "ea507a04ecd56e6c69cfdc897df4352cc9e7194c5cecaac31750b572481dec8d",
+          "16710154288": "ecb2545028895c1868e884931f66b0f41422c2361031630e5651fae009f810d8"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/maven-iterator-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/native-immediate-cursor/InstalledCursor.java": "docs/evidence/package-repair-f3376a0/maven-iterator-installs.json"
+        },
+        "uploads": {
+          "16710247969": "13a34ad31a71f4dd4763ea709a103b6c6d6c90439860dd85716fe50306c86009",
+          "16710158627": "70d54a25fdecc6d0b29c1e4e99a81bf8212b2badbf5f2447b3bafb03989cf780",
+          "16710606408": "470c7ca3d335742ae8464220580d7b37043e5658b5eecbb3cb9dda3ae2661979"
+        }
+      }
+    },
+    "kotlin": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/managed-exchange.json",
+          "docs/evidence/package-repair-f3376a0/jvm-fields.json"
+        ],
+        "clients": {
+          "tests/fixtures/jvm-tariff/KotlinApplication.kt": "docs/evidence/package-repair-f3376a0/managed-exchange.json",
+          "tests/fixtures/jvm-tariff/Ownership.java": "docs/evidence/package-repair-f3376a0/managed-exchange.json",
+          "scripts/fixtures/candidate-managed-fields/Fields.kt": "docs/evidence/package-repair-f3376a0/managed-exchange.json"
+        },
+        "uploads": {
+          "16627841836": "6373ae5bc5b12b973c359472682797de139ba15bf2173ec014af6e69a5924e25",
+          "16627877514": "4d06dc9565beae607c9dec1ec5029aa5da178704dab77919718283c59b2afaec",
+          "16627602590": "3df3990d5533fa64bd333f25456dc08617424230621995b0fa2fcec2cd122a1d",
+          "16628520187": "01407c4bc2127e961eb1262381072cce2ade3f2741eac068f39c1e7e50bbe018",
+          "16627791847": "a0199c6a9fa769d8e5599be5a93305094e2459024d4a62d046b728cc889a4ddc",
+          "16627633401": "54879b27663be060ef5023cdb79b1077d9a849bf5a63470c5da90f8ea8d11301",
+          "16627816858": "bb91b2e06d758cec02433feec972172695e5b4d7c45ccff6df7f9472f8b29080",
+          "16626843677": "e9afb6bb50e4acb4341e88f58a8af4724e8ac0aafc54ff0c0d61e4a583f32294"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/owned-maven.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-kotlin.kt": "docs/evidence/package-repair-f3376a0/owned-maven.json"
+        },
+        "uploads": {
+          "16646267602": "862e6d796c73761f7c3b873bdb04e7ebcf76b6f0373a49be49954cd86e59a049",
+          "16645878946": "4a17324c1b2b3245949ce7338728e53830ee34a2b438f8ab697d05e09a0972bc",
+          "16646745586": "4e9eecaccab1b7e9ce72977306bfde53bf22df26f9326e96319f27a9da34a64f",
+          "16645933596": "5c3b353911f57ee0076a4580524dc3016c38e379e5cba795e2c4ce833f75dff7",
+          "16646571317": "91507a4b905cdb96f67f343dd19cac9083ced3d2c26c190c524a5842888a4322"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/jvm-worker-builds.json",
+          "docs/evidence/package-repair-f3376a0/jvm-worker-installs.json",
+          "docs/evidence/package-repair-f3376a0/jvm-worker-cursor-interfaces.json"
+        ],
+        "clients": {
+          "tests/fixtures/jvm-host-workers/InstalledKtClient.kt": "docs/evidence/package-repair-f3376a0/jvm-worker-builds.json",
+          "tests/fixtures/jvm-host-workers/Jobs.lean": "docs/evidence/package-repair-f3376a0/jvm-worker-builds.json",
+          "tests/fixtures/candidate-jvm-worker-delivery/DeliveryKotlin.kt": "docs/evidence/package-repair-f3376a0/jvm-worker-installs.json"
+        },
+        "uploads": {
+          "16634841174": "d4c0d2212cde40adcfdd2d6e08a2c6fe69d67edcae17a1048653de4f333099af",
+          "16634631381": "d41c169980dfe3f912007c3f643832bed8fbda0066f2e26e7d11d476b4f865dd",
+          "16634960917": "0f9255ec8bec17031fbc9b53390f68951b7951395a2c7b362c89db9289b2d827",
+          "16633664263": "94cac6f785cfc9d3319b0e7e0b530de22677e548c5693576f67923858c00e5f3"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/maven-host-field-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/jvm-host-record/Installed.kt": "docs/evidence/package-repair-f3376a0/maven-host-field-installs.json"
+        },
+        "uploads": {
+          "16710915528": "f3f19b9e3373d9fd3e3c64183240d2b0423a2ccd625e81403d9a16f6519d9074",
+          "16710870683": "a21e443dd36132f8ef7170241899f1535e214573ecc0203ab97fe4c329fdca6e",
+          "16710800986": "ea507a04ecd56e6c69cfdc897df4352cc9e7194c5cecaac31750b572481dec8d",
+          "16710154288": "ecb2545028895c1868e884931f66b0f41422c2361031630e5651fae009f810d8"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/maven-iterator-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/native-immediate-cursor/InstalledCursor.kt": "docs/evidence/package-repair-f3376a0/maven-iterator-installs.json"
+        },
+        "uploads": {
+          "16710247969": "13a34ad31a71f4dd4763ea709a103b6c6d6c90439860dd85716fe50306c86009",
+          "16710158627": "70d54a25fdecc6d0b29c1e4e99a81bf8212b2badbf5f2447b3bafb03989cf780",
+          "16710606408": "470c7ca3d335742ae8464220580d7b37043e5658b5eecbb3cb9dda3ae2661979"
+        }
+      }
+    },
+    "perl": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/perl-tariff.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-application.pl": "docs/evidence/package-repair-f3376a0/perl-tariff.json",
+          "tests/fixtures/structured-types/tariff-host-fields.pl": "docs/evidence/package-repair-f3376a0/perl-tariff.json",
+          "tests/fixtures/structured-types/tariff-fields.pl": "docs/evidence/package-repair-f3376a0/perl-tariff.json"
+        },
+        "uploads": {
+          "16639300720": "1d0975efb2fc43058e91132fe6a1c3ee842d240f92e56a0131b60b1b2a079bd8",
+          "16639375641": "d7625a7c6fb3c449d334c290ed346b0a1daf9da7634b21cae867a7a88a860e65"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/perl-owned-record-first.json",
+          "docs/evidence/package-repair-f3376a0/perl-owned-record-second.json",
+          "docs/evidence/package-repair-f3376a0/perl-owned-record-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-installed.pl": "docs/evidence/package-repair-f3376a0/perl-owned-record-first.json"
+        },
+        "uploads": {
+          "16650172097": "68d8b76a70c98956b4a3efbc24c9e27fa9fde6d3600f6b85d653809d178a056d",
+          "16650436567": "893539c9f805b49dd3f7f63423cd4beac9bf7daf3a5835fecbb0ab109ef8ebbf"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/perl-worker-producer.json",
+          "docs/evidence/package-repair-f3376a0/perl-worker-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/perl-host-workers/public.pl": "docs/evidence/package-repair-f3376a0/perl-worker-producer.json"
+        },
+        "uploads": {
+          "16644222094": "bcaf4d9c4366c74f1339e04221866088f89014d8e67c2e1d2e04862d390fcafe",
+          "16644157315": "52e755d078cf35696d5fd6ef148513e0cd1f4661e32496731713e5703ee4fa1a",
+          "16644311942": "077ea7a68a22cea1bb518c7d5111c94dd6d6b182d36aed40e758d315266fb0f7",
+          "16644171727": "4805c0c24037fab354f870ddfd8fac173a272b5971dcba542a14e8119f1c9853",
+          "16643917285": "620b3d1c8ffe8e57071013b575bc9875a7039e34fa98145e3fe87064c3e64962",
+          "16644561320": "bc2e619597f38b24805fbc3ce7817d9d894cf94bc699d8bf43ad41b38a631543"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/perl-pair-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/perl-host-record/installed.pl": "docs/evidence/package-repair-f3376a0/perl-pair-installs.json"
+        },
+        "uploads": {
+          "16761925569": "20a7a7fc6e656bffb32d4d29f5a9d39b5d16fbc94c76bf1b0a689b24b157f849",
+          "16760941052": "4eb067908b8388c53133093b0b32cb7f2ad321f0b9e7a7d65a69533d815f0a0b",
+          "16759714942": "712b8504901df7f196431fc10a1c97db34120d003d04904f9093d7df8ab8c986"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/perl-cursor-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/native-immediate-cursor/consumer.pl": "docs/evidence/package-repair-f3376a0/perl-cursor-installs.json"
+        },
+        "uploads": {
+          "16815773702": "a3b8d97e80bd6b1641a9acb4dbed40e41a26c98921e890f9bcf6c73040aff7e8",
+          "16815728795": "b19469930c8346d1b453784002f7ad93966ab2a8c942ed48405c5ee87e0bc41f"
+        }
+      }
+    },
+    "php-native": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/managed-exchange.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-application.php": "docs/evidence/package-repair-f3376a0/managed-exchange.json",
+          "scripts/fixtures/candidate-managed-fields/fields.php": "docs/evidence/package-repair-f3376a0/managed-exchange.json"
+        },
+        "uploads": {
+          "16627841836": "6373ae5bc5b12b973c359472682797de139ba15bf2173ec014af6e69a5924e25",
+          "16627877514": "4d06dc9565beae607c9dec1ec5029aa5da178704dab77919718283c59b2afaec",
+          "16627602590": "3df3990d5533fa64bd333f25456dc08617424230621995b0fa2fcec2cd122a1d",
+          "16628520187": "01407c4bc2127e961eb1262381072cce2ade3f2741eac068f39c1e7e50bbe018",
+          "16627791847": "a0199c6a9fa769d8e5599be5a93305094e2459024d4a62d046b728cc889a4ddc",
+          "16627633401": "54879b27663be060ef5023cdb79b1077d9a849bf5a63470c5da90f8ea8d11301",
+          "16627816858": "bb91b2e06d758cec02433feec972172695e5b4d7c45ccff6df7f9472f8b29080"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/owned-composer.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-php.php": "docs/evidence/package-repair-f3376a0/owned-composer.json"
+        },
+        "uploads": {
+          "16636678134": "155dc5d2b138d415338c7b9be449c37bc2f8c763ba6fdac2110f27e0d339ab5d",
+          "16637120704": "0d4d0370ac2f3223a6cb2915dbc31f3b57b7ee8da1e48775a4d867391e27c2b9",
+          "16636558973": "448982b9d334a7345c2eb68a5a5063c350c26720e7ad1a5b16a036b5dcea482f",
+          "16636074836": "de23dd7cfb5d296bd7da57434b0d9bede4176f26cc6a4b951cca13f1b3edcfca",
+          "16637210350": "90821859066d51e871c3687b9b60f220f89124ec10971eed2fcb90bbe10e6a48"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/php-workers.json"
+        ],
+        "clients": {
+          "tests/fixtures/php-host-tasks/installed.php": "docs/evidence/package-repair-f3376a0/php-workers.json"
+        },
+        "uploads": {
+          "16642291723": "e5f51b64bb375fe4de226c463661051b5bc7f9fa92b7e312d67616b63cbab0ec",
+          "16642027297": "b00babfaeab5af8a1390c2ef02e074d24fa8b7171c692df7a74b81d03208c98c",
+          "16642685350": "94f923b405aa59ff89afdd095e996c50202173c087a00a7176f13c866d905acc",
+          "16642072264": "76f5efab5d44618af13939a0c3c8a3e753530a21a83a814ce5bcf739dd9e6e65"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/station-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/php-host-record/consumer.php": "docs/evidence/package-repair-f3376a0/station-installs.json"
+        },
+        "uploads": {
+          "16719244934": "f99c75692e7fecdb6be122bfeda1a11a593cdaf614fcbd027d706099328442f4",
+          "16720520938": "967a4a3fc5dbd762cc92512d5cb16275d7fd48da7433c77ad1a4c561da01953d"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/php-dials-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/native-immediate-cursor/consumer.php": "docs/evidence/package-repair-f3376a0/php-dials-installs.json"
+        },
+        "uploads": {
+          "16719770967": "dd61889ca55c49c9ca5bcea7e7dd05301a5dbac88c876af833ee079e4eb8571f",
+          "16719885418": "e959635b52d0ebb1e2681498d389a90887ad37aaf1b89ac43ab98e4401de187c"
+        }
+      }
+    },
+    "php-wasm": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/zend-prices-producer.json",
+          "docs/evidence/package-repair-f3376a0/zend-prices-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-zend-application.php": "docs/evidence/package-repair-f3376a0/zend-prices-producer.json",
+          "scripts/fixtures/candidate-zend-fields/fields.php": "docs/evidence/package-repair-f3376a0/zend-prices-producer.json"
+        },
+        "uploads": {
+          "16651729456": "548ff728d9c4e24c34dd6e3bdde810ac65b9c61b662d66aa7288be88ec227928",
+          "16652545534": "638f029fe4954720371c75e6513a0a91d7ed1139ab4e5694f25c39b4fc0a2212"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/zend-owner-repaired-sites.json",
+          "docs/evidence/package-repair-f3376a0/zend-owner-delivery-ordinary-full.json.gz",
+          "docs/evidence/package-repair-f3376a0/zend-owner-delivery-reviewed-full.json.gz"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-php-wasm.php": "docs/evidence/package-repair-f3376a0/zend-owner-repaired-sites.json"
+        },
+        "uploads": {
+          "16668018406": "d799f81861ce4cc8871f304ad35ed49c223102d1ecf9e12ca8680afd7198a359"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/zend-workers.json"
+        ],
+        "clients": {
+          "tests/fixtures/php-wasm-task-owner/zend-installed.php": "docs/evidence/package-repair-f3376a0/zend-workers.json"
+        },
+        "uploads": {
+          "16643199951": "03bbd26ba8121cff77c7557ead68690dd575234da193986c9cfe193847e94522",
+          "16643522917": "e883e87c4de21b041636a9fe5e76284c68ceb93810249a9488b64981646aa544"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/zend-gauge-installs.json",
+          "docs/evidence/package-repair-f3376a0/zend-gauge-compilers-repair.json"
+        ],
+        "clients": {
+          "tests/fixtures/candidate-zend-gauge/consumer.php": "docs/evidence/package-repair-f3376a0/zend-gauge-installs.json"
+        },
+        "uploads": {
+          "16831288404": "f20e5028b2523a2ce19d71533651919f15399c3bd14e4ca0c37621fbe9faf9c6",
+          "16831952653": "10f6dadb7422e57f7dc252394dc17d7b054169f285c4acf7a7a226de79a082d2",
+          "16831538126": "79abacb47dc2de7498f0391ae9a9898d3490ef9ecee971b59a207ded3b6e7165"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/php-wasm-iterator-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/candidate-zend-pulls/consumer.php": "docs/evidence/package-repair-f3376a0/php-wasm-iterator-installs.json"
+        },
+        "uploads": {
+          "16663585581": "8d297ead2834c23b9fe29c529606eab5ce31a8ef6308b10b58a124e2d9164240"
+        }
+      }
+    },
+    "python": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "docs/evidence/package-repair-f3376a0/portable-ticket-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-application-function.py": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "tests/fixtures/structured-types/tariff-incoming-observer.py": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "tests/fixtures/structured-types/tariff-ticket-application.py": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "scripts/fixtures/candidate-portable-fields/fields.py": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json"
+        },
+        "uploads": {
+          "16630811710": "ccb25365ad0fca4f29abb26be4f8b55f20f1119e78e302cf3984fccaf39aa16d",
+          "16630529406": "58d6ae29dbddc3da57d49360bb4c2fdf8b9633c0779041628b78bd47d0a3a132",
+          "16629769532": "d1749fcab7b679976805644c45ac406d4ad2399974193432608388a5f3d5ef3f",
+          "16629834613": "17c96bf894ebe29ccd69031c1ec8d416100083203e7363552392703e26e191d0",
+          "16629749482": "978ae1b1fb36613f1efa462fa05ad0f3a912057daf925f796df3e2086d19f0f8",
+          "16630622644": "c07f4dc931096650ef94ea20c7cb30b8cee53419c4a644723a4f26ea0f7dab8c",
+          "16630861703": "e6fe09ff2ed4714bf89b5f3f3bf23057ca452424404f17fe0aa5222408aa92aa",
+          "16629899283": "f08c57978826ac860b9c157fb301ee4406155bd276a16d3634c2a85926a7cd39"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/portable-owner-hosted.json",
+          "docs/evidence/package-repair-f3376a0/portable-owner-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-python.py": "docs/evidence/package-repair-f3376a0/portable-owner-hosted.json"
+        },
+        "uploads": {
+          "16722363629": "4637247f429f25af9ac57f0fe0026bff9574d73fa7ffd2cf9af8b81ca95e33fd",
+          "16722567735": "72f8b899e6d01be59c17f67b94d75c8be4b11c34f011f1e7881f428a240dd606",
+          "16722444415": "2fa09c139eae43b9f66bed95c94cb88dc536ea3e1b13617a351881d0ddd1f9c2",
+          "16722319908": "e09ee6a7456642e220df9244dbea09a5479e5d1cf51392905f996eba171a73f6"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/python-workers.json"
+        ],
+        "clients": {
+          "tests/fixtures/python-host-tasks/consumer.py": "docs/evidence/package-repair-f3376a0/python-workers.json",
+          "tests/fixtures/candidate-python-workers/public.py": "docs/evidence/package-repair-f3376a0/python-workers.json"
+        },
+        "uploads": {
+          "16639389311": "9b93ef1c720e45f4cee8e0f07309e7933c5dca6aa9be0a846fc40f0b823ec238"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/python-rack-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/python-host-record/consumer.py": "docs/evidence/package-repair-f3376a0/python-rack-installs.json"
+        },
+        "uploads": {
+          "16741101824": "01468344e28a7d04576c8df9944e551c50fdcb3b46baf5fa572fd3d11c9b5b27",
+          "16741512270": "336fe9aefe102c0cd8172d744f5233c9f33d82205043a0c1d43401b8d6c3e288",
+          "16740762540": "9c6724388d44735f7d2e1ea41e0dd095323f38a2c35048084dbd6a0966c7cd5d",
+          "16741621912": "772def60c3d500673a5b02d9628b6aeedcfafa9d70fcbe70f8b354c2ec2cf57c"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/python-counting-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/python-sync-iterator/client.py": "docs/evidence/package-repair-f3376a0/python-counting-installs.json"
+        },
+        "uploads": {
+          "16738760330": "e8f1ae7a24e58d46ae8d1afd0c9b2028dfbc83073310a07b6530aaa5adea7611",
+          "16738610528": "f849440b303782fef1f8a49c3386024be63ab313a14527359cb4eff3bf251b97",
+          "16738071425": "60e1a976bb3cd9c4845adeb54d5e2ed09ec43cceaac1f15da398d3bd21d50037",
+          "16738540609": "bea756794f81d0036f3e88b9e275acd28232b7c83a75ea7915600bdf36c711b4"
+        }
+      }
+    },
+    "ruby": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "docs/evidence/package-repair-f3376a0/portable-ticket-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-application-function.rb": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "tests/fixtures/structured-types/tariff-incoming-observer.rb": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "tests/fixtures/structured-types/tariff-ticket-application.rb": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "scripts/fixtures/candidate-portable-fields/fields.rb": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json"
+        },
+        "uploads": {
+          "16630811710": "ccb25365ad0fca4f29abb26be4f8b55f20f1119e78e302cf3984fccaf39aa16d",
+          "16630529406": "58d6ae29dbddc3da57d49360bb4c2fdf8b9633c0779041628b78bd47d0a3a132",
+          "16629769532": "d1749fcab7b679976805644c45ac406d4ad2399974193432608388a5f3d5ef3f",
+          "16629834613": "17c96bf894ebe29ccd69031c1ec8d416100083203e7363552392703e26e191d0",
+          "16629749482": "978ae1b1fb36613f1efa462fa05ad0f3a912057daf925f796df3e2086d19f0f8",
+          "16630622644": "c07f4dc931096650ef94ea20c7cb30b8cee53419c4a644723a4f26ea0f7dab8c",
+          "16630861703": "e6fe09ff2ed4714bf89b5f3f3bf23057ca452424404f17fe0aa5222408aa92aa",
+          "16629899283": "f08c57978826ac860b9c157fb301ee4406155bd276a16d3634c2a85926a7cd39"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/portable-owner-hosted.json",
+          "docs/evidence/package-repair-f3376a0/portable-owner-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-ruby.rb": "docs/evidence/package-repair-f3376a0/portable-owner-hosted.json"
+        },
+        "uploads": {
+          "16722363629": "4637247f429f25af9ac57f0fe0026bff9574d73fa7ffd2cf9af8b81ca95e33fd",
+          "16722567735": "72f8b899e6d01be59c17f67b94d75c8be4b11c34f011f1e7881f428a240dd606",
+          "16722444415": "2fa09c139eae43b9f66bed95c94cb88dc536ea3e1b13617a351881d0ddd1f9c2",
+          "16722319908": "e09ee6a7456642e220df9244dbea09a5479e5d1cf51392905f996eba171a73f6"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/ruby-workers.json"
+        ],
+        "clients": {
+          "tests/fixtures/ruby-host-workers/consumer.rb": "docs/evidence/package-repair-f3376a0/ruby-workers.json",
+          "tests/fixtures/candidate-ruby-workers/public.rb": "docs/evidence/package-repair-f3376a0/ruby-workers.json"
+        },
+        "uploads": {
+          "16640173452": "49384836c34c64b90491bb7e40e1e30115f7a0a944afaf35bf19a32a10eee055",
+          "16641160563": "a25b85c226626ec0e617b125522532c74e8297905e3f2fb6a3dc68964c640da5",
+          "16641270150": "f10c8f6890557d77967185ba9f499d5cffac302ed6fafc7c1451ec87464c6c77",
+          "16640118739": "efe25dc5bb178acde5c991cda4706d303e51042e61208b1d945ff96b6bc53e54"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/station-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/ruby-host-record/consumer.rb": "docs/evidence/package-repair-f3376a0/station-installs.json"
+        },
+        "uploads": {
+          "16719244934": "f99c75692e7fecdb6be122bfeda1a11a593cdaf614fcbd027d706099328442f4",
+          "16720520938": "967a4a3fc5dbd762cc92512d5cb16275d7fd48da7433c77ad1a4c561da01953d"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/ruby-dials-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/native-immediate-cursor/consumer.rb": "docs/evidence/package-repair-f3376a0/ruby-dials-installs.json"
+        },
+        "uploads": {
+          "16724431575": "70bc3aaad50181d542f10992a4a456138177295c76d5ee2742fe2319c1ec2b93",
+          "16724084225": "91697bf04c48b655b60a021694b868f0677783dfc63190e16545788731fabbac"
+        }
+      }
+    },
+    "rust": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "docs/evidence/package-repair-f3376a0/portable-ticket-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-application-function.rs": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "tests/fixtures/structured-types/tariff-incoming-observer.rs": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "scripts/fixtures/candidate-portable-fields/fields.rs": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json",
+          "scripts/fixtures/candidate-ticket-exchange.rs": "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json"
+        },
+        "uploads": {
+          "16630811710": "ccb25365ad0fca4f29abb26be4f8b55f20f1119e78e302cf3984fccaf39aa16d",
+          "16630529406": "58d6ae29dbddc3da57d49360bb4c2fdf8b9633c0779041628b78bd47d0a3a132",
+          "16629769532": "d1749fcab7b679976805644c45ac406d4ad2399974193432608388a5f3d5ef3f",
+          "16629834613": "17c96bf894ebe29ccd69031c1ec8d416100083203e7363552392703e26e191d0",
+          "16629749482": "978ae1b1fb36613f1efa462fa05ad0f3a912057daf925f796df3e2086d19f0f8",
+          "16630622644": "c07f4dc931096650ef94ea20c7cb30b8cee53419c4a644723a4f26ea0f7dab8c",
+          "16630861703": "e6fe09ff2ed4714bf89b5f3f3bf23057ca452424404f17fe0aa5222408aa92aa",
+          "16629899283": "f08c57978826ac860b9c157fb301ee4406155bd276a16d3634c2a85926a7cd39"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/portable-owner-hosted.json",
+          "docs/evidence/package-repair-f3376a0/portable-owner-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-rust.rs": "docs/evidence/package-repair-f3376a0/portable-owner-hosted.json"
+        },
+        "uploads": {
+          "16722363629": "4637247f429f25af9ac57f0fe0026bff9574d73fa7ffd2cf9af8b81ca95e33fd",
+          "16722567735": "72f8b899e6d01be59c17f67b94d75c8be4b11c34f011f1e7881f428a240dd606",
+          "16722444415": "2fa09c139eae43b9f66bed95c94cb88dc536ea3e1b13617a351881d0ddd1f9c2",
+          "16722319908": "e09ee6a7456642e220df9244dbea09a5479e5d1cf51392905f996eba171a73f6"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/rust-workers.json",
+          "docs/evidence/package-repair-f3376a0/rust-journal-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/static-host-workers/consumer.rs": "docs/evidence/package-repair-f3376a0/rust-workers.json",
+          "tests/fixtures/static-host-workers/effects.rs": "docs/evidence/package-repair-f3376a0/rust-workers.json",
+          "tests/fixtures/native-sync-io-clients/consumer.rs": "docs/evidence/package-repair-f3376a0/rust-journal-installs.json",
+          "tests/fixtures/candidate-rust-workers/main.rs": "docs/evidence/package-repair-f3376a0/rust-workers.json"
+        },
+        "uploads": {
+          "16639869879": "b2e121e73a07119dcf81cddffb5a172937d9a4ca7e9e63fbe1b9096be776d05b",
+          "16729737999": "c6fe156bddb4e12292766761293f7ae0d6569ddd26bf35efaa0a7fa1fa6122df",
+          "16729083456": "5dcbdaf1f68df36c9fd952db10faa910d30766c8f437ba6ac2fc87134bd869a7"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/rust-pair-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/rust-host-record/consumer.rs": "docs/evidence/package-repair-f3376a0/rust-pair-installs.json"
+        },
+        "uploads": {
+          "16732671087": "6e6d45331b671fc8d671198381641a12125bce9570e53fc1b97cb275204dbf86",
+          "16732990811": "80b5e6797585bab7c653243afdea68a850c24784ae258b147dbd217b524094ad",
+          "16732886070": "27299ce9770b03d88cc381e42e93611a78488c343e52aaa41b0901e6f2189c75"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/rust-dials-installs.json"
+        ],
+        "clients": {
+          "tests/fixtures/native-immediate-cursor/consumer.rs": "docs/evidence/package-repair-f3376a0/rust-dials-installs.json"
+        },
+        "uploads": {
+          "16725422755": "1f55d42977b117b1cfc701509b4a328b46c047b54727e4039ee945a3ae3af46b",
+          "16725861737": "510683e4e33a722d6155a90e6c6dd19dda9fc87a6c1fb18b43237930d3eca8a2"
+        }
+      }
+    },
+    "wit-wasi": {
+      "tariff": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/native-functions.json",
+          "docs/evidence/package-repair-f3376a0/native-tariff-fields.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/tariff-application-function.c": "docs/evidence/package-repair-f3376a0/native-functions.json",
+          "tests/fixtures/structured-types/tariff-ticket-exchange.c": "docs/evidence/package-repair-f3376a0/native-functions.json",
+          "tests/fixtures/successor-tariff/consumer.c": "docs/evidence/package-repair-f3376a0/native-tariff-fields.json"
+        },
+        "uploads": {
+          "16633482759": "5be4b9fdc292390226edf6989fffded5a9db8a21203b4a2c681530ecde403205"
+        }
+      },
+      "owner": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/owned-wit.json",
+          "docs/evidence/package-repair-f3376a0/native-ownership.json"
+        ],
+        "clients": {
+          "tests/fixtures/structured-types/owned-checked-record-installed.c": "docs/evidence/package-repair-f3376a0/native-ownership.json"
+        },
+        "uploads": {
+          "16637217226": "c3502f2c90ad8dc5c54c8b0f83e87a8cdf37b842a62aed7cbcff9d5969ae6f1a",
+          "16634222781": "385ecc8f5a358713053b0c102b4c1a9cdf89ff775f22db8ffea54a95b48aa5e1"
+        }
+      },
+      "worker": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/wit-objects.json"
+        ],
+        "clients": {
+          "tests/fixtures/candidate-wit-exchange/application.wat.in": "docs/evidence/package-repair-f3376a0/wit-objects.json",
+          "tests/fixtures/candidate-wit-exchange/workshop.binding-ir.json": "docs/evidence/package-repair-f3376a0/wit-objects.json"
+        },
+        "uploads": {
+          "16637691967": "3c021b7b5435f794aecdf53550d7c6d421cad3f355ebdb16afdecd884e6adc86"
+        }
+      },
+      "pair": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/wit-objects.json"
+        ],
+        "clients": {
+          "tests/fixtures/candidate-wit-meters/application.wat.in": "docs/evidence/package-repair-f3376a0/wit-objects.json",
+          "tests/fixtures/candidate-wit-meters/public.binding-ir.json": "docs/evidence/package-repair-f3376a0/wit-objects.json"
+        },
+        "uploads": {
+          "16637691967": "3c021b7b5435f794aecdf53550d7c6d421cad3f355ebdb16afdecd884e6adc86"
+        }
+      },
+      "iterator": {
+        "reports": [
+          "docs/evidence/package-repair-f3376a0/iterator-sdks.json"
+        ],
+        "clients": {
+          "tests/fixtures/wit-sync-io/cursor.c": "docs/evidence/package-repair-f3376a0/iterator-sdks.json"
+        },
+        "uploads": {
+          "16653243011": "156d92d868537d1fc0c6280abafafa7bc08b2fe9b39fc3cfefeaa75c10acec97"
+        }
+      }
+    }
+  },
+  "sha256": {
+    "docs/evidence/package-repair-f3376a0/clr-worker-builds.json": "cb1579fcc20b54096b27135ea3ac272e87270908048b100848c95f00e446e86d",
+    "docs/evidence/package-repair-f3376a0/clr-worker-delivery.json": "83e57ef1a2fa3f3db8d30bcb93fa652ff241ed2258911bc9707115c6cdb7c82e",
+    "docs/evidence/package-repair-f3376a0/exact-install-process-audit.json": "05d90feea26809a6ad1e51ef6aea93fabcf0c90443e4ffd73834874e9601d858",
+    "docs/evidence/package-repair-f3376a0/iterator-sdks.json": "8926055ebc12d01ffa933f83ab7543e89f4c6a42ef5b0b48ea387d7ca184ad8d",
+    "docs/evidence/package-repair-f3376a0/jvm-fields.json": "3338ad333b81b07445c2c2c48e6175a80bd606baa4f09dab6e959e543b20da1f",
+    "docs/evidence/package-repair-f3376a0/jvm-worker-builds.json": "2d21fdd7477f8bc9a4527cc5768ca84155dd355e1831ff66bdab95f5eeee60a5",
+    "docs/evidence/package-repair-f3376a0/jvm-worker-cursor-interfaces.json": "e64dfb5918f965c5003c2e47f295eccec1c23b54211bdcdceba5c8d63d1fd111",
+    "docs/evidence/package-repair-f3376a0/jvm-worker-installs.json": "3c8abc19128293f83e572c2dd7484d21d6fd8caf66c35edbc4790b57b263c0bd",
+    "docs/evidence/package-repair-f3376a0/managed-clr-workers-process-audit.json": "fa82198ebc0fd209c041bd183b13eeddb5f926477404175dde636cd44038f0c5",
+    "docs/evidence/package-repair-f3376a0/managed-exchange.json": "19bc549fc913eb0af6a35d43af7cdb56b980f2e344d6ef71e31204255751c29a",
+    "docs/evidence/package-repair-f3376a0/managed-jvm-workers-process-audit.json": "4572667ef07ee63ef4009270f313b7fbf9392e497b02ad3ba7301a0863a3fe88",
+    "docs/evidence/package-repair-f3376a0/managed-ownership-process-audit.json": "c120f905e53ada2f6463170543329d515efc7bc3365948dc6b8da681f2fb5439",
+    "docs/evidence/package-repair-f3376a0/managed-ticket-fields-process-audit.json": "c38055aaf1df3fe00b3620bd5b30a6704a5a5c0bfb30e83aa6c05598e5e17d3f",
+    "docs/evidence/package-repair-f3376a0/managed-ticket-process-audit.json": "4061a37091bdeadeb9328c96ec47f392b2123b1723bf28111e49926a9c397c42",
+    "docs/evidence/package-repair-f3376a0/maven-host-field-installs.json": "3700ff57c3f4fd7964043138c9cddd02e73241bfdd34daf91abe1d417867669b",
+    "docs/evidence/package-repair-f3376a0/maven-iterator-installs.json": "24a88d73d2a00977459e724fd71569750d5a1b3e72ce8baf3208a3e58fcc1dc4",
+    "docs/evidence/package-repair-f3376a0/native-contracts-process-audit.json": "8cb8411d1af9aaa2be35bda94b9f66cd1678d713f4bbd4e4ae88035170e404f9",
+    "docs/evidence/package-repair-f3376a0/native-deployment-process-audit.json": "4705e67993756037393ce3a0864eaa7f9a3e11115a10df7b10abec6ec88a865a",
+    "docs/evidence/package-repair-f3376a0/native-effects-process-audit.json": "9cafded593bfb42223badd409595d9d1f145393a6b1da6a8792095898ea1589f",
+    "docs/evidence/package-repair-f3376a0/native-functions.json": "1c89b52026a78db978f81afa1fcb71d65d51863ecd0d2bbf62cf3e904e3d93f4",
+    "docs/evidence/package-repair-f3376a0/native-gauge-installs.json": "cbc901df66bd3a421b36b5e305a683d598edc420276fbc85872720b00859bd22",
+    "docs/evidence/package-repair-f3376a0/native-gauge-producer.json": "77c511069317ebaa71e75fa4218a1af1a7bf5e869be5c7509958cd9662cb5e9e",
+    "docs/evidence/package-repair-f3376a0/native-host-worker-c-installs.json": "d06793668d33a710e5ef71549f716bcbfbdce74d33fa1b2520f72bb4b0fcf911",
+    "docs/evidence/package-repair-f3376a0/native-host-worker-c-producer.json": "665764d758e6358b6e7f6f6ffe6e73e689283edcb2e49da27c8893797f429abd",
+    "docs/evidence/package-repair-f3376a0/native-host-worker-cpp-installs.json": "744373958aea9e24450585727ee05b6d626118712a45f159578280e57ddb135c",
+    "docs/evidence/package-repair-f3376a0/native-host-worker-cpp-producer.json": "0614334ff3fe12c6138e4d0de44ae2ecc1615e48ab82735b2ffd4b3e872878aa",
+    "docs/evidence/package-repair-f3376a0/native-journal.json": "37ee2fd37c83d5074449d7be819d3d829300b57c09136337d2780be566f46ab3",
+    "docs/evidence/package-repair-f3376a0/native-ownership.json": "0b0f904d90b27b5ca072dac084ecb312988d92825b4c80bd516693a17d777502",
+    "docs/evidence/package-repair-f3376a0/native-pulse.json": "3d975f59a0d47ae182cfc1997091c150ac64a8c25dc4e1516f594422123cdafa",
+    "docs/evidence/package-repair-f3376a0/native-signature-process-audit.json": "f3d2b721f6a22623fd55103ff0bdec484b6e7943964e84b7336357b62a32c7cb",
+    "docs/evidence/package-repair-f3376a0/native-tariff-fields.json": "948a643af546eda11f25088147cbef7498798e232aba6bafe0a5497dfacf3e4e",
+    "docs/evidence/package-repair-f3376a0/nuget-host-field-installs.json": "f2a67d1d5d51d66ae6b12ca7a383d6b6c4c29fdf7394be7fd5c7fd0b514e3a1d",
+    "docs/evidence/package-repair-f3376a0/nuget-iterator-installs.json": "b1c6ac453c4f83e1b16104e865fb7709e1570076464fb09e7fc91804d5fb6a21",
+    "docs/evidence/package-repair-f3376a0/owned-composer.json": "b7aacc6478f8b0362121e1e77d5bde7d9179d933b9b84606977a5bf6ebb4ebe7",
+    "docs/evidence/package-repair-f3376a0/owned-maven.json": "2fc82da59c0b256808660c10edf7250571e457683d85f8d5678972b817f8b9a9",
+    "docs/evidence/package-repair-f3376a0/owned-nuget.json": "9b9024b270fe3003778e2e3fff9b06e3a9715f435300c480653ff77fb44bde40",
+    "docs/evidence/package-repair-f3376a0/owned-wit.json": "9c2446091d0e8713df4b797e2407a492a36756a223140823bb5d0e31a93509da",
+    "docs/evidence/package-repair-f3376a0/perl-cursor-installs.json": "cbc9cf17ede45ba70ff25701b6be3068aa46d177af6f1d2117edc305f60d7b55",
+    "docs/evidence/package-repair-f3376a0/perl-owned-record-first.json": "900cc9bcbf2fca567f66603f7e6ae514d083d47eb8cd8469d8ad0840e751be8e",
+    "docs/evidence/package-repair-f3376a0/perl-owned-record-installs.json": "0b7b1e776b5ec10c088e87ff258a3882d22dfad1453e89374fa83371833d6f3c",
+    "docs/evidence/package-repair-f3376a0/perl-owned-record-second.json": "7ce3b0a63f8702112945b672409f72ecad260ddbfbe1d41a22ec2f85ce90930e",
+    "docs/evidence/package-repair-f3376a0/perl-pair-installs.json": "6b5742f80ff81ec127c2dd9b4ab48553bcd7a558dab92a5ef968a21ec8426c41",
+    "docs/evidence/package-repair-f3376a0/perl-tariff.json": "e6ddd600d6a44ad8c11b2b1f4daf7aef969a5066ef4bde6eefdcfc0264df9478",
+    "docs/evidence/package-repair-f3376a0/perl-worker-installs.json": "0615a166a82de7f3f37f31a270a0db34a74780a61ff9bdcef20969034a70292f",
+    "docs/evidence/package-repair-f3376a0/perl-worker-process-audit.json": "ab053bf97f0edd3a86d8615796099ea2cdbb0c53edc606105706591fa46a1976",
+    "docs/evidence/package-repair-f3376a0/perl-worker-producer.json": "924f680e5b76f4bb6c7aca9c2f04bd5aaaf37b20989484537ed5521c8de0940c",
+    "docs/evidence/package-repair-f3376a0/php-dials-installs.json": "a70c94a80e9d909b0aaeb48e738cc16d4f633ea242754ec5e50ee702e53f3a0f",
+    "docs/evidence/package-repair-f3376a0/php-exact-process-audit.json": "86ba665d1b69c4de3e4362ee6544d988020424bc65f08b6902bfe76bad7b8a1d",
+    "docs/evidence/package-repair-f3376a0/php-wasm-iterator-installs.json": "023523eaa4be7508ff501b7a87dd0f8cdb9d401d43ce02b321ead285910fdbf8",
+    "docs/evidence/package-repair-f3376a0/php-workers.json": "1b27bdb7cd5bef0a36ee202809906dc29e38e8df1292caeeba67020787932cfa",
+    "docs/evidence/package-repair-f3376a0/portable-owner-fields-process-audit.json": "8e1853f63825924319fcd1a8feba8695ac4398c9a52523d7b1f6cd7c4f3dfa80",
+    "docs/evidence/package-repair-f3376a0/portable-owner-hosted.json": "ccb088a6f0090b6505d659423bffde0013c74b3a775beb3b50e18506ffb74e2a",
+    "docs/evidence/package-repair-f3376a0/portable-owner-installs.json": "06b8a35989173e3bbf96c5625c726053fd80ab6bf2a4f6492a7c08c3b7c93841",
+    "docs/evidence/package-repair-f3376a0/portable-perl-cursor-process-audit.json": "8435de77627d6817e6ec64605226afdae92b41ef85a77469acc643b47bf1b1b7",
+    "docs/evidence/package-repair-f3376a0/portable-perl-owned-process-audit.json": "3fb7e58de293b055cdf826fd1dad090ed30fa0025a8d60a5c08be5953984dac1",
+    "docs/evidence/package-repair-f3376a0/portable-perl-pair-process-audit.json": "905df45461d554aece07b36744d1ebcb5d4cdab3bb2b24716efacae123dc6f90",
+    "docs/evidence/package-repair-f3376a0/portable-perl-tariff-process-audit.json": "0d4e53544b5fefbf674b9979dfab91f8adc3939b4f51efdc2fde8acb7ac39886",
+    "docs/evidence/package-repair-f3376a0/portable-rust-workers-process-audit.json": "97192bea8d57480ddb21321b696dec21f8173f8d257fea6318bfc6a01a2bda5b",
+    "docs/evidence/package-repair-f3376a0/portable-ticket-hosted.json": "bc9a615d8d955167c27e07a6bdceb12a42c31226c42a229b74fe9177b1b19394",
+    "docs/evidence/package-repair-f3376a0/portable-ticket-installs.json": "7e7a53ac265b72b36da9f5f6d7d7d09c8d23c358e5e1eb6b3da4bcf9ef51ea45",
+    "docs/evidence/package-repair-f3376a0/portable-ticket-process-audit.json": "03fe9a80acc922531cef15985e1c747eaa0a9ab34046f6218293bb33ac285084",
+    "docs/evidence/package-repair-f3376a0/python-counting-installs.json": "e0c9d5c558c1e00ad5ba5e8c837d3de029fd1729a745d28e46268b549134f17d",
+    "docs/evidence/package-repair-f3376a0/python-rack-installs.json": "9e3e747400dc9857e99988a26ddaa8f1b76eb2cb296aceade0057871eef4f175",
+    "docs/evidence/package-repair-f3376a0/python-workers.json": "4bd61ef69f8a5b57fe8b35bd68c208e3c6c70716cab108b62b285e71b355df05",
+    "docs/evidence/package-repair-f3376a0/ruby-dials-installs.json": "3ec73aacd8e5f65d10474887584a203bab7040346b503ba90c0645d7dd565912",
+    "docs/evidence/package-repair-f3376a0/ruby-workers.json": "6a221174cbce455ab7d7555204e91a5fb4e5db9d2aded27c9b964b17c7b5f7d1",
+    "docs/evidence/package-repair-f3376a0/rust-dials-installs.json": "2da273914ead1a652a859e93fea9ca08c5ca723f05ed52ee6d09394d456c51fd",
+    "docs/evidence/package-repair-f3376a0/rust-journal-installs.json": "4cd0ae44fcaf9c45790b1bfd71732bdcc83aa24113c35937c0ce43cc092c2d81",
+    "docs/evidence/package-repair-f3376a0/rust-pair-installs.json": "85bbd2f5da61421ce0a06214255d448514c54f4eff19249c20afb2c69365bae9",
+    "docs/evidence/package-repair-f3376a0/rust-stderr-audit.json": "b0540495b689ce9cb05bac95a49a3e675baf4a68861bbda3a404c59da93866d0",
+    "docs/evidence/package-repair-f3376a0/rust-workers.json": "40fd3f0b1e93a4cc8655d1a31c1e6f89426e33ab4d17f38b62671c78e9e11055",
+    "docs/evidence/package-repair-f3376a0/station-installs.json": "8af80a883127b28fe9e65bf11b306b997e31975b72391345ce813a88201eca28",
+    "docs/evidence/package-repair-f3376a0/wit-objects-process-audit.json": "fe40b7dc128665072bcb3a0f75d42ca643b8dfd669ed1f6c214f2854f5787b56",
+    "docs/evidence/package-repair-f3376a0/wit-objects.json": "9df29730eb5b22cf38060e2193940640b9db983719b169d9f13250b325a7ae0e",
+    "docs/evidence/package-repair-f3376a0/zend-gauge-compilers-repair.json": "2192029bc629b615203593ceb10295cbc18875d4b5a5be265f58f5c4090ad4b5",
+    "docs/evidence/package-repair-f3376a0/zend-gauge-installs.json": "9eb9d2e19ff175e2dd3fe0732f48c5d9255a67d694550861f7b413226be33cce",
+    "docs/evidence/package-repair-f3376a0/zend-gauge-process-audit.json.gz": "2d686d4c122bfa6187ea17240530a7e3b409f2a413a859195ae0786349a9cd98",
+    "docs/evidence/package-repair-f3376a0/zend-owner-delivery-ordinary-full.json.gz": "b5816c9944d5096815cb07c0f0f7c7310dbce6d4020a27e35ff39686e45c42a1",
+    "docs/evidence/package-repair-f3376a0/zend-owner-delivery-reviewed-full.json.gz": "f585e73e585cd7e0590c6af442532ed349fa76d713a20e938f1d0bafadc5fabf",
+    "docs/evidence/package-repair-f3376a0/zend-owner-repaired-sites.json": "169859fc95658033645f02c02da8e226752c4ee8d6eeb14b8fe24461adf99b37",
+    "docs/evidence/package-repair-f3376a0/zend-owners-process-audit.json.gz": "0a630a41d69b482cbed0311c481c16a0e83d336fdc65a13ea0e96f617b229c6d",
+    "docs/evidence/package-repair-f3376a0/zend-prices-installs.json": "ff1ab8f052f5af075227e1fbf65cdf07b1b428bc639f7a5ed7cf1ce0d767a47a",
+    "docs/evidence/package-repair-f3376a0/zend-prices-producer.json": "e8bc5e6e2154dfe345cb291fcc14608914391bb9917607922de325a270433909",
+    "docs/evidence/package-repair-f3376a0/zend-workers-process-audit.json": "90efa9c2df0b167bdec59ce82cce07bf95fd825fe0d755a34e50651619c96f63",
+    "docs/evidence/package-repair-f3376a0/zend-workers.json": "6ee370ab85b5c21f78ebc22f127a23e59ba69332a1c0d2ba329170b3d0fa8a34",
+    "scripts/fixtures/candidate-managed-fields/Fields.cs": "86c238d22912f4a0e6c5fe7d9c7d5537ff9e3775675b63ee3e0e1f388980ffbd",
+    "scripts/fixtures/candidate-managed-fields/Fields.java": "c61c658e81378e87a998228f1247cf596992eb0a405e2db97960c6fd4fe67d1c",
+    "scripts/fixtures/candidate-managed-fields/Fields.kt": "300d34f0cc251301845b831dec091abf6a3c573288344ac5c7a8c7f0be7e65a3",
+    "scripts/fixtures/candidate-managed-fields/fields.php": "4b06ffee717ce2927c5f310d527ef85cb1ce8a93a296ba8d57bfdeb1254c9d3e",
+    "scripts/fixtures/candidate-portable-fields/fields.py": "d32151ecdf28cf921cbbb40dae283df45dc21cef3b8585ee3b638975f7144809",
+    "scripts/fixtures/candidate-portable-fields/fields.rb": "0814aacf373b4414eaa684ffd81985a4316e81148a5837c429a73ccf9aee06bb",
+    "scripts/fixtures/candidate-portable-fields/fields.rs": "a3affb2d4ab5d327634a792c7b79bda739d7a1403525b81939ea38362939acf6",
+    "scripts/fixtures/candidate-ticket-exchange.rs": "b9719e281afab929dfba2ed64ee17c933c9e3d720d3389aa283cbcf08dcef8e5",
+    "scripts/fixtures/candidate-zend-fields/fields.php": "5538031c6c64b5f513c8e419492c378e1cc69e3e64839b69179d3f7c4a64eee2",
+    "tests/fixtures/c-host-record/consumer.c": "03f659ca2e3c88a1efa6bc32e07376f42f3c352e6ef2779649bb0f083280c9a7",
+    "tests/fixtures/c-lean-tasks/consumer.c": "ac0e61bed8be139c15a4bcfe80bb9930dbdf128bc7de6b801e0414756a9bf36e",
+    "tests/fixtures/candidate-clr-worker-delivery/Delivery.cs": "4dd97c0a4ac36e3df563effe20df0eba9f7dc6ebc00c3dc46e5651beb2f65c59",
+    "tests/fixtures/candidate-jvm-worker-delivery/DeliveryJava.java": "804f7bf3b16a872e7a2da7d9e66d02ee79fb2367e73efe7a93f415fb6b46c8fc",
+    "tests/fixtures/candidate-jvm-worker-delivery/DeliveryKotlin.kt": "fe8e5f7ea8b5349c10887597333dbb6cce22b2225b26af57f4eec467c49a3818",
+    "tests/fixtures/candidate-python-workers/public.py": "d1b27b96ba5fcfbac76969f999a9373320308603d9095c445c9ca4aa3dcd2adb",
+    "tests/fixtures/candidate-ruby-workers/public.rb": "7dd9bec58067fffd76a21951ca5f3914c1e5bed7bc7a2b3faa33b46f08da2245",
+    "tests/fixtures/candidate-rust-workers/main.rs": "7b362e88b182155dc9c9c954ab2f27eeb9c6306f95fa5c93d9a87c43022dc8d2",
+    "tests/fixtures/candidate-wit-exchange/application.wat.in": "ff7ea3c4a56cac1dad0ebc0f0ef38f8e57eeaea5579c946ad99e14205843b654",
+    "tests/fixtures/candidate-wit-exchange/workshop.binding-ir.json": "90464f094f8d42ba7e53db0a72fde1623e5b49bf2359d45afba6a0683a97b2eb",
+    "tests/fixtures/candidate-wit-meters/application.wat.in": "ed258c0ef696faceee6293d9fc9b2abdf81291fd094570d79b74af92c788b788",
+    "tests/fixtures/candidate-wit-meters/public.binding-ir.json": "eda8afb87802fbd334660827ebadef9065e48cb9bc651b0663946abbe014cf0e",
+    "tests/fixtures/candidate-zend-gauge/consumer.php": "1085784c639a67c7663892fc42e86d50e488169f86b2b2eaf12be68f94f5364f",
+    "tests/fixtures/candidate-zend-pulls/consumer.php": "d86209e401d4dae07720638021d288e0a1b329307da0d0969e59e6cfd2fdc613",
+    "tests/fixtures/cpp-host-record/consumer.cpp": "64df4dc0e87f88d5bdb287fed6909006c195fa7f685f58969476efcfeb6fcd72",
+    "tests/fixtures/cpp-lean-tasks/consumer.cpp": "f91af85a3d05026a4d8e76aed888654271e8314dc9a5b6b011191df61745d16d",
+    "tests/fixtures/dotnet-host-record/Program.cs": "d74d35a92f51349638eb4d35afedd459cdd64dd4c8a427a32bd65a5af6c7c49c",
+    "tests/fixtures/dotnet-host-workers/Installed.cs": "4bb58774589bdda1c793c23c2efd43741f536afe8d6326eb3f6fce337f127fd1",
+    "tests/fixtures/jvm-host-record/Installed.java": "abcd2b89a634c3dbaf59cb8d17d1cc108227ffdce8a83ce4c400ed60d72c6ae0",
+    "tests/fixtures/jvm-host-record/Installed.kt": "6f845543bd93b6a90bb145c72bfcf38cc4bda3cabd4b868a95a4f72fc55f9ecd",
+    "tests/fixtures/jvm-host-workers/Installed.java": "216e1dd1f8f327db2ce45ddccf46f293a9fc8b5654330a562686f462f366c99f",
+    "tests/fixtures/jvm-host-workers/InstalledKtClient.kt": "55b3064ca530b908d297e8052a10139ed079e4fca325655d2f27a65f92fe6b6e",
+    "tests/fixtures/jvm-host-workers/Jobs.lean": "08c6473bc8e6aa49af5ef1be5be93c020f5987548ced5dcdc0f0fd0575948570",
+    "tests/fixtures/jvm-tariff/JavaApplication.java": "a30ec41e4dfd67484f44cb7c2ef9ef0ba908a09b168eeaea66b33f14074a194a",
+    "tests/fixtures/jvm-tariff/KotlinApplication.kt": "76d40cb1ebf673bdda951cfda8d4be1a12b59e15471ea12aaa5805ee7c11a7be",
+    "tests/fixtures/jvm-tariff/Ownership.java": "c0acc0469c467f2f2ab8445abddebb592fc4c9bef281e168c487369cc147f924",
+    "tests/fixtures/native-immediate-cursor/InstalledCursor.cs": "90d5faef4c1f83dda7ed947cf67f6b352fc916a619f3664eb4d225d128e01986",
+    "tests/fixtures/native-immediate-cursor/InstalledCursor.java": "3b5a7cd573fc732e8f038dab52758fba53c1b533f67d7c27c5d87fb21f6befd8",
+    "tests/fixtures/native-immediate-cursor/InstalledCursor.kt": "4a0d765685fb6fb3f18839f3ac98ae75a3204aac4ff3cdc1a664d592d5b4f527",
+    "tests/fixtures/native-immediate-cursor/consumer.c": "133b5d9d8925012fb8e65bf1f706088f1635d33cb37e12c71fd9acef46c3de18",
+    "tests/fixtures/native-immediate-cursor/consumer.cpp": "2c4ceec0cdf6c5035c7ea7c3edd739c9af54fe6d97ba91dbaa0c4f9810aa788a",
+    "tests/fixtures/native-immediate-cursor/consumer.php": "0c6a40c44595022d53e21d43e8794b1372de89d9d057f6b0a56bf80c14b7b72a",
+    "tests/fixtures/native-immediate-cursor/consumer.pl": "59cc610f0532873f3773805341b9f1a4d0a7198e82fa8ff56510805bdb0ac4c6",
+    "tests/fixtures/native-immediate-cursor/consumer.rb": "51b4beb5d518241176b804e80c5d02df1d58e3f2f2cbab525585855eb0fbe495",
+    "tests/fixtures/native-immediate-cursor/consumer.rs": "b4ff3951057d2d01acb6031267c0f32728fa1e63edb1442def746b13a11af215",
+    "tests/fixtures/native-sync-io-clients/consumer.c": "15bbb0c9f1a7a7a1b1d407f3eb3e691a3acb794e53fdf736efc39859645b2969",
+    "tests/fixtures/native-sync-io-clients/consumer.cpp": "7bdd844574dc356d0642c39393a7c0d49bed72d6c8cd4c448fcc84b910810998",
+    "tests/fixtures/native-sync-io-clients/consumer.rs": "4cd067ea2b0a387b7a5e114bef05398c152d72b8965b4ebd64bf57acc2cc5330",
+    "tests/fixtures/perl-host-record/installed.pl": "1e9eaee19607f9f14e996cfc9619c1c6aec0a63d2ec341d0ebdfaef3fbb30dd1",
+    "tests/fixtures/perl-host-workers/public.pl": "9d7db88363a16649d715470152421b7e63513c94cb06031a5dec10f492e59a0e",
+    "tests/fixtures/php-host-record/consumer.php": "857417afdf8c3843dafed71478e75698e710fb1e68cad1db709f759c9d8e2cad",
+    "tests/fixtures/php-host-tasks/installed.php": "c89e0f18bbcf5919b2f2b93c42b647eff448aa2f213a67b779da957832396f8d",
+    "tests/fixtures/php-wasm-task-owner/zend-installed.php": "39495dd7bf4efe7c2998c3a24b36b3e5d122b3bcfa032ddd506d77a2ba3eb6a6",
+    "tests/fixtures/python-host-record/consumer.py": "a59e82723004d26cd7c159abd90306fc2d1d2c0dbf394e0c13e1fefc41737eb8",
+    "tests/fixtures/python-host-tasks/consumer.py": "243d7c897bfbd121efef84c701bd7b9d7f5084f11f7398567dea2103f603de95",
+    "tests/fixtures/python-sync-iterator/client.py": "9a1d4cd6e13596a017c5480a1aed4e07c9a98f44bd27e341aa8f2243fe9540d3",
+    "tests/fixtures/ruby-host-record/consumer.rb": "96f6b9b3d2cbe34d120d2c02225930da333361677ca443432db3cbce3b835f76",
+    "tests/fixtures/ruby-host-workers/consumer.rb": "f9659ee7a56a818ec8f4f3c352305cf00d683506b9c570143b76f60ccbb690d0",
+    "tests/fixtures/rust-host-record/consumer.rs": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+    "tests/fixtures/static-host-workers/consumer.c": "9feb4507b4a5e28cc3996b32ad22735d923086f78aa41f3f71c3fe8f39cf68a6",
+    "tests/fixtures/static-host-workers/consumer.cpp": "e5ca4cbaa37b9c1cb478a0ba31259bf161122eeb414903c79a61b4eb94bb1f90",
+    "tests/fixtures/static-host-workers/consumer.rs": "c4dd2a6a415ac6a4a689a06df32c373a279b3d38509ed1588b55d83e6a37709a",
+    "tests/fixtures/static-host-workers/effects.rs": "23f6876d593862df89af30f372297c0e8a3f2b05fd8aaf9e735998df376e343f",
+    "tests/fixtures/structured-types/owned-checked-record-dotnet.cs": "46a4d50dd459acb43fc77e2e573e1ed79d1e1aaa3fa79bccfd937ea51a459d89",
+    "tests/fixtures/structured-types/owned-checked-record-installed.c": "078331d85c63142a5ef5bd465ee868b997a343e22609261d805c5963797f91f7",
+    "tests/fixtures/structured-types/owned-checked-record-installed.cpp": "374b91f33527c46fd5ea435e517d66b9056cc1842dd7591defb48c99e272a763",
+    "tests/fixtures/structured-types/owned-checked-record-installed.pl": "b87c34624102dd6ff08a282fd9be4b0bac1eeb22682ac74af7f78741048645c9",
+    "tests/fixtures/structured-types/owned-checked-record-java.java": "e1166b8845d6d9f3218b669002875aef4b89d44a26849faa9938ada31c6399d3",
+    "tests/fixtures/structured-types/owned-checked-record-kotlin.kt": "5bf43b83c92beecc356d2e14c872a2f9ab64bb1881d74fa94003055749f73d63",
+    "tests/fixtures/structured-types/owned-checked-record-php-wasm.php": "ca67f744050815ecb10a84867045a9718aed20debeb08888c681bc5c95fd69d3",
+    "tests/fixtures/structured-types/owned-checked-record-php.php": "50f83314cded9a9c317802f4bb53d30a8b1bb636f8b36c88d5e1f0947fbcca4b",
+    "tests/fixtures/structured-types/owned-checked-record-python.py": "7f49311c20febb75fc924ee25db27ec64ee525028a853ac39831ff4c35922c8f",
+    "tests/fixtures/structured-types/owned-checked-record-ruby.rb": "a55e86fbf55432cf34ee0e2593f7ea5bb80c94389dc1590798851a137fb20749",
+    "tests/fixtures/structured-types/owned-checked-record-rust.rs": "b2d7ba85bfca3f24bec610b2b5b2d0a2f50de24920d0788c6a9c3074ff2265ee",
+    "tests/fixtures/structured-types/tariff-application-function.c": "d2240c0516ed4f10e0422526dfc3dc3deb64b865bb246c66ff116217f881c4fe",
+    "tests/fixtures/structured-types/tariff-application-function.py": "313af3a1d9f1f62e42dd781d01b819cb010e41a307005ddc1e4eee3a9a8f19aa",
+    "tests/fixtures/structured-types/tariff-application-function.rb": "268f03cbfa197d10a2e2986e68b140fdde964597c5cf8b6aa281346624d0370a",
+    "tests/fixtures/structured-types/tariff-application-function.rs": "6d790d3196dfd5fcb8c30259dfda984c6c9756c09f6c6417194346d62fdecf0e",
+    "tests/fixtures/structured-types/tariff-application.cpp": "2b60b91cd0cea6bf6a02ed098255835ce63b44f726d2b4b7aa21473eba1f779c",
+    "tests/fixtures/structured-types/tariff-application.cs": "2df0723174a4df74cb6d877ab226ea82f17cdd6560b0d96b39b6feee0e4f83df",
+    "tests/fixtures/structured-types/tariff-application.php": "d3f92232b8163578b96b260f68a36933eca33d76db4d3cffd59e9de298097f96",
+    "tests/fixtures/structured-types/tariff-application.pl": "ccd34a6dc536c0fdf893af6e93d4627fcb9d7350aa46d7d39dffcf156eed9ca4",
+    "tests/fixtures/structured-types/tariff-fields.pl": "590c3d40923a79ebc9e64a89c8084ed8826f7c2f679f43a3e89312f2aaebcbad",
+    "tests/fixtures/structured-types/tariff-host-fields.pl": "cd19b3b06a412a0d79d3044a320a3a09682635c32ac197cceb5a916f9e50b7fc",
+    "tests/fixtures/structured-types/tariff-incoming-observer.py": "2f0ad1c835f5e9233beae6e8ae758bcd86df992a596ff553ef282c591112dbe1",
+    "tests/fixtures/structured-types/tariff-incoming-observer.rb": "773fce3cfc2c721c70ff41539770d436d652dcc7c99f12b57909ad460354dd3b",
+    "tests/fixtures/structured-types/tariff-incoming-observer.rs": "a3b8ab41e26eb2fb221337a0ae169b80dd8adbd323910409d6971f12166e55ad",
+    "tests/fixtures/structured-types/tariff-ticket-application.py": "068d4861ac9ea12cc260eb7e3d2d3cc4a55517bc69b49f5b534d934b060333e6",
+    "tests/fixtures/structured-types/tariff-ticket-application.rb": "1c891a23ff5fcf431cda15587a4573b3d7e1b361309d1a7deb6f9a6160330fb9",
+    "tests/fixtures/structured-types/tariff-ticket-exchange.c": "80148c21e2a039d0fe36d35bb60f521cf6810e08eccc3409dc61de7ab938ace9",
+    "tests/fixtures/structured-types/tariff-zend-application.php": "e2bb75de9e4ef5c11c34979698573a4a791892574ca62fa6f310e9df1c71edfb",
+    "tests/fixtures/successor-tariff/consumer.c": "e44d6cde557e352de5627f7c441152bf01d688312eac9b1d3007977121723ecd",
+    "tests/fixtures/successor-tariff/consumer.cpp": "eba581d99ea08001a48e21dafa6087fb32804730ce3d61e74892f5c3a10f51c2",
+    "tests/fixtures/wit-sync-io/cursor.c": "1cf81a14b3d23f490859c0674d602f7dbb7ff29fb096765728bb533406f602f0"
+  },
+  "positions": {
+    "c/async-iterator/ordinary-source/signature": "native-effects",
+    "c/async-iterator/reviewed-ir/signature": "native-effects",
+    "c/callback/ordinary-source/callback-parameter": "native-contracts",
+    "c/callback/ordinary-source/callback-result": "native-contracts",
+    "c/callback/ordinary-source/field": "native-contracts",
+    "c/callback/ordinary-source/result": "native-contracts",
+    "c/callback/reviewed-ir/callback-parameter": "native-contracts",
+    "c/callback/reviewed-ir/callback-result": "native-contracts",
+    "c/callback/reviewed-ir/field": "native-contracts",
+    "c/callback/reviewed-ir/result": "native-contracts",
+    "c/cancellation/ordinary-source/signature": "native-effects",
+    "c/cancellation/reviewed-ir/signature": "native-effects",
+    "c/closure/ordinary-source/callback-parameter": "native-contracts",
+    "c/closure/ordinary-source/callback-result": "native-contracts",
+    "c/closure/ordinary-source/field": "native-contracts",
+    "c/closure/ordinary-source/parameter": "native-contracts",
+    "c/closure/reviewed-ir/callback-parameter": "native-contracts",
+    "c/closure/reviewed-ir/callback-result": "native-contracts",
+    "c/closure/reviewed-ir/field": "native-contracts",
+    "c/closure/reviewed-ir/parameter": "native-contracts",
+    "c/declared-error/ordinary-source/signature": "native-effects",
+    "c/declared-error/reviewed-ir/signature": "native-effects",
+    "c/eio/ordinary-source/signature": "native-effects",
+    "c/eio/reviewed-ir/signature": "native-effects",
+    "c/host-object/ordinary-source/callback-parameter": "native-deployment",
+    "c/host-object/ordinary-source/callback-result": "native-deployment",
+    "c/host-object/ordinary-source/field": "native-effects",
+    "c/host-object/ordinary-source/parameter": "native-deployment",
+    "c/host-object/ordinary-source/result": "native-deployment",
+    "c/host-object/reviewed-ir/callback-parameter": "native-deployment",
+    "c/host-object/reviewed-ir/callback-result": "native-deployment",
+    "c/host-object/reviewed-ir/field": "native-effects",
+    "c/host-object/reviewed-ir/parameter": "native-deployment",
+    "c/host-object/reviewed-ir/result": "native-deployment",
+    "c/io/ordinary-source/signature": "native-effects",
+    "c/io/reviewed-ir/signature": "native-effects",
+    "c/iterator/ordinary-source/signature": "native-signature",
+    "c/iterator/reviewed-ir/signature": "native-signature",
+    "c/resource/ordinary-source/callback-parameter": "native-contracts",
+    "c/resource/ordinary-source/callback-result": "native-contracts",
+    "c/resource/ordinary-source/field": "native-contracts",
+    "c/resource/ordinary-source/parameter": "native-contracts",
+    "c/resource/ordinary-source/result": "native-contracts",
+    "c/resource/reviewed-ir/callback-parameter": "native-contracts",
+    "c/resource/reviewed-ir/callback-result": "native-contracts",
+    "c/resource/reviewed-ir/field": "native-contracts",
+    "c/resource/reviewed-ir/parameter": "native-contracts",
+    "c/resource/reviewed-ir/result": "native-contracts",
+    "c/task/ordinary-source/signature": "native-effects",
+    "c/task/reviewed-ir/signature": "native-effects",
+    "cpp/async-iterator/ordinary-source/signature": "native-effects",
+    "cpp/async-iterator/reviewed-ir/signature": "native-effects",
+    "cpp/callback/ordinary-source/callback-parameter": "native-contracts",
+    "cpp/callback/ordinary-source/callback-result": "native-contracts",
+    "cpp/callback/ordinary-source/field": "native-contracts",
+    "cpp/callback/ordinary-source/result": "native-contracts",
+    "cpp/callback/reviewed-ir/callback-parameter": "native-contracts",
+    "cpp/callback/reviewed-ir/callback-result": "native-contracts",
+    "cpp/callback/reviewed-ir/field": "native-contracts",
+    "cpp/callback/reviewed-ir/result": "native-contracts",
+    "cpp/cancellation/ordinary-source/signature": "native-effects",
+    "cpp/cancellation/reviewed-ir/signature": "native-effects",
+    "cpp/closure/ordinary-source/callback-parameter": "native-contracts",
+    "cpp/closure/ordinary-source/callback-result": "native-contracts",
+    "cpp/closure/ordinary-source/field": "native-contracts",
+    "cpp/closure/ordinary-source/parameter": "native-contracts",
+    "cpp/closure/reviewed-ir/callback-parameter": "native-contracts",
+    "cpp/closure/reviewed-ir/callback-result": "native-contracts",
+    "cpp/closure/reviewed-ir/field": "native-contracts",
+    "cpp/closure/reviewed-ir/parameter": "native-contracts",
+    "cpp/declared-error/ordinary-source/signature": "native-effects",
+    "cpp/declared-error/reviewed-ir/signature": "native-effects",
+    "cpp/eio/ordinary-source/signature": "native-effects",
+    "cpp/eio/reviewed-ir/signature": "native-effects",
+    "cpp/host-object/ordinary-source/callback-parameter": "native-deployment",
+    "cpp/host-object/ordinary-source/callback-result": "native-deployment",
+    "cpp/host-object/ordinary-source/field": "native-effects",
+    "cpp/host-object/ordinary-source/parameter": "native-deployment",
+    "cpp/host-object/ordinary-source/result": "native-deployment",
+    "cpp/host-object/reviewed-ir/callback-parameter": "native-deployment",
+    "cpp/host-object/reviewed-ir/callback-result": "native-deployment",
+    "cpp/host-object/reviewed-ir/field": "native-effects",
+    "cpp/host-object/reviewed-ir/parameter": "native-deployment",
+    "cpp/host-object/reviewed-ir/result": "native-deployment",
+    "cpp/io/ordinary-source/signature": "native-effects",
+    "cpp/io/reviewed-ir/signature": "native-effects",
+    "cpp/iterator/ordinary-source/signature": "native-signature",
+    "cpp/iterator/reviewed-ir/signature": "native-signature",
+    "cpp/resource/ordinary-source/callback-parameter": "native-contracts",
+    "cpp/resource/ordinary-source/callback-result": "native-contracts",
+    "cpp/resource/ordinary-source/field": "native-contracts",
+    "cpp/resource/ordinary-source/parameter": "native-contracts",
+    "cpp/resource/ordinary-source/result": "native-contracts",
+    "cpp/resource/reviewed-ir/callback-parameter": "native-contracts",
+    "cpp/resource/reviewed-ir/callback-result": "native-contracts",
+    "cpp/resource/reviewed-ir/field": "native-contracts",
+    "cpp/resource/reviewed-ir/parameter": "native-contracts",
+    "cpp/resource/reviewed-ir/result": "native-contracts",
+    "cpp/task/ordinary-source/signature": "native-effects",
+    "cpp/task/reviewed-ir/signature": "native-effects",
+    "dotnet/async-iterator/ordinary-source/signature": "managed-clr-workers",
+    "dotnet/async-iterator/reviewed-ir/signature": "managed-clr-workers",
+    "dotnet/callback/ordinary-source/callback-parameter": "managed-ticket-fields",
+    "dotnet/callback/ordinary-source/callback-result": "managed-ticket-fields",
+    "dotnet/callback/ordinary-source/field": "managed-ticket-fields",
+    "dotnet/callback/ordinary-source/result": "managed-ticket-fields",
+    "dotnet/callback/reviewed-ir/callback-parameter": "managed-ticket-fields",
+    "dotnet/callback/reviewed-ir/callback-result": "managed-ticket-fields",
+    "dotnet/callback/reviewed-ir/field": "managed-ticket-fields",
+    "dotnet/callback/reviewed-ir/result": "managed-ticket-fields",
+    "dotnet/cancellation/ordinary-source/signature": "managed-clr-workers",
+    "dotnet/cancellation/reviewed-ir/signature": "managed-clr-workers",
+    "dotnet/closure/ordinary-source/callback-parameter": "managed-ticket-fields",
+    "dotnet/closure/ordinary-source/callback-result": "managed-ticket-fields",
+    "dotnet/closure/ordinary-source/field": "managed-ticket-fields",
+    "dotnet/closure/ordinary-source/parameter": "managed-ticket-fields",
+    "dotnet/closure/reviewed-ir/callback-parameter": "managed-ticket-fields",
+    "dotnet/closure/reviewed-ir/callback-result": "managed-ticket-fields",
+    "dotnet/closure/reviewed-ir/field": "managed-ticket-fields",
+    "dotnet/closure/reviewed-ir/parameter": "managed-ticket-fields",
+    "dotnet/declared-error/ordinary-source/signature": "managed-clr-workers",
+    "dotnet/declared-error/reviewed-ir/signature": "managed-clr-workers",
+    "dotnet/eio/ordinary-source/signature": "managed-clr-workers",
+    "dotnet/eio/reviewed-ir/signature": "managed-clr-workers",
+    "dotnet/host-object/ordinary-source/callback-parameter": "managed-clr-workers",
+    "dotnet/host-object/ordinary-source/callback-result": "managed-clr-workers",
+    "dotnet/host-object/ordinary-source/field": "exact-install",
+    "dotnet/host-object/ordinary-source/parameter": "managed-clr-workers",
+    "dotnet/host-object/ordinary-source/result": "managed-clr-workers",
+    "dotnet/host-object/reviewed-ir/callback-parameter": "managed-clr-workers",
+    "dotnet/host-object/reviewed-ir/callback-result": "managed-clr-workers",
+    "dotnet/host-object/reviewed-ir/field": "exact-install",
+    "dotnet/host-object/reviewed-ir/parameter": "managed-clr-workers",
+    "dotnet/host-object/reviewed-ir/result": "managed-clr-workers",
+    "dotnet/io/ordinary-source/signature": "managed-clr-workers",
+    "dotnet/io/reviewed-ir/signature": "managed-clr-workers",
+    "dotnet/iterator/ordinary-source/signature": "exact-install",
+    "dotnet/iterator/reviewed-ir/signature": "exact-install",
+    "dotnet/resource/ordinary-source/callback-parameter": "managed-ticket-fields",
+    "dotnet/resource/ordinary-source/callback-result": "managed-ticket-fields",
+    "dotnet/resource/ordinary-source/field": "managed-ownership",
+    "dotnet/resource/ordinary-source/parameter": "managed-ticket-fields",
+    "dotnet/resource/ordinary-source/result": "managed-ticket-fields",
+    "dotnet/resource/reviewed-ir/callback-parameter": "managed-ticket-fields",
+    "dotnet/resource/reviewed-ir/callback-result": "managed-ticket-fields",
+    "dotnet/resource/reviewed-ir/field": "managed-ownership",
+    "dotnet/resource/reviewed-ir/parameter": "managed-ticket-fields",
+    "dotnet/resource/reviewed-ir/result": "managed-ticket-fields",
+    "dotnet/task/ordinary-source/signature": "managed-clr-workers",
+    "dotnet/task/reviewed-ir/signature": "managed-clr-workers",
+    "java/async-iterator/ordinary-source/signature": "managed-jvm-workers",
+    "java/async-iterator/reviewed-ir/signature": "managed-jvm-workers",
+    "java/callback/ordinary-source/callback-parameter": "managed-ticket",
+    "java/callback/ordinary-source/callback-result": "managed-ticket",
+    "java/callback/ordinary-source/field": "managed-ticket-fields",
+    "java/callback/ordinary-source/result": "managed-ticket",
+    "java/callback/reviewed-ir/callback-parameter": "managed-ticket",
+    "java/callback/reviewed-ir/callback-result": "managed-ticket",
+    "java/callback/reviewed-ir/field": "managed-ticket-fields",
+    "java/callback/reviewed-ir/result": "managed-ticket",
+    "java/cancellation/ordinary-source/signature": "managed-jvm-workers",
+    "java/cancellation/reviewed-ir/signature": "managed-jvm-workers",
+    "java/closure/ordinary-source/callback-parameter": "managed-ticket-fields",
+    "java/closure/ordinary-source/callback-result": "managed-ticket-fields",
+    "java/closure/ordinary-source/field": "managed-ticket-fields",
+    "java/closure/ordinary-source/parameter": "managed-ticket-fields",
+    "java/closure/reviewed-ir/callback-parameter": "managed-ticket-fields",
+    "java/closure/reviewed-ir/callback-result": "managed-ticket-fields",
+    "java/closure/reviewed-ir/field": "managed-ticket-fields",
+    "java/closure/reviewed-ir/parameter": "managed-ticket-fields",
+    "java/declared-error/ordinary-source/signature": "managed-jvm-workers",
+    "java/declared-error/reviewed-ir/signature": "managed-jvm-workers",
+    "java/eio/ordinary-source/signature": "managed-jvm-workers",
+    "java/eio/reviewed-ir/signature": "managed-jvm-workers",
+    "java/host-object/ordinary-source/callback-parameter": "managed-jvm-workers",
+    "java/host-object/ordinary-source/callback-result": "managed-jvm-workers",
+    "java/host-object/ordinary-source/field": "exact-install",
+    "java/host-object/ordinary-source/parameter": "managed-jvm-workers",
+    "java/host-object/ordinary-source/result": "managed-jvm-workers",
+    "java/host-object/reviewed-ir/callback-parameter": "managed-jvm-workers",
+    "java/host-object/reviewed-ir/callback-result": "managed-jvm-workers",
+    "java/host-object/reviewed-ir/field": "exact-install",
+    "java/host-object/reviewed-ir/parameter": "managed-jvm-workers",
+    "java/host-object/reviewed-ir/result": "managed-jvm-workers",
+    "java/io/ordinary-source/signature": "managed-jvm-workers",
+    "java/io/reviewed-ir/signature": "managed-jvm-workers",
+    "java/iterator/ordinary-source/signature": "exact-install",
+    "java/iterator/reviewed-ir/signature": "exact-install",
+    "java/resource/ordinary-source/callback-parameter": "managed-ticket",
+    "java/resource/ordinary-source/callback-result": "managed-ticket",
+    "java/resource/ordinary-source/field": "managed-ownership",
+    "java/resource/ordinary-source/parameter": "managed-ticket",
+    "java/resource/ordinary-source/result": "managed-ticket",
+    "java/resource/reviewed-ir/callback-parameter": "managed-ticket",
+    "java/resource/reviewed-ir/callback-result": "managed-ticket",
+    "java/resource/reviewed-ir/field": "managed-ownership",
+    "java/resource/reviewed-ir/parameter": "managed-ticket",
+    "java/resource/reviewed-ir/result": "managed-ticket",
+    "java/task/ordinary-source/signature": "managed-jvm-workers",
+    "java/task/reviewed-ir/signature": "managed-jvm-workers",
+    "kotlin/async-iterator/ordinary-source/signature": "managed-jvm-workers",
+    "kotlin/async-iterator/reviewed-ir/signature": "managed-jvm-workers",
+    "kotlin/callback/ordinary-source/callback-parameter": "managed-ticket",
+    "kotlin/callback/ordinary-source/callback-result": "managed-ticket",
+    "kotlin/callback/ordinary-source/field": "managed-ticket-fields",
+    "kotlin/callback/ordinary-source/result": "managed-ticket",
+    "kotlin/callback/reviewed-ir/callback-parameter": "managed-ticket",
+    "kotlin/callback/reviewed-ir/callback-result": "managed-ticket",
+    "kotlin/callback/reviewed-ir/field": "managed-ticket-fields",
+    "kotlin/callback/reviewed-ir/result": "managed-ticket",
+    "kotlin/cancellation/ordinary-source/signature": "managed-jvm-workers",
+    "kotlin/cancellation/reviewed-ir/signature": "managed-jvm-workers",
+    "kotlin/closure/ordinary-source/callback-parameter": "managed-ticket-fields",
+    "kotlin/closure/ordinary-source/callback-result": "managed-ticket-fields",
+    "kotlin/closure/ordinary-source/field": "managed-ticket-fields",
+    "kotlin/closure/ordinary-source/parameter": "managed-ticket-fields",
+    "kotlin/closure/reviewed-ir/callback-parameter": "managed-ticket-fields",
+    "kotlin/closure/reviewed-ir/callback-result": "managed-ticket-fields",
+    "kotlin/closure/reviewed-ir/field": "managed-ticket-fields",
+    "kotlin/closure/reviewed-ir/parameter": "managed-ticket-fields",
+    "kotlin/declared-error/ordinary-source/signature": "managed-jvm-workers",
+    "kotlin/declared-error/reviewed-ir/signature": "managed-jvm-workers",
+    "kotlin/eio/ordinary-source/signature": "managed-jvm-workers",
+    "kotlin/eio/reviewed-ir/signature": "managed-jvm-workers",
+    "kotlin/host-object/ordinary-source/callback-parameter": "managed-jvm-workers",
+    "kotlin/host-object/ordinary-source/callback-result": "managed-jvm-workers",
+    "kotlin/host-object/ordinary-source/field": "exact-install",
+    "kotlin/host-object/ordinary-source/parameter": "managed-jvm-workers",
+    "kotlin/host-object/ordinary-source/result": "managed-jvm-workers",
+    "kotlin/host-object/reviewed-ir/callback-parameter": "managed-jvm-workers",
+    "kotlin/host-object/reviewed-ir/callback-result": "managed-jvm-workers",
+    "kotlin/host-object/reviewed-ir/field": "exact-install",
+    "kotlin/host-object/reviewed-ir/parameter": "managed-jvm-workers",
+    "kotlin/host-object/reviewed-ir/result": "managed-jvm-workers",
+    "kotlin/io/ordinary-source/signature": "managed-jvm-workers",
+    "kotlin/io/reviewed-ir/signature": "managed-jvm-workers",
+    "kotlin/iterator/ordinary-source/signature": "exact-install",
+    "kotlin/iterator/reviewed-ir/signature": "exact-install",
+    "kotlin/resource/ordinary-source/callback-parameter": "managed-ticket",
+    "kotlin/resource/ordinary-source/callback-result": "managed-ticket",
+    "kotlin/resource/ordinary-source/field": "managed-ownership",
+    "kotlin/resource/ordinary-source/parameter": "managed-ticket",
+    "kotlin/resource/ordinary-source/result": "managed-ticket",
+    "kotlin/resource/reviewed-ir/callback-parameter": "managed-ticket",
+    "kotlin/resource/reviewed-ir/callback-result": "managed-ticket",
+    "kotlin/resource/reviewed-ir/field": "managed-ownership",
+    "kotlin/resource/reviewed-ir/parameter": "managed-ticket",
+    "kotlin/resource/reviewed-ir/result": "managed-ticket",
+    "kotlin/task/ordinary-source/signature": "managed-jvm-workers",
+    "kotlin/task/reviewed-ir/signature": "managed-jvm-workers",
+    "perl/async-iterator/ordinary-source/signature": "perl-worker",
+    "perl/async-iterator/reviewed-ir/signature": "perl-worker",
+    "perl/callback/ordinary-source/callback-parameter": "portable-perl-tariff",
+    "perl/callback/ordinary-source/callback-result": "portable-perl-tariff",
+    "perl/callback/ordinary-source/field": "portable-perl-tariff",
+    "perl/callback/ordinary-source/result": "portable-perl-tariff",
+    "perl/callback/reviewed-ir/callback-parameter": "portable-perl-tariff",
+    "perl/callback/reviewed-ir/callback-result": "portable-perl-tariff",
+    "perl/callback/reviewed-ir/field": "portable-perl-tariff",
+    "perl/callback/reviewed-ir/result": "portable-perl-tariff",
+    "perl/cancellation/ordinary-source/signature": "perl-worker",
+    "perl/cancellation/reviewed-ir/signature": "perl-worker",
+    "perl/closure/ordinary-source/callback-parameter": "portable-perl-tariff",
+    "perl/closure/ordinary-source/callback-result": "portable-perl-tariff",
+    "perl/closure/ordinary-source/field": "portable-perl-tariff",
+    "perl/closure/ordinary-source/parameter": "portable-perl-tariff",
+    "perl/closure/reviewed-ir/callback-parameter": "portable-perl-tariff",
+    "perl/closure/reviewed-ir/callback-result": "portable-perl-tariff",
+    "perl/closure/reviewed-ir/field": "portable-perl-tariff",
+    "perl/closure/reviewed-ir/parameter": "portable-perl-tariff",
+    "perl/declared-error/ordinary-source/signature": "perl-worker",
+    "perl/declared-error/reviewed-ir/signature": "perl-worker",
+    "perl/eio/ordinary-source/signature": "perl-worker",
+    "perl/eio/reviewed-ir/signature": "perl-worker",
+    "perl/host-object/ordinary-source/callback-parameter": "perl-worker",
+    "perl/host-object/ordinary-source/callback-result": "perl-worker",
+    "perl/host-object/ordinary-source/field": "portable-perl-pair",
+    "perl/host-object/ordinary-source/parameter": "perl-worker",
+    "perl/host-object/ordinary-source/result": "perl-worker",
+    "perl/host-object/reviewed-ir/callback-parameter": "perl-worker",
+    "perl/host-object/reviewed-ir/callback-result": "perl-worker",
+    "perl/host-object/reviewed-ir/field": "portable-perl-pair",
+    "perl/host-object/reviewed-ir/parameter": "perl-worker",
+    "perl/host-object/reviewed-ir/result": "perl-worker",
+    "perl/io/ordinary-source/signature": "perl-worker",
+    "perl/io/reviewed-ir/signature": "perl-worker",
+    "perl/iterator/ordinary-source/signature": "portable-perl-cursor",
+    "perl/iterator/reviewed-ir/signature": "portable-perl-cursor",
+    "perl/resource/ordinary-source/callback-parameter": "portable-perl-tariff",
+    "perl/resource/ordinary-source/callback-result": "portable-perl-tariff",
+    "perl/resource/ordinary-source/field": "portable-perl-owned",
+    "perl/resource/reviewed-ir/callback-parameter": "portable-perl-tariff",
+    "perl/resource/reviewed-ir/callback-result": "portable-perl-tariff",
+    "perl/resource/reviewed-ir/field": "portable-perl-owned",
+    "perl/resource/reviewed-ir/parameter": "portable-perl-tariff",
+    "perl/resource/reviewed-ir/result": "portable-perl-tariff",
+    "perl/task/ordinary-source/signature": "perl-worker",
+    "perl/task/reviewed-ir/signature": "perl-worker",
+    "php-native/async-iterator/ordinary-source/signature": "exact-install",
+    "php-native/async-iterator/reviewed-ir/signature": "exact-install",
+    "php-native/callback/ordinary-source/callback-parameter": "managed-ticket",
+    "php-native/callback/ordinary-source/callback-result": "managed-ticket",
+    "php-native/callback/ordinary-source/field": "managed-ticket",
+    "php-native/callback/ordinary-source/result": "managed-ticket",
+    "php-native/callback/reviewed-ir/callback-parameter": "managed-ticket",
+    "php-native/callback/reviewed-ir/callback-result": "managed-ticket",
+    "php-native/callback/reviewed-ir/field": "managed-ticket",
+    "php-native/callback/reviewed-ir/result": "managed-ticket",
+    "php-native/cancellation/ordinary-source/signature": "exact-install",
+    "php-native/cancellation/reviewed-ir/signature": "exact-install",
+    "php-native/closure/ordinary-source/callback-parameter": "managed-ticket",
+    "php-native/closure/ordinary-source/callback-result": "managed-ticket",
+    "php-native/closure/ordinary-source/field": "managed-ticket",
+    "php-native/closure/ordinary-source/parameter": "managed-ticket",
+    "php-native/closure/reviewed-ir/callback-parameter": "managed-ticket",
+    "php-native/closure/reviewed-ir/callback-result": "managed-ticket",
+    "php-native/closure/reviewed-ir/field": "managed-ticket",
+    "php-native/closure/reviewed-ir/parameter": "managed-ticket",
+    "php-native/declared-error/ordinary-source/signature": "exact-install",
+    "php-native/declared-error/reviewed-ir/signature": "exact-install",
+    "php-native/eio/ordinary-source/signature": "exact-install",
+    "php-native/eio/reviewed-ir/signature": "exact-install",
+    "php-native/host-object/ordinary-source/callback-parameter": "exact-install",
+    "php-native/host-object/ordinary-source/callback-result": "exact-install",
+    "php-native/host-object/ordinary-source/field": "exact-install",
+    "php-native/host-object/ordinary-source/parameter": "exact-install",
+    "php-native/host-object/ordinary-source/result": "exact-install",
+    "php-native/host-object/reviewed-ir/callback-parameter": "exact-install",
+    "php-native/host-object/reviewed-ir/callback-result": "exact-install",
+    "php-native/host-object/reviewed-ir/field": "exact-install",
+    "php-native/host-object/reviewed-ir/parameter": "exact-install",
+    "php-native/host-object/reviewed-ir/result": "exact-install",
+    "php-native/io/ordinary-source/signature": "exact-install",
+    "php-native/io/reviewed-ir/signature": "exact-install",
+    "php-native/iterator/ordinary-source/signature": "exact-install",
+    "php-native/iterator/reviewed-ir/signature": "exact-install",
+    "php-native/resource/ordinary-source/callback-parameter": "managed-ticket",
+    "php-native/resource/ordinary-source/callback-result": "managed-ticket",
+    "php-native/resource/ordinary-source/field": "managed-ownership",
+    "php-native/resource/ordinary-source/parameter": "managed-ticket",
+    "php-native/resource/ordinary-source/result": "managed-ticket",
+    "php-native/resource/reviewed-ir/callback-parameter": "managed-ticket",
+    "php-native/resource/reviewed-ir/callback-result": "managed-ticket",
+    "php-native/resource/reviewed-ir/field": "managed-ownership",
+    "php-native/resource/reviewed-ir/parameter": "managed-ticket",
+    "php-native/resource/reviewed-ir/result": "managed-ticket",
+    "php-native/task/ordinary-source/signature": "exact-install",
+    "php-native/task/reviewed-ir/signature": "exact-install",
+    "php-wasm/async-iterator/ordinary-source/signature": "zend-workers",
+    "php-wasm/async-iterator/reviewed-ir/signature": "zend-workers",
+    "php-wasm/callback/ordinary-source/callback-parameter": "php-exact",
+    "php-wasm/callback/ordinary-source/callback-result": "php-exact",
+    "php-wasm/callback/ordinary-source/field": "php-exact",
+    "php-wasm/callback/ordinary-source/result": "php-exact",
+    "php-wasm/callback/reviewed-ir/callback-parameter": "php-exact",
+    "php-wasm/callback/reviewed-ir/callback-result": "php-exact",
+    "php-wasm/callback/reviewed-ir/field": "php-exact",
+    "php-wasm/callback/reviewed-ir/result": "php-exact",
+    "php-wasm/cancellation/ordinary-source/signature": "zend-workers",
+    "php-wasm/cancellation/reviewed-ir/signature": "zend-workers",
+    "php-wasm/closure/ordinary-source/callback-parameter": "php-exact",
+    "php-wasm/closure/ordinary-source/callback-result": "php-exact",
+    "php-wasm/closure/ordinary-source/field": "php-exact",
+    "php-wasm/closure/ordinary-source/parameter": "php-exact",
+    "php-wasm/closure/reviewed-ir/callback-parameter": "php-exact",
+    "php-wasm/closure/reviewed-ir/callback-result": "php-exact",
+    "php-wasm/closure/reviewed-ir/field": "php-exact",
+    "php-wasm/closure/reviewed-ir/parameter": "php-exact",
+    "php-wasm/declared-error/ordinary-source/signature": "zend-workers",
+    "php-wasm/declared-error/reviewed-ir/signature": "zend-workers",
+    "php-wasm/eio/ordinary-source/signature": "zend-workers",
+    "php-wasm/eio/reviewed-ir/signature": "zend-workers",
+    "php-wasm/host-object/ordinary-source/callback-parameter": "zend-workers",
+    "php-wasm/host-object/ordinary-source/callback-result": "zend-workers",
+    "php-wasm/host-object/ordinary-source/field": "zend-gauge",
+    "php-wasm/host-object/ordinary-source/parameter": "zend-workers",
+    "php-wasm/host-object/ordinary-source/result": "zend-workers",
+    "php-wasm/host-object/reviewed-ir/callback-parameter": "zend-workers",
+    "php-wasm/host-object/reviewed-ir/callback-result": "zend-workers",
+    "php-wasm/host-object/reviewed-ir/field": "zend-gauge",
+    "php-wasm/host-object/reviewed-ir/parameter": "zend-workers",
+    "php-wasm/host-object/reviewed-ir/result": "zend-workers",
+    "php-wasm/io/ordinary-source/signature": "zend-workers",
+    "php-wasm/io/reviewed-ir/signature": "zend-workers",
+    "php-wasm/iterator/ordinary-source/signature": "php-exact",
+    "php-wasm/iterator/reviewed-ir/signature": "php-exact",
+    "php-wasm/resource/ordinary-source/field": "zend-owners",
+    "php-wasm/resource/ordinary-source/parameter": "zend-owners",
+    "php-wasm/resource/ordinary-source/result": "zend-owners",
+    "php-wasm/resource/reviewed-ir/field": "zend-owners",
+    "php-wasm/resource/reviewed-ir/parameter": "zend-owners",
+    "php-wasm/resource/reviewed-ir/result": "zend-owners",
+    "php-wasm/task/ordinary-source/signature": "zend-workers",
+    "php-wasm/task/reviewed-ir/signature": "zend-workers",
+    "python/async-iterator/ordinary-source/signature": "exact-install",
+    "python/async-iterator/reviewed-ir/signature": "exact-install",
+    "python/callback/ordinary-source/callback-parameter": "portable-ticket",
+    "python/callback/ordinary-source/callback-result": "portable-ticket",
+    "python/callback/ordinary-source/field": "portable-ticket",
+    "python/callback/ordinary-source/result": "portable-ticket",
+    "python/callback/reviewed-ir/callback-parameter": "portable-ticket",
+    "python/callback/reviewed-ir/callback-result": "portable-ticket",
+    "python/callback/reviewed-ir/field": "portable-ticket",
+    "python/callback/reviewed-ir/result": "portable-ticket",
+    "python/cancellation/ordinary-source/signature": "exact-install",
+    "python/cancellation/reviewed-ir/signature": "exact-install",
+    "python/closure/ordinary-source/callback-parameter": "portable-ticket",
+    "python/closure/ordinary-source/callback-result": "portable-ticket",
+    "python/closure/ordinary-source/field": "portable-ticket",
+    "python/closure/ordinary-source/parameter": "portable-ticket",
+    "python/closure/reviewed-ir/callback-parameter": "portable-ticket",
+    "python/closure/reviewed-ir/callback-result": "portable-ticket",
+    "python/closure/reviewed-ir/field": "portable-ticket",
+    "python/closure/reviewed-ir/parameter": "portable-ticket",
+    "python/declared-error/ordinary-source/signature": "exact-install",
+    "python/declared-error/reviewed-ir/signature": "exact-install",
+    "python/eio/ordinary-source/signature": "exact-install",
+    "python/eio/reviewed-ir/signature": "exact-install",
+    "python/host-object/ordinary-source/callback-parameter": "exact-install",
+    "python/host-object/ordinary-source/callback-result": "exact-install",
+    "python/host-object/ordinary-source/field": "exact-install",
+    "python/host-object/ordinary-source/parameter": "exact-install",
+    "python/host-object/ordinary-source/result": "exact-install",
+    "python/host-object/reviewed-ir/callback-parameter": "exact-install",
+    "python/host-object/reviewed-ir/callback-result": "exact-install",
+    "python/host-object/reviewed-ir/field": "exact-install",
+    "python/host-object/reviewed-ir/parameter": "exact-install",
+    "python/host-object/reviewed-ir/result": "exact-install",
+    "python/io/ordinary-source/signature": "exact-install",
+    "python/io/reviewed-ir/signature": "exact-install",
+    "python/iterator/ordinary-source/signature": "exact-install",
+    "python/iterator/reviewed-ir/signature": "exact-install",
+    "python/resource/ordinary-source/callback-parameter": "portable-ticket",
+    "python/resource/ordinary-source/callback-result": "portable-ticket",
+    "python/resource/ordinary-source/field": "portable-owner-fields",
+    "python/resource/ordinary-source/parameter": "portable-ticket",
+    "python/resource/ordinary-source/result": "portable-ticket",
+    "python/resource/reviewed-ir/callback-parameter": "portable-ticket",
+    "python/resource/reviewed-ir/callback-result": "portable-ticket",
+    "python/resource/reviewed-ir/field": "portable-owner-fields",
+    "python/resource/reviewed-ir/parameter": "portable-ticket",
+    "python/resource/reviewed-ir/result": "portable-ticket",
+    "python/task/ordinary-source/signature": "exact-install",
+    "python/task/reviewed-ir/signature": "exact-install",
+    "ruby/async-iterator/ordinary-source/signature": "exact-install",
+    "ruby/async-iterator/reviewed-ir/signature": "exact-install",
+    "ruby/callback/ordinary-source/callback-parameter": "portable-ticket",
+    "ruby/callback/ordinary-source/callback-result": "portable-ticket",
+    "ruby/callback/ordinary-source/field": "portable-ticket",
+    "ruby/callback/ordinary-source/result": "portable-ticket",
+    "ruby/callback/reviewed-ir/callback-parameter": "portable-ticket",
+    "ruby/callback/reviewed-ir/callback-result": "portable-ticket",
+    "ruby/callback/reviewed-ir/field": "portable-ticket",
+    "ruby/callback/reviewed-ir/result": "portable-ticket",
+    "ruby/cancellation/ordinary-source/signature": "exact-install",
+    "ruby/cancellation/reviewed-ir/signature": "exact-install",
+    "ruby/closure/ordinary-source/callback-parameter": "portable-ticket",
+    "ruby/closure/ordinary-source/callback-result": "portable-ticket",
+    "ruby/closure/ordinary-source/field": "portable-ticket",
+    "ruby/closure/ordinary-source/parameter": "portable-ticket",
+    "ruby/closure/reviewed-ir/callback-parameter": "portable-ticket",
+    "ruby/closure/reviewed-ir/callback-result": "portable-ticket",
+    "ruby/closure/reviewed-ir/field": "portable-ticket",
+    "ruby/closure/reviewed-ir/parameter": "portable-ticket",
+    "ruby/declared-error/ordinary-source/signature": "exact-install",
+    "ruby/declared-error/reviewed-ir/signature": "exact-install",
+    "ruby/eio/ordinary-source/signature": "exact-install",
+    "ruby/eio/reviewed-ir/signature": "exact-install",
+    "ruby/host-object/ordinary-source/callback-parameter": "exact-install",
+    "ruby/host-object/ordinary-source/callback-result": "exact-install",
+    "ruby/host-object/ordinary-source/field": "exact-install",
+    "ruby/host-object/ordinary-source/parameter": "exact-install",
+    "ruby/host-object/ordinary-source/result": "exact-install",
+    "ruby/host-object/reviewed-ir/callback-parameter": "exact-install",
+    "ruby/host-object/reviewed-ir/callback-result": "exact-install",
+    "ruby/host-object/reviewed-ir/field": "exact-install",
+    "ruby/host-object/reviewed-ir/parameter": "exact-install",
+    "ruby/host-object/reviewed-ir/result": "exact-install",
+    "ruby/io/ordinary-source/signature": "exact-install",
+    "ruby/io/reviewed-ir/signature": "exact-install",
+    "ruby/iterator/ordinary-source/signature": "exact-install",
+    "ruby/iterator/reviewed-ir/signature": "exact-install",
+    "ruby/resource/ordinary-source/callback-parameter": "portable-ticket",
+    "ruby/resource/ordinary-source/callback-result": "portable-ticket",
+    "ruby/resource/ordinary-source/field": "portable-owner-fields",
+    "ruby/resource/ordinary-source/parameter": "portable-ticket",
+    "ruby/resource/ordinary-source/result": "portable-ticket",
+    "ruby/resource/reviewed-ir/callback-parameter": "portable-ticket",
+    "ruby/resource/reviewed-ir/callback-result": "portable-ticket",
+    "ruby/resource/reviewed-ir/field": "portable-owner-fields",
+    "ruby/resource/reviewed-ir/parameter": "portable-ticket",
+    "ruby/resource/reviewed-ir/result": "portable-ticket",
+    "ruby/task/ordinary-source/signature": "exact-install",
+    "ruby/task/reviewed-ir/signature": "exact-install",
+    "rust/async-iterator/ordinary-source/signature": "portable-rust-workers",
+    "rust/async-iterator/reviewed-ir/signature": "portable-rust-workers",
+    "rust/callback/ordinary-source/callback-parameter": "portable-ticket",
+    "rust/callback/ordinary-source/callback-result": "portable-ticket",
+    "rust/callback/ordinary-source/field": "portable-ticket",
+    "rust/callback/ordinary-source/result": "portable-ticket",
+    "rust/callback/reviewed-ir/callback-parameter": "portable-ticket",
+    "rust/callback/reviewed-ir/callback-result": "portable-ticket",
+    "rust/callback/reviewed-ir/field": "portable-ticket",
+    "rust/callback/reviewed-ir/result": "portable-ticket",
+    "rust/cancellation/ordinary-source/signature": "portable-rust-workers",
+    "rust/cancellation/reviewed-ir/signature": "portable-rust-workers",
+    "rust/closure/ordinary-source/callback-parameter": "portable-ticket",
+    "rust/closure/ordinary-source/callback-result": "portable-ticket",
+    "rust/closure/ordinary-source/field": "portable-ticket",
+    "rust/closure/ordinary-source/parameter": "portable-ticket",
+    "rust/closure/reviewed-ir/callback-parameter": "portable-ticket",
+    "rust/closure/reviewed-ir/callback-result": "portable-ticket",
+    "rust/closure/reviewed-ir/field": "portable-ticket",
+    "rust/closure/reviewed-ir/parameter": "portable-ticket",
+    "rust/declared-error/ordinary-source/signature": "portable-rust-workers",
+    "rust/declared-error/reviewed-ir/signature": "portable-rust-workers",
+    "rust/eio/ordinary-source/signature": "portable-rust-workers",
+    "rust/eio/reviewed-ir/signature": "portable-rust-workers",
+    "rust/host-object/ordinary-source/callback-parameter": "portable-rust-workers",
+    "rust/host-object/ordinary-source/callback-result": "portable-rust-workers",
+    "rust/host-object/ordinary-source/field": "rust",
+    "rust/host-object/ordinary-source/parameter": "portable-rust-workers",
+    "rust/host-object/ordinary-source/result": "portable-rust-workers",
+    "rust/host-object/reviewed-ir/callback-parameter": "portable-rust-workers",
+    "rust/host-object/reviewed-ir/callback-result": "portable-rust-workers",
+    "rust/host-object/reviewed-ir/field": "rust",
+    "rust/host-object/reviewed-ir/parameter": "portable-rust-workers",
+    "rust/host-object/reviewed-ir/result": "portable-rust-workers",
+    "rust/io/ordinary-source/signature": "rust",
+    "rust/io/reviewed-ir/signature": "rust",
+    "rust/iterator/ordinary-source/signature": "rust",
+    "rust/iterator/reviewed-ir/signature": "rust",
+    "rust/resource/ordinary-source/callback-parameter": "portable-ticket",
+    "rust/resource/ordinary-source/callback-result": "portable-ticket",
+    "rust/resource/ordinary-source/field": "portable-owner-fields",
+    "rust/resource/ordinary-source/parameter": "portable-ticket",
+    "rust/resource/ordinary-source/result": "portable-ticket",
+    "rust/resource/reviewed-ir/callback-parameter": "portable-ticket",
+    "rust/resource/reviewed-ir/callback-result": "portable-ticket",
+    "rust/resource/reviewed-ir/field": "portable-owner-fields",
+    "rust/resource/reviewed-ir/parameter": "portable-ticket",
+    "rust/resource/reviewed-ir/result": "portable-ticket",
+    "rust/task/ordinary-source/signature": "portable-rust-workers",
+    "rust/task/reviewed-ir/signature": "portable-rust-workers",
+    "wit-wasi/async-iterator/ordinary-source/signature": "wit-objects",
+    "wit-wasi/async-iterator/reviewed-ir/signature": "wit-objects",
+    "wit-wasi/callback/ordinary-source/callback-parameter": "native-contracts",
+    "wit-wasi/callback/ordinary-source/callback-result": "native-contracts",
+    "wit-wasi/callback/ordinary-source/field": "native-contracts",
+    "wit-wasi/callback/ordinary-source/result": "native-contracts",
+    "wit-wasi/callback/reviewed-ir/callback-parameter": "native-contracts",
+    "wit-wasi/callback/reviewed-ir/callback-result": "native-contracts",
+    "wit-wasi/callback/reviewed-ir/field": "native-contracts",
+    "wit-wasi/callback/reviewed-ir/result": "native-contracts",
+    "wit-wasi/cancellation/ordinary-source/signature": "wit-objects",
+    "wit-wasi/cancellation/reviewed-ir/signature": "wit-objects",
+    "wit-wasi/closure/ordinary-source/callback-parameter": "native-contracts",
+    "wit-wasi/closure/ordinary-source/callback-result": "native-contracts",
+    "wit-wasi/closure/ordinary-source/field": "native-contracts",
+    "wit-wasi/closure/ordinary-source/parameter": "native-contracts",
+    "wit-wasi/closure/reviewed-ir/callback-parameter": "native-contracts",
+    "wit-wasi/closure/reviewed-ir/callback-result": "native-contracts",
+    "wit-wasi/closure/reviewed-ir/field": "native-contracts",
+    "wit-wasi/closure/reviewed-ir/parameter": "native-contracts",
+    "wit-wasi/declared-error/ordinary-source/signature": "wit-objects",
+    "wit-wasi/declared-error/reviewed-ir/signature": "wit-objects",
+    "wit-wasi/eio/ordinary-source/signature": "wit-objects",
+    "wit-wasi/eio/reviewed-ir/signature": "wit-objects",
+    "wit-wasi/host-object/ordinary-source/callback-parameter": "wit-objects",
+    "wit-wasi/host-object/ordinary-source/callback-result": "wit-objects",
+    "wit-wasi/host-object/ordinary-source/field": "wit-objects",
+    "wit-wasi/host-object/ordinary-source/parameter": "wit-objects",
+    "wit-wasi/host-object/ordinary-source/result": "wit-objects",
+    "wit-wasi/host-object/reviewed-ir/callback-parameter": "wit-objects",
+    "wit-wasi/host-object/reviewed-ir/callback-result": "wit-objects",
+    "wit-wasi/host-object/reviewed-ir/field": "wit-objects",
+    "wit-wasi/host-object/reviewed-ir/parameter": "wit-objects",
+    "wit-wasi/host-object/reviewed-ir/result": "wit-objects",
+    "wit-wasi/io/ordinary-source/signature": "wit-objects",
+    "wit-wasi/io/reviewed-ir/signature": "wit-objects",
+    "wit-wasi/iterator/ordinary-source/signature": "native-signature",
+    "wit-wasi/iterator/reviewed-ir/signature": "native-signature",
+    "wit-wasi/resource/ordinary-source/callback-parameter": "native-contracts",
+    "wit-wasi/resource/ordinary-source/callback-result": "native-contracts",
+    "wit-wasi/resource/ordinary-source/field": "native-contracts",
+    "wit-wasi/resource/ordinary-source/parameter": "native-contracts",
+    "wit-wasi/resource/ordinary-source/result": "native-contracts",
+    "wit-wasi/resource/reviewed-ir/callback-parameter": "native-contracts",
+    "wit-wasi/resource/reviewed-ir/callback-result": "native-contracts",
+    "wit-wasi/resource/reviewed-ir/field": "native-contracts",
+    "wit-wasi/resource/reviewed-ir/parameter": "native-contracts",
+    "wit-wasi/resource/reviewed-ir/result": "native-contracts",
+    "wit-wasi/task/ordinary-source/signature": "wit-objects",
+    "wit-wasi/task/reviewed-ir/signature": "wit-objects"
+  }
+}
