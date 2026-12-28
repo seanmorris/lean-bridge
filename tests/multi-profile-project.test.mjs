@@ -15,14 +15,12 @@ import { assertCompiledProfileApiAgreement, assertProfileApiAgreement, buildMult
 import { createComponentBuildPlan } from "../src/build/component-plan.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
 import { createNativeModel, createPhpWasmCopiedModel } from "../src/build/native-model.mjs";
-import { installCpanArchive } from "../src/release/cpan-install.mjs";
+import { runNativeShopClients } from "./helpers/native-shop-clients.mjs";
 import { nativeMetadataFixture } from "./helpers/native-metadata.mjs";
 import { customLakeRoot, elaboratedLakeApi, lakeInputState, lakeWorkspaceFixture, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { assertRelocatedPackageSet } from "./helpers/package-set.mjs";
 import { assertPackagedSourceNotices } from "./helpers/source-notices.mjs";
 import { assertPackagedMetadata, packageMetadataFixture } from "./helpers/package-metadata.mjs";
-import { brickMathRepository } from "./helpers/brick-math.mjs";
-import { pkgConfigArguments } from "./helpers/pkg-config-arguments.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_MULTI_PROFILE_TEST === "1";
 const engineRoot = process.cwd(), json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -214,17 +212,6 @@ test("a late PHP-Wasm failure removes the completed npm profile and preserves so
 
 // All three SDKs resolve shared libraries at $ORIGIN/../lib. Relocate the
 // executable and its SDK together, then run without build-time search paths.
-const runSdkConsumer = async (install, root, moduleName, source, cpp = false) => {
-	const env = { PATH: "/usr/bin:/bin", PKG_CONFIG_LIBDIR: join(root, "lib/pkgconfig") };
-	const run = (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env });
-	const flags = await pkgConfigArguments(run, moduleName, install, env);
-	await mkdir(join(root, "bin"), { recursive: true });
-	await run(cpp ? "c++" : "cc", [cpp ? "-std=c++20" : "-std=c11", source, ...flags, "-o", join(root, "bin/consumer")], install, env);
-	const deployed = join(install, "deployed");
-	await rename(root, deployed);
-	return run(join(deployed, "bin/consumer"), [], install, { PATH: "/no-tools" });
-};
-
 // Check the selected flake output independently of the request. The injected
 // transport uses this job's tools, so it must supply the same native profile.
 const combinedProfile = (output, kind) => {
@@ -328,105 +315,11 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 	const consumer = join(context.directory, "consumer");
 	await mkdir(consumer);
 	await saveLakeFile(consumer, "package.json", '{"private":true,"type":"module"}');
-	const npm = builds[0].packages.find(pkg => pkg.target === "npm"), cpan = builds[0].packages.find(pkg => pkg.target === "cpan");
+	const npm = builds[0].packages.find(pkg => pkg.target === "npm");
 	const installed = { command: "npm", args: ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", "--cache", join(context.directory, "npm-cache"), ...npm.archives.map(file => join(builds[0].output, file.path))], cwd: consumer };
 	await processBuildRunner.capture(installed);
 	await saveLakeFile(consumer, "index.mjs", `import {${context.names.operation}} from "@example/${variant}";\nconsole.log(${context.names.operation}(20));\n`);
 	const expected = variant === "shop" ? "46" : "66";
 	assert.equal((await processBuildRunner.capture({ command: process.execPath, args: ["index.mjs"], cwd: consumer })).stdout.trim(), expected);
-	const prefix = join(consumer, "perl");
-	for(const file of cpan.archives)
-		await installCpanArchive({ archive: join(builds[0].output, file.path), prefix, perl, mode: "prebuilt-only", workingRoot: consumer, environment });
-	await saveLakeFile(consumer, "consumer.pl", `use strict; use warnings; use LeanBridge::${context.names.root} ();\nprint LeanBridge::${context.names.root}::${context.names.operation}(20), "\\n";\n`);
-	assert.equal((await processBuildRunner.capture({ command: perl, args: ["consumer.pl"], cwd: consumer, env: { ...environment, PERL5LIB: join(prefix, "lib/perl5") } })).stdout.trim(), expected);
-	if(nativeTargets.includes("nuget"))
-	{
-		const pkg = builds[0].packages.find(pkg => pkg.target === "nuget");
-		const root = join(consumer, "dotnet"), source = join(builds[0].output, pkg.path);
-		await saveLakeFile(root, "Consumer.csproj", '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup><ItemGroup><PackageReference Include="LeanBridge.Shop" Version="1.0.0" /></ItemGroup></Project>\n');
-		await saveLakeFile(root, "Program.cs", 'System.Console.WriteLine(LeanBridge.Shop.Api.Quote(20));\n');
-		const command = process.env.LEAN_BRIDGE_DOTNET ?? "dotnet";
-		const env = { PATH: process.env.PATH, DOTNET_ROOT: process.env.DOTNET_ROOT, DOTNET_CLI_HOME: join(context.directory, "dotnet-cli"), DOTNET_CLI_TELEMETRY_OPTOUT: "1", DOTNET_NOLOGO: "1", NUGET_PACKAGES: join(context.directory, "nuget-cache") };
-		const call = args => processBuildRunner.capture({ command, args, cwd: root, env });
-		await call(["restore", "--source", source, "--nologo"]);
-		await call(["build", "--no-restore", "--configuration", "Release", "--disable-build-servers", "/p:UseSharedCompilation=false", "--nologo"]);
-		assert.equal((await call(["bin/Release/net8.0/Consumer.dll"])).stdout.trim(), expected);
-	}
-	if(nativeTargets.includes("maven"))
-	{
-		const pkg = builds[0].packages.find(pkg => pkg.target === "maven");
-		const jar = join(builds[0].output, pkg.archives.find(file => file.path.endsWith(".jar")).path);
-		const root = join(consumer, "java");
-		await saveLakeFile(root, "Consumer.java", 'class Consumer { public static void main(String[] args) { System.out.println(org.leanbridge.shop.Api.quote(20)); } }\n');
-		await processBuildRunner.capture({ command: process.env.LEAN_BRIDGE_JAVAC ?? "javac", args: ["--release", "22", "-cp", jar, "Consumer.java"], cwd: root });
-		assert.equal((await processBuildRunner.capture({ command: process.env.LEAN_BRIDGE_JAVA ?? "java", args: ["--enable-native-access=ALL-UNNAMED", "-cp", `.:${jar}`, "Consumer"], cwd: root })).stdout.trim(), expected);
-	}
-	if(nativeTargets.includes("rubygems"))
-	{
-		const pkg = builds[0].packages.find(pkg => pkg.target === "rubygems");
-		const root = join(consumer, "ruby"), home = join(root, "gems");
-		await saveLakeFile(root, "consumer.rb", 'require "lean_bridge/shop"\nputs LeanBridge::Shop.quote(20)\n');
-		const env = { PATH: process.env.PATH, GEM_HOME: home, GEM_PATH: home };
-		await processBuildRunner.capture({ command: process.env.LEAN_BRIDGE_GEM ?? "gem", args: ["install", join(builds[0].output, pkg.archives[0].path), "--local", "--install-dir", home, "--no-document"], cwd: root, env });
-		assert.equal((await processBuildRunner.capture({ command: process.env.LEAN_BRIDGE_RUBY ?? "ruby", args: ["consumer.rb"], cwd: root, env })).stdout.trim(), expected);
-	}
-	if(nativeTargets.includes("wit-wasi"))
-	{
-		const pkg = builds[0].packages.find(pkg => pkg.target === "wit-wasi"), install = join(consumer, "wit");
-		await mkdir(install);
-		await processBuildRunner.capture({ command: "tar", args: ["-xzf", join(builds[0].output, pkg.archives[0].path), "-C", install] });
-		const root = join(install, (await readdir(install))[0]);
-		await saveLakeFile(install, "consumer.c", '#include "shop_wasmtime.h"\n#include <assert.h>\n#include <stdio.h>\nint main(void) { shop_wasmtime *session; assert(!shop_wasmtime_open(&session)); wasmtime_component_val_t input = {.kind = WASMTIME_COMPONENT_U32, .of.u32 = 20}, output = {0}; assert(!shop_wasmtime_call(session, "quote", &input, 1, &output)); printf("%u\\n", output.of.u32); wasmtime_component_val_delete(&output); shop_wasmtime_close(session); }\n');
-		assert.equal((await runSdkConsumer(install, root, "shop-wit", "consumer.c")).stdout.trim(), expected);
-	}
-	if(nativeTargets.includes("pypi"))
-	{
-		const pkg = builds[0].packages.find(pkg => pkg.target === "pypi"), install = join(consumer, "python");
-		const env = { PATH: "/usr/bin:/bin" }, interpreter = join(install, "bin/python");
-		await processBuildRunner.capture({ command: process.env.LEAN_BRIDGE_PYTHON ?? "python3", args: ["-I", "-m", "venv", install], env });
-		await processBuildRunner.capture({ command: interpreter, args: ["-I", "-m", "pip", "--isolated", "install", "--no-index", "--no-deps", "--no-cache-dir", join(builds[0].output, pkg.archives[0].path)], env });
-		await saveLakeFile(consumer, "consumer.py", "from lean_shop import quote\nprint(quote(20))\n");
-		assert.equal((await processBuildRunner.capture({ command: interpreter, args: ["-I", join(consumer, "consumer.py")], env })).stdout.trim(), expected);
-	}
-	if(nativeTargets.includes("cargo"))
-	{
-		const pkg = builds[0].packages.find(pkg => pkg.target === "cargo"), install = join(consumer, "rust");
-		await mkdir(join(install, "vendor"), { recursive: true });
-		await processBuildRunner.capture({ command: "tar", args: ["-xzf", join(builds[0].output, pkg.archives[0].path), "-C", join(install, "vendor")] });
-		await saveLakeFile(install, "Cargo.toml", '[package]\nname = "shop-consumer"\nversion = "0.0.0"\nedition = "2021"\n[dependencies]\nlean_bridge_shop = { path = "vendor/lean_bridge_shop-1.0.0" }\n');
-		await saveLakeFile(install, "src/main.rs", 'fn main() { println!("{}", lean_bridge_shop::quote(20).unwrap()); }\n');
-		await processBuildRunner.capture({ command: process.env.LEAN_BRIDGE_CARGO ?? "cargo", args: ["build", "--offline"], cwd: install, env: { ...process.env, RUSTC: process.env.LEAN_BRIDGE_RUSTC ?? "rustc" } });
-		const moved = join(consumer, "shop-rust");
-		await rename(join(install, "target/debug/shop-consumer"), moved);
-		await rename(join(install, "vendor"), join(install, "vendor-hidden"));
-		assert.equal((await processBuildRunner.capture({ command: moved, args: [], cwd: consumer, env: { PATH: "/usr/bin:/bin" } })).stdout.trim(), expected);
-	}
-	if(nativeTargets.includes("php-native"))
-	{
-		const pkg = builds[0].packages.find(pkg => pkg.target === "php-native"), install = join(consumer, "php");
-		const metadata = await json(join(builds[0].output, "profiles/native/packages/php-native/composer/composer.json"));
-		metadata.dist = { type: "zip", url: `file://${join(builds[0].output, pkg.archives[0].path)}` };
-		await saveLakeFile(install, "composer.json", canonicalJson({ name: "test/shop-consumer", repositories: [{ "packagist.org": false }, await brickMathRepository(join(install, "feed")), { type: "package", package: metadata }], require: { [metadata.name]: metadata.version } }));
-		const env = { PATH: "/usr/bin:/bin", COMPOSER_HOME: join(install, "composer-config"), COMPOSER_CACHE_DIR: join(install, "composer-cache"), COMPOSER_ALLOW_SUPERUSER: "1", COMPOSER_DISABLE_NETWORK: "1" };
-		await processBuildRunner.capture({ command: process.env.LEAN_BRIDGE_COMPOSER ?? "composer", args: ["--no-plugins", "--no-scripts", "--no-interaction", "install", "--prefer-dist"], cwd: install, env })
-			.catch(error => { throw new Error(`${error.message}\n${JSON.stringify(error.details ?? {})}`, { cause: error }); });
-		const lock = await json(join(install, "composer.lock"));
-		assert.equal(lock.packages.find(pkg => pkg.name === "brick/math")?.version, "1.0.0");
-		await saveLakeFile(install, "main.php", "<?php require 'vendor/autoload.php'; echo LeanShop\\quote(20), PHP_EOL;");
-		assert.equal((await processBuildRunner.capture({ command: process.env.LEAN_BRIDGE_PHP ?? "php", args: ["-n", "-d", "extension=ffi", "-d", "ffi.enable=1", "main.php"], cwd: install, env })).stdout.trim(), expected);
-	}
-	for(const target of nativeTargets.filter(target => ["c", "cpp"].includes(target)))
-	{
-		const pkg = builds[0].packages.find(pkg => pkg.target === target), install = join(consumer, target);
-		await mkdir(install);
-		await processBuildRunner.capture({ command: "tar", args: ["-xzf", join(builds[0].output, pkg.archives[0].path), "-C", install] });
-		const packageRoot = join(install, (await readdir(install))[0]);
-		const manifest = await json(join(packageRoot, "lean-bridge-package.json"));
-		const p = manifest.component.name.toLowerCase(), ext = target === "cpp" ? "cpp" : "c";
-		const source = target === "cpp"
-			? `#include "${p}.hpp"\n#include <cassert>\nint main() { assert(lean_bridge::${p}::${context.names.operation}(20) == ${expected}); }\n`
-			: `#include "${p}.h"\n#include <assert.h>\nint main(void) { uint32_t result = 0; ${p}_error error = {0}; assert(${p}_${context.names.operation}(20, &result, &error) == ${p.toUpperCase()}_STATUS_OK); assert(result == ${expected}); }\n`;
-		await saveLakeFile(install, `main.${ext}`, source);
-		await runSdkConsumer(install, packageRoot, manifest.pkgConfig, `main.${ext}`, target === "cpp");
-	}
+	await runNativeShopClients({ release: builds[0], nativeTargets, context, consumer, expected, environment, perl });
 });

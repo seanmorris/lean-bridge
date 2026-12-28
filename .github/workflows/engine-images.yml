@@ -1,0 +1,303 @@
+name: Engine images
+
+# Qualification only. The release template is deliberately outside workflows/.
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/locked-engines-2523]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    outputs:
+      cli: ${{ steps.pack.outputs.cli }}
+      first: ${{ steps.pack.outputs.first }}
+      second: ${{ steps.pack.outputs.second }}
+    steps:
+      - name: Free space for the compiler and both image streams
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - &checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+            !/demos/
+            !/site/
+            !/site-smgen/
+      - &node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - &nix
+        uses: cachix/install-nix-action@v31
+        with:
+          install_url: https://releases.nixos.org/nix/nix-2.24.11/install
+      - uses: ./.github/actions/bounded-apt
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+      - name: Build one candidate with both shared runtimes
+        id: pack
+        env:
+          EMCC_CORES: "2"
+          LEAN_WASM_RUNTIME_PROFILE: browser
+          LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
+          LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential autoconf automake bison flex gperf libtool re2c cmake git jq libgmp-dev libuv1-dev m4 pkg-config python3 ripgrep zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p build/cli
+          bash scripts/bootstrap-php-wasm-ci.sh
+          bash scripts/bootstrap-toolchains.sh
+          export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
+          bash scripts/build-lean-runtime.sh
+          node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/candidate-runtime");'
+          node scripts/build-php-wasm-compiler-inputs.mjs --runtime build/candidate-runtime/php-wasm-runtime --php-source build/php-wasm-sdk/php8.4-src --output build/zend-compiler
+          bash scripts/retry-lean-bootstrap-ci.sh nix build .#universal-core-artifacts --out-link build/consumer-ci-runtime
+          npm run build:cli-package -- --output build/cli-package --runtime build/consumer-ci-runtime/lazy --php-wasm-inputs build/zend-compiler/php-wasm-compiler-inputs
+          cp build/cli-package/*.tgz build/cli/cli.tgz
+          cp build/php-wasm-host/package*.json build/cli/
+          echo "cli=$(sha256sum build/cli/cli.tgz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          node --input-type=module -e 'import {stages} from "./scripts/lib/engine-acceptance.mjs"; console.log("first="+JSON.stringify(stages.A)); console.log("second="+JSON.stringify(stages.B));' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: engine-cli-${{ github.sha }}
+          path: build/cli/
+          retention-days: 7
+          compression-level: 0
+          overwrite: true
+          if-no-files-found: error
+
+  first:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: ${{ fromJSON(needs.prepare.outputs.first) }}
+    env: &matrix-env
+      ENGINE: ${{ matrix.engine }}
+      CLI_SHA256: ${{ needs.prepare.outputs.cli }}
+    steps: &qualification
+      - name: Free space for isolated builds
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - *checkout
+      - *node
+      - *nix
+      - uses: actions/download-artifact@v8
+        with:
+          name: engine-cli-${{ github.sha }}
+          path: build/cli
+      - uses: ./.github/actions/bounded-apt
+      - name: Install consumer prerequisites
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          if [[ $ENGINE == php-wasm-build-engine || $ENGINE == mixed ]]; then
+            mkdir build/php-wasm-host
+            cp build/cli/package*.json build/php-wasm-host/
+            npm ci --prefix build/php-wasm-host --ignore-scripts --no-audit --no-fund
+          fi
+          case "$ENGINE" in
+            native-build-engine) sudo apt-get update; sudo apt-get install -y python3-venv libperl-dev ;;
+            native-build-engine-managed|mixed) sudo apt-get update; sudo apt-get install -y php-cli php-common php-zip php-mbstring composer ;;
+            component-build-engine) bash scripts/install-playwright-browsers.sh chromium firefox webkit ;;
+            native-build-engine-jvm)
+              bash scripts/download-pinned-release-asset.sh kotlin-compiler build/kotlin-compiler.zip
+              unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+              echo "$PWD/build/kotlin-tools/kotlinc/bin" >> "$GITHUB_PATH" ;;
+          esac
+          df -h /
+      - if: matrix.engine == 'native-build-engine-jvm'
+        uses: ./.github/actions/temurin
+        with:
+          distribution: temurin
+          java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
+      - if: matrix.engine == 'native-build-engine-managed'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+      - if: matrix.engine == 'native-build-engine-managed' || matrix.engine == 'native-build-engine-full'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Build the engine, its image stream, and the pinned skopeo
+        if: matrix.engine != 'mixed'
+        id: build
+        run: |
+          set -euo pipefail
+          # The closed set the builder entrypoint accepts.
+          case "$ENGINE" in
+            component-build-engine|native-build-engine|native-build-engine-managed|native-build-engine-jvm|native-build-engine-rust|native-build-engine-wit|native-build-engine-full|npm-effects-build-engine|php-wasm-build-engine) ;;
+            *) echo "::error::Unknown engine output: $ENGINE"; exit 1 ;;
+          esac
+          start=$(date +%s%3N)
+          engine=$(nix build --no-link --print-out-paths ".#$ENGINE")
+          echo "ENGINE_MS=$(($(date +%s%3N)-start))" >> "$GITHUB_ENV"
+          image=$(nix build --no-link --print-out-paths ".#$ENGINE-image")
+          # skopeo also has a man output; select the program's output so exactly one path prints.
+          skopeo=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#skopeo.out)
+          test -x "$skopeo/bin/skopeo"
+          # The engine's store path names its exact inputs, so it also names the image.
+          {
+            echo "engine=$engine"
+            echo "image=$image"
+            echo "skopeo=$skopeo/bin/skopeo"
+            echo "tag=$ENGINE-$(basename "$engine" | cut -c1-32)"
+          } >> "$GITHUB_OUTPUT"
+      - name: Rebuild every derivation this runner built and compare
+        if: matrix.engine != 'mixed'
+        env:
+          ENGINE_PATH: ${{ steps.build.outputs.engine }}
+          IMAGE_PATH: ${{ steps.build.outputs.image }}
+        run: |
+          set -euo pipefail
+          # Paths the binary cache supplied are signed by it; paths built here must rebuild
+          # identically. Fixed-output fetches are already checked against their pinned hashes.
+          nix path-info --recursive --json "$ENGINE_PATH" "$IMAGE_PATH" \
+            | jq -r 'to_entries[] | select(.value.ultimate == true) | .value.deriver // empty' \
+            | sort -u > "$RUNNER_TEMP/built-here.txt"
+          checked=0
+          while IFS= read -r drv; do
+            if nix derivation show "$drv" | jq -e 'to_entries[0].value.outputs.out.hash // empty' > /dev/null; then continue; fi
+            echo "Rebuilding $drv"
+            nix build --no-link --rebuild "$drv^*"
+            checked=$((checked + 1))
+          done < "$RUNNER_TEMP/built-here.txt"
+          test "$checked" -gt 0
+          echo "REBUILT=$checked" >> "$GITHUB_ENV"
+          echo "Rebuilt $checked derivations with identical outputs." >> "$GITHUB_STEP_SUMMARY"
+      - name: Stream the image twice and compute its registry digest
+        if: matrix.engine != 'mixed'
+        id: digest
+        env:
+          IMAGE_PATH: ${{ steps.build.outputs.image }}
+          SKOPEO: ${{ steps.build.outputs.skopeo }}
+          TAG: ${{ steps.build.outputs.tag }}
+          ENGINE_PATH: ${{ steps.build.outputs.engine }}
+        run: |
+          set -euo pipefail
+          first=$("$IMAGE_PATH" | sha256sum | cut -c1-64)
+          "$IMAGE_PATH" | gzip -1 > "$RUNNER_TEMP/image.tar.gz"
+          second=$(gunzip -c "$RUNNER_TEMP/image.tar.gz" | sha256sum | cut -c1-64)
+          test "$first" = "$second"
+          # skopeo needs a trust policy: accept only the two local sources this job copies from.
+          printf '%s\n' '{"default":[{"type":"reject"}],"transports":{"docker-archive":{"":[{"type":"insecureAcceptAnything"}]},"dir":{"":[{"type":"insecureAcceptAnything"}]}}}' \
+            > "$RUNNER_TEMP/policy.json"
+          # Compress the layers once, with the pinned skopeo, so the pushed manifest is this one.
+          "$SKOPEO" copy --policy "$RUNNER_TEMP/policy.json" --format v2s2 --dest-compress --dest-compress-format gzip \
+            "docker-archive:$RUNNER_TEMP/image.tar.gz" "dir:$RUNNER_TEMP/image"
+          rm "$RUNNER_TEMP/image.tar.gz"
+          digest="sha256:$(sha256sum "$RUNNER_TEMP/image/manifest.json" | cut -c1-64)"
+          compressed=$(jq '[.layers[].size] | add' "$RUNNER_TEMP/image/manifest.json")
+          # The CLI uses a pin only when this hash of its own engine files matches.
+          definition=$(node --input-type=module -e 'const { engineDefinitionSha256 } = await import("./src/build/engine-images.mjs"); process.stdout.write(await engineDefinitionSha256("."));')
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          mkdir -p build/engine-images
+          jq -n --argjson rebuilt "$REBUILT" --argjson sourceMs "$ENGINE_MS" --argjson diskKiB "$(du -sk "$RUNNER_TEMP/image" | cut -f1)" --arg engine "$ENGINE" --arg enginePath "$ENGINE_PATH" --arg tag "$TAG" \
+            --arg digest "$digest" --arg stream "sha256:$first" --argjson compressedBytes "$compressed" \
+            --arg definition "$definition" \
+            '{schemaVersion: 1, engine: $engine, enginePath: $enginePath, engineDefinitionSha256: $definition, tag: $tag, digest: $digest, streamSha256: $stream, compressedBytes: $compressedBytes, published: false, rebuilt: $rebuilt, sourceMs: $sourceMs, diskKiB: $diskKiB}' \
+            > "build/engine-images/$ENGINE.json"
+          {
+            echo "| Engine | Tag | Digest | Compressed |"
+            echo "| --- | --- | --- | --- |"
+            echo "| \`$ENGINE\` | \`$TAG\` | \`$digest\` | $compressed bytes |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Serve the exact digest on loopback
+        if: matrix.engine != 'mixed'
+        env:
+          SKOPEO: ${{ steps.build.outputs.skopeo }}
+          TAG: ${{ steps.build.outputs.tag }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+          ENGINE_PATH: ${{ steps.build.outputs.engine }}
+        run: |
+          set -euo pipefail
+          # A loopback registry from the flake's nixpkgs, so the CLI pulls exactly the verified bytes.
+          registry=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#docker-distribution.out)
+          printf 'version: 0.1\nstorage:\n  filesystem:\n    rootdirectory: %s\nhttp:\n  addr: 127.0.0.1:5000\n' \
+            "$RUNNER_TEMP/registry" > "$RUNNER_TEMP/registry.yml"
+          "$registry/bin/registry" serve "$RUNNER_TEMP/registry.yml" > "$RUNNER_TEMP/registry.log" 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:5000/v2/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:5000/v2/ > /dev/null
+          "$SKOPEO" copy --policy "$RUNNER_TEMP/policy.json" --dest-tls-verify=false --preserve-digests \
+            --digestfile "$RUNNER_TEMP/local.digest" "dir:$RUNNER_TEMP/image" "docker://127.0.0.1:5000/lean-bridge-engine:$TAG"
+          test "$(cat "$RUNNER_TEMP/local.digest")" = "$DIGEST"
+          jq -n --arg engine "$ENGINE" --arg enginePath "$ENGINE_PATH" --arg digest "$DIGEST" \
+            --arg definition "$(jq -r .engineDefinitionSha256 "build/engine-images/$ENGINE.json")" \
+            '{schemaVersion: 1, kind: "lean-bridge-engine-images", repository: "127.0.0.1:5000/lean-bridge-engine", images: [{engine: $engine, engineDefinitionSha256: $definition, enginePath: $enginePath, digest: $digest}]}' \
+            > "$RUNNER_TEMP/local-pins.json"
+      - name: Run installed clients and compare both clean builds on each transport
+        run: node scripts/check-engine-image.mjs
+      - name: Keep the observations, including failed rows
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: observations-${{ matrix.engine }}
+          path: build/engine-images/${{ matrix.engine }}.json
+          overwrite: true
+          if-no-files-found: error
+          retention-days: 30
+
+  second:
+    needs: [prepare, first]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: ${{ fromJSON(needs.prepare.outputs.second) }}
+    env: *matrix-env
+    steps: *qualification
+
+  qualify:
+    needs: [prepare, first, second]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *node
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: observations-*
+          path: build/observations
+      - name: Reject skipped stages, incomplete coverage, or different inputs
+        env:
+          CLI_SHA256: ${{ needs.prepare.outputs.cli }}
+          RESULTS: ${{ join(needs.*.result, ',') }}
+        run: |
+          test "$RESULTS" = success,success,success
+          node scripts/qualify-engine-images.mjs
+          sha256sum build/qualification.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: engine-qualification-${{ github.sha }}
+          path: build/qualification.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
