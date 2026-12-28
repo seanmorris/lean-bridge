@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { assertPhpWasmEntryCheckout } from "./php-wasm-refinement-ci-matrix.mjs";
 
 test("hosted callback-entry workflow covers all three families and ordered routes", async () => {
 	const workflow = await readFile(".github/workflows/php-wasm-callback-entry.yml", "utf8");
@@ -62,7 +63,11 @@ test("each hosted PHP-Wasm callback lane runs only the suite its gate admits", a
 	assert.doesNotMatch(shell, /callback-refinements-php-wasm|tests\/helpers\/php-wasm-callback-entry-installed-tests/u);
 	assert.match(entryWorkflow, /LEAN_BRIDGE_CALLBACK_ENTRY_PHP_WASM_TEST: "1"\n/u);
 	assert.match(entryWorkflow, /bash scripts\/run-php-wasm-callback-entry-ci\.sh\n/u);
-	assert.doesNotMatch(entryWorkflow, /php-wasm-callback-entry-installed|callback-refinements-php-wasm/u);
+	// The checkout includes a single historical callback model. Only the
+	// exact checkout may refer to it, never a command in this workflow.
+	const checkout = assertPhpWasmEntryCheckout(entryWorkflow, true);
+	assert.doesNotMatch(entryWorkflow.replace(checkout, "")
+		, /php-wasm-callback-entry-installed|callback-refinements-php-wasm/u);
 	// Refinement lane: its suite imports no other lane's gated test, its only
 	// gated import is enabled by its own script, and its gate stays strict.
 	const helpers = imports(refinementsSuite);

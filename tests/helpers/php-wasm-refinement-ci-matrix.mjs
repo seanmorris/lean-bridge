@@ -360,6 +360,33 @@ const recurringSource = (lane, source) => {
 };
 
 /**
+ * Entry probes and promotion use this run's packages and reports. Keep
+ * history and the shared indexes without checking out old release payloads.
+ *
+ * @param job - One entry producer or its promotion job.
+ * @param [callback] - Include the reviewed model read by the callback selection tests.
+ * @returns {string} The exact checkout block for tests that inspect the other steps.
+ */
+export const assertPhpWasmEntryCheckout = (job, callback = false) => {
+	const model = "/docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json";
+	const checkout = job.match(/^ {8}uses: actions\/checkout@v6\n {8}with:\n((?: {10}.*\n)+)/mu);
+	assert.ok(checkout, "PHP-Wasm entry checkout");
+	assert.equal(checkout[1], `          fetch-depth: 0
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/*.json
+            /docs/evidence/*.md
+            /docs/evidence/*.xml
+            /docs/evidence/*/index.json
+${callback ? "            " + model + "\n" : ""}`);
+	return checkout[0];
+};
+
+/**
  * Check one dedicated workflow without executing its expensive producer.
  *
  * @param lane - Closed matrix entry.
@@ -406,6 +433,7 @@ export const assertPhpWasmRefinementCiWorkflow = (lane, workflowSource) => {
 
 	if(lane.kind === "measurement")
 	{
+		assertPhpWasmEntryCheckout(job, lane.id === "php-wasm-callback-entry");
 		assert.match(job, /^ {4}strategy:\n {6}fail-fast: false$/mu);
 		assert.match(job, new RegExp("^ {6}max-parallel: "
 			+ lane.maxParallel + "$", "mu"));

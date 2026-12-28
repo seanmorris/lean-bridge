@@ -5,7 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { phpWasmRefinementCiMatrix } from "./php-wasm-refinement-ci-matrix.mjs";
+import { assertPhpWasmEntryCheckout, phpWasmRefinementCiMatrix } from "./php-wasm-refinement-ci-matrix.mjs";
 
 export const phpWasmRefinementEntryPromotionPath
 	= ".github/workflows/php-wasm-refinement-entry-promotion.yml";
@@ -87,6 +87,7 @@ jobs:
 		assert.equal(lane.maxParallel, 2);
 	}
 	const promote = jobs.at(-1).source;
+	assertPhpWasmEntryCheckout(promote);
 	assert.ok(promote.startsWith(`  promote:
     if: ${phpWasmRefinementEntryPromotionGuard}
     name: Authenticate all 30 refinement entry routes
