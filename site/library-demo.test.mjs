@@ -40,8 +40,16 @@ test('the demo folder holds the wrapper sources that its package record names', 
 	assert.deepEqual(exports.modules, [manifest.libraries[0].module]);
 	assert.deepEqual(exports.exports, ['Yaml.normalize', 'Yaml.canonical', 'Yaml.parse']);
 	assert.equal(exports.targets.npm.name, record.name);
-	// The carried dumper patch stays the adoption guide's file. The demo's staging script reads it in place.
-	assert.ok(String(await read('demos/' + slug + '/stage.mjs')).includes('"../../integrations/l4yaml", backport.patch'));
+	// Both browser packages must use the same dumper and anchor lookup implementation.
+	const pilot = JSON.parse(await read('site-smgen/constraints/bundle/lean-yaml-pilot/runtime/package-info.json'));
+	for(const name of ['Output/Dump', 'Parser/AnchorIndex'])
+	{
+		const path = '/L4YAML/' + name + '.lean';
+		assert.match(record.digests[slug + path], /^[0-9a-f]{64}$/u);
+		assert.equal(record.digests[slug + path], pilot.digests['lean-yaml-pilot' + path]);
+	}
+	for(const [path, file] of [['demos/' + slug, '../../integrations/l4yaml/'], ['integrations/l4yaml', './']])
+		assert.ok(String(await read(path + '/stage.mjs')).includes('from "' + file + 'stage-source.mjs"'));
 });
 
 test('the demo loads its own bundle on the shared runtime the adoption guide publishes', async () => {
@@ -165,9 +173,9 @@ test('a guide bundle with a leftover, malformed, or mismatched runtime is reject
 test('the page states the commit, module count, limits, and theorem that the record, wrapper, and manifest give', async () => {
 	const { library } = manifest.libraries[0];
 	assert.ok(route.includes('const commit = "' + library.commit + '";'));
-	assert.ok(String(await read('demos/' + slug + '/stage.mjs')).includes('const revision = "' + library.commit + '";'));
+	assert.ok(String(await read('integrations/l4yaml/stage-source.mjs')).includes('const revision = "' + library.commit + '";'));
 	const modules = Object.keys(record.digests).filter(path => path.startsWith(slug + '/L4YAML/'));
-	assert.equal(modules.length, 18);
+	assert.equal(modules.length, 21);
 	assert.ok(route.includes(', modules: ' + modules.length + '\n'));
 	// The quoted theorem's module is not among the compiled ones, and the page has to say so.
 	const quoted = [...route.matchAll(/file: "(L4YAML\/[\w/]+\.lean)"/gu)].map(match => match[1]);

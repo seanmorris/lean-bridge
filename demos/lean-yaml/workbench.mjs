@@ -31,7 +31,7 @@ export async function mount(root, busy, signal)
   <div data-view tabindex="0" aria-label="Result"></div>
  </section>
  <p class="yaml-note" data-note></p>
- <p class="yaml-facts"><span data-limits></span><span>L4YAML 0.6.0 · Lean 4.32.2</span>
+ <p class="yaml-facts"><span data-limits></span><span>L4YAML 0.7.0 · Lean 4.37.1</span>
   <a data-wrapper target="_blank" rel="noopener noreferrer">Lean wrapper ↗</a>
   <a data-license target="_blank" rel="noopener noreferrer">L4YAML license ↗</a></p>
 </div>`;

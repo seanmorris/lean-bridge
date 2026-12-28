@@ -67,7 +67,7 @@ Measure memory once with a single package and again with the set your app loads.
 
 What happens if you leave a bracket off a task list? Run the parser, then select **Missing bracket**. Choose **Inline** to fix the list, or **Indented** to write it without brackets.
 
-The browser runs [L4YAML’s parser](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Parser/IndexedComposition.lean#L126) compiled to WebAssembly. On success, L4YAML writes the parsed value back out as YAML. Choose **Aliases** to see how one list can appear twice in the output.
+The browser runs [L4YAML’s parser](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/L4YAML/Parser/IndexedComposition.lean#L128) compiled to WebAssembly. On success, L4YAML writes the parsed value back out as YAML. Choose **Aliases** to see how one list can appear twice in the output.
 
 The [Lean wrapper](../../integrations/l4yaml/Pilot.lean) exposes one function. Here’s how the page calls it after loading the local npm package:
 
@@ -81,7 +81,7 @@ else console.error(result.error);
 
 **What does Lean prove here?** Choose **Comments**, then switch between **Outside quotes** and **Inside quotes**. In the first example, the value ends at `ship`. In the second, the value includes `# today`.
 
-The [scanner proof](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Proofs/Scanner/IndexedScalar.lean#L2331) covers the first case. When the scanner starts at a valid unquoted value and returns nonempty text, that text cannot contain [a space immediately followed by `#`](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Spec/CharPredicates.lean#L1343). Quoted values follow a different rule.
+The [scanner proof](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/L4YAML/Proofs/Scanner/IndexedScalar.lean#L2493) covers the first case. When the scanner starts at a valid unquoted value and returns nonempty text, that text cannot contain [a space immediately followed by `#`](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/L4YAML/Spec/CharPredicates.lean#L1350). Quoted values follow a different rule.
 
 In YAML, even a list can serve as a key. The [L4YAML pilot](../../integrations/l4yaml/README.md) includes two fixes for writing keys. For example, it writes a list key on one line as `[a, b]: pair` so the reader can tell where the key ends.
 

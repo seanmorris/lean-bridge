@@ -1,4 +1,4 @@
-/** @file Compare the installed JS package with the Python and direct Lean runs. */
+/** @file Compare the installed JS package with the direct Lean reference. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { normalize } from "@lean-bridge/l4yaml";
@@ -14,6 +14,6 @@ const compare = (cases, results) => {
 	}
 };
 const read = filename => JSON.parse(readFileSync(new URL(filename, import.meta.url), "utf8"));
-compare(read("cases.json").map(([, , input]) => input), read("installed.json").actual);
+compare(read("cases.json").map(([, , input]) => input), read("reference.json").expected);
 compare(scenarios.flatMap(s => s.variants.map(([, input]) => input)), read("expected.json"));
 await checkKeys(normalize);
