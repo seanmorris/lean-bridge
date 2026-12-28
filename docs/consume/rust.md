@@ -1007,6 +1007,8 @@ fn main() -> Result<(), std::boxed::Box<dyn std::error::Error>> {
     assert_eq!(value.bytes, vec![0, 255]);
     assert_eq!(value.values, vec![0, u32::MAX]);
     assert_eq!(with_callback(40, |current| Ok(current + 2))?, 44);
+    assert_eq!(with_callback(40, |current| Ok(current * 2))?, 83);
+    assert_eq!(with_callback(40, |_| Ok(0))?, 1);
     let add_two = make_adder(2)?;
     assert_eq!(add_two.call(40)?, 42);
 

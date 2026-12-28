@@ -16,6 +16,7 @@ import test from "node:test";
 import { canonicalJson } from "../src/capsule/node.mjs";
 import {
 	createPublicationSignerPolicy,
+	dssePreauthenticationEncoding,
 	publicationSignerPolicySha256,
 } from "../src/release/publication-attestation.mjs";
 import {
@@ -179,6 +180,40 @@ test("writer emits one content-addressed receipt and verifies it independently",
     }),
     error => error.code === "release-receipt-output-conflict",
   );
+});
+
+test("receipt replay accepts only the exact historical verifier metadata", async t => {
+  const value = await fixture();
+  t.after(() => rm(value.root, { recursive: true, force: true }));
+  const receipt = structuredClone(await authorizeReleaseReceipt({ ...value, policy, signer }));
+  // Re-create an old signed statement using the fixture's test key. A different
+  // command must fail the input comparison even with a valid signature.
+  receipt.statement.predicate.verification = {
+    command: "node verify-release-archive.mjs --archive <downloaded-archive> --receipt release-receipt.json --policy publication-signer-policy.json --policy-sha256 <trusted-policy-sha256> --subject <signed-subject-path> --coordinate <expected-coordinate>"
+    , requiredInputs: [
+      "release-receipt.json"
+      , "release-receipt.sha256"
+      , "publication-signer-policy.json"
+      , "verify-release-archive.mjs"
+      , "<downloaded-archive>"
+      , "<trusted-policy-sha256>"
+    ]
+  };
+  const resign = () => {
+    const payload = Buffer.from(canonicalJson(receipt.statement));
+    receipt.envelope.payload = payload.toString("base64");
+    receipt.envelope.signatures[0].sig = signer.sign(dssePreauthenticationEncoding(receipt.envelope.payloadType, payload)).toString("base64");
+    receipt.statementSha256 = sha256(payload);
+    receipt.envelopeSha256 = sha256(canonicalJson(receipt.envelope));
+    receipt.audit.statementSha256 = receipt.statementSha256;
+    receipt.audit.envelopeSha256 = receipt.envelopeSha256;
+  };
+  resign();
+  assert.equal(verifyReleaseReceiptDocument({ ...value, receipt, policy }).status, "verified");
+  receipt.statement.predicate.verification.command = "other verifier";
+  resign();
+  assert.throws(() => verifyReleaseReceiptDocument({ ...value, receipt, policy }),
+    error => error.code === "release-receipt-input-drift");
 });
 
 test("writer rejects concurrent receipt ownership before signing", async t => {

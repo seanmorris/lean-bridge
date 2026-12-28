@@ -11,6 +11,7 @@ import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { verifyReleaseInventory } from "../src/release/reproducibility.mjs";
 import { assertConsumerJsonResult, runConsumerCommand } from "../src/adoption/consumer-checks.mjs";
 
 import {
@@ -59,6 +60,22 @@ try
 		, phpWasmArchive
 		, packageArchive
 	], { cwd: consumer, maxBuffer: 64 * 1024 * 1024 });
+	const directory = join(consumer, "node_modules/php-wasm-lean-alpha");
+	const releaseManifestPath = "metadata/release/release-manifest.json";
+	const inventory = await verifyReleaseInventory({
+		directory, releaseManifestPath
+		, hashInventoryPath: "metadata/release/sha256.txt"
+		, requiredCategories: ["php", "c", "extension", "wasm", "manifest", "stub", "documentation", "metadata"]
+	});
+	const manifest = JSON.parse(await readFile(join(directory, releaseManifestPath), "utf8"));
+	const provenance = JSON.parse(await readFile(join(directory, "metadata/release/provenance.json"), "utf8"));
+	const profile = manifest.graphLock.profile;
+	assert.ok(["side-lazy", "side-startup"].includes(profile));
+	assert.equal(provenance.graph.profile, profile);
+	assert.deepEqual(await readFile(join(directory, releaseManifestPath)), await readFile(join(packageRoot, releaseManifestPath)));
+	if(process.env.LEAN_BRIDGE_CONSUMER_PHP_WASM_PROFILE)
+		assert.equal(profile, process.env.LEAN_BRIDGE_CONSUMER_PHP_WASM_PROFILE);
+	assert.ok(inventory.artifactCount > 0);
 	const documentationExpected = { box: "41", identity: true, payload: [true, "9", "consumer", "007fff", ["1", "5", "13"]], callback: "42", closure: "42" };
 	const documentation = await run(process.execPath, ["main.mjs"], { cwd: consumer, maxBuffer: 16 * 1024 * 1024 })
 		.catch(error => ({ status: error.code, signal: error.signal, stdout: error.stdout, stderr: error.stderr }));

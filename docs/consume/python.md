@@ -1339,6 +1339,8 @@ require(not value.enabled and value.count == 42)
 require(value.label == "Lean λ" and value.bytes == b"\x00\xff")
 require(value.values == (0, 2**32 - 1))
 require(with_callback(40, lambda current: current + 2) == 44)
+require(with_callback(40, lambda current: current * 2) == 83)
+require(with_callback(40, lambda _: 0) == 1)
 with make_adder(2) as add_two:
     require(add_two(40) == 42)
 
