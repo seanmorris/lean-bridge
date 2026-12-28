@@ -250,7 +250,7 @@ export { archiveFixtures, fixture, hash, policy, sha256, signer, transactionFor 
 export const createSignedHandoff = async context => {
 	const value = await fixture();
 	context.after(() => rm(value.root, { recursive: true, force: true }));
-	await writeReleaseReceipt({
+	const { archiveHandoffs } = await writeReleaseReceipt({
 		verified: value.verified
 		, transactionResult: { transaction: {
 			path: value.transactionPath
@@ -271,5 +271,5 @@ export const createSignedHandoff = async context => {
 		, "--subject", archiveFixtures.npm.path
 		, "--coordinate", "@lean-bridge/alpha@1.2.3"
 	];
-	return { ...value, directory, receiptPath, policyPath, archivePath, args };
+	return { ...value, directory, receiptPath, policyPath, archivePath, archiveHandoffs, args };
 };

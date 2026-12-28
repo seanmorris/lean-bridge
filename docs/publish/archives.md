@@ -51,7 +51,9 @@ gh release upload "$LEAN_BRIDGE_RELEASE_TAG" \
   --repo "$LEAN_BRIDGE_RELEASE_REPO"
 ```
 
-If the approved handoff includes an existing signed receipt, upload its matching `release-receipt.json`, `release-receipt.sha256`, `publication-signer-policy.json`, and the offline fallback `verify-release-archive.mjs` as additional assets before publishing. Recipients use [the CLI's signed archive verification](../consume/receive-package.md#authenticate-a-signed-archive). Upload reviewed checksum and platform documentation as well. Use one copy of shared receipt files when all archives belong to the same transaction.
+If the approved handoff includes a signed receipt, upload its matching `release-receipt.json`, `release-receipt.sha256`, and `publication-signer-policy.json` as additional assets before publishing. Upload reviewed checksum and platform documentation as well. Use one copy of shared receipt files when all archives belong to the same transaction.
+
+Give recipients the expected package coordinate, signed subject path, and signer-policy SHA-256 through a separate channel, such as reviewed deployment configuration. Direct them to [install the verifier independently](../consume/receive-package.md#install-the-verifier-cli) and [verify each signed archive](../consume/receive-package.md#authenticate-a-signed-archive). Do not ask them to run a script from the download.
 
 Do not use `--clobber`: that option deletes an existing asset before replacing it. A filename collision needs inspection of the existing release and its bytes. [GitHub asset upload](https://cli.github.com/manual/gh_release_upload).
 

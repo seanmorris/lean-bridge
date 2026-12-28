@@ -62,7 +62,7 @@ The output also contains:
 | `publish-manifest.json` and `publish-manifest.sha256` | The local component package plan and its hash |
 | `release/packages/npm/component-package-receipt.json` | The two archive identities and their relationship |
 | `release/packages/npm/package-set-receipt.json` and `package-set-receipt.json.sha256` | Ecosystem-neutral package identities, runtime dependencies, and archive hashes |
-| `release/packages/npm/verify-component-package-receipt.mjs` | Portable Node verifier for recipients without the CLI |
+| `release/packages/npm/verify-component-package-receipt.mjs` | Standalone copy for compatibility. Recipients should use their own installed CLI. |
 
 This version-two `publish-manifest.json` has `kind: lean-bridge-component-publish-plan`. The registry executor accepts it when its publication settings match your CLI configuration. For registry publication, configure the destination and public signing policy before the dry run using the [npm publishing guide](npm.md#publish-an-ordinary-component). The local archive handoff itself needs no registry credentials.
 

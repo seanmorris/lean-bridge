@@ -44,6 +44,24 @@ const handoffReceiptHashFile = "release-receipt.sha256";
 const handoffPolicyFile = "publication-signer-policy.json";
 const handoffPolicyHashFile = "publication-signer-policy.sha256";
 const handoffVerifierFile = "verify-release-archive.mjs";
+// Exact canonical verification metadata signed before the switch to the installed CLI.
+// Accept it only on replay. Never copy a command out of a receipt into a new handoff.
+const legacyVerificationSha256 = "955563c05d69a01a47e5ae8368d015ca02fb7bc48181882f7346a48d6a370ee1";
+const shellLiteral = value => "'" + value.replaceAll("'", "'\\''") + "'";
+const verificationCommand = subject => [
+	"lean-bridge verify"
+	, "--archive"
+	, subject ? shellLiteral("./" + subject.filename) : '"${LEAN_BRIDGE_ARCHIVE:?Set LEAN_BRIDGE_ARCHIVE}"'
+	, "--receipt", handoffReceiptFile
+	, "--policy", handoffPolicyFile
+	// This pin must come from the recipient, never from the files being checked.
+	, "--policy-sha256"
+	, '"${LEAN_BRIDGE_POLICY_SHA256:?Set LEAN_BRIDGE_POLICY_SHA256 from a trusted source}"'
+	, "--subject"
+	, subject ? shellLiteral(subject.path) : '"${LEAN_BRIDGE_SUBJECT:?Set LEAN_BRIDGE_SUBJECT}"'
+	, "--coordinate"
+	, subject ? shellLiteral(subject.coordinate) : '"${LEAN_BRIDGE_COORDINATE:?Set LEAN_BRIDGE_COORDINATE}"'
+].join(" ");
 const terminalStatuses = new Set(["published", "already-published", "retained"]);
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 const deepFreeze = value => {
@@ -380,14 +398,16 @@ export const createReleaseReceiptStatement = ({
 				}))
 			}
 			, verification: {
-				command: "node verify-release-archive.mjs --archive <downloaded-archive> --receipt release-receipt.json --policy publication-signer-policy.json --policy-sha256 <trusted-policy-sha256> --subject <signed-subject-path> --coordinate <expected-coordinate>"
+				command: verificationCommand()
 				, requiredInputs: [
-					"release-receipt.json"
-					, "release-receipt.sha256"
-					, "publication-signer-policy.json"
-					, "verify-release-archive.mjs"
-					, "<downloaded-archive>"
-					, "<trusted-policy-sha256>"
+					"independently installed lean-bridge CLI"
+					, handoffReceiptFile
+					, handoffReceiptHashFile
+					, handoffPolicyFile
+					, "LEAN_BRIDGE_ARCHIVE"
+					, "LEAN_BRIDGE_POLICY_SHA256"
+					, "LEAN_BRIDGE_SUBJECT"
+					, "LEAN_BRIDGE_COORDINATE"
 				]
 			}
 		}
@@ -616,7 +636,11 @@ export const verifyReleaseReceiptDocument = ({ receipt, policy, verified, transa
 		}
 		, policy
 	});
-	if(canonicalJson(signed.statement) !== canonicalJson(expected) || canonicalJson(receipt.statement) !== canonicalJson(expected))
+	const metadata = signed.statement.predicate?.verification;
+	const expectedSource = metadata && sha256(canonicalJson(metadata)) === legacyVerificationSha256
+		? canonicalJson({ ...expected, predicate: { ...expected.predicate, verification: metadata } })
+		: canonicalJson(expected);
+	if(canonicalJson(signed.statement) !== expectedSource || canonicalJson(receipt.statement) !== expectedSource)
 	{
 		fail("release-receipt-input-drift", "Signed receipt differs from the verified manifest and registry transaction");
 	}
@@ -733,7 +757,7 @@ const publishReleaseArchiveHandoffs = async ({ root, receiptPath, receiptSha256,
 		, subject: subject.path
 		, directory: dirname(resolve(root, subject.path))
 		, signerPolicySha256: policySha256
-		, command: `node ${handoffVerifierFile} --archive ${subject.filename} --receipt ${handoffReceiptFile} --policy ${handoffPolicyFile} --policy-sha256 ${policySha256} --subject ${subject.path} --coordinate ${subject.coordinate}`
+		, command: verificationCommand(subject)
 	})));
 };
 
