@@ -84,7 +84,7 @@ jobs:
 		assert.equal(job.source, exactProducer(producer));
 		const lane = phpWasmRefinementCiMatrix.find(item => item.id === producer.workflow);
 		assert.ok(lane?.kind === "measurement");
-		assert.equal(lane.maxParallel, 2);
+		assert.equal(lane.maxParallel, lane.cells);
 	}
 	const promote = jobs.at(-1).source;
 	assertPhpWasmEntryCheckout(promote);

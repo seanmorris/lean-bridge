@@ -16,7 +16,7 @@ test("hosted callback-entry workflow covers all three families and ordered route
 		assert.ok(workflow.includes(`          - ${family}\n`), family);
 		assert.ok(shell.includes(family), `${family} shell admission`);
 	}
-	assert.match(workflow, /max-parallel: 2/u);
+	assert.doesNotMatch(workflow, /max-parallel:/u);
 	assert.match(workflow, /timeout-minutes: 240/u);
 	assert.match(workflow, /run: bash scripts\/install-playwright-browsers\.sh chromium/u);
 	assert.match(workflow, /Consumer PHP must run without Xdebug/u);
