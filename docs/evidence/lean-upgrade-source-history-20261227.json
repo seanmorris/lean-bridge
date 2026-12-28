@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "386a05f47ef1f73cd79a160adbd2d65366fe7c6e",
+  "release": "76d8591e4c0790ea4a8188350f173902c5cb9891",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6580,6 +6580,18 @@
       ],
       "path": "docs/reference/algorithms.md",
       "previousSha256": "0685eb91e9713db792bdd9fbb03a09a2c16abd0b9c0078bc4fc191b69a21d78f"
+    },
+    {
+      "currentSha256": "7d32445b8e5fe8e809ec9b44014651b1b2f3b08391ef0b05a87e2b0f5b0e6008",
+      "edits": [
+        {
+          "current": "  --interactive         Report unresolved adapter hints without prompting\n",
+          "previous": "  --interactive         Permit prompts for unresolved adapter hints\n",
+          "start": 2010
+        }
+      ],
+      "path": "docs/reference/cli.md",
+      "previousSha256": "bb9d420d440f0458a810f277fccdc0103935a306e44b1e31fa6ac0c509e684e8"
     },
     {
       "currentSha256": "b35540fbe7dd86900aa83423486a92c4ffb1d538398119b5749dfd7290b0b562",
