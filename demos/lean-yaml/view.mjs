@@ -63,7 +63,7 @@ export function outline(value, label = "")
 }
 
 /**
- * The zero-based line an error message names, when the text has such a line. L4YAML counts lines from zero.
+ * Pick a line to select for a zero-based L4YAML diagnostic.
  *
  * @param message Error text from the package.
  * @param text Document the message is about.
@@ -73,7 +73,11 @@ export function errorLine(message, text)
 	const found = /\bline (\d+)\b/u.exec(message);
 	if(!found) return null;
 	const line = Number(found[1]);
-	return line < text.split("\n").length ? line : null;
+	const lines = text.split("\n");
+	if(line >= lines.length) return null;
+	// At EOF after a final newline the scanner points past the last line of content.
+	// Select the preceding line so the user can see and edit the incomplete value.
+	return line > 0 && line === lines.length - 1 && lines[line] === "" ? line - 1 : line;
 }
 
 /**

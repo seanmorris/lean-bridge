@@ -195,6 +195,10 @@ export const buildNativeComponent = async options => {
 				, "-Wl,--no-as-needed"
 				, "-llean_bridge_native"
 				, "-lleanshared"
+				// Generated Lean C may call libm directly (for example Float.pow).
+				// Keep components without such calls free of an extra dependency.
+				, "-Wl,--as-needed"
+				, "-lm"
 				, "-Wl,-z,defs"
 				, "-Wl,--build-id=none"
 				, "-Wl,-rpath,$ORIGIN"
