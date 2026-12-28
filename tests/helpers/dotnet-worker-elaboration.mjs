@@ -1,4 +1,5 @@
 /** @file Verify compiler evidence and private worker entries without claiming an installed NuGet client. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { appendFile, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -21,7 +22,7 @@ const run=(command,args,cwd,env)=>processBuildRunner.capture({command,args,cwd,e
 test("CLR worker declarations and adapters compile from ordinary and reviewed Lean source", {timeout: 600000},async t=>{
 	const root=await mkdtemp(join(tmpdir(),"clr-worker-source-")); t.after(()=>rm(root,{recursive: true,force: true}));
 	const project=join(root,"source"), config=await prepareDotnetWorkerProject(project);
-	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??leanToolchainPrefix);
 	const runtimeRoot=join(root,"runtime"), cc=process.env.CC??"cc";
 	await buildNativeSharedRuntime({outputRoot: runtimeRoot,leanPrefix,cc});
 	const {identity: runtimeIdentity}=await readVerifiedNativeRuntime(runtimeRoot);

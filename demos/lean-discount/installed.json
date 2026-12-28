@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": {
-    "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "lakefile.toml": "c954b5af589f7bac9a4159b9bb0a57e25a51026cb973f418aba15e47d6499767",
     "Discount.lean": "42e1864232a0a962cc41a7b8333ca1769e1ee2fa8fb09d73296f04e8de65d60b",
     "lean-bridge.exports.json": "6cbba6b04c093ce015d622e75546a333e453703e6936bf176de90f43981f3b03"
@@ -10,7 +10,7 @@
     {
       "verified": true,
       "component": "discount@1.0.0",
-      "receiptSha256": "d0d6db0cc2f6c48aad6400b58a06d713774fbde412f05eb56e08eca3ab2aed46",
+      "receiptSha256": "29a362e38bb40d19d04db663e28d6f6945a8c952c798c61afa33d34b4e7fba17",
       "profiles": [
         "javascript-wasm-owned-v1"
       ],
@@ -18,9 +18,9 @@
         {
           "artifacts": [
             {
-              "bytes": 110059,
+              "bytes": 115114,
               "path": "@lean-bridge-discount-1.0.0.tgz",
-              "sha256": "bdf44aed0e30a5d86be1d719b2721cb5b9ec3e48bb8bea62e2e626f5c43e5aec"
+              "sha256": "f241f5819f1d1eea3fd36fe2d4f6260d6e9ec4f36335851a260c2649fc112c7a"
             }
           ],
           "ecosystem": "npm",
@@ -30,21 +30,21 @@
             {
               "ecosystem": "npm",
               "name": "@lean-bridge/runtime",
-              "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
+              "version": "0.0.0-abi2.d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2"
             }
           ],
           "role": "component",
           "runtimeDelivery": "dependency",
-          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
+          "runtimeIdentity": "d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2",
           "target": "npm",
           "version": "1.0.0"
         },
         {
           "artifacts": [
             {
-              "bytes": 1667452,
-              "path": "lean-bridge-runtime-0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189.tgz",
-              "sha256": "7dc3ed447eb881ae73115133e3f1122c12235be09db57cb483f60107df9f784f"
+              "bytes": 1747630,
+              "path": "lean-bridge-runtime-0.0.0-abi2.d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2.tgz",
+              "sha256": "cf72f2d66fea9d3c477137572589e33d8e3486ed282aef0c5d99f725a35b9cc5"
             }
           ],
           "ecosystem": "npm",
@@ -53,9 +53,9 @@
           "requires": [],
           "role": "runtime",
           "runtimeDelivery": "provided",
-          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
+          "runtimeIdentity": "d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2",
           "target": "npm",
-          "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
+          "version": "0.0.0-abi2.d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2"
         }
       ],
       "archives": 2
@@ -63,7 +63,7 @@
     {
       "verified": true,
       "component": "discount@1.0.0",
-      "receiptSha256": "004d0f097dbfa854650ce9f1c961b493d29e27ce7fc788a6785958fa5ae0990c",
+      "receiptSha256": "85f1ff72238ba4890f44a9c7ada7c06c6067fdb4efd034846760f253fbe032d3",
       "profiles": [
         "native-library-v1"
       ],
@@ -71,9 +71,9 @@
         {
           "artifacts": [
             {
-              "bytes": 53955000,
+              "bytes": 65856693,
               "path": "archives/lean-bridge-discount-1.0.0-linux-x86_64.zip",
-              "sha256": "c203d6de5d8821f772bc317ea98ee83b05876c0b32ccdac7a828b610c5cc8eae"
+              "sha256": "46ff777be902b438573704a1e2dfb7dff46e8a089a32aea0c4ffb4d9d3220bc0"
             }
           ],
           "ecosystem": "composer",
@@ -82,16 +82,16 @@
           "requires": [],
           "role": "component",
           "runtimeDelivery": "embedded",
-          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "runtimeIdentity": "432d2c7ea7082e4d1901bcf73c517aa88a10d9fce67c678c6d2ad77cb01d445f",
           "target": "php-native",
           "version": "1.0.0"
         },
         {
           "artifacts": [
             {
-              "bytes": 53920027,
+              "bytes": 65820692,
               "path": "archives/lean_bridge_discount-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
-              "sha256": "f4fd0442b6b006d2f19c7c0a9f959624b887d77a963f9de1f4764ca4e7e713df"
+              "sha256": "bc65e73c0db70405f39fea1f831faada7ea458c56a766ee2aa2de98534eb1e60"
             }
           ],
           "ecosystem": "pypi",
@@ -100,7 +100,7 @@
           "requires": [],
           "role": "component",
           "runtimeDelivery": "embedded",
-          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "runtimeIdentity": "432d2c7ea7082e4d1901bcf73c517aa88a10d9fce67c678c6d2ad77cb01d445f",
           "target": "pypi",
           "version": "1.0.0"
         }
@@ -111,24 +111,24 @@
   "consumers": {
     "npm": {
       "count": 9,
-      "version": "v22.24.0",
+      "version": "v22.23.5",
       "test": "3d7828abda10dfb871e600b60d2ced21589280e57927c745768d4de722900cbd"
     },
     "Python": {
       "count": 9,
-      "version": "Python 3.11.2",
+      "version": "Python 3.12.3",
       "test": "310a97249e9185b0fe25a3045d3926dfe03a3e35161f7b9fc4793276786d19d7"
     },
     "PHP": {
       "count": 9,
-      "version": "PHP 8.2.36 (cli) (built: Nov 18 2026 20:02:04) (NTS)",
+      "version": "PHP 8.3.6 (cli) (built: Nov 18 2026 23:42:07) (NTS)",
       "test": "23b71bf60e4604bb8b42815f72b7b9a90b284ce127d7d1282c9824ad1abc0e4b"
     }
   },
   "vectors": "67e84495702814ce70404456b48a61df3d90a10621d7e51fdcbf7322839778e3",
   "proof": {
     "schemaVersion": 1,
-    "checker": "Lean v4.32.2",
+    "checker": "Lean v4.37.1",
     "assurance": "Every accepted split assigns the exact discount within eligible prices. Cumulative refunds never exceed what the customer paid for a line when each request uses the saved return count.",
     "sourceFiles": {
       "Discount.lean": {

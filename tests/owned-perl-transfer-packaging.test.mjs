@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, cp, mkdir, mkdtemp, readFile, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -102,7 +103,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`installed CPAN consuming input
 	await saveLakeFile(project, "lean-bridge.exports.json", canonicalJson(config));
 	if(mode === "reviewed") await saveLakeFile(project, "api.binding-ir.json", canonicalJson(ownedRustTransferReviewedIr()));
 	const perls = perlGraphCommands(), before = await lakeInputState(project);
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const environment = { ...process.env, LEAN_BRIDGE_PERLS: JSON.stringify(perls), LEAN_BRIDGE_LEAN_PREFIX: leanPrefix };
 	const cli = resolve("scripts/lean-bridge.mjs");
 	t.diagnostic(`${mode}: build Lean, shared runtime and four authenticated consuming XS variants`);

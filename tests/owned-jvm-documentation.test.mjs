@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -33,7 +34,7 @@ test("owned Maven author recipe builds and executes the Java and Kotlin guides",
 	const release = join(author, "release"), handoff = join(root, "handoff");
 	await saveLakeFile(project, "Owned.lean", lean);
 	await saveLakeFile(project, "lean-bridge.exports.json", config);
-	await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(project, "lakefile.toml", 'name = "owned-aggregates"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Owned"\n');
 	const before = await lakeInputState(project), environment = nativeFixtureEnvironment(["java", "kotlin"]);
 	const cli = resolve("scripts/lean-bridge.mjs");

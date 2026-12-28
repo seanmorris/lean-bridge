@@ -1,8 +1,8 @@
 # L4YAML compatibility pilot
 
-This independent experiment uses [L4YAML 0.6.0](https://github.com/nasa-jpl/L4YAML/tree/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8). It is not an upstream release or endorsement. The pinned revision targets Lean 4.32.0. Both paths here use the bridge's Lean 4.32.2. The [0.7.0 tree](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/lean-toolchain) targets 4.36.0 and is outside this test.
+This independent experiment uses [L4YAML 0.6.0](https://github.com/nasa-jpl/L4YAML/tree/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8). It is not an upstream release or endorsement. The pinned revision targets Lean 4.32.0. The staging script copies Lean Bridge’s `lean-toolchain` file, which now selects Lean 4.37.1. The earlier Python results were recorded with Lean 4.32.2. The [0.7.0 tree](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/lean-toolchain) targets 4.36.0 and is outside this test.
 
-The pilot and web trees carry one patch to an upstream file, [dump-keys.patch](dump-keys.patch). The comparison tree does not. See [Carried dumper fixes](#carried-dumper-fixes).
+All three trees use [the scanner proof updates](scanner-proofs.mjs) for Lean 4.37.1. They use the public equations for string conversions without changing the theorem statements or parser. The pilot and web trees also apply [dump-keys.patch](dump-keys.patch). The comparison tree does not. See [Carried dumper fixes](#carried-dumper-fixes).
 
 The [upstream FFI](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/FFI/FFI.lean) exports Lean functions for a C shim and language bindings. It keeps document and value handles for traversal. The [pilot](Pilot.lean) takes one string and returns a copied dump or an error string. It reports an error when that text does not read back with the same scalar text, item order, and structure. Consumers do not own a parse tree or release any handles.
 

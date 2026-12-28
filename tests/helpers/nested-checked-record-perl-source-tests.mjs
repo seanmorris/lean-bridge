@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -129,7 +130,7 @@ for(const route of nestedCheckedRecordPerlRoutes)
 			await assert.rejects(() => buildElaboratedComponent({
 				projectRoot, outputRoot: join(directory, "out")
 				, moduleName: nestedCheckedRecordPerlModule
-				, leanPrefix: resolve(".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+				, leanPrefix: resolve(leanToolchainPrefix)
 				, targets: ["cpan"], profile: "native-library-v1"
 				, receiptName: "native-component.json"
 				, createModel: input => createCompiledNativeModel(input, { nativeRefinements: true })

@@ -6,6 +6,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertRequiredConsumerSummary } from "./required-consumer-job.mjs";
 
 /** Modes the job covers, one matrix leg each. */
 export const wasmEntryCiModes = Object.freeze(["original", "probe"]);
@@ -86,7 +87,7 @@ export const assertWasmEntryCi = workflow => {
  */
 export const wasmEntryCiSummaryFails = (workflow, results) => {
 	const summary = summaryOf(workflow);
-	assert.match(summary, /^ {4}if: always\(\)$/mu, "the summary runs after failed jobs");
+	assertRequiredConsumerSummary(summary);
 	const enforced = [...summary.matchAll(/^ {8}if: needs\.([a-z0-9-]+)\.result != 'success'\n {8}run: exit 1$/gmu)].map(match => match[1]);
 	return enforced.some(job => Object.hasOwn(results, job) && results[job] !== "success");
 };

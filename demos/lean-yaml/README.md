@@ -78,13 +78,15 @@ L4YAML 0.6.0's `scanLoop` reads the state it passed to `scanNextToken` again whe
 - **Measured in browsers, second build**, in a worker, on documents at the limits, the three functions together: the first call takes 0.3 to 0.9 s in Chromium, 0.2 to 1.8 s in Firefox, and 0.6 to 1.4 s in WebKit. After the same document has run twelve times it takes 0.04 to 0.4 s in Chromium and WebKit, and 0.2 to 1.7 s in Firefox.
 - **Measured in browsers, third build**, on the page, with [browser-limits.mjs](browser-limits.mjs): seven documents at the limits, each in a worker that had parsed only the page's sample, one run in each browser on one core. The slowest was the scalar of 262,144 bytes. Its first run took 0.9 s in Chromium, 2.1 s in Firefox, and 1.2 s in WebKit, and its twelfth 0.5 s, 1.9 s, and 0.8 s. A list of 2,046 items took 0.6 s the first time in each browser. The twelfth time it took 0.1 s in Chromium and WebKit and 0.6 s in Firefox.
 
-## A Lean runtime defect, patched in the shared runtime
+## How Lean handles strings on 32-bit targets
 
 Lean 4.32.2 ends the list that `String.toList` returns with an allocated object on 32-bit targets, where the empty list is a scalar ([lean4 issue 15530](https://github.com/leanprover/lean4/issues/15530), fixed in Lean 4.36.0). `String.ofList` then reads past the end of any list that shares its tail with such a list. WebAssembly is a 32-bit target.
 
-- The shared runtime this package loads is built with Lean Bridge's patch for the defect, [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).
-- The package does not rely on the patch. The wrapper expands a `!!` tag with `(tag.drop 2).toString`. On the second build's runtime, which had no patch, upstream's idiom, `String.ofList (tag.toList.drop 2)`, returned `tag:yaml.org,2002:int` with a NUL character appended, so `!!int 3` came back as a string, and a later call ended with a memory fault. Upstream's idiom has not been tried in this package on the patched runtime.
+- The shared runtime now uses Lean 4.37.1, which includes the fix. The earlier runtime used [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).
+- The wrapper avoids the affected conversion. It expands a `!!` tag with `(tag.drop 2).toString`. On the second build's runtime, which had no patch, upstream's idiom, `String.ofList (tag.toList.drop 2)`, returned `tag:yaml.org,2002:int` with a NUL character appended, so `!!int 3` came back as a string, and a later call ended with a memory fault. Upstream's idiom has not been tried in this package on the patched runtime.
 - L4YAML 0.6.0 uses that idiom in `Output/Json.lean`, `Output/Events.lean`, and in `Output/Dump.lean` under the `preserve` scalar preference. This package holds neither `Json` nor `Events` and uses the default preference, so it does not reach those lines. `a: -1` returns `a: "-1"` with no fault.
+
+The demo and guide share [scanner proof updates](../../integrations/l4yaml/scanner-proofs.mjs) for Lean 4.37.1. These change how the proofs reason about strings, not how the scanner reads YAML.
 
 ## What is not covered
 

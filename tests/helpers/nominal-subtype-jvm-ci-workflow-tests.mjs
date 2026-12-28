@@ -34,6 +34,7 @@ test("nominal JVM CI preserves all preceding jobs and enforces four pinned selec
 
 test("nominal JVM CI rejects omitted gates, narrowed artifacts and false successful summaries", async t => {
 	const source = await readFile(path, "utf8"), block = nominalSubtypeJvmCiBlock;
+	const summary = source.split("\n  support-summary:\n")[1];
 	const replacements = [[block, ""]
 		, [block, block.replace("        run: |", "        continue-on-error: true\n        run: |")]
 		, [block, block.replace("        if: matrix.profile == 'jvm'", "        if: false")]
@@ -50,7 +51,7 @@ test("nominal JVM CI rejects omitted gates, narrowed artifacts and false success
 		, ["  managed-consumers:\n", "  managed-consumers:\n    if: false\n"]
 		, ["  managed-consumers:\n", "  managed-consumers:\n    continue-on-error: true\n"]
 		, ["        profile: [dotnet, jvm, ruby]", "        profile: [dotnet, ruby]"]
-		, ["      - managed-consumers\n      - owned-jvm-values\n", "      - owned-jvm-values\n"]
+		, [summary, summary.replace("      - managed-consumers\n", "")]
 		, [' || [ "${{ steps.nominal_jvm.outcome }}" != success ]', ""]
 		, [" || steps.nominal_jvm.outcome != 'success'", ""]
 		, ...["LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR", "LEAN_BRIDGE_NOMINAL_SUBTYPE_JVM_ROUTES", "LEAN_BRIDGE_NOMINAL_SUBTYPE_JVM_MODES"].map(name => [block, block.replace("        run: |", `        env:\n          ${name}: override\n        run: |`)])];

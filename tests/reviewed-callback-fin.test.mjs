@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -158,7 +159,7 @@ const nativeModel = async (t, review) => {
 	const options = {
 		projectRoot: root
 		, outputRoot: join(directory, "out")
-		, leanPrefix: join(engineRoot, ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, leanPrefix: join(engineRoot, leanToolchainPrefix)
 		, targets: ["c"]
 		, profile: "native-library-v1"
 		, receiptName: "native-component.json"

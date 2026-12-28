@@ -1,4 +1,5 @@
 /** @file Exercise the PHP task boundary independently of a compiler or a running worker. */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readPhpTaskValue,writePhpTaskValue} from "../src/backends/php/php-wasm-task-wire.mjs";
@@ -39,7 +40,7 @@ test("a PHP-Wasm author's callback allowance survives private worker projection"
 		, taskIO: true
 		, parameters};
 	const metadata={kind: "lean-bridge-host-export-metadata",schemaVersion: 1
-		, leanVersion: "4.32.2",entries: [entry]};
+		, leanVersion: fixtureLeanVersion,entries: [entry]};
 	const selection={exports: [name],exportModules: ["Budget"],taskExports: [name],taskIOErrors: [name],members: [],phpTaskCallbacks: true};
 	const policy={declaration: name,parameter: "g",invocation: "once"}, identity="1".repeat(64);
 	const project=async settings=>{

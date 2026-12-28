@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion, leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
@@ -35,7 +36,7 @@ const replaceOnce = (source, before, after) => {
 export const checkOwnedWasm32Transport = async (directory, fixture, diagnostic = () => {}) => {
 	assert.ok(["owned-scalars", "owned-aggregates"].includes(fixture));
 	const scalars = fixture === "owned-scalars", repository = process.cwd();
-	const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const lean = join(prefix, "bin/lean"), extractor = resolve("src/analyze/NativeExports.lean");
 	const sdk = resolve(process.env.LEAN_BRIDGE_PHP_EMSDK ?? ".toolchains/emsdk-php-wasm");
 	const emcc = join(sdk, "upstream/emscripten/emcc");
@@ -72,7 +73,7 @@ export const checkOwnedWasm32Transport = async (directory, fixture, diagnostic =
 	diagnostic(`Compiling fresh ${fixture} Lean source and typed carriers`);
 	await run(lean, ["-o", "Owned.olean", "-c", "Owned.c", "Owned.lean"]);
 	const identity = await identifyLeanInterface(join(directory, "Owned.olean"));
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, extractorSha256: sha256(await readFile(extractor))
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, modules: [{ name: "Owned", sourcePath: "Owned.lean", sourceSha256: sha256(source), interfaceSha256: identity.interfaceSha256 }] };
@@ -84,7 +85,7 @@ export const checkOwnedWasm32Transport = async (directory, fixture, diagnostic =
 	await saveLakeFile(directory, "request.json", canonicalJson(request));
 	const metadata = JSON.parse((await run(lean, ["--run", extractor, "--metadata", "request.json"])).stdout);
 	validateElaboratedMetadata(metadata, request); assert.deepEqual(metadata.diagnostics, []);
-	const sourceIdentity = { request, leanVersion: "4.32.2"
+	const sourceIdentity = { request, leanVersion: fixtureLeanVersion
 		, leanCommit: (await run(lean, ["--githash"])).stdout.trim()
 		, leanCompilerSha256: context.leanCompilerSha256
 		, extractorSha256: context.extractorSha256, sourceTreeSha256: sha256(source)

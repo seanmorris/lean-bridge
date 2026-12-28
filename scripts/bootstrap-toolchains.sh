@@ -11,12 +11,12 @@ ELAN_ARCHIVE=elan-x86_64-unknown-linux-gnu.tar.gz
 ELAN_URL="https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/$ELAN_ARCHIVE"
 ELAN_API_URL=https://api.github.com/repos/leanprover/elan/releases/assets/441516216
 ELAN_SHA256=df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2
-LEAN_TOOLCHAIN=leanprover/lean4:v4.32.2
-LEAN_COMMIT=f3b06c705e6c85f5314019d5d3baab0fec5b580c
-LEAN_ARCHIVE=lean-4.32.2-linux.tar.zst
-LEAN_ARCHIVE_URL="https://github.com/leanprover/lean4/releases/download/v4.32.2/$LEAN_ARCHIVE"
-LEAN_ARCHIVE_API_URL=https://api.github.com/repos/leanprover/lean4/releases/assets/492935897
-LEAN_ARCHIVE_SHA256=5f2069e6f5db73780f374ccb49ce8ea649aa20a0cebf0116816744c999ce72aa
+LEAN_TOOLCHAIN=leanprover/lean4:v4.37.1
+LEAN_COMMIT=6be762c4573d467cf3159beda61a8e74cc269a36
+LEAN_ARCHIVE=lean-4.37.1-linux.tar.zst
+LEAN_ARCHIVE_URL="https://github.com/leanprover/lean4/releases/download/v4.37.1/$LEAN_ARCHIVE"
+LEAN_ARCHIVE_API_URL=https://api.github.com/repos/leanprover/lean4/releases/assets/896056344
+LEAN_ARCHIVE_SHA256=dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
 EMSDK_VERSION=6.0.6
 EMSDK_COMMIT=9981799f744be74ac67b1c1813ff172f63be0630
 WASM_TOOLS_VERSION=1.245.1
@@ -92,14 +92,14 @@ fi
 
 install_lean_release_fallback() {
   local archive="$LEAN_WASM_DOWNLOADS/$LEAN_ARCHIVE"
-  local destination="$ELAN_HOME/toolchains/leanprover--lean4---v4.32.2"
+  local destination="$ELAN_HOME/toolchains/leanprover--lean4---v4.37.1"
   local staging
   if [[ ! -f "$archive" ]]; then
     download_archive "$LEAN_ARCHIVE_URL" "$LEAN_ARCHIVE_API_URL" "$archive"
   fi
   printf '%s  %s\n' "$LEAN_ARCHIVE_SHA256" "$archive" | sha256sum -c -
   mkdir -p "$ELAN_HOME/toolchains"
-  staging=$(mktemp -d "$ELAN_HOME/toolchains/.lean-4.32.2.XXXXXXXX")
+  staging=$(mktemp -d "$ELAN_HOME/toolchains/.lean-4.37.1.XXXXXXXX")
   if ! tar --use-compress-program=unzstd -xf "$archive" \
     --strip-components=1 -C "$staging"; then
     rm -rf "$staging"
@@ -166,6 +166,12 @@ if [[ "$actual_lean_source_commit" != "$LEAN_COMMIT" ]]; then
   echo "Lean source commit mismatch: expected $LEAN_COMMIT, got $actual_lean_source_commit" >&2
   exit 1
 fi
+
+# Match Lean's static libuv. Ubuntu's headers can predate Lean's error codes.
+libuv_commit=$(awk -F= '/^LEAN_WASM_LIBUV_COMMIT=/{print $2}' "$LEAN_WASM_PROJECT_ROOT/scripts/lean-runtime-config.sh")
+bash "$LEAN_WASM_PROJECT_ROOT/scripts/fetch-pinned-source.sh" "$LEAN_WASM_TOOLCHAINS/libuv-src" \
+  https://github.com/libuv/libuv.git "$libuv_commit"
+git -C "$LEAN_WASM_TOOLCHAINS/libuv-src" checkout --detach "$libuv_commit"
 
 bash "$LEAN_WASM_PROJECT_ROOT/scripts/fetch-pinned-source.sh" "$LEAN_WASM_TOOLCHAINS/emsdk" \
   https://github.com/emscripten-core/emsdk.git "$EMSDK_COMMIT"

@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import test from "node:test";
 import { createNativeCallableGraphDescriptor } from "../../src/build/native-callable-graph.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
+import { parameterNamesKey } from "../../src/binding-ir/public-parameters.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import {
 	callbackFinPhpWasmConfiguration, callbackFinPhpWasmReview
@@ -31,6 +32,8 @@ const identity = value => {
 
 const fixtureModel = route => {
 	const bindingIr = callbackFinPhpWasmReview();
+	for(const fn of bindingIr.declarations)
+		fn.source.extensions[parameterNamesKey] = fn.parameters.map(p => p.name);
 	const copiedGraph = createNativeCallableGraphDescriptor(bindingIr);
 	const exports = bindingIr.declarations.map(declaration => {
 		const entry = copiedGraph.exports.find(item => item.bindingId === declaration.id);
@@ -240,6 +243,12 @@ test("callback-entry report refuses substituted claims and incomplete records", 
 		, files => mutateJson(files, "report.json", value => { value.reproducible = false; })
 		, files => mutateJson(files, "report.json", value => { value.entryPlan.cases[0].calls[0].entries.pop(); })
 		, files => mutateJson(files, "report.json", value => { value.phpWasm.executions.pop(); })
+		, files => mutateJson(files, "report.json", value => {
+			const refusal = value.phpWasm.executions[0].entryProbe.cases
+				.find(item => item.control === "invalid-recovery");
+			assert.equal(refusal.calls.pop().publicName, "ReviewedCallbacks.three:validate");
+			refusal.trace = traceOf(refusal.calls);
+		})
 		, files => mutateJson(files, "report.json", value => {
 			value.phpWasm.executions[0].entryProbe.cases[0].trace += "unexpected\n";
 		})

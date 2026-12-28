@@ -1,4 +1,5 @@
 /** @file Load the real shared Runtime.xs with two independently compiled Perl components. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -18,7 +19,7 @@ test("independent Perl components share canonical Lean refs and retire them on f
 	const root = await mkdtemp(join(tmpdir(), "perl-shared-host-"));
 	t.after(() => rm(root, {recursive: true, force: true}));
 	const perl = process.env.LEAN_BRIDGE_PERL ?? "perl", cc = process.env.CC ?? "cc";
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const backend = resolve("src/backends/perl"), fixture = join(root,"fixtures");
 	await cp(resolve("tests/fixtures/perl-host-meter"),fixture,{recursive: true});
 	const installed = join(root, "installed"); await mkdir(installed);

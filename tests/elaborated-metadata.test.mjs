@@ -3,8 +3,9 @@
  *
  * @file
  */
+import { fixtureLeanVersion, leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
-import { access, chmod, cp, readdir, writeFile } from "node:fs/promises";
+import { access, chmod, cp, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 import { createMetadataRequest, identifyLeanInterface, validateElaboratedMetadata } from "../src/analyze/elaborated-metadata.mjs";
@@ -16,6 +17,7 @@ import { resolveLakeBuildWorkspace } from "../src/build/lake-build-workspace.mjs
 import { elaborateLakeEntryModules } from "../src/build/lake-entry-elaboration.mjs";
 import { generateCompilerAdapters } from "../src/build/compiler-adapters.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
+import { runExportChecker } from "../src/build/lean-export-checker.mjs";
 import { canonicalJson } from "../src/capsule/node.mjs";
 import { lakeWorkspaceFixture, lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
@@ -29,7 +31,7 @@ const leanPrefix = async () => (await processBuildRunner.capture({ command: lean
 const sample = () => {
 	const selection = { modules: ["Sample"], exportModules: ["Sample"], exports: ["Sample.keep"], resources: [], arities: [] };
 	const source = { name: "Sample", sourcePath: "root/Sample.lean", sourceSha256: "a".repeat(64), interfaceSha256: "b".repeat(64) };
-	const request = createMetadataRequest(selection, { toolchain: "leanprover/lean4:v4.32.2", modules: [source], leanCompilerSha256: "c".repeat(64), extractorSha256: "d".repeat(64) });
+	const request = createMetadataRequest(selection, { toolchain: leanToolchain, modules: [source], leanCompilerSha256: "c".repeat(64), extractorSha256: "d".repeat(64) });
 	const type = { kind: "primitive", name: "uint32" };
 	const declaration = { identity: "Sample.keep"
 		, kind: "definition"
@@ -46,7 +48,7 @@ const sample = () => {
 	const report = { schemaVersion: 2
 		, kind: "lean-bridge-elaborated-exports"
 		, profile: "component-scalars-v1"
-		, producer: { adapter: "lean-bridge-elaborator", adapterVersion: 2, tool: "Lean", toolVersion: "4.32.2", toolchain: request.metadata.toolchain, invocationIdentitySha256: request.metadata.invocationIdentitySha256 }
+		, producer: { adapter: "lean-bridge-elaborator", adapterVersion: 2, tool: "Lean", toolVersion: fixtureLeanVersion, toolchain: request.metadata.toolchain, invocationIdentitySha256: request.metadata.invocationIdentitySha256 }
 		, modules: [{ ...source, directImports: ["Init"], declarations: [declaration] }]
 		, diagnostics: [] };
 	return { request, report };
@@ -77,7 +79,7 @@ test("shared compiler report closes fields, context identities, binders and runt
 
 test("Binding IR uses structural compiler types and never parses rendered expressions", () => {
 	const { request, report } = sample();
-	const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain, toolVersion: "4.32.2" };
+	const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain, toolVersion: fixtureLeanVersion };
 	const analysis = () => projectElaboratedMetadata({ project, inputs: [], sourceTreeSha256: "e".repeat(64) }, [{ module: "Sample", path: "Sample.lean" }], { request, metadata: report });
 	report.modules[0].declarations[0].typeExpression = "Printed text is not an ABI description";
 	assert.deepEqual(analysis().bindingIr.document.declarations[0].parameters[0].type, { kind: "primitive", name: "uint32" });
@@ -216,6 +218,56 @@ const inspect = async (context, runner = processBuildRunner, signal) => {
 	{ await workspace.dispose(); }
 };
 
+test("injected transports retain the original checker command and cancellation signal", async () => {
+	const request = { command: "lean", args: ["--run", "NativeExports.lean", "--metadata", "request.json"], signal: new AbortController().signal };
+	const runner = { capture: async received => {
+		assert.equal(received, request);
+		return "checked";
+	} };
+	assert.equal(await runExportChecker(runner, request), "checked");
+});
+
+test("precompiled export checker rechecks each input and repairs damaged cache entries", {
+	skip: !enabled || process.platform !== "linux" || process.arch !== "x64"
+}, async t => {
+	const { directory } = await lakeWorkspaceFixture(t);
+	const prefix = await leanPrefix(), command = join(prefix, "bin/lean");
+	const env = { LEAN_SYSROOT: prefix, LEAN_PATH: directory, PATH: join(prefix, "bin") };
+	const checker = join(engineRoot, "src/analyze/NativeExports.lean");
+	const input = join(directory, "request.json"), cache = join(directory, "cache");
+	const previous = process.env.XDG_CACHE_HOME;
+	t.after(() => {
+		if(previous === undefined) delete process.env.XDG_CACHE_HOME;
+		else process.env.XDG_CACHE_HOME = previous;
+	});
+	process.env.XDG_CACHE_HOME = cache;
+	await saveLakeFile(directory, "Sample.lean", "def keep (x : Nat) : Nat := x\n");
+	await processBuildRunner.capture({ command, cwd: directory, env, args: ["-o", "Sample.olean", "Sample.lean"] });
+	// Project search paths must never select the executable checker.
+	await saveLakeFile(directory, "NativeExports.olean", "not a checker");
+	const check = async names => {
+		await writeFile(input, JSON.stringify({ modules: ["Sample"], exports: names, resources: [], arities: [] }));
+		const args = ["--run", checker, "--check-bodies", input];
+		return (await runExportChecker(processBuildRunner, { command, env, args, cwd: directory })).stdout;
+	};
+	const first = await check(["keep"]);
+	assert.deepEqual(JSON.parse(first), { checked: ["keep"] });
+	const modules = (await readdir(cache, { recursive: true })).filter(path => path.endsWith(".olean"));
+	assert.equal(modules.length, 1);
+	const path = join(cache, modules[0]), bytes = await readFile(path), original = await stat(path);
+	await assert.rejects(check([]), error => {
+		assert.equal(error.code, "build-command-failed");
+		assert.match(error.details.stderr, /no exports supplied/u);
+		return true;
+	});
+	assert.equal(await check(["keep"]), first);
+	assert.equal((await stat(path)).ino, original.ino);
+	await chmod(path, 0o600);
+	await writeFile(path, "damaged");
+	assert.equal(await check(["keep"]), first);
+	assert.deepEqual(await readFile(path), bytes);
+});
+
 test("Lean binds selected claims to the exact application and keeps hypotheses", { skip: !enabled }, async t => {
 	const context = await lakeWorkspaceFixture(t);
 	const source = `namespace Shop
@@ -273,6 +325,11 @@ decreasing_by omega
 def checkedWF (n : UInt32) := halve n.toNat
 private partial def loop (n : UInt32) : UInt32 := loop n
 def viaPartial (n : UInt32) := loop n
+inductive Flag where | enabled | disabled
+def checkedTag (b : Bool) := (if b then Flag.enabled else Flag.disabled).ctorIdx
+unsafe def custom (n : UInt32) := n + 1
+@[implemented_by custom] def replacement (n : UInt32) := n
+def viaReplacement (n : UInt32) := replacement n
 @[extern "foreign_word"] opaque other : UInt32 → UInt32
 private def callsOther : Nat → UInt32
   | 0 => other 0
@@ -280,7 +337,7 @@ private def callsOther : Nat → UInt32
 def viaForeign (n : UInt32) := callsOther n.toNat
 end Shop
 `);
-	const names = ["checked", "checkedWF", "viaPartial", "viaForeign"];
+	const names = ["checked", "checkedWF", "checkedTag", "viaPartial", "viaForeign", "viaReplacement"];
 	await saveLakeFile(context.root, "lean-bridge.exports.json", canonicalJson({
 		schemaVersion: 1, modules: ["Shop"]
 		, exports: names.map(name => "Shop." + name)
@@ -373,7 +430,7 @@ test("component nominal metadata preserves per-use Subtypes and constructor-free
 		assert.equal(validateElaboratedMetadata(report, request), true);
 		await assertJsonSchema("elaborated-export-metadata", report);
 		assert.equal(canonicalJson(report), before);
-		const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain, toolVersion: "4.32.2" };
+		const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain, toolVersion: fixtureLeanVersion };
 		const analysis = projectElaboratedMetadata({ project, inputs: [], sourceTreeSha256: "e".repeat(64) }, [{ module: "Sample", path: "Sample.lean" }], { request, metadata: report });
 		const selection = analysis.bindingIr.document.declarations[0].source.extensions["lean-lang.org/refinements"];
 		const expected = JSON.stringify({ kind: "subtype", constructor: result ? null : "Sample.checked" });

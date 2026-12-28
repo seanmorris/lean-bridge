@@ -24,12 +24,31 @@ on:
       - '!docs/**/*.md'
       - 'docs/evidence/**'
   workflow_dispatch:
+    inputs:
+      shard:
+        description: Run all checks or diagnose one shard
+        type: choice
+        default: full
+        options:
+          - full
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+          - '6'
+          - '7'
+          - '8'
+          - '9'
+          - '10'
+          - '11'
+          - '12'
 
 permissions:
   contents: read
 
 concurrency:
-  group: core-quality-${{ github.ref }}
+  group: core-quality-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && inputs.shard && inputs.shard != 'full' && format('-diagnostic-{0}', inputs.shard) || '' }}
   cancel-in-progress: true
 
 jobs:
@@ -37,6 +56,8 @@ jobs:
     name: Static quality contract
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      exclude: ${{ steps.selection.outputs.exclude }}
     steps:
       - name: Check out the exact revision
         uses: actions/checkout@v6
@@ -70,6 +91,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Check the workflow contracts before provisioning
+        id: selection
+        env:
+          CI_SELECTION: ${{ inputs.shard }}
+        run: |
+          node scripts/ci-selection.mjs core
+          node scripts/ci-preflight.mjs --routing
       - name: Restore pinned wasm-tools
         uses: actions/cache@v5
         with:
@@ -174,6 +202,7 @@ jobs:
       max-parallel: 12
       matrix:
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        exclude: ${{ fromJSON(needs.static.outputs.exclude) }}
     steps:
       # Some selected archives are still multi-gigabyte, and replay tests make
       # bounded copies. Preserve headroom without broadening the checkout.
@@ -250,6 +279,7 @@ jobs:
             .toolchains/elan
             .toolchains/elan-installer
             .toolchains/lean4-src
+            .toolchains/libuv-src
             .toolchains/emsdk
             .toolchains/wabt
           key: core-component-toolchain-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'flake.lock', 'scripts/bootstrap-toolchains.sh') }}
@@ -319,8 +349,8 @@ jobs:
           free -m
 
   quality:
-    name: quality
-    if: always()
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.shard && inputs.shard != 'full' && 'Diagnostic only (no Core qualification)' || 'quality' }}
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.shard == 'full' || !inputs.shard)
     needs: [static, type_surface, contract]
     runs-on: ubuntu-24.04
     timeout-minutes: 10

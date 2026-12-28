@@ -1,4 +1,5 @@
 /** @file Drive a real compiled Lean member through the Perl XS exception boundary. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -13,7 +14,7 @@ const exec = promisify(execFile);
 test("compiled Lean calls real Perl across a protected, reentrant XS frame", {timeout: 180_000}, async t => {
 	const root = await mkdtemp(join(tmpdir(), "perl-host-frame-"));
 	t.after(() => rm(root, {recursive: true, force: true}));
-	const fixture = resolve("tests/fixtures/perl-host-meter"), lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const fixture = resolve("tests/fixtures/perl-host-meter"), lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const env = {...process.env, LEAN_PATH: root, LEAN_SRC_PATH: root, LEAN_SYSROOT: lean, LEAN_NUM_THREADS: "1"};
 	const run = async (cmd, args) => (await exec(cmd, args, {cwd: root, env})).stdout.trim();
 	const ir = JSON.parse(await readFile("tests/fixtures/ruby-host-meter/lean-bridge.hosts.json", "utf8"));

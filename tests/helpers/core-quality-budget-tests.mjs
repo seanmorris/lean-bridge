@@ -184,8 +184,9 @@ const assertCoreQualityBudget = source => {
 	assert.match(source, /merge-multiple: true/u);
 	assert.equal([...source.matchAll(/^\s+run: node scripts\/check-core-contract-shards\.mjs build\/core-shards\s*$/gmu)].length, 1
 		, "The aggregate must authenticate shard closure before accepting results");
-	assert.match(source, / {2}quality:\n {4}name: quality\n {4}if: always\(\)\n {4}needs: \[static, type_surface, contract\]/u
-		, "The stable quality check must aggregate static, shared evidence, and every matrix result");
+	assert.ok(source.includes("  quality:\n    name: ${{ github.event_name == 'workflow_dispatch' && inputs.shard && inputs.shard != 'full' && 'Diagnostic only (no Core qualification)' || 'quality' }}\n"
+		+ "    if: always() && (github.event_name != 'workflow_dispatch' || inputs.shard == 'full' || !inputs.shard)\n"
+		+ "    needs: [static, type_surface, contract]"), "The stable quality check must aggregate static, shared evidence, and every matrix result");
 	assert.match(source, /STATIC_RESULT: \$\{\{ needs\.static\.result \}\}/u);
 	assert.match(source, /TYPE_SURFACE_RESULT: \$\{\{ needs\.type_surface\.result \}\}/u);
 	assert.match(source, /CONTRACT_RESULT: \$\{\{ needs\.contract\.result \}\}/u);
@@ -476,6 +477,13 @@ test("Hosted Core bounds each closed shard without truncating the profile", asyn
 	}
 });
 
+// Force a different placement even when the current schedule already puts
+// HostNull on the first shard. A heavier independent file takes that slot.
+const moveHostNull = (manifest, onFirstShard) => {
+	manifest.costs["tests/host-null-npm-installed.test.mjs"].minutes = 300;
+	if(onFirstShard) manifest.costs["tests/nominal-primitive-subtype.test.mjs"].minutes = 301;
+};
+
 test("Core compiler prerequisites follow the selected behavior tests", async () => {
 	const paths = await collectCoreContractTestPaths();
 	assert.deepEqual(coreContractToolchainTests, {
@@ -499,7 +507,7 @@ test("Core compiler prerequisites follow the selected behavior tests", async () 
 		, "An uncosted file fails closed instead of shifting the partition");
 	// Re-costing HostNull moves it between shards; the requirement follows it.
 	const moved = structuredClone(coreContractCostManifest);
-	moved.costs["tests/host-null-npm-installed.test.mjs"].minutes = 300;
+	moveHostNull(moved, plans[0].toolchains.component.required);
 	const movedPlans = coreContractShardLabels.map(label =>
 		coreContractToolchainPlan(paths, label, moved));
 	const movedComponent = movedPlans.filter(plan =>
@@ -530,10 +538,10 @@ test("the authenticated cost manifest is deeply immutable", async () => {
 		, coreContractCostsSha256);
 	// Control: the same edit on a thawed copy does move files between shards.
 	const thawed = structuredClone(manifest);
-	thawed.costs[path].minutes = 300;
+	moveHostNull(thawed, before[0].files.includes(path));
 	const after = coreContractShardPlan(paths, thawed);
 	assert.notDeepEqual(after, before);
-	assert.ok(after[0].files.includes(path) && !before[0].files.includes(path));
+	assert.notEqual(after[0].files.includes(path), before[0].files.includes(path));
 	assert.notEqual(coreContractShardManifest(paths, "1/12", thawed).costs.sha256
 		, coreContractCostsSha256);
 });
@@ -1039,9 +1047,59 @@ test("four Core roots execute the former umbrella's entrypoints exactly once", a
 	assert.ok(!registration.includes('readFile("tests/component-refinement-mirrors.test.mjs"'));
 });
 
-test("the closed set is the recorded predecessor plus every registered test", async () => {
+const beforeBrowserSplit = () => {
+	const { revision, sha256: digest } = coreContractCostManifest.provenance.previousCostManifest;
+	assert.equal(digest, "a333fce37e1445b8a51ab7431a6a718304e7e0f2a0c6fc33c4ebc6fa4303b548");
+	const source = execFileSync("git", ["show", revision + ":" + coreContractCostsPath]);
+	assert.equal(sha256(source), digest);
+	return JSON.parse(source);
+};
+
+test("Core schedules every browser mutation once and accounts for both green timing runs", async () => {
 	const paths = await collectCoreContractTestPaths();
-	const previous = coreContractCostManifest.provenance.previousContract;
+	const { costs, provenance } = coreContractCostManifest;
+	const { previousContract: previous, comparison } = provenance;
+	const browser = "tests/nominal-primitive-subtype-browser-controls.test.mjs";
+	const former = "tests/nominal-primitive-subtype.test.mjs";
+	const prior = beforeBrowserSplit();
+	const oldPaths = Object.keys(prior.costs).toSorted();
+	assert.deepEqual(previous, {
+		count: oldPaths.length
+		, sha256: sha256(canonicalJson(oldPaths))
+		, added: [browser]
+		, removed: []
+	});
+	assert.deepEqual(paths, [...oldPaths, browser].toSorted());
+	const oldShards = coreContractShardPlan(oldPaths, prior);
+	for(const { files, index } of oldShards)
+		for(const path of files)
+		{
+			const row = costs[path];
+			assert.equal(row.sampledInShard, index, path);
+			assert.ok([comparison, provenance].some(run => run.jobs[index] === row.job), path);
+		}
+	const suite = "tests/helpers/nominal-primitive-subtype-browser-archive-tests.mjs";
+	const call = "await checkNominalPrimitiveSubtypeBrowserControls(";
+	assert.ok(!(await readFile(suite, "utf8")).includes(call));
+	assert.equal((await readFile(browser, "utf8")).split(call).length, 2);
+	const plan = coreContractShardPlan(paths);
+	assert.notEqual(plan.find(row => row.files.includes(browser)), plan.find(row => row.files.includes(former)));
+	const minutes = seconds => Math.ceil(seconds * 100 / 60) / 100;
+	assert.equal(costs[browser].minutes, minutes(Math.max(provenance.browserTapMs, comparison.browserTapMs) / 1000));
+	assert.equal(costs[browser].attributedFrom, former);
+	assert.deepEqual(costs[former].attributedAway, [browser]);
+	const selected = costs[former].job === provenance.jobs[2] ? provenance : comparison;
+	assert.equal(costs[former].minutes, minutes(costs[former].etimeSeconds - selected.browserTapMs / 1000));
+	const perl = costs["tests/owned-perl-xs.test.mjs"];
+	assert.equal(perl.formerControlSeconds, provenance.perlTapSeconds);
+	assert.equal(perl.projectedControlSeconds, perl.formerControlSeconds / 10);
+	assert.equal(perl.minutes, minutes(perl.etimeSeconds - perl.formerControlSeconds + perl.projectedControlSeconds));
+});
+
+test("the previous Core schedule accounted for all registered tests and attributed minutes", () => {
+	const prior = beforeBrowserSplit();
+	const paths = Object.keys(prior.costs).toSorted();
+	const previous = prior.provenance.previousContract;
 	assert.equal(previous.count, 1120);
 	assert.equal(previous.sha256, "a1da1f6b28803108861cffeff14eab88a0c8008a17e69386b6510eaa5ddc9c04");
 	assert.deepEqual(previous.removed, []);
@@ -1057,15 +1115,15 @@ test("the closed set is the recorded predecessor plus every registered test", as
 		.filter(root => root !== "tests/component-refinement-mirrors.test.mjs").toSorted());
 	const newlyRegistered = previous.added.filter(path => !priorRoots.includes(path));
 	assert.deepEqual(newlyRegistered, paths.filter(path =>
-		!priorRoots.includes(path) && !coreContractCostManifest.costs[path].job
-		&& !coreContractCostManifest.costs[path].sampledInShard));
-	assert.ok(newlyRegistered.every(path => coreContractCostManifest.costs[path]?.basis
+		!priorRoots.includes(path) && !prior.costs[path].job
+		&& !prior.costs[path].sampledInShard));
+	assert.ok(newlyRegistered.every(path => prior.costs[path]?.basis
 		=== "unobserved-under-sampling-interval"));
 	const restored = [...paths.filter(path => !previous.added.includes(path)), ...previous.removed].toSorted();
 	assert.equal(sha256(canonicalJson(restored)), previous.sha256);
-	assert.equal(coreContractShardManifest(paths, "1/12").contract.count, paths.length);
+	assert.equal(coreContractShardManifest(paths, "1/12", prior).contract.count, paths.length);
 	// The umbrella's measured minutes were redistributed, not invented.
-	const { costs } = coreContractCostManifest;
+	const { costs } = prior;
 	const umbrella = costs["tests/component-refinement-mirrors.test.mjs"];
 	assert.equal(umbrella.basis, "sampler-max-etime-less-attributed");
 	assert.deepEqual(umbrella.attributedAway, priorRoots);

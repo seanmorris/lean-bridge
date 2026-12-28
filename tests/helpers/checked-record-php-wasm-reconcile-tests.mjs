@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -56,7 +57,7 @@ for(const selected of cases) test(`fresh Lean PHP-Wasm ${selected.name}`, { skip
 		throw stopped;
 	};
 	const options = { projectRoot, outputRoot
-		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 		, targets: ["php-wasm"], profile: "php-wasm-copied-v1"
 		, receiptName: "php-wasm-component.json"
 		, createModel: createCompiledPhpWasmModel

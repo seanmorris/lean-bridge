@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 import { sha256 } from "../../src/capsule/node.mjs";
 
@@ -59,7 +60,7 @@ const script = value => {
  */
 export const assertOwnedJavaScriptNixCi = workflow => {
 	const job = workflow.match(/^ {2}node-consumers:\n([^]*?)(?=^ {2}[a-z][a-z-]*:)/mu)?.[0];
-	assert.ok(job); assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assert.ok(job); assertRequiredConsumerJob(job, "node-consumers");
 	assert.equal(step(job, "Install Nix").trim(), "uses: cachix/install-nix-action@v31");
 	assert.equal(step(job, "Install archive acceptance tools").trim(), "timeout-minutes: 20\n        run: sudo apt-get update && sudo apt-get install -y xz-utils zstd ripgrep");
 	const name = "Build and install owned npm exports through real Nix";

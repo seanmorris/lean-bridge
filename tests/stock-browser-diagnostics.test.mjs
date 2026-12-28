@@ -81,27 +81,29 @@ test("the five-host runner waits for context shutdown and refuses late diagnosti
 });
 test("Firefox's legacy WASM compiler warning requires the actual runtime response and engine location",()=>{
 	const [text]=nominalSubtypeEntryBrowserWarnings.firefox;
-	const asset={status: 200,sha256: "a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"};
-	const check=({engine="firefox",assets=[asset],url="",lineNumber=0,columnNumber=1,kind="warning",content=text}={})=>{
+	const check=({engine="firefox",assets,url="",lineNumber=0,columnNumber=1,kind="warning",content=text})=>{
 		const context=new EventEmitter();
 		context.browser=()=>({browserType: ()=>({name: ()=>engine})});
 		const guard=observeInstalledBrowserDiagnostics(context);
 		context.emit("console",{type: ()=>kind,text: ()=>content,location: ()=>({url,lineNumber,columnNumber})});
 		guard.assertClean(assets);
 	};
-	check();
-	const patched={status: 200,sha256: "4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc"};
-	check({assets: [patched]});
-	for(const change of [
-		{engine: "webkit"},{engine: "chromium"},{assets: []}
-		, {assets: [{...patched,status: 404}]}
-		, {assets: [{...patched,sha256: patched.sha256.slice(0,-1)+"0"}]}
-		, {assets: [patched],url: "http://local/app.js"}
-		, {assets: [{...asset,status: 404}]}
-		, {assets: [{...asset,sha256: "0".repeat(64)}]}
-		, {url: "http://local/app.js"},{lineNumber: 1},{columnNumber: 2}
-		, {kind: "error"},{content: text+" "}
-	])assert.throws(()=>check(change),/unexpected console or execution diagnostics/u);
+	for(const sha256 of [
+		"a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95"
+		, "4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc"
+		, "4e1d73bc8838747a13b6fa056807f0b0b3d0b47e11d9d8cc1fc00434fedbad0c"
+	]) {
+		const asset={status: 200,sha256};
+		check({assets: [asset]});
+		for(const change of [
+			{engine: "webkit"},{engine: "chromium"},{assets: []}
+			, {assets: [{...asset,status: 404}]}
+			, {assets: [{...asset,sha256: (sha256[0]==="0"?"1":"0")+sha256.slice(1)}]}
+			, {assets: [{...asset,sha256: "0".repeat(64)}]}
+			, {url: "http://local/app.js"},{lineNumber: 1},{columnNumber: 2}
+			, {kind: "error"},{content: text+" "}
+		])assert.throws(()=>check({assets: [asset],...change}),/unexpected console or execution diagnostics/u);
+	}
 });
 test("Firefox's pthread warning requires both the threaded runtime and its exact served instantiation site",()=>{
 	const [warning]=nominalSubtypeEntryBrowserWarnings.firefox;

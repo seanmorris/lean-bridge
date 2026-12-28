@@ -57,6 +57,44 @@ Pushing another commit updates those checks without starting a second copy
 on the source branch. A push to `master` checks the integrated revision and
 runs the performance suite. Tag triggers are unchanged.
 
+Core distributes the contract tests across 12 jobs. The scheduling estimates in
+`scripts/core-contract-costs.json` come from the elapsed times recorded by the
+`core-memory` sampler. The manifest names the runs and the adjustments for work
+that moved or changed. Estimates affect placement, not timeouts or which tests
+run. When adding a test file, register its profile in
+`src/adoption/test-profiles.mjs` and, for a contract test, record a cost. Check
+the complete partition with `node --test tests/helpers/core-quality-budget-tests.mjs`
+after committing: its sparse checkout test compares your working tree with HEAD.
+
+Consumer Matrix runs the npm publication tests separately from Node and the
+.NET ownership tests separately from the managed package tests. Both jobs
+require authenticated inputs. The summary checks both results: a successful
+installation alone cannot turn a failed test green. For .NET ownership
+commands and reports, look in the `owned-dotnet-values-<sha>` artifact.
+
+The Rust job runs the complete native installation suite once for C, C++,
+Python, and Rust. The .NET job runs the managed suite for .NET, Java, Kotlin,
+and Ruby. Each profile still runs its own acceptance tests. The summary matches
+their results to the installation measurements from the same run and revision.
+A retry can reuse a successful sibling from an earlier attempt of that run.
+An absent, duplicate, or mismatched observation fails the combined check.
+
+In Consumer Matrix and the Perl workflow, a step with two or more test commands
+must use `.github/actions/independent-checks/run.sh` as its shell or handle each
+command's exit status itself. The wrapper records each failure, runs the
+remaining independent tests, and fails the step at the end.
+
+If a test fails, the wrapper skips its report checks (`test`, `rg`, and
+`node scripts/check-`) and lists them as not run. This prevents a report from
+an earlier test from passing the check. A failed setup command still stops
+the step immediately. The wrapper uses `bash -e`, so enable `pipefail`
+explicitly if you need it, as `scripts/env.sh` does.
+
+To see how the wrapper classifies each line, save the step's script to a file
+and run `bash .github/actions/independent-checks/run.sh --plan FILE`. Run
+`node --test tests/helpers/independent-check-tests.mjs` to check the workflow
+steps and the wrapper's behavior.
+
 To check a pushed branch before opening a pull request, dispatch just the
 workflow you need. For example:
 
@@ -66,7 +104,48 @@ gh workflow run consumer-matrix.yml --ref YOUR_BRANCH
 gh workflow run performance.yml --ref YOUR_BRANCH
 ```
 
+To investigate one failure, select a Core shard or a primary consumer profile:
+
+```sh
+gh workflow run quality.yml --ref YOUR_BRANCH -f shard=10
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=python
+```
+
+These runs include prerequisites. A selected native or managed profile runs
+its family’s installation suite itself. A diagnostic cannot replace the full
+checks or cancel them. Leave the selector at `full` for a complete run.
+
+### Measure individual commands
+
+Download the job’s `command-timings-*` artifact. Match each JSON Lines file to
+the `ci-command step=` marker in the log. Each row identifies a command by
+its line in the step script and gives its start time (Unix seconds), elapsed
+milliseconds, exit code, and sampled peak resident memory in KiB. A short
+command can finish between samples; its peak is then `null`. Shared memory
+can count more than once. Stage counts indicate how often a tool was present,
+not CPU time. Multiple stages can appear in the same sample.
+
+To compare Python 3.11 and 3.12 running together against the serial default,
+wait for the first Python diagnostic to finish, then run the same revision:
+
+```sh
+gh workflow run consumer-matrix.yml --ref YOUR_BRANCH -f lane=python -f pair_python=true
+```
+
+Only four suites run in pairs: late Fin, reviewed subtypes, checked records,
+and structural subtypes. Compare both interpreters’ reports and TAP results,
+peak memory, and elapsed time for the whole job. Keep the serial default
+until the paired run preserves every check and shows a repeatable improvement.
+
 ## Check CI dependencies before a long run
+
+Start with `npm run ci:preflight`. It checks routing, build backends,
+provisioning, command handling, and installation results without building
+packages. For changes to recorded sources or CI budgets, run
+`npm run ci:preflight:full` after committing. It also checks source pins,
+historical evidence, sparse consumer imports, and the Core partition. Use a
+checkout with the referenced evidence or the authenticated receipt for that
+exact revision. Neither command dispatches a workflow.
 
 Run these checks from the repository root. They do not download a compiler
 or start a hosted job.
@@ -129,6 +208,23 @@ them before installation. After a failed download, it retries once,
 preferring `archive.ubuntu.com` when the runner lists it. Installation
 runs once, without network access. Browser jobs use the same mirror
 preference on retry through `scripts/install-playwright-browsers.sh`.
+
+### What consumer jobs reuse
+
+On Linux x86-64, Lean Bridge can compile its export checker once per Lean
+compiler. It checks the Lean revision, checker source, and compiled module
+against pinned hashes before reuse. The cache lives under
+`$XDG_CACHE_HOME/lean-bridge/checkers` (by default, `~/.cache/lean-bridge/checkers`).
+Each request still reads the project's current interfaces and runs the checker.
+Set `LEAN_BRIDGE_EXPORT_CHECKER_CACHE=off` to run directly from source for comparison.
+
+The generic record tests build Python wheels in two independent directories.
+Python 3.11 and 3.12 each install their own build after the author directory
+is removed. The tests compare the wheel hashes before writing either report.
+
+PHP-Wasm consumer jobs share the Lean target archives from the same workflow
+run. Each job verifies the archive digest and checks the Lean patch stamp
+before linking. Release reproducibility checks still build independently.
 
 ### Retry a failed consumer job
 
@@ -2515,7 +2611,7 @@ LEAN_BRIDGE_WIT_OWNED_NATIVE_TEST=1 \
   tests/wit-owned-graph-conversions.test.mjs tests/wit-owned-native-host.test.mjs
 ```
 
-This five-test gate requires Lean 4.32.2, wasm-tools 1.245.1, the pinned Wasmtime
+This five-test gate requires Lean 4.37.1, wasm-tools 1.245.1, the pinned Wasmtime
 42.0.1 C API, and a C compiler with AddressSanitizer and UndefinedBehaviorSanitizer.
 The transport probe covers all 19 scalar types, nested resources, malformed
 graphs, allocation limits, and rollback. The native probe builds both ordinary

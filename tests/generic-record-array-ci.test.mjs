@@ -44,7 +44,7 @@ const selections = [
 	, ["perl", "perl", null]
 ];
 const python312 = '${{ steps.collection_python312.outputs.python-path }}';
-const command = (profiles, name) => (name === "python312" ? `LEAN_BRIDGE_PYTHON="${python312}" LEAN_BRIDGE_GENERIC_RECORD_ARRAY_REPORT=build/generic-records/array-python312.json ` : "")
+const command = profiles => (profiles === "python" ? `LEAN_BRIDGE_GENERIC_RECORD_PYTHON312="${python312}" ` : "")
 	+ `LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=${profiles} node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs`;
 const jobOf = (source, text) => source.split(/(?=^ {2}[a-z][a-z0-9-]*:\n)/mu).find(job => job.includes(text));
 const stepsOf = source => source.split(/^ {6}- name: /mu).slice(1);
@@ -59,7 +59,8 @@ const check = sources => {
 	{
 		const source = sources[name === "perl" ? 1 : 0], invocation = command(profiles, name);
 		const report = `build/generic-records/array-${name}.json`;
-		const block = `          ${invocation}\n          test -s ${report}\n`;
+		const first = name === "python312" ? "          test -s build/generic-records/array-python.json\n" : "";
+		const block = `          ${invocation}\n${first}          test -s ${report}\n`;
 		assert.equal(source.split(block).length, 2, `${name}: exactly one real command and mandatory report`);
 		const job = jobOf(source, block), steps = stepsOf(job), run = steps.find(step => step.includes(block));
 		const matrix = ["php-native", "wit-wasi", "perl"].includes(name) ? null : name === "c-cpp" ? "c-family" : name === "java-kotlin" ? "jvm" : name === "python312" ? "python" : name;
@@ -74,9 +75,17 @@ const check = sources => {
 		}
 		else
 		{
-			assert.ok(!run.includes("continue-on-error:"));
+			// The comparison lets the owned package step run after it fails. Its named outcome must then
+			// fail the job on every Perl configuration, through one gate that nothing can skip.
+			assert.ok(run.includes("        id: type_corpus_perl\n        continue-on-error: true\n"), "perl: named, tolerated comparison");
 			assert.ok(run.startsWith("Compare installed Perl corpus packages with fresh Lean results\n"));
 			assert.ok(!/^ {8}if:/mu.test(run));
+			const gates = steps.filter(step => step.includes("steps.type_corpus_perl.outcome"));
+			assert.equal(gates.length, 1, "perl: one failure gate");
+			assert.equal(gates[0].split(/^ {6}- /mu)[0].replaceAll(/^ {8}#.*\n/gmu, "")
+				, "Enforce the Perl corpus comparison\n        if: always() && steps.type_corpus_perl.outcome != 'success'\n        run: exit 1\n"
+				, "perl: unconditional gate on the comparison's outcome");
+			assert.ok(steps.indexOf(gates[0]) > steps.indexOf(run), "perl: the gate follows the comparison");
 			for(const floor of ["5.36.3-threaded", "5.36.3-unthreaded", "5.38.2-threaded", "5.38.2-unthreaded"])
 				assert.ok(job.includes(`          - ${floor}\n`), floor);
 			assert.ok(run.includes('export LEAN_BRIDGE_CORPUS_PERL="$PWD/.toolchains/perl/$CORPUS_PERL_CONFIGURATION/bin/perl"'));
@@ -115,9 +124,40 @@ test("Array CI rejects missing commands, profiles, reports, uploads and swallowe
 	}
 });
 
+test("Array CI rejects a tolerated Perl comparison whose gate is missing, conditional or bypassed", async () => {
+	const sources = await Promise.all(paths.map(path => readFile(path, "utf8")));
+	const named = "        id: type_corpus_perl\n        continue-on-error: true\n";
+	const gate = "        if: always() && steps.type_corpus_perl.outcome != 'success'\n        run: exit 1\n";
+	const comparison = "      - name: Compare installed Perl corpus packages with fresh Lean results\n";
+	const mutations = [
+		// No gate at all, so a failed comparison would leave the job green.
+		sources[1].replace(/ {6}- name: Enforce the Perl corpus comparison\n(?: {8}.*\n)+/u, "")
+		// The gate is skipped once any earlier step has failed.
+		, sources[1].replace(gate, gate.replace("always() && ", ""))
+		// The gate covers one of the four configurations.
+		, sources[1].replace(gate, gate.replace("always() && ", "always() && matrix.configuration == '5.38.2-threaded' && "))
+		// The gate reads another step's outcome.
+		, sources[1].replace(gate, gate.replace("type_corpus_perl", "host_null_scripting"))
+		// The gate cannot fail the job.
+		, sources[1].replace(gate, gate.replace("exit 1", "exit 0"))
+		, sources[1].replace(gate, gate + "        continue-on-error: true\n")
+		// The comparison is tolerated under another name, or under none.
+		, sources[1].replace(named, named.replace("type_corpus_perl", "corpus"))
+		, sources[1].replace(named, "        continue-on-error: true\n")
+		// The comparison itself is skipped on three configurations.
+		, sources[1].replace(comparison, comparison + "        if: matrix.configuration == '5.38.2-threaded'\n")
+	];
+	for(const changed of mutations)
+	{
+		assert.notEqual(changed, sources[1]);
+		assert.throws(() => check([sources[0], changed]));
+	}
+});
+
 test("Array CI requires the second Python floor and all four Perl configurations", async () => {
 	const sources = await Promise.all(paths.map(path => readFile(path, "utf8")));
-	const python = sources[0].replace(command("python", "python312"), command("python", "python"));
+	const python = sources[0].replace(command("python"), command("python").replace("collection_python312", "collection_python311"));
+	assert.notEqual(python, sources[0]);
 	assert.throws(() => check([python, sources[1]]));
 	const job = jobOf(sources[1], `          ${command("perl", "perl")}\n`);
 	for(const floor of ["5.36.3-threaded", "5.36.3-unthreaded", "5.38.2-threaded", "5.38.2-unthreaded"])

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -20,7 +21,7 @@ import { nativeMetadataFixture } from "./helpers/native-metadata.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_NATIVE_RUST_TEST === "1";
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), leanToolchainPrefix);
 const cargo = process.env.LEAN_BRIDGE_CARGO ?? "cargo";
 const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]', RUSTC: process.env.LEAN_BRIDGE_RUSTC ?? "rustc" };
 const run = (command, args, cwd, env = environment) => processBuildRunner.capture({ command, args, cwd, env });
@@ -41,7 +42,7 @@ const ordered = name => name === "Cedar" ? scalars : [...scalars].reverse();
 const borrowed = label => ["nat", "integer", "text", "bytes"].includes(label) ? "&" : "";
 const leaf = () => `api::Leaf { ${scalars.map(([label, , value]) => `v_${label}: ${value}`).join(", ")} }`;
 const sourceProject = async (root, name) => {
-	await saveLakeFile(root, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(root, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(root, "lakefile.toml", `name = "${name.toLowerCase()}"\n[[lean_lib]]\nname = "${name}"\n`);
 	await saveLakeFile(root, `${name}.lean`, `namespace ${name}
 structure Leaf where

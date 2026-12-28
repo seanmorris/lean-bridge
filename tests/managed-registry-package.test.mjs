@@ -5,10 +5,11 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import zlib from "node:zlib";
 
 import { buildMavenPackage } from "../src/release/maven-package.mjs";
 import { buildNugetPackage } from "../src/release/nuget-package.mjs";
@@ -20,6 +21,31 @@ const dotnet = process.env.LEAN_BRIDGE_DOTNET;
 const javac = process.env.LEAN_BRIDGE_JAVAC;
 const managed = process.env.LEAN_BRIDGE_MANAGED_ARTIFACTS;
 const native = process.env.LEAN_BRIDGE_NATIVE_ARTIFACTS ?? "build/native-ffi-artifacts";
+
+test("native and fallback CRC32 produce identical complete package archives", async t => {
+	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-zip-"));
+	t.after(() => rm(directory, { recursive: true, force: true }));
+	const input = { directory, sourceDateEpoch: 1786261809 };
+	// Load the writer once with each API surface, without changing other imports.
+	const native = zlib.crc32;
+	let fallback;
+	try
+	{
+		zlib.crc32 = undefined;
+		fallback = (await import("../src/release/deterministic-zip.mjs?fallback")).createDeterministicZip;
+	}
+	finally
+	{ zlib.crc32 = native; }
+	const { createDeterministicZip } = await import("../src/release/deterministic-zip.mjs");
+	await writeFile(join(directory, "123"), "123456789");
+	assert.equal((await fallback(input)).readUInt32LE(14), 0xcbf43926);
+	for(const [folder, file] of [["demo.dist-info", "RECORD"], ["META-INF", "MANIFEST.MF"], ["lib", "λ.dll"]])
+	{
+		await mkdir(join(directory, folder));
+		await writeFile(join(directory, folder, file), file === "RECORD" ? "" : Buffer.from([0, 255, 128, 1]));
+		assert.deepEqual(await createDeterministicZip(input), await fallback(input));
+	}
+});
 
 test("managed registry packages fail closed without compiled managed artifacts", async () => {
   const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-managed-package-closed-"));

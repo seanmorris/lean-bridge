@@ -6,7 +6,7 @@ For ordinary-source builds, declare the library's [description, authors, and URL
 
 ## Build an ordinary Lean project
 
-Use the [ordinary C/C++ build](c.md#build-an-ordinary-lean-project) with `--target cpp`. For pure exports, select `--target c --target cpp` to produce both archives from one native compilation. For standalone IO, tasks, or streams, select `cpp` alone. The author needs Node 22, Lean 4.32.2, C11 and C++20 compilers, and binutils on Linux x86-64; consumers need only their C++ toolchain and the prepared archive.
+Use the [ordinary C/C++ build](c.md#build-an-ordinary-lean-project) with `--target cpp`. For pure exports, select `--target c --target cpp` to produce both archives from one native compilation. For standalone IO, tasks, or streams, select `cpp` alone. The author needs Node 22, Lean 4.37.1, C11 and C++20 compilers, and binutils on Linux x86-64; consumers need only their C++ toolchain and the prepared archive.
 
 For pure exports, the generated namespace follows the source component. A project named `sample` produces `sample.hpp` and functions in `lean_bridge::sample`. Fixed-width integers use exact-width C++ types, `String` becomes `std::string`, and `ByteArray` becomes `std::vector<uint8_t>`. Both `Nat` and `Int` use `boost::multiprecision::cpp_int`; negative `Nat` inputs raise `Error` before Lean runs. Unit parameters use `std::monostate`, and Unit results return `void`.
 

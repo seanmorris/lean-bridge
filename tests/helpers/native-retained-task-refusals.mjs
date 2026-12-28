@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -28,7 +29,7 @@ end Bad`;
 	{
 		const compile = compileHostSources({ app: await mkdtemp(join(root, "source-"))
 			, ir: null, target
-			, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+			, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 			, environment: { ...process.env, LEAN_NUM_THREADS: "1" }
 			, sources: [{ module: "Bad", source }]
 			, projectContract: { modules: ["Bad"], exports: [name], taskExports: [name], ...name === "Bad.wrong" ? { taskIOErrors: [name] } : {} }

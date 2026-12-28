@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -29,7 +30,7 @@ import "./helpers/zero-payload-npm-foundation-source-history-tests.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_ZERO_PAYLOAD_CHECKED_RECORD_BROWSER_FOUNDATION_TEST === "1";
 const leanPrefix = join(process.cwd()
-	, ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	, leanToolchainPrefix);
 
 test("npm adapters preserve nullary checked construction and empty result carriers", {
 	skip: !enabled, timeout: 900_000

@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 
 export const nominalSubtypeRubyCiBlock = `      - name: Require nominal Ruby packages on the pinned interpreter
         if: matrix.profile == 'ruby'
@@ -69,7 +70,8 @@ export const assertNominalSubtypeRubyWorkflow = source => {
 	assert.match(body, /^ {4}timeout-minutes: 360$/mu);
 	assert.match(body, /^ {8}profile: \[dotnet, jvm, ruby\]$/mu);
 	assert.match(body, /^ {10}fetch-depth: 0$/mu);
-	assert.doesNotMatch(body, /^ {4}(?:if:|continue-on-error:)|LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR|LEAN_BRIDGE_NOMINAL_SUBTYPE_RUBY_/mu);
+	assertRequiredConsumerJob(body, "managed-consumers");
+	assert.doesNotMatch(body, /LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR|LEAN_BRIDGE_NOMINAL_SUBTYPE_RUBY_/mu);
 	const setup = "      - name: Install the ordinary Ruby runtime\n        if: matrix.profile == 'ruby'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n";
 	assert.equal(body.split(setup).length, 2);
 	assert.ok(body.indexOf(setup) < body.indexOf(nominalSubtypeRubyCiBlock));

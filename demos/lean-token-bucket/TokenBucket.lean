@@ -1,3 +1,4 @@
+import RateLimit
 import TokenBucketCore
 
 namespace LeanTokenBucket
@@ -11,8 +12,7 @@ theorem refill_eq (capacity tokens rate elapsed : Nat) :
   · rename_i notFull
     split
     · rename_i zero
-      simp [zero]
-      omega
+      rcases zero with h | h <;> simp [h] <;> omega
     · rename_i positive
       have ratePositive : 0 < rate := by omega
       split
@@ -477,3 +477,159 @@ theorem exportedRun_word_bounds (bucket : Bucket) (operations : Array Nat) (boun
     (decodeOperations_bounded operations _ _ bound operationBounds) statusBound
 
 end LeanTokenBucket
+
+namespace RateLimit
+open LeanTokenBucket GalleryWords
+
+private theorem buffer_data (size : Nat) : (buffer size).data = Array.replicate size 0 := by
+  unfold buffer
+  have total : size / 16384 * 16384 + size % 16384 = size := by omega
+  have bound : size % 16384 ≤ 16384 := by omega
+  generalize size / 16384 = n at total ⊢
+  generalize size % 16384 = rest at total bound ⊢
+  generalize hb : ByteArray.copySlice _ _ _ _ _ = bytes
+  have init : bytes.data = Array.replicate rest 0 := by
+    rw [← hb]
+    change (ByteArray.extract ⟨Array.replicate 16384 0⟩ 0 rest).data = Array.replicate rest 0
+    simp [ByteArray.data_extract, Array.extract_replicate, Nat.min_eq_left bound]
+  clear hb bound
+  rw [← total]
+  clear total
+  induction n generalizing bytes rest with
+  | zero => rw [Nat.zero_mul, Nat.zero_add]; exact init
+  | succ n ih =>
+    rw [Nat.succ_mul, Nat.add_assoc, Nat.add_comm 16384]
+    exact ih (rest + 16384) (bytes ++ ⟨Array.replicate 16384 0⟩)
+      (by simp [ByteArray.data_append, init])
+
+private def pushWord (bytes : ByteArray) (n : Nat) : ByteArray :=
+  let w := n.toUInt32
+  (((bytes.push w.toUInt8).push (w >>> 8).toUInt8).push
+    (w >>> 16).toUInt8).push (w >>> 24).toUInt8
+
+private theorem pack_push (a : Array Nat) (n : Nat) :
+    pack (a.push n) = pushWord (pack a) n := by
+  simp [pack, pushWord]
+  rfl
+
+/-- The first `pos` bytes agree with the growing output of the reference encoder.
+    The rest of the fixed-size buffer has not yet been written. -/
+private structure Written (dest : ByteArray) (pos : Nat) (written : ByteArray) : Prop where
+  size : written.size = pos
+  matchesPrefix : ∀ i, i < pos → dest[i]! = written[i]!
+  blank : ∀ i, pos ≤ i → i < dest.size → dest[i]! = 0
+
+private theorem Written.byte {dest written : ByteArray} {pos : Nat}
+    (h : Written dest pos written) (room : pos < dest.size) (b : UInt8) :
+    Written (dest.set! pos b) (pos + 1) (written.push b) := by
+  refine ⟨by rw [ByteArray.size_push, h.size], ?_, ?_⟩
+  case refine_2 =>
+    intro i hi bound
+    rw [ByteArray.getElem!_set!_ne _ _ _ _ (by omega)]
+    exact h.blank i (by omega) (by simpa using bound)
+  intro i hi
+  by_cases eq : i = pos
+  · subst i
+    rw [ByteArray.getElem!_set!_self _ _ _ room, ← h.size, ByteArray.getElem!_push_eq]
+  · rw [ByteArray.getElem!_set!_ne _ _ _ _ (by omega), h.matchesPrefix i (by omega),
+      ByteArray.getElem!_push_lt _ _ _ (by rw [h.size]; omega)]
+
+private theorem Written.skipZero {dest written : ByteArray} {pos : Nat}
+    (h : Written dest pos written) (room : pos < dest.size) :
+    Written dest (pos + 1) (written.push 0) := by
+  refine ⟨by rw [ByteArray.size_push, h.size], ?_, fun i hi => h.blank i (by omega)⟩
+  intro i hi
+  by_cases eq : i = pos
+  · subst i
+    rw [h.blank pos (Nat.le_refl _) room, ← h.size, ByteArray.getElem!_push_eq]
+  · rw [h.matchesPrefix i (by omega), ByteArray.getElem!_push_lt _ _ _ (by rw [h.size]; omega)]
+
+private theorem Written.word {dest written : ByteArray} {pos : Nat}
+    (h : Written dest pos written) (room : pos + 4 ≤ dest.size) (n : Nat) :
+    Written (writeWord dest pos n) (pos + 4) (pushWord written n) := by
+  simp only [writeWord, pushWord, beq_iff_eq]
+  generalize n.toUInt32 = w
+  have high (hz : w >>> 16 = 0) : w >>> 24 = 0 := by
+    apply UInt32.toNat_inj.mp
+    have zn := congrArg UInt32.toNat hz
+    simp [UInt32.toNat_shiftRight, Nat.shiftRight_eq_div_pow] at zn ⊢
+    omega
+  split
+  · subst w
+    iterate 4 apply Written.skipZero
+    · exact h
+    all_goals omega
+  split
+  · rename_i hz
+    have mid : w >>> 16 = 0 := by
+      apply UInt32.toNat_inj.mp
+      have zn := congrArg UInt32.toNat hz
+      simp [UInt32.toNat_shiftRight, Nat.shiftRight_eq_div_pow] at zn ⊢
+      omega
+    rw [hz, mid, high mid]
+    iterate 3 apply Written.skipZero
+    · exact h.byte (by omega) _
+    all_goals rw [ByteArray.size_set!]; omega
+  split
+  · rename_i hz
+    rw [hz, high hz]
+    iterate 2 apply Written.skipZero
+    iterate 2 apply Written.byte
+    · exact h
+    all_goals (try simp only [ByteArray.size_set!])
+    all_goals omega
+  · iterate 4 apply Written.byte
+    · exact h
+    all_goals (try simp only [ByteArray.size_set!])
+    all_goals omega
+
+@[simp] private theorem writeWord_size (bytes : ByteArray) (i n : Nat) :
+    (writeWord bytes i n).size = bytes.size := by
+  simp only [writeWord]
+  repeat' split
+  all_goals simp
+
+@[simp] private theorem writeRecord_size (bytes : ByteArray) (i : Nat) (c : Change) :
+    (writeRecord bytes i c).size = bytes.size := by simp [writeRecord]
+
+private theorem Written.record {dest : ByteArray} {pos : Nat} {output : Array Nat}
+    (h : Written dest pos (pack output)) (room : pos + 28 ≤ dest.size) (c : Change) :
+    Written (writeRecord dest pos c) (pos + 28) (pack (appendOutput output c)) := by
+  simp only [writeRecord, appendOutput, pack_push]
+  iterate 7 apply Written.word
+  · exact h
+  all_goals (try simp only [writeWord_size])
+  all_goals omega
+
+private theorem Written.finish {dest written : ByteArray} {pos : Nat}
+    (h : Written dest pos written) (full : dest.size = pos) : dest = written := by
+  apply ByteArray.ext_getElem (full.trans h.size.symm)
+  intro i hd hw
+  simpa only [getElem!_pos dest i hd, getElem!_pos written i hw]
+    using h.matchesPrefix i (by omega)
+
+private theorem runPacked_eq (config : Config) (ops : Array Nat)
+    (n i pos tokens last : Nat) (bytes : ByteArray) (out : Array Nat)
+    (h : Written bytes pos (pack out)) (len : bytes.size = pos + n * 28) :
+    runPacked config ops n i pos tokens last bytes =
+      pack (runCredits config ops n i tokens last out).output := by
+  induction n generalizing i pos tokens last bytes out with
+  | zero => exact h.finish (by omega)
+  | succ n ih =>
+    simp only [runPacked, runCredits]
+    apply ih
+    · exact h.record (by omega) _
+    · rw [writeRecord_size]; omega
+
+/-- For every input, the fused trace emits exactly the bytes of the proven run. -/
+theorem replay_eq (t : Trace) :
+    replay t = pack (exportedRun t.initial t.operations).output := by
+  unfold replay exportedRun
+  apply runPacked_eq
+  · refine ⟨rfl, fun i hi => by omega, ?_⟩
+    intro i _ bound
+    rw [getElem!_pos (buffer _) i bound, ByteArray.getElem_eq_getElem_data]
+    simp [buffer_data]
+  · simp [ByteArray.size, buffer_data]
+
+end RateLimit

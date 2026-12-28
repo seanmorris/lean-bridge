@@ -16,6 +16,10 @@ The project has tested the release archives in clean applications across 17 lang
 
 ## In progress
 
+### Lean compiler upgrade
+
+We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
+
 ### Library pilots
 
 The checkout examples use `@lean-bridge/discount` in JavaScript, `lean-bridge/discount` in PHP, and `lean-bridge-discount` in Python. We tested local archives, not public registry listings.
@@ -409,6 +413,8 @@ All 21 gallery packages [built in Nix and installed offline together](https://gi
 The host still supplies the browser runtime. The [gallery build](../demos/packages.md#rebuild) checks that the installed loader and Wasm match the files prepared for the current Lean version and patches.
 
 ### Performance and cleanup
+
+For contributors, we’re measuring which build steps take the most time and whether running two Python versions together shortens a [CI run](contributing/testing.md#measure-individual-commands). We’ll compare the installed package results and memory use before changing the default.
 
 We’re measuring startup separately from repeated calls, including calls that copy large integers, pass nested records, or invoke callbacks. The [benchmark guide](concepts/benchmarks.md) explains how to read the timings.
 

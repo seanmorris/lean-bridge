@@ -8,6 +8,8 @@
  * source differs from the base also gets the unrecorded base edit, so every chain stays
  * continuous. Added files, evidence, generated site Wasm, and the history module and its tests
  * are not recorded. A binary already named in an earlier ledger must never be skipped.
+ * For the separate Lean upgrade ledger use --lean-upgrade --baseline <full commit>
+ * on the committed upgrade tip. Preserve the original isolation ledger as an input.
  *
  * @file
  */
@@ -18,6 +20,7 @@ import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { gitSourceHistoryTransition } from "../tests/helpers/source-history-stream.mjs";
 
 export const buildIsolationHistoryPath = "docs/evidence/build-isolation-source-history-20261222.json";
+const upgradeHistoryPath = "docs/evidence/lean-upgrade-source-history-20261227.json";
 const unrecorded = new Set(["tests/helpers/installed-release-source-history.mjs", "tests/helpers/installed-release-source-history-tests.mjs"]);
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 1 << 28 }).trim();
 const blobSha256 = (revision, path) => sha256(execFileSync("git", ["show", `${revision}:${path}`], { maxBuffer: 1 << 28 }));
@@ -25,6 +28,12 @@ const blobSha256 = (revision, path) => sha256(execFileSync("git", ["show", `${re
 // When integrating on top of another pinned branch, record only the changes
 // since that exact parent. Never guess a base from the working directory.
 const args = process.argv.slice(2);
+const upgrade = args[0] === "--lean-upgrade";
+if(upgrade)
+{
+	args.shift();
+	assert.equal(args.length, 2, "Lean upgrades require an explicit --baseline");
+}
 if(args.length)
 {
 	assert.equal(args.length, 2);
@@ -48,6 +57,9 @@ for(const update of await ledger("docs/evidence/installed-release-replay-history
 	if(!recorded.has(update.path)) recorded.set(update.path, update);
 for(const update of await ledger("docs/evidence/native-ci-scope-history-20261221.json"))
 	recorded.set(update.path, update);
+if(upgrade)
+	for(const update of (await ledger(buildIsolationHistoryPath)).toReversed())
+		recorded.set(update.path, update);
 
 const paths = git("diff", "--diff-filter=M", "--name-only", baseline, release).split("\n")
 	.filter(path => path && !path.startsWith("docs/evidence/") && !unrecorded.has(path));
@@ -80,5 +92,6 @@ for(const path of paths)
 	gaps.push({ path, origin });
 }
 const result = canonicalJson({ schemaVersion: 1, baseline, release, updates });
-await writeFile(buildIsolationHistoryPath, result);
+if(upgrade) await writeFile(upgradeHistoryPath, result, { flag: "wx" });
+else await writeFile(buildIsolationHistoryPath, result);
 console.log({ baseline, release, paths: paths.length, transitions: updates.length, gaps, bytes: Buffer.byteLength(result), sha256: sha256(result) });

@@ -20,6 +20,7 @@ import { ownedCheckedRecordHostedLanes } from "./owned-checked-record-hosted-con
 import { ownedCheckedRecordHostedWorkflowContract } from "./owned-checked-record-hosted-evidence.mjs";
 import { ownedCheckedRecordEvidenceSources } from "./owned-checked-record-hosted-evidence-sources.mjs";
 import { assertOwnedJavaScriptWasmCi } from "./owned-javascript-wasm-ci.mjs";
+import { assertRequiredConsumerSummary } from "./required-consumer-job.mjs";
 
 const read = async () => ({
 	scoped: await readFile(ownedCheckedRecordNpmWorkflow, "utf8")
@@ -113,7 +114,9 @@ test("scoped npm producer retains the complete recurring job", async () => {
 		, recurring: ".github/workflows/consumer-matrix.yml"
 	});
 	assert.doesNotMatch(scoped, /^ {2}(?:push|pull_request|support-summary):/mu);
-	assert.match(recurring, /^ {2}support-summary:\n {4}name: Publish consumer support summary\n {4}if: always\(\)/mu);
+	const summary = recurring.split("\n  support-summary:\n")[1];
+	assert.ok(summary.startsWith("    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no support-summary)' || 'Publish consumer support summary' }}\n"));
+	assertRequiredConsumerSummary(summary);
 });
 
 test("scoped npm trigger admits only dispatch or its exact commit tag", () => {

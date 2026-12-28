@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { readGitSource } from "./git-source-batch.mjs";
 import { extname, posix } from "node:path";
 import { moduleSpecifiers } from "./module-closure.mjs";
 
@@ -29,9 +29,7 @@ export const mutualCheckedRecordJvmRecordRoots = Object.freeze({
 export const mutualCheckedRecordJvmOriginal = (revision, path) => {
 	assert.match(revision, /^[a-f0-9]{40}$/u);
 	assert.match(path, /^[A-Za-z0-9_.+/@-]+(?:\/[A-Za-z0-9_.+@-]+)*$/u);
-	return execFileSync("git", ["show", `${revision}:${path}`], {
-		maxBuffer: 64 * 1024 * 1024
-	});
+	return readGitSource(revision, path);
 };
 
 const historicalClosure = (revision, entries) => {

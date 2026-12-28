@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, lstat, mkdir, mkdtemp, readFile, realpath, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -26,7 +27,7 @@ const run = (command, args, cwd, env) => processBuildRunner.capture({ command, a
 	error.message += `: ${JSON.stringify(error.details)}`;
 	throw error;
 });
-const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 const runtimeRoot = resolve(process.env.LEAN_BRIDGE_LAKE_RUNTIME_ROOT ?? "build/lean-link-spike/lazy");
 const clean = { PATH: "/unavailable", CC: "/unavailable", CXX: "/unavailable", NODE_PATH: "", LEAN_BRIDGE_LEAN: "/unavailable" };
 const browserNames = process.env.LEAN_BRIDGE_TYPE_CORPUS_BROWSERS?.split(",") ?? [];

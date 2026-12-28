@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -26,7 +27,7 @@ export const finContainerEdgeDotnetPublicFixture = async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-fin-edge-dotnet-public-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const compiled = join(root, "compiled"); await mkdir(compiled);
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const { model, prefix } = await compileFinContainerEdgeSplitFixture(compiled, lean, { relocatable: true });
 	const payload = join(root, "payload"), nativeDirectory = join(payload, "runtimes/linux-x64/native");
 	await mkdir(nativeDirectory, { recursive: true });

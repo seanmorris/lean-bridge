@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 import { consumerToolExportLines } from "./consumer-tool-lookups.mjs";
 
@@ -24,7 +25,7 @@ export const assertOwnedPhpReceiverCi = (workflow, manifest) => {
 	const job = jobs[1].split(/^ {2}[a-z][a-z-]*:\n/mu)[0];
 	assert.match(job, /^ {4}runs-on: ubuntu-24\.04$/mu);
 	assert.match(job, /^ {4}timeout-minutes: 90$/mu);
-	assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assertRequiredConsumerJob(job, "php-receivers");
 	for(const command of ["npm ci --ignore-scripts", "bash scripts/bootstrap-toolchains.sh --lean-only"])
 		assert.ok(job.split("\n").includes("          " + command));
 	for(const tool of ["libgmp-dev", "libuv1-dev", "php-cli", "php-common", "php-zip", "php-mbstring", "composer", "unzip"])

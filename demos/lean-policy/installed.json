@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": {
-    "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "lakefile.toml": "1f6c10073e5ed4d5decc957a5ecc963c4daf89d1ac9107ad20585bbf3e67b96a",
     "Policy.lean": "61888f66035eb3dee573680e6d655dc0716ad839e00d3fe61623f3b60e3588f8",
     "lean-bridge.exports.json": "6e277db63119b5533ec283069fe9459de466dae5f322e4c264fdd5e112d75769"
@@ -10,7 +10,7 @@
     {
       "verified": true,
       "component": "policy@1.0.0",
-      "receiptSha256": "b8fac0bed55524728f12bca51f96859d488348777487e21adaa484d25ae8999e",
+      "receiptSha256": "20110f223e187332888dc339263d4a5ba7980028b02b01432bb932a084971508",
       "profiles": [
         "javascript-wasm-owned-v1"
       ],
@@ -18,9 +18,9 @@
         {
           "artifacts": [
             {
-              "bytes": 104196,
+              "bytes": 109109,
               "path": "@lean-bridge-policy-1.0.0.tgz",
-              "sha256": "4d82f4e42d3fe419d12367330caccd34749f965410d133bc96daf9121f0f0234"
+              "sha256": "81c2614ddd81c79c7193714438e016484776f817e02ea2106d7d058964aa89ef"
             }
           ],
           "ecosystem": "npm",
@@ -30,21 +30,21 @@
             {
               "ecosystem": "npm",
               "name": "@lean-bridge/runtime",
-              "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
+              "version": "0.0.0-abi2.d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2"
             }
           ],
           "role": "component",
           "runtimeDelivery": "dependency",
-          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
+          "runtimeIdentity": "d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2",
           "target": "npm",
           "version": "1.0.0"
         },
         {
           "artifacts": [
             {
-              "bytes": 1667452,
-              "path": "lean-bridge-runtime-0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189.tgz",
-              "sha256": "7dc3ed447eb881ae73115133e3f1122c12235be09db57cb483f60107df9f784f"
+              "bytes": 1747630,
+              "path": "lean-bridge-runtime-0.0.0-abi2.d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2.tgz",
+              "sha256": "cf72f2d66fea9d3c477137572589e33d8e3486ed282aef0c5d99f725a35b9cc5"
             }
           ],
           "ecosystem": "npm",
@@ -53,9 +53,9 @@
           "requires": [],
           "role": "runtime",
           "runtimeDelivery": "provided",
-          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
+          "runtimeIdentity": "d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2",
           "target": "npm",
-          "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
+          "version": "0.0.0-abi2.d3f7f4351a6592eb4ce03b9237ab867a14d2e77fbd05b2dc7a9c2241f8dd81e2"
         }
       ],
       "archives": 2
@@ -63,7 +63,7 @@
     {
       "verified": true,
       "component": "policy@1.0.0",
-      "receiptSha256": "8becfe1fd2554831c4a1d77080bd7ed41bebeb3c3f3f6ee77028525b50fbad23",
+      "receiptSha256": "1a33a076fa29d150d3d1cb55e2fa5c3a82c3b9131949bf686de58b284b4b5bf3",
       "profiles": [
         "native-library-v1"
       ],
@@ -71,9 +71,9 @@
         {
           "artifacts": [
             {
-              "bytes": 53920806,
+              "bytes": 65821711,
               "path": "archives/lean_bridge_policy-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
-              "sha256": "14460faaf679fd9e07f34d5e28c9aae655a9b06d443a94d9233d55a51fc009f2"
+              "sha256": "9f7d11f40b3dd4201906c396d8fd5630e5b010d64507e5c6191fc078cd3f18c0"
             }
           ],
           "ecosystem": "pypi",
@@ -82,7 +82,7 @@
           "requires": [],
           "role": "component",
           "runtimeDelivery": "embedded",
-          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "runtimeIdentity": "432d2c7ea7082e4d1901bcf73c517aa88a10d9fce67c678c6d2ad77cb01d445f",
           "target": "pypi",
           "version": "1.0.0"
         }
@@ -93,19 +93,19 @@
   "consumers": {
     "npm": {
       "count": 18,
-      "version": "v22.24.0",
+      "version": "v22.23.5",
       "test": "8877e303873efc6a1a2420a5f0ac4a3f6ab84980f1be3657008190707f8acda6"
     },
     "Python": {
       "count": 18,
-      "version": "Python 3.11.2",
+      "version": "Python 3.12.3",
       "test": "bbce5328f7881373375860710daeafc3107a48d7918a9bcbf7358328a49f0dc8"
     }
   },
   "vectors": "857cb3cc89843cff6b5d6bafb89b01b1aecbcdbc5ce0c2b6da72e1f09dea0300",
   "proof": {
     "schemaVersion": 1,
-    "checker": "Lean v4.32.2",
+    "checker": "Lean v4.37.1",
     "assurance": "A valid policy allows an action exactly when a reachable role grants it and no reachable role denies it. The explanation lists all matching roles in strictly increasing order.",
     "sourceFiles": {
       "Policy.lean": {

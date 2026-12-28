@@ -156,7 +156,7 @@ export const assertOwnedDotnetTransferExecution = async record => {
  * @param workflow - Complete downstream workflow source.
  */
 export const assertOwnedDotnetTransferCi = workflow => {
-	const step = workflow.split("- name: Compare installed NuGet corpus packages with fresh Lean results\n")[1]?.split("      - name:")[0];
+	const step = workflow.split("- name: Verify owned NuGet values, transfers, borrows, and receivers\n")[1]?.split("      - name:")[0];
 	assert.ok(step?.includes("          npm run test:owned-dotnet-transfers\n"));
 	assert.ok(workflow.includes('consumer_command="$consumer_command && npm run test:owned-dotnet-transfers"'));
 	for(const directory of ["owned-dotnet-transfers", "owned-dotnet-transfer-packaging"])

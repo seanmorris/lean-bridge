@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checker": "Lean v4.32.2",
+  "checker": "Lean v4.37.1",
   "assurance": "Every successful step preserves the board size and applies Conway’s rule simultaneously to all cells. Cells beyond the edges count as dead.",
   "sourceFiles": {
     "Life.lean": {

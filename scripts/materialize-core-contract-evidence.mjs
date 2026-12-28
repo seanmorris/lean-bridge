@@ -5,13 +5,12 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { canonicalJson } from "../src/capsule/node.mjs";
 import { coreContractShardLabels } from "./core-contract-shards.mjs";
 import {
-	collectCoreContractEvidencePlan, coreSparseCheckoutMode
+	collectCoreContractEvidencePlan, coreSparseCheckoutMode, materializeCoreEvidence
 } from "./core-contract-evidence.mjs";
 
 const arguments_ = process.argv.slice(2);
@@ -36,9 +35,5 @@ const plan = await collectCoreContractEvidencePlan(
 );
 await mkdir(dirname(manifestPath), { recursive: true });
 await writeFile(manifestPath, canonicalJson(plan));
-if(plan.evidence.patterns.length)
-	execFileSync("git", ["sparse-checkout", "add", "--stdin"], {
-		input: `${plan.evidence.patterns.join("\n")}\n`
-		, stdio: ["pipe", "inherit", "inherit"]
-	});
+materializeCoreEvidence(plan.evidence.patterns);
 process.stderr.write(`core_evidence_shard=${label}\ncore_evidence_sources=${plan.sources.count}\ncore_evidence_directories=${plan.evidence.directoryCount}\n`);

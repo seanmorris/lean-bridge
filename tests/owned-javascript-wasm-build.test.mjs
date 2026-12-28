@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { browserRuntimePath, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -22,7 +23,7 @@ import { saveLakeFile, lakeInputState } from "./helpers/lake-workspace.mjs";
 import { checkOwnedJavaScriptBrowsers } from "./helpers/owned-javascript-npm-browser.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_OWNED_JS_WASM_BUILD_TEST === "1";
-const target = resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser");
+const target = resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? browserRuntimePath);
 const prepared = resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy");
 
 const installedSource = name => `import assert from "node:assert/strict";
@@ -144,7 +145,7 @@ for(const reviewed of [false, true]) test(`owned JavaScript ${reviewed ? "review
 	}
 	const before = await lakeInputState(project);
 	const options = { projectRoot: project, outputRoot: output
-		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 		, leanRuntimeRoot: target
 		, emsdkRoot: resolve(process.env.LEAN_WASM_EMSDK ?? ".toolchains/emsdk") };
 	let built;

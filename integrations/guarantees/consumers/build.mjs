@@ -205,7 +205,7 @@ for(const route of ["ordinary", "reviewed"])
 			if(name === "counting")
 			{
 				await copyFile("tests/fixtures/python-sync-iterator/Counting.lean", join(projectRoot, "Counting.lean"));
-				await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+				await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.37.1\n");
 				await saveLakeFile(projectRoot, "lakefile.toml", 'name = "counting"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Counting"\n');
 				const iterators = [["numbers", "next"], ["checked", "checkedNext"], ["units", "nextUnit"]]
 					.map(([open, next]) => ({ open: "Counting." + open, next: "Counting." + next, close: "Counting.finish" }));
@@ -291,7 +291,7 @@ for(const route of ["ordinary", "reviewed"])
 		{
 			const ir = nativeRecursiveReviewedIr();
 			await saveLakeFile(projectRoot, "Recursive.lean", await nativeRecursiveSource());
-			await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+			await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.37.1\n");
 			await saveLakeFile(projectRoot, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
 			config = { schemaVersion: 1, modules: ["Recursive"] };
 			if(reviewed) review = ir;
@@ -304,7 +304,7 @@ for(const route of ["ordinary", "reviewed"])
 			const extra = name === "parties" && ["cpan", "wit-wasi"].includes(target)
 				? "\n" + await readFile(new URL("PartiesGuide.lean", import.meta.url), "utf8") : "";
 			await saveLakeFile(projectRoot, source, await readFile(new URL(source, import.meta.url), "utf8") + extra);
-			await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+			await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.37.1\n");
 			await saveLakeFile(projectRoot, "lakefile.toml", `name = "${name}"\nversion = "1.0.0"\n[[lean_lib]]\nname = "${module}"\n`);
 			config = { schemaVersion: 1, modules: [module] };
 			if(reviewed)

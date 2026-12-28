@@ -785,6 +785,9 @@
               bash
               clang
               cmake
+              # Lean 4.37 configures Git-backed checker targets even when
+              # only leanrt and Init are built. None of them is fetched.
+              git
               gnumake
               libuv
               llvm
@@ -801,6 +804,8 @@
               runHook preInstall
               export LEAN_NATIVE_HOST_PREFIX='${wasmToolchain.leanHost}'
               export LEAN_NATIVE_SOURCE='${wasmToolchain.leanSource}'
+              export LEAN_WASM_LIBUV_SOURCE='${wasmToolchain.libuvSource}'
+              export LEAN_AR='${pkgs.lib.getBin pkgs.llvm}/bin/llvm-ar'
               node scripts/build-native-ffi-artifacts.mjs --output "$out"
               runHook postInstall
             '';
@@ -984,6 +989,7 @@
               bash
               clang
               cmake
+              git # Required at configure time, as in native-core-artifacts.
               gnumake
               libtool
               libuv
@@ -1002,6 +1008,8 @@
               runHook preInstall
               export LEAN_NATIVE_HOST_PREFIX='${wasmToolchain.leanHost}'
               export LEAN_NATIVE_SOURCE='${wasmToolchain.leanSource}'
+              export LEAN_WASM_LIBUV_SOURCE='${wasmToolchain.libuvSource}'
+              export LEAN_AR='${pkgs.lib.getBin pkgs.llvm}/bin/llvm-ar'
               node scripts/build-php-native-package.mjs \
                 --manifest poc/lean-link-spike/bindings/php-native.package.json \
                 --output "$out"

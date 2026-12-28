@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -73,7 +74,7 @@ export const compileOwnedWasmSharedHost = async options => {
 		, "-O1", "-fwasm-exceptions", "-sSIDE_MODULE=2"
 		, "-sEXPORTED_FUNCTIONS=" + componentExports.join(",")
 		, "-Wl,--no-entry", "-o", "owned.so.wasm"]);
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	await saveLakeFile(directory, "Alpha.lean", await readFile(join(source, "Alpha.lean")));
 	await processBuildRunner.capture({ command: join(leanPrefix, "bin/lean")
 		, args: ["-c", "Alpha.c", "Alpha.lean"], cwd: directory

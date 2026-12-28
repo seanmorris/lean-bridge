@@ -12,6 +12,7 @@ export const installedReleaseHistoryPath = "docs/evidence/installed-release-sour
 export const replayHistoryPath = "docs/evidence/installed-release-replay-history-20261215.json";
 export const nativeCiHistoryPath = "docs/evidence/native-ci-scope-history-20261221.json";
 export const buildIsolationHistoryPath = "docs/evidence/build-isolation-source-history-20261222.json";
+export const leanUpgradeHistoryPath = "docs/evidence/lean-upgrade-source-history-20261227.json";
 let index;
 const transitions = () => {
 	if(index) return index;
@@ -40,17 +41,23 @@ const transitions = () => {
 	// #2511 builds ordinary releases only in Docker or native Nix. Rewind exactly its edits, and
 	// the base edits it found unrecorded, newest first, so older receipts restore their sources.
 	const isolationBytes = readFileSync(new URL("../../" + buildIsolationHistoryPath, import.meta.url));
-	assert.equal(sha256(isolationBytes), "beb22a193ce8351278c9ae3562dfedec93a6bfc7c86e8139e59730e57917ff08");
+	assert.equal(sha256(isolationBytes), "2c81505e0690fd1275aebbb0020d8026111f219db08088819a9e919c2fbe1d9a");
 	const isolation = JSON.parse(isolationBytes);
 	assert.equal(isolation.schemaVersion, 1);
 	for(const update of [...isolation.updates].reverse())
+		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
+	const upgradeBytes = readFileSync(new URL("../../" + leanUpgradeHistoryPath, import.meta.url));
+	assert.equal(sha256(upgradeBytes), "d252d2a724fd97ed870b1abda2c612690113e45e5c89ca508d97e3964e227c41");
+	const upgrade = JSON.parse(upgradeBytes);
+	assert.equal(upgrade.schemaVersion, 1);
+	for(const update of upgrade.updates.toReversed())
 		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
 	for(const [path, chain] of grouped)
 		for(let i = 1; i < chain.length; ++i)
 			assert.equal(chain[i - 1].previousSha256, chain[i].currentSha256, path);
 	const producer = new Map(history.producerUpdates.map(update => [update.path, update]));
 	assert.equal(producer.size, history.producerUpdates.length);
-	index = { grouped, producer };
+	index = { grouped, producer, upgrade: new Map(upgrade.updates.map(update => [update.path, update])) };
 	return index;
 };
 
@@ -93,4 +100,16 @@ export const beforeInstalledReleaseSource = (path, source, expected) => {
 		assert.equal(digest, update.previousSha256, path);
 	}
 	return current;
+};
+
+/**
+ * Restore only the upgrade edge before replaying earlier fixture-specific edits.
+ *
+ * @param path - Original repository path.
+ * @param source - Current bytes or text.
+ */
+export const beforeLeanUpgrade = (path, source) => {
+	const edge = transitions().upgrade.get(path);
+	return edge && sha256(source) === edge.currentSha256
+		? beforeInstalledReleaseSource(path, source, edge.previousSha256) : source;
 };

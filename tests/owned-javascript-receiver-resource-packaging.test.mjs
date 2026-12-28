@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { browserRuntimePath, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -36,8 +37,8 @@ for(const mode of ["ordinary", "reviewed"]) for(const kind of ["plain", "consumi
 		const before = await lakeInputState(project);
 		const build = async outputRoot => {
 			await buildOwnedJavaScriptWasmComponent({ projectRoot: project, outputRoot
-				, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
-				, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser")
+				, leanPrefix: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
+				, leanRuntimeRoot: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? browserRuntimePath)
 				, emsdkRoot: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk")
 				, receiverExports: true, anchoredResults: false
 				, transferredInputs: consuming, hostCallbacks: unanchored });

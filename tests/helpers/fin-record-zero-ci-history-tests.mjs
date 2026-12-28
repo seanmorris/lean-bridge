@@ -63,9 +63,10 @@ test("Fin zero CI integration is exactly the enable edit of both workflows at it
 	{
 		const name = basename(path);
 		const current = await sourceAtHistoryMilestone(finZeroCiHistoryPath, path);
-		assertFinRecordZeroWorkflow(current, name);
 		const previous = beforeFinZeroCiSource(path, current);
 		assert.notEqual(previous, current, path);
+		assertFinRecordZeroWorkflow(current, name, { atMilestone: true });
+		assert.throws(() => assertFinRecordZeroWorkflow(current, name), path);
 		assert.equal(disableFinRecordZeroWorkflow(current, name), previous, path);
 		assert.equal(enableFinRecordZeroWorkflow(previous, name), current, path);
 		assert.throws(() => assertFinRecordZeroWorkflow(previous, name), path);

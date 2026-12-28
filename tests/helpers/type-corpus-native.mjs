@@ -4,6 +4,7 @@
  * @file
  */
 
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { runCorpusApplication } from "./installed-sdk-application.mjs";
 import { cp, lstat, mkdir, mkdtemp, readFile, rm, statfs, symlink } from "node:fs/promises";
@@ -115,7 +116,7 @@ export const runNativeCorpusLibrary = async (t, library, profiles, { path = "ord
 	assert.equal(new Set(profiles).size, profiles.length);
 	const space = await statfs(tmpdir());
 	assert.ok(Number(space.bavail) * Number(space.bsize) >= 3 * 1024 ** 3, "Corpus builds need 3 GiB of free scratch space");
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/unavailable/perl"]' };
 	if(profiles.includes("dotnet")) environment.LEAN_BRIDGE_DOTNET ??= resolve(".toolchains/dotnet/dotnet");
 	if(profiles.includes("wit-wasi")) environment.LEAN_BRIDGE_WASMTIME_C_API ??= resolve(".toolchains/wasmtime42");

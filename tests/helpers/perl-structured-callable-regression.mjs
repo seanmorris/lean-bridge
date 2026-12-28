@@ -32,7 +32,7 @@ const variant = () => ({
 });
 
 const model = (inputType, resultType = inputType) => {
-	const input = nativeMetadataFixture(), projection = input.metadata.modules[0].declarations[0].projection;
+	const input = nativeMetadataFixture("4.32.2"), projection = input.metadata.modules[0].declarations[0].projection;
 	projection.parameters[0].type = inputType; projection.result = resultType;
 	return createNativeModel({ ...input, moduleName: "LeanBridge::Sample"
 		, component: { id: "sample@1.0.0", name: "sample", version: "1.0.0" } });

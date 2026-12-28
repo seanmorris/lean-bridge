@@ -406,6 +406,31 @@ export const collectCoreTypeSurfaceEvidencePlan = async (
 };
 
 /**
+ * Bound stalled partial-clone downloads. Only retry a transport failure once;
+ * propagate bad revisions, permissions, disk errors, and the second failure.
+ *
+ * @param patterns - Shard-specific non-cone paths.
+ * @param run - Synchronous Git runner for the checkout and refusal tests.
+ */
+export const materializeCoreEvidence = (patterns, run = execFileSync) => {
+	if(!patterns.length) return;
+	const input = patterns.join("\n") + "\n";
+	const args = ["-c", "http.lowSpeedLimit=1024", "-c", "http.lowSpeedTime=120"
+		, "sparse-checkout", "add", "--stdin"];
+	const checkout = () => run("git", args, { input, stdio: ["pipe", "inherit", "pipe"] });
+	try
+	{ checkout(); }
+	catch(error)
+	{
+		const diagnostic = error.stderr?.toString() ?? "";
+		if(!/fetch-pack: unexpected disconnect|bytes of body are still expected|curl 28\b/iu.test(diagnostic)
+			|| /no space left|permission denied|authentication failed/iu.test(diagnostic)) throw error;
+		process.stderr.write("Core evidence transfer interrupted; retrying the same sparse checkout once.\n");
+		checkout();
+	}
+};
+
+/**
  * Read Git's sparse-checkout booleans without conflating an unset false value
  * with command failure. Actions/checkout omits core.sparseCheckoutCone for a
  * non-cone checkout.

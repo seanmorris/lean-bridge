@@ -76,7 +76,7 @@ same Python object without holding it for the whole binding. Use
 call should pin the instance until the last compatible binding closes.
 Neither mode uses the object's `__hash__` or `__eq__` to establish identity.
 
-Build the Lake package on Linux x86-64 with Lean 4.32.2, a C compiler, and CPython 3.11 or 3.12
+Build the Lake package on Linux x86-64 with Lean 4.37.1, a C compiler, and CPython 3.11 or 3.12
 with its shared library and development headers. From the repository root:
 
 ```sh

@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -38,7 +39,7 @@ if(process.env[sourceFlag] !== undefined)
 	assert.ok(["0", "1"].includes(process.env[sourceFlag]), `Invalid ${sourceFlag}`);
 const enabled = process.env[sourceFlag] === "1";
 const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX
-	?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	?? leanToolchainPrefix);
 
 const compile = async (t, route, options = {}) => {
 	const { evaluate = false, expectedFailure = false

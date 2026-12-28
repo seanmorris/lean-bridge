@@ -45,8 +45,9 @@ static void unlink_ref(lb_jst_ref **at) {
     count--;if (!r->strong) weak--;
     lb_jst_detach(k,r->token);lean_dec(r->wrapper);
 }
-/* Lean 4.32.2 stores MT counts as negative integers. Exactly -1 means
- * the index holds the only reference. No worker can acquire a first
+/* Lean 4.37.1: lean_mark_mt negates ordinary counts. Persistent objects
+ * have count 0 and frozen counts are at or below LEAN_RC_STICKY_DROP.
+ * Only -1 means the index holds the sole MT reference. No worker can acquire a first
  * reference then: a legal copy requires a live owner. The owner thread
  * serializes all lookups and eviction. Never read an unpinned header. */
 static void sweep(uint32_t kind,bool all) {

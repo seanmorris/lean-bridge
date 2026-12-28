@@ -13,6 +13,7 @@ import { readNativeReviewedSource, reviewedOwnedSourceSelection } from "../analy
 import { assertExportConfigurationCapabilities, assertExportConfigurationSnapshot, readExportConfiguration, selectSourceModules, compilerExportSelection } from "../analyze/export-configuration.mjs";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
+import { runExportChecker } from "./lean-export-checker.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
 import { generateNativeLeanAdapters } from "./native-model.mjs";
 import { nativeArtifactPaths } from "./native-artifacts.mjs";
@@ -25,7 +26,7 @@ import { createMetadataRequest, identifyLeanInterface } from "../analyze/elabora
 import { captureSourceNotices } from "../release/source-notices.mjs";
 
 const engineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-export const pinnedCompiledLean = "f3b06c705e6c85f5314019d5d3baab0fec5b580c";
+export const pinnedCompiledLean = "6be762c4573d467cf3159beda61a8e74cc269a36";
 const json = value => canonicalJson(value);
 const namePattern = /^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*$/;
 const absent = async path => {
@@ -248,7 +249,7 @@ export const buildElaboratedComponent = async ({ projectRoot
 		const extractMetadata = async () => {
 			try
 			{
-				const extracted = await run(lean, ["--run", extractor, "--metadata", join(staging, "request.json")], { env, signal });
+				const extracted = await runExportChecker(runner, { command: lean, args: ["--run", extractor, "--metadata", join(staging, "request.json")], cwd: engineRoot, env, signal });
 				return JSON.parse(extracted.stdout);
 			}
 			catch(error)

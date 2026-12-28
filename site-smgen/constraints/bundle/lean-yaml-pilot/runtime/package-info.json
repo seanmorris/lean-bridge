@@ -14,12 +14,12 @@
     "lean-yaml-pilot/L4YAML/Proofs/Foundation/CharClass.lean": "e1468221ef8724a29934eb05b3f3b9ed26da7718ee57b907ab145b63e079f5d7",
     "lean-yaml-pilot/L4YAML/Proofs/Foundation/StringProperties.lean": "6d36bfb3721eb7d99069597694a8e60cc7a2d1839913863056b74025d985fc37",
     "lean-yaml-pilot/L4YAML/Proofs/Scanner/IndexedIndent.lean": "334bcfd38cafbf6014216cd07d3577939124d9cfc5e9668320d500d699012765",
-    "lean-yaml-pilot/L4YAML/Proofs/Scanner/IndexedScalar.lean": "0cdc026dd5239438663e3f1e53a84cbcd7e498816991326424d8fb8d06f3aef8",
+    "lean-yaml-pilot/L4YAML/Proofs/Scanner/IndexedScalar.lean": "f88acbbe4cab82e1badf9759f834962801a984fef87a2b76c3d8cb9eae008104",
     "lean-yaml-pilot/L4YAML/Proofs/Scanner/IndexedWhitespace.lean": "adb1eb18d30db35d222c3f4916c0c83c638b8fe9c55b3cbedefbcdaafc96341e",
     "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerContracts.lean": "8f3f7e093d5331e08ed15307da49e791e87ee4736a1c2954fc90bd6b274fabf8",
-    "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerCorrectness.lean": "b039d6bfe6c0df6a0492aa8cff7f02f22cd9e58c4ca6b3deb11f9abb3ea8a0ec",
-    "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerLoopInvariant.lean": "ccafac56f4be95a8237704dc6e6a2b5fc86cc074070ab7b80db2b911f5672db0",
-    "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerPlainContent.lean": "87bc6a99d16f44fde07639a77b346a254c93a6474a0ae999f79b8bc2c7d9e4b2",
+    "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerCorrectness.lean": "998c495fc31ec8ac012c5ba25ab4a0e5622a2ff8aa1a3b2cd89588c2dcb9851c",
+    "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerLoopInvariant.lean": "0df52b7fc24a164541cc190a950f761eb3464d550b7864f62ef4b673a1b9d4df",
+    "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerPlainContent.lean": "a019a06d3c975a5176f7b1185227514b89b87f1314d8353a7977960fb922c200",
     "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerPlainScalar.lean": "f148214e9fb6741b970a30d623bf2d824bcbe3b6c402a788344b6664c0889b19",
     "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerProgress.lean": "6df2945098965a954666c43bca1b0953db6175c9cf0da2c9662f1331429e8c7f",
     "lean-yaml-pilot/L4YAML/Proofs/Scanner/ScannerProofs.lean": "e8bd13c9fafea9a52d844ed71b2fef133b03fbdab67640ef433bb4dce19905cf",
@@ -44,12 +44,12 @@
     "lean-yaml-pilot/Pilot.lean": "104f73f56f02d5afcd7e66ffe34adb8e8f4d9c8f95c46f40d7b0a666c61f53fc",
     "lean-yaml-pilot/lakefile.toml": "2933f613fbbe93c65e9bd72014a1b62eb2c1c67f8d1fc55bb4836d89bfdd2699",
     "lean-yaml-pilot/lean-bridge.exports.json": "6b9a09a7f50a9a029efaa7e8b898a2099b535428976526f98b1a2d88974d246c",
-    "lean-yaml-pilot/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-yaml-pilot/runtime/lean-yaml-pilot.mjs": "5e9ed8ddf3450706093de65fd957a08a283710b64f3de0d9171c22c409cacba5",
-    "lean-yaml-pilot/runtime/lean-yaml-pilot.wasm": "d9ac7be8634e05cd3d0818353f762bc35b8d1ef2b49d6396512182f2763688d9",
-    "shared/gallery-DPr_HaKf.mjs": "7e445217947cba3de92553e374f40076cea2022245ef432294c72790d3e0c086",
-    "shared/gallery-Dr_78GpB.wasm": "4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc"
+    "lean-yaml-pilot/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "lean-yaml-pilot/runtime/lean-yaml-pilot.mjs": "c2b9462896f84a47ac6179492e7869980b8fdeab5f078c8c86a014a231c43309",
+    "lean-yaml-pilot/runtime/lean-yaml-pilot.wasm": "196e5f6b0f29a41db5aa967f317797866233f384a7435240ce37c5313e3bd649",
+    "shared/gallery-DdUzuGdk.wasm": "4e1d73bc8838747a13b6fa056807f0b0b3d0b47e11d9d8cc1fc00434fedbad0c",
+    "shared/gallery-dobiab-0.mjs": "ef13a9e3c1cc72c8fc6507364337237871504bfcae7e845154b3001d065cc554"
   },
-  "receipt": "d5d661a87852093a47a76b05fd1e8917fd9e75f5e0227f7b0b9a65825c2fc049",
-  "types": "// Generated from Binding IR SHA-256 9bd7a7d63803c886fc1aeccb8fe267e27929672d4222189e20d0974a8c0e0f06.\n/**\n * Parse one document and write it back. Report an error if the written text does not parse, or if its scalar text, item order, or structure changes when it is read back. Tags, anchors, and formatting are not compared.\n *\n * Lean: Pilot.normalize (Pilot.lean:5). [Source metadata](./metadata/binding-ir.json)\n * @param input string.\n * @returns An ok value (string) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\n\ndeclare const bindings: Readonly<{\n  readonly normalize: typeof normalize;\n}>;\nexport default bindings;\n"
+  "receipt": "1f59f27e5104a8150a16d867e7174cd9246e9ee501cd78fe5673725a58491b26",
+  "types": "// Generated from Binding IR SHA-256 0bdf0d78945e7d94524f2cd9f8d2bee5e90bee50464320239673a32f3163de61.\n/**\n * Parse one document and write it back. Report an error if the written text does not parse, or if its scalar text, item order, or structure changes when it is read back. Tags, anchors, and formatting are not compared.\n *\n * Lean: Pilot.normalize (Pilot.lean:5). [Source metadata](./metadata/binding-ir.json)\n * @param input string.\n * @returns An ok value (string) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\n\ndeclare const bindings: Readonly<{\n  readonly normalize: typeof normalize;\n}>;\nexport default bindings;\n"
 }

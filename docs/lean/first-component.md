@@ -24,7 +24,7 @@ name = "OnboardingSmall"
 Create `lean-toolchain`:
 
 ```text
-leanprover/lean4:v4.32.2
+leanprover/lean4:v4.37.1
 ```
 
 Create `.gitignore`:

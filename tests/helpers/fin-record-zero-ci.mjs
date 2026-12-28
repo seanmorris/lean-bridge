@@ -8,7 +8,7 @@ import { finContainerEdgeCiSelections } from "./fin-container-edge-ci.mjs";
 
 export const finRecordZeroCiSelections = Object.freeze([
 	...finContainerEdgeCiSelections.map(item => ({ ...item, workflow: "consumer-matrix.yml" }))
-	, { job: "perl", profiles: "perl", label: "perl", workflow: "perl-consumer.yml" }
+	, { job: "perl", profiles: "perl", label: "perl", workflow: "perl-consumer.yml", step: "type_corpus_perl" }
 ]);
 const flag = "LEAN_BRIDGE_FIN_RECORD_ZERO_PROFILES=";
 const paths = item => ["", "reviewed-"].map(prefix => `build/native-fin-record-zero/${prefix}${item.label}.json`);
@@ -93,8 +93,10 @@ export const disableFinRecordZeroWorkflow = (workflow, name) => {
  *
  * @param workflow - Workflow with the supplement enabled.
  * @param name - Explicit workflow filename.
+ * @param options - Which workflow rules to check.
+ * @param options.atMilestone - For authenticated snapshots predating the live failure gates.
  */
-export const assertFinRecordZeroWorkflow = (workflow, name) => {
+export const assertFinRecordZeroWorkflow = (workflow, name, { atMilestone = false } = {}) => {
 	const selected = finRecordZeroCiSelections.filter(item => item.workflow === name);
 	assert.ok(selected.length > 0);
 	assert.equal(workflow.split(flag).length - 1, selected.length * (name === "perl-consumer.yml" ? 1 : 2));
@@ -106,12 +108,21 @@ export const assertFinRecordZeroWorkflow = (workflow, name) => {
 		assert.equal(job, item.job);
 		const step = workflow.slice(workflow.lastIndexOf("\n      - name: ", index), workflow.indexOf("\n      - name: ", index));
 		assert.doesNotMatch(step, /set \+e|\|\| true/u);
-		if(item.step)
+		// Perl originally failed the job directly. PHP and WIT checked the outcome
+		// in a later step, but did not yet run it after another step failed.
+		if(atMilestone && item.job === "perl") assert.doesNotMatch(step, /continue-on-error:/u);
+		else
 		{
 			assert.ok(step.includes(`\n        id: ${item.step}\n`));
-			assert.ok(workflow.includes(`steps.${item.step}.outcome != 'success'`));
+			const later = workflow.slice(workflow.indexOf("\n      - name: ", index))
+				.split(/\n {2}[a-z][a-z0-9-]*:\n/u, 1)[0];
+			const guard = `steps.${item.step}.outcome != 'success'`;
+			const prefix = atMilestone && ["php-native", "wit-wasi"].includes(item.label)
+				? "        if: steps." : "        if: always() && ";
+			assert.ok(later.split("\n").some((line, at, lines) =>
+				line.startsWith(prefix) && line.split("#", 1)[0].includes(guard)
+				&& lines[at + 1] === "        run: exit 1"), `Missing enforcement for ${item.label}`);
 		}
-		else assert.ok(!step.includes("continue-on-error:"));
 		for(const path of paths(item))
 		{
 			const at = workflow.indexOf(`            ${path}\n`);

@@ -1,4 +1,5 @@
 /** @file Two isolated CLR assemblies call independently linked Lean components. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -15,7 +16,7 @@ import { resolveDotnetHost, runNativeTool as run } from "./native-effect-consume
 test("CLR nominal identity and ownership survive separate Lean components and collectible assembly contexts", { timeout: 300000 }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "dotnet-host-domain-")); t.after(() => rm(root, { recursive: true, force: true }));
 	const fixture = resolve("tests/fixtures/dotnet-host-domain"), backend = resolve("src/backends/dotnet");
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const dotnet = await resolveDotnetHost(), cc = process.env.CC ?? "cc";
 	const install = join(root, "install"), sdk = join(root, "sdk");
 	for(const p of [install, sdk]) await mkdir(p);

@@ -3,8 +3,8 @@
   "id": "poc/lean-alpha@0.0.0",
   "runtime": {
     "abiVersion": 1,
-    "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
-    "patchSetSha256": "03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98",
+    "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "patchSetSha256": "cde3b5c909c1da0cfedf80f8b7abe7b5202dada2dd1add0d1be46b3eb2297e7d",
     "profiles": ["side-startup", "side-lazy", "final-static"],
     "sharedRuntime": true
   },
@@ -15,13 +15,13 @@
         "sideModule": {
           "file": "alpha.so.wasm",
           "mediaType": "application/wasm",
-          "sha256": "df3c7c6da8f919a3c0bb6748ec2a265841fa4ade4e69fdf9fed53e7f3f15beda"
+          "sha256": "ea942703fc4888f7662f03c9df5e5cfcf46fdb725dad5eebf47d79997dd82cdc"
         },
         "staticObjects": [
           {
             "file": "alpha.generated.o",
             "mediaType": "application/wasm-object",
-            "sha256": "88ef8a6f6719608a6e05e3e98a5074854e90ddd4cc0d638ee55850eafb80ba67"
+            "sha256": "5713e14c18ec55324f7f3d260510edee964ce9a5f95c246ddad508754b9b1e92"
           },
           {
             "file": "alpha.shim.o",
@@ -35,13 +35,13 @@
         "sideModule": {
           "file": "alpha.so.wasm",
           "mediaType": "application/wasm",
-          "sha256": "694b29bd35bc374792385fcbe014221cdf76efe48599beeb8ca158e5bdfa7d82"
+          "sha256": "0f5dd6ea686b6c13e552c302c2a0e522f5e46f1463bb11562ac4080766621a42"
         },
         "staticObjects": [
           {
             "file": "alpha.generated.o",
             "mediaType": "application/wasm-object",
-            "sha256": "38751248d603bedb49b78f1df7cfd097c8ef468e33d2b632fd2d66698a9371e2"
+            "sha256": "491fe90e55c83f16f1ea8a50f8dae19f286a8ac4fa034244b9b1389dc960894a"
           },
           {
             "file": "alpha.shim.o",
@@ -55,13 +55,13 @@
         "sideModule": {
           "file": "alpha.so.wasm",
           "mediaType": "application/wasm",
-          "sha256": "707b37be0dbcd96794c815a32a94a07961a8381596623feeb19ca859c984aa7a"
+          "sha256": "aea46fc08b5c1b2539c4d3706fbd64b69719128ea21676321404fbdc3e7d36d2"
         },
         "staticObjects": [
           {
             "file": "alpha.generated.o",
             "mediaType": "application/wasm-object",
-            "sha256": "d075295dad488fb2a3c77d905d8c722fafef6aa3794e7f3f323a2102aaf8a43e"
+            "sha256": "04df13ea46f4b0704e4cab005406c045b4420c7291522195245dd2f15910f3d8"
           },
           {
             "file": "alpha.shim.o",

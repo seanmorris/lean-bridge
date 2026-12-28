@@ -300,7 +300,7 @@ test("native and managed borrow gates install ripgrep before inspecting TAP logs
 
 test("owned C# transfer docs and CI require offline packages and the combined consumer tools", async () => {
 	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
-	const step = workflow.split("- name: Compare installed NuGet corpus packages with fresh Lean results\n")[1].split("      - name:")[0];
+	const step = workflow.split("- name: Verify owned NuGet values, transfers, borrows, and receivers\n")[1].split("      - name:")[0];
 	for(const marker of ["bootstrap-rust-ci.sh"
 		, consumerToolExportLines("PYTHON").join("\n          ")
 		, consumerToolExportLines("RUBY").join("\n          ")
@@ -308,6 +308,7 @@ test("owned C# transfer docs and CI require offline packages and the combined co
 		, "npm run test:owned-dotnet-transfers\n"])
 		assert.ok(step.includes(marker), marker);
 	assertDependencyStep(workflow, "type_corpus_dotnet", "sudo apt-get install -y python3-venv pkg-config", "matrix.profile == 'dotnet'");
+	assertDependencyStep(workflow, "owned_dotnet_values", "sudo apt-get install -y python3-venv pkg-config");
 	assert.ok(workflow.includes("- name: Install Ruby for the combined NuGet transfer build\n"));
 	for(const directory of ["transfers", "transfer-packaging"])
 	{
@@ -889,14 +890,14 @@ retainedTest("consumer CI history preserves every consumer and pinned build path
   assertReviewedSubtypeHostWorkflow(currentWorkflow, "consumer-matrix.yml");
   assertReviewedSubtypeHostWorkflow(currentPerlWorkflow, "perl-consumer.yml");
   assertFinContainerEdgeWorkflow(currentWorkflow, historicalFinContainerTimeouts);
-  assertFinRecordZeroWorkflow(currentWorkflow, "consumer-matrix.yml");
+  assertFinRecordZeroWorkflow(currentWorkflow, "consumer-matrix.yml", { atMilestone: true });
   assertPhpWasmEntryWorkflow(currentWorkflow);
   const withoutEntry = disablePhpWasmEntryWorkflow(disableReviewedSubtypeHostWorkflow(currentWorkflow, "consumer-matrix.yml"));
   assertPhpWasmSubtypeWorkflow(withoutEntry);
   const withoutSubtype = disablePhpWasmSubtypeWorkflow(withoutEntry);
   assertPhpWasmDirectFinWorkflow(withoutSubtype);
   const workflow = disablePhpWasmDirectFinWorkflow(disableFinContainerEdgeWorkflow(disableFinRecordZeroWorkflow(withoutSubtype, "consumer-matrix.yml")));
-  assertFinRecordZeroWorkflow(currentPerlWorkflow, "perl-consumer.yml");
+  assertFinRecordZeroWorkflow(currentPerlWorkflow, "perl-consumer.yml", { atMilestone: true });
   const perlWorkflow = disableFinRecordZeroWorkflow(disableReviewedSubtypeHostWorkflow(currentPerlWorkflow, "perl-consumer.yml"), "perl-consumer.yml");
   assert.match(workflow, /^\s*push:\s*$/m);
   assert.match(workflow, /^\s*pull_request:\s*$/m);
@@ -1035,9 +1036,9 @@ retainedTest("consumer CI history preserves every consumer and pinned build path
   assert.match(reviewedJob, /name: type-corpus-reviewed-ir-\$\{\{ github\.sha \}\}/);
   assert.match(reviewedJob, /path: build\/type-corpus\/reviewed-ir\.json\n\s*if-no-files-found: error/);
   const phpWasmObservations = liveWorkflow.split("  php-wasm-observations:\n")[1].split("  php-multi-profile:\n")[0];
-  assert.match(phpWasmObservations, /fetch-depth: 1\n {10}persist-credentials: false\n {10}# The aggregator executes only this reporter and its support contract\.\n {10}sparse-checkout: \|\n {12}\/scripts\/consumer-ci\.mjs\n {12}\/src\/adoption\/consumer-support\.mjs\n {12}\/docs\/consumer-support\.v1\.json\n {10}sparse-checkout-cone-mode: false/u);
+  assert.match(phpWasmObservations, /fetch-depth: 1\n {10}persist-credentials: false\n {10}# The aggregator executes only this reporter and its support contract\.\n {10}sparse-checkout: \|\n {12}\/scripts\/consumer-ci\.mjs\n {12}\/scripts\/lib\/consumer-baselines\.mjs\n {12}\/src\/adoption\/consumer-support\.mjs\n {12}\/docs\/consumer-support\.v1\.json\n {10}sparse-checkout-cone-mode: false/u);
   assert.doesNotMatch(phpWasmObservations, /^\s+filter:/mu);
-  for(const required of ["scripts/consumer-ci.mjs", "src/adoption/consumer-support.mjs", "docs/consumer-support.v1.json"])
+  for(const required of ["scripts/consumer-ci.mjs", "scripts/lib/consumer-baselines.mjs", "src/adoption/consumer-support.mjs", "docs/consumer-support.v1.json"])
     assert.ok(phpWasmObservations.includes(`/${required}`), required);
   for(const forbidden of ["docs/evidence", "package.json", "package-lock.json", "tests/"])
     assert.ok(!phpWasmObservations.includes(`/${forbidden}`), forbidden);

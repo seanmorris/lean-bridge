@@ -47,7 +47,7 @@ export const buildOwnedJavaScriptWasmComponent = async options => {
 		throw new Error("Owned JavaScript headers must come from the pinned browser target");
 	const versionHeader = await readFile(join(target, "cmake/include/lean/version.h"), "utf8");
 	if(!/^#define LEAN_PLATFORM_TARGET "wasm32-unknown-emscripten"\r?$/m.test(versionHeader)
-		|| !/^#define LEAN_VERSION_STRING "4\.32\.2"\r?$/m.test(versionHeader)) throw new Error("Owned JavaScript target header version mismatch");
+		|| !/^#define LEAN_VERSION_STRING "4\.37\.1"\r?$/m.test(versionHeader)) throw new Error("Owned JavaScript target header version mismatch");
 	return buildElaboratedComponent({ ...options
 		, targets: ["npm"], ownedGraphs: true, moduleName: undefined
 		, profile, receiptName: "javascript-wasm-component.json"

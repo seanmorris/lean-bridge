@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, copyFile, link, mkdir, mkdtemp, readFile, readdir, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -138,7 +139,7 @@ test("Rust dependency verification refuses archive, lock, manifest, source, clos
 test("full Rust consumer measures actual Lean through verified extracted-and-unlinked libraries", { skip: process.env.LEAN_BRIDGE_FIN_CONTAINER_EDGE_SOURCE_TEST !== "1" }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-fin-edge-rust-public-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const { model, environment, prefix } = await compileFinContainerEdgeSplitFixture(root, lean);
 	const crate = join(root, "package"), directory = join(crate, "native/linux-x64");
 	await mkdir(directory, { recursive: true });

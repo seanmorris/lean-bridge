@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -43,7 +44,7 @@ test("Ruby keeps its GMP while a private checked library supplies bridge integer
 	assert.match(dynamic.stdout, /NEEDED.*\[libgmp-lean-bridge\.so\.10\]/u);
 	assert.doesNotMatch(dynamic.stdout, /NEEDED.*\[libgmp\.so\.10\]/u);
 	const command = resolve(process.env.LEAN_BRIDGE_RUBY ?? ".toolchains/ruby33/bin/ruby");
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const result = await runCopied(command, ["--disable-gems", "consumer.rb", join(directory, "lib"), join(lean, "lib/lean/libleanshared.so")], directory, { PATH: "/usr/bin:/bin" });
 	assert.equal(result.stderr, "");
 	const observation = JSON.parse(result.stdout);

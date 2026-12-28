@@ -68,7 +68,7 @@ export const readVerifiedOwnedJavaScriptWasmComponent = async root => {
 		if(source !== await readFile(join(root, path), "utf8")) throw new Error(`Owned JavaScript generated source drift: ${path}`);
 	const version = await readFile(join(root, "compiler/include/lean/version.h"), "utf8");
 	if(!/^#define LEAN_PLATFORM_TARGET "wasm32-unknown-emscripten"\r?$/m.test(version)
-		|| !/^#define LEAN_VERSION_STRING "4\.32\.2"\r?$/m.test(version)) throw new Error("Owned JavaScript target headers differ from the pinned Lean target");
+		|| !/^#define LEAN_VERSION_STRING "4\.37\.1"\r?$/m.test(version)) throw new Error("Owned JavaScript target headers differ from the pinned Lean target");
 	const generatedSources = receipt.sourceIdentity.lakeDependencies?.generatedSourcesSha256 ? await read("lake-generated-sources.json") : null;
 	if(generatedSources && sha256(canonicalJson(generatedSources)) !== receipt.sourceIdentity.lakeDependencies.generatedSourcesSha256)
 		throw new Error("JavaScript generated Lake source identity mismatch");

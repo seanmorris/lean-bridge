@@ -271,7 +271,7 @@ export const assertOwnedDotnetBorrowExecution = async record => {
  */
 export const assertOwnedDotnetBorrowCi = (workflow, manifest) => {
 	assert.equal(manifest.scripts["test:owned-dotnet-borrows"], ownedDotnetBorrowScript);
-	const step = workflow.split("id: type_corpus_dotnet\n")[1]?.split("      - name:")[0];
+	const step = workflow.split("id: owned_dotnet_values\n")[1]?.split("      - name:")[0];
 	assert.ok(step?.includes("          npm run test:owned-dotnet-borrows > build/owned-dotnet-borrows.log 2>&1\n"));
 	for(const summary of ["pass 7", "fail 0", "skipped 0"]) assert.ok(step.includes(`          rg '^# ${summary}$' build/owned-dotnet-borrows.log\n`));
 	for(const directory of ["owned-dotnet-borrows", "owned-dotnet-borrow-packaging"])
@@ -282,5 +282,5 @@ export const assertOwnedDotnetBorrowCi = (workflow, manifest) => {
 	assert.ok(step.includes("          test -s build/owned-dotnet-borrows/borrow-only.json\n"));
 	assert.ok(workflow.includes("            build/owned-dotnet-borrows.log\n"));
 	assert.ok(workflow.includes('consumer_command="$consumer_command && npm run test:owned-dotnet-borrows"'));
-	assert.ok(workflow.includes("steps.type_corpus_dotnet.outcome != 'success'"));
+	assert.ok(workflow.includes("if: needs.owned-dotnet-values.result != 'success'\n        run: exit 1"));
 };

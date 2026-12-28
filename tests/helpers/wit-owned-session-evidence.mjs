@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { assertOwnedWitNativeExecution, ownedWitNativeScope } from "./wit-owned-native-evidence.mjs";
@@ -65,7 +66,7 @@ const step = (job, name) => {
  */
 export const assertOwnedWitSessionCi = workflow => {
 	const job = workflow.split("  wasi-consumer:\n")[1]?.split("  docker-engine:\n")[0];
-	assert.ok(job); assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assert.ok(job); assertRequiredConsumerJob(job, "wasi-consumer");
 	const execute = step(job, "Execute owned WIT public sessions and host callbacks");
 	assert.doesNotMatch(execute, /^ {8}(?:if|continue-on-error):/mu);
 	assert.match(execute, /^ {8}id: owned_wit_session$/mu);

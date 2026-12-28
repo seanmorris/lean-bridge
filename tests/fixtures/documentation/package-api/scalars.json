@@ -8,7 +8,7 @@
     {
       "bytes": 25,
       "path": "lean-toolchain",
-      "sha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
     },
     {
       "bytes": 1093,
@@ -40,7 +40,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Add arbitrary-precision natural numbers. "
+          "summary": "Add arbitrary-precision natural numbers."
         },
         "effects": [],
         "failure": {
@@ -108,7 +108,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "A zero-argument function. "
+          "summary": "A zero-argument function."
         },
         "effects": [],
         "failure": {
@@ -147,7 +147,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve a boolean. "
+          "summary": "Preserve a boolean."
         },
         "effects": [],
         "failure": {
@@ -202,7 +202,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Copy a byte array. "
+          "summary": "Copy a byte array."
         },
         "effects": [],
         "failure": {
@@ -257,7 +257,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve one Unicode scalar value. "
+          "summary": "Preserve one Unicode scalar value."
         },
         "effects": [],
         "failure": {
@@ -312,7 +312,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve an IEEE single-precision value. "
+          "summary": "Preserve an IEEE single-precision value."
         },
         "effects": [],
         "failure": {
@@ -367,7 +367,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve an IEEE double-precision value. "
+          "summary": "Preserve an IEEE double-precision value."
         },
         "effects": [],
         "failure": {
@@ -422,7 +422,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve Int16. "
+          "summary": "Preserve Int16."
         },
         "effects": [],
         "failure": {
@@ -477,7 +477,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve Int32. "
+          "summary": "Preserve Int32."
         },
         "effects": [],
         "failure": {
@@ -532,7 +532,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve Int64. "
+          "summary": "Preserve Int64."
         },
         "effects": [],
         "failure": {
@@ -587,7 +587,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve Int8. "
+          "summary": "Preserve Int8."
         },
         "effects": [],
         "failure": {
@@ -642,7 +642,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve arbitrary-precision signed integers. "
+          "summary": "Preserve arbitrary-precision signed integers."
         },
         "effects": [],
         "failure": {
@@ -697,7 +697,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve the compiled target's signed word. "
+          "summary": "Preserve the compiled target's signed word."
         },
         "effects": [],
         "failure": {
@@ -752,7 +752,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Exercise mixed types and more than two arguments. "
+          "summary": "Exercise mixed types and more than two arguments."
         },
         "effects": [],
         "failure": {
@@ -846,7 +846,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Negate arbitrary-precision integers. "
+          "summary": "Negate arbitrary-precision integers."
         },
         "effects": [],
         "failure": {
@@ -901,7 +901,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve Unicode text, including embedded NUL. "
+          "summary": "Preserve Unicode text, including embedded NUL."
         },
         "effects": [],
         "failure": {
@@ -956,7 +956,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve UInt16. "
+          "summary": "Preserve UInt16."
         },
         "effects": [],
         "failure": {
@@ -1011,7 +1011,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve UInt32. "
+          "summary": "Preserve UInt32."
         },
         "effects": [],
         "failure": {
@@ -1066,7 +1066,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve UInt64. "
+          "summary": "Preserve UInt64."
         },
         "effects": [],
         "failure": {
@@ -1121,7 +1121,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve UInt8. "
+          "summary": "Preserve UInt8."
         },
         "effects": [],
         "failure": {
@@ -1176,7 +1176,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve unit. "
+          "summary": "Preserve unit."
         },
         "effects": [],
         "failure": {
@@ -1231,7 +1231,7 @@
         "capabilities": [],
         "documentation": {
           "details": "",
-          "summary": "Preserve the compiled target's unsigned word. "
+          "summary": "Preserve the compiled target's unsigned word."
         },
         "effects": [],
         "failure": {
@@ -1292,11 +1292,11 @@
         "adapter": "lean-bridge-elaborator",
         "adapterVersion": 2,
         "extensions": {
-          "lean-lang.org/toolchain": "leanprover/lean4:v4.32.2"
+          "lean-lang.org/toolchain": "leanprover/lean4:v4.37.1"
         },
         "id": "lean",
         "tool": "Lean",
-        "toolVersion": "4.32.2"
+        "toolVersion": "4.37.1"
       }
     ],
     "schemaVersion": 3,

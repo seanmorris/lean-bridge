@@ -14,7 +14,7 @@ import test from "node:test";
 import ts from "typescript";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import {
-	phpWasmEntryReplaySourceScopes, phpWasmEntryReplaySourceManifest
+	phpWasmEntryReplaySourceScopes, phpWasmEntryReplaySourceManifest, upgradedEntryScopes
 	, phpWasmEntryReplaySourceScopesAt
 	, phpWasmEntryReplaySnapshotFiles, phpWasmEntryReplaySourceSupplementPath
 	, phpWasmEntryReplaySourceSupplementSha256
@@ -85,7 +85,8 @@ test("PHP-Wasm replay scopes retain runtime, packaging and preflight data", asyn
 	const patches = await readFile("scripts/lean-runtime-config.sh", "utf8");
 	const patchPaths = [...patches.matchAll(/\$LEAN_WASM_PROJECT_ROOT\/(patches\/[^"\n]+)/gu)]
 		.map(match => match[1]);
-	assert.equal(patchPaths.length, 5);
+	const { toolchains } = JSON.parse(await readFile("bridge.config.json", "utf8"));
+	assert.deepEqual(patchPaths, toolchains.lean.patches);
 	for(const path of ["LICENSE", "notices/runtime", "notices/php-wasm.txt"
 		, ...patchPaths, "poc/lean-link-spike/component_scalar.h"
 		, "poc/lean-link-spike/graph-lock.json"
@@ -93,7 +94,7 @@ test("PHP-Wasm replay scopes retain runtime, packaging and preflight data", asyn
 		, "poc/lean-link-spike/bindings/php-wasm.package.json"
 		, "docs/evidence/owned-php-wasm-transfers-20260930.json"
 		, "docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json"])
-		assert.ok(phpWasmEntryReplaySourceScopes.some(scope =>
+		assert.ok(upgradedEntryScopes.some(scope =>
 			path === scope || path.startsWith(scope + "/")), path);
 });
 
@@ -158,6 +159,15 @@ test("PHP-Wasm replay selects source scopes by what each revision records", asyn
 	const unretained = commit(root, "a declared patch outside the scopes");
 	assert.throws(() => run(root, scopes(unretained)), /do not retain the declared patch patches\/unretained\.patch/u);
 	assert.throws(() => run(root, paths(unretained)), /unretained\.patch/u);
+	const upgraded = upgradedEntryScopes.filter(path => path.startsWith("patches/"));
+	for(const path of upgraded) await writeFile(join(root, path), "new patch\n");
+	await writeFile(configuration, runtimeConfiguration(upgraded));
+	const upgradedId = commit(root, "Lean 4.37.1");
+	assert.deepEqual(JSON.parse(run(root, scopes(upgradedId))), upgradedEntryScopes);
+	assert.deepEqual(JSON.parse(run(root, paths(upgradedId))).filter(path => path.startsWith("patches/")), upgraded.toSorted());
+	await writeFile(configuration, runtimeConfiguration(upgraded.slice(1)));
+	const incomplete = commit(root, "missing required Lean patch");
+	assert.throws(() => run(root, scopes(incomplete)), /Unexpected Lean 4.37 runtime patch set/u);
 	// A revision without a runtime configuration is refused: nothing says what it declares.
 	await rm(configuration);
 	const unconfigured = commit(root, "no runtime configuration");

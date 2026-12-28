@@ -12,11 +12,13 @@ export const consumerMatrixNixJobs = Object.freeze([
 	"nix-cache"
 	, "node-consumers"
 	, "projection-runtime"
+	, "npm-publication"
 	, "combined-native-projection"
 	, "reviewed-fin-wasm-entry", "browser-consumer"
 	, "php-wasm-receivers", "php-wasm-callback-results", "php-consumers"
 	, "php-wasm-consumers", "php-wasm-corpus", "php-multi-profile"
 	, "native-c-family-values", "native-consumers", "managed-consumers"
+	, "owned-dotnet-values"
 	, "owned-jvm-values", "host-null-systems", "owned-wit-receivers"
 	, "wasi-consumer", "docker-engine", "wasi-qualifications"
 ]);

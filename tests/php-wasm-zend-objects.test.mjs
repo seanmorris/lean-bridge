@@ -1,4 +1,5 @@
 /** @file Zend objects can only cross through their own interpreter's nominal table. */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import {execFile} from "node:child_process";
 import {readFile} from "node:fs/promises";
@@ -58,7 +59,7 @@ test("Zend factories authenticate a distinct owner before PHP projects the invok
 		, phpTaskCallbacks: true};
 	const metadata={kind: "lean-bridge-host-export-metadata"
 		, schemaVersion: 1
-		, leanVersion: "4.32.2"
+		, leanVersion: fixtureLeanVersion
 		, entries: [
 		{declaration: first,module: "Workshop",parameters: [{name: "x",type: box}],result: {kind: "io-closure",argument: box,reply: box},effect: "IO",hostMembers: [read]}
 		, {declaration: future,module: "Workshop",parameters: [{name: "x",type: box}],result: box,effect: "BaseIO",delivery: "task",hostMembers: []}

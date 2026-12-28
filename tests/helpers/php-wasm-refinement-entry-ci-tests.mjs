@@ -16,7 +16,7 @@ test("hosted graph entry workflow covers every family and source route", async (
 	]) assert.ok(workflow.includes(`          - ${family}\n`), family);
 	for(const route of ["ordinary", "reviewed"])
 		assert.ok(workflow.includes(`          - ${route}\n`), route);
-	assert.match(workflow, /max-parallel: 2/u);
+	assert.doesNotMatch(workflow, /max-parallel:/u);
 	assert.match(workflow, /timeout-minutes: 240/u);
 	assert.match(workflow, /run: bash scripts\/install-playwright-browsers\.sh chromium/u);
 	assert.match(workflow, /Consumer PHP must run without Xdebug/u);

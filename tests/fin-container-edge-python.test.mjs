@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, cp, mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -81,7 +82,7 @@ test("Python proxy preserves the original consumer and binds both imported modul
 test("both Python floors execute the full consumer with measured Lean entries and relocated modules", { skip: process.env.LEAN_BRIDGE_FIN_CONTAINER_EDGE_SOURCE_TEST !== "1" }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-fin-edge-python-public-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const fixture = await compileFinContainerEdgePythonFixture(root, lean);
 	const { model, environment, site, receiptPath, receiptBytes, expectedModelSha256 } = fixture;
 	const source = await finContainerEdgePythonProbe(model, model.component), instrument = finContainerEdgeInterposer(model, model.component);

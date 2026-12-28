@@ -158,6 +158,7 @@ test("real reviewed-IR corpus records analysis and rejection without installed c
 		, value => { value[0].sourceUnchanged = false; }
 		, value => { value[0].oracle.result.dependency = "forged"; }
 		, value => { value[0].oracle.version = "Lean 4.19.0"; }
+		, value => { value[0].oracle.version = value[0].oracle.version.replace(/commit [a-f0-9]{40}/u, "commit " + "0".repeat(40)); }
 	]) {
 		const changed = structuredClone(libraries); change(changed);
 		assert.throws(() => reviewedCorpusCoverage(inventory, catalog, changed));

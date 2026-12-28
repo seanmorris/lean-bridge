@@ -17,7 +17,7 @@ ownership and limits; [installed checks](../evidence/wit-lists-20260921.md)
 cover ordinary-source and reviewed-IR archives. The compiled component uses
 the bundled native Lean host, not a standalone WASI runtime.
 
-Use Lean 4.32.2, a native C compiler, wasm-tools 1.245.1 and the [Wasmtime 42.0.1 x86-64 Linux C API archive](https://github.com/bytecodealliance/wasmtime/releases/download/v42.0.1/wasmtime-v42.0.1-x86_64-linux-c-api.tar.xz). Its SHA-256 is `2097a47351918a446b26c7e65f487278f63bc947591b71897db547cd90c05082`. Extract it and set `LEAN_BRIDGE_WASMTIME_C_API` to that directory. The builder checks the library, headers, and license against the pinned archive before compilation. Wasmtime is an author-side build dependency and is included in the consumer package.
+Use Lean 4.37.1, a native C compiler, wasm-tools 1.245.1 and the [Wasmtime 42.0.1 x86-64 Linux C API archive](https://github.com/bytecodealliance/wasmtime/releases/download/v42.0.1/wasmtime-v42.0.1-x86_64-linux-c-api.tar.xz). Its SHA-256 is `2097a47351918a446b26c7e65f487278f63bc947591b71897db547cd90c05082`. Extract it and set `LEAN_BRIDGE_WASMTIME_C_API` to that directory. The builder checks the library, headers, and license against the pinned archive before compilation. Wasmtime is an author-side build dependency and is included in the consumer package.
 
 For a Lake package named `cobalt`, select its exports in `lean-bridge.exports.json`:
 
@@ -638,7 +638,7 @@ use the bounded helpers in the consumer guide. Recursive callback payloads use
 [export recursive callbacks](#export-recursive-callbacks). Identity-bearing fields use
 [resource-containing values](#export-resource-containing-values).
 
-The Lean compiler's datatype limits also apply. Lean 4.32.2 supports boxed
+The Lean compiler's datatype limits also apply. Lean 4.37.1 supports boxed
 constructor tags through 243. Empty constructors can use higher tags. The
 installed acceptance fixture uses 257 constructors, with empty cases above
 that boundary, to exercise WIT's two-byte canonical tag.

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, readFile, readdir, rm, symlink } from "node:fs/promises";
 import { join } from "node:path";
@@ -33,7 +34,7 @@ export const checkWitMixedPackages = async (directory, diagnostic = () => {}) =>
 		ir.declarations = ir.declarations.filter(item => item.name === "grow");
 		const source = "namespace Recursive\ninductive Spine where\n  | next (value : Spine)\n  | leaf (value : UInt32)\ndef grow (value : Spine) : Spine := .next value\nend Recursive\n";
 		await saveLakeFile(projectRoot, "Recursive.lean", source);
-		await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(projectRoot, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
 		await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({
 			schemaVersion: 1, modules: ["Recursive"]

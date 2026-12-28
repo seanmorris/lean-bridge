@@ -6,7 +6,9 @@
  */
 
 
+import { spawnSync } from "node:child_process";
 import { appendFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { captureBaseline, families, joinBaselines, profileEvidence } from "./lib/consumer-baselines.mjs";
 import { dirname, join, resolve } from "node:path";
 
 import {
@@ -41,7 +43,20 @@ const writeJson = async (path, value) => {
 	await writeFile(destination, `${JSON.stringify(value, null, 2)}\n`);
 };
 
-if(command === "validate")
+const { LEAN_BRIDGE_CI_FAMILY: family, LEAN_BRIDGE_CI_PROFILE: profile } = process.env;
+if(command === "baseline")
+{
+	if(!Object.hasOwn(families, family) || !Object.hasOwn(families[family].profiles, profile))
+		throw new Error("Unknown consumer baseline profile");
+	if(profile === families[family].owner || process.env.LEAN_BRIDGE_CI_FOCUSED === "true")
+	{
+		const result = spawnSync("npm", ["run", "test:consumer:" + family], { stdio: "inherit" });
+		if(result.error) throw result.error;
+		if(result.status !== 0) throw new Error("Consumer baseline failed: " + (result.signal ?? result.status));
+		await captureBaseline(family, profile);
+	}
+	else process.stdout.write("Baseline measured by " + families[family].owner + "; required at support summary.\n");
+} else if(command === "validate")
 {
 	process.stdout.write(`Consumer support contract ${contract.contractVersion} covers ${contract.consumers.length} targets.\n`);
 } else if(command === "record")
@@ -53,7 +68,7 @@ if(command === "validate")
 	if(!declared) throw new Error(`unknown consumer ${id}`);
 	let performance = null;
 	const performancePath = options.get("--performance");
-	if(performancePath)
+	if(performancePath && !family)
 	{
 		try
 		{
@@ -74,8 +89,8 @@ if(command === "validate")
 		, blocker: declared.blocker
 		, command: options.get("--command") ?? declared.testCommand
 	};
-	validateConsumerResult(result, contract, { allowFailed: true });
-	await writeJson(output, result);
+	if(!family) validateConsumerResult(result, contract, { allowFailed: true });
+	await writeJson(output, family ? await profileEvidence(result, contract) : result);
 	process.stdout.write(`${id}: ${result.testResult}\n`);
 } else if(command === "summary")
 {
@@ -95,7 +110,8 @@ if(command === "validate")
 	try
 	{
 		await visit(root);
-		const results = await Promise.all(paths.sort().map(path => readFile(path, "utf8").then(JSON.parse)));
+		const records = await Promise.all(paths.sort().map(path => readFile(path, "utf8").then(JSON.parse)));
+		const results = options.get("--baselines") === "shared" ? joinBaselines(records, contract) : records;
 		report = matrix ? matrix.workflowObservations(contract, results, paths, root, process.env.GITHUB_SHA)
 			: evaluateConsumerResults({ contract, results });
 	}
@@ -127,5 +143,5 @@ if(command === "validate")
 	if(report.result !== "passed") process.exitCode = 1;
 } else
 {
-	throw new Error("Usage: consumer-ci.mjs validate|record|summary [options]");
+	throw new Error("Usage: consumer-ci.mjs baseline|validate|record|summary [options]");
 }

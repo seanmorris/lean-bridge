@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -63,7 +64,7 @@ test("mixed aliased callback C structs compile without pointer casts", { skip: p
 		await saveLakeFile(directory, "component.h", generateNativeLeanAdapters(model).header);
 		await saveLakeFile(directory, "lean_bridge_native_runtime.h", brokerHeader + nativeCallbackHeader);
 		await saveLakeFile(directory, "native.c", generateNativePrimitiveC(model, { initializer: "initialize_LeanBridgeNative0123456789abcdef" }));
-		const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+		const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 		await runCopied("cc", ["-std=c11", "-Wall", "-Wextra", "-Werror"
 			, "-pthread", "-fsyntax-only"
 			, "-I", directory

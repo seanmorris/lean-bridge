@@ -9,6 +9,7 @@ import { dirname, join, relative, resolve } from "node:path";
 
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
+import { runExportChecker } from "./lean-export-checker.mjs";
 import { validateComponentCompilationPlan } from "./component-compilation-plan.mjs";
 import { generateComponentScalarAdapters } from "./component-scalar-adapters.mjs";
 import { generateComponentCallableAdapters } from "./component-callable-adapters.mjs";
@@ -257,7 +258,7 @@ export const compileLeanComponentSources = async ({
 			await writeFile(request, canonicalJson(exportRequest));
 			try
 			{
-				const checked = await runner.capture({ command: lean, args: ["--run", checker, rich ? "--metadata" : "--check-bodies", request], cwd: inputs, env: compileEnvironment, timeoutMs: 120000 });
+				const checked = await runExportChecker(runner, { command: lean, args: ["--run", checker, rich ? "--metadata" : "--check-bodies", request], cwd: inputs, env: compileEnvironment, timeoutMs: 120000 });
 				if(elaborated)
 				{
 					const actual = { schemaVersion: 3

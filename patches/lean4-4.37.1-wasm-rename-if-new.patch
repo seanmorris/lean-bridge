@@ -1,0 +1,20 @@
+diff --git a/src/runtime/io.cpp b/src/runtime/io.cpp
+--- a/src/runtime/io.cpp
++++ b/src/runtime/io.cpp
+@@ -61,5 +61,5 @@
+ #ifndef LEAN_WINDOWS
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(LEAN_EMSCRIPTEN)
+ #include <sys/syscall.h>
+ #include <linux/fs.h> // RENAME_NOREPLACE
+ #endif
+@@ -1285,4 +1285,8 @@
+ #else
+-#if defined(__APPLE__)
++#if defined(LEAN_EMSCRIPTEN)
++    // A check followed by rename could overwrite a concurrently created file.
++    errno = ENOSYS;
++    bool ok = false;
++#elif defined(__APPLE__)
+     bool ok = renameatx_np(AT_FDCWD, from_str, AT_FDCWD, to_str, RENAME_EXCL) == 0;
+ #else

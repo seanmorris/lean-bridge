@@ -5,7 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { readGitSource } from "./git-source-batch.mjs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, posix } from "node:path";
@@ -25,7 +25,7 @@ export const recursiveCheckedRecordRubyOriginal = (revision, path) => {
 	assert.match(revision, /^[a-f0-9]{40}$/u);
 	assert.ok(/^(?:src|tests)\//u.test(path) && posix.normalize(path) === path);
 	const key = `${revision}:${path}`;
-	if(!sources.has(key)) sources.set(key, execFileSync("git", ["show", key], { maxBuffer: 16 * 1024 * 1024 }));
+	if(!sources.has(key)) sources.set(key, readGitSource(revision, path, 16 * 1024 ** 2));
 	return Buffer.from(sources.get(key));
 };
 

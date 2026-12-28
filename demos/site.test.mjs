@@ -508,7 +508,7 @@ test("token bucket publishes its request timeline, exact admission proof, and be
 	for(const file of ["scenario.mjs", "reference.mjs", "browser-benchmark.mjs", "benchmark-workload.mjs"])
 		await access(resolve(root, file));
 	const audit = JSON.parse(await readFile(resolve(root, "runtime/proof-audit.json"), "utf8"));
-	for(const theorem of ["refill_eq", "exportedRun_no_over_admission", "request_retry_earliest", "exportedRun_word_bounds"])
+	for(const theorem of ["refill_eq", "exportedRun_no_over_admission", "request_retry_earliest", "exportedRun_word_bounds", "replay_eq"])
 		assert.ok(audit.theorems.includes(theorem));
 });
 

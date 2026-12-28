@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
@@ -42,7 +43,7 @@ const leanType = type => {
  * @param diagnostic - Progress reporter.
  */
 export const checkWasm32RecursiveTransport = async (directory, diagnostic = () => {}) => {
-	const repository = process.cwd(), prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const repository = process.cwd(), prefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const lean = join(prefix, "bin/lean"), extractor = resolve("src/analyze/NativeExports.lean");
 	const sdk = resolve(process.env.LEAN_BRIDGE_PHP_EMSDK ?? ".toolchains/emsdk-php-wasm");
 	const emcc = join(sdk, "upstream/emscripten/emcc"), phpSource = resolve(process.env.LEAN_BRIDGE_PHP_SOURCE ?? "build/php-wasm-sdk/php8.4-src");
@@ -74,7 +75,7 @@ export const checkWasm32RecursiveTransport = async (directory, diagnostic = () =
 	await run(lean, ["-o", "Recursive.olean", "-c", "Recursive.c", "Recursive.lean"]);
 	const selected = nativeRecursiveReviewedIr().declarations.map(item => item.source.declaration);
 	const request = createMetadataRequest({ profile: "native-library-v1", modules: ["Recursive"], exportModules: ["Recursive"], exports: selected, resources: [], arities: [] }, {
-		toolchain: "leanprover/lean4:v4.32.2"
+		toolchain: leanToolchain
 		, modules: [{ name: "Recursive", sourcePath: "Recursive.lean", sourceSha256: sha256(original), interfaceSha256: (await identifyLeanInterface(join(directory, "Recursive.olean"))).interfaceSha256 }]
 		, extractorSha256: sha256(await readFile(extractor))
 		, leanCompilerSha256: sha256(await readFile(lean))

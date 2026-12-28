@@ -167,7 +167,7 @@ export const prepareHostJavaScriptCompiler = async (options, buildComponent = bu
 			try
 			{ prefix = (await runner.capture({ command: "lean", args: ["--print-prefix"], cwd: project, env: environment, signal })).stdout.trim(); }
 			catch(error)
-			{ signal?.throwIfAborted(); throw new CanonicalBuildError("javascript-wasm-toolchain-unavailable", "The pinned host Lean compiler is unavailable", { hint: "Set LEAN_BRIDGE_LEAN_PREFIX to Lean 4.32.2.", details: error.details }); }
+			{ signal?.throwIfAborted(); throw new CanonicalBuildError("javascript-wasm-toolchain-unavailable", "The pinned host Lean compiler is unavailable", { hint: "Set LEAN_BRIDGE_LEAN_PREFIX to Lean 4.37.1.", details: error.details }); }
 		}
 		return directory(prefix, "LEAN_BRIDGE_LEAN_PREFIX");
 	};

@@ -6,16 +6,16 @@
     "lean-tutte/TutteCore.lean": "cbc8093421f7796f573ffced35f45c2b5ea2bb596ad9666a9ae5dff81f5d4f6c",
     "lean-tutte/lakefile.toml": "6953550923d95f8ed11cef70ca80a872ba1f836384f1e59907eb617d603e12f1",
     "lean-tutte/lean-bridge.exports.json": "82f2608aeda23a3a8d31280ea144eae765f0e40bdce00ef1b557d5799acad4e3",
-    "lean-tutte/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-tutte/runtime/lean-tutte.mjs": "9c5813f77c8daf1d23b8d3739575c6e163743c117858976351bb2fe96918fa9f",
-    "lean-tutte/runtime/lean-tutte.wasm": "daaf0cf2b92089715e60d009e2f8439e33dc148d2146d2ccbb72c13ad74b9cc7",
-    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
-    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
+    "lean-tutte/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "lean-tutte/runtime/lean-tutte.mjs": "ceac4c3a7a04b37e815c6fbf28ca9574dd66f6e42e5a69e6ceb86bbeed9b2d0c",
+    "lean-tutte/runtime/lean-tutte.wasm": "c4099517e972b02de1c8767eccd9c68a9bf54462067449496f9626e004127215",
+    "shared/gallery-5NsH6TI9.wasm": "49f59d480c4072a916169c4e4aed3e275e8119dc358a1910ea6fab782a2b23d5",
+    "shared/gallery-FdM2livZ.mjs": "aef592d2df40962eb9ac639e535c8066685df74e5fd896e92fc3fc1c07e0c28a"
   },
-  "receipt": "ca830c369c82a8a5dcf8cf9408aaa50164d5ae5a82c7b54c120c037dbaf2b418",
+  "receipt": "c4453444763d983e6167bc007e56d0806ce2845442e6e900fee80f2cd77cc33b",
   "builder": {
     "definition": {
-      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "engineIdentitySha256": "d5ca725ed736f0505bd0c7bdddd519387c8b8095121fb6543198d2c9009557b2",
       "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
       "outputs": [
         "component-build-engine"
@@ -23,18 +23,18 @@
     },
     "kind": "lean-bridge-builder-identity",
     "lakeSnapshot": {
-      "sha256": "8d7dabf732d488b577ce5a0f80b078f013376d00914de14ff526928b218fdbbc"
+      "sha256": "3498a2c6f3536fb39f9f66db0b94fedd936c3db8b6aa6b069a28204f08e00be0"
     },
     "mode": "isolated",
     "packageSetReceipt": {
-      "sha256": "850ed777c3dc2b75ffb8ee21d86bdd391da87c59ea1d3a392ae7f23c98a7ecb3"
+      "sha256": "c7c2c44f53fc810682b7bfc99558e9ecdc0ad398f51dcb5126c9deaea43da72a"
     },
     "routes": [
       "owned-npm"
     ],
     "schemaVersion": 1,
     "source": {
-      "treeSha256": "6cf668c7a89e8c79018a6dc62e04b3e847eab4a7b0ae4d37ed84b83bf1fb1a94"
+      "treeSha256": "56b5da9aa463817760bd956e50a2b0f29aad393c73a4079039d2e660ec031abf"
     },
     "targets": [
       "npm"

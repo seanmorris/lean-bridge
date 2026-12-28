@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -34,7 +35,7 @@ test("fresh Lean preserves nominal constructor selections and rejects false sour
 	});
 	const reports = process.env.LEAN_BRIDGE_NOMINAL_SUBTYPE_SELECTION_REPORTS;
 	if(reports) await mkdir(reports, { recursive: false });
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2", "bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix, "bin/lean");
 	const extractor = resolve("src/analyze/NativeExports.lean");
 	const environment = { ...process.env, LEAN_PATH: directory, PATH: `${dirname(lean)}:${process.env.PATH ?? "/usr/bin:/bin"}` };
 	const commands = [];
@@ -65,7 +66,7 @@ test("fresh Lean preserves nominal constructor selections and rejects false sour
 		modules.push({ name, sourcePath: `${name}.lean`, sourceSha256: sha256(await readFile(source)), interfaceSha256: identity.interfaceSha256 });
 	}
 	const context = {
-		toolchain: "leanprover/lean4:v4.32.2"
+		toolchain: leanToolchain
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, extractorSha256: sha256(await readFile(extractor))
 		, modules

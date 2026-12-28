@@ -50,6 +50,7 @@ const costSource = readFileSync(
 	new URL("./core-contract-costs.json", import.meta.url), "utf8");
 const measuredBases = Object.freeze([
 	"sampler-max-etime"
+	, "sampler-max-etime-adjusted"
 	, "tap-duration-attributed"
 	, "sampler-max-etime-less-attributed"
 ]);

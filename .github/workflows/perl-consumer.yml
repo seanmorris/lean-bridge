@@ -16,6 +16,7 @@ permissions:
   contents: read
 
 env:
+  LEAN_BRIDGE_CI_TIMINGS: build/ci-command-timings
   LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT: ${{ github.workspace }}/build/consumer-type-surface/receipt.json
   # Reusable workflows do not inherit the caller's environment. Perl jobs need
   # current source plus text evidence metadata, never the retained payload
@@ -339,6 +340,7 @@ jobs:
           node --test --test-name-pattern='unlocked builds reject (new dependencies|target metadata|export contract)' tests/unlocked-component.test.mjs
           node --test tests/elaborated-metadata.test.mjs tests/compiler-variant-metadata.test.mjs tests/compiler-alias-metadata.test.mjs tests/compiler-callable-aliases.test.mjs tests/reviewed-telemetry-aliases.test.mjs tests/owned-aggregate-metadata.test.mjs
           node --test tests/compiler-analysis.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Check captured Lean text generators and generated Lean/C consumers
         env:
           LEAN_BRIDGE_LAKE_GENERATOR_TEST: "1"
@@ -347,6 +349,16 @@ jobs:
         env:
           LEAN_BRIDGE_LAKE_GENERATED_PACKAGES_TEST: "1"
         run: node --test --test-name-pattern='generated native' tests/lake-generated-packages.test.mjs
+      - &upload-command-timings
+        name: Preserve test command timings
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: command-timings-${{ github.job }}-${{ strategy.job-index || 0 }}-${{ github.run_attempt }}
+          path: build/ci-command-timings/*.jsonl
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
 
   perl:
     if: inputs.suite != 'standalone-resources'
@@ -542,6 +554,9 @@ jobs:
           test -s build/recursive/perl-component-collision.json
           test -s build/recursive/perl-composition.json
           test -s build/recursive/perl-documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
+        id: type_corpus_perl
+        continue-on-error: true
       - name: Verify owned Perl values and installed CPAN archives
         env:
           LEAN_BRIDGE_BUILD_BACKEND: host
@@ -581,6 +596,7 @@ jobs:
           test -s build/owned-perl-borrow-packaging/ordinary.json
           test -s build/owned-perl-borrow-packaging/reviewed.json
           test -s build/owned-perl-borrow-packaging/documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload this configuration's real-Lean corpus report
         if: always()
         uses: actions/upload-artifact@v7
@@ -658,6 +674,11 @@ jobs:
       - name: Enforce scripting HostNull support
         if: always() && matrix.configuration == '5.38.2-threaded' && steps.host_null_scripting.outcome != 'success'
         run: exit 1
+      - name: Enforce the Perl corpus comparison
+        # The comparison lets the owned package step run after it fails. Its own result still decides the job.
+        if: always() && steps.type_corpus_perl.outcome != 'success'
+        run: exit 1
+      - *upload-command-timings
 
   perl-receivers:
     if: inputs.suite != 'standalone-resources'

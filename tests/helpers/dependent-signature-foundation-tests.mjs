@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion, leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { declarationRefinements } from "../../src/abi/refinements.mjs";
@@ -57,7 +58,7 @@ const metadataFixture = () => {
 		modules: ["Sample"], exportModules: ["Sample"]
 		, exports: ["Sample.dependent"], resources: [], arities: []
 	}, {
-		toolchain: "leanprover/lean4:v4.32.2", modules: [source]
+		toolchain: leanToolchain, modules: [source]
 		, leanCompilerSha256: hash, extractorSha256: hash
 	});
 	const projection = {
@@ -76,7 +77,7 @@ const metadataFixture = () => {
 		, profile: "component-scalars-v1"
 		, producer: {
 			adapter: "lean-bridge-elaborator", adapterVersion: 2
-			, tool: "Lean", toolVersion: "4.32.2"
+			, tool: "Lean", toolVersion: fixtureLeanVersion
 			, toolchain: request.metadata.toolchain
 			, invocationIdentitySha256: request.metadata.invocationIdentitySha256
 		}

@@ -53,7 +53,7 @@ Turn a rectangle of unequal squares into a circuit. Inspect current balance, bre
 
 Selected theorems: `exported_certificate`, `threeConnectedCheck_sound`, `closed_walk_zero`.
 
-The [proof receipt](../../demos/lean-tutte/runtime/proof-audit.json) records 17 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-tutte/runtime/proof-audit.json) records 17 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-tutte/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-tutte/test.mjs)
 
@@ -71,7 +71,7 @@ A generic weighted-graph solver with a certified shortest-path result.
 
 Selected theorems: `dijkstra_correct`, `dijkstraCsr_correct`.
 
-The [proof receipt](../../demos/lean-dijkstra/runtime/proof-audit.json) records 18 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-dijkstra/runtime/proof-audit.json) records 18 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-dijkstra/benchmark.mjs) · [Correctness tests](../../demos/lean-dijkstra/test.mjs)
 
@@ -90,7 +90,7 @@ Directed reachability across rooms, locks, keys, obstacles, and one-way ledges.
 
 Selected theorems: `floodFillCsr_correct`, `capabilityClosureCsr_correct`.
 
-The [proof receipt](../../demos/lean-flood-fill/runtime/proof-audit.json) records 14 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-flood-fill/runtime/proof-audit.json) records 14 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-flood-fill/benchmark.mjs) · [Correctness tests](../../demos/lean-flood-fill/test.mjs)
 
@@ -112,7 +112,7 @@ A generic checked partition finds when open passages first cross a braided porou
 
 Selected theorems: `solvePartition_correct`, `connected_equivalence`.
 
-The [proof receipt](../../demos/lean-union-find/runtime/proof-audit.json) records 8 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-union-find/runtime/proof-audit.json) records 8 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-union-find/benchmark.mjs) · [Correctness tests](../../demos/lean-union-find/test.mjs)
 
@@ -131,7 +131,7 @@ A generic checked scheduler returns a complete legal order or an explicit direct
 
 Selected theorems: `solve_total`, `solveGraph_total`, `solve_order_correct`, `solve_cycle_correct`.
 
-The [proof receipt](../../demos/lean-topological-sort/runtime/proof-audit.json) records 17 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-topological-sort/runtime/proof-audit.json) records 17 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-topological-sort/benchmark.mjs) · [Correctness tests](../../demos/lean-topological-sort/test.mjs)
 
@@ -149,7 +149,7 @@ One checked byte automaton reports every exact match, including overlaps and dup
 
 Selected theorems: `scan_matches_sound`, `scan_matches_complete`.
 
-The [proof receipt](../../demos/lean-aho-corasick/runtime/proof-audit.json) records 8 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-aho-corasick/runtime/proof-audit.json) records 8 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-aho-corasick/benchmark.mjs) · [Correctness tests](../../demos/lean-aho-corasick/test.mjs)
 
@@ -167,7 +167,7 @@ A bounded key/value cache with proven recency, capacity, and least-recently-used
 
 Selected theorems: `get_valid`, `put_full_evicts_oldest`.
 
-The [proof receipt](../../demos/lean-lru-cache/runtime/proof-audit.json) records 16 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-lru-cache/runtime/proof-audit.json) records 16 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-lru-cache/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-lru-cache/test.mjs)
 
@@ -186,7 +186,7 @@ A checked heuristic guides a generic shortest-path search. Compare its route and
 
 Selected theorems: `solve_total`, `solve_path_shortest`, `solve_unreachable`, `exported_search_correct`.
 
-The [proof receipt](../../demos/lean-a-star/runtime/proof-audit.json) records 22 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-a-star/runtime/proof-audit.json) records 22 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-a-star/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-a-star/test.mjs)
 
@@ -205,7 +205,7 @@ Find every group of mutually dependent modules, then collapse those groups into 
 
 Selected theorems: `solve_total`, `exported_same_iff`, `solve_maximal`, `condensation_acyclic`.
 
-The [proof receipt](../../demos/lean-tarjan/runtime/proof-audit.json) records 28 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-tarjan/runtime/proof-audit.json) records 28 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-tarjan/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-tarjan/test.mjs)
 
@@ -223,7 +223,7 @@ Watch a request burst spend available tokens, then refill over time. Exact integ
 
 Selected theorems: `refill_eq`, `request_valid`, `exportedRun_no_over_admission`, `exportedStep_admitted_iff`.
 
-The [proof receipt](../../demos/lean-token-bucket/runtime/proof-audit.json) records 25 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-token-bucket/runtime/proof-audit.json) records 26 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-token-bucket/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-token-bucket/test.mjs)
 
@@ -242,7 +242,7 @@ Change a connection's capacity and watch the bottleneck move. Lean returns a max
 
 Selected theorems: `solve_total`, `exported_optimal`, `flow_cut_upper_bound`, `matching_cut_edges`.
 
-The [proof receipt](../../demos/lean-dinic/runtime/proof-audit.json) records 31 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-dinic/runtime/proof-audit.json) records 31 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-dinic/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-dinic/test.mjs)
 
@@ -262,7 +262,7 @@ Edit two documents and inspect their smallest insertion/deletion script. Lean pr
 
 Selected theorems: `solve_total`, `exported_shortest`, `exported_patch_reconstructs`, `exported_zero_iff`.
 
-The [proof receipt](../../demos/lean-myers/runtime/proof-audit.json) records 37 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-myers/runtime/proof-audit.json) records 37 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-myers/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-myers/test.mjs)
 
@@ -281,7 +281,7 @@ Drag moving boxes and see one-axis candidates narrowed to exact overlaps. Lean p
 
 Selected theorems: `solve_total`, `exported_candidates_exact`, `exported_overlaps_exact`, `exported_overlaps_unique`.
 
-The [proof receipt](../../demos/lean-sweep-and-prune/runtime/proof-audit.json) records 41 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-sweep-and-prune/runtime/proof-audit.json) records 41 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-sweep-and-prune/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-sweep-and-prune/test.mjs)
 
@@ -301,7 +301,7 @@ Reassign 1,024 real pixel-art PNGs across virtual drives. Compare modulo placeme
 
 Selected theorems: `wins`, `stable`, `remove_only_owner`, `add_only_new`, `exported_owner`.
 
-The [proof receipt](../../demos/lean-rendezvous/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-rendezvous/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-rendezvous/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-rendezvous/test.mjs)
 
@@ -322,7 +322,7 @@ Launch a ball, pause the simulation, and scrub back through its recorded states.
 
 Selected theorems: `capacity`, `newest`, `previous`, `resized`, `exported_push`.
 
-The [proof receipt](../../demos/lean-ring/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-ring/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-ring/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-ring/test.mjs)
 
@@ -342,7 +342,7 @@ Park the aircraft at compatible gates. Large jets need wide stands; internationa
 
 Selected theorems: `cover_bound`, `checked_optimal`, `exported_optimal`.
 
-The [proof receipt](../../demos/lean-matching/runtime/proof-audit.json) records 3 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-matching/runtime/proof-audit.json) records 3 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-matching/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-matching/test.mjs)
 
@@ -360,7 +360,7 @@ Move the endpoints and place obstacles in a voxel grid. A fixed-step sampler can
 
 Selected theorems: `crossing`, `axis`, `axis_order`, `ordered`, `first_obstacle`, `exported_crossings`.
 
-The [proof receipt](../../demos/lean-voxel/runtime/proof-audit.json) records 6 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-voxel/runtime/proof-audit.json) records 6 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-voxel/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-voxel/test.mjs)
 
@@ -378,7 +378,7 @@ Replay the same outage under three retry policies. Watch synchronized bursts spr
 
 Selected theorems: `bounded`, `grows`, `saturated`, `jitter`, `exported_delay`.
 
-The [proof receipt](../../demos/lean-backoff/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-backoff/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-backoff/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-backoff/test.mjs)
 
@@ -395,7 +395,7 @@ Draw a pattern, inspect a cell’s eight neighbors, and step forward to see whic
 
 Selected theorems: `birth`, `survival`, `outside`, `block_stable`, `blinker_cycles`, `exported_step`.
 
-The [proof receipt](../../demos/lean-life/runtime/proof-audit.json) records 6 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-life/runtime/proof-audit.json) records 6 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-life/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-life/test.mjs)
 
@@ -417,7 +417,7 @@ Split a coupon across a cart, return part of a line, and retry the refund. Follo
 
 Selected theorems: `quota_step`, `distribute_spec`, `allocation_exact`, `validate_iff`, `prepared_equivalent`, `refund_checked`, `repeated_return`, `refunds_bounded`, `full_return`.
 
-The [proof receipt](../../demos/lean-discount/runtime/proof-audit.json) records 9 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-discount/runtime/proof-audit.json) records 9 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-discount/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-discount/test.mjs)
 
@@ -437,7 +437,7 @@ Can an editor publish during a freeze? Change the assigned roles and follow each
 
 Selected theorems: `effective_exact`, `prepared_equivalent`, `invalid_rejected`, `evaluate_exact`, `explanation_exact`, `explanation_sorted`, `verdict_exact`, `grant_preserves_access`, `deny_preserves_refusal`.
 
-The [proof receipt](../../demos/lean-policy/runtime/proof-audit.json) records 9 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-policy/runtime/proof-audit.json) records 9 required declarations checked with Lean v4.37.1. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-policy/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-policy/test.mjs)
 

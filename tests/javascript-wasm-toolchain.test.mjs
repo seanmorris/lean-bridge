@@ -13,6 +13,55 @@ import { identifyJavaScriptWasmCompiler, javascriptWasmArchiveMarker, javascript
 	, javascriptWasmCompilerFiles, javascriptWasmOwnedPins as pins, javascriptWasmToolchainMarker
 	, validJavaScriptWasmCompilerIdentity } from "../src/build/javascript-wasm-toolchain.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
+import { phpWasmCopiedPins } from "../src/build/php-wasm-copied-artifacts.mjs";
+import { pinnedCompiledLean } from "../src/build/elaborated-component.mjs";
+import { threadedTaskPatch } from "../src/release/javascript-wasm-task-inputs.mjs";
+
+test("the CLI, compiler inputs, and locked builds use the same Lean sources and patch order", async () => {
+	const file = path => readFile(path, "utf8");
+	const json = async path => JSON.parse(await file(path));
+	const { lean, libuv } = (await json("bridge.config.json")).toolchains;
+	const bootstrap = await file("scripts/bootstrap-toolchains.sh");
+	const nix = await file("nix/wasm-toolchain.nix");
+	const runtime = await file("scripts/lean-runtime-config.sh");
+	const toolchain = "leanprover/lean4:" + lean.version;
+	assert.equal((await file("lean-toolchain")).trim(), toolchain);
+	assert.ok(bootstrap.includes("LEAN_TOOLCHAIN=" + toolchain + "\n"));
+	assert.ok(bootstrap.includes("LEAN_COMMIT=" + lean.commit + "\n"));
+	assert.ok(nix.includes(`leanVersion = "${lean.version.slice(1)}";`));
+	assert.ok(nix.includes(`leanCommit = "${lean.commit}";`));
+	assert.ok(nix.includes(`libuvCommit = "${libuv.commit}";`));
+	const archive = bootstrap.match(/^LEAN_ARCHIVE_SHA256=([0-9a-f]{64})$/mu)[1];
+	assert.ok(nix.includes(`hash = "sha256-${Buffer.from(archive, "hex").toString("base64")}";`));
+	assert.ok(nix.includes(bootstrap.match(/^LEAN_ARCHIVE_API_URL=(.+)$/mu)[1]));
+	assert.ok(runtime.includes("LEAN_WASM_LEAN_COMMIT=" + lean.commit + "\n"));
+	assert.ok(runtime.includes("LEAN_WASM_LIBUV_COMMIT=" + libuv.commit + "\n"));
+	assert.ok((await file("scripts/build-lean-native-runtime.sh")).includes("LEAN_NATIVE_COMMIT=" + lean.commit + "\n"));
+	assert.equal((await json("config/lean-init-sources.v1.json")).leanCommit, lean.commit);
+	assert.equal(pinnedCompiledLean, lean.commit);
+	assert.deepEqual([...runtime.matchAll(/"\$LEAN_WASM_PROJECT_ROOT\/(patches\/[^"]+\.patch)"/gu)].map(m => m[1]), lean.patches);
+	for(const path of ["package.json", "config/cli-package.v1.json"])
+		assert.deepEqual((await json(path)).files.filter(name => name.endsWith(".patch")), lean.patches);
+	const digests = await Promise.all(lean.patches.map(async path => sha256(await readFile(path)) + "\n"));
+	const patchSet = sha256(digests.join(""));
+	assert.equal(threadedTaskPatch, patchSet);
+	for(const target of [pins, phpWasmCopiedPins, (await json("poc/lean-link-spike/graph-lock.json")).runtime])
+	{
+		assert.equal(target.leanCommit, lean.commit);
+		assert.equal(target.patchSetSha256, patchSet);
+	}
+});
+
+test("native runtime derivations configure offline and use the native LLVM archiver", async () => {
+	const flake = await readFile("flake.nix", "utf8");
+	for(const target of ["native-core-artifacts", "php-native-package"])
+	{
+		const block = flake.split(target + " = pkgs.stdenvNoCC.mkDerivation {")[1]?.split("\n          };", 1)[0];
+		const inputs = block?.match(/nativeBuildInputs\s*=\s*with pkgs;\s*\[([^\]]+)\]/u)?.[1];
+		assert.ok(inputs?.replace(/#.*$/gmu, "").split(/\s+/u).includes("git"), target);
+		assert.ok(block.includes("export LEAN_AR='${pkgs.lib.getBin pkgs.llvm}/bin/llvm-ar'"), target);
+	}
+});
 
 const version = `emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) ${pins.emscriptenVersion} (${pins.emscriptenCommit})`;
 const fixture = async (t, archive) => {

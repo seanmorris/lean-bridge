@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { cp, copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
@@ -88,7 +89,7 @@ end Bad`;
 		const declaration = "Bad." + name;
 		const compile = compileHostSources({ app: await mkdtemp(join(root, "bad-"))
 			, ir: null, environment: env, python: py && python
-			, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+			, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 			, sources: [{ module: "Bad", source }]
 			, projectContract: { modules: ["Bad"], exports: [declaration]
 				, taskExports: [declaration]
@@ -103,7 +104,7 @@ end Bad`;
 	const name = "Bad.different";
 	const simple = await compileHostSources({ app: await mkdtemp(join(root, "previous-"))
 		, ir: null, environment: env
-		, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
+		, leanPrefix: resolve(env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)
 		, sources: [{ module: "Bad", source }]
 		, projectContract: { modules: ["Bad"], exports: [name], taskExports: [name]
 			, component: { id: "old@1.0.0", name: "old", version: "1.0.0" } }

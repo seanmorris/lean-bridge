@@ -24,15 +24,39 @@ on:
       - '!docs/**/*.md'
       - 'docs/evidence/**'
   workflow_dispatch:
+    inputs:
+      lane:
+        description: Run all checks or diagnose one lane
+        type: choice
+        default: full
+        options:
+          - full
+          - 'c-family'
+          - 'python'
+          - 'rust'
+          - 'dotnet'
+          - 'jvm'
+          - 'ruby'
+          - 'node'
+          - 'browser'
+          - 'php-native'
+          - 'php-wasm'
+          - 'wit-wasi'
+          - 'documentation'
+      pair_python:
+        description: Compare paired 3.11 and 3.12 checks (Python diagnostic only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: consumer-contract-${{ github.ref }}
+  group: consumer-contract-${{ github.ref }}${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && format('-diagnostic-{0}', inputs.lane) || '' }}
   cancel-in-progress: true
 
 env:
+  LEAN_BRIDGE_CI_TIMINGS: build/ci-command-timings
   NODE_VERSION: "22"
   LEAN_BRIDGE_CONSUMER_PERFORMANCE_DIR: build/consumer-ci/performance
   # Consumer jobs need current source and evidence metadata, not the
@@ -115,6 +139,7 @@ jobs:
   callback-runtime:
     name: Prepare browser runtime for installed callback tests
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 60
     env:
       EMCC_CORES: "2"
@@ -197,10 +222,68 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
+  php-wasm-runtime:
+    name: Prepare Lean runtime for PHP-Wasm consumers
+    runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
+    timeout-minutes: 60
+    env:
+      EMCC_CORES: "2"
+      LEAN_WASM_RUNTIME_PROFILE: browser
+      LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
+      LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - *warm-attributes
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
+          sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+      - uses: ./.github/actions/bounded-apt
+      - name: Install runtime build prerequisites
+        timeout-minutes: 20
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential autoconf automake bison flex gperf libtool re2c cmake git jq libgmp-dev libuv1-dev m4 pkg-config python3 ripgrep zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          bash scripts/bootstrap-php-wasm-ci.sh --compiler-only
+          bash scripts/bootstrap-toolchains.sh
+      - name: Compile the PHP-Wasm target archives once
+        id: pack
+        shell: bash
+        run: |
+          mkdir -p build
+          export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
+          bash scripts/build-lean-runtime.sh 2>&1 | tee build/php-wasm-runtime.log
+          bash .github/actions/php-wasm-runtime/archive.sh pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: php-wasm-runtime-${{ github.sha }}
+          path: ${{ runner.temp }}/php-wasm-runtime/runtime.tar.gz
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
+
   type-surface-authentication:
     name: Type-surface evidence authentication
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    outputs:
+      native: ${{ steps.selection.outputs.native }}
+      managed: ${{ steps.selection.outputs.managed }}
+      labels: ${{ steps.selection.outputs.labels }}
     steps:
       - name: Free hosted runner disk for the evidence checkout
         run: |
@@ -222,15 +305,22 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - name: Select the consumer diagnostic
+        id: selection
+        env:
+          CI_SELECTION: ${{ inputs.lane }}
+        run: node scripts/ci-selection.mjs consumer
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
       - name: Check live checkout and package routing before consumer builds
         run: |
+          node scripts/ci-preflight.mjs --routing
           node scripts/audit-ci-provisioning.mjs
           node --test tests/helpers/ci-provisioning-tests.mjs
           node --test tests/helpers/perl-history-checkout-tests.mjs
           node --test --test-name-pattern='^Perl receiver CI ' tests/owned-perl-receiver-ci.test.mjs
           node --test --test-name-pattern='^combined .* CI ' tests/multi-profile-project.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Authenticate the exact type-surface corpus once
         run: |
           node scripts/create-core-type-surface-evidence-receipt.mjs \
@@ -245,11 +335,22 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 7
+      - &upload-command-timings
+        name: Preserve test command timings
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: command-timings-${{ github.job }}-${{ strategy.job-index || 0 }}-${{ github.run_attempt }}
+          path: build/ci-command-timings/*.jsonl
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
 
   reviewed-ir-admission:
     name: Reviewed IR admission corpus
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 60
     steps:
       - *warm-attributes
@@ -282,6 +383,7 @@ jobs:
           source scripts/env.sh
           npm run test:type-corpus:reviewed
           LEAN_BRIDGE_REVIEWED_SUBTYPE_LEAN_TEST=1 LEAN_BRIDGE_REVIEWED_SOURCE_TEST=1 node --test tests/reviewed-source-build.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Preserve reviewed admission evidence
         if: always()
         uses: actions/upload-artifact@v7
@@ -291,10 +393,12 @@ jobs:
           if-no-files-found: error
           overwrite: true
           retention-days: 30
+      - *upload-command-timings
 
   nix-cache:
     name: Signed Nix cache recipes
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 20
     steps:
       - *warm-attributes
@@ -345,6 +449,7 @@ jobs:
     outputs:
       installed: ${{ steps.coverage.outputs.installed }}
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'documentation'
     steps:
       - name: Free hosted runner disk before history-aware sparse checkout
         run: |
@@ -397,6 +502,7 @@ jobs:
   owned-javascript-wasm:
     name: Owned JavaScript and production Wasm runtime
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     env:
       LEAN_BRIDGE_OWNED_JS_WASM_TEST: "1"
@@ -669,6 +775,7 @@ jobs:
   owned-javascript-receivers:
     name: JavaScript and TypeScript receiver packages
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     env:
       EMCC_CORES: "2"
@@ -1775,6 +1882,7 @@ jobs:
     name: Node and browser npm consumers
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'node'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
     # Exact run 42760217472 reached 330 minutes and was cancelled in its final
@@ -1857,9 +1965,6 @@ jobs:
           LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
           LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy
         run: |
-          node --test tests/component-publication.test.mjs
-          node --test tests/lake-wasm.test.mjs
-          node --test tests/unlocked-component.test.mjs
           node --test tests/scalar-fin-rejection.test.mjs
           test -s build/scalar-fin-rejection/report.json
           node --test tests/generic-records.test.mjs
@@ -1872,7 +1977,7 @@ jobs:
           test -s build/checked-records/npm.json
           test -s build/checked-records/reviewed-npm.json
           test -s build/checked-records/result-only-npm.json
-          node --test --test-name-pattern='npm releases|publication dry run' tests/lake-generated-packages.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require ordinary and reviewed structural Subtypes in Node and three browsers
         id: structural_subtype_npm
         timeout-minutes: 60
@@ -2094,6 +2199,7 @@ jobs:
           test -s build/char-npm/report.json
           test -s build/type-corpus/browser-javascript-browser-react-browser-worker-node-javascript-node-typescript.json
           test -s build/type-corpus/reviewed-wasm-browser-javascript-browser-react-browser-worker-node-javascript-node-typescript.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require explicit HostNull in Node, TypeScript and three browsers
         id: host_null_npm
         continue-on-error: true
@@ -2193,11 +2299,13 @@ jobs:
           path: build/documentation-consumer-acceptance
           if-no-files-found: warn
           retention-days: 30
+      - *upload-command-timings
 
   projection-runtime:
     name: Prepare the locked runtime for Fin and combined installations
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 90
     outputs:
       sha256: ${{ steps.pack.outputs.sha256 }}
@@ -2249,6 +2357,78 @@ jobs:
           retention-days: 7
           overwrite: true
           if-no-files-found: error
+
+  npm-publication:
+    name: Test npm publication and relocation
+    needs: [type-surface-authentication, projection-runtime]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
+    steps:
+      - name: Free hosted runner disk before Nix-backed builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - *warm-attributes
+      - name: Check out the exact revision
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
+          sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
+      - name: Confirm the Nix consumer source closure is sparse and bounded
+        run: bash scripts/check-consumer-source-closure.sh
+      - name: Restore the authenticated type-surface receipt
+        uses: actions/download-artifact@v8
+        with:
+          name: consumer-type-surface-${{ github.sha }}
+          path: build/consumer-type-surface
+      - name: Bind the authenticated type-surface receipt
+        run: echo "LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=$GITHUB_WORKSPACE/build/consumer-type-surface/receipt.json" >> "$GITHUB_ENV"
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+      - name: Install dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Bound apt network waits
+        uses: ./.github/actions/bounded-apt
+        timeout-minutes: 1
+      - name: Install archive acceptance tools
+        timeout-minutes: 20
+        run: sudo apt-get update && sudo apt-get install -y xz-utils zstd ripgrep
+      - name: Prepare Lean before the Node package suite
+        timeout-minutes: 20
+        run: bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Restore the verified prepared runtime
+        uses: ./.github/actions/projection-runtime
+        with:
+          sha256: ${{ needs.projection-runtime.outputs.sha256 }}
+      - name: Build the publication engine
+        run: nix build .#component-build-engine --out-link build/locked-lake-engine
+      - name: Compile projects and check npm publication dry runs
+        env:
+          LEAN_BRIDGE_LAKE_WASM_TEST: "1"
+          LEAN_BRIDGE_LAKE_GENERATED_PACKAGES_TEST: "1"
+          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine
+          LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy
+        run: |
+          node --test tests/component-publication.test.mjs
+          node --test tests/lake-wasm.test.mjs
+          node --test tests/unlocked-component.test.mjs
+          node --test --test-name-pattern='npm releases|publication dry run' tests/lake-generated-packages.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
+      - *upload-command-timings
 
   combined-native-projection:
     name: Install one captured API across package ecosystems
@@ -2440,6 +2620,7 @@ jobs:
     name: Browser npm boundary
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'browser'
     timeout-minutes: 120
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -2509,6 +2690,7 @@ jobs:
   owned-php-callback-results:
     name: Native PHP callback-result acceptance
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     steps:
       - name: Free hosted runner disk before history-aware sparse checkout
@@ -2617,6 +2799,7 @@ jobs:
   php-receivers:
     name: Native PHP receiver methods and properties
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 90
     steps:
       - name: Free hosted runner disk before receiver package builds
@@ -2696,7 +2879,7 @@ jobs:
 
   php-wasm-receivers:
     name: PHP-Wasm receiver packages
-    needs: type-surface-authentication
+    needs: [type-surface-authentication, php-wasm-runtime]
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -2761,6 +2944,9 @@ jobs:
             sudo phpdismod -s cli xdebug
           fi
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
+      - uses: ./.github/actions/php-wasm-runtime
+        with:
+          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}
       - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host
         timeout-minutes: 20
         run: |
@@ -2770,7 +2956,6 @@ jobs:
           bash scripts/bootstrap-php-wasm-ci.sh
           bash scripts/bootstrap-toolchains.sh
           export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
-          bash scripts/build-lean-runtime.sh
           source scripts/env.sh
           node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/php-wasm-receiver-input");'
       - name: Verify PHP-Wasm receivers and installed npm and Composer packages
@@ -2813,7 +2998,7 @@ jobs:
 
   php-wasm-callback-results:
     name: PHP-Wasm callback-result packages
-    needs: type-surface-authentication
+    needs: [type-surface-authentication, php-wasm-runtime]
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -2887,6 +3072,9 @@ jobs:
             sudo phpdismod -s cli xdebug
           fi
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
+      - uses: ./.github/actions/php-wasm-runtime
+        with:
+          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}
       - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host
         timeout-minutes: 20
         run: |
@@ -2896,7 +3084,6 @@ jobs:
           bash scripts/bootstrap-php-wasm-ci.sh
           bash scripts/bootstrap-toolchains.sh
           export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
-          bash scripts/build-lean-runtime.sh
           source scripts/env.sh
           node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/php-wasm-callback-result-input");'
       - name: Verify callback-result owners and installed packages
@@ -2917,6 +3104,7 @@ jobs:
           test -s build/owned-php-wasm-callback-results/host-packages.json
           test -s build/owned-php-wasm-callback-results/combined-packages.json
           npm run test:owned-php-wasm-callback-evidence
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Preserve PHP-Wasm callback-result acceptance
         if: always()
         uses: actions/upload-artifact@v7
@@ -2928,10 +3116,13 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - *upload-command-timings
+
   php-consumers:
     name: Native PHP
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'php-native'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
     # Native PHP installed acceptance runs alone; PHP-Wasm has its own job (#1450).
@@ -3101,6 +3292,7 @@ jobs:
           test -s build/lists/php-native.json
           test -s build/type-corpus/php-native.json
           test -s build/type-corpus/reviewed-native-php-native.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Execute owned native PHP values and source-free Composer releases
         id: owned_php
         continue-on-error: true
@@ -3139,6 +3331,7 @@ jobs:
           test -s build/owned-php-borrow-packaging/ordinary.json
           test -s build/owned-php-borrow-packaging/reviewed.json
           test -s build/owned-php-borrow-packaging/documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal native PHP packages
         id: nominal_php
         timeout-minutes: 45
@@ -3263,11 +3456,13 @@ jobs:
       - name: Enforce PHP support
         if: always() && (steps.consumer.outcome != 'success' || steps.ordinary_php.outcome != 'success' || steps.type_corpus_php_native.outcome != 'success' || steps.owned_php.outcome != 'success' || steps.nominal_php.outcome != 'success')
         run: exit 1
+      - *upload-command-timings
 
   php-wasm-consumers:
     name: PHP-Wasm
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'php-wasm'
     # Transport and ownership ran in 115 minutes in run 38474413393; corpus lanes run independently.
     timeout-minutes: 240
     steps:
@@ -3427,6 +3622,7 @@ jobs:
           test -s build/owned-php-wasm-transfers/reviewed.json
           test -s build/owned-php-wasm-transfers/packages.json
           test -s build/owned-php-wasm-transfers/documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload owned PHP-Wasm execution evidence
         if: always()
         uses: actions/upload-artifact@v7
@@ -3492,10 +3688,11 @@ jobs:
       - name: Enforce PHP support
         if: always() && (steps.consumer.outcome != 'success' || steps.copied_zend.outcome != 'success' || steps.ordinary_php_wasm.outcome != 'success' || steps.direct_proof_php.outcome != 'success' || steps.optional_parameters_php.outcome != 'success' || steps.owned_php_wasm.outcome != 'success')
         run: exit 1
+      - *upload-command-timings
 
   php-wasm-corpus:
     name: PHP-Wasm corpus (${{ matrix.profile }})
-    needs: type-surface-authentication
+    needs: [type-surface-authentication, php-wasm-runtime]
     runs-on: ubuntu-24.04
     # The former 330-minute job timed out while compiling its last suite, after all earlier suites passed.
     timeout-minutes: 240
@@ -3579,6 +3776,9 @@ jobs:
             sudo phpdismod -s cli xdebug
           fi
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
+      - uses: ./.github/actions/php-wasm-runtime
+        with:
+          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}
       - name: Install Chromium for installed corpus checks
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium
@@ -3594,7 +3794,7 @@ jobs:
           bash scripts/bootstrap-php-wasm-ci.sh 2>&1 | tee build/php-wasm-corpus-host.log
           bash scripts/bootstrap-toolchains.sh
           export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
-          bash scripts/build-lean-runtime.sh 2>&1 | tee build/php-wasm-corpus-runtime.log
+          cp build/php-wasm-runtime.log build/php-wasm-corpus-runtime.log
       - name: Compare installed PHP-Wasm value packages with the shared Lean corpus
         id: type_corpus_php_wasm
         if: matrix.profile == 'values'
@@ -3630,6 +3830,7 @@ jobs:
           test -s build/owned-wasm32/owned-aggregates.json
           test -s build/type-corpus/php-wasm.json
           test -s build/type-corpus/reviewed-wasm-php-wasm.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Compare installed PHP-Wasm graph packages with the shared Lean corpus
         id: type_corpus_php_wasm_graph
         if: matrix.profile == 'values-graph'
@@ -3669,6 +3870,7 @@ jobs:
           LEAN_BRIDGE_PHP_WASM_COLLECTION_TEST=1 node --test --test-concurrency=1 tests/php-wasm-collections.test.mjs tests/php-wasm-collection-contract.test.mjs tests/php-wasm-collection-zend.test.mjs
           test -s build/collections/php-wasm.json
           test -s build/collections/php-wasm-zend-faults.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Compare installed PHP-Wasm refinements with the shared Lean corpus
         id: refinements_php_wasm
         if: matrix.profile == 'refinements'
@@ -3701,6 +3903,7 @@ jobs:
           LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME=build/php-wasm-subtype-entry-input/php-wasm-runtime LEAN_BRIDGE_DEPENDENT_FIN_PROFILES=php-wasm LEAN_BRIDGE_REVIEWED_DEPENDENT_FIN_PROFILES=php-wasm node --test tests/managed-dependent-fin.test.mjs
           test -s build/managed-dependent-fin/php-wasm.json
           test -s build/managed-dependent-fin/reviewed-php-wasm.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload PHP-Wasm value corpus evidence
         if: always() && matrix.profile == 'values'
         uses: actions/upload-artifact@v7
@@ -3804,10 +4007,11 @@ jobs:
       - name: Enforce PHP-Wasm corpus
         if: always() && ((matrix.profile == 'values' && steps.type_corpus_php_wasm.outcome != 'success') || (matrix.profile == 'values-graph' && steps.type_corpus_php_wasm_graph.outcome != 'success') || (matrix.profile == 'refinements' && steps.refinements_php_wasm.outcome != 'success'))
         run: exit 1
+      - *upload-command-timings
 
   php-wasm-observations:
-    name: Combine PHP-Wasm acceptance observations
-    if: always()
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no php-wasm-observations)' || 'Combine PHP-Wasm acceptance observations' }}
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane)
     needs: [php-wasm-consumers, php-wasm-corpus]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -3821,6 +4025,7 @@ jobs:
           # The aggregator executes only this reporter and its support contract.
           sparse-checkout: |
             /scripts/consumer-ci.mjs
+            /scripts/lib/consumer-baselines.mjs
             /src/adoption/consumer-support.mjs
             /docs/consumer-support.v1.json
           sparse-checkout-cone-mode: false
@@ -3862,7 +4067,7 @@ jobs:
 
   php-multi-profile:
     name: PHP-Wasm mixed-profile release
-    needs: type-surface-authentication
+    needs: [type-surface-authentication, php-wasm-runtime]
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -3932,12 +4137,14 @@ jobs:
             sudo phpdismod -s cli xdebug
           fi
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
+      - uses: ./.github/actions/php-wasm-runtime
+        with:
+          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}
       - name: Prepare the pinned PHP-Wasm and Lean runtimes
         run: |
           bash scripts/bootstrap-php-wasm-ci.sh
           bash scripts/bootstrap-toolchains.sh
           export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
-          bash scripts/build-lean-runtime.sh
       - name: Combine PHP-Wasm with native PHP and JavaScript from one captured API
         run: |
           bash scripts/retry-lean-bootstrap-ci.sh nix build .#universal-core-artifacts --out-link build/php-multi-runtime
@@ -3945,11 +4152,14 @@ jobs:
           source scripts/env.sh
           node --test tests/php-wasm-multi-profile.test.mjs
           LEAN_BRIDGE_REVIEWED_MULTI_PROFILE_TEST=1 node --test tests/php-wasm-multi-profile.test.mjs
+        shell: bash .github/actions/independent-checks/run.sh {0}
+      - *upload-command-timings
 
   native-c-family-values:
     name: C and C++ copied, callback and owned packages
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 240
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -4142,6 +4352,7 @@ jobs:
           test -s build/recursive/c-family.json
           test -s build/type-corpus/c-cpp.json
           test -s build/type-corpus/reviewed-native-c-cpp.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload copied, callback and owned C/C++ observations
         if: always()
         uses: actions/upload-artifact@v7
@@ -4199,13 +4410,18 @@ jobs:
             build/recursive/c-family.json
           if-no-files-found: error
           retention-days: 30
+      - *upload-command-timings
 
   native-consumers:
     name: Native consumer (${{ matrix.profile }})
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'c-family' || inputs.lane == 'python' || inputs.lane == 'rust'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
+      LEAN_BRIDGE_CI_FAMILY: native
+      LEAN_BRIDGE_CI_PROFILE: ${{ matrix.profile }}
+      LEAN_BRIDGE_CI_FOCUSED: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' }}
     # The four-hour job limit interrupted C/C++ (37873560469), Python (42435025687),
     # and Rust (50706722572). Keep the individual step limits within this budget.
     timeout-minutes: 360
@@ -4213,13 +4429,8 @@ jobs:
       fail-fast: false
       matrix:
         profile: [c-family, python, rust]
-        include:
-          - profile: c-family
-            consumers: c cpp
-          - profile: python
-            consumers: python
-          - profile: rust
-            consumers: rust
+        exclude: ${{ fromJSON(needs.type-surface-authentication.outputs.native) }}
+        include: ${{ fromJSON(needs.type-surface-authentication.outputs.labels) }}
     steps:
       - name: Free hosted runner disk before Nix-backed builds
         shell: bash
@@ -4310,7 +4521,7 @@ jobs:
       - name: Install every package and execute real Lean
         id: consumer
         continue-on-error: true
-        run: npm run test:consumer:native
+        run: node scripts/consumer-ci.mjs baseline
       - name: Exercise installed Lean tasks and pull streams through C11
         id: c_tasks
         if: matrix.profile == 'c-family'
@@ -4400,6 +4611,7 @@ jobs:
           npm run test:c-resource-error-owner
           npm run test:c-host-records
           npm run test:cpp-host-records
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Preserve installed task resource releases
         if: ${{ !cancelled() && steps.task_resources.outcome == 'success' }}
         uses: actions/upload-artifact@v7
@@ -4526,6 +4738,7 @@ jobs:
           test -s build/variants/cpp.json
           LEAN_BRIDGE_C_VARIANT_TEST=1 node --test tests/c-variants.test.mjs
           test -s build/variants/c.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Upload installed C and C++ corpus observations
         if: always() && matrix.profile == 'c-family'
         uses: actions/upload-artifact@v7
@@ -4581,6 +4794,7 @@ jobs:
         if: matrix.profile == 'python'
         continue-on-error: true
         env:
+          LEAN_BRIDGE_PYTHON_WORKERS: ${{ github.event_name == 'workflow_dispatch' && inputs.lane == 'python' && inputs.pair_python && '2' || '1' }}
           LEAN_BRIDGE_BUILD_BACKEND: host
           LEAN_BRIDGE_PYTHON: ${{ steps.collection_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.collection_python311.outputs.python-path }}", "${{ steps.collection_python312.outputs.python-path }}"]'
@@ -4607,15 +4821,13 @@ jobs:
           test -s build/native-fin/python-reviewed.json
           LEAN_BRIDGE_SPECIALIZATION_PROFILES=python node --test tests/native-specializations.test.mjs
           test -s build/native-specializations/python.json
-          LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs
+          LEAN_BRIDGE_GENERIC_RECORD_PYTHON312="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs
           test -s build/generic-records/python.json
           test -s build/generic-records/specialized-python.json
-          LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs
-          test -s build/generic-records/array-python.json
-          LEAN_BRIDGE_PYTHON="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT=build/generic-records/specialized-python312.json LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs
           test -s build/generic-records/python312.json
           test -s build/generic-records/specialized-python312.json
-          LEAN_BRIDGE_PYTHON="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_ARRAY_REPORT=build/generic-records/array-python312.json LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs
+          LEAN_BRIDGE_GENERIC_RECORD_PYTHON312="${{ steps.collection_python312.outputs.python-path }}" LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs
+          test -s build/generic-records/array-python.json
           test -s build/generic-records/array-python312.json
           LEAN_BRIDGE_DEPENDENT_FIN_PROFILES=python LEAN_BRIDGE_REVIEWED_DEPENDENT_FIN_PROFILES=python node --test tests/managed-dependent-fin.test.mjs
           test -s build/managed-dependent-fin/python.json
@@ -4726,6 +4938,7 @@ jobs:
           test -s build/owned-python-packaging/scalars-reviewed.json
           test -s build/type-corpus/python.json
           test -s build/type-corpus/reviewed-native-python.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal Python packages on both interpreter floors
         if: matrix.profile == 'python'
         timeout-minutes: 45
@@ -4854,6 +5067,7 @@ jobs:
           node scripts/warm-rust-task-deps.mjs
           CARGO_NET_OFFLINE=true node --test --test-concurrency=1 tests/helpers/rust-task-installed.mjs
           CARGO_NET_OFFLINE=true npm run test:rust-host-records
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Retain the installed Rust task release and receipts
         if: ${{ !cancelled() && steps.rust_tasks.outcome == 'success' }}
         uses: actions/upload-artifact@v7
@@ -4981,6 +5195,7 @@ jobs:
           test -s build/collections/rust.json
           test -s build/type-corpus/rust.json
           test -s build/type-corpus/reviewed-native-rust.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal Rust packages on the pinned toolchain
         if: matrix.profile == 'rust'
         timeout-minutes: 45
@@ -5143,8 +5358,7 @@ jobs:
               consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON_LIST_TEST=1 node --test tests/python-lists.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON_ALIAS_TEST=1 node --test tests/python-aliases.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON_FIN_TEST=1 node --test tests/python-fin.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_SPECIALIZATION_PROFILES=python node --test tests/native-specializations.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_REPORT=build/generic-records/python312.json LEAN_BRIDGE_GENERIC_RECORD_SPECIALIZED_REPORT=build/generic-records/specialized-python312.json LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_ARRAY_REPORT=build/generic-records/array-python312.json LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs"
+              consumer_command="$consumer_command && LEAN_BRIDGE_SPECIALIZATION_PROFILES=python node --test tests/native-specializations.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_PYTHON312='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_PROFILES=python node --test --test-name-pattern='relocated source-free native packages construct' tests/generic-records.test.mjs && LEAN_BRIDGE_GENERIC_RECORD_PYTHON312='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_GENERIC_RECORD_ARRAY_PROFILES=python node --test --test-concurrency=1 tests/generic-record-arrays.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DEPENDENT_FIN_PROFILES=python LEAN_BRIDGE_REVIEWED_DEPENDENT_FIN_PROFILES=python node --test tests/managed-dependent-fin.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_FIN_CONTAINER_PROFILES=python LEAN_BRIDGE_REVIEWED_FIN_CONTAINER_PROFILES=python node --test tests/native-fin-containers.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_PYTHON='${{ steps.collection_python311.outputs.python-path }}' LEAN_BRIDGE_FIN_CONTAINER_EDGE_PROFILES=python LEAN_BRIDGE_FIN_CONTAINER_EDGE_DISPATCH=1 LEAN_BRIDGE_FIN_CONTAINER_EDGE_REPORT=build/native-fin-container-edges/edges-python311.json node --test --test-concurrency=1 --test-name-pattern='^installed source-free native packages execute zero-bound and nested-position Fin edge cases$' tests/fin-container-edges.test.mjs && node scripts/check-fin-container-foreign-report.mjs python build/native-fin-container-edges/edges-python311.json --python 3.11 && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' LEAN_BRIDGE_FIN_CONTAINER_EDGE_PROFILES=python LEAN_BRIDGE_FIN_CONTAINER_EDGE_DISPATCH=1 LEAN_BRIDGE_FIN_CONTAINER_EDGE_REPORT=build/native-fin-container-edges/edges-python312.json node --test --test-concurrency=1 --test-name-pattern='^installed source-free native packages execute zero-bound and nested-position Fin edge cases$' tests/fin-container-edges.test.mjs && node scripts/check-fin-container-foreign-report.mjs python build/native-fin-container-edges/edges-python312.json --python 3.12 && LEAN_BRIDGE_FIN_PRODUCT_PROFILES=python LEAN_BRIDGE_REVIEWED_FIN_PRODUCT_PROFILES=python node --test tests/native-fin-products.test.mjs && LEAN_BRIDGE_PYTHON='${{ steps.collection_python311.outputs.python-path }}' bash scripts/run-fin-late-native-ci.sh python311 && LEAN_BRIDGE_PYTHON='${{ steps.collection_python312.outputs.python-path }}' bash scripts/run-fin-late-native-ci.sh python312"
@@ -5277,13 +5491,18 @@ jobs:
       - name: Enforce installed C and C++ task results
         if: ${{ !cancelled() && matrix.profile == 'c-family' && (steps.c_tasks.outcome != 'success' || steps.cpp_tasks.outcome != 'success' || steps.task_integers.outcome != 'success' || steps.task_resources.outcome != 'success') }}
         run: exit 1
+      - *upload-command-timings
 
   managed-consumers:
     name: Managed consumer (${{ matrix.profile }})
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'dotnet' || inputs.lane == 'jvm' || inputs.lane == 'ruby'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
+      LEAN_BRIDGE_CI_FAMILY: managed
+      LEAN_BRIDGE_CI_PROFILE: ${{ matrix.profile }}
+      LEAN_BRIDGE_CI_FOCUSED: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' }}
     # Ruby completed its corpus and nominal package gates after 238 minutes in
     # run 42344727501/job 128323854052; 240 minutes cancelled the first late
     # qualification. Keep the complete matrix below GitHub's six-hour ceiling.
@@ -5292,6 +5511,7 @@ jobs:
       fail-fast: false
       matrix:
         profile: [dotnet, jvm, ruby]
+        exclude: ${{ fromJSON(needs.type-surface-authentication.outputs.managed) }}
     steps:
       - name: Free hosted runner disk before Nix-backed builds
         shell: bash
@@ -5429,7 +5649,7 @@ jobs:
       - name: Restore packages and execute real Lean
         id: consumer
         continue-on-error: true
-        run: npm run test:consumer:managed
+        run: node scripts/consumer-ci.mjs baseline
       - name: Compile ordinary Lean APIs and install relocated NuGet releases
         if: matrix.profile == 'dotnet'
         id: ordinary_dotnet
@@ -5472,44 +5692,6 @@ jobs:
           test -s build/structured-callables/dotnet.json
           LEAN_BRIDGE_DOTNET_RECURSIVE_CALLABLE_TEST=1 node --test tests/dotnet-recursive-callables.test.mjs
           test -s build/recursive-callables/dotnet.json
-          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-runtime.test.mjs tests/owned-dotnet-layout.test.mjs tests/owned-dotnet-values.test.mjs tests/owned-dotnet-conversions.test.mjs
-          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-callables.test.mjs tests/owned-dotnet-callback-signatures.test.mjs tests/owned-dotnet-package.test.mjs
-          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-packaging.test.mjs tests/owned-dotnet-coexistence.test.mjs
-          test -s build/owned-dotnet-packaging/compositions-ordinary.json
-          test -s build/owned-dotnet-packaging/compositions-reviewed.json
-          test -s build/owned-dotnet-packaging/scalars-ordinary.json
-          test -s build/owned-dotnet-packaging/scalars-reviewed.json
-          test -s build/owned-dotnet-packaging/coexistence.json
-          npm run test:owned-dotnet-transfers
-          npm run test:owned-dotnet-borrows > build/owned-dotnet-borrows.log 2>&1
-          cat build/owned-dotnet-borrows.log
-          rg '^# pass 7$' build/owned-dotnet-borrows.log
-          rg '^# fail 0$' build/owned-dotnet-borrows.log
-          rg '^# skipped 0$' build/owned-dotnet-borrows.log
-          test -s build/owned-dotnet-borrows/ordinary.json
-          test -s build/owned-dotnet-borrows/reviewed.json
-          test -s build/owned-dotnet-borrows/borrow-only.json
-          test -s build/owned-dotnet-borrow-packaging/ordinary.json
-          test -s build/owned-dotnet-borrow-packaging/reviewed.json
-          npm run test:owned-dotnet-receivers > build/owned-dotnet-receivers.log 2>&1
-          cat build/owned-dotnet-receivers.log
-          rg '^# tests 10$' build/owned-dotnet-receivers.log
-          rg '^# pass 10$' build/owned-dotnet-receivers.log
-          rg '^# fail 0$' build/owned-dotnet-receivers.log
-          rg '^# cancelled 0$' build/owned-dotnet-receivers.log
-          rg '^# skipped 0$' build/owned-dotnet-receivers.log
-          test -s build/owned-dotnet-receivers/ordinary.json
-          test -s build/owned-dotnet-receivers/ordinary-package.json
-          test -s build/owned-dotnet-receivers/ordinary-plain.json
-          test -s build/owned-dotnet-receivers/ordinary-consuming.json
-          test -s build/owned-dotnet-receivers/reviewed.json
-          test -s build/owned-dotnet-receivers/reviewed-package.json
-          test -s build/owned-dotnet-receivers/reviewed-plain.json
-          test -s build/owned-dotnet-receivers/reviewed-consuming.json
-          test -s build/owned-dotnet-transfers/ordinary.json
-          test -s build/owned-dotnet-transfers/reviewed.json
-          test -s build/owned-dotnet-transfer-packaging/ordinary.json
-          test -s build/owned-dotnet-transfer-packaging/reviewed.json
           LEAN_BRIDGE_DOTNET_COMPOUND_TEST=1 node --test tests/dotnet-compounds.test.mjs tests/dotnet-compound-contract.test.mjs
           test -s build/compounds/dotnet.json
           LEAN_BRIDGE_DOTNET_LIST_TEST=1 node --test tests/dotnet-lists.test.mjs tests/dotnet-list-contract.test.mjs
@@ -5578,6 +5760,7 @@ jobs:
           test -s build/recursive/dotnet-conflicts.json
           test -s build/type-corpus/dotnet.json
           test -s build/type-corpus/reviewed-native-dotnet.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal C# packages on the pinned SDK
         if: matrix.profile == 'dotnet'
         timeout-minutes: 45
@@ -5648,21 +5831,6 @@ jobs:
             build/recursive/dotnet-composition.json
             build/recursive/dotnet-reproducibility.json
             build/recursive/dotnet-conflicts.json
-            build/owned-dotnet-runtime/
-            build/owned-dotnet-layout/
-            build/owned-dotnet-values/
-            build/owned-dotnet-conversions/
-            build/owned-dotnet-callables/
-            build/owned-dotnet-callback-signatures/
-            build/owned-dotnet-loading/
-            build/owned-dotnet-packaging/
-            build/owned-dotnet-transfers/
-            build/owned-dotnet-transfer-packaging/
-            build/owned-dotnet-borrows/
-            build/owned-dotnet-borrow-packaging/
-            build/owned-dotnet-borrows.log
-            build/owned-dotnet-receivers/
-            build/owned-dotnet-receivers.log
           if-no-files-found: error
           overwrite: true
           retention-days: 30
@@ -5689,6 +5857,7 @@ jobs:
           export LEAN_BRIDGE_JVM_IO_M2_SEED="$RUNNER_TEMP/jvm-record-m2"
           node scripts/seed-candidate-jvm-maven.mjs "$LEAN_BRIDGE_CONSUMER_MAVEN_FEED" "$LEAN_BRIDGE_JVM_IO_M2_SEED"
           npm run test:jvm-host-records
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Compare isolated Java and Kotlin corpus consumers with fresh Lean
         if: matrix.profile == 'jvm'
         id: type_corpus_jvm
@@ -5793,6 +5962,7 @@ jobs:
           test -s build/collections/jvm.json
           test -s build/type-corpus/java-kotlin.json
           test -s build/type-corpus/reviewed-native-java-kotlin.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal Java and Kotlin packages
         if: matrix.profile == 'jvm'
         id: nominal_jvm
@@ -6017,6 +6187,7 @@ jobs:
           test -s build/collections/ruby.json
           test -s build/type-corpus/ruby.json
           test -s build/type-corpus/reviewed-native-ruby.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Require nominal Ruby packages on the pinned interpreter
         if: matrix.profile == 'ruby'
         timeout-minutes: 45
@@ -6184,12 +6355,6 @@ jobs:
               consumer_command="$consumer_command && LEAN_BRIDGE_NATIVE_DOTNET_TEST=1 node --test tests/native-dotnet.test.mjs && npm run test:dotnet-host-records && npm run test:type-corpus:dotnet && LEAN_BRIDGE_REVIEWED_NATIVE_PROFILES=dotnet node --test tests/type-corpus-reviewed-native.test.mjs && LEAN_BRIDGE_DOTNET_CALLABLE_TEST=1 node --test tests/dotnet-callables.test.mjs tests/dotnet-callable-contract.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_STRUCTURED_CALLABLE_TEST=1 node --test tests/dotnet-structured-callables.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_RECURSIVE_CALLABLE_TEST=1 node --test tests/dotnet-recursive-callables.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-runtime.test.mjs tests/owned-dotnet-layout.test.mjs tests/owned-dotnet-values.test.mjs tests/owned-dotnet-conversions.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-callables.test.mjs tests/owned-dotnet-callback-signatures.test.mjs tests/owned-dotnet-package.test.mjs"
-              consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-packaging.test.mjs tests/owned-dotnet-coexistence.test.mjs"
-              consumer_command="$consumer_command && npm run test:owned-dotnet-transfers"
-              consumer_command="$consumer_command && npm run test:owned-dotnet-borrows"
-              consumer_command="$consumer_command && npm run test:owned-dotnet-receivers"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_COMPOUND_TEST=1 node --test tests/dotnet-compounds.test.mjs tests/dotnet-compound-contract.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_LIST_TEST=1 node --test tests/dotnet-lists.test.mjs tests/dotnet-list-contract.test.mjs"
               consumer_command="$consumer_command && LEAN_BRIDGE_DOTNET_ALIAS_TEST=1 node --test tests/dotnet-aliases.test.mjs"
@@ -6310,11 +6475,175 @@ jobs:
       - name: Enforce managed consumer support
         if: always() && (steps.consumer.outcome != 'success' || (matrix.profile == 'dotnet' && (steps.ordinary_dotnet.outcome != 'success' || steps.type_corpus_dotnet.outcome != 'success' || steps.direct_proof_managed.outcome != 'success' || steps.optional_parameters_managed.outcome != 'success' || steps.host_null_managed.outcome != 'success')) || (matrix.profile == 'jvm' && (steps.ordinary_jvm.outcome != 'success' || steps.type_corpus_jvm.outcome != 'success' || steps.nominal_jvm.outcome != 'success' || steps.direct_proof_managed.outcome != 'success' || steps.optional_parameters_managed.outcome != 'success' || steps.host_null_managed.outcome != 'success')) || (matrix.profile == 'ruby' && (steps.ordinary_ruby.outcome != 'success' || steps.type_corpus_ruby.outcome != 'success' || steps.direct_proof_language.outcome != 'success' || steps.optional_parameters_language.outcome != 'success')))
         run: exit 1
+      - *upload-command-timings
+
+  owned-dotnet-values:
+    name: Owned .NET values, transfers, borrows, and receivers
+    needs: type-surface-authentication
+    runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
+    timeout-minutes: 240
+    env:
+      LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
+    steps:
+      - name: Free hosted runner disk before Nix-backed builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - *warm-attributes
+      - name: Check out the exact revision
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
+          sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
+      - name: Confirm the Nix consumer source closure is sparse and bounded
+        run: bash scripts/check-consumer-source-closure.sh
+      - name: Restore the authenticated type-surface receipt
+        uses: actions/download-artifact@v8
+        with:
+          name: consumer-type-surface-${{ github.sha }}
+          path: build/consumer-type-surface
+      - name: Bind the authenticated type-surface receipt
+        run: echo "LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=$GITHUB_WORKSPACE/build/consumer-type-surface/receipt.json" >> "$GITHUB_ENV"
+      - name: Require source history before managed consumer builds
+        run: test "$(git rev-parse --is-shallow-repository)" = false
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install the ordinary C# compiler
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.424'
+      - name: Install Ruby for the combined NuGet transfer build
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3.12'
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+      - name: Install dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts
+      - name: Bound apt network waits
+        uses: ./.github/actions/bounded-apt
+        timeout-minutes: 1
+      - name: Install apt dependencies for Prepare the pinned native compiler
+        timeout-minutes: 20
+        run: |
+          sudo apt-get update && sudo apt-get install -y build-essential zstd m4
+      - name: Prepare the pinned native compiler
+        run: |
+          bash scripts/bootstrap-toolchains.sh --lean-only
+      - name: Install the TAP log verifier
+        timeout-minutes: 20
+        run: sudo apt-get install -y ripgrep
+      - name: Install dependencies for owned_dotnet_values
+        timeout-minutes: 20
+        run: sudo apt-get install -y python3-venv pkg-config
+      - name: Verify owned NuGet values, transfers, borrows, and receivers
+        id: owned_dotnet_values
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+        run: |
+          bash scripts/bootstrap-rust-ci.sh
+          export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
+          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo"
+          export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+          LEAN_BRIDGE_PYTHON="$(command -v python3)"
+          export LEAN_BRIDGE_PYTHON
+          LEAN_BRIDGE_RUBY="$(command -v ruby)"
+          export LEAN_BRIDGE_RUBY
+          LEAN_BRIDGE_GEM="$(command -v gem)"
+          export LEAN_BRIDGE_GEM
+          LEAN_BRIDGE_DOTNET="$(command -v dotnet)"
+          export LEAN_BRIDGE_DOTNET
+          source scripts/env.sh
+          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-runtime.test.mjs tests/owned-dotnet-layout.test.mjs tests/owned-dotnet-values.test.mjs tests/owned-dotnet-conversions.test.mjs
+          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-callables.test.mjs tests/owned-dotnet-callback-signatures.test.mjs tests/owned-dotnet-package.test.mjs
+          LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-packaging.test.mjs tests/owned-dotnet-coexistence.test.mjs
+          test -s build/owned-dotnet-packaging/compositions-ordinary.json
+          test -s build/owned-dotnet-packaging/compositions-reviewed.json
+          test -s build/owned-dotnet-packaging/scalars-ordinary.json
+          test -s build/owned-dotnet-packaging/scalars-reviewed.json
+          test -s build/owned-dotnet-packaging/coexistence.json
+          npm run test:owned-dotnet-transfers
+          npm run test:owned-dotnet-borrows > build/owned-dotnet-borrows.log 2>&1
+          cat build/owned-dotnet-borrows.log
+          rg '^# pass 7$' build/owned-dotnet-borrows.log
+          rg '^# fail 0$' build/owned-dotnet-borrows.log
+          rg '^# skipped 0$' build/owned-dotnet-borrows.log
+          test -s build/owned-dotnet-borrows/ordinary.json
+          test -s build/owned-dotnet-borrows/reviewed.json
+          test -s build/owned-dotnet-borrows/borrow-only.json
+          test -s build/owned-dotnet-borrow-packaging/ordinary.json
+          test -s build/owned-dotnet-borrow-packaging/reviewed.json
+          npm run test:owned-dotnet-receivers > build/owned-dotnet-receivers.log 2>&1
+          cat build/owned-dotnet-receivers.log
+          rg '^# tests 10$' build/owned-dotnet-receivers.log
+          rg '^# pass 10$' build/owned-dotnet-receivers.log
+          rg '^# fail 0$' build/owned-dotnet-receivers.log
+          rg '^# cancelled 0$' build/owned-dotnet-receivers.log
+          rg '^# skipped 0$' build/owned-dotnet-receivers.log
+          test -s build/owned-dotnet-receivers/ordinary.json
+          test -s build/owned-dotnet-receivers/ordinary-package.json
+          test -s build/owned-dotnet-receivers/ordinary-plain.json
+          test -s build/owned-dotnet-receivers/ordinary-consuming.json
+          test -s build/owned-dotnet-receivers/reviewed.json
+          test -s build/owned-dotnet-receivers/reviewed-package.json
+          test -s build/owned-dotnet-receivers/reviewed-plain.json
+          test -s build/owned-dotnet-receivers/reviewed-consuming.json
+          test -s build/owned-dotnet-transfers/ordinary.json
+          test -s build/owned-dotnet-transfers/reviewed.json
+          test -s build/owned-dotnet-transfer-packaging/ordinary.json
+          test -s build/owned-dotnet-transfer-packaging/reviewed.json
+          consumer_command="LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-runtime.test.mjs tests/owned-dotnet-layout.test.mjs tests/owned-dotnet-values.test.mjs tests/owned-dotnet-conversions.test.mjs"
+          consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-callables.test.mjs tests/owned-dotnet-callback-signatures.test.mjs tests/owned-dotnet-package.test.mjs"
+          consumer_command="$consumer_command && LEAN_BRIDGE_OWNED_NATIVE_TEST=1 node --test --test-concurrency=1 tests/owned-dotnet-packaging.test.mjs tests/owned-dotnet-coexistence.test.mjs"
+          consumer_command="$consumer_command && npm run test:owned-dotnet-transfers"
+          consumer_command="$consumer_command && npm run test:owned-dotnet-borrows"
+          consumer_command="$consumer_command && npm run test:owned-dotnet-receivers"
+          printf '%s\n' "$consumer_command" > build/owned-dotnet-commands.txt
+        shell: bash .github/actions/independent-checks/run.sh {0}
+      - name: Upload owned NuGet package reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: owned-dotnet-values-${{ github.sha }}
+          path: |
+            build/owned-dotnet-commands.txt
+            build/owned-dotnet-runtime/
+            build/owned-dotnet-layout/
+            build/owned-dotnet-values/
+            build/owned-dotnet-conversions/
+            build/owned-dotnet-callables/
+            build/owned-dotnet-callback-signatures/
+            build/owned-dotnet-loading/
+            build/owned-dotnet-packaging/
+            build/owned-dotnet-transfers/
+            build/owned-dotnet-transfer-packaging/
+            build/owned-dotnet-borrows/
+            build/owned-dotnet-borrow-packaging/
+            build/owned-dotnet-borrows.log
+            build/owned-dotnet-receivers/
+            build/owned-dotnet-receivers.log
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+      - *upload-command-timings
 
   owned-jvm-values:
     name: Owned JVM values, transfers, borrows and receivers
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 240
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -6491,6 +6820,7 @@ jobs:
           test -s build/owned-jvm-packaging/scalars-reviewed.json
           test -s build/owned-jvm-packaging/coexistence.json
           test -s build/owned-jvm-packaging/documentation.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Preserve owned JVM value acceptance
         if: always()
         uses: actions/upload-artifact@v7
@@ -6515,11 +6845,13 @@ jobs:
             build/owned-jvm-receiver-gc.log
           if-no-files-found: error
           retention-days: 30
+      - *upload-command-timings
 
   host-null-systems:
     name: Systems HostNull acceptance
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -6615,6 +6947,7 @@ jobs:
     name: WIT receiver methods and properties
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 150
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -6739,6 +7072,7 @@ jobs:
     name: WIT and WASI Component Model
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || inputs.lane == 'wit-wasi'
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
     # Keep the ordinary, recursive and owned WIT package gates together. The
@@ -6902,6 +7236,7 @@ jobs:
           test -s build/recursive-wit/native.json
           test -s build/recursive/wit-packages.json
           test -s build/recursive/wit-reproducibility.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Execute installed WIT structured callbacks and documentation
         id: structured_wit
         continue-on-error: true
@@ -6930,6 +7265,7 @@ jobs:
           test -s build/recursive-callables/wit-faults.json
           test -s build/recursive-callables/wit-packages.json
           test -s build/recursive-callables/wit-mixed-packages.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Check nested WIT borrows and owned graph projections
         id: owned_wit_projection
         continue-on-error: true
@@ -7100,6 +7436,7 @@ jobs:
           LEAN_BRIDGE_WORD_PROFILES=wit-wasi node --test tests/native-words.test.mjs
           test -s build/type-corpus/wit-wasi.json
           test -s build/type-corpus/reviewed-native-wit-wasi.json
+        shell: bash .github/actions/independent-checks/run.sh {0}
       - name: Record WIT and WASI observations
         if: always()
         shell: bash
@@ -7196,10 +7533,12 @@ jobs:
       - name: Enforce WIT and WASI support
         if: always() && (steps.consumer.outcome != 'success' || steps.ordinary_wit.outcome != 'success' || steps.structured_wit.outcome != 'success' || steps.recursive_wit.outcome != 'success' || steps.type_corpus_wit.outcome != 'success' || steps.owned_wit_projection.outcome != 'success' || steps.owned_wit_native.outcome != 'success' || steps.owned_wit_session.outcome != 'success' || steps.owned_wit_package.outcome != 'success' || steps.owned_wit_callback_packages.outcome != 'success' || steps.owned_wit_transfers.outcome != 'success' || steps.owned_wit_borrows.outcome != 'success')
         run: exit 1
+      - *upload-command-timings
 
   docker-engine:
     name: Pinned Docker build path
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 180
     steps:
       - name: Free hosted runner disk before Nix-backed builds
@@ -7277,11 +7616,13 @@ jobs:
     name: Perl
     needs: type-surface-authentication
     uses: ./.github/workflows/perl-consumer.yml
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
 
   wasi-qualifications:
     name: WIT nominal, optional and proof-erasure qualifications
     needs: type-surface-authentication
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane
     timeout-minutes: 330
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
@@ -7410,8 +7751,8 @@ jobs:
         run: exit 1
 
   wasi-consumer-finalize:
-    name: Finalize WIT and WASI support observation
-    if: always()
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no wasi-consumer-finalize)' || 'Finalize WIT and WASI support observation' }}
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane)
     needs:
       - wasi-consumer
       - wasi-qualifications
@@ -7465,8 +7806,8 @@ jobs:
         run: exit 1
 
   optional-parameter-matrix:
-    name: Reconcile optional-parameter package matrix
-    if: always()
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no optional-parameter-matrix)' || 'Reconcile optional-parameter package matrix' }}
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane)
     needs:
       - node-consumers
       - php-wasm-consumers
@@ -7518,12 +7859,14 @@ jobs:
           retention-days: 30
 
   support-summary:
-    name: Publish consumer support summary
-    if: always()
+    name: ${{ github.event_name == 'workflow_dispatch' && inputs.lane && inputs.lane != 'full' && 'Diagnostic only (no support-summary)' || 'Publish consumer support summary' }}
+    if: always() && (github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane)
     needs:
       - callback-runtime
+      - php-wasm-runtime
       - type-surface-authentication
       - projection-runtime
+      - npm-publication
       - combined-native-projection
       - host-null-systems
       - wasi-qualifications
@@ -7555,6 +7898,7 @@ jobs:
       - native-consumers
       - native-c-family-values
       - managed-consumers
+      - owned-dotnet-values
       - owned-jvm-values
       - perl-consumer
       - wasi-consumer
@@ -7594,7 +7938,7 @@ jobs:
         if: always()
         env:
           LEAN_BRIDGE_CONSUMER_NEEDS: ${{ toJSON(needs) }}
-        run: node scripts/consumer-ci.mjs summary --results build/consumer-ci/results --output build/consumer-ci/report.json --workflow .github/workflows/consumer-matrix.yml
+        run: node scripts/consumer-ci.mjs summary --baselines shared --results build/consumer-ci/results --output build/consumer-ci/report.json --workflow .github/workflows/consumer-matrix.yml
       - name: Upload the combined support report
         if: always()
         uses: actions/upload-artifact@v7
@@ -7621,6 +7965,9 @@ jobs:
         run: exit 1
       - name: Enforce JVM callback-result acceptance
         if: needs.owned-jvm-callback-results.result != 'success'
+        run: exit 1
+      - name: Enforce owned .NET acceptance
+        if: needs.owned-dotnet-values.result != 'success'
         run: exit 1
       - name: Enforce owned JVM value acceptance
         if: needs.owned-jvm-values.result != 'success'
@@ -7651,6 +7998,9 @@ jobs:
         run: exit 1
       - name: Enforce real Nix owned npm acceptance
         if: needs.node-consumers.result != 'success'
+        run: exit 1
+      - name: Enforce npm publication and relocation
+        if: needs.npm-publication.result != 'success'
         run: exit 1
       - name: Enforce native PHP receiver acceptance
         if: needs.php-receivers.result != 'success'

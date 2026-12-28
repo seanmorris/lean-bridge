@@ -7,7 +7,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { inspectLeanProject } from "../../src/analyze/lean-project.mjs";
+import { historicalCompoundInputs } from "./historical-compound-inputs.mjs";
+import { beforeLeanUpgrade } from "./installed-release-source-history.mjs";
 import { assertSourceRegistrationUpdate } from "./source-registration-history.mjs";
 import { assertDotnetGraphSourceTransition } from "./native-dotnet-graph-regression.mjs";
 import { beforeWitPackageIntegration } from "./wit-package-source-history.mjs";
@@ -38,7 +39,7 @@ export const perlRegressionExecutions = (family, report) => report.reports.map((
 
 /** Reconstruct both reviewed source trees around the earlier named-Deep fix. */
 export const perlCompoundSourceTrees = async () => {
-	const base = (await inspectLeanProject("tests/fixtures/onboarding/npm-compounds")).inputs.filter(input => input.path !== "lean-bridge.exports.json");
+	const base = await historicalCompoundInputs();
 	const configuration = canonicalJson({ schemaVersion: 1, modules: ["Compounds"]
 		, targets: { cpan: { module: "LeanBridge::Compounds", version: "1.000" } } });
 	const entry = (path, source) => ({ path, bytes: Buffer.byteLength(source), sha256: sha256(source) });
@@ -194,6 +195,7 @@ export const assertPerlGraphRegressions = async () => {
 export const assertPerlGraphSourceTransition = async (path, source, expected) => {
 	if(path === "tests/helpers/perl-native-graphs.mjs")
 	{
+		source = beforeLeanUpgrade(path, source);
 		for(const name of ["nativeHooks", "nativeProbes", "nativeXs"])
 		{
 			const declaration = `export const ${name} = `;

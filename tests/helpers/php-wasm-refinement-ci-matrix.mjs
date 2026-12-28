@@ -74,7 +74,7 @@ const workflow = (id, title, ownerNodes, timeoutMinutes, options = {}) =>
 		, job: options.job ?? id
 		, kind: options.kind ?? "acceptance"
 		, cells: options.cells ?? 1
-		, maxParallel: options.maxParallel ?? 1
+		, maxParallel: options.maxParallel ?? options.cells ?? 1
 		, axes: Object.freeze(options.axes ?? {})
 		, focus: options.focus ?? null
 		, acceptanceRun: options.acceptanceRun ?? genericRun(id)
@@ -203,7 +203,7 @@ export const phpWasmRefinementCiMatrix = Object.freeze([
 		, "zero-payload checked records", [1461, 1482], 180)
 	, workflow("php-wasm-refinement-entry"
 		, "nominal and recursive copied dispatch", [1824], 240
-		, { job: "entry-probe", kind: "measurement", cells: 8, maxParallel: 2
+		, { job: "entry-probe", kind: "measurement", cells: 8
 			, axes: { family: ["nominal-full", "nominal-result-only"
 				, "recursive-subtype", "recursive-checked-record"]
 			, route: ["ordinary", "reviewed"] }
@@ -214,7 +214,7 @@ export const phpWasmRefinementCiMatrix = Object.freeze([
 	)
 	, workflow("php-wasm-owned-refinement-entry"
 		, "owned dispatch and transfer ordering", [1825], 240
-		, { job: "entry-probe", kind: "measurement", cells: 4, maxParallel: 2
+		, { job: "entry-probe", kind: "measurement", cells: 4
 			, axes: { family: ["owned-subtype", "owned-checked-record"]
 				, route: ["ordinary", "reviewed"] }
 			, acceptanceRun: "source scripts/env.sh\nbash scripts/run-php-wasm-owned-refinement-entry-ci.sh\n"
@@ -225,7 +225,7 @@ export const phpWasmRefinementCiMatrix = Object.freeze([
 	, workflow("php-wasm-callback-entry"
 		, "synchronous callback dispatch", [1826], 240
 		, { job: "callback-entry-probe", kind: "measurement"
-			, cells: 3, maxParallel: 2
+			, cells: 3
 			, axes: { family: ["callback-fin", "callback-checked-record", "callback-subtype"] }
 			, acceptanceRun: "source scripts/env.sh\nbash scripts/run-php-wasm-callback-entry-ci.sh\n"
 			, acceptanceCommand: "bash scripts/run-php-wasm-callback-entry-ci.sh"
@@ -234,7 +234,7 @@ export const phpWasmRefinementCiMatrix = Object.freeze([
 	)
 	, workflow("php-wasm-indexed-refinement-entry"
 		, "dependent, indexed and zero-payload dispatch", [1827], 240
-		, { job: "entry-probe", kind: "measurement", cells: 12, maxParallel: 2
+		, { job: "entry-probe", kind: "measurement", cells: 12
 			, axes: { family: ["dependent-full", "dependent-result-only"
 				, "value-index-full", "value-index-result-only"
 				, "zero-payload-full", "zero-payload-result-only"]
@@ -360,6 +360,33 @@ const recurringSource = (lane, source) => {
 };
 
 /**
+ * Entry probes and promotion use this run's packages and reports. Keep
+ * history and the shared indexes without checking out old release payloads.
+ *
+ * @param job - One entry producer or its promotion job.
+ * @param [callback] - Include the reviewed model read by the callback selection tests.
+ * @returns {string} The exact checkout block for tests that inspect the other steps.
+ */
+export const assertPhpWasmEntryCheckout = (job, callback = false) => {
+	const model = "/docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json";
+	const checkout = job.match(/^ {8}uses: actions\/checkout@v6\n {8}with:\n((?: {10}.*\n)+)/mu);
+	assert.ok(checkout, "PHP-Wasm entry checkout");
+	assert.equal(checkout[1], `          fetch-depth: 0
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/*.json
+            /docs/evidence/*.md
+            /docs/evidence/*.xml
+            /docs/evidence/*/index.json
+${callback ? "            " + model + "\n" : ""}`);
+	return checkout[0];
+};
+
+/**
  * Check one dedicated workflow without executing its expensive producer.
  *
  * @param lane - Closed matrix entry.
@@ -406,8 +433,11 @@ export const assertPhpWasmRefinementCiWorkflow = (lane, workflowSource) => {
 
 	if(lane.kind === "measurement")
 	{
+		assertPhpWasmEntryCheckout(job, lane.id === "php-wasm-callback-entry");
 		assert.match(job, /^ {4}strategy:\n {6}fail-fast: false$/mu);
-		assert.match(job, new RegExp("^ {6}max-parallel: "
+		// A lane without a cap runs every cell at once; a capped lane states its limit.
+		if(lane.maxParallel === lane.cells) assert.doesNotMatch(job, /^ {6}max-parallel:/mu);
+		else assert.match(job, new RegExp("^ {6}max-parallel: "
 			+ lane.maxParallel + "$", "mu"));
 		assert.ok(lane.cells >= lane.maxParallel);
 		const axes = matrixAxes(job);

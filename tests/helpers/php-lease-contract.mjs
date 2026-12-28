@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
+import { replayLean432Audit } from "../../scripts/lib/replay-lean-432-audit.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { generatePhpIOFiles } from "../../src/backends/php/io-package.mjs";
@@ -19,11 +20,23 @@ const dir = "tests/fixtures/php-io-resources", json = async p => JSON.parse(awai
 const recordPath = "docs/evidence/php-heap-lease-20261123.json";
 const captured = async () => {
 	const base = join(dir,"evidence");
-	const api = await json(join(base,"binding-ir.json")), evidence = await json(join(base,"host-export-evidence.json"));
+	const api = await json(join(base,"binding-ir.json"));
+	const bytes = await readFile(join(base,"host-export-evidence.json"));
+	assert.equal(sha256(bytes),"27548b4fb06101fe0c466130e0e1ba357f0afbdc4417a96a4a10c1077db4261c");
+	const evidence = JSON.parse(bytes);
 	return { api, evidence, bindingIrSha256: hashBindingIr(api), name: "lean-bridge/counter", version: "1.0.0" };
 };
+// The fixture above and the verified Composer handoffs below predate Lean 4.37.
+// Adapt only the in-memory view after authenticating the original bytes.
+const replaySurface = input => {
+	const { evidence } = input, { metadata } = evidence;
+	assert.equal(metadata.leanVersion,"4.32.2");
+	const nativeEffectAudit = replayLean432Audit(metadata.nativeEffectAudit);
+	return compilePhpSyncSurface({ ...input, evidence: { ...evidence, metadata: { ...metadata, nativeEffectAudit } } });
+};
 test("PHP resource reconstruction checks compiler identity and the lifetime of every public handle",async () => {
-	const input = await captured(), model = compilePhpSyncSurface(input);
+	const input = await captured(), model = replaySurface(input);
+	assert.throws(() => compilePhpSyncSurface(input),/unclassified native operation ST\.Prim\.Ref\.set/u);
 	assert.deepEqual([...model.leases.values()].map(r => r.publicName),["Badge","Ticket"]);
 	for(const [module,source] of [["Counter","jvm-sync-resources"],["Shared","resource-tasks"]])
 	{
@@ -44,7 +57,7 @@ test("PHP resource reconstruction checks compiler identity and the lifetime of e
 		// otherwise the compiler reconciliation must reject the rehashed review.
 		assert.throws(() => {
 			altered.bindingIrSha256 = hashBindingIr(altered.api);
-			compilePhpSyncSurface(altered);
+			replaySurface(altered);
 		});
 	}
 	const wrong = structuredClone(model.wire); wrong.leases[0].symbol = wrong.leases[1].symbol;
@@ -99,7 +112,7 @@ test("resource and copied-only Composer archives reproduce with the same indepen
 		const api = await json(join(h,"binding-ir.json")), evidence = await json(join(h,"host-export-evidence.json"));
 		const name = receipt.packages[0].name, bindingIrSha256 = hashBindingIr(api);
 		assert.equal(bindingIrSha256,pkg.bindingIrSha256);
-		const model = compilePhpSyncSurface({ name, version: "1.0.0", api, evidence, bindingIrSha256 });
+		const model = replaySurface({ name, version: "1.0.0", api, evidence, bindingIrSha256 });
 		assert.deepEqual(Object.fromEntries([...model.leases.values()].map(r => [r.publicName,"resource:Shared."+r.name+"/"+r.hash])),pkg.keys);
 		if(route==="peer") for(const f of ["binding-ir.json","host-export-evidence.json"])
 			assert.deepEqual(await readFile(join(h,f)),await readFile(join(dir,"evidence",f)));

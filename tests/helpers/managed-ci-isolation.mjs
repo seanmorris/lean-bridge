@@ -118,7 +118,7 @@ export const assertManagedCiIsolation = (workflow, previous = null, additionalPr
 	assert.equal(setup, "          sudo apt-get update && sudo apt-get install -y build-essential zstd m4\n          bash scripts/bootstrap-toolchains.sh --lean-only\n");
 	const baseline = identified("consumer");
 	assert.equal(baseline.condition, undefined);
-	assert.match(baseline.text, /^ {8}run: npm run test:consumer:managed$/mu);
+	assert.match(baseline.text, /^ {8}run: node scripts\/consumer-ci\.mjs baseline$/mu);
 	const gate = named("Enforce managed consumer support");
 	assert.match(gate.condition, /^always\(\) && /u);
 	assert.match(gate.text, /^ {8}run: exit 1$/mu);

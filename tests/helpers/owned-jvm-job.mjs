@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 
 /**
  * Return one top-level job's text.
@@ -45,7 +46,8 @@ export const assertOwnedJvmEnforced = workflow => {
 	assert.ok(job, "owned JVM job");
 	assert.match(job, /^ {4}timeout-minutes: 240$/mu);
 	// No job or step may be skipped or allowed to fail; only the evidence upload runs on failure too.
-	assert.doesNotMatch(job, /continue-on-error|^ {4}if:/mu);
+	assertRequiredConsumerJob(job, "owned-jvm-values");
+	assert.doesNotMatch(job, /continue-on-error/u);
 	assert.deepEqual(job.match(/^ {8}if: .*$/gmu), ["        if: always()"]);
 	assert.doesNotMatch(ownedJvmStep(workflow) ?? "if:", /^ {8}(?:if|continue-on-error):/mu);
 	const upload = ownedJvmUpload(workflow);

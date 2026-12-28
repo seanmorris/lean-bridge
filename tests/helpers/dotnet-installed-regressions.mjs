@@ -7,8 +7,8 @@ import assert from "node:assert/strict";
 import { beforeWitPackageIntegration } from "./wit-package-source-history.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { inspectLeanProject } from "../../src/analyze/lean-project.mjs";
-import { nativeAllocationGuardHeader } from "../../src/build/native-allocation-guard.mjs";
+import { historicalCompoundInputs } from "./historical-compound-inputs.mjs";
+import { historicalGuardSha256 } from "./historical-native-guard.mjs";
 import { compoundReviewedIr as expandedCompounds } from "./compound-fixture.mjs";
 import { compoundReviewedIr as namedCompounds } from "./compound-source-fixture.mjs";
 import { assertRepeatedDotnetFamilies } from "./dotnet-repeat-observations.mjs";
@@ -36,7 +36,7 @@ export const dotnetRegressionExecutions = report => report.reports.map(({ signat
 
 /** Reconstruct the exact NuGet source trees around the earlier named-Deep fix. */
 export const dotnetCompoundSourceTrees = async () => {
-	const base = (await inspectLeanProject("tests/fixtures/onboarding/npm-compounds")).inputs.filter(input => input.path !== "lean-bridge.exports.json");
+	const base = await historicalCompoundInputs();
 	const configuration = canonicalJson({ schemaVersion: 1, modules: ["Compounds"]
 		, targets: { nuget: { name: "Lean.Compounds", version: "1.0.0" } } });
 	const entry = (path, source) => ({ path, bytes: Buffer.byteLength(source), sha256: sha256(source) });
@@ -72,7 +72,7 @@ const collection = (run, previous) => {
 	const api = "lean-bridge/dotnet/src/LeanBridge.Collections/Api.cs";
 	assert.deepEqual(run.installedFiles[api], previous.installedFiles[api]);
 	assert.equal(run.installedFiles[api].sha256, run.faults.apiSourceSha256);
-	assert.equal(run.installedFiles[guard].sha256, sha256(nativeAllocationGuardHeader));
+	assert.equal(run.installedFiles[guard].sha256, historicalGuardSha256);
 	assert.deepEqual(run.nativeLibraries, Object.fromEntries(Object.entries(run.deployment).filter(([path]) => path.startsWith("runtimes/"))));
 	for(const [path, file] of Object.entries(run.nativeLibraries))
 	{
@@ -130,7 +130,7 @@ export const assertDotnetInstalledRegressions = (runs, baselines, compoundSource
 				nativeFaults(run.nativeFaults, previous.nativeFaults);
 				const guard = "lean-bridge/component/allocation-guard.h";
 				assert.deepEqual(Object.keys(run.installedFiles), [...Object.keys(previous.installedFiles), guard].sort());
-				assert.equal(run.installedFiles[guard].sha256, sha256(nativeAllocationGuardHeader));
+				assert.equal(run.installedFiles[guard].sha256, historicalGuardSha256);
 			}
 			if(family !== "callables")
 			{

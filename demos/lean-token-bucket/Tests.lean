@@ -38,3 +38,4 @@ open LeanTokenBucket
 #print axioms exportedRun_wire
 #print axioms exportedRun_no_over_admission
 #print axioms exportedRun_word_bounds
+#print axioms RateLimit.replay_eq

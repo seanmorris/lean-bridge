@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -84,7 +85,7 @@ test("foreign source probe executes real Lean, authenticates a synthetic receipt
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-fin-foreign-source-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	const compiled = join(root, "compiled"); await mkdir(compiled);
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const { model, prefix, environment } = await compileFinContainerEdgeSplitFixture(compiled, lean, { relocatable: true });
 	assert.equal(finForeignHeader(model), await readFile(join(compiled, "raw/include/fincontainers.h"), "utf8"));
 	const installed = join(root, "synthetic-package"), native = join(installed, "lib");

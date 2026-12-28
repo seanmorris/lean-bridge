@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 
 export const ownedJavaScriptWasmCiTests = [
@@ -84,7 +85,7 @@ export const assertOwnedMutationRejected = (workflow, before, after, id = "owned
 export const assertOwnedJavaScriptWasmCi = workflow => {
 	const job = workflow.match(/^ {2}owned-javascript-wasm:\n([^]*?)(?=^ {2}[a-z][a-z-]*:)/mu)?.[0];
 	assert.ok(job);
-	assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assertRequiredConsumerJob(job, "owned-javascript-wasm");
 	assert.doesNotMatch(job, /^ {8}continue-on-error:/mu);
 	assert.match(job, /^ {4}runs-on: ubuntu-24\.04$/mu);
 	assert.match(job, /^ {4}timeout-minutes: 150$/mu);

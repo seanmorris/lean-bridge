@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -22,7 +23,7 @@ import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { runCopied } from "./helpers/copied-fixture-install.mjs";
 
 const sourcePath = "tests/fixtures/onboarding/structural-subtypes/StructuralSubtypes.lean";
-const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 const compilerAvailable = existsSync(join(leanPrefix, "include/lean/lean.h"));
 const fixture = async () => {
 	const probe = structuralSubtypeEntrySource(await readFile(sourcePath, "utf8"));

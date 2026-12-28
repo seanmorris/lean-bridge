@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { chmod, copyFile, cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -27,7 +28,7 @@ import "./helpers/reviewed-perl-resource-identity.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_PERL_NATIVE_TEST === "1";
 const root = process.cwd();
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(root, ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(root, leanToolchainPrefix);
 const perl = process.env.LEAN_BRIDGE_TEST_PERL ?? "/usr/bin/perl";
 const floor = process.env.LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR ?? "2.38";
 const run = (command, args, cwd, env = process.env) => processBuildRunner.capture({ command, args, cwd, env });
@@ -73,7 +74,7 @@ const metadataProject = async t => {
 	const working = await mkdtemp(join(tmpdir(), "lean-bridge-native-metadata-"));
 	t.after(() => rm(working, { recursive: true, force: true }));
 	const projectRoot = join(working, "project");
-	await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(projectRoot, "lakefile.toml", 'name = "sample"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Sample"\n');
 	await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1, modules: ["Sample"], exports: ["Sample.increment"] }));
 	await saveLakeFile(projectRoot, "Sample.lean", `namespace Sample

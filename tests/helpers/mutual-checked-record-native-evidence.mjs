@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { readGitSource, preloadGitSources } from "./git-source-batch.mjs";
 import { readFile } from "node:fs/promises";
 import { extname, posix } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -53,8 +53,7 @@ export const mutualCheckedRecordNativeOriginal = (revision, path) => {
 	assert.ok(!path.startsWith("/") && !path.split("/").includes(".."));
 	assert.ok(allowedFiles.has(path) || allowedRoots.some(root => path.startsWith(root)), path);
 	const key = `${revision}:${path}`;
-	if(!originals.has(key)) originals.set(key, execFileSync(
-		"git", ["cat-file", "blob", key], { maxBuffer: 64 * 1024 ** 2 }));
+	if(!originals.has(key)) originals.set(key, readGitSource(revision, path));
 	return Buffer.from(originals.get(key));
 };
 
@@ -196,6 +195,7 @@ export const checkMutualCheckedRecordNativeEvidence = async (read = readFile) =>
 		producer: index.producerCommit, checker: index.checkerCommit
 		, archiver: index.archiveCommit
 	};
+	preloadGitSources(index);
 	const selectedSources = mutualCheckedRecordNativeEvidenceSources(revisions);
 	assert.deepEqual(index.selectedSources, selectedSources);
 	const expectedPaths = [];

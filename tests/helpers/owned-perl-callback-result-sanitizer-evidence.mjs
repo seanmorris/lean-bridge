@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { callbackCarrierCDigest } from "./callback-compiler-identity.mjs";
+import { callbackCompilerCDigests } from "./callback-compiler-identity.mjs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -41,9 +41,8 @@ const leakEnvironment = preload => ({ ...environment, LD_PRELOAD: preload
 	, UBSAN_OPTIONS: "halt_on_error=1:print_stacktrace=1"
 	, LSAN_OPTIONS: "exitcode=23" });
 
-// Observed compiler-output baselines, NOT independently rerun compilers. The
-// reconstructed source identity binds these bytes to their authored inputs.
-const compilerC = {
+// Archived Lean 4.32.2 observations. New reports must match a fresh compile.
+const originalCompilerC = {
 	"Owned.c": "548eb1e30a48a01b5b0023c8e4c2e4465231485d023356af3eee84c83f6af7e9"
 	, "Witness.c": "02568afb0b8a9ec59623a12d4ddf52f63b0ea79f71c5a312087fa240d0be9d96"
 };
@@ -137,7 +136,8 @@ const assertSources = async (mode, item) => {
 		, ["faults.pl", "owned-perl-callback-result-faults.pl"]
 		, ["lifetime.pl", "owned-perl-callback-result-lifetime.pl"]])
 		expected[file] = await readFile("tests/fixtures/structured-types/" + name, "utf8");
-	for(const [path, digest] of Object.entries({ ...compilerC, "Carriers.c": await callbackCarrierCDigest(item.input, carriers, carrierC[mode]) }))
+	const compilerC = await callbackCompilerCDigests(item.input, carriers, { ...originalCompilerC, "Carriers.c": carrierC[mode] });
+	for(const [path, digest] of Object.entries(compilerC))
 	{ expected[path] = item.sources[path].source; assert.equal(sha256(expected[path]), digest, path); }
 	const scripts = [...producer.matchAll(/await save\("sanitized\/build\.pl", `([^]*?)`\);/gu)];
 	assert.equal(scripts.length, 1); expected["sanitized/build.pl"] = scripts[0][1];
@@ -160,7 +160,10 @@ const assertSources = async (mode, item) => {
 		, sha256: sha256(nativeSharedRuntimeHeader)
 	});
 	delete manifest.files[header];
-	assert.equal(hash(manifest), "255677ee1518fb843080d403dab0bc01fc01625ebcb1acb062b80e591239cdba");
+	assert.equal(manifest.leanCommit, item.input.sourceIdentity.leanCommit);
+	assert.equal(hash(manifest), item.input.sourceIdentity.leanVersion === "4.37.1"
+		? "b4e6240b72da665748c1fa1a38ca4fb59a85e3145213f6780eb1b00e4e20f71c"
+		: "255677ee1518fb843080d403dab0bc01fc01625ebcb1acb062b80e591239cdba");
 	return xs;
 };
 const assertCommand = (record, command, args, env) => {

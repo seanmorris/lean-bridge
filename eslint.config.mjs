@@ -6,6 +6,8 @@
 
 // @ts-check
 
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import js from '@eslint/js';
 import globals from 'globals';
 import jsdocPlugin, { jsdoc } from 'eslint-plugin-jsdoc';
@@ -13,6 +15,18 @@ import { recommended as smNoSaccadeRecommended } from 'sm-no-saccade-style';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { installedReleaseStyle } from './scripts/lib/installed-release-style.mjs';
+
+// Only the exact generated shared loader is minified. Keep handwritten
+// gallery code and any unrecognized or modified files under normal lint.
+const galleryRecord = new URL('./demos/lean-dijkstra/runtime/package-info.json', import.meta.url);
+const galleryLoader = existsSync(galleryRecord)
+	? Object.entries(JSON.parse(readFileSync(galleryRecord, 'utf8')).digests)
+		.filter(([path, digest]) => {
+			if(!/^shared\/gallery-[\w-]{8}\.mjs$/u.test(path)) return false;
+			const file = new URL('./demos/' + path, import.meta.url);
+			return existsSync(file) && createHash('sha256').update(readFileSync(file)).digest('hex') === digest;
+		}).map(([path]) => 'demos/' + path)
+	: [];
 
 const sourceFiles = ['**/*.{js,mjs,cjs,ts,tsx,mts,cts}'];
 // A signature parameter or a constructor parameter property is not an
@@ -120,7 +134,7 @@ export default [
 			, 'demos/lean-sweep-and-prune/runtime/lean-sweep-and-prune.mjs'
 			, 'demos/lean-tutte/runtime/lean-tutte.mjs'
 			, 'demos/lean-{backoff,discount,life,matching,policy,ring,rendezvous,voxel}/runtime/lean-*.mjs'
-			, 'demos/shared/gallery-tLjZp-PJ.mjs'
+			, ...galleryLoader
 			, 'result*/**'
 		]
 	}

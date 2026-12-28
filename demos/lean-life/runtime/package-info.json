@@ -4,16 +4,16 @@
     "lean-life/Life.lean": "6ada68aac5273e8121846fe75027da22739801af632c5c556b80963101347746",
     "lean-life/lakefile.toml": "a9684af6da3bef7637b9820a6314c1936ae641db7d9650ec1196722234a52abf",
     "lean-life/lean-bridge.exports.json": "b9f8ff0d58fd7cc5357e54a91fd6a53fc07f79a4525decf0b8eb9e277addf426",
-    "lean-life/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-life/runtime/lean-life.mjs": "27ab1cc69e5778f2dc6722ed7b0887339ba1613fb0bcfbd2fb7f0750bd10c117",
-    "lean-life/runtime/lean-life.wasm": "5ccace8176a7082a3721e53a6955930b80325990bdc8a7660d31cfafd42ecacb",
-    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d",
-    "shared/gallery-tLjZp-PJ.mjs": "d17158c196768b666d66adbae8987d9fdc76b81ae168256ba18964ec212231d5"
+    "lean-life/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "lean-life/runtime/lean-life.mjs": "a2ab0ff6ca1284b707118ba06b5ef76fb8d98bc10cad22d42ed4f75830887263",
+    "lean-life/runtime/lean-life.wasm": "a4efbc308c5000cbff1830fa108a6f6fb4a2750259d17e4bd7ef6c5864a7be1c",
+    "shared/gallery-5NsH6TI9.wasm": "49f59d480c4072a916169c4e4aed3e275e8119dc358a1910ea6fab782a2b23d5",
+    "shared/gallery-FdM2livZ.mjs": "aef592d2df40962eb9ac639e535c8066685df74e5fd896e92fc3fc1c07e0c28a"
   },
-  "receipt": "c16b3572c28bdf4634783719efd698c2463f1b5e7613175ac59dfcf39dddbcb6",
+  "receipt": "a47ea832e5a1e4ffcc08ab2aa40a552de10edd140149c1c91ba1fe2b26980896",
   "builder": {
     "definition": {
-      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "engineIdentitySha256": "d5ca725ed736f0505bd0c7bdddd519387c8b8095121fb6543198d2c9009557b2",
       "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
       "outputs": [
         "npm-effects-build-engine"
@@ -21,23 +21,23 @@
     },
     "kind": "lean-bridge-builder-identity",
     "lakeSnapshot": {
-      "sha256": "09f39716265480fe59b33e7a687958e019cda7af7e2143c6bf8a15c6263372fd"
+      "sha256": "34a5b7352fdaf5dd8c83d73ca7b445d8a7b0ca77ddd6a2b21a8c9d3fa2d955b7"
     },
     "mode": "isolated",
     "packageSetReceipt": {
-      "sha256": "6b7a89340c84b6481821a5374133cce3d4d46c6f1d9ca1b6c8b68ed83aab5826"
+      "sha256": "b1755b144ee47a06015b363e4bbd7e80d00592e0d5a58115cebf05b03881643b"
     },
     "routes": [
       "npm-effects"
     ],
     "schemaVersion": 1,
     "source": {
-      "treeSha256": "84259a0f32dee6d2f5cd839d6b3a24098045245f69d88a9afcdbc885e24bddc8"
+      "treeSha256": "789c2051800fbe1230fdc326b60f309bdb0db8404c40c6d478998b0b8f394146"
     },
     "targets": [
       "npm"
     ],
     "toolchain": null
   },
-  "types": "// Generated from Binding IR SHA-256 42f080ac392a84a773b1f2e1df7457e965064bd4d922b9b3e784c498f2b45e68.\n/**\n * Typed synchronous failure of Life.step.\n */\nexport declare class EIO_Life_step extends Error {\n  readonly code: \"error:EIO.Life.step\";\n  readonly payload: string;\n  constructor(payload: string, options?: ErrorOptions);\n}\n\n/**\n * Synchronous EIO entry Life.step.\n */\nexport declare function step(width: number, height: number, cells: Uint8Array): Uint8Array;\n\ndeclare const bindings: Readonly<{\n  readonly EIO_Life_step: typeof EIO_Life_step;\n  readonly step: typeof step;\n}>;\nexport default bindings;\n"
+  "types": "// Generated from Binding IR SHA-256 6b4448175f2e4c338e10c4b83885985d7118ef57dd2139878b8be6f5b69c7bf8.\n/**\n * Typed synchronous failure of Life.step.\n */\nexport declare class EIO_Life_step extends Error {\n  readonly code: \"error:EIO.Life.step\";\n  readonly payload: string;\n  constructor(payload: string, options?: ErrorOptions);\n}\n\n/**\n * Synchronous EIO entry Life.step.\n */\nexport declare function step(width: number, height: number, cells: Uint8Array): Uint8Array;\n\ndeclare const bindings: Readonly<{\n  readonly EIO_Life_step: typeof EIO_Life_step;\n  readonly step: typeof step;\n}>;\nexport default bindings;\n"
 }

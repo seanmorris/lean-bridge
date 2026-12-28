@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { browserRuntimePath } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
@@ -20,9 +21,10 @@ test("owned checked-record npm runtime defaults follow the checkout and honor ov
 	const checkout = "/home/runner/work/lean-bridge/lean-bridge";
 	const evaluate = env => JSON.parse(runInNewContext(
 		definitions + "\nJSON.stringify({target, prepared});", {
-			process: { env }, resolve: (...parts) => resolve(checkout, ...parts)
+			process: { env }, browserRuntimePath
+			, resolve: (...parts) => resolve(checkout, ...parts)
 		}, { timeout: 1000 }));
-	const runtime = "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser";
+	const runtime = browserRuntimePath;
 	assert.deepEqual(evaluate({}), {
 		target: resolve(checkout, runtime)
 		, prepared: resolve(checkout, "build/lean-link-spike/lazy")

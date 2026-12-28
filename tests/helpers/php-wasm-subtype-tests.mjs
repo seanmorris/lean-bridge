@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, cp, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -22,7 +23,7 @@ import { reviewedSubtypeInstalledSource } from "./reviewed-subtype-installed-fix
 import { saveLakeFile } from "./lake-workspace.mjs";
 
 const leanEnabled = process.env.LEAN_BRIDGE_PHP_WASM_SUBTYPE_LEAN_TEST === "1";
-const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 const settings = { integerBits: 32, structuredCallables: true, lists: true, variants: true };
 
 test("PHP-Wasm Subtype fixtures preserve the native corpus and independently chosen constructors", async t => {

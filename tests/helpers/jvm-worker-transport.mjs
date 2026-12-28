@@ -1,4 +1,5 @@
 /** @file Call the actual JVM worker kernel through JNI from a virtual thread. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -25,7 +26,7 @@ test("virtual-thread JNI operations transfer JVM objects across the compiled Lea
 	t.after(()=>rm(root,{recursive: true,force: true}));
 	const project=join(root,"project"), app=join(root,"app"), runtimeRoot=join(root,"sdk");
 	const cfg=await prepareJvmWorkerProject(project); await mkdir(app);
-	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??leanToolchainPrefix);
 	const cc=process.env.CC??"cc", fixture=resolve("tests/fixtures/jvm-host-workers");
 	const run=async (command,args,cwd=app,env=process.env)=>{
 		try

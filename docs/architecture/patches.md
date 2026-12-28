@@ -2,25 +2,13 @@
 
 ## Current decision
 
-**The pinned Lean 4.32.2 build currently requires three minimal Emscripten-runtime patches and one build-only offline-source patch.** They are version-locked, applied to disposable content-addressed source copies, and kept independent so each can be removed when upstream catches up:
+The [runtime build](../../scripts/lean-runtime-config.sh) applies three patches to a disposable copy of Lean 4.37.1. Their order and contents are part of the runtime’s build identity.
 
-- [`lean4-4.32.2-emscripten-runtime-signatures.patch`](../../patches/lean4-4.32.2-emscripten-runtime-signatures.patch) corrects two Emscripten stub signatures and is required to compile the runtime;
-- [`lean4-4.32.2-emscripten-conditional-pthreads.patch`](../../patches/lean4-4.32.2-emscripten-conditional-pthreads.patch) makes Emscripten's `-pthread` setting follow Lean's existing `MULTI_THREAD` option and is required for the ordinary non-threaded browser profile;
-- [`lean4-4.32.2-wasm-string-list-nil.patch`](../../patches/lean4-4.32.2-wasm-string-list-nil.patch) fixes the end of the character list returned by `String.toList` on Wasm32; and
-- [`lean4-4.32.2-offline-libuv-source.patch`](../../patches/lean4-4.32.2-offline-libuv-source.patch) optionally copies a caller-supplied libuv source tree into Lean's existing external-project build, allowing a network-disabled Nix derivation to use the exact fixed-output source.
+- [Conditional pthreads](../../patches/lean4-4.37.1-emscripten-conditional-pthreads.patch) enables `-pthread` only when the profile requests it. This lets a single-threaded browser load the runtime without shared memory.
+- [Offline libuv](../../patches/lean4-4.37.1-offline-libuv-source.patch) lets CMake copy the pinned libuv source from `LEAN_WASM_LIBUV_SOURCE` instead of fetching it. On Emscripten, libuv reports that getting and setting thread names are unsupported.
+- [Exclusive rename](../../patches/lean4-4.37.1-wasm-rename-if-new.patch) returns `ENOSYS` when Emscripten cannot provide an atomic rename that preserves an existing destination. Checking for a file before renaming it would allow another writer to create the file between the two operations.
 
-The stock build reaches the runtime's Emscripten stubs and fails because two definitions disagree with their headers and generated Lean ABI:
-
-- `lean_uv_event_loop_alive` is declared as returning `uint8_t` for `BaseIO Bool`, but its Emscripten definition returns `lean_obj_res`;
-- `lean_uv_os_get_group` is declared and called with a `uint64_t gid`, but its Emscripten definition accepts no argument.
-
-The signature patch changes only those two Emscripten stubs. The same mismatches were still present on upstream `master` commit `f29e9e488ea8242c875806e4b0564820c2d553b2` when checked on 2026-08-08, so there is not yet an accepted upstream equivalent to prefer.
-
-The conditional-pthreads patch changes three lines of policy around the existing `EMSCRIPTEN_SETTINGS`: base Wasm settings remain common, while `-pthread` is appended only when `MULTI_THREAD` is true. It adds no bridge-specific option and preserves stock threaded behavior. Without it, `MULTI_THREAD=OFF` still imports shared memory, requires SharedArrayBuffer/cross-origin isolation in browsers, emits experimental dynamic-linking warnings, and imposes pthread memory-growth costs. With it, the default `browser` profile owns one unshared growable memory while side modules import that same memory; the `threaded` opt-in profile retains one shared memory. Profile and complete ordered patch-set identity are part of the build cache key.
-
-The offline-libuv patch changes build acquisition only. When `LEAN_WASM_LIBUV_SOURCE` is unset, the stock pinned Git path remains in effect. When it is set, CMake copies that immutable source into the disposable external-project directory, makes the copy writable, and then runs Lean's existing libuv Emscripten patch/configure/build steps. The Nix derivation verifies the libuv commit through the fixed-output source identity and a generated marker before configuring Lean. No libuv or Lean runtime implementation is changed by this patch.
-
-The browser and threaded builds use all four patches. A separate, experimental `threaded-task` profile also corrects the Wasm signatures of two temporary-path functions. Its [reproducer and admission record](../evidence/threaded-task-probe.md) explain why the initial task probe exposed an ABI error even though it did not call those functions. Do not substitute this experimental runtime for the ordinary browser or threaded runtime.
+Lean 4.37.1 no longer needs the earlier signature patches. The [threaded task probe](../evidence/threaded-task-probe.md) records the original temporary-file ABI problem. The [patch inventory](../../patches/README.md) distinguishes those historical inputs from the current build.
 
 The rest of the design uses existing extension points:
 
@@ -44,7 +32,7 @@ node --test --test-name-pattern="sealed npm" tests/component-npm-package.test.mj
 
 Without the fix, `String.ofList (s.toList.drop 2)` returned `"int\0"` for `"!!int"` and could trap on an empty input. Trimming the result in JavaScript would lose real NUL characters and would not fix comparisons inside Lean. The patch uses `lean_box(0)` for the empty list. It changes neither the native toolchain nor the calling convention. Rebuild the shared Wasm runtime and its packages together.
 
-Upstream [replaced this conversion](https://github.com/leanprover/lean4/pull/15533). Drop the patch when upgrading to a release with that change and rerun the installed-package test. The same test exercises `Float.pow`, which needs a separate `pow` export from the shared runtime, not a Lean source patch.
+Upstream [replaced this conversion](https://github.com/leanprover/lean4/pull/15533). Lean 4.37.1 uses the replacement, so we dropped the patch and kept the installed-package test. The same test exercises `Float.pow`, which needs a separate `pow` export from the shared runtime, not a Lean source patch.
 
 ## Patch admission test
 

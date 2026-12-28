@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -21,7 +22,7 @@ import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { brickMathRepository } from "./helpers/brick-math.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_NATIVE_PHP_TEST === "1";
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), leanToolchainPrefix);
 const php = process.env.LEAN_BRIDGE_PHP ?? "php", composer = process.env.LEAN_BRIDGE_COMPOSER ?? "composer";
 const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
 const run = (command, args, cwd, env = environment) => processBuildRunner.capture({ command, args, cwd, env });
@@ -42,7 +43,7 @@ const scalars = [
 ];
 const ordered = name => name === "Clover" ? scalars : [...scalars].reverse();
 const sourceProject = async (root, name) => {
-	await saveLakeFile(root, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(root, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(root, "lakefile.toml", `name = "${name.toLowerCase()}"\n[[lean_lib]]\nname = "${name}"\n`);
 	await saveLakeFile(root, `${name}.lean`, `namespace ${name}
 structure Leaf where

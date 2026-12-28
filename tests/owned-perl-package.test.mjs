@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -43,7 +44,7 @@ for(const reviewed of [false, true]) test(`installed owned Perl ${complete ? "ca
 		await saveLakeFile(project, "api.binding-ir.json", canonicalJson(ir));
 	}
 	const perls = perlGraphCommands(), before = await lakeInputState(project);
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const environment = { ...process.env, LEAN_BRIDGE_PERLS: JSON.stringify(perls), LEAN_BRIDGE_LEAN_PREFIX: leanPrefix };
 	const cli = resolve("scripts/lean-bridge.mjs");
 	t.diagnostic("CLI builds the Lean component, shared runtime and owned CPAN package");

@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, mkdir, mkdtemp, readFile, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -129,7 +130,7 @@ test("fresh Lean elaborates all twelve composed Fin container declarations", { s
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-fin-edge-source-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
 	await saveLakeFile(root, "FinContainers.lean", await finContainerEdgeSource());
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const result = await runCopied(lean, ["FinContainers.lean"], root, { ...copiedCleanEnvironment, LEAN_NUM_THREADS: "1" });
 	assert.equal(result.stdout, ""); assert.equal(result.stderr, "");
 });

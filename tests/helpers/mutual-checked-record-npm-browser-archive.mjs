@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { readGitSourceBatch } from "./git-source-batch.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import {
@@ -90,13 +90,12 @@ export const checkMutualCheckedRecordNpmBrowserArchive = async (
 	{
 		exactKeys(snapshot, ["role", "commit", "paths"]);
 		assert.deepEqual(snapshot.paths, [...new Set(snapshot.paths)].sort());
+		const originals = readGitSourceBatch(snapshot.paths, snapshot.commit);
 		for(const path of snapshot.paths)
 		{
 			assert.ok(safePath(path));
 			const archivePath = `sources/${snapshot.role}/${path}`;
-			const current = execFileSync("git", ["show", `${snapshot.commit}:${path}`], {
-				maxBuffer: 64 * 1024 * 1024
-			});
+			const current = originals.get(path);
 			assert.deepEqual(files.get(archivePath), current, archivePath);
 			expectedPaths.push(archivePath);
 		}

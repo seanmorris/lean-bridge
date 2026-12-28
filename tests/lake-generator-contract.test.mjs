@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { chmod, mkdir, readFile, rm, symlink, truncate, writeFile } from "node:fs/promises";
@@ -112,7 +113,7 @@ test("generator catalogs bind captured recipes and reject malformed selections b
 	const { recipes } = await readLakeGeneratorRecipes({ snapshot, snapshotRoot });
 	assert.deepEqual(recipes.map(recipe => recipe.key), ["root/table", "root/unused"]);
 	const selection = { schemaVersion: 1, resolver: "lean-lake-generator-selection"
-		, leanVersion: "4.32.2", leanCommit: "a".repeat(40)
+		, leanVersion: fixtureLeanVersion, leanCommit: "a".repeat(40)
 		, packages: [{ name: "shop", configFile: "root/lakefile.lean", dependencies: ["Catalog"] }, ...snapshot.document.packages.map(pkg => ({ name: pkg.name, configFile: `${pkg.directory}/${pkg.configFile}`, dependencies: [] }))]
 		, generators: [{ key: "root/table", package: "shop"
 			, module: "TableGenerator", externalImports: ["Init"]
@@ -169,7 +170,7 @@ test("generated staging requires the handoff digest and preserves an exact sourc
 		, leanCompilerSha256: "b".repeat(64), lakeLibrarySha256: "c".repeat(64)
 		, generators: []
 		, selection: { schemaVersion: 1, resolver: "lean-lake-generator-selection"
-			, leanVersion: "4.32.2", leanCommit: "a".repeat(40), generators: []
+			, leanVersion: fixtureLeanVersion, leanCommit: "a".repeat(40), generators: []
 			, packages: [{ name: "shop", configFile: "root/lakefile.toml", dependencies: ["Catalog"] }, ...snapshot.document.packages.map(pkg => ({ name: pkg.name, configFile: `${pkg.directory}/${pkg.configFile}`, dependencies: [] }))] } };
 	const prerequisites = { document, sha256: sha256(canonicalJson(document)), results: [], verify: async () => {} };
 	const args = { snapshot, modules: ["Shop"], prerequisites };

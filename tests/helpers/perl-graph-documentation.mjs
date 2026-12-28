@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdir, readFile, rename, rm, symlink } from "node:fs/promises";
 import { join } from "node:path";
@@ -90,7 +91,7 @@ export const checkPerlGraphDocumentation = async (root, diagnostic = () => {}) =
 		const directory = join(root, reviewed ? "reviewed" : "ordinary"), producer = join(directory, "producer");
 		const project = join(producer, "project"), output = join(producer, "output"), handoff = join(directory, "handoff");
 		await saveLakeFile(project, "RecursiveDemo.lean", source);
-		await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(project, "lakefile.toml", 'name = "recursive_demo"\nversion = "1.0.0"\n[[lean_lib]]\nname = "RecursiveDemo"\n');
 		const selected = structuredClone(configuration);
 		if(reviewed) delete selected.exports;

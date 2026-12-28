@@ -4,7 +4,7 @@
  * @file
  */
 
-import { deflateRawSync } from "node:zlib";
+import zlib, { deflateRawSync } from "node:zlib";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -14,11 +14,11 @@ const crcTable = Object.freeze(Array.from({ length: 256 }, (_, value) => {
   return crc >>> 0;
 }));
 
-const crc32 = bytes => {
+const crc32 = zlib.crc32 ?? (bytes => {
 	let crc = 0xffffffff;
 	for(const byte of bytes) crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
 	return (crc ^ 0xffffffff) >>> 0;
-};
+});
 
 const dosTime = epoch => {
 	const date = new Date(epoch * 1000);

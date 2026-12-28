@@ -39,7 +39,7 @@ def initial (config : Config) (now : Nat) : State := ⟨config.capacity, now⟩
 branch that multiplies, the product is at most the unfilled capacity. -/
 @[inline] def refill (capacity tokens rate elapsed : Nat) : Nat :=
   if capacity ≤ tokens then capacity
-  else if rate = 0 then tokens
+  else if elapsed = 0 ∨ rate = 0 then tokens
   else if (capacity - tokens) / rate < elapsed then capacity
   else tokens + elapsed * rate
 

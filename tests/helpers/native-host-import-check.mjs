@@ -1,4 +1,5 @@
 /** @file Check host member identity against the real Lake graph and fresh Lean object code. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -13,7 +14,7 @@ import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 
 const fixture = resolve("tests/fixtures/ruby-host-meter");
-const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 const diagnostic = e => [e.message, e.details?.stderr, e.details?.stdout].join("\n");
 const run = (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env });
 const hosts = {

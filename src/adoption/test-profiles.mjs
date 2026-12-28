@@ -611,6 +611,7 @@ const profileManifest = Object.freeze({
 		, "component-nominal-subtype"
 		, "component-nominal-subtype-history"
 		, "nominal-primitive-subtype"
+		, "nominal-primitive-subtype-browser-controls"
 		, "component-compound-contract"
 		, "component-list-contract"
 		, "component-variant-contract"

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { assertRequiredConsumerJob } from "./required-consumer-job.mjs";
 import assert from "node:assert/strict";
 import { sha256 } from "../../src/capsule/node.mjs";
 
@@ -85,7 +86,7 @@ const step = (job, name) => {
  */
 export const assertOwnedWitPackageCi = workflow => {
 	const job = workflow.split("  wasi-consumer:\n")[1]?.split("  docker-engine:\n")[0];
-	assert.ok(job); assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assert.ok(job); assertRequiredConsumerJob(job, "wasi-consumer");
 	const policyName = "Bound apt network waits", dependencyName = "Install dependencies for ordinary_wit";
 	const setupName = "Compile ordinary Lean APIs and consume relocated WIT packages";
 	const policy = step(job, policyName), dependencies = step(job, dependencyName);

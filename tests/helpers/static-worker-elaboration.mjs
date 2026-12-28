@@ -1,4 +1,5 @@
 /** @file Check static worker object contracts against fresh Lean compilation. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -14,7 +15,7 @@ import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { prepareStaticWorkerProject, staticSourceOwners } from "./static-worker-project.mjs";
 
 const run = (command,args,cwd,env) => processBuildRunner.capture({command,args,cwd,env});
-const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 for(const [owner,[module,target,callbackError]] of Object.entries(staticSourceOwners)) test(owner + " workers carry nominal objects without direct worker member access", {timeout: 600000}, async t => {
 	const root = await mkdtemp(join(tmpdir(),"static-worker-")); t.after(() => rm(root,{recursive: true,force: true}));
 	const project = join(root,"source"), review = join(project,"review.binding-ir.json");

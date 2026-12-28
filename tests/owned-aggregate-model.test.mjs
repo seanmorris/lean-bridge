@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -186,7 +187,7 @@ test("owned refinement mirrors compile against the proof-carrying Lean source", 
 	await writeFile(join(directory, "lean_bridge_native_runtime.h"), brokerHeader);
 	await writeFile(join(directory, "owned-values.c"), native.source);
 	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX
-		?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+		?? leanToolchainPrefix);
 	const lean = join(leanPrefix, "bin/lean");
 	const env = { ...process.env, LEAN_PATH: directory
 		, PATH: `${join(leanPrefix, "bin")}:${process.env.PATH}` };

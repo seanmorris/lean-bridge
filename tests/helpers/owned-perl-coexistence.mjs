@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, readFile, rename, rm, symlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -32,7 +33,7 @@ const explain = error => { error.message += `: ${JSON.stringify(error.details ??
  */
 export const checkOwnedPerlCoexistence = async (directory, diagnostic = () => {}) => {
 	const perls = perlGraphCommands(), releases = [];
-	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	const environment = { ...process.env, LEAN_BRIDGE_PERLS: JSON.stringify(perls) };
 	const runtimeRoot = join(directory, "native-runtime"), handoff = join(directory, "handoff");
 	await buildNativeSharedRuntime({ outputRoot: runtimeRoot, leanPrefix }).catch(explain);
@@ -64,7 +65,7 @@ end ${module}
 `;
 		const settings = { module: `LeanBridge::${module}`, version: "0.003" };
 		await saveLakeFile(project, `${module}.lean`, source);
-		await saveLakeFile(project, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(project, "lean-toolchain", leanToolchain + "\n");
 		await saveLakeFile(project, "lakefile.toml", `name = "${name}"\nversion = "1.0.0"\n[[lean_lib]]\nname = "${module}"\n`);
 		await saveLakeFile(project, "lean-bridge.exports.json", canonicalJson({
 			schemaVersion: 1, modules: [module]

@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
+import { runExportChecker } from "./lean-export-checker.mjs";
 import { verifyLakeEntryModules } from "./lake-entry-modules.mjs";
 import { createMetadataRequest, identifyLeanInterface } from "../analyze/elaborated-metadata.mjs";
 import { projectElaboratedMetadata } from "../analyze/project-elaborated.mjs";
@@ -90,7 +91,7 @@ export const elaborateLakeEntryModules = async ({ inventory, entries, workspace,
 		let metadata;
 		try
 		{
-			const extracted = await runner.capture({ command: lean, args: ["--run", extractor, "--metadata", requestPath], cwd: working, env, signal, timeoutMs: 120000 });
+			const extracted = await runExportChecker(runner, { command: lean, args: ["--run", extractor, "--metadata", requestPath], cwd: working, env, signal, timeoutMs: 120000 });
 			metadata = JSON.parse(extracted.stdout);
 		}
 		catch(error)

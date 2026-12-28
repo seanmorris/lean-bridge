@@ -39,7 +39,7 @@ test("the PHP-Wasm refinement CI matrix names every dedicated admitted lane", as
 		, phpWasmRefinementCiMatrix.length);
 	assert.deepEqual(phpWasmRefinementCiBudget(), {
 		workflows: 18, acceptanceWorkflows: 14, measurementWorkflows: 4
-		, measurementCells: 27, maximumConcurrentJobs: 22
+		, measurementCells: 27, maximumConcurrentJobs: 41
 	});
 	const owners = [...new Set(phpWasmRefinementCiMatrix
 		.flatMap(lane => lane.ownerNodes))].toSorted((left, right) => left - right);
@@ -112,11 +112,20 @@ test("the PHP-Wasm refinement CI audit rejects policy suppression", async t => {
 		];
 		if(lane.kind === "measurement")
 		{
+			mutations.push(source.replace("          filter: blob:none\n", ""));
+			mutations.push(source.replace("sparse-checkout-cone-mode: false", "sparse-checkout-cone-mode: true"));
+			mutations.push(source.replace("            !/docs/evidence/*\n", ""));
+			mutations.push(source.replace("            /docs/evidence/*/index.json\n", ""));
+			mutations.push(source.replace("            /docs/evidence/*.md\n", "            /docs/evidence/\n"));
+			if(lane.id === "php-wasm-callback-entry")
+				mutations.push(source.replace("/build-0/model.json", "/build-1/model.json"));
 			mutations.push(source.replace("  workflow_call:\n", ""));
 			mutations.push(source.replace("      fail-fast: false\n"
 				, "      fail-fast: true\n"));
-			mutations.push(source.replace(`      max-parallel: ${lane.maxParallel}\n`
-				, `      max-parallel: ${lane.maxParallel + 1}\n`));
+			mutations.push(lane.maxParallel === lane.cells
+				? source.replace("      fail-fast: false\n", "      fail-fast: false\n      max-parallel: 2\n")
+				: source.replace(`      max-parallel: ${lane.maxParallel}\n`
+					, `      max-parallel: ${lane.maxParallel + 1}\n`));
 			mutations.push(source.replace("      matrix:\n"
 				, "      matrix:\n        exclude:\n          - family: nominal-full\n"));
 			const first = Object.values(lane.axes)[0][0];
@@ -178,6 +187,6 @@ test("the PHP-Wasm refinement CI audit rejects policy suppression", async t => {
 			controls++;
 		}
 	}
-	assert.equal(controls, 498);
+	assert.equal(controls, 519);
 	t.diagnostic(`${controls} workflow suppression controls`);
 });

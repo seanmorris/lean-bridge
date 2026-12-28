@@ -103,14 +103,14 @@ export const assertOwnedDotnetCallbackCli = async (report, replay) => {
 	assert.equal(report.productionApproved, false); assert.equal(externalRegistryWrites, false);
 	assert.equal(inventorySha256, hash(inventory)); digest(archive.sha256); assert.ok(archive.bytes > 0);
 	const configPath = "config/cli-package.v1.json";
-	const config = JSON.parse(replay ? await readSource(configPath)
-		: beforeOwnedJvmCallbackResults(configPath, await readSource(configPath)));
+	const config = JSON.parse(await readSource(configPath));
 	assert.deepEqual(report.package, { name: config.name, version: config.version });
 	assert.equal(new Set(report.files.map(file => file.path)).size, report.files.length);
 	for(const path of config.files)
 	{
 		const file = report.files.find(entry => entry.path === path); assert.ok(file, path);
-		const bytes = Buffer.from(beforeOwnedJvmCallbackResults(path, await readBytes(path, file.sha256), file.sha256));
+		const source = await readBytes(path, file.sha256);
+		const bytes = Buffer.from(sha256(source) === file.sha256 ? source : beforeOwnedJvmCallbackResults(path, source, file.sha256));
 		assert.equal(file.bytes, bytes.length, path); assert.equal(file.sha256, sha256(bytes), path);
 	}
 };

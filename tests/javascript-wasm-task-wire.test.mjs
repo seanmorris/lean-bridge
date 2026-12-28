@@ -1,4 +1,5 @@
 /** @file Keep threaded notification and native readiness profiles distinct at generation time. */
+import { fixtureLeanVersion } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {generateCTaskExports} from "../src/backends/c/task-exports.mjs";
@@ -54,7 +55,7 @@ test("the pthread wire authenticates nominal kind and borrowing separately from 
 	const owned=[{declaration,module: "Shared",identity: hash}];
 	const selection={exports: ["Job.work"],exportModules: ["Job"],modules: ["Shared","Job"],taskExports: ["Job.work"],leanResources: [declaration],members: []};
 	const entry={...entries[0],module: "Job",hostMembers: [],effect: "EIO",result: named,error: named,parameters: [{name: "ticket",type: named}]};
-	const metadata={kind: "lean-bridge-host-export-metadata",schemaVersion: 1,leanVersion: "4.32.2",entries: [entry]};
+	const metadata={kind: "lean-bridge-host-export-metadata",schemaVersion: 1,leanVersion: fixtureLeanVersion,entries: [entry]};
 	const {api,entries: checked}=reconcileHostExports({component,owned,selection,metadata});
 	const abi=javaScriptTaskAbi(api,config.componentIdentity);
 	const wire=generateSyncWire("lbc_job",checked,{tasks: true,wasmTasks: true,resources: api.types});
@@ -75,7 +76,7 @@ test("public error identities and delivery phases cannot be interchanged", () =>
 	const {api} = reconcileHostExports({component: {name: "jobs",id: "jobs@1.0.0",version: "1.0.0"}
 		, selection: {exports: [name],exportModules: ["Job"],taskExports: [name],taskIOErrors: [name],members: []}
 		, metadata: {kind: "lean-bridge-host-export-metadata"
-			, schemaVersion: 1, leanVersion: "4.32.2"
+			, schemaVersion: 1, leanVersion: fixtureLeanVersion
 			, entries: [{...entries[0],module: "Job",hostMembers: [],effect: "EIO",error: t,taskIO: true}]}});
 	const method = javaScriptTaskAbi(api,id).methods[0];
 	assert.equal(method.startId,"error:EIO.Job.work"); assert.equal(method.error,"uint32");
@@ -97,7 +98,7 @@ test("the retained Wasm callback ABI binds the owner, slot, reply and failure co
 	const entry={...entries[0],module: "Job",hostMembers: []
 		, effect: "BaseIO",taskIO: true
 		, parameters: [{name: "n",type: t},{name: "transform",type}]};
-	const metadata={kind: "lean-bridge-host-export-metadata",schemaVersion: 1,leanVersion: "4.32.2",entries: [entry]};
+	const metadata={kind: "lean-bridge-host-export-metadata",schemaVersion: 1,leanVersion: fixtureLeanVersion,entries: [entry]};
 	const {api,entries: checked}=reconcileHostExports({component,selection,metadata});
 	const abi=javaScriptTaskAbi(api,config.componentIdentity);
 	const wire=generateSyncWire("lbc_job",checked,{tasks: true,wasmTasks: true,wasmCallbacks: true});

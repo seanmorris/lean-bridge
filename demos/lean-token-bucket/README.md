@@ -67,6 +67,8 @@ The refill implementation tests whether elapsed time saturates the remaining cap
 
 The batch loop carries balance and timestamp as scalar arguments instead of allocating a state record for every event. `runCredits_eq` proves it returns exactly the same state and output as the reference transition loop. Inlining also removes intermediate decision records from this path.
 
+Prepared traces write each decision straight into a byte buffer. Each request needs seven 32-bit words, or 28 bytes. For example, a burst of 1,024 requests produces 28,672 bytes. `RateLimit.replay_eq` proves that this direct writer returns the same bytes as running the original loop and packing its output, even when a record crosses a buffer boundary.
+
 Checked guarantees include:
 
 - `refill_eq` and `refill_product_bounded`: optimized refill equals the capped mathematical formula, and its unsaturated product stays within the remaining capacity.
@@ -78,7 +80,7 @@ Checked guarantees include:
 - `request_retry_earliest`: a returned finite retry delay is the first tick at which the actual next request can succeed without intervening requests.
 - `exportedStep_word_bounds` and `exportedRun_word_bounds`: bounded valid inputs produce bounded output words, including full-width timestamps and retry delays.
 
-Both Lean source modules appear in the syntax-highlighted viewer, build receipt, and browser checker bundles. The build checks their proofs and executable guards before compiling the core. The receipt records the checked source hashes. There is no runtime certificate, fallback limiter, or unchecked proof declaration. The generated package manages copies and leases; JavaScript supplies timestamps, selects display units, and renders the results.
+The viewer, build receipt, and browser checkers include the core, byte encoder, package adapter, and proofs. The build checks the proofs and executable examples and records each source hash. The generated package manages copies and leases. JavaScript supplies timestamps, selects display units, and renders the results.
 
 ## Verification and benchmark
 

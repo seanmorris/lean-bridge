@@ -17,6 +17,7 @@ import {
 import {
 	phpWasmIndexedRefinementEntryFamilies, phpWasmIndexedRefinementEntrySpec
 } from "./php-wasm-indexed-refinement-entry-fixtures.mjs";
+import { phpWasmSourceCallTargets } from "./php-wasm-entry-call-targets.mjs";
 import { phpWasmRefinementEntryPlan } from "./php-wasm-refinement-entry-plan.mjs";
 import { phpWasmGraphRefinementEntrySelection } from "./php-wasm-refinement-entry-selection.mjs";
 import { phpWasmRefinementEntrySource } from "./php-wasm-refinement-entry-source.mjs";
@@ -405,4 +406,56 @@ test("flat nominal plans check every authored field at its own position", async 
 		["missing position", drop, selection.generated.leanSource]
 		, ["validator checks another field", selection.selected, crossed]
 	]) assert.throws(() => phpWasmRefinementEntryPlan("nominal-full", selected, lean), label);
+});
+
+test("cached reduced workers require both the marked wrapper and the selected adapter path", () => {
+	const source = { symbol: "probe_count", label: "Probe.count", kind: "source" };
+	const adapter = { symbol: "lb_count", label: source.label, kind: "adapter" };
+	const target = "l_Probe_count___redArg", worker = "l_Generated_f__lb__count___redArg";
+	const value = "l_Probe_count___closed__0", outer = "l_Generated_f__lb__count___closed__0";
+	const inner = worker + "___closed__0";
+	const once = name => `lean_obj_once(&${name}, &${name}_once, _init_${name})`;
+	const cell = (name, expr) => `static lean_once_cell_t ${name}_once = LEAN_ONCE_CELL_INITIALIZER;
+static lean_object* ${name};
+static lean_object* _init_${name}(void){ return ${expr}; }
+`;
+	const lean = `LEAN_EXPORT lean_object* ${target}(){ return lean_box(1); }
+LEAN_EXPORT lean_object* ${target}___boxed(lean_object* x){ return ${target}(); }
+${cell(value, target + "()")}LEAN_EXPORT lean_object* probe_count(lean_object* x){ return ${once(value)}; }`;
+	const glue = `lean_object* ${target}();
+${cell(inner, target + "()")}LEAN_EXPORT lean_object* ${worker}(){ return ${once(inner)}; }
+${cell(outer, worker + "()")}LEAN_EXPORT lean_object* lb_count(lean_object* x){ return ${once(outer)}; }`;
+	const classify = (src, generated, selected = [source, adapter]) => phpWasmSourceCallTargets([
+		{ name: "1-Probe.c", text: src }, { name: "2-adapter.c", text: generated }
+	], selected);
+	const expected = { reducedArity: [{ ...source, target }], unreachedSources: [] };
+	assert.deepEqual(classify(lean, glue), expected);
+	assert.deepEqual(classify(lean, glue.replace(once(outer), once(inner))), expected);
+	assert.deepEqual(classify(lean, glue.replace(`return ${target}();`
+		, `/* return ${target}(); */ return lean_box(0);`)), {
+		reducedArity: [], unreachedSources: [source]}
+	);
+	assert.throws(() => classify(lean, glue, [source, { ...adapter, label: "Probe.other" }]));
+	assert.throws(() => classify(lean.replace(once(value), once(outer)), glue));
+	assert.throws(() => classify(lean.replace(cell(value, target + "()")
+		, cell(value, "l_Probe_other___redArg()")), glue));
+	for(const [from, to] of [
+		[`&${outer}_once`, `&${inner}_once`]
+		, [`_init_${outer})`, `_init_${inner})`]
+		, ["LEAN_ONCE_CELL_INITIALIZER", "0"]
+		, [`_init_${inner}(void)`, "unrelated(void)"]
+		, [`return ${worker}();`, `return ${once(outer)};`]
+		, [`return ${worker}();`, `return l_Unknown___redArg();`]
+		, [`return ${worker}();`, `${worker}(); return ${worker}();`]
+		, [`return ${once(outer)};`, `if (x) return ${once(outer)};`]
+		, [`return ${once(outer)};`, "return lean_box(0);"]
+	]) {
+		assert.ok(glue.includes(from));
+		assert.throws(() => classify(lean, glue.replace(from, to)), from);
+	}
+	for(const extra of [
+		cell(inner, target + "()")
+		, `lean_object* other(void){\nreturn ${target}();\n}`
+		, `LEAN_EXPORT lean_object* ${target}(){ return lean_box(1); }`
+	]) assert.throws(() => classify(lean, glue + "\n" + extra));
 });

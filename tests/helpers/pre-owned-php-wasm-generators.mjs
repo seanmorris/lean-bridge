@@ -16,7 +16,8 @@ import { beforeOwnedPhpWasmPackages, ownedPhpWasmHistoryPath } from "./owned-php
 import { saveLakeFile } from "./lake-workspace.mjs";
 
 const paths = [
-	"src/backends/php/php-wasm-copied-loader.mjs"
+	"src/build/native-allocation-guard.mjs"
+	, "src/backends/php/php-wasm-copied-loader.mjs"
 	, "src/backends/php/zend-callables.mjs"
 	, "src/backends/php/copied-zend.mjs"
 	, "src/backends/php/copied-graph-zend.mjs"

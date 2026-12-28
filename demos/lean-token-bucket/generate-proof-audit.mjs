@@ -1,5 +1,5 @@
 /**
- * Bind both token-bucket source modules to the completed Lean proof build.
+ * Bind the token bucket, byte encoder, and replay proofs to the Lean build.
  *
  * @file
  */
@@ -10,7 +10,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const files = ["TokenBucketCore.lean", "TokenBucket.lean"];
+const files = ["TokenBucketCore.lean", "GalleryWords.lean", "RateLimit.lean", "TokenBucket.lean"];
 const theorems = [
 	"refill_eq"
 	, "refill_bounded"
@@ -37,6 +37,7 @@ const theorems = [
 	, "exportedRun_no_over_admission"
 	, "exportedRun_word_bounds"
 	, "runCredits_eq"
+	, "replay_eq"
 ];
 const sourceFiles = {};
 let combined = "";

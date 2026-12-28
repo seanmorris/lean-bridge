@@ -177,6 +177,7 @@ exit 9
 			env: { ...env, GITHUB_ACTIONS: actions, LEAN_BRIDGE_INIT_TRACE: trace }
 		}), { code: 9 });
 		const calls = (await readFile(trace, "utf8")).trim().split("\n");
+		assert.ok(calls[0].includes(" Init LEAN_AR=" + scratch + "/upstream/bin/llvm-ar "));
 		assert.match(calls[0], / Init .* LAKE_EXTRA_ARGS=Init:static$/u);
 		assert.deepEqual(calls, actions === "true" ? [calls[0], calls[0]] : [calls[0]]);
 	}
@@ -309,8 +310,10 @@ const assertNixSourceClosures = source => {
 		!["docker-engine", "nix-cache"].includes(item))) {
 		const job = jobs.get(name);
 		assert.ok(job, name);
-		if(["combined-native-projection", "reviewed-fin-wasm-entry"].includes(name))
+		if(["combined-native-projection", "reviewed-fin-wasm-entry", "npm-publication"].includes(name))
 			assert.match(job, /^ {4}needs: \[type-surface-authentication, projection-runtime\]$/mu, name);
+		else if(["php-wasm-receivers", "php-wasm-callback-results", "php-wasm-corpus", "php-multi-profile"].includes(name))
+			assert.match(job, /^ {4}needs: \[type-surface-authentication, php-wasm-runtime\]$/mu, name);
 		else assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);
 		assert.match(job
 			, /^ {10}sparse-checkout: \$\{\{ env\.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT \}\}$/mu

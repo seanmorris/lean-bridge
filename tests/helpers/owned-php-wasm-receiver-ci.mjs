@@ -32,11 +32,11 @@ export const assertOwnedPhpWasmReceiverCi = (workflow, manifest) => {
 	assert.equal(browserSteps.length, 2);
 	assert.equal(browserSteps[1], "        timeout-minutes: 20\n        run: |\n          bash scripts/install-playwright-browsers.sh chromium\n");
 	const runtime = runtimeSteps[1];
+	assert.ok(browserSteps[0].includes("      - uses: ./.github/actions/php-wasm-runtime\n        with:\n          sha256: ${{ needs.php-wasm-runtime.outputs.sha256 }}\n"));
 	assert.doesNotMatch(runtime, /^ {8}(?:if|continue-on-error):/mu);
 	const commands = ["bash scripts/bootstrap-php-wasm-ci.sh"
 		, "bash scripts/bootstrap-toolchains.sh"
 		, 'export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"'
-		, "bash scripts/build-lean-runtime.sh"
 		, "source scripts/env.sh"
 		, 'node --input-type=module -e \'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/php-wasm-receiver-input");\''
 	];

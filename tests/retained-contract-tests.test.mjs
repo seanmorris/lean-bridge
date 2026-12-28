@@ -11,6 +11,8 @@ import { coreContractEvidenceDirectoryReferences, trackedEvidenceDirectories }
 const workflowJob = (source, job) => source.split(`\n  ${job}:\n`)[1]?.split(/\n {2}[a-z][a-z0-9-]*:\n/u)[0];
 const deferredWorkflowJobs = Object.freeze([
 	[".github/workflows/consumer-matrix.yml", "node-consumers"]
+	, [".github/workflows/consumer-matrix.yml", "npm-publication"]
+	, [".github/workflows/consumer-matrix.yml", "owned-dotnet-values"]
 	, [".github/workflows/consumer-matrix.yml", "php-consumers"]
 	, [".github/workflows/consumer-matrix.yml", "native-consumers"]
 	, [".github/workflows/consumer-matrix.yml", "managed-consumers"]
@@ -50,12 +52,13 @@ test("sparse consumers defer retained contracts while Core requires them", async
 		, readFile(".github/workflows/perl-consumer.yml", "utf8")
 		, readFile(".github/workflows/quality.yml", "utf8")
 	]);
-	for(const job of ["node-consumers", "php-consumers", "native-consumers"
-		, "managed-consumers", "wasi-consumer", "wasi-qualifications"]) {
+	const consumerJobs = deferredWorkflowJobs.filter(([path]) => path.endsWith("/consumer-matrix.yml"));
+	for(const job of [...consumerJobs.map(([, name]) => name), "wasi-qualifications"])
+	{
 		const source = workflowJob(consumers, job);
 		assert.ok(source, job);
 		assert.equal(source.match(/LEAN_BRIDGE_RETAINED_CONTRACTS: deferred/gu)?.length, 1, job);
-		}
+	}
 	assert.equal(workflowJob(perl, "perl").match(/LEAN_BRIDGE_RETAINED_CONTRACTS: deferred/gu)?.length, 1);
 	assert.equal(workflowJob(quality, "contract").match(/LEAN_BRIDGE_RETAINED_CONTRACTS: required/gu)?.length, 1);
 });
@@ -76,7 +79,7 @@ const evidenceDirectories = () => trackedEvidenceDirectories(resolve("."));
 const sourceHistoryModule = path => /-source-history(?:-tests)?[.]mjs$/u.test(path);
 const sourceHistoryTestModule = path => /(?:source-)?history-tests[.]mjs$/u.test(path);
 const referenceOnlyHelpers = Object.freeze({
-	node: Object.freeze([
+	publication: Object.freeze([
 		{
 			module: "tests/helpers/callback-subtype-hosted-evidence-sources.mjs"
 			, families: [
@@ -554,7 +557,14 @@ test("the Node and browser consumer lane reaches no retained-evidence reader und
 	const directories = evidenceDirectories();
 	const closure = await staticModuleClosure(entries);
 	assert.ok(entries.every(entry => closure.has(entry)));
-	assertRetainedReferences(closure, referenceOnlyHelpers.node, directories);
+	assertRetainedReferences(closure, [], directories);
+	const publication = wholeFileTestEntries(workflowJob(consumers, "npm-publication"));
+	for(const entry of ["tests/component-publication.test.mjs", "tests/lake-wasm.test.mjs", "tests/unlocked-component.test.mjs"])
+	{
+		assert.ok(publication.includes(entry), entry);
+		assert.ok(!entries.includes(entry), entry);
+	}
+	assertRetainedReferences(await staticModuleClosure(publication), referenceOnlyHelpers.publication, directories);
 	assertLoadersDeferred(closure, deferredRetainedLoaders);
 	for(const loader of deferredRetainedLoaders)
 	{
@@ -570,7 +580,7 @@ test("the Node and browser consumer lane reaches no retained-evidence reader und
 			, { name: "AssertionError" }, `eager ${loader.module}`);
 		if(loader.family !== undefined)
 			await assert.rejects(async () => assertRetainedReferences(
-				eagerClosure, referenceOnlyHelpers.node, directories)
+				eagerClosure, [], directories)
 			, { name: "AssertionError" }, `eager reference ${loader.module}`);
 		const dropped = new Map([[loader.parent
 			, parent.replace(`() => import("${loader.module}")`, "() => Promise.resolve()")]]);
@@ -681,7 +691,7 @@ test("every deferred workflow keeps exact history outside its complete eager clo
 		assert.ok(entries.length > 0, `${path}: ${jobName}`);
 		const closure = await staticModuleClosure(entries);
 		assertNoEagerHistory(closure);
-		const helpers = jobName === "node-consumers" ? referenceOnlyHelpers.node
+		const helpers = jobName === "npm-publication" ? referenceOnlyHelpers.publication
 			: jobName === "native-consumers" ? referenceOnlyHelpers.native : [];
 		assertRetainedReferences(closure, helpers, directories);
 	}

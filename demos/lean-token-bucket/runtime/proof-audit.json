@@ -1,15 +1,23 @@
 {
   "schemaVersion": 1,
-  "checker": "Lean v4.32.2",
+  "checker": "Lean v4.37.1",
   "assurance": "Lean checked exact admission, capacity bounds, refill, trace budgets, and optimized arithmetic before compiling this implementation",
   "sourceFiles": {
     "TokenBucketCore.lean": {
-      "bytes": 5399,
-      "sha256": "10721b20dedb649e81cb4a2d754f75743327d11b221e5ee827ffd4f1b3c19674"
+      "bytes": 5415,
+      "sha256": "17be1f6c2bd45681140a681a74076ed06559ad68f73fb8efa9ce705415c50af2"
+    },
+    "GalleryWords.lean": {
+      "bytes": 916,
+      "sha256": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480"
+    },
+    "RateLimit.lean": {
+      "bytes": 3490,
+      "sha256": "7de7ceab8275fda5810365e0c1e8b6c107386b16442c334a9be3cece087634b3"
     },
     "TokenBucket.lean": {
-      "bytes": 24153,
-      "sha256": "b9b2ddafb13b3b45284e1e242b5b0d7e0ffdef529a8135a069b5e92acf503aba"
+      "bytes": 30526,
+      "sha256": "dd0a4b0de574134c19ac7b4d973b7c68fb723e2e964545529b1ca02ac773f2ac"
     }
   },
   "theorems": [
@@ -37,6 +45,7 @@
     "exportedRun_wire",
     "exportedRun_no_over_admission",
     "exportedRun_word_bounds",
-    "runCredits_eq"
+    "runCredits_eq",
+    "replay_eq"
   ]
 }

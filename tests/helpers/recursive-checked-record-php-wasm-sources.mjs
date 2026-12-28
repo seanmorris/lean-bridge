@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { readGitSource } from "./git-source-batch.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -41,7 +42,7 @@ const sourceKey = (revision, path) => {
  */
 export const recursiveCheckedRecordPhpWasmOriginal = (revision, path) => {
 	const key = sourceKey(revision, path);
-	if(!sources.has(key)) sources.set(key, execFileSync("git", ["cat-file", "blob", key], { maxBuffer: 32 * 1024 ** 2 }));
+	if(!sources.has(key)) sources.set(key, readGitSource(revision, path, 32 * 1024 ** 2));
 	return Buffer.from(sources.get(key));
 };
 

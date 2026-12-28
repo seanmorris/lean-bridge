@@ -68,7 +68,7 @@ target. Filesystem access, host imports, tasks, and resource handles are not
 part of this profile.
 
 Use a prepared CLI containing the shared runtime. By default the build runs in
-Docker or native Nix, where the npm effects engine supplies Lean 4.32.2 and
+Docker or native Nix, where the npm effects engine supplies Lean 4.37.1 and
 Emscripten 6.0.6. From the Lean project:
 
 ```sh
@@ -82,7 +82,7 @@ the host backend. A host build is for local work and cannot be published:
 
 ```sh
 export LEAN_BRIDGE_BUILD_BACKEND=host
-export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
+export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.37.1
 export LEAN_BRIDGE_JS_EMSDK=/absolute/path/to/emsdk-6.0.6
 lean-bridge build --project . --target npm --output build/ledger-release
 ```
@@ -247,7 +247,7 @@ function. See the complete [author configuration](../../tests/fixtures/javascrip
 and [Lean code](../../tests/fixtures/javascript-once-callback/Budget.lean).
 This setting applies to the threaded npm task profile.
 
-By default the build runs in Docker or native Nix, and the engine builds the threaded SDK with its own Lean and Emscripten, so nothing else needs to be set. A host build, which is for local work and cannot be published, needs the SDK on this machine: select `LEAN_BRIDGE_BUILD_BACKEND=host`, and use an author CLI containing the threaded SDK or set `LEAN_BRIDGE_JS_TASK_INPUTS` to the prepared SDK directory. Then set `LEAN_BRIDGE_LEAN_PREFIX` to Lean 4.32.2 and `LEAN_BRIDGE_JS_EMSDK` to the matching pinned Emscripten 6.0.6 installation. A separately supplied `LEAN_BRIDGE_JS_TASK_INPUTS_SHA256` pins the SDK manifest to an identity from a trusted source. A single-threaded browser runtime cannot substitute for this kit.
+By default the build runs in Docker or native Nix, and the engine builds the threaded SDK with its own Lean and Emscripten, so nothing else needs to be set. A host build, which is for local work and cannot be published, needs the SDK on this machine: select `LEAN_BRIDGE_BUILD_BACKEND=host`, and use an author CLI containing the threaded SDK or set `LEAN_BRIDGE_JS_TASK_INPUTS` to the prepared SDK directory. Then set `LEAN_BRIDGE_LEAN_PREFIX` to Lean 4.37.1 and `LEAN_BRIDGE_JS_EMSDK` to the matching pinned Emscripten 6.0.6 installation. A separately supplied `LEAN_BRIDGE_JS_TASK_INPUTS_SHA256` pins the SDK manifest to an identity from a trusted source. A single-threaded browser runtime cannot substitute for this kit.
 
 ```sh
 lean-bridge build --project . --target npm --output build/tasks
@@ -280,7 +280,7 @@ Set the author SDK paths and select the host backend. A host build is for
 local work and cannot be published:
 
 ```sh
-export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
+export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.37.1
 export LEAN_BRIDGE_JS_EMSDK=/absolute/path/to/pinned-emsdk-6.0.6
 export LEAN_BRIDGE_BUILD_BACKEND=host
 lean-bridge build --project /path/to/library --target npm --output /path/to/new-release

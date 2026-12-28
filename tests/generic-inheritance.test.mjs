@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -23,7 +24,7 @@ import { createCompiledNativeModel, generateCompiledNativeLeanAdapters } from ".
 
 const lean = process.env.LEAN_BRIDGE_GENERIC_INHERITANCE_LEAN_TEST === "1";
 const fixture = "tests/fixtures/onboarding/generic-inheritance";
-const leanPrefix = join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = join(process.cwd(), leanToolchainPrefix);
 const equalAlias = "abbrev NatBaseAgain := Base Nat\n";
 
 /**

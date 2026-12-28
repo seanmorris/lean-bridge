@@ -1,4 +1,5 @@
 /** @file Compile the actual worker adapter, scoped ledger and native object provider together. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -15,7 +16,7 @@ import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { prepareStaticWorkerProject, staticSourceOwners } from "./static-worker-project.mjs";
 
-const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??leanToolchainPrefix);
 const rustScope = async (app,runtimeRoot,b) => {
 	const echo=b.workerWire.methods.find(m=>m.declaration==="Jobs.echo"), names=echo.names;
 	const symbols=[

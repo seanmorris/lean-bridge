@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, cp, mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -51,7 +52,7 @@ def apply (value : Tree) (callback : Tree → Tree) := callback value
 def answer : Nat := 2 ^ 200 + 31
 end Peer
 ` : "namespace Peer\ndef answer : UInt32 := 42\ndef apply (value : UInt32) (callback : UInt32 → UInt32) := callback value\nend Peer\n");
-			await saveLakeFile(source, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+			await saveLakeFile(source, "lean-toolchain", leanToolchain + "\n");
 			await saveLakeFile(source, "lakefile.toml", `name = "${name}"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Peer"\n`);
 			await saveLakeFile(source, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1
 				, modules: ["Peer"]

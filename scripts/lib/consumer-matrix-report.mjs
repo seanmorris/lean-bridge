@@ -150,11 +150,22 @@ export function aggregateConsumerMatrix(report, workflow, context, revision, inv
 		const status = needs[id]?.result;
 		jobs[id] = ["success", "failure", "skipped", "cancelled"].includes(status) ? status : "missing";
 	}
+	// A successful primary observation alone no longer closes these targets.
+	// Preserve its installation and execution facts, but join the split gate
+	// before rendering the test result. Never mutate the downloaded observation.
+	const gates = {
+		dotnet: "owned-dotnet-values"
+		, "node-javascript": "npm-publication", "node-typescript": "npm-publication"
+	};
+	const consumers = (report.consumers ?? []).map(row =>
+		Object.hasOwn(gates, row.consumer) && jobs[gates[row.consumer]] !== "success"
+			? {...row, testResult: "failed"} : row);
 	const complete = expected.includes("documentation") && Object.keys(needs).length === expected.length
+		&& Object.values(gates).every(id => jobs[id] === "success")
 		&& Object.values(jobs).every(status => status === "success");
 	const retained = retainedCoverage(needs.documentation?.outputs?.installed, revision, inventory);
 	const passed = report.result === "passed" && complete && retained !== null;
-	return {...report, result: passed ? "passed" : "failed", revision, jobs, complete, retained};
+	return {...report, consumers, result: passed ? "passed" : "failed", revision, jobs, complete, retained};
 }
 
 /**

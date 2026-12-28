@@ -1,4 +1,5 @@
 /** @file Check the JNI function provider against real elaborated Lean C prototypes. */
+import { leanToolchainPrefix } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import {copyFile,mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -13,7 +14,7 @@ import {runNativeTool as run} from "./native-effect-consumers.mjs";
 
 test("returned JNI applications use the compiler's actual closure, host object and scalar ABI",async t=>{
 	const root=await mkdtemp(join(tmpdir(),"jvm-returned-abi-"));t.after(()=>rm(root,{recursive: true,force: true}));
-	const lean=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??".toolchains/elan/toolchains/leanprover--lean4---v4.32.2"),jdk=process.env.JAVA_HOME;
+	const lean=resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX??leanToolchainPrefix),jdk=process.env.JAVA_HOME;
 	assert.ok(jdk,"Set JAVA_HOME to the JDK with JNI headers");
 	const ir=JSON.parse(await readFile("tests/fixtures/ruby-host-meter/lean-bridge.hosts.json"));ir.types[0].host.targets=["jvm"];
 	const primitive=name=>({kind: "primitive",name}),box={kind: "named",id: ir.types[0].id},u32=primitive("uint32"),str=primitive("string");

@@ -209,6 +209,39 @@ test("prepared inputs survive growth of caller-owned Wasm memory", async () => {
 	{ prepared.dispose(); }
 });
 
+test("packed replay preserves each byte at the word-size cutoffs", async () => {
+	const values = [0, 1, 255, 256, 65535, 65536, 0xff_ffff, 0x100_0000, UINT32_MAX];
+	await checkTrace({
+		capacity: UINT32_MAX, rate: 1
+		, operations: Uint32Array.from(values.flatMap(value => [value, value]))
+	});
+});
+
+test("packed replay preserves records at and across buffer boundaries", async () => {
+	// Each result is 28 bytes. Record 586 crosses 16 KiB, and 4096 records
+	// fill exactly seven blocks. Compare every word with the BigInt oracle.
+	for(const count of [0, 1, 585, 586, 4095, 4096, 4097])
+		await checkTrace(makeWorkload(count));
+});
+
+test("direct and paged replay agree with the oracle across the page limit", async () => {
+	const configuration = makeWorkload(500_001);
+	const expected = prepareOracleTrace(configuration)();
+	for(const count of [500_000, 500_001])
+	{
+		const operations = configuration.operations.subarray(0, count * 2);
+		const replay = await prepareTrace({ ...configuration, operations });
+		try
+		{
+			const wire = replay();
+			assert.equal(wire.length, count * 7);
+			assert.equal(wire.findIndex((word, i) => word !== expected[i]), -1, "first mismatched word");
+		}
+		finally
+		{ replay.dispose(); }
+	}
+});
+
 test("large traces complete without recursive stack growth or truncated records", async () => {
 	const configuration = makeWorkload(100_000);
 	const wire = await checkTrace(configuration);

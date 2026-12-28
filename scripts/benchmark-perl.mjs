@@ -96,5 +96,5 @@ if(process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])
 		, prefix: join(root, "installed")
 		, outputRoot: join(root, "benchmark")
 		, perl: process.env.LEAN_BRIDGE_TEST_PERL ?? "perl"
-		, leanPrefix: process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2" }));
+		, leanPrefix: process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.37.1" }));
 }

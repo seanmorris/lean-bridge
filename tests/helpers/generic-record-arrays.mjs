@@ -11,13 +11,12 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { buildCanonicalProject } from "../../src/build/canonical-build.mjs";
-import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { verifyPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { copyPackageSetHandoff } from "./package-set.mjs";
 import { prepareRustCorpusDependencies } from "./type-corpus-rust.mjs";
 import { genericRecordArrayExports, genericRecordBrowserConfiguration, genericRecordBrowserSource } from "./generic-record-browser.mjs";
-import { genericRecordEnvironment, genericRecordExports, genericRecordInstantiations, genericRecordTargets, installGenericRecordConsumer } from "./generic-record-packages.mjs";
+import { genericRecordConsumers, genericRecordEnvironment, genericRecordExports, genericRecordInstantiations, genericRecordTargets, installGenericRecordConsumer } from "./generic-record-packages.mjs";
 import { genericRecordSpecializations, specializedGenericRecordCase, specializedGenericRecordConsumer } from "./generic-record-specializations.mjs";
 
 /** Every native host with a generic-record consumer: the first C, C++ and Python slice, then the remaining hosts. */
@@ -395,20 +394,8 @@ export const genericRecordArrayConsumer = async profile => {
 };
 
 /**
- * Record which interpreter produced a Python report.
- *
- * @param environment - Installed-test environment.
- */
-const pythonIdentity = async environment => {
-	const command = environment.LEAN_BRIDGE_PYTHON ?? "/usr/bin/python3";
-	const { stdout } = await processBuildRunner.capture({ command, args: ["-I", "-c", "import sys; print(sys.version.split()[0])"], cwd: tmpdir(), env: { PATH: "/usr/bin:/bin" }, timeoutMs: 60_000 });
-	return { command, version: stdout.trim() };
-};
-
-/**
- * Build from two distinct author roots, compare their archives, delete each author tree before installing the
- * first build's packages offline, and run the composed consumer per profile. Mirrors the private loop of the
- * accepted native generic-record test.
+ * Build from two distinct author roots. Remove each author before installation,
+ * then compare the archives before releasing any consumer's report.
  *
  * @param t - Test context responsible for cleanup.
  * @param profiles - Validated profile selection.
@@ -416,20 +403,21 @@ const pythonIdentity = async environment => {
  */
 export const checkInstalledGenericRecordArrays = async (t, profiles, reportPath) => {
 	assert.deepEqual(genericRecordArrayProfileSelection(profiles.join(",")), profiles);
-	await claimGenericRecordArrayReport(reportPath);
-	const module = "GenericRecords", reports = [], archives = [], authors = [];
+	const module = "GenericRecords", archives = [], authors = [];
 	const targets = Object.fromEntries(profiles.map(profile => genericRecordTargets[profile]));
-	const environment = genericRecordEnvironment(profiles);
+	const tools = genericRecordEnvironment(profiles);
 	// CI exports the Ruby toolchain; local runs use the pinned MRI 3.3 beside the other toolchains.
 	if(profiles.includes("ruby"))
 	{
-		environment.LEAN_BRIDGE_RUBY ??= resolve(".toolchains/ruby33/bin/ruby");
-		environment.LEAN_BRIDGE_GEM ??= join(dirname(environment.LEAN_BRIDGE_RUBY), "gem");
+		tools.LEAN_BRIDGE_RUBY ??= resolve(".toolchains/ruby33/bin/ruby");
+		tools.LEAN_BRIDGE_GEM ??= join(dirname(tools.LEAN_BRIDGE_RUBY), "gem");
 	}
-	const python = profiles.includes("python") ? await pythonIdentity(environment) : undefined;
+	const consumers = await genericRecordConsumers(profiles, tools, reportPath);
+	for(const item of consumers) await claimGenericRecordArrayReport(item.reportPath);
 	const configuration = genericRecordArrayConfiguration(module);
 	for(const attempt of [0, 1])
 	{
+		const { environment } = consumers[attempt] ?? consumers[0];
 		const directory = await mkdtemp(join(tmpdir(), "lean-bridge-generic-record-arrays-author-"));
 		const consumer = await mkdtemp(join(tmpdir(), "lean-bridge-generic-record-arrays-consumer-"));
 		t.after(() => Promise.all([directory, consumer].map(root => rm(root, { recursive: true, force: true }))));
@@ -461,7 +449,8 @@ export const checkInstalledGenericRecordArrays = async (t, profiles, reportPath)
 		// Install from prepared archives only. No author workspace or build staging remains.
 		await rm(directory, { recursive: true, force: true });
 		await assert.rejects(access(directory), { code: "ENOENT" });
-		if(attempt === 1) break;
+		if(!consumers[attempt]) break;
+		const { reports, python } = consumers[attempt];
 		for(const profile of profiles)
 		{
 			t.diagnostic(`installing and checking Arrays in ${profile}`);
@@ -492,7 +481,7 @@ export const checkInstalledGenericRecordArrays = async (t, profiles, reportPath)
 	}
 	assert.equal(new Set(authors).size, 2);
 	assert.deepEqual(archives[1], archives[0]);
-	const report = { schemaVersion: 1, profiles, reports, archives: archives[0], reproducible: true, authorRoots: 2 };
-	await writeGenericRecordArrayReport(reportPath, report);
-	return report;
+	const report = reports => ({ schemaVersion: 1, profiles, reports, archives: archives[0], reproducible: true, authorRoots: 2 });
+	for(const item of consumers) await writeGenericRecordArrayReport(item.reportPath, report(item.reports));
+	return report(consumers[0].reports);
 };

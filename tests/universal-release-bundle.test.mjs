@@ -62,7 +62,7 @@ test("core source boundary includes compiler inputs and excludes packaging backe
     , "poc/lean-link-spike/Alpha.lean"
     , "src/abi/value-frame.mjs"
     , "src/binding-ir/canonical.mjs"
-    , "patches/lean4-4.32.2-emscripten-runtime-signatures.patch"
+    , ...JSON.parse(await readFile("bridge.config.json", "utf8")).toolchains.lean.patches
   ]) assert.equal(included(required), true, required);
   for(const excluded of [
     "src/release/backend-policy.mjs"

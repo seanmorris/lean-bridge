@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -42,7 +43,7 @@ test("both compiler profiles retain callable ownership through checked alias cha
 		, "end CallableAliases"].join("\n");
 	await saveLakeFile(directory, "CallableAliases.lean", source);
 	await capture(["-o", "CallableAliases.olean", "CallableAliases.lean"]);
-	const context = { toolchain: "leanprover/lean4:v4.32.2"
+	const context = { toolchain: leanToolchain
 		, extractorSha256: sha256(await readFile(extractor))
 		, leanCompilerSha256: sha256(await readFile(lean))
 		, modules: [{ name: "CallableAliases", sourcePath: "CallableAliases.lean"

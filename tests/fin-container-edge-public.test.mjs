@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -88,7 +89,7 @@ test("public transcript requires exact per-call identities, statuses, counters a
 test("complete public consumer executes real Lean with every entry measured and broken instruments refused", { skip: process.env.LEAN_BRIDGE_FIN_CONTAINER_EDGE_SOURCE_TEST !== "1" }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-fin-edge-public-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN ?? leanToolchainPrefix + "/bin/lean");
 	const { model, environment, prefix } = await compileFinContainerEdgeFixture(root, lean);
 	const source = await finContainerEdgePublicProbe(model, model.component);
 	const instrument = finContainerEdgeInterposer(model, model.component);

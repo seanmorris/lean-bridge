@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { preloadGitSources } from "./git-source-batch.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
@@ -73,6 +74,7 @@ export const checkRecursiveCheckedRecordPerlEvidence = async (read = readFile) =
 		const get = path => {
 			const value = files.get(path); assert.ok(Buffer.isBuffer(value), path); return value;
 		};
+		preloadGitSources(index);
 		const selectedSources = await recursiveCheckedRecordPerlEvidenceSources();
 		const expectedPaths = [];
 		assert.deepEqual(index.selectedSources, selectedSources);

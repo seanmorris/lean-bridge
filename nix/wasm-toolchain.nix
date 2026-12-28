@@ -1,9 +1,9 @@
 { pkgs }:
 
 let
-  leanVersion = "4.32.2";
-  leanCommit = "f3b06c705e6c85f5314019d5d3baab0fec5b580c";
-  libuvCommit = "e9f29cb984231524e3931aa0ae2c5dae1a32884e";
+  leanVersion = "4.37.1";
+  leanCommit = "6be762c4573d467cf3159beda61a8e74cc269a36";
+  libuvCommit = "840404ce8ba7cc0204be52389a6cfff9f2c90fb6";
   emscriptenVersion = "6.0.6";
   emscriptenRelease = "833aa203ba2283fc2b6adb504a79a3a0d692df81";
   emscriptenArchiveHash = "sha256-bLfPRa2FsLm0ZqRMxLtl7zgOR/BAznPm+Va954J4f0Y=";
@@ -12,20 +12,20 @@ let
   leanArchive = pkgs.fetchurl {
     urls = [
       "https://github.com/leanprover/lean4/releases/download/v${leanVersion}/lean-${leanVersion}-linux.tar.zst"
-      "https://api.github.com/repos/leanprover/lean4/releases/assets/492935897"
+      "https://api.github.com/repos/leanprover/lean4/releases/assets/896056344"
     ];
     curlOptsList = [ "-H" "Accept: application/octet-stream" ];
-    hash = "sha256-XyBp5vXbc3gPN0zLSc6OpkmqIKDOvwEWgWdEyZnOcqo=";
+    hash = "sha256-3TVNjxJBTePKnFMpDHDDj0JyvW1sm2Wdok/TQ4hzvqE=";
   };
 
   leanSourceArchive = pkgs.fetchurl {
     url = "https://github.com/leanprover/lean4/archive/${leanCommit}.tar.gz";
-    hash = "sha256-qyMivM12U1q1PfgBmwfaWWQxvuMoGaw/wc+snOZ7Rek=";
+    hash = "sha256-PM3KlhD+NtVkF+D/0TJyiUp19mnDFD2iiJBdEdImH5c=";
   };
 
   libuvSourceArchive = pkgs.fetchurl {
     url = "https://github.com/libuv/libuv/archive/${libuvCommit}.tar.gz";
-    hash = "sha256-Jtf1Wk1zHP5A42sD1YAAQ59SOnXewCkKbotG9iWSWrE=";
+    hash = "sha256-do5Wfcq7mlXLiLVSs+k8cjrsoepti7n9j/VzwmI/6sM=";
   };
 
   emscriptenArchive = pkgs.fetchurl {

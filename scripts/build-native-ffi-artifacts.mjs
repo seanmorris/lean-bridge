@@ -28,6 +28,7 @@ import { promisify } from "node:util";
 import { generateCBindingPackage } from "../src/backends/c/generate.mjs";
 import { generateNativeRuntimePackage } from "../src/backends/php/native-runtime.mjs";
 import { readPhpNativePackageInputs } from "../src/backends/php/native-package.mjs";
+import { nativeRuntimeLinkInputs } from "./lib/lean-native-link.mjs";
 
 const execute = promisify(execFile);
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -260,10 +261,6 @@ export const buildNativeFfiArtifacts = async ({ manifest: manifestPath = default
 			, "src/lean_beta_composition.c": betaCompositionSource
 		});
 		const leanPrefix = dirname(facts.lean_include_dir);
-		const libuvArchive = join(leanPrefix, "lib/libuv.a");
-		await stat(libuvArchive).catch(() => {
-      throw new Error(`the pinned Lean toolchain does not contain static libuv: ${libuvArchive}`);
-		});
 		const leanC = join(source, "Alpha.c");
 		await run(join(leanPrefix, "bin/lean"), [
 			"-R", dirname(inputs.leanSourceAbsolute)
@@ -304,11 +301,7 @@ export const buildNativeFfiArtifacts = async ({ manifest: manifestPath = default
 			"-shared"
 			, join(scratch, "lean_bridge_native_runtime.o")
 			, "-Wl,--build-id=none"
-			, "-Wl,--whole-archive"
-			, facts.lean_init_archive
-			, facts.native_runtime_archive
-			, "-Wl,--no-whole-archive"
-			, libuvArchive
+			, ...nativeRuntimeLinkInputs(facts)
 			, "-static-libstdc++"
 			, "-static-libgcc"
 			, "-pthread"

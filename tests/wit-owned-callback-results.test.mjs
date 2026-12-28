@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -307,7 +308,7 @@ test("WIT callback hosts pass pinned component validation and C syntax without L
 	t.after(() => rm(directory, { recursive: true, force: true }));
 	const tools = resolve(process.env.LEAN_BRIDGE_WASM_TOOLS ?? ".toolchains/wasm-tools/bin/wasm-tools");
 	const wasmtime = resolve(process.env.LEAN_BRIDGE_WASMTIME_C_API ?? ".toolchains/wasmtime42");
-	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+	const lean = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix);
 	assert.match((await runCopied(tools, ["--version"], directory, process.env)).stdout, /^wasm-tools 1\.245\.1(?: |\n|$)/u);
 	for(const mode of ["ordinary", "reviewed"]) for(const variant of variants)
 	{

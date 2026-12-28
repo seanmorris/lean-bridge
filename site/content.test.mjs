@@ -259,6 +259,7 @@ test('Pages checks generated consumer tables against the versioned type contract
 });
 
 test('sparse site input validates the model without claiming retained evidence', async () => {
+	await mkdir(path.join(root, 'build'), { recursive: true });
 	const isolated = await mkdtemp(path.join(root, 'build/site-inventory-test-'));
 	try
 	{

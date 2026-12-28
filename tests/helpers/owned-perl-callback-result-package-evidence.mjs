@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { selectCliPackageConfig } from "./cli-package-config-history.mjs";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
-import { callbackCompilerInputAtBaseline } from "./callback-compiler-identity.mjs";
+import { assertCallbackCompilerPins, callbackCompilerInputAtBaseline } from "./callback-compiler-identity.mjs";
 import { readFile } from "node:fs/promises";
 import { basename, isAbsolute, join } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -99,11 +99,8 @@ const assertSources = async (mode, item, readSource) => {
 	const { metadata, sourceIdentity: identity } = item.input;
 	assert.equal(metadata.producer.invocationIdentitySha256, identity.request.metadata.invocationIdentitySha256);
 	const baseline = await callbackCompilerInputAtBaseline(item.input, readSource);
-	assert.equal(hash(baseline.metadata), pins[mode].metadata); assert.equal(hash(baseline.sourceIdentity), pins[mode].identity);
+	assertCallbackCompilerPins(baseline, "package", mode, true, [pins[mode].metadata, pins[mode].identity]);
 	assert.deepEqual(item.input.component, { id: "owned-aggregates@1.0.0", name: "owned-aggregates", version: "1.0.0" });
-	assert.equal(identity.leanVersion, "4.32.2");
-	assert.equal(identity.leanCommit, "f3b06c705e6c85f5314019d5d3baab0fec5b580c");
-	assert.equal(identity.leanCompilerSha256, "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550");
 	assert.equal(identity.extractorSha256, sha256(beforeFinRefinementSource("src/analyze/NativeExports.lean", await readSource("src/analyze/NativeExports.lean"), identity.extractorSha256)));
 	const configuration = mode === "ordinary" ? await ownedDotnetCallbackResultCombinedConfiguration() : { schemaVersion: 1, modules: ["Owned"] };
 	configuration.targets = { cpan: { module: "LeanBridge::OwnedProbe", version: "0.010" } };
@@ -399,7 +396,7 @@ Compile Lean libraries into packages with generated native-language APIs.
 
 ## Use the CLI
 
-Run \`lean-bridge --help\` after installation. Copied-value npm authors need Node 22, Git, and Nix or Docker for isolated compilation. Owned-value npm authors use Lean 4.32.2 and the pinned Emscripten 6.0.6 SDK. Other targets use the tools listed in the author guide.
+Run \`lean-bridge --help\` after installation. Copied-value npm authors need Node 22, Git, and Nix or Docker for isolated compilation. Owned-value npm authors use Lean ${config.files.includes("patches/lean4-4.37.1-offline-libuv-source.patch") ? "4.37.1" : "4.32.2"} and the pinned Emscripten 6.0.6 SDK. Other targets use the tools listed in the author guide.
 
 \`lean-bridge analyze --project . --target npm --check\` inspects an ordinary Lake project.
 

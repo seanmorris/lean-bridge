@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertRequiredConsumerJob, assertRequiredConsumerSummary } from "./required-consumer-job.mjs";
 import { assertIsolatedWasmtimeCapiBootstraps } from "./wasmtime-capi-bootstrap.mjs";
 
 export const nominalSubtypeWitCiBlock = `      - name: Require nominal WIT packages
@@ -128,7 +129,7 @@ export const assertNominalSubtypeWitWorkflow = source => {
 	assert.match(base, /^ {4}timeout-minutes: 300$/mu);
 	assert.match(base, /^ {10}fetch-depth: 0$/mu);
 	assert.match(base, /^ {10}persist-credentials: false$/mu);
-	assert.doesNotMatch(base, /^ {4}(?:if:|continue-on-error:)/mu);
+	assertRequiredConsumerJob(base, "wasi-consumer");
 	assert.doesNotMatch(base
 		, /test:owned-wit-callback-evidence|id: (?:nominal_wit|direct_proof_wit|optional_parameters_wit)/u);
 	for(const id of nominalSubtypeWitRequiredSteps)
@@ -143,7 +144,7 @@ export const assertNominalSubtypeWitWorkflow = source => {
 	assert.match(qualifications, /^ {4}timeout-minutes: 330$/mu);
 	assert.match(qualifications, /^ {10}fetch-depth: 0$/mu);
 	assert.match(qualifications, /^ {10}persist-credentials: false$/mu);
-	assert.doesNotMatch(qualifications, /^ {4}(?:if:|continue-on-error:)/mu);
+	assertRequiredConsumerJob(qualifications, "wasi-qualifications");
 	assert.ok(qualifications.includes(nominalSubtypeWitCiBlock));
 	assert.equal(qualifications.split("        continue-on-error: true\n").length - 1, 3);
 	assert.equal(qualifications.split("        if: ${{ !cancelled() }}\n").length - 1, 2);
@@ -159,7 +160,7 @@ export const assertNominalSubtypeWitWorkflow = source => {
 	for(const id of ["nominal_wit", "direct_proof_wit", "optional_parameters_wit"])
 		assert.equal(qualifications.split(`steps.${id}.outcome != 'success'`).length - 1
 			, 1, `${id} qualification gate`);
-	assert.match(finalize, /^ {4}if: always\(\)$/mu);
+	assertRequiredConsumerSummary(finalize);
 	for(const job of ["wasi-consumer", "wasi-qualifications"])
 	{
 		assert.match(finalize, new RegExp(`^ {6}- ${job}$`, "mu"));

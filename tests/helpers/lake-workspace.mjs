@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import { execFile } from "node:child_process";
 import { lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -57,7 +58,7 @@ export const lakeWorkspaceFixture = async (t, variant = "shop") => {
 	const cached = join(root, `.lake/packages/${names.remote}`);
 	const url = `https://example.invalid/locked/${names.remote}.git`;
 	for(const path of [root, local, cached])
-		await saveLakeFile(path, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+		await saveLakeFile(path, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(root, "LICENSE", `Source notice fixture: ${names.root}\n`);
 	await saveLakeFile(root, "legal/NOTICE.txt", `Nested source notice fixture: ${names.root}\n`);
 	await saveLakeFile(local, "COPYRIGHT", `Source notice fixture: ${names.local}\n`);

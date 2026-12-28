@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -87,7 +88,7 @@ test("Python publisher and consumer collection examples execute from a relocated
 	const consumer = await mkdtemp(join(tmpdir(), "lean-bridge-python-docs-consumer-"));
 	t.after(() => Promise.all([author, consumer].map(root => rm(root, { recursive: true, force: true }))));
 	const projectRoot = join(author, "project"), outputRoot = join(author, "release"), handoff = join(consumer, "handoff");
-	await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(projectRoot, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(projectRoot, "lakefile.toml", 'name = "parcels"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Parcels"\n');
 	await saveLakeFile(projectRoot, "Parcels.lean", lean + "\n");
 	await saveLakeFile(projectRoot, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1, modules: ["Parcels"], exports: ["Parcels.reverse"], targets: { pypi: { name: "parcels-api", version: "1.0.0" } } }));

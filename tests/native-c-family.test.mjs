@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain, leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { runSdkApplication } from "./helpers/installed-sdk-application.mjs";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm } from "node:fs/promises";
@@ -23,7 +24,7 @@ import { nativeMetadataFixture } from "./helpers/native-metadata.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 
 const enabled = process.env.LEAN_BRIDGE_NATIVE_C_TEST === "1";
-const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), leanToolchainPrefix);
 const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
 const run = (command, args, cwd, env = environment) => processBuildRunner.capture({ command, args, cwd, env });
 const json = async path => JSON.parse(await readFile(path, "utf8"));
@@ -85,7 +86,7 @@ const scalarTypes = [
 ];
 
 const project = async (root, name) => {
-	await saveLakeFile(root, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(root, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(root, "lakefile.toml", `name = "${name.toLowerCase()}"\nversion = "1.2.3"\n[[lean_lib]]\nname = "${name}"\n`);
 	const extra = name === "Survey" ? "def score (apply : Bool) (base : UInt64) (bonus : UInt32) : UInt64 := if apply then base + bonus.toUInt64 else base\ndef label (labelText : String) (index : Nat) : String := labelText ++ toString index\ndef duplicate {α : Type} [Add α] (value : α) : α := value + value\n" : "";
 	await saveLakeFile(root, `${name}.lean`, `namespace ${name}\n${scalarTypes.map(([label, type]) => `def echo_${label} (value : ${type}) : ${type} := value`).join("\n")}\ndef answer : UInt64 := 18446744073709551615\ntheorem echo_nat_spec (value : Nat) : echo_nat value = value := rfl\n${extra}end ${name}\n`);

@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./lean-toolchain.mjs";
 import { canonicalJson } from "../../src/capsule/node.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 
@@ -54,7 +55,7 @@ export const phpWasmPrimitiveVectors = [
  */
 export const createPhpWasmOrdinaryProject = async (root, name, { callables = false } = {}) => {
 	await saveLakeFile(root, "LICENSE", `Source notice fixture: ${name}\n`);
-	await saveLakeFile(root, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+	await saveLakeFile(root, "lean-toolchain", leanToolchain + "\n");
 	await saveLakeFile(root, "lakefile.toml", `name = "${name.toLowerCase()}"\n[[lean_lib]]\nname = "SharedApi"\n`);
 	await saveLakeFile(root, "SharedApi.lean", `namespace SharedApi
 structure Leaf where

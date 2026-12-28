@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchain } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { access, cp, mkdir, mkdtemp, readFile, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -38,7 +39,7 @@ def apply (value : Tree) (callback : Tree → Tree) := callback value
 def answer : Nat := 2 ^ 200 + 31
 end Peer
 `);
-			await saveLakeFile(source, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+			await saveLakeFile(source, "lean-toolchain", leanToolchain + "\n");
 			await saveLakeFile(source, "lakefile.toml", 'name = "copied-peer"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Peer"\n');
 			await saveLakeFile(source, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1
 				, modules: ["Peer"]

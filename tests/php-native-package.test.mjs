@@ -128,6 +128,9 @@ test("clean native PHP package rebuilds are byte-identical and run without wrapp
     assert.equal(release.bindingIr.semanticSha256, alpha.bindingIrSha256);
     assert.equal(release.observedTarget.threadSafety, "nts");
     assert.equal(release.observedTarget.architecture, "x86_64");
+    const { libuv } = JSON.parse(await readFile("bridge.config.json", "utf8")).toolchains;
+    assert.equal(release.observedTarget.libuvVersion, libuv.version.slice(1));
+    assert.equal(release.observedTarget.libuvCommit, libuv.commit);
     assert.equal(release.sharedRuntime.abiVersion, 1);
     assert.equal(release.reproducibility.releaseCriterion, "byte-identical");
     for(const artifact of release.artifacts)
@@ -147,6 +150,7 @@ test("clean native PHP package rebuilds are byte-identical and run without wrapp
     const extension = join(first, "lib/php/lean_alpha.so");
     const runtime = join(first, "lib/liblean_bridge_native.so");
     assert.match((await run("readelf", ["-d", runtime])).stdout, /\(FLAGS_1\).*\bNODELETE\b/);
+    assert.doesNotMatch((await run("readelf", ["-d", runtime])).stdout, /\(NEEDED\).*\[lib(?:uv|crypto)\./);
     const { stdout: dynamicSection } = await run("readelf", ["-d", extension]);
     assert.match(dynamicSection, /Shared library: \[liblean_bridge_native\.so\]/);
     assert.equal((await run("patchelf", ["--print-rpath", extension])).stdout.trim(), "$ORIGIN/..");

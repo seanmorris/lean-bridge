@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { leanToolchainPrefix } from "./helpers/lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -20,7 +21,7 @@ import { createCompiledNativeModel, generateCompiledNativeLeanAdapters } from ".
 const lean = process.env.LEAN_BRIDGE_INHERITED_RECORD_LEAN_TEST === "1";
 const fixture = "tests/fixtures/onboarding/inherited-records";
 const exports = ["move", "total", "restamp", "mergedTotal", "bump"].map(name => `InheritedRecords.${name}`);
-const leanPrefix = join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
+const leanPrefix = join(process.cwd(), leanToolchainPrefix);
 
 /**
  * Elaborate a copy of the fixture, build its native model and compile the generated Lean adapters,

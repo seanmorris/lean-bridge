@@ -4,6 +4,7 @@
  * @file
  */
 
+import { beforeLeanUpgrade } from "./helpers/installed-release-source-history.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -57,7 +58,7 @@ test("fixture binds one component to locks, artifacts, targets, packages, assura
 test("fixture source, locks, metadata, documentation, and license match recorded bytes", async () => {
   for(const artifact of fixture.artifacts.filter(item => !item.core))
 {
-    const bytes = await readFile(artifact.path);
+    const bytes = Buffer.from(beforeLeanUpgrade(artifact.path, await readFile(artifact.path)));
     assert.equal(bytes.length, artifact.bytes, artifact.path);
     assert.equal(createHash("sha256").update(bytes).digest("hex"), artifact.sha256, artifact.path);
 }

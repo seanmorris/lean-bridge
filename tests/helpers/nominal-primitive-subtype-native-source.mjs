@@ -4,6 +4,7 @@
  *
  * @file
  */
+import { fixtureLeanVersion } from "./lean-toolchain.mjs";
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -47,7 +48,7 @@ export const checkNominalPrimitiveNativeSource = async options => {
 			, interface: { bytes: olean.length, sha256: sha256(olean), interfaceSha256: module.interfaceSha256 } });
 	}
 	const configuration = canonicalJson({ schemaVersion: 1, modules: context.modules.map(module => module.name) });
-	const sourceIdentity = { leanVersion: "4.32.2", leanCommit
+	const sourceIdentity = { leanVersion: fixtureLeanVersion, leanCommit
 		, leanCompilerSha256: context.leanCompilerSha256
 		, extractorSha256: context.extractorSha256
 		, sourceTreeSha256: sha256(canonicalJson(modules)), modules, request

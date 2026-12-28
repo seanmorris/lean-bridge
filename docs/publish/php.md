@@ -935,11 +935,11 @@ Install a [prepared CLI](../lean/setup.md#install-a-prepared-cli) whose inventor
 
 Callable exports require compiler inputs containing the callback registry. The builder rejects older inputs with a rebuild diagnostic; the ordinary copied-only profile can still use them. Contributors can rebuild the bundle using the [PHP-Wasm toolchain instructions](../contributing/author-toolchain.md#php-wasm). Distribute the matching runtime archive with the new component.
 
-By default the build runs in Docker or native Nix, which supply Lean 4.32.2 and the bundle's pinned Emscripten 3.1.68 and use these compiler inputs. A host build, which is for local work and cannot be published, needs both installed on this machine:
+By default the build runs in Docker or native Nix, which supply Lean 4.37.1 and the bundle's pinned Emscripten 3.1.68 and use these compiler inputs. A host build, which is for local work and cannot be published, needs both installed on this machine:
 
 ```sh
 export LEAN_BRIDGE_BUILD_BACKEND=host
-export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
+export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.37.1
 export LEAN_BRIDGE_PHP_EMSDK=/absolute/path/to/emsdk-3.1.68
 ```
 
@@ -1052,7 +1052,7 @@ node scripts/build-php-native-package.mjs \
 export LEAN_ALPHA_NATIVE_ROOT=$(realpath build/publish-php-native-local)
 ```
 
-This compiles the extension and runtime from the PHP package manifest; it does not consume a universal `--bundle`.
+This compiles the extension and runtime from the PHP package manifest; it does not consume a universal `--bundle`. The runtime links libuv from the pinned Lean toolchain, so consumers do not need a separate libuv installation. The release manifest records the version and commit of the libuv headers used at build time.
 
 Keep the package's `share/lean-bridge/release-manifest.json` and `sha256.txt`. Contributors reviewing changes across native and both PHP-Wasm profiles can run the [PHP release regression checks](../contributing/testing.md#consumer-acceptance). The [native release record](../evidence/native-php-release-package.md) describes the original package inventory.
 
