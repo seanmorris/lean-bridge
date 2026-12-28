@@ -229,6 +229,8 @@ test("the example on the page runs against the package and prints what its comme
 });
 
 test("an error's line is offered only when the text has that line", () => {
+	assert.equal(errorLine("under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1", "tasks: [lint, test\n"), 0);
+	assert.equal(errorLine("unexpected end at line 2", "name: task\nitems: [a, b\n"), 1);
 	assert.equal(errorLine("unterminated flow collection '[' at line 0", "tasks: [lint, test\n"), 0);
 	assert.equal(errorLine("tab character in indentation at line 1, column 0", "tasks:\n\t- lint\n"), 1);
 	assert.equal(errorLine("input has more than 4096 tokens", "a: 1\n"), null);
