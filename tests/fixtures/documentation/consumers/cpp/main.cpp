@@ -17,6 +17,8 @@ int main() {
         require(value.label == input.label && value.bytes == input.bytes);
         require(value.values == input.values);
         require(with_callback(40, [](std::uint32_t current) { return current + 2; }) == 44);
+        require(with_callback(40, [](std::uint32_t current) { return current * 2; }) == 83);
+        require(with_callback(40, [](std::uint32_t) { return 0; }) == 1);
         auto add_two = make_adder(2);
         require(add_two(40) == 42);
         add_two.close();

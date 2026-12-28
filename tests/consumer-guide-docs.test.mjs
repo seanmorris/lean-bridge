@@ -24,20 +24,22 @@ import consumerSections from "./fixtures/documentation/consumer-sections.json" w
 const fixtureRoot = resolve("tests/fixtures/documentation/consumers");
 const guides = docPages.filter(page => page.consumerIds?.length);
 
-test("prepared releases lead with project-free CLI verification and retain both offline fallbacks", async () => {
+test("prepared releases use the independent CLI without running downloaded verifiers", async () => {
 	const source = await readFile("docs/consume/receive-package.md", "utf8");
 	const signed = source.split("### Authenticate a signed archive\n")[1].split("### Verify the local npm receipt\n")[0];
 	const local = source.split("### Verify the local npm receipt\n")[1];
 	for(const section of [signed, local])
 	{
 		assert.match(section, /```sh\nlean-bridge verify|\nlean-bridge verify/);
-		assert.ok(section.indexOf("lean-bridge verify") < section.indexOf("node "));
+		assert.doesNotMatch(section, /\bnode [^\n]*verify-(?:release-archive|component-package-receipt)\.mjs/u);
 	}
 	for(const required of ["release-receipt.sha256", "--policy-sha256", "--subject", "--coordinate", "verify-release-archive.mjs"])
 		assert.ok(signed.includes(required), required);
 	assert.match(local, /verify-component-package-receipt\.mjs/);
 	assert.match(local, /authenticated: false/);
 	assert.match(signed, /authenticated: true/);
+	assert.match(signed, /--policy-sha256 "\$\{LEAN_BRIDGE_POLICY_SHA256:\?/u);
+	assert.match(source, /LEAN_BRIDGE_CLI_SHA256[^\n]+sha256sum --check/u);
 	assert.match(source, /runtime-free CLI archive is sufficient/);
 	assert.match(source, /Ordinary registry consumers can use their package manager/);
 	const packages = source.split("### Verify a local package set\n")[1]?.split("### Authenticate a signed archive\n")[0];

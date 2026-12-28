@@ -372,9 +372,31 @@ test("an offline-installed runtime-free CLI verifies npm, package-set and signed
 	t.after(() => rm(scratch, { recursive: true, force: true }));
 	const built = await buildCliNpmPackage({ outputRoot: join(scratch, "candidate") });
 	assert.equal(built.report.runtimeIncluded, false);
-	const consumer = join(scratch, "verification tools");
-	await mkdir(consumer);
-	await execute("npm", ["install", "--prefix", consumer, "--offline", "--ignore-scripts", "--no-audit", "--no-fund", built.archive]);
+	// Exercise the documented bootstrap with a pin obtained before the download.
+	const guide = await readFile("docs/consume/receive-package.md", "utf8");
+	const installer = guide.split("### Install the verifier CLI\n")[1].split("```sh\n")[1].split("\n```")[0]
+		.split("\n").slice(1).join("\n");
+	const pin = sha256(await readFile(built.archive));
+	const toolDirectory = async root => {
+		const names = (await readdir(root)).filter(name => name.startsWith("lean-bridge-tools."));
+		assert.equal(names.length, 1);
+		return join(root, names[0]);
+	};
+	const install = async (archive, tools) => {
+		await mkdir(tools);
+		await execute("/bin/sh", ["-c", installer], {
+			cwd: scratch
+			, env: { ...process.env, TMPDIR: tools, LEAN_BRIDGE_CLI_ARCHIVE: archive, LEAN_BRIDGE_CLI_SHA256: pin }
+		});
+	};
+	const replaced = join(scratch, "substituted.tgz");
+	await writeFile(replaced, "different CLI bytes");
+	const rejected = join(scratch, "rejected tools");
+	await assert.rejects(install(replaced, rejected), error => error.stdout.includes("cli.tgz: FAILED"));
+	assert.deepEqual(await readdir(await toolDirectory(rejected)), ["cli.tgz"]);
+	const tools = join(scratch, "verification tools");
+	await install(built.archive, tools);
+	const consumer = await toolDirectory(tools);
 	const executable = join(consumer, "node_modules/.bin/lean-bridge");
 	const working = join(scratch, "unrelated");
 	const bin = join(scratch, "bin");
@@ -401,6 +423,33 @@ test("an offline-installed runtime-free CLI verifies npm, package-set and signed
 		, ...packageSet.receipt.packages.flatMap(pkg => pkg.artifacts.map(artifact => join(packageSet.root, artifact.path)))
 	];
 	const before = await Promise.all(inputPaths.map(path => readFile(path)));
+	// Run the actual instructions from this locally generated fixture, with only
+	// the independently installed CLI and Node available. The adjacent script throws.
+	const verification = JSON.parse(await readFile(signed.receiptPath, "utf8")).statement.predicate.verification;
+	const documented = guide.split("### Authenticate a signed archive\n")[1].split("```sh\n")[1].split("\n```")[0];
+	assert.equal(documented.replaceAll("\\\n  ", ""), verification.command);
+	const handoff = signed.archiveHandoffs.find(item => item.archive === signed.archivePath);
+	const trustedHash = signed.args[signed.args.indexOf("--policy-sha256") + 1];
+	const env = { PATH: join(consumer, "node_modules/.bin") + ":" + bin, LEAN_BRIDGE_POLICY_SHA256: trustedHash };
+	assert.ok(!verification.requiredInputs.includes("verify-release-archive.mjs"));
+	for(const [command, variables] of [
+		[verification.command, {
+			LEAN_BRIDGE_ARCHIVE: signed.archivePath
+			, LEAN_BRIDGE_SUBJECT: handoff.subject
+			, LEAN_BRIDGE_COORDINATE: handoff.coordinate
+		}]
+		, [handoff.command, {}]
+	]){
+		assert.match(command, /^lean-bridge verify /u);
+		assert.ok(!command.includes(trustedHash));
+		const verify = environment => execute("/bin/sh", ["-c", command + " --json"], {
+			cwd: signed.directory, env: { ...env, ...variables, ...environment }
+		});
+		const { stdout } = await verify({});
+		assert.equal(JSON.parse(stdout).result.authenticated, true);
+		await assert.rejects(verify({ LEAN_BRIDGE_POLICY_SHA256: "" }), /Set LEAN_BRIDGE_POLICY_SHA256/u);
+		await assert.rejects(verify({ LEAN_BRIDGE_POLICY_SHA256: "0".repeat(64) }), error => error.code === 1);
+	}
 	const verificationCases = [
 		[["--receipt", local.receiptPath], false]
 		, [["--receipt", renamed.receiptPath], false], [signed.args, true]

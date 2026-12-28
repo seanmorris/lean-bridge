@@ -3501,6 +3501,8 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v31
       - name: Restore pinned PHP and compiler inputs
+        # A manual PHP-Wasm diagnostic also qualifies the documented cold bootstrap.
+        if: github.event_name != 'workflow_dispatch' || inputs.lane != 'php-wasm'
         uses: actions/cache@v5
         with:
           path: |

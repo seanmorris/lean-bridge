@@ -2222,7 +2222,7 @@ The application uses a completed package and needs no Emscripten or PHP compiler
 
 ### Obtain and install the package
 
-Request the Alpha npm archive `php-wasm-lean-alpha@0.0.0`. [Authenticate the archive](consume/receive-package.md) before installation. The lazy and startup builds share the npm coordinate but have distinct archive subjects and graph profiles in their release receipts. Choose one profile and verify its exact archive.
+Request the Alpha npm archive `php-wasm-lean-alpha@0.0.0`. [Authenticate the archive](consume/receive-package.md) before installation. The lazy and startup builds share the npm coordinate. Verify the exact archive you received. Its unsigned `metadata/release/release-manifest.json` records `graphLock.profile` (`side-lazy` or `side-startup`). Check the file hashes in `metadata/release/sha256.txt`. The inventory provides no publisher signature. Authors can follow the [pinned PHP-Wasm setup](contributing/author-toolchain.md#php-wasm).
 
 The following commands expect an authenticated archive at an absolute path:
 

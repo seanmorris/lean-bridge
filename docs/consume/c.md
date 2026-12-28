@@ -64,6 +64,23 @@ static lean_alpha_status add_two(void *context, uint32_t value,
     return LEAN_ALPHA_STATUS_OK;
 }
 
+static lean_alpha_status twice(void *context, uint32_t value,
+                                uint32_t *out, lean_alpha_error *error) {
+    (void)context;
+    (void)error;
+    *out = value * 2;
+    return LEAN_ALPHA_STATUS_OK;
+}
+
+static lean_alpha_status zero(void *context, uint32_t value,
+                                uint32_t *out, lean_alpha_error *error) {
+    (void)context;
+    (void)error;
+    (void)value;
+    *out = 0;
+    return LEAN_ALPHA_STATUS_OK;
+}
+
 int main(void) {
     int exit_code = 1;
     lean_alpha_error error = {0};
@@ -96,6 +113,12 @@ int main(void) {
     REQUIRE(output.values.length == 2 && memcmp(output.values.data, values, sizeof(values)) == 0);
     CALL(lean_alpha_with_callback(40, &callback, &result, &error));
     REQUIRE(result == 44);
+    const lean_alpha_transform double_input = {twice, NULL};
+    const lean_alpha_transform always_zero = {zero, NULL};
+    CALL(lean_alpha_with_callback(40, &double_input, &result, &error));
+    REQUIRE(result == 83);
+    CALL(lean_alpha_with_callback(40, &always_zero, &result, &error));
+    REQUIRE(result == 1);
     CALL(lean_alpha_make_adder(2, &adder, &error));
     CALL(lean_alpha_owned_transform_call(adder, 40, &result, &error));
     REQUIRE(result == 42);

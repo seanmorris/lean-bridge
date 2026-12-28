@@ -161,7 +161,7 @@ Author options (analyze, build, publish):
   --project <path>      Lean project root, defaults to configuration, environment, then cwd
   --config <path>       CLI configuration, defaults to LEAN_BRIDGE_CONFIG or lean-bridge.cli.json
   --target <name>       Select a target; repeat for more than one, defaults to all applicable targets
-  --interactive         Permit prompts for unresolved adapter hints
+  --interactive         Report unresolved adapter hints without prompting
 
 Analyze options:
   --output <directory>  Atomically write the analysis, Binding IR, and policy report

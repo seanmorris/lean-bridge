@@ -748,4 +748,15 @@ Required questions identify the declaration, reason, and closed choices. Current
 
 Analysis never prompts. It reports each required decision in `prompts` and exits with code 2; `--interactive` is recorded in the result and changes nothing else. The CLI does not rewrite Lean source or generate a guessed adapter. Resolve each reported decision in `lean-bridge.exports.json` or the Lean source, then run `analyze` again before `build`.
 
+For example, add `def keep {value : Nat} : Nat := value` to a module with
+automatic exports. Run `lean-bridge analyze --project . --target npm --interactive --json`.
+The report shows `needs-input` and `implicit-parameter`. If callers should supply
+the value, change the definition to `def keep (value : Nat) : Nat := value`.
+Commit the reviewed source and run both commands.
+
+```sh
+lean-bridge analyze --project . --target npm --check --output build/analysis
+lean-bridge build --project . --target npm --output build/component
+```
+
 The [analyzer contract](../../src/analyze/README.md) and [Binding IR contract](../../src/binding-ir/README.md) define those boundaries. For a blocked command, use the [diagnostic table](diagnostics.md#match-the-diagnostic).
