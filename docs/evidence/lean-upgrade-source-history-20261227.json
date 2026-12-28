@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "6e57ec76a3141255f58057e0df0a63f648e69556",
+  "release": "196443c5cc7387615d21a6b2f4164b3b3e6bb742",
   "schemaVersion": 1,
   "updates": [
     {
@@ -10899,6 +10899,50 @@
       "previousSha256": "f5a727cd502476d90450c3f9d49e25ab23779a9fecdafca78b9ea5cb0ad9653b"
     },
     {
+      "currentSha256": "fc821c4098f8ca2b066a61d60dacc5e5ddebe4d41df3c464406dad2c5224eeb8",
+      "edits": [
+        {
+          "current": "LEAN_UV=\"$RUNTIME_BUILD/libuv/src/libuv/libuv.a\"\n",
+          "previous": "",
+          "start": 860
+        },
+        {
+          "current": "    -Wl,--start-group \"$LEAN_INIT\" \"$LEAN_RUNTIME\" \"$LEAN_UV\" -Wl,--end-group \\\n",
+          "previous": "    -Wl,--start-group \"$LEAN_INIT\" \"$LEAN_RUNTIME\" -Wl,--end-group \\\n",
+          "start": 3732
+        },
+        {
+          "current": "    -Wl,--start-group \"$LEAN_INIT\" \"$LEAN_RUNTIME\" \"$LEAN_UV\" -Wl,--end-group \\\n",
+          "previous": "    -Wl,--start-group \"$LEAN_INIT\" \"$LEAN_RUNTIME\" -Wl,--end-group \\\n",
+          "start": 4952
+        }
+      ],
+      "path": "scripts/build-performance-scaling.sh",
+      "previousSha256": "29e6e2830f67b143903c73f3e622283eed53ab33898bf6664601bb34cd9c6b12"
+    },
+    {
+      "currentSha256": "25e4e5d564bdc4656068285c36a43f5881d900896e9f0d4e9902b5928a144730",
+      "edits": [
+        {
+          "current": "LEAN_UV=\"$RUNTIME_BUILD/libuv/src/libuv/libuv.a\"\n",
+          "previous": "",
+          "start": 721
+        },
+        {
+          "current": "    -Wl,--start-group \"$LEAN_INIT\" \"$LEAN_RUNTIME\" \"$LEAN_UV\" -Wl,--end-group \\\n",
+          "previous": "    -Wl,--start-group \"$LEAN_INIT\" \"$LEAN_RUNTIME\" -Wl,--end-group \\\n",
+          "start": 4475
+        },
+        {
+          "current": "  -Wl,--start-group \"$LEAN_INIT\" \"$LEAN_RUNTIME\" \"$LEAN_UV\" -Wl,--end-group \\\n",
+          "previous": "  -Wl,--start-group \"$LEAN_INIT\" \"$LEAN_RUNTIME\" -Wl,--end-group \\\n",
+          "start": 5918
+        }
+      ],
+      "path": "scripts/build-performance-wasm.sh",
+      "previousSha256": "c52f2ac019ef1703cdce4f53c96b7a4df44071dac4bb51a3e7e18a9e524532bd"
+    },
+    {
       "currentSha256": "b749d22b9f125a7a20b988d55875d0e67b5bd3a24f68ac3fddd6ba9e57678da6",
       "edits": [
         {
@@ -17887,6 +17931,35 @@
       ],
       "path": "tests/performance-ci-report.test.mjs",
       "previousSha256": "00c9f1b4117075dee186aac99321f2288155ab361940f1a77b22cff2dd2281b2"
+    },
+    {
+      "currentSha256": "9a134d9377953b59b708a3496169164621e369b2045cbf09d70e28b33cae2467",
+      "edits": [
+        {
+          "current": "  // Lean 4.37 emits a runtime call inside each guarded module initializer.\n  // The benchmark functions themselves must never initialize the runtime.\n  for(const source of [ordered, index, consumer])\n{\n    assert.match(source, /if \\(_G_initialized\\) return lean_io_result_mk_ok\\(lean_box\\(0\\)\\);\\n_G_initialized = true;\\nlean_initialize_runtime_module\\(\\);\\nres = initialize_Init\\(builtin\\);/u);\n    assert.deepEqual(source.split(\"\\n\").filter(line => line.includes(\"lean_initialize_runtime_module\")), [\n      \"void lean_initialize_runtime_module();\"\n      , \"lean_initialize_runtime_module();\"\n    ]);\n}\n",
+          "previous": "  assert.doesNotMatch(ordered, /lean_initialize_runtime_module/);\n  assert.doesNotMatch(index, /lean_initialize_runtime_module/);\n  assert.doesNotMatch(consumer, /lean_initialize_runtime_module/);\n",
+          "start": 1088
+        }
+      ],
+      "path": "tests/performance-reference.test.mjs",
+      "previousSha256": "7c15fedebd898baf8cdeb166ad62509d53ef8cee0f7f2f3465778ebf666c83c8"
+    },
+    {
+      "currentSha256": "75736b3aef2bb8aeb749226a1498d58f174cdb760029e12f76a81dd4a43ce121",
+      "edits": [
+        {
+          "current": "\tconst uncommented = bodies.join(\"\\n\").replaceAll(/^ *#.*\\n/gmu, \"\");\n",
+          "previous": "\tconst uncommented = workflow.replaceAll(/^ *#.*\\n/gmu, \"\");\n",
+          "start": 7784
+        },
+        {
+          "current": "  // Push filters were introduced after the checkout change. Keep those\n  // triggers pinned separately from the original job and checkout contract.\n  const scoped = execFileSync(\"git\", [\"show\", \"d1569ace4fe5bfa404920fc563b78a91bf884279:.github/workflows/performance.yml\"], { encoding: \"utf8\" });\n  const split = text => text.split(\"  workflow_dispatch:\\n\");\n  assert.equal(split(workflow).length, 2);\n  assert.equal(split(workflow)[0], split(scoped)[0]);\n  assert.equal(split(strip(workflow))[1], split(strip(predecessor))[1]);\n",
+          "previous": "  assert.equal(strip(workflow), strip(predecessor));\n",
+          "start": 8695
+        }
+      ],
+      "path": "tests/performance-reproducibility.test.mjs",
+      "previousSha256": "a3ef7a6472e482794217e44473b4b5f4a133151e463b032c39dcd8b877156a6b"
     },
     {
       "currentSha256": "65977a7468471915f96af32dbda4686764a266fe5ccf6f3c30eea43c87e482f8",
