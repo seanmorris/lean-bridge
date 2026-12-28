@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { parameterNamesKey } from "../../src/binding-ir/public-parameters.mjs";
 import { createNativeCallableGraphDescriptor } from "../../src/build/native-callable-graph.mjs";
 import { generateCompiledPhpWasmGraph } from "../../src/build/php-wasm-graph-component.mjs";
 import { callbackFinPhpWasmReview } from "./callback-fin-php-wasm-fixture.mjs";
@@ -34,8 +35,22 @@ const modelFromReview = ir => {
 
 test("callback selection derives every admitted Fin entry from model and generated sources", async () => {
 	const fixture = await phpWasmCallbackEntrySourceFixture("callback-fin");
-	const model = modelFromReview(callbackFinPhpWasmReview());
+	const ir = callbackFinPhpWasmReview();
+	const legacy = phpWasmCallbackEntrySelection(modelFromReview(ir), fixture.entries);
+	assert.ok(!legacy.selected.some(item => item.label.includes(":validate")));
+	for(const fn of ir.declarations)
+		fn.source.extensions[parameterNamesKey] = fn.parameters.map(p => p.name);
+	const model = modelFromReview(ir);
 	const selection = phpWasmCallbackEntrySelection(model, fixture.entries);
+	for(const entry of selection.selected.filter(item => item.label.endsWith(":callback:zend")))
+	{
+		const owner = entry.label.slice(0, -":callback:zend".length);
+		const index = entry.symbol.slice("lgc_callback".length);
+		assert.deepEqual(selection.selected.filter(item => item.label.startsWith(`${owner}:validate`)), [
+			{ symbol: `lgc_validate${index}`, kind: "public", label: `${owner}:validate` }
+			, { symbol: `lgc_cleanup_validate${index}`, kind: "cleanup", label: `${owner}:validate:cleanup` }
+		]);
+	}
 	for(const kind of ["public", "adapter", "validator", "recovery", "callback"
 		, "rejection", "closure", "cleanup", "source"])
 		assert.ok(selection.selected.some(item => item.kind === kind), kind);

@@ -88,12 +88,19 @@ export const phpWasmCallbackEntryPlan = (family, selected, validatorConstructors
 		entries.push(find("cleanup", `${name}:cleanup`));
 		return call(name, entries);
 	};
-	const recoveryRefusal = (name, recovery = []) => call(name, [
-		find("adapter", `${name}:native`), find("adapter", `${name}:lean`)
-		, find("recovery", `${name}:recovery:lean`)
-		, find("recovery", `${name}:recovery:native`)
-		, ...recovery, find("cleanup", `${name}:cleanup`)
-	]);
+	const nativeRecovery = selected.some(item => item.label.endsWith(":validate")
+		|| item.label.endsWith(":validate:cleanup"));
+	const recoveryRefusal = (name, recovery = []) => {
+		const calls = [top(name, [
+			find("recovery", `${name}:recovery:lean`)
+			, find("recovery", `${name}:recovery:native`), ...recovery
+		])];
+		// The diagnostic retries the same rejected prefix after the first cleanup.
+		if(nativeRecovery) calls.push(call(find("public", `${name}:validate`).label, [
+			...recovery, find("cleanup", `${name}:validate:cleanup`)
+		]));
+		return calls;
+	};
 	let cases;
 	if(family === "callback-fin")
 	{
@@ -114,7 +121,7 @@ export const phpWasmCallbackEntryPlan = (family, selected, validatorConstructors
 			, { control: "host-arguments", outcome: "accepted"
 				, calls: [callback(visit, { calls: 5 })] }
 			, { control: "invalid-recovery", outcome: "refused"
-				, calls: [recoveryRefusal(three)] }
+				, calls: recoveryRefusal(three) }
 			, { control: "actual-reply-rejection", outcome: "refused"
 				, calls: [callback(three, { rejected: true })] }
 			, { control: "later-call-recovery", outcome: "accepted"
@@ -153,7 +160,7 @@ export const phpWasmCallbackEntryPlan = (family, selected, validatorConstructors
 			{ control: "host-reply", outcome: "accepted"
 				, calls: [callback(host, { recovery: interval, reply: interval })] }
 			, { control: "invalid-recovery", outcome: "refused"
-				, calls: [recoveryRefusal(host, interval)] }
+				, calls: recoveryRefusal(host, interval) }
 			, { control: "actual-reply-rejection", outcome: "refused"
 				, calls: [callback(host, { recovery: interval
 					, reply: interval, rejected: true })] }
@@ -181,7 +188,7 @@ export const phpWasmCallbackEntryPlan = (family, selected, validatorConstructors
 				, calls: [maker(nestedClosure), closure(nestedClosure, weighted, false)] }
 			// The selected Subtype payload field refuses before its enclosing record constructor runs.
 			, { control: "nested-invalid-recovery", outcome: "refused"
-				, calls: [recoveryRefusal(nestedHost, [positive])] }
+				, calls: recoveryRefusal(nestedHost, [positive]) }
 			, { control: "nested-reply-rejection", outcome: "refused"
 				, calls: [callback(nestedHost, { recovery: weighted
 					, reply: [positive], rejected: true })] }
@@ -210,7 +217,7 @@ export const phpWasmCallbackEntryPlan = (family, selected, validatorConstructors
 			{ control: "host-reply", outcome: "accepted"
 				, calls: [callback(host, { recovery: positive, reply: positive })] }
 			, { control: "invalid-recovery", outcome: "refused"
-				, calls: [recoveryRefusal(host, positive)] }
+				, calls: recoveryRefusal(host, positive) }
 			, { control: "actual-reply-rejection", outcome: "refused"
 				, calls: [callback(host, { recovery: positive
 					, reply: positive, rejected: true })] }

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { parameterNamesKey } from "../../src/binding-ir/public-parameters.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { createNativeCallableGraphDescriptor } from "../../src/build/native-callable-graph.mjs";
 import { callbackFinPhpWasmReview } from "./callback-fin-php-wasm-fixture.mjs";
@@ -27,9 +28,10 @@ const modelFromReview = ir => {
 
 test("Fin callback plan separates preflight refusal, reply rejection and recovery", async () => {
 	const source = await phpWasmCallbackEntrySourceFixture("callback-fin");
-	const selected = phpWasmCallbackEntrySelection(
-		modelFromReview(callbackFinPhpWasmReview()), source.entries
-	).selected;
+	const ir = callbackFinPhpWasmReview();
+	for(const fn of ir.declarations)
+		fn.source.extensions[parameterNamesKey] = fn.parameters.map(p => p.name);
+	const selected = phpWasmCallbackEntrySelection(modelFromReview(ir), source.entries).selected;
 	const plan = phpWasmCallbackEntryPlan("callback-fin", selected);
 	assert.deepEqual(plan.cases.map(item => item.control), [
 		"closure-input", "closure-input-refusal", "closure-input-recovery"
@@ -55,10 +57,15 @@ test("Fin callback plan separates preflight refusal, reply rejection and recover
 	]);
 	assert.equal(mixed("mixed-closure-result").calls[1].entries[3].label
 		, "ReviewedCallbacks.tileMaker:body");
-	assert.deepEqual(plan.cases.find(
-		item => item.control === "invalid-recovery"
-	).calls[0].entries.map(item => item.kind)
-	, ["adapter", "adapter", "recovery", "recovery", "cleanup"]);
+	const refusal = mixed("invalid-recovery").calls;
+	assert.deepEqual(refusal.map(kinds), [
+		["adapter", "adapter", "recovery", "recovery", "cleanup"], ["cleanup"]
+	]);
+	assert.equal(refusal[1].publicName, "ReviewedCallbacks.three:validate");
+	assert.equal(mixed("actual-reply-rejection").calls.length, 1);
+	for(const kind of ["public", "cleanup"])
+		assert.throws(() => phpWasmCallbackEntryPlan("callback-fin", selected.filter(item =>
+			item.kind !== kind || !item.label.startsWith("ReviewedCallbacks.three:validate"))));
 	const closureInput = plan.cases.find(item => item.control === "closure-input");
 	assert.equal(closureInput.calls[0].counts.source, 0);
 	assert.deepEqual(closureInput.calls[1].entries.slice(0, 4).map(
@@ -95,6 +102,7 @@ test("checked-record callback plan keeps Subtype-before-record constructor order
 			, ["callback", `${base}:callback:lean`], ["callback", `${base}:callback:native`]
 			, ["callback", `${base}:callback:zend`], ["rejection", `${base}:rejection:lean`]
 			, ["rejection", `${base}:rejection:native`]
+			, ["public", `${base}:validate`], ["cleanup", `${base}:validate:cleanup`]
 		);
 		else labels.push(["closure", `${base}:body`], ["public", `${base}:invoke`]
 			, ["adapter", `${base}:closure:native`], ["adapter", `${base}:closure:lean`]
@@ -168,6 +176,19 @@ test("checked-record callback plan keeps Subtype-before-record constructor order
 	assert.deepEqual(nestedRecovery.calls[0].entries.map(item => item.kind)
 		, ["adapter", "adapter", "recovery", "recovery", "constructor", "cleanup"]);
 	assert.deepEqual(positiveOnly(nestedRecovery.calls[0]), ["checkedPositive"]);
+	for(const [control, name, constructor] of [
+		["invalid-recovery", "callHost", "mkInterval"]
+		, ["nested-invalid-recovery", "callHostNested", "checkedPositive"]
+	]){
+		const calls = plan.cases.find(item => item.control === control).calls;
+		const label = `CallbackCheckedRecords.${name}:validate`;
+		assert.equal(calls.length, 2);
+		assert.equal(calls[1].publicName, label);
+		assert.deepEqual(calls[1].entries, [
+			{ kind: "constructor", label: `CallbackCheckedRecords.${constructor}` }
+			, { kind: "cleanup", label: `${label}:cleanup` }
+		]);
+	}
 	const nestedReply = plan.cases.find(item => item.control === "nested-reply-rejection").calls[0];
 	assert.deepEqual(positiveOnly(nestedReply), [
 		"checkedPositive", "mkWeighted", "checkedPositive"
@@ -215,6 +236,16 @@ test("selected-Subtype callback plan follows the analyzer-authenticated compiler
 		.calls.map(call => call.entries.map(item => item.kind));
 	assert.deepEqual(kinds("invalid-recovery")
 		, [["adapter", "adapter", "recovery", "recovery", "constructor", "cleanup"]]);
+	const current = structuredClone(model);
+	for(const fn of current.bindingIr.declarations)
+		fn.source.extensions[parameterNamesKey] = fn.parameters.map(p => p.name);
+	const checked = phpWasmCallbackEntrySelection(current, source.entries);
+	const retry = phpWasmCallbackEntryPlan("callback-subtype", checked.selected
+		, checked.validatorConstructors).cases.find(item => item.control === "invalid-recovery");
+	assert.deepEqual(retry.calls[1].entries, [
+		{ kind: "constructor", label: positive }
+		, { kind: "cleanup", label: "CallbackSubtypes.callHost:validate:cleanup" }
+	]);
 	assert.deepEqual(kinds("host-reply")[0], [
 		"adapter", "adapter", "recovery", "recovery", "constructor", "source"
 		, "callback", "callback", "callback", "constructor", "cleanup"

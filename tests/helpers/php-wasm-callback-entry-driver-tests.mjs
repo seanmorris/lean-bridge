@@ -128,6 +128,36 @@ test("callback entry driver authenticates every isolated control and loading pha
 	}
 });
 
+test("invalid recovery requires two ordered scopes with separate cleanups", async t => {
+	const execute = await loadDriver(t);
+	const makeCall = (publicName, items) => ({ publicName, entries: items, counts: counts(items) });
+	const constructor = { kind: "constructor", label: "Probe.checked" };
+	const cleanup = { kind: "cleanup", label: "Probe.call:validate:cleanup" };
+	const first = makeCall("Probe.call", [entries[0], entries[1], constructor, entries.at(-1)]);
+	const retry = makeCall("Probe.call:validate", [constructor, cleanup]);
+	const input = request({ ...plan, selected: [
+		...selected
+		, { ...constructor, symbol: "checked" }
+		, { ...cleanup, symbol: "cleanup_validate" }
+		, { kind: "public", label: retry.publicName, symbol: "validate" }
+	]
+	, cases: [{ ...plan.cases[1], calls: [first, retry] }] });
+	const run = refusalTrace => execute({ Php: fakeHost({ refusalTrace }), api: {}
+		, loading: "startup"
+		, mode: "weak"
+		, request: input
+		, source: "synthetic caller" });
+	const trace = traceOf([first, retry]);
+	assert.deepEqual((await run(trace)).entryProbe.cases[0].calls, [first, retry]);
+	for(const changed of [
+		traceOf([first]), traceOf([retry, first]), traceOf([first, retry, retry])
+		, traceOf([first]) + "LB_CALLBACK_ENTRY_V1 enter constructor Probe.checked\n"
+		, traceOf([first, { ...retry, publicName: first.publicName }])
+		, traceOf([first, { ...retry, entries: [constructor, entries.at(-1)] }])
+		, traceOf([first, { ...retry, entries: [constructor, entries[2], cleanup] }])
+	]) await assert.rejects(() => run(changed), /callback trace differs|outside a public call/u);
+});
+
 test("callback entry driver refuses protocol, outcome and trace drift", async t => {
 	const execute = await loadDriver(t);
 	const options = { api: { extensions: {}, lazy: { extensions: {} } }

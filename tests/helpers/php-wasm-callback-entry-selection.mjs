@@ -158,6 +158,13 @@ export const phpWasmCallbackEntrySelection = (model, sourceEntries) => {
 		}
 		if(role === "host")
 		{
+			// On status 1 PHP rechecks the fallback in a separate Zend call.
+			// Older contracts have no native fallback validator.
+			if(zend.nativeRecovery) selected.push(
+				{ symbol: `lgc_validate${callback.index}`, kind: "public", label: `${label}:validate` }
+				, { symbol: `lgc_cleanup_validate${callback.index}`, kind: "cleanup"
+					, label: `${label}:validate:cleanup` }
+			);
 			selected.push(
 				{ symbol: `${prefix}_recovery`, kind: "recovery", label: `${label}:recovery:lean` }
 				, { symbol: `ng_recovery_${signature.key}`, kind: "recovery", label: `${label}:recovery:native` }
