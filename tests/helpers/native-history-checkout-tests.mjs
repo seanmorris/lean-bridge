@@ -13,7 +13,7 @@ import test from "node:test";
 import "./native-history-checkout-history-tests.mjs";
 import "./wit-history-checkout-history-tests.mjs";
 
-const checkout = "      - name: Check out the exact revision\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n";
+const checkout = "      - name: Check out the exact revision\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          filter: blob:none\n          persist-credentials: false\n          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}\n          sparse-checkout-cone-mode: false\n";
 const preflight = family => `      - name: Require source history before ${family === "wasi" ? "WIT" : family} consumer builds\n        run: test "$(git rev-parse --is-shallow-repository)" = false\n`;
 const jobOf = (source, family) => {
 	const parts = source.split(`\n  ${family === "wasi" ? "wasi-consumer" : `${family}-consumers`}:\n`);
@@ -22,10 +22,15 @@ const jobOf = (source, family) => {
 };
 const requireHistory = (source, family) => {
 	const job = jobOf(source, family), guard = preflight(family);
-	assert.equal(job.split(checkout + guard).length, 2);
+	assert.equal(job.split(checkout).length, 2);
 	assert.equal(job.split("actions/checkout@").length, 2);
-	assert.ok(job.includes("    steps:\n" + checkout + guard + "      - name: Install Node.js\n"));
-	assert.doesNotMatch(job, /^ {4}(?:if|continue-on-error):/mu);
+	assert.equal(job.split(guard).length, 2);
+	assert.ok(job.indexOf(checkout) < job.indexOf(guard));
+	assert.ok(job.includes(guard + "      - name: Install Node.js\n"));
+	assert.doesNotMatch(job, /^ {4}continue-on-error:/mu);
+	const lanes = { native: ["c-family", "python", "rust"], managed: ["dotnet", "jvm", "ruby"], wasi: ["wit-wasi"] };
+	const selection = lanes[family].map(lane => "inputs.lane == '" + lane + "'").join(" || ");
+	assert.deepEqual(job.match(/^ {4}if:.*$/gmu), ["    if: github.event_name != 'workflow_dispatch' || inputs.lane == 'full' || !inputs.lane || " + selection]);
 	assert.ok(job.indexOf(guard) < job.indexOf("uses: actions/setup-node@v6"));
 	assert.ok(job.indexOf(guard) < job.indexOf("uses: cachix/install-nix-action@v31"));
 	if(family !== "wasi")
@@ -35,8 +40,8 @@ const requireHistory = (source, family) => {
 test("native, managed and WIT consumer CI require full source history before installing tools", async () => {
 	const source = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
 	for(const family of ["native", "managed", "wasi"]) requireHistory(source, family);
-	const root = await readFile("tests/helpers/native-fin-nix-boundary-tests.mjs", "utf8");
-	assert.ok(root.includes('import "./native-history-checkout-tests.mjs";'));
+	const inventory = JSON.parse(await readFile("tests/fixtures/consumer-workflow-contracts.json", "utf8"));
+	assert.equal(inventory["tests/helpers/native-history-checkout-tests.mjs"].early.length, 2);
 });
 
 test("native, managed and WIT history gates reject shallow, missing, misplaced or bypassed checks", async t => {
@@ -52,7 +57,7 @@ test("native, managed and WIT history gates reject shallow, missing, misplaced o
 			, job.replace(checkout, checkout.replace("        with:", "        continue-on-error: true\n        with:"))
 			, job.replace(guard, "")
 			, job.replace(guard, guard + guard)
-			, job.replace(checkout + guard, guard + checkout)
+			, job.replace(guard, "").replace(checkout, guard + checkout)
 			, job.replace(guard, guard.replace("        run:", "        if: false\n        run:"))
 			, job.replace(guard, guard.replace("        run:", "        continue-on-error: true\n        run:"))
 			, job.replace(guard, guard.replace("= false", "= true"))

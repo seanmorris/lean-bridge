@@ -18,6 +18,7 @@ tests("tests/ci-build-backend.test.mjs", "tests/workflow-trigger-policy.test.mjs
 if(mode !== "--routing")
 {
 	check("scripts/audit-ci-provisioning.mjs");
+	check("scripts/check-consumer-workflows.mjs");
 	tests("tests/helpers/ci-provisioning-tests.mjs", "tests/helpers/consumer-baseline-tests.mjs",
 		...["dotnet", "jvm", "ruby", "python", "rust", "php", "wit"]
 			.map(language => "tests/helpers/nominal-subtype-" + language + "-ci-workflow-tests.mjs"),

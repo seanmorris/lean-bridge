@@ -317,6 +317,7 @@ jobs:
           node scripts/ci-preflight.mjs --routing
           node scripts/audit-ci-provisioning.mjs
           node --test tests/helpers/ci-provisioning-tests.mjs
+          node scripts/check-consumer-workflows.mjs
           node --test tests/helpers/perl-history-checkout-tests.mjs
           node --test --test-name-pattern='^Perl receiver CI ' tests/owned-perl-receiver-ci.test.mjs
           node --test --test-name-pattern='^combined .* CI ' tests/multi-profile-project.test.mjs
