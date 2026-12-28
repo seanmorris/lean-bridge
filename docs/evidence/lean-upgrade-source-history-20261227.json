@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "b0f04f962bc0d42e8498d9c5fc8640af113bb502",
+  "release": "65ddf9d9fd2f2d0993c7ec0b26a37064872f093e",
   "schemaVersion": 1,
   "updates": [
     {
@@ -16,36 +16,51 @@
       "previousSha256": "f9385535568d3292ed2db96bdb4355bdbb3f9ca44f4bffe6ee7648266a1ff2b7"
     },
     {
-      "currentSha256": "358e9e136297fee3adb71f8860ef9485965be506aca3940c74c0f123ba02e2ba",
+      "currentSha256": "d29864cb2c89d0b0a3de38bb7da5feae981dd036caa9cce26989b3dd4b2a44ef",
       "edits": [
+        {
+          "current": "",
+          "previous": "      max-parallel: 2\n",
+          "start": 521
+        },
         {
           "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n            /docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json\n",
           "previous": "",
-          "start": 1029
+          "start": 1007
         }
       ],
       "path": ".github/workflows/php-wasm-callback-entry.yml",
       "previousSha256": "08f38ef3afca691b4c5dec539cb7d99e8ff6ce1b654e9eae3811049b81697c63"
     },
     {
-      "currentSha256": "9c77244636ee92a48cccc1e55139dbb132df25fddc90fccab254a3f8b2bf34d5",
+      "currentSha256": "b3b31cbbfda086c1448538b7f9874a9e32993be246cf1b5b7b6d3b92f9534428",
       "edits": [
+        {
+          "current": "",
+          "previous": "      max-parallel: 2\n",
+          "start": 538
+        },
         {
           "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
           "previous": "",
-          "start": 1206
+          "start": 1184
         }
       ],
       "path": ".github/workflows/php-wasm-indexed-refinement-entry.yml",
       "previousSha256": "8669ae01e85a097f0f8845b741008e0989b9779fdd57e697410ca47c8af5210e"
     },
     {
-      "currentSha256": "1419a17bdd586359097626e903bb62271c1db2566108f54ba8ccaa23774cb8f4",
+      "currentSha256": "ac441fab0a7ce485573becc24817e6f94b175b6f898bb810e41d5710e6b601d1",
       "edits": [
+        {
+          "current": "",
+          "previous": "      max-parallel: 2\n",
+          "start": 541
+        },
         {
           "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
           "previous": "",
-          "start": 1075
+          "start": 1053
         }
       ],
       "path": ".github/workflows/php-wasm-owned-refinement-entry.yml",
@@ -64,12 +79,17 @@
       "previousSha256": "0a480f5a9829f95902fcdee35f122cce3e3bfe82a13e71d24762ff31847817d5"
     },
     {
-      "currentSha256": "ae5b2eb79dc578d8046d487960f499c165846266a10da12c0634c20daa5cdc7d",
+      "currentSha256": "db291a7475eeb5ce84d246bea69b1cb394933595bcce1ba9e9962d62482d0f7b",
       "edits": [
+        {
+          "current": "",
+          "previous": "      max-parallel: 2\n",
+          "start": 529
+        },
         {
           "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
           "previous": "",
-          "start": 1128
+          "start": 1106
         }
       ],
       "path": ".github/workflows/php-wasm-refinement-entry.yml",
@@ -6394,7 +6414,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "d1861018db69dc756f4262cfd4c6d4a1ebe7aa7b1de7cf0bc46e789a01fbb59e",
+      "currentSha256": "0dfac03a478e68ec0e53cbf713849ed85a21571ddd7f4cfc4ee8ddf10183ee81",
       "edits": [
         {
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
@@ -10402,7 +10422,7 @@
           "start": 75740340
         },
         {
-          "current": "          \"sha256\": \"25bc42341a58f5fe5d1483e84996864130e325709ed865370175010ce6b57ccc\"\n",
+          "current": "          \"sha256\": \"362d2b29f83b80b843b7a5a5254c46caad9a8030c4c2e0781679e7490ff59761\"\n",
           "previous": "          \"sha256\": \"a67313f82b83a07932efa51b4307d89634cc7588ea9344ea6016b6050f34dfa9\"\n",
           "start": 75740894
         },
@@ -15644,7 +15664,7 @@
       "previousSha256": "edb2376bff9ce17a245ea14a58ba11be662f914a7d3b1dc5a357803d71658c7c"
     },
     {
-      "currentSha256": "2872acecab536357678d302f1a4816236cc6313ac199f591ed68f643c20621a0",
+      "currentSha256": "b7925aa47b424ec9893f1f272f318947b386655179ed7c389f05d019c7e294ed",
       "edits": [
         {
           "current": "import { assertPhpWasmEntryCheckout } from \"./php-wasm-refinement-ci-matrix.mjs\";\n",
@@ -15652,9 +15672,14 @@
           "start": 205
         },
         {
+          "current": "\tassert.doesNotMatch(workflow, /max-parallel:/u);\n",
+          "previous": "\tassert.match(workflow, /max-parallel: 2/u);\n",
+          "start": 786
+        },
+        {
           "current": "\t// The checkout includes a single historical callback model. Only the\n\t// exact checkout may refer to it, never a command in this workflow.\n\tconst checkout = assertPhpWasmEntryCheckout(entryWorkflow, true);\n\tassert.doesNotMatch(entryWorkflow.replace(checkout, \"\")\n\t\t, /php-wasm-callback-entry-installed|callback-refinements-php-wasm/u);\n",
           "previous": "\tassert.doesNotMatch(entryWorkflow, /php-wasm-callback-entry-installed|callback-refinements-php-wasm/u);\n",
-          "start": 3845
+          "start": 3850
         }
       ],
       "path": "tests/helpers/php-wasm-callback-entry-ci-tests.mjs",
@@ -15705,6 +15730,18 @@
       "previousSha256": "98aeb4d42cd5246369901ea50d0eaafbda805b57bfec0865cf1ecfc8de7c3fa5"
     },
     {
+      "currentSha256": "93a6c40c40fc28a70db466a0492c89b99c7d9d12d70ade97a34b87057fa79b13",
+      "edits": [
+        {
+          "current": "\tassert.doesNotMatch(workflow, /max-parallel:/u);\n",
+          "previous": "\tassert.match(workflow, /max-parallel: 2/u);\n",
+          "start": 875
+        }
+      ],
+      "path": "tests/helpers/php-wasm-indexed-refinement-entry-ci-tests.mjs",
+      "previousSha256": "9cb0b55c8fb0dd5c24e6d760e446335fe80e5e6d21e13580bf2cc431f676f390"
+    },
+    {
       "currentSha256": "8e4f1f8510cada4f5dab86a0bda6119aa6008c5bfcb6b39b401cc27923d59548",
       "edits": [
         {
@@ -15737,6 +15774,18 @@
       ],
       "path": "tests/helpers/php-wasm-ordinary.mjs",
       "previousSha256": "b96dba71e2885572262bc0c1190b341369ef436402c40eace2ba4f1c2ac68805"
+    },
+    {
+      "currentSha256": "54a1c6ed8e05e70bd97d0b889cd3a13fc6811d2537f9b39a0569cb134fb2b5d7",
+      "edits": [
+        {
+          "current": "\tassert.doesNotMatch(workflow, /max-parallel:/u);\n",
+          "previous": "\tassert.match(workflow, /max-parallel: 2/u);\n",
+          "start": 735
+        }
+      ],
+      "path": "tests/helpers/php-wasm-owned-refinement-entry-ci-tests.mjs",
+      "previousSha256": "ab44baac16fc606a5a610c7753aa894eb695d8b4675a40efeff19e958a2c235e"
     },
     {
       "currentSha256": "e55c3d7787916f3dcdff089ebc20ac27ab4d32caa9edf57578a3ed525f9c1510",
@@ -15778,38 +15827,90 @@
       "previousSha256": "61fd78e4eb065a4e26298b360aab579c0710d55b46a0ef810c3d9ba1b18604fc"
     },
     {
-      "currentSha256": "e8645a1b561e74b42d4f055a014ee36ea1f8f1c88e528e74219d2f5f190c94be",
+      "currentSha256": "f22fd9502debd4f78bc1af60f9c50670f4863657b8d7737aacad799a4ea3e0eb",
       "edits": [
+        {
+          "current": "\t\t, measurementCells: 27, maximumConcurrentJobs: 41\n",
+          "previous": "\t\t, measurementCells: 27, maximumConcurrentJobs: 22\n",
+          "start": 1769
+        },
         {
           "current": "\t\t\tmutations.push(source.replace(\"          filter: blob:none\\n\", \"\"));\n\t\t\tmutations.push(source.replace(\"sparse-checkout-cone-mode: false\", \"sparse-checkout-cone-mode: true\"));\n\t\t\tmutations.push(source.replace(\"            !/docs/evidence/*\\n\", \"\"));\n\t\t\tmutations.push(source.replace(\"            /docs/evidence/*/index.json\\n\", \"\"));\n\t\t\tmutations.push(source.replace(\"            /docs/evidence/*.md\\n\", \"            /docs/evidence/\\n\"));\n\t\t\tif(lane.id === \"php-wasm-callback-entry\")\n\t\t\t\tmutations.push(source.replace(\"/build-0/model.json\", \"/build-1/model.json\"));\n",
           "previous": "",
           "start": 5016
         },
         {
+          "current": "\t\t\tmutations.push(lane.maxParallel === lane.cells\n\t\t\t\t? source.replace(\"      fail-fast: false\\n\", \"      fail-fast: false\\n      max-parallel: 2\\n\")\n\t\t\t\t: source.replace(`      max-parallel: ${lane.maxParallel}\\n`\n\t\t\t\t\t, `      max-parallel: ${lane.maxParallel + 1}\\n`));\n",
+          "previous": "\t\t\tmutations.push(source.replace(`      max-parallel: ${lane.maxParallel}\\n`\n\t\t\t\t, `      max-parallel: ${lane.maxParallel + 1}\\n`));\n",
+          "start": 5740
+        },
+        {
           "current": "\tassert.equal(controls, 519);\n",
           "previous": "\tassert.equal(controls, 498);\n",
-          "start": 8559
+          "start": 8698
         }
       ],
       "path": "tests/helpers/php-wasm-refinement-ci-matrix-tests.mjs",
       "previousSha256": "a4add98b01c3885bd47ac6f32de966ce751cdf69f556890de36ff8c31fd122e5"
     },
     {
-      "currentSha256": "4b1f8b21df7103df6153582f7d5b26a4816dc4e22e8d1cc8c623496b7feb6d62",
+      "currentSha256": "2108219eafcc8649e383a3657e98b2779a719bcc5edc733daf435ff2d0a30e06",
       "edits": [
+        {
+          "current": "\t\t, maxParallel: options.maxParallel ?? options.cells ?? 1\n",
+          "previous": "\t\t, maxParallel: options.maxParallel ?? 1\n",
+          "start": 2918
+        },
+        {
+          "current": "\t\t, { job: \"entry-probe\", kind: \"measurement\", cells: 8\n",
+          "previous": "\t\t, { job: \"entry-probe\", kind: \"measurement\", cells: 8, maxParallel: 2\n",
+          "start": 9820
+        },
+        {
+          "current": "\t\t, { job: \"entry-probe\", kind: \"measurement\", cells: 4\n",
+          "previous": "\t\t, { job: \"entry-probe\", kind: \"measurement\", cells: 4, maxParallel: 2\n",
+          "start": 10416
+        },
+        {
+          "current": "\t\t\t, cells: 3\n",
+          "previous": "\t\t\t, cells: 3, maxParallel: 2\n",
+          "start": 11019
+        },
+        {
+          "current": "\t\t, { job: \"entry-probe\", kind: \"measurement\", cells: 12\n",
+          "previous": "\t\t, { job: \"entry-probe\", kind: \"measurement\", cells: 12, maxParallel: 2\n",
+          "start": 11490
+        },
         {
           "current": "/**\n * Entry probes and promotion use this run's packages and reports. Keep\n * history and the shared indexes without checking out old release payloads.\n *\n * @param job - One entry producer or its promotion job.\n * @param [callback] - Include the reviewed model read by the callback selection tests.\n * @returns {string} The exact checkout block for tests that inspect the other steps.\n */\nexport const assertPhpWasmEntryCheckout = (job, callback = false) => {\n\tconst model = \"/docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json\";\n\tconst checkout = job.match(/^ {8}uses: actions\\/checkout@v6\\n {8}with:\\n((?: {10}.*\\n)+)/mu);\n\tassert.ok(checkout, \"PHP-Wasm entry checkout\");\n\tassert.equal(checkout[1], `          fetch-depth: 0\n          persist-credentials: false\n          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n${callback ? \"            \" + model + \"\\n\" : \"\"}`);\n\treturn checkout[0];\n};\n\n",
           "previous": "",
-          "start": 16305
+          "start": 16258
         },
         {
           "current": "\t\tassertPhpWasmEntryCheckout(job, lane.id === \"php-wasm-callback-entry\");\n",
           "previous": "",
-          "start": 19665
+          "start": 19618
+        },
+        {
+          "current": "\t\t// A lane without a cap runs every cell at once; a capped lane states its limit.\n\t\tif(lane.maxParallel === lane.cells) assert.doesNotMatch(job, /^ {6}max-parallel:/mu);\n\t\telse assert.match(job, new RegExp(\"^ {6}max-parallel: \"\n",
+          "previous": "\t\tassert.match(job, new RegExp(\"^ {6}max-parallel: \"\n",
+          "start": 19756
         }
       ],
       "path": "tests/helpers/php-wasm-refinement-ci-matrix.mjs",
       "previousSha256": "3c17404e62e194d76e119247cce554be4d3c80d1ae6bdc1bab9327cf448c8ac3"
+    },
+    {
+      "currentSha256": "303587fe34b92515829538bbcef88bbfeb3c7a5a8df7fc96900aed582539a957",
+      "edits": [
+        {
+          "current": "\tassert.doesNotMatch(workflow, /max-parallel:/u);\n",
+          "previous": "\tassert.match(workflow, /max-parallel: 2/u);\n",
+          "start": 778
+        }
+      ],
+      "path": "tests/helpers/php-wasm-refinement-entry-ci-tests.mjs",
+      "previousSha256": "9cfb94b753ee323d5effb1579b180cafe4af9ae5b3b7d9ce37ec24f3b1c14423"
     },
     {
       "currentSha256": "42a4f045f8a7dd627eed15feb229d8aeb691f098383a2445d6f119c2aa2ac85e",
@@ -15878,7 +15979,7 @@
       "previousSha256": "2d889eb8faa9a4e8e51f59bc566bf46093b0798e7a5f19ca7d8edebedb696902"
     },
     {
-      "currentSha256": "25bc42341a58f5fe5d1483e84996864130e325709ed865370175010ce6b57ccc",
+      "currentSha256": "362d2b29f83b80b843b7a5a5254c46caad9a8030c4c2e0781679e7490ff59761",
       "edits": [
         {
           "current": "import { assertPhpWasmEntryCheckout, phpWasmRefinementCiMatrix } from \"./php-wasm-refinement-ci-matrix.mjs\";\n",
@@ -15886,9 +15987,14 @@
           "start": 156
         },
         {
+          "current": "\t\tassert.equal(lane.maxParallel, lane.cells);\n",
+          "previous": "\t\tassert.equal(lane.maxParallel, 2);\n",
+          "start": 3164
+        },
+        {
           "current": "\tassertPhpWasmEntryCheckout(promote);\n",
           "previous": "",
-          "start": 3241
+          "start": 3250
         }
       ],
       "path": "tests/helpers/php-wasm-refinement-entry-promotion-ci.mjs",
