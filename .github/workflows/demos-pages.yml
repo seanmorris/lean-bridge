@@ -71,7 +71,6 @@ jobs:
     timeout-minutes: 45
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
-      LEAN_BRIDGE_SITE_BASE: /lean-bridge/
     steps:
       - name: Free hosted runner disk before bounded documentation checkout
         run: |
@@ -95,6 +94,10 @@ jobs:
             package-lock.json
             site-smgen/package-lock.json
             integrations/vite/package-lock.json
+      # site/deployment.mjs owns the published address, so moving the site
+      # changes only that file.
+      - name: Build for the published site address
+        run: node site/deployment-env.mjs >> "$GITHUB_ENV"
       - name: Read guide edit dates without historical file contents
         run: git fetch --no-tags --filter=blob:none --unshallow origin "$GITHUB_SHA"
       - name: Check full change list against workflow coverage

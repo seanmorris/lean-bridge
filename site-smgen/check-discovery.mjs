@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { docPages, demos } from '../site/registry.mjs';
+import { siteOrigin } from '../site/deployment.mjs';
 
 const current = docPages.filter(p => !p.legacy);
 const publicPaths = ['/', '/demos/', ...current.map(p => p.route), ...demos.map(p => p.canonicalPage)];
@@ -23,12 +24,12 @@ export async function checkStaticPages(page, root, base)
 		try
 		{
 			const html = await readFile(root + route + 'index.html', 'utf8');
-			const data = await page.evaluate(({ html, legacy, route, base }) => {
+			const data = await page.evaluate(({ html, legacy, route, base, origin }) => {
 				const doc = new globalThis.DOMParser().parseFromString(html, 'text/html');
 				const text = selector => doc.querySelector(selector)?.textContent;
 				const retired = Array.from(doc.links).filter(link => {
-					const url = new URL(link.getAttribute('href'), 'https://seanmorris.github.io' + base + route.slice(1));
-					return url.origin === 'https://seanmorris.github.io' && legacy.includes(url.pathname);
+					const url = new URL(link.getAttribute('href'), origin + base + route.slice(1));
+					return url.origin === origin && legacy.includes(url.pathname);
 				});
 				return {
 					title: doc.title, headings: doc.querySelectorAll('h1').length
@@ -43,7 +44,7 @@ export async function checkStaticPages(page, root, base)
 						?? Array.from(doc.querySelectorAll('.library-proof .proof-code .line-source'), line => line.textContent).join('\n')
 					, related: doc.querySelector('.algorithm-notes a:last-child')?.getAttribute('href')
 				};
-			}, { html, route, legacy, base });
+			}, { html, route, legacy, base, origin: siteOrigin });
 			for(const [field, values] of Object.entries(seen))
 			{
 				assert(data[field] && !values.has(data[field]), 'Missing or duplicate ' + field);
@@ -81,7 +82,7 @@ export async function checkStaticPages(page, root, base)
  */
 export async function checkIndexes(page, base)
 {
-	const published = 'https://seanmorris.github.io' + base;
+	const published = siteOrigin + base;
 	const expected = publicPaths.map(route => published + route.slice(1)).sort();
 	const indexes = await page.evaluate(async () => {
 		const read = async (path, type) => {
@@ -144,13 +145,13 @@ export async function checkIndexes(page, base)
 export async function checkMetadata(page, dates)
 {
 	const { pathname } = new URL(page.url());
-	const data = await page.evaluate(() => {
+	const data = await page.evaluate(origin => {
 		const find = selector => globalThis.document.head.querySelector(selector);
 		const crumbs = globalThis.document.querySelectorAll('.breadcrumbs li');
 		const base = globalThis.document.documentElement.dataset.siteBase;
 		const wrongTarget = Array.from(globalThis.document.links).filter(link => {
 			if(!/^https?:$/.test(link.protocol) || link.hasAttribute('download')) return false;
-			const local = link.origin === globalThis.location.origin || link.origin === 'https://seanmorris.github.io';
+			const local = link.origin === globalThis.location.origin || link.origin === origin;
 			const filename = link.pathname.split('/').pop();
 			if(local && link.hasAttribute('data-lightbox') && link.querySelector('img')?.src === link.href)
 				return Boolean(link.target) || link.getAttribute('aria-haspopup') !== 'dialog';
@@ -172,7 +173,7 @@ export async function checkMetadata(page, dates)
 				, el.querySelector('a')?.getAttribute('href') ?? globalThis.location.pathname
 			])
 		};
-	});
+	}, siteOrigin);
 	const route = pathname.slice(data.base.length - 1);
 	assert.deepEqual(data.wrongTarget, [], route + ': only external links and non-HTML files open a new tab');
 	assert.deepEqual(data.discovery, ['sitemap.xml', 'llms.txt', 'rss.xml'].map(file => data.base + file));
@@ -183,13 +184,12 @@ export async function checkMetadata(page, dates)
 		assert.equal(data.canonical, undefined);
 		return;
 	}
-	const origin = 'https://seanmorris.github.io';
-	const expected = origin + pathname;
+	const expected = siteOrigin + pathname;
 	assert.equal(data.noindex, undefined);
 	assert.equal(data.canonical, expected);
 	assert.equal(data.ogUrl, expected);
 	assert.equal(data.ogImage, data.json.image);
-	assert(data.ogImage.startsWith(origin + data.base + 'assets/'));
+	assert(data.ogImage.startsWith(siteOrigin + data.base + 'assets/'));
 	assert.equal(data.json.url, expected);
 	assert(data.description);
 	assert.equal(data.description, data.json.description);
@@ -199,5 +199,5 @@ export async function checkMetadata(page, dates)
 	assert(data.crumbs.length >= 2, route);
 	for(const [, path] of data.crumbs) assert(publicPaths.some(p => data.base + p.slice(1) === path), path);
 	assert.deepEqual(data.json.breadcrumb.itemListElement.map(item => [item.name, item.item])
-		, data.crumbs.map(([name, path]) => [name, origin + path]));
+		, data.crumbs.map(([name, path]) => [name, siteOrigin + path]));
 }

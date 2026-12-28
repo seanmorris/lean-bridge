@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { Link, Links, Meta, NavLink, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
 import { themeScript } from "../theme.mjs";
+import { analyticsScript } from "../analytics.mjs";
 import { assetHref } from "./urls";
 import "./styles.css";
 
@@ -54,6 +55,7 @@ export const Layout = ({ children }: { children: ReactNode }) => <html lang="en"
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#09111f" suppressHydrationWarning />
 		<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+		<script dangerouslySetInnerHTML={{ __html: analyticsScript }} />
 		<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='6' y='26' font-size='30' fill='%23adf7b6'%3Eλ%3C/text%3E%3C/svg%3E" />
 		<Meta /><Links />
 	</head>
