@@ -21,6 +21,7 @@ RUNTIME_BUILD="$RUNTIME_ROOT/cmake"
 RUNTIME_SOURCE="$RUNTIME_ROOT/source"
 LEAN_RUNTIME="$RUNTIME_BUILD/lib/lean/libleanrt.a"
 LEAN_INIT="$RUNTIME_BUILD/lib/lean/libInit.a"
+LEAN_UV="$RUNTIME_BUILD/libuv/src/libuv/libuv.a"
 GRAPH_COUNTS=(1 3 10 50)
 
 mkdir -p "$MODULE_DIR" "$LAZY_DIR" "$BUILD_DIR/audit" "$BUILD_DIR/static-objects"
@@ -110,7 +111,7 @@ link_dynamic_main() {
   em++ \
     "$BUILD_DIR/main.o" \
     "$BUILD_DIR/runtime_lifecycle.o" \
-    -Wl,--start-group "$LEAN_INIT" "$LEAN_RUNTIME" -Wl,--end-group \
+    -Wl,--start-group "$LEAN_INIT" "$LEAN_RUNTIME" "$LEAN_UV" -Wl,--end-group \
     "$@" \
     "${TARGET_FLAGS[@]}" \
     -sMAIN_MODULE=2 \
@@ -148,7 +149,7 @@ for count in "${GRAPH_COUNTS[@]}"; do
     "$BUILD_DIR/main.o" \
     "$BUILD_DIR/runtime_lifecycle.o" \
     "${static_objects[@]}" \
-    -Wl,--start-group "$LEAN_INIT" "$LEAN_RUNTIME" -Wl,--end-group \
+    -Wl,--start-group "$LEAN_INIT" "$LEAN_RUNTIME" "$LEAN_UV" -Wl,--end-group \
     "${TARGET_FLAGS[@]}" \
     -sMODULARIZE=1 \
     -sEXPORT_ES6=1 \

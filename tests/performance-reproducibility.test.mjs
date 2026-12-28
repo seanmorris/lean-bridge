@@ -160,7 +160,7 @@ const assertPerformanceCheckouts = workflow => {
 		assert.equal(checkouts.length, 1, job);
 		assert.equal(checkouts[0][1].replaceAll(/^ {10}#.*\n/gmu, ""), performanceCheckout(job), job);
 	}
-	const uncommented = workflow.replaceAll(/^ *#.*\n/gmu, "");
+	const uncommented = bodies.join("\n").replaceAll(/^ *#.*\n/gmu, "");
 	assert.equal(uncommented.split("docs/evidence").length - 1, performanceJobs.length - 1);
 	assert.match(workflow, /tests\/native-graph-model\.test\.mjs/u);
 	assert.ok(workflow.includes("      - name: Report disk after the sparse checkout\n        run: df -h / \"$GITHUB_WORKSPACE\"\n"));
@@ -172,7 +172,13 @@ test("performance jobs check out live source without the retained evidence tree"
   // Every sparse line, command, artifact, timeout and job stays exactly where the unfiltered revision had it.
   const strip = text => text.replaceAll(/^ *#.*\n/gmu, "").replaceAll(filtered, "");
   const predecessor = execFileSync("git", ["show", `${unfilteredPredecessor}:.github/workflows/performance.yml`], { encoding: "utf8" });
-  assert.equal(strip(workflow), strip(predecessor));
+  // Push filters were introduced after the checkout change. Keep those
+  // triggers pinned separately from the original job and checkout contract.
+  const scoped = execFileSync("git", ["show", "d1569ace4fe5bfa404920fc563b78a91bf884279:.github/workflows/performance.yml"], { encoding: "utf8" });
+  const split = text => text.split("  workflow_dispatch:\n");
+  assert.equal(split(workflow).length, 2);
+  assert.equal(split(workflow)[0], split(scoped)[0]);
+  assert.equal(split(strip(workflow))[1], split(strip(predecessor))[1]);
   assert.equal(predecessor.split(filtered).length - 1, 0);
   assert.equal(workflow.split(filtered).length - 1, 6);
 });
