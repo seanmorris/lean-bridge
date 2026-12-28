@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "65ddf9d9fd2f2d0993c7ec0b26a37064872f093e",
+  "release": "9e838111fda8a7a7ed9a7ae00db33ed7e7114932",
   "schemaVersion": 1,
   "updates": [
     {
@@ -15686,6 +15686,180 @@
       "previousSha256": "e5e2e180b5a81a2f25fee2c2a760ca61470762d590ee8bb436b76bdd8946b975"
     },
     {
+      "currentSha256": "26e224f1a253256e3f935469fe4a4b2674baad248538a2ede02e836dbc2dac49",
+      "edits": [
+        {
+          "current": "test(\"invalid recovery requires two ordered scopes with separate cleanups\", async t => {\n\tconst execute = await loadDriver(t);\n\tconst makeCall = (publicName, items) => ({ publicName, entries: items, counts: counts(items) });\n\tconst constructor = { kind: \"constructor\", label: \"Probe.checked\" };\n\tconst cleanup = { kind: \"cleanup\", label: \"Probe.call:validate:cleanup\" };\n\tconst first = makeCall(\"Probe.call\", [entries[0], entries[1], constructor, entries.at(-1)]);\n\tconst retry = makeCall(\"Probe.call:validate\", [constructor, cleanup]);\n\tconst input = request({ ...plan, selected: [\n\t\t...selected\n\t\t, { ...constructor, symbol: \"checked\" }\n\t\t, { ...cleanup, symbol: \"cleanup_validate\" }\n\t\t, { kind: \"public\", label: retry.publicName, symbol: \"validate\" }\n\t]\n\t, cases: [{ ...plan.cases[1], calls: [first, retry] }] });\n\tconst run = refusalTrace => execute({ Php: fakeHost({ refusalTrace }), api: {}\n\t\t, loading: \"startup\"\n\t\t, mode: \"weak\"\n\t\t, request: input\n\t\t, source: \"synthetic caller\" });\n\tconst trace = traceOf([first, retry]);\n\tassert.deepEqual((await run(trace)).entryProbe.cases[0].calls, [first, retry]);\n\tfor(const changed of [\n\t\ttraceOf([first]), traceOf([retry, first]), traceOf([first, retry, retry])\n\t\t, traceOf([first]) + \"LB_CALLBACK_ENTRY_V1 enter constructor Probe.checked\\n\"\n\t\t, traceOf([first, { ...retry, publicName: first.publicName }])\n\t\t, traceOf([first, { ...retry, entries: [constructor, entries.at(-1)] }])\n\t\t, traceOf([first, { ...retry, entries: [constructor, entries[2], cleanup] }])\n\t]) await assert.rejects(() => run(changed), /callback trace differs|outside a public call/u);\n});\n\n",
+          "previous": "",
+          "start": 5108
+        }
+      ],
+      "path": "tests/helpers/php-wasm-callback-entry-driver-tests.mjs",
+      "previousSha256": "f7bfacada6dafc7148bb68c06f40afc0ea759aa5ea778bb01c75477841e4671f"
+    },
+    {
+      "currentSha256": "714eab3d9b6adbe72014a08eb85c20c6b317212835da915af15195186f074acd",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../../src/binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 129
+        },
+        {
+          "current": "\tconst ir = callbackFinPhpWasmReview();\n\tfor(const fn of ir.declarations)\n\t\tfn.source.extensions[parameterNamesKey] = fn.parameters.map(p => p.name);\n\tconst selected = phpWasmCallbackEntrySelection(modelFromReview(ir), source.entries).selected;\n",
+          "previous": "\tconst selected = phpWasmCallbackEntrySelection(\n\t\tmodelFromReview(callbackFinPhpWasmReview()), source.entries\n\t).selected;\n",
+          "start": 1737
+        },
+        {
+          "current": "\tconst refusal = mixed(\"invalid-recovery\").calls;\n\tassert.deepEqual(refusal.map(kinds), [\n\t\t[\"adapter\", \"adapter\", \"recovery\", \"recovery\", \"cleanup\"], [\"cleanup\"]\n\t]);\n\tassert.equal(refusal[1].publicName, \"ReviewedCallbacks.three:validate\");\n\tassert.equal(mixed(\"actual-reply-rejection\").calls.length, 1);\n\tfor(const kind of [\"public\", \"cleanup\"])\n\t\tassert.throws(() => phpWasmCallbackEntryPlan(\"callback-fin\", selected.filter(item =>\n\t\t\titem.kind !== kind || !item.label.startsWith(\"ReviewedCallbacks.three:validate\"))));\n",
+          "previous": "\tassert.deepEqual(plan.cases.find(\n\t\titem => item.control === \"invalid-recovery\"\n\t).calls[0].entries.map(item => item.kind)\n\t, [\"adapter\", \"adapter\", \"recovery\", \"recovery\", \"cleanup\"]);\n",
+          "start": 3361
+        },
+        {
+          "current": "\t\t\t, [\"public\", `${base}:validate`], [\"cleanup\", `${base}:validate:cleanup`]\n",
+          "previous": "",
+          "start": 5690
+        },
+        {
+          "current": "\tfor(const [control, name, constructor] of [\n\t\t[\"invalid-recovery\", \"callHost\", \"mkInterval\"]\n\t\t, [\"nested-invalid-recovery\", \"callHostNested\", \"checkedPositive\"]\n\t]){\n\t\tconst calls = plan.cases.find(item => item.control === control).calls;\n\t\tconst label = `CallbackCheckedRecords.${name}:validate`;\n\t\tassert.equal(calls.length, 2);\n\t\tassert.equal(calls[1].publicName, label);\n\t\tassert.deepEqual(calls[1].entries, [\n\t\t\t{ kind: \"constructor\", label: `CallbackCheckedRecords.${constructor}` }\n\t\t\t, { kind: \"cleanup\", label: `${label}:cleanup` }\n\t\t]);\n\t}\n",
+          "previous": "",
+          "start": 9663
+        },
+        {
+          "current": "\tconst current = structuredClone(model);\n\tfor(const fn of current.bindingIr.declarations)\n\t\tfn.source.extensions[parameterNamesKey] = fn.parameters.map(p => p.name);\n\tconst checked = phpWasmCallbackEntrySelection(current, source.entries);\n\tconst retry = phpWasmCallbackEntryPlan(\"callback-subtype\", checked.selected\n\t\t, checked.validatorConstructors).cases.find(item => item.control === \"invalid-recovery\");\n\tassert.deepEqual(retry.calls[1].entries, [\n\t\t{ kind: \"constructor\", label: positive }\n\t\t, { kind: \"cleanup\", label: \"CallbackSubtypes.callHost:validate:cleanup\" }\n\t]);\n",
+          "previous": "",
+          "start": 13492
+        }
+      ],
+      "path": "tests/helpers/php-wasm-callback-entry-plan-tests.mjs",
+      "previousSha256": "c773fd33bea4711207baa346f3bf2ab0f79d2a204fe15a0756fc9e85b07648ca"
+    },
+    {
+      "currentSha256": "5dd8b2b7e202ae68723dc7271149fcb411a298840d82511e490bf4cec8b1fdd3",
+      "edits": [
+        {
+          "current": "\tconst nativeRecovery = selected.some(item => item.label.endsWith(\":validate\")\n\t\t|| item.label.endsWith(\":validate:cleanup\"));\n\tconst recoveryRefusal = (name, recovery = []) => {\n\t\tconst calls = [top(name, [\n\t\t\tfind(\"recovery\", `${name}:recovery:lean`)\n\t\t\t, find(\"recovery\", `${name}:recovery:native`), ...recovery\n\t\t])];\n\t\t// The diagnostic retries the same rejected prefix after the first cleanup.\n\t\tif(nativeRecovery) calls.push(call(find(\"public\", `${name}:validate`).label, [\n\t\t\t...recovery, find(\"cleanup\", `${name}:validate:cleanup`)\n\t\t]));\n\t\treturn calls;\n\t};\n",
+          "previous": "\tconst recoveryRefusal = (name, recovery = []) => call(name, [\n\t\tfind(\"adapter\", `${name}:native`), find(\"adapter\", `${name}:lean`)\n\t\t, find(\"recovery\", `${name}:recovery:lean`)\n\t\t, find(\"recovery\", `${name}:recovery:native`)\n\t\t, ...recovery, find(\"cleanup\", `${name}:cleanup`)\n\t]);\n",
+          "start": 3898
+        },
+        {
+          "current": "\t\t\t\t, calls: recoveryRefusal(three) }\n",
+          "previous": "\t\t\t\t, calls: [recoveryRefusal(three)] }\n",
+          "start": 5342
+        },
+        {
+          "current": "\t\t\t\t, calls: recoveryRefusal(host, interval) }\n",
+          "previous": "\t\t\t\t, calls: [recoveryRefusal(host, interval)] }\n",
+          "start": 7350
+        },
+        {
+          "current": "\t\t\t\t, calls: recoveryRefusal(nestedHost, [positive]) }\n",
+          "previous": "\t\t\t\t, calls: [recoveryRefusal(nestedHost, [positive])] }\n",
+          "start": 8802
+        },
+        {
+          "current": "\t\t\t\t, calls: recoveryRefusal(host, positive) }\n",
+          "previous": "\t\t\t\t, calls: [recoveryRefusal(host, positive)] }\n",
+          "start": 9887
+        }
+      ],
+      "path": "tests/helpers/php-wasm-callback-entry-plan.mjs",
+      "previousSha256": "531f1b4142da76affd3d726df64f45fa60803c891fd033f5f11ee0aa4ab75ff0"
+    },
+    {
+      "currentSha256": "bee9e8b3643cabf86e2cdea3b5c34ba32db19eee7391a47720c206110015d8db",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../../src/binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 300
+        },
+        {
+          "current": "\tfor(const fn of bindingIr.declarations)\n\t\tfn.source.extensions[parameterNamesKey] = fn.parameters.map(p => p.name);\n",
+          "previous": "",
+          "start": 1615
+        },
+        {
+          "current": "\t\t, files => mutateJson(files, \"report.json\", value => {\n\t\t\tconst refusal = value.phpWasm.executions[0].entryProbe.cases\n\t\t\t\t.find(item => item.control === \"invalid-recovery\");\n\t\t\tassert.equal(refusal.calls.pop().publicName, \"ReviewedCallbacks.three:validate\");\n\t\t\trefusal.trace = traceOf(refusal.calls);\n\t\t})\n",
+          "previous": "",
+          "start": 12173
+        }
+      ],
+      "path": "tests/helpers/php-wasm-callback-entry-report-tests.mjs",
+      "previousSha256": "b1a3a3a76a8b543169976c9396b26bfed2b5e95897dfcc6663694493340d3b7c"
+    },
+    {
+      "currentSha256": "0a09ef39a9751aeeff2795233da766d8d541e1509e48957cda3241d518af42f6",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../../src/binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 129
+        },
+        {
+          "current": "\tconst ir = callbackFinPhpWasmReview();\n\tconst legacy = phpWasmCallbackEntrySelection(modelFromReview(ir), fixture.entries);\n\tassert.ok(!legacy.selected.some(item => item.label.includes(\":validate\")));\n\tfor(const fn of ir.declarations)\n\t\tfn.source.extensions[parameterNamesKey] = fn.parameters.map(p => p.name);\n\tconst model = modelFromReview(ir);\n",
+          "previous": "\tconst model = modelFromReview(callbackFinPhpWasmReview());\n",
+          "start": 1839
+        },
+        {
+          "current": "\tfor(const entry of selection.selected.filter(item => item.label.endsWith(\":callback:zend\")))\n\t{\n\t\tconst owner = entry.label.slice(0, -\":callback:zend\".length);\n\t\tconst index = entry.symbol.slice(\"lgc_callback\".length);\n\t\tassert.deepEqual(selection.selected.filter(item => item.label.startsWith(`${owner}:validate`)), [\n\t\t\t{ symbol: `lgc_validate${index}`, kind: \"public\", label: `${owner}:validate` }\n\t\t\t, { symbol: `lgc_cleanup_validate${index}`, kind: \"cleanup\", label: `${owner}:validate:cleanup` }\n\t\t]);\n\t}\n",
+          "previous": "",
+          "start": 2261
+        }
+      ],
+      "path": "tests/helpers/php-wasm-callback-entry-selection-tests.mjs",
+      "previousSha256": "12e6db2a3bc0a0b87bf6753d9f8f58f3f420d05d028f3dd6a9367090e4ad62fa"
+    },
+    {
+      "currentSha256": "5e6e813dd91c44f6f615e6352d5db6da25ba30c670b35ac98dcbe6146abe9c19",
+      "edits": [
+        {
+          "current": "\t\t\t// On status 1 PHP rechecks the fallback in a separate Zend call.\n\t\t\t// Older contracts have no native fallback validator.\n\t\t\tif(zend.nativeRecovery) selected.push(\n\t\t\t\t{ symbol: `lgc_validate${callback.index}`, kind: \"public\", label: `${label}:validate` }\n\t\t\t\t, { symbol: `lgc_cleanup_validate${callback.index}`, kind: \"cleanup\"\n\t\t\t\t\t, label: `${label}:validate:cleanup` }\n\t\t\t);\n",
+          "previous": "",
+          "start": 7598
+        }
+      ],
+      "path": "tests/helpers/php-wasm-callback-entry-selection.mjs",
+      "previousSha256": "f9560969a14f3d217142e8cccb314a6a1f175a0cdfa8d52c71a83d7dbbbb1af0"
+    },
+    {
+      "currentSha256": "536e0107a7c8f74483ea4c2fd2ba4f0d3ab900dd2605b7ab9e87730c1e93306e",
+      "edits": [
+        {
+          "current": " * adapters can reach that worker directly or through a cached value. Classify\n * these paths from retained compiler inputs independently of runtime traces.\n",
+          "previous": " * adapters then call that implementation directly, so the exported marked\n * wrapper exists but never runs. The classification reads only retained compiler\n * inputs and never a runtime trace.\n",
+          "start": 166
+        },
+        {
+          "current": "\t\t`^(?!return\\\\b)[A-Za-z_][A-Za-z0-9_* \\\\t]*(${identifier(symbol)})\\\\s*\\\\([^{};()]*\\\\)\\\\s*;`, \"gmu\"))]\n",
+          "previous": "\t\t`^[A-Za-z_][A-Za-z0-9_* \\\\t]*(${identifier(symbol)})\\\\s*\\\\([^{};()]*\\\\)\\\\s*;`, \"gmu\"))]\n",
+          "start": 1998
+        },
+        {
+          "current": "// A closed Lean object takes its initializer as a function pointer.\n// Follow just the compiler's linear chain of object cells and nullary workers.\n// Every cell, flag and initializer must belong to this definition's C unit.\nconst onceInitializer = (input, args, owner) => {\n\tconst match = /^\\s*&(l_\\w+___closed__\\d+)\\s*,\\s*&(\\w+)\\s*,\\s*(\\w+)\\s*$/u.exec(args);\n\tassert.ok(match, \"expected a closed Lean object cell\");\n\tconst [, cell, flag, init] = match;\n\tassert.equal(flag, cell + \"_once\");\n\tassert.equal(init, \"_init_\" + cell);\n\tassert.match(cell, owner);\n\tfor(const pattern of [\n\t\t`static\\\\s+lean_object\\\\s*\\\\*\\\\s*${cell}\\\\s*;`\n\t\t, `static\\\\s+lean_once_cell_t\\\\s+${flag}\\\\s*=\\\\s*LEAN_ONCE_CELL_INITIALIZER\\\\s*;`\n\t])\n\t\tassert.equal([...input.text.matchAll(new RegExp(\"^\" + pattern, \"gmu\"))].length, 1\n\t\t\t, `one compiled cell and flag for ${cell}`);\n\tconst definitionsHere = definitions([input], init);\n\tassert.equal(definitionsHere.length, 1, `one local initializer for ${cell}`);\n\tassert.match(definitionsHere[0].body, /^static\\s+lean_object\\s*\\*\\s*_init_\\w+\\s*\\(\\s*void\\s*\\)/u);\n\treturn definitionsHere[0];\n};\n\nconst nullaryWorker = (inputs, symbol) => {\n\tconst workers = definitions(inputs, symbol);\n\tassert.equal(workers.length, 1, `one compiled definition of ${symbol}`);\n\tassert.match(workers[0].body, /^LEAN_EXPORT\\s+lean_object\\s*\\*\\s*l_\\w+\\s*\\(\\s*\\)/u);\n\treturn workers[0];\n};\n\n// Return the only span on this path that calls the source worker. This establishes\n// reachability, never a per-call count. Later calls can read the cached object.\nconst cachedCaller = (input, root, owner, target) => {\n\tconst visited = new Set();\n\tlet current = root;\n\twhile(true)\n\t{\n\t\tassert.ok(!visited.has(current.start), `cycle on the path to ${target}`);\n\t\tvisited.add(current.start);\n\t\tconst body = current.body.slice(current.body.indexOf(\"{\"));\n\t\tconst edges = [...body.matchAll(/\\b(\\w+)\\s*\\(([^();]*)\\)/gu)]\n\t\t\t.filter(([, fn]) => fn !== \"lean_alloc_ctor\" && fn !== \"lean_ctor_set\");\n\t\tassert.doesNotMatch(body, /\\b(?:if|goto|switch|while|for)\\b|[?]|&&|\\|\\|/u);\n\t\tassert.match(body, /\\breturn\\b[^;]*;[\\s}]*$/u);\n\t\tassert.equal(body.match(/\\breturn\\b/gu).length, 1);\n\t\tassert.equal(edges.length, 1, `one closed-value dependency on the path to ${target}`);\n\t\tconst [, symbol, args] = edges[0];\n\t\tassert.match(body.slice(0, edges[0].index), /(?:=|\\breturn)\\s*$/u);\n\t\tif(symbol === \"lean_obj_once\")\n\t\t{\n\t\t\tcurrent = onceInitializer(input, args, owner);\n\t\t\tcontinue;\n\t\t}\n\t\tassert.equal(args.trim(), \"\", `nullary reduced worker ${symbol}`);\n\t\tif(symbol === target) return current;\n\t\tassert.match(symbol, owner);\n\t\tassert.ok(symbol.endsWith(\"___redArg\"));\n\t\tcurrent = nullaryWorker([input], symbol);\n\t}\n};\n\nconst cachedAdapterReaches = (inputs, selected, item, wrapper, target) => {\n\tconst source = inputs.find(input => input.name === wrapper.name);\n\tconst base = item.label.replaceAll(\".\", \"_\");\n\tconst sourceOwner = new RegExp(`^l_${escaped(base)}___closed__\\\\d+$`, \"u\");\n\tconst fromWrapper = cachedCaller(source, wrapper, sourceOwner, target);\n\tassert.equal(nullaryWorker(inputs, target).name, source.name);\n\tconst boxed = definitions(inputs, target + \"___boxed\");\n\tassert.ok(boxed.length <= 1 && boxed.every(span => span.name === source.name));\n\tconst external = references(inputs, target).filter(site => !within(site, [fromWrapper, ...boxed]));\n\t// A refusing adapter can compile to a constant, leaving just the source's own helpers.\n\tif(external.length === 0) return false;\n\tconst adapters = selected.filter(entry => entry.kind === \"adapter\" && entry.label === item.label);\n\tassert.equal(adapters.length, 1, `one selected adapter for ${item.label}`);\n\tconst symbol = adapters[0].symbol;\n\tconst roots = definitions(inputs, symbol);\n\tassert.equal(roots.length, 1, `one compiled adapter ${symbol}`);\n\tconst input = inputs.find(value => value.name === roots[0].name);\n\tconst owner = new RegExp(`^l_\\\\w+_f__${escaped(symbol.replaceAll(\"_\", \"__\"))}`\n\t\t+ \"(?:___redArg)?(?:___closed__\\\\d+)?$\", \"u\");\n\tconst fromAdapter = cachedCaller(input, roots[0], owner, target);\n\tassert.ok(external.length === 1 && within(external[0], [fromAdapter])\n\t\t, `${target} has one caller on the selected adapter path`);\n\treturn true;\n};\n\n",
+          "previous": "",
+          "start": 2600
+        },
+        {
+          "current": " * An adapter may reach a reduced-arity worker directly or through a closed\n * value. A source with no adapter path cannot satisfy a planned call.\n",
+          "previous": " * A reduced-arity source runs in the `___redArg` implementation that adapters call\n * directly. An unreached source has no caller at all, so no planned call may need it.\n",
+          "start": 6904
+        },
+        {
+          "current": "\t\tif(/\\blean_obj_once\\s*\\(/u.test(wrapper.body))\n\t\t{\n\t\t\tif(cachedAdapterReaches(prepared, selected, item, wrapper, implementation))\n\t\t\t\treducedArity.push({ ...item, target: implementation });\n\t\t\telse unreachedSources.push({ ...item });\n\t\t\tcontinue;\n\t\t}\n",
+          "previous": "",
+          "start": 8497
+        },
+        {
+          "current": " * Return selected sources reached only through a reduced-arity implementation.\n",
+          "previous": " * Return each selected source whose only compiled call target is a reduced-arity implementation.\n",
+          "start": 9833
+        }
+      ],
+      "path": "tests/helpers/php-wasm-entry-call-targets.mjs",
+      "previousSha256": "d7961e40a23d20831bd944768b9719063e295314c349055cb62bf45874850bb7"
+    },
+    {
       "currentSha256": "3ad5b1e67065208e63446f0a0d8c5fd4602122143bf467108795246da43a27c7",
       "edits": [
         {
@@ -15965,6 +16139,23 @@
       ],
       "path": "tests/helpers/php-wasm-refinement-entry-hosted-replay.mjs",
       "previousSha256": "6c4dc1c9a21a1ef70ae289fcbe5a2d848adaaad06699a6d985d8f709f22dca55"
+    },
+    {
+      "currentSha256": "c8f37318cc399654eb270014f083aec0d30a41d6bc4c629c486128024d4d729c",
+      "edits": [
+        {
+          "current": "import { phpWasmSourceCallTargets } from \"./php-wasm-entry-call-targets.mjs\";\n",
+          "previous": "",
+          "start": 738
+        },
+        {
+          "current": "\ntest(\"cached reduced workers require both the marked wrapper and the selected adapter path\", () => {\n\tconst source = { symbol: \"probe_count\", label: \"Probe.count\", kind: \"source\" };\n\tconst adapter = { symbol: \"lb_count\", label: source.label, kind: \"adapter\" };\n\tconst target = \"l_Probe_count___redArg\", worker = \"l_Generated_f__lb__count___redArg\";\n\tconst value = \"l_Probe_count___closed__0\", outer = \"l_Generated_f__lb__count___closed__0\";\n\tconst inner = worker + \"___closed__0\";\n\tconst once = name => `lean_obj_once(&${name}, &${name}_once, _init_${name})`;\n\tconst cell = (name, expr) => `static lean_once_cell_t ${name}_once = LEAN_ONCE_CELL_INITIALIZER;\nstatic lean_object* ${name};\nstatic lean_object* _init_${name}(void){ return ${expr}; }\n`;\n\tconst lean = `LEAN_EXPORT lean_object* ${target}(){ return lean_box(1); }\nLEAN_EXPORT lean_object* ${target}___boxed(lean_object* x){ return ${target}(); }\n${cell(value, target + \"()\")}LEAN_EXPORT lean_object* probe_count(lean_object* x){ return ${once(value)}; }`;\n\tconst glue = `lean_object* ${target}();\n${cell(inner, target + \"()\")}LEAN_EXPORT lean_object* ${worker}(){ return ${once(inner)}; }\n${cell(outer, worker + \"()\")}LEAN_EXPORT lean_object* lb_count(lean_object* x){ return ${once(outer)}; }`;\n\tconst classify = (src, generated, selected = [source, adapter]) => phpWasmSourceCallTargets([\n\t\t{ name: \"1-Probe.c\", text: src }, { name: \"2-adapter.c\", text: generated }\n\t], selected);\n\tconst expected = { reducedArity: [{ ...source, target }], unreachedSources: [] };\n\tassert.deepEqual(classify(lean, glue), expected);\n\tassert.deepEqual(classify(lean, glue.replace(once(outer), once(inner))), expected);\n\tassert.deepEqual(classify(lean, glue.replace(`return ${target}();`\n\t\t, `/* return ${target}(); */ return lean_box(0);`)), {\n\t\treducedArity: [], unreachedSources: [source]}\n\t);\n\tassert.throws(() => classify(lean, glue, [source, { ...adapter, label: \"Probe.other\" }]));\n\tassert.throws(() => classify(lean.replace(once(value), once(outer)), glue));\n\tassert.throws(() => classify(lean.replace(cell(value, target + \"()\")\n\t\t, cell(value, \"l_Probe_other___redArg()\")), glue));\n\tfor(const [from, to] of [\n\t\t[`&${outer}_once`, `&${inner}_once`]\n\t\t, [`_init_${outer})`, `_init_${inner})`]\n\t\t, [\"LEAN_ONCE_CELL_INITIALIZER\", \"0\"]\n\t\t, [`_init_${inner}(void)`, \"unrelated(void)\"]\n\t\t, [`return ${worker}();`, `return ${once(outer)};`]\n\t\t, [`return ${worker}();`, `return l_Unknown___redArg();`]\n\t\t, [`return ${worker}();`, `${worker}(); return ${worker}();`]\n\t\t, [`return ${once(outer)};`, `if (x) return ${once(outer)};`]\n\t\t, [`return ${once(outer)};`, \"return lean_box(0);\"]\n\t]) {\n\t\tassert.ok(glue.includes(from));\n\t\tassert.throws(() => classify(lean, glue.replace(from, to)), from);\n\t}\n\tfor(const extra of [\n\t\tcell(inner, target + \"()\")\n\t\t, `lean_object* other(void){\\nreturn ${target}();\\n}`\n\t\t, `LEAN_EXPORT lean_object* ${target}(){ return lean_box(1); }`\n\t]) assert.throws(() => classify(lean, glue + \"\\n\" + extra));\n});\n",
+          "previous": "",
+          "start": 23827
+        }
+      ],
+      "path": "tests/helpers/php-wasm-refinement-entry-plan-tests.mjs",
+      "previousSha256": "c694d0393b2a2131c77b54468214e13b9c44cba45745706e4bfba9ecbc8d1fbd"
     },
     {
       "currentSha256": "03b280e55462c052e92d906f5b205745c822cfcc5766fd3985d918039431db96",
