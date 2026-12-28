@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "7e8eb51afe17c13b662036daee3304cff093c893",
+  "release": "1740dc78e83aa9c94b749ed057e139089452e82b",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6208,7 +6208,7 @@
       "previousSha256": "79d98b7767b6cdd012614fbe5e4d15b0bb83643480978390a871b169ad2ccbca"
     },
     {
-      "currentSha256": "44081705ad2caf25219bdbbfe2a7cddfea493e09c61b91fe2975e9244d5d2ac1",
+      "currentSha256": "d67b08ed3cbe18cb0051f08f1fbc8d5e839db6a21b48741ccf90a1c9ded2b1a2",
       "edits": [
         {
           "current": "import { text, typed } from \"./oracle-results.mjs\";\n",
@@ -6219,10 +6219,32 @@
           "current": "",
           "previous": "const bits = value => {\n\tconst view = new DataView(new ArrayBuffer(8));\n\tview.setFloat64(0, value);\n\treturn view.getBigUint64(0).toString();\n};\n\n/**\n * Write a typed value the way expected.json records one, so the two can be compared as text.\n *\n * @param value Typed value from the package.\n */\nfunction neutral(value)\n{\n\tswitch(value.kind)\n\t{\n\t\tcase \"null\": return null;\n\t\tcase \"bool\": return value.b;\n\t\tcase \"int\": return { int: value.n.toString() };\n\t\tcase \"float\": return { float: value.f.kind === \"finite\" ? bits(value.f.f) : value.f.kind === \"nan\" ? \"nan\" : value.f.positive ? \"inf\" : \"-inf\" };\n\t\tcase \"str\": return value.s;\n\t\tcase \"seq\": return value.items.map(neutral);\n\t\tcase \"map\": return { map: value.pairs.map(([key, item]) => [neutral(key), neutral(item)]) };\n\t\tdefault: throw new TypeError(\"Unexpected kind \" + value.kind);\n\t}\n}\nconst text = result => Object.hasOwn(result, \"ok\") ? [\"ok\", result.ok] : [\"error\", result.error];\nconst typed = result => Object.hasOwn(result, \"ok\") ? [\"ok\", result.ok.map(neutral)] : [\"error\", result.error];\n",
           "start": 578
+        },
+        {
+          "current": "\tassert.equal(errorLine(\"under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1\", \"tasks: [lint, test\\n\"), 0);\n\tassert.equal(errorLine(\"unexpected end at line 2\", \"name: task\\nitems: [a, b\\n\"), 1);\n",
+          "previous": "",
+          "start": 11983
         }
       ],
       "path": "demos/lean-yaml/test.mjs",
       "previousSha256": "139cb4743f9d559d1162bd4114588014526d179cfa912aeb22d22981a9ebf022"
+    },
+    {
+      "currentSha256": "32aa69eb896e638b0a2593cc6ddf9ac5ccfdd1b42a58ff319b4ef880ec6a6451",
+      "edits": [
+        {
+          "current": " * Pick a line to select for a zero-based L4YAML diagnostic.\n",
+          "previous": " * The zero-based line an error message names, when the text has such a line. L4YAML counts lines from zero.\n",
+          "start": 2400
+        },
+        {
+          "current": "\tconst lines = text.split(\"\\n\");\n\tif(line >= lines.length) return null;\n\t// At EOF after a final newline the scanner points past the last line of content.\n\t// Select the preceding line so the user can see and edit the incomplete value.\n\treturn line > 0 && line === lines.length - 1 && lines[line] === \"\" ? line - 1 : line;\n",
+          "previous": "\treturn line < text.split(\"\\n\").length ? line : null;\n",
+          "start": 2709
+        }
+      ],
+      "path": "demos/lean-yaml/view.mjs",
+      "previousSha256": "5946e35d2702bf81a778993e057ef5a32e9e048a6f931d9b1543c59427a2f057"
     },
     {
       "currentSha256": "fa5fb239cc489a5d0181b39037a829308a81b8de6a9489bf705ab29f6a562f1a",
@@ -11948,6 +11970,33 @@
       ],
       "path": "scripts/record-build-isolation-source-history.mjs",
       "previousSha256": "7fc7b8b23762a229172150f4d36c08abad686513388b1934c566b148fa0d12e9"
+    },
+    {
+      "currentSha256": "b02291537c17fe3f7502768c77d245cf1d4f8c5691451889343815d0df610773",
+      "edits": [
+        {
+          "current": "import yamlExpectations from '../demos/lean-yaml/expected.json' with { type: 'json' };\n",
+          "previous": "",
+          "start": 125
+        },
+        {
+          "current": "\t\t\t// A block of text followed by another key must round-trip through the editor.\n",
+          "previous": "\t\t\t// A block of text followed by another key, which the package's older parser reads.\n",
+          "start": 8643
+        },
+        {
+          "current": "\t\t\tconst input = await host.locator('[data-input]').inputValue();\n\t\t\tassert.equal(input, 'tasks: [lint, test\\n');\n\t\t\tconst expected = yamlExpectations.find(sample => sample.input === input);\n\t\t\tassert.deepEqual(['error', await text('[data-view] pre')], expected.parse);\n",
+          "previous": "\t\t\tassert.match(await text('[data-view] pre'), /^unterminated flow collection/);\n",
+          "start": 9057
+        },
+        {
+          "current": "\t\t\tawait click('[data-line]');\n\t\t\tassert.equal(await host.locator('[data-input]').evaluate(\n\t\t\t\teditor => editor.value.slice(editor.selectionStart, editor.selectionEnd)), 'tasks: [lint, test');\n",
+          "previous": "",
+          "start": 9388
+        }
+      ],
+      "path": "site-smgen/check-labs.mjs",
+      "previousSha256": "93cdf3e50aaa42fd8c48ad5d48df3f9a1552efa07c429e3f5ae06bdaa294a060"
     },
     {
       "currentSha256": "fff31ccfb66a544a8f29db991240b0d805b383e8219c6fda49422694e8338bda",
