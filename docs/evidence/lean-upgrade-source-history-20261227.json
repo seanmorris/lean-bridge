@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "9e838111fda8a7a7ed9a7ae00db33ed7e7114932",
+  "release": "8d9c29c0051dfbb87a9dd262dd814fa866c1952a",
   "schemaVersion": 1,
   "updates": [
     {
@@ -14,6 +14,23 @@
       ],
       "path": ".github/actions/consumer-toolchains/action.yml",
       "previousSha256": "f9385535568d3292ed2db96bdb4355bdbb3f9ca44f4bffe6ee7648266a1ff2b7"
+    },
+    {
+      "currentSha256": "49618f372107872ab14c4c0dfd7364f25318da895fb61d2525d73959472e45f7",
+      "edits": [
+        {
+          "current": "",
+          "previous": "      LEAN_BRIDGE_SITE_BASE: /lean-bridge/\n",
+          "start": 1986
+        },
+        {
+          "current": "      # site/deployment.mjs owns the published address, so moving the site\n      # changes only that file.\n      - name: Build for the published site address\n        run: node site/deployment-env.mjs >> \"$GITHUB_ENV\"\n",
+          "previous": "",
+          "start": 2833
+        }
+      ],
+      "path": ".github/workflows/demos-pages.yml",
+      "previousSha256": "cbee24c13adbb824c82b092686497330ba943f91fa2e23ebb959ec8e57f0d4a7"
     },
     {
       "currentSha256": "d29864cb2c89d0b0a3de38bb7da5feae981dd036caa9cce26989b3dd4b2a44ef",
@@ -6059,6 +6076,23 @@
       "previousSha256": "ba5b2b1e4aeaeb4ec3dd24e28458a1c4e7690e4cb962187079ae7eddc0d65d53"
     },
     {
+      "currentSha256": "5e7c05d05af11791232f372d98babaf9bb002db796d71dd1bc088baac9c0ceb9",
+      "edits": [
+        {
+          "current": "export $(node site/deployment-env.mjs)\n",
+          "previous": "export LEAN_BRIDGE_SITE_BASE=/lean-bridge/\n",
+          "start": 1603
+        },
+        {
+          "current": "The base path must match the deployed URL. [`site/deployment.mjs`](../../site/deployment.mjs) holds the published origin and base. The Pages workflow builds with that base, and canonical links, the sitemap, and social cards use that origin. To move the site, change only that file. Use `/` for a custom domain or another domain-root deployment. A custom domain also needs a DNS `CNAME` record that points to `<owner>.github.io` and the domain entered in the repository's Pages settings. Set the value before building, then test that same artifact.\n\nOn the published origin, every page loads the Google Tag Manager container named in [`site/analytics.mjs`](../../site/analytics.mjs). Previews and test servers run on other origins, so they never load it.\n",
+          "previous": "The base path must match the deployed URL. `/lean-bridge/` is the checked-in project-site setting. Use `/` for a domain-root deployment, or the actual repository path for another project site. Set the value before building, then test that same artifact.\n",
+          "start": 1818
+        }
+      ],
+      "path": "docs/contributing/github-pages.md",
+      "previousSha256": "93eca00a1e11b7e7498ea448a89d793922d849e57b0f631110bdef9a5b1bc884"
+    },
+    {
       "currentSha256": "4448c39489af5cb3651d2982f4a58702fddd2045662e2f9101aed92681111e44",
       "edits": [
         {
@@ -11275,6 +11309,112 @@
       "previousSha256": "7fc7b8b23762a229172150f4d36c08abad686513388b1934c566b148fa0d12e9"
     },
     {
+      "currentSha256": "848d3f0904033d336f484a9355ca76a53115eda1017db37a6e6d17318b5cf6d7",
+      "edits": [
+        {
+          "current": "export $(node site/deployment-env.mjs)\nnpm --prefix site-smgen run build\n",
+          "previous": "LEAN_BRIDGE_SITE_BASE=/lean-bridge/ npm --prefix site-smgen run build\n",
+          "start": 697
+        },
+        {
+          "current": "Open the loopback URL printed by the preview server. The `export` line builds\nfor the published address in `site/deployment.mjs`. Skip it in a new shell to\nbuild at the domain root. Rerun the build after\n",
+          "previous": "Open the loopback URL printed by the preview server. Omit\n`LEAN_BRIDGE_SITE_BASE` to build at the domain root. Rerun the build after\n",
+          "start": 840
+        }
+      ],
+      "path": "site-smgen/README.md",
+      "previousSha256": "effe7dd95d9a0a1cc3b06c12605b88baa4b517a8cea26ab50dc9069341e210e4"
+    },
+    {
+      "currentSha256": "4d102e6dedd7ae3773a4d53a59faf0cfc0dd9b2f30afcb45e5031cb3d4bad181",
+      "edits": [
+        {
+          "current": "import { siteOrigin } from '../site/deployment.mjs';\n",
+          "previous": "",
+          "start": 551
+        },
+        {
+          "current": "import { analyticsScript } from '../site/analytics.mjs';\n",
+          "previous": "",
+          "start": 715
+        },
+        {
+          "current": "const baseUrl = siteOrigin + base.slice(0, -1);\n",
+          "previous": "const baseUrl = 'https://seanmorris.github.io' + base.slice(0, -1);\n",
+          "start": 1334
+        },
+        {
+          "current": "\t\tbase, revision, pages, navigation, demos, themeScript, analyticsScript\n",
+          "previous": "\t\tbase, revision, pages, navigation, demos, themeScript\n",
+          "start": 17572
+        }
+      ],
+      "path": "site-smgen/build.mjs",
+      "previousSha256": "29db9ec5bb630f8533369f26af194cb627a6ec3b71fbfd90b3d85bf5fda62073"
+    },
+    {
+      "currentSha256": "aa9ee05ab8ac943697e600881d6f78e4016320ca7de8d74f7b99da7d38d6cc17",
+      "edits": [
+        {
+          "current": "import { siteOrigin } from '../site/deployment.mjs';\n",
+          "previous": "",
+          "start": 226
+        },
+        {
+          "current": "\t\t\tconst data = await page.evaluate(({ html, legacy, route, base, origin }) => {\n",
+          "previous": "\t\t\tconst data = await page.evaluate(({ html, legacy, route, base }) => {\n",
+          "start": 1009
+        },
+        {
+          "current": "\t\t\t\t\tconst url = new URL(link.getAttribute('href'), origin + base + route.slice(1));\n\t\t\t\t\treturn url.origin === origin && legacy.includes(url.pathname);\n",
+          "previous": "\t\t\t\t\tconst url = new URL(link.getAttribute('href'), 'https://seanmorris.github.io' + base + route.slice(1));\n\t\t\t\t\treturn url.origin === 'https://seanmorris.github.io' && legacy.includes(url.pathname);\n",
+          "start": 1299
+        },
+        {
+          "current": "\t\t\t}, { html, route, legacy, base, origin: siteOrigin });\n",
+          "previous": "\t\t\t}, { html, route, legacy, base });\n",
+          "start": 2295
+        },
+        {
+          "current": "\tconst published = siteOrigin + base;\n",
+          "previous": "\tconst published = 'https://seanmorris.github.io' + base;\n",
+          "start": 3687
+        },
+        {
+          "current": "\tconst data = await page.evaluate(origin => {\n",
+          "previous": "\tconst data = await page.evaluate(() => {\n",
+          "start": 6278
+        },
+        {
+          "current": "\t\t\tconst local = link.origin === globalThis.location.origin || link.origin === origin;\n",
+          "previous": "\t\t\tconst local = link.origin === globalThis.location.origin || link.origin === 'https://seanmorris.github.io';\n",
+          "start": 6708
+        },
+        {
+          "current": "\t}, siteOrigin);\n",
+          "previous": "\t});\n",
+          "start": 7903
+        },
+        {
+          "current": "\tconst expected = siteOrigin + pathname;\n",
+          "previous": "\tconst origin = 'https://seanmorris.github.io';\n\tconst expected = origin + pathname;\n",
+          "start": 8353
+        },
+        {
+          "current": "\tassert(data.ogImage.startsWith(siteOrigin + data.base + 'assets/'));\n",
+          "previous": "\tassert(data.ogImage.startsWith(origin + data.base + 'assets/'));\n",
+          "start": 8558
+        },
+        {
+          "current": "\t\t, data.crumbs.map(([name, path]) => [name, siteOrigin + path]));\n",
+          "previous": "\t\t, data.crumbs.map(([name, path]) => [name, origin + path]));\n",
+          "start": 9141
+        }
+      ],
+      "path": "site-smgen/check-discovery.mjs",
+      "previousSha256": "bf2ffd27a6d49da72619577d0986958b10d4d05705ff0b20c8c964cdf0095e5c"
+    },
+    {
       "currentSha256": "fff31ccfb66a544a8f29db991240b0d805b383e8219c6fda49422694e8338bda",
       "edits": [
         {
@@ -11406,6 +11546,35 @@
       "previousSha256": "848508ebbee576ab244cfcfa3c2b973402861d7ca7f21d67eb252b7456b0fb59"
     },
     {
+      "currentSha256": "ad68359c647bd934429907d398489554b7302b31a10b4be7fc4fd5050458855e",
+      "edits": [
+        {
+          "current": "<script><?= $site['analyticsScript'] ?></script>\n",
+          "previous": "",
+          "start": 1709
+        }
+      ],
+      "path": "site-smgen/templates/page.smgen.php",
+      "previousSha256": "21497f4f8c24225cc331271b21f62c4dbd149ed931d87b2a97eddd3041cbe160"
+    },
+    {
+      "currentSha256": "db092d1c7c5350ddf146909bc883fddca1ea1766298004c8ad3925f4dda2d946",
+      "edits": [
+        {
+          "current": "import { siteOrigin } from \"../../deployment.mjs\";\n",
+          "previous": "",
+          "start": 434
+        },
+        {
+          "current": "\tif(!props.download && opensNewTab(href, siteOrigin))\n",
+          "previous": "\tif(!props.download && opensNewTab(href, \"https://seanmorris.github.io\"))\n",
+          "start": 1084
+        }
+      ],
+      "path": "site/app/components/Documentation.tsx",
+      "previousSha256": "896f1a6b4171d99fcc7ea5c6c8cdb6f78d10b9e0f70c76fcf0a960d74932b36e"
+    },
+    {
       "currentSha256": "717cc1382790c8a43038c433899a823a7f560947ea371c0192a9cca0eb049094",
       "edits": [
         {
@@ -11416,6 +11585,23 @@
       ],
       "path": "site/app/components/LibraryNotes.tsx",
       "previousSha256": "10595b55492a3da93b080d4ae8f791a4735b0b10d2cf941e50de7999976719e4"
+    },
+    {
+      "currentSha256": "0218b32fd40fb334915dc2b1c0aef4e4281288efeea36cf7b9aa074ec628e5d1",
+      "edits": [
+        {
+          "current": "import { analyticsScript } from \"../analytics.mjs\";\n",
+          "previous": "",
+          "start": 343
+        },
+        {
+          "current": "\t\t<script dangerouslySetInnerHTML={{ __html: analyticsScript }} />\n",
+          "previous": "",
+          "start": 2813
+        }
+      ],
+      "path": "site/app/root.tsx",
+      "previousSha256": "9f45f0d991ccead1c7721805af297faecd0f1e1b6a8a0f0d82bccf373d0c1c66"
     },
     {
       "currentSha256": "d8fb0f7df71881eca8351715f7783f7cb7bea3f47e8769f228bcbbdac1796dfa",
