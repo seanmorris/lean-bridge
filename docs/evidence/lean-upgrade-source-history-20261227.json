@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "1d5f72ce9227380510b83ff2b27b5ec0bfaa75a8",
+  "release": "53a9a9026374f122004d0ca56c1fef7c61f9a812",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6560,7 +6560,7 @@
       "previousSha256": "79d98b7767b6cdd012614fbe5e4d15b0bb83643480978390a871b169ad2ccbca"
     },
     {
-      "currentSha256": "071c641191121701548a8657c72701aec136926725025095a1f82567bce0c364",
+      "currentSha256": "bba76e2203c2003ad0ea0995fbed77340c2e609f861eeba2f76c04a4bfc55adc",
       "edits": [
         {
           "current": "import { text, typed } from \"./oracle-results.mjs\";\n",
@@ -6568,24 +6568,24 @@
           "start": 114
         },
         {
-          "current": "import { canonical, limits, normalize, parse, parsePlain } from \"./runtime.mjs\";\nimport { displayPlain, plainDocuments } from \"./plain.mjs\";\n",
+          "current": "import { canonical, limits, normalize, parse, parsePlain } from \"./runtime.mjs\";\nimport { displayPlain, plainDocuments } from \"./plain.mjs\";\nimport { yamlViews } from \"./views/api.mjs\";\n",
           "previous": "import { canonical, limits, normalize, parse } from \"./runtime.mjs\";\n",
           "start": 282
         },
         {
           "current": "",
           "previous": "const bits = value => {\n\tconst view = new DataView(new ArrayBuffer(8));\n\tview.setFloat64(0, value);\n\treturn view.getBigUint64(0).toString();\n};\n\n/**\n * Write a typed value the way expected.json records one, so the two can be compared as text.\n *\n * @param value Typed value from the package.\n */\nfunction neutral(value)\n{\n\tswitch(value.kind)\n\t{\n\t\tcase \"null\": return null;\n\t\tcase \"bool\": return value.b;\n\t\tcase \"int\": return { int: value.n.toString() };\n\t\tcase \"float\": return { float: value.f.kind === \"finite\" ? bits(value.f.f) : value.f.kind === \"nan\" ? \"nan\" : value.f.positive ? \"inf\" : \"-inf\" };\n\t\tcase \"str\": return value.s;\n\t\tcase \"seq\": return value.items.map(neutral);\n\t\tcase \"map\": return { map: value.pairs.map(([key, item]) => [neutral(key), neutral(item)]) };\n\t\tdefault: throw new TypeError(\"Unexpected kind \" + value.kind);\n\t}\n}\nconst text = result => Object.hasOwn(result, \"ok\") ? [\"ok\", result.ok] : [\"error\", result.error];\nconst typed = result => Object.hasOwn(result, \"ok\") ? [\"ok\", result.ok.map(neutral)] : [\"error\", result.error];\n",
-          "start": 650
+          "start": 695
         },
         {
           "current": "\tassert.equal(errorLine(\"under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1\", \"tasks: [lint, test\\n\"), 0);\n\tassert.equal(errorLine(\"unexpected end at line 2\", \"name: task\\nitems: [a, b\\n\"), 1);\n",
           "previous": "",
-          "start": 12055
+          "start": 12100
         },
         {
-          "current": "\ntest(\"plain documents keep scalar keys, integers, special floats and document boundaries\", () => {\n\tconst input = \"---\\n__proto__: {constructor: 9007199254740993}\\ntrue: [null, .nan, .inf, -.inf, -0.0]\\n01: false\\n---\\n[one, two]\\n\";\n\tconst { ok: documents } = parsePlain(input);\n\tassert.equal(documents.length, 2);\n\tconst [map, array] = documents;\n\tassert.equal(Object.getPrototypeOf(map), null);\n\tassert.equal(Object.getPrototypeOf(map.__proto__), null);\n\tassert.equal(map.__proto__.constructor, 9007199254740993n);\n\tassert.deepEqual(map.true, [null, NaN, Infinity, -Infinity, -0]);\n\tassert.equal(map[\"01\"], false);\n\tassert.deepEqual(array, [\"one\", \"two\"]);\n\tassert.match(displayPlain(documents), /9007199254740993n/u);\n\tassert.match(displayPlain(documents), /NaN, Infinity, -Infinity, -0/u);\n\tassert.deepEqual(parsePlain(\"bad: [\"), parse(\"bad: [\"));\n});\n\ntest(\"plain conversion refuses collisions and collection keys without losing the typed result\", () => {\n\tfor(const [input, message] of [[\"a: 1\\na: 2\\n\", /Duplicate/u], [\"? [a, b]\\n: value\\n\", /complex/u]])\n\t{\n\t\tconst typedResult = parse(input);\n\t\tassert.equal(typedResult.ok[0].kind, \"map\");\n\t\tassert.match(parsePlain(input).error, message);\n\t\tassert.deepEqual(parse(input), typedResult);\n\t}\n\tconst { ok: [keys] } = parsePlain(\"é: 1\\ne\\u0301: 2\\nhasOwnProperty: 3\\n\");\n\tassert.equal(keys.é, 1n);\n\tassert.equal(keys[\"e\\u0301\"], 2n);\n\tassert.equal(keys.hasOwnProperty, 3n);\n});\n\ntest(\"plain projection uses an explicit work stack and recovers at its depth boundary\", () => {\n\tconst nest = value => ({ kind: \"seq\", items: [value] });\n\tlet value = { kind: \"int\", n: 3n };\n\tfor(let i = 0; i < 1024; i++) value = nest(value);\n\tlet result = plainDocuments({ ok: [value] }).ok[0];\n\tfor(let i = 0; i < 1024; i++) result = result[0];\n\tassert.equal(result, 3n);\n\tassert.match(plainDocuments({ ok: [nest(value)] }).error, /limit/u);\n\tassert.deepEqual(parsePlain(\"42\"), { ok: [42n] });\n});\n",
+          "current": "\ntest(\"plain documents keep scalar keys, integers, special floats and document boundaries\", () => {\n\tconst input = \"---\\n__proto__: {constructor: 9007199254740993}\\ntrue: [null, .nan, .inf, -.inf, -0.0]\\n01: false\\n---\\n[one, two]\\n\";\n\tconst { ok: documents } = parsePlain(input);\n\tassert.equal(documents.length, 2);\n\tconst [map, array] = documents;\n\tassert.equal(Object.getPrototypeOf(map), null);\n\tassert.equal(Object.getPrototypeOf(map.__proto__), null);\n\tassert.equal(map.__proto__.constructor, 9007199254740993n);\n\tassert.deepEqual(map.true, [null, NaN, Infinity, -Infinity, -0]);\n\tassert.equal(map[\"01\"], false);\n\tassert.deepEqual(array, [\"one\", \"two\"]);\n\tassert.match(displayPlain(documents), /9007199254740993n/u);\n\tassert.match(displayPlain(documents), /NaN, Infinity, -Infinity, -0/u);\n\tassert.deepEqual(parsePlain(\"bad: [\"), parse(\"bad: [\"));\n});\n\ntest(\"plain conversion refuses collisions and collection keys without losing the typed result\", () => {\n\tfor(const [input, message] of [[\"a: 1\\na: 2\\n\", /Duplicate/u], [\"? [a, b]\\n: value\\n\", /complex/u]])\n\t{\n\t\tconst typedResult = parse(input);\n\t\tassert.equal(typedResult.ok[0].kind, \"map\");\n\t\tassert.match(parsePlain(input).error, message);\n\t\tassert.deepEqual(parse(input), typedResult);\n\t}\n\tconst { ok: [keys] } = parsePlain(\"é: 1\\ne\\u0301: 2\\nhasOwnProperty: 3\\n\");\n\tassert.equal(keys.é, 1n);\n\tassert.equal(keys[\"e\\u0301\"], 2n);\n\tassert.equal(keys.hasOwnProperty, 3n);\n});\n\ntest(\"plain projection uses an explicit work stack and recovers at its depth boundary\", () => {\n\tconst nest = value => ({ kind: \"seq\", items: [value] });\n\tlet value = { kind: \"int\", n: 3n };\n\tfor(let i = 0; i < 1024; i++) value = nest(value);\n\tlet result = plainDocuments({ ok: [value] }).ok[0];\n\tfor(let i = 0; i < 1024; i++) result = result[0];\n\tassert.equal(result, 3n);\n\tassert.match(plainDocuments({ ok: [nest(value)] }).error, /limit/u);\n\tassert.deepEqual(parsePlain(\"42\"), { ok: [42n] });\n});\n\ntest(\"YAML Views recover from allocation failures and finish cleanup after a release error\", () => {\n\tconst released = [];\n\tconst resource = id => ({\n\t\tdisposed: false\n\t\t, /** Simulate a release failure after recording the cleanup attempt. */\n\t\tdispose() {\n\t\t\treleased.push(id);\n\t\t\tif(id === 1) throw new Error(\"release failed\");\n\t\t}\n\t});\n\tlet next = 0;\n\tconst views = yamlViews({\n\t\topenStream: () => ({ ok: resource(next++) })\n\t\t, child: (_, i) => {\n\t\t\tif(i === 1n) throw new Error(\"allocation failed\");\n\t\t\treturn { tag: \"some\", value: resource(next++) };\n\t\t}\n\t\t, snapshot: () => ({ kind: \"null\" })\n\t});\n\tconst first = views.parse(\"\");\n\tconst item = first.unwrap().at(0);\n\tassert.throws(() => first.unwrap().at(1), /allocation failed/u);\n\tconst second = views.parse(\"\");\n\tassert.deepEqual(item.snapshot(), { kind: \"null\" });\n\tfirst.unwrap().at(2);\n\tassert.throws(() => first.dispose(), /release failed/u);\n\tassert.deepEqual(released, [0, 1, 3]);\n\tassert.throws(() => item.snapshot(), ReferenceError);\n\tassert.equal(first.dispose(), false);\n\tassert.deepEqual(second.unwrap().snapshot(), { kind: \"null\" });\n\tassert.equal(second.dispose(), true);\n\tassert.deepEqual(released, [0, 1, 3, 2]);\n});\n",
           "previous": "",
-          "start": 12635
+          "start": 12680
         }
       ],
       "path": "demos/lean-yaml/test.mjs",
@@ -14607,7 +14607,7 @@
       "previousSha256": "3ba6b35f16486b89e80c9e161824a630ef84a83dabd6e3211dcf184fd217c494"
     },
     {
-      "currentSha256": "8f05087647087b376e4138a7cc304fea07594a4eb53548ac5d2c33353fa5a1ee",
+      "currentSha256": "270871b859c1c128be9895c42ff7662020e41897949ee98d4f9e7a8908b00094",
       "edits": [
         {
           "current": "\t// Both browser packages must use the same dumper and anchor lookup implementation.\n\tconst pilot = JSON.parse(await read('site-smgen/constraints/bundle/lean-yaml-pilot/runtime/package-info.json'));\n\tfor(const name of ['Output/Dump', 'Parser/AnchorIndex'])\n\t{\n\t\tconst path = '/L4YAML/' + name + '.lean';\n\t\tassert.match(record.digests[slug + path], /^[0-9a-f]{64}$/u);\n\t\tassert.equal(record.digests[slug + path], pilot.digests['lean-yaml-pilot' + path]);\n\t}\n\tfor(const [path, file] of [['demos/' + slug, '../../integrations/l4yaml/'], ['integrations/l4yaml', './']])\n\t\tassert.ok(String(await read(path + '/stage.mjs')).includes('from \"' + file + 'stage-source.mjs\"'));\n",
@@ -14623,6 +14623,11 @@
           "current": "\tassert.equal(modules.length, 21);\n",
           "previous": "\tassert.equal(modules.length, 18);\n",
           "start": 9706
+        },
+        {
+          "current": "\ntest('the YAML View companion shares upstream sources and runtime with the typed package', async () => {\n\tconst prefix = slug + '-views/';\n\tconst demo = 'demos/' + slug + '/views/';\n\tconst bundle = 'site-smgen/constraints/bundle/' + slug + '/views/';\n\tconst views = JSON.parse(await read(demo + 'package-info.json'));\n\tassert.equal(views.name, '@lean-bridge/yaml-views');\n\tassert.deepEqual(views, JSON.parse(await read(bundle + 'package-info.json')));\n\tassert.match(views.receipt, /^[0-9a-f]{64}$/u);\n\tfor(const [file, expected] of Object.entries(record.digests))\n\t{\n\t\tif(file.startsWith('shared/')) assert.equal(views.digests[file], expected, file);\n\t\tif(file.startsWith(slug + '/L4YAML/') || file === slug + '/Yaml.lean')\n\t\t\tassert.equal(views.digests[prefix + file.slice(slug.length + 1)], expected, file);\n\t}\n\tfor(const file of ['YamlViews.lean', 'lean-bridge.exports.json', 'api.mjs'])\n\t\tassert.equal(sha256(await read(demo + file)), views.digests[prefix + file], file);\n\tfor(const file of ['lean-yaml-views.mjs', 'lean-yaml-views.wasm'])\n\t\tassert.equal(sha256(await read(bundle + file)), views.digests[slug + '/views/' + file], file);\n});\n",
+          "previous": "",
+          "start": 11904
         }
       ],
       "path": "site/library-demo.test.mjs",
