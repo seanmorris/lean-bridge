@@ -59,6 +59,24 @@ retiring its runtime also expires the child. A stale read throws. Calling
 `dispose()` twice on a scope or retained owner returns `false` the second time.
 Keep live references in their original worker. Send copies to another worker.
 
+## Read a label by serial number
+
+To read the label only when the serial number matches, add this function
+to the example above and call `labelFor(bundle, 42n)` before closing the
+Bundle. The `finally` block releases the child even if a read throws.
+
+```js
+function labelFor(bundle, serial) {
+  const scope = views.open(bundle);
+  try {
+    const ticket = scope.primary();
+    return ticket.serial() === serial ? ticket.label() : undefined;
+  } finally {
+    scope.dispose();
+  }
+}
+```
+
 ## Build and install the example
 
 Run from a configured Lean Bridge producer checkout with Node 22.24 or newer.

@@ -27,22 +27,8 @@ Choose what should survive the next step.
 | A live child after the scope closes | A new owner from `child.retain()` | Dispose the new owner when finished. |
 | Data to store or send to another worker | A detached copy from `child.snapshot()` | The copy needs no cleanup. |
 
-For example, given a caller-owned Bundle and `views = ticketViews(api)`, this
-function reads the label only if the serial number matches.
-
-```js
-function labelFor(bundle, serial) {
-  const scope = views.open(bundle);
-  try {
-    const ticket = scope.primary();
-    return ticket.serial() === serial ? ticket.label() : undefined;
-  } finally {
-    scope.dispose();
-  }
-}
-```
-
-Each Ticket read calls Lean. Repeated calls to `scope.primary()` return the same
+In the [conditional Ticket lookup](../../demos/ticket-views/README.md#read-a-label-by-serial-number),
+each read calls Lean. Repeated calls to `scope.primary()` return the same
 child. Closing the scope releases its lease and leaves the caller’s Bundle
 usable. Closing the last shared Bundle owner or consuming it also expires
 the child. Retain the child before that happens if you need it later.
