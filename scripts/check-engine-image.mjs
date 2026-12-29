@@ -3,42 +3,16 @@
 import assert from "node:assert/strict";
 import {execFile} from "node:child_process";
 import {createHash} from "node:crypto";
-import {access,copyFile,cp,mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
+import {access,mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {dirname,join,resolve} from "node:path";
 import {promisify} from "node:util";
 import {engineDefinitionSha256,readEngineImagePins} from "../src/build/engine-images.mjs";
 import {engineOutputs,scenarios} from "./lib/engine-acceptance.mjs";
-import {runConsumers} from "./lib/engine-consumers.mjs";
+import {prepareEngineProject,runConsumers} from "./lib/engine-consumers.mjs";
 
 const execute=promisify(execFile);
 const json=async path=>JSON.parse(await readFile(path,"utf8"));
-const fixture={owned: "onboarding/owned-dotnet-callables",imports: "javascript-host-meter",tasks: "javascript-wasm-retained-tasks",streams: "javascript-wasm-generated-tasks"};
-const prepare=async (cwd,scenario,targets)=>{
-	if(Object.hasOwn(fixture,scenario))await cp(join("tests/fixtures",fixture[scenario]),cwd,{recursive: true});
-	else
-	{
-		await mkdir(cwd);
-		await writeFile(join(cwd,"lakefile.toml"),'name = "shop"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Shop"\n');
-		await writeFile(join(cwd,"Shop.lean"),"namespace Shop\ndef quote (value : UInt32) : UInt32 := value * 2 + 6\nend Shop\n");
-		await copyFile("lean-toolchain",join(cwd,"lean-toolchain"));
-		const coordinates={
-			npm: {name: "@example/shop",version: "2.0.0"}
-			, cpan: {module: "LeanBridge::Shop",version: "1.000"}
-			, "php-wasm": {npm: {name: "@example/shop-php-wasm",version: "2.0.0"},composer: {name: "example/shop-wasm",version: "2.0.0"}}
-		};
-		const config={schemaVersion: 1,modules: ["Shop"],exports: ["Shop.quote"],targets: Object.fromEntries(targets.filter(key=>coordinates[key]).map(key=>[key,coordinates[key]]))};
-		if(!Object.keys(config.targets).length)delete config.targets;
-		await writeFile(join(cwd,"lean-bridge.exports.json"),JSON.stringify(config)+"\n");
-	}
-	await copyFile("LICENSE",join(cwd,"LICENSE"));
-	const git=async (...args)=>(await execute("git",args,{cwd})).stdout.trim();
-	await git("init","-q");
-	await git("add",".");
-	await git("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","Engine check");
-	return git("rev-parse","HEAD");
-};
-
 const archives=async (receipt,targets)=>{
 	const record=await json(receipt);
 	if(record.kind==="lean-bridge-component-package-receipt")
@@ -91,7 +65,7 @@ const inspect=async (root,transport)=>{
 const refusal=async (args,pattern)=>assert.rejects(call(args,"host"),e=>e.code>0&&pattern.test(e.stdout+"\n"+e.stderr));
 const check=async (directory,scenario,targets)=>{
 	const project=join(directory,"project");
-	const source=await prepare(project,scenario,targets);
+	const source=await prepareEngineProject(project,scenario,targets);
 	const publish=output=>["publish","--dry-run","--project",project,...targets.flatMap(t=>["--target",t]),"--output",output];
 	await refusal(publish(join(directory,"forbidden")),/host-build-not-publishable/u);
 	await assert.rejects(access(join(directory,"forbidden/release")),{code: "ENOENT"});
@@ -149,13 +123,14 @@ try
 		assert.match(docker,/^\/[\w./-]+$/u);
 		// Intercept the CLI's actual Docker invocation. A local image inspection alone
 		// cannot tell whether a build silently took the ordinary builder route.
-		await writeFile(join(audit,"docker"),`#!/bin/sh
+		await writeFile(join(audit,"docker"),`#!/bin/bash
 set -eu
 case "$1" in
   build|buildx) exit 98 ;;
   run)
     case " $* " in *" --network none "*" ${reference} component ") ;; *) exit 99 ;; esac
     echo run >> "$(dirname "$0")/runs"
+    exec 2> >(tee "$(dirname "$0")/engine.stderr" >&2)
     ;;
 esac
 exec ${docker} "$@"
@@ -173,6 +148,7 @@ exec ${docker} "$@"
 		try
 		{
 			await writeFile(join(audit,"runs"),"");
+			await writeFile(join(audit,"engine.stderr"),"");
 			const row=await check(directory,scenario,targets);
 			if(engine!=="mixed")
 			{
@@ -184,8 +160,14 @@ exec ${docker} "$@"
 		}
 		catch(error)
 		{
-			console.error(scenario,error.message,error.stdout?.slice(-2500),error.stderr?.slice(-2500));
-			report.rows.push({scenario,targets,status: "failed"});
+			// The CLI puts diagnostics before progress events and may summarize process
+			// failures. Preserve the engine's last diagnostic before removing the scratch tree.
+			const failure={message: error.message.slice(0,1500)
+				, output: error.stdout?.slice(0,2500)
+				, stderr: error.stderr?.slice(-2500)
+				, engine: (await readFile(join(audit,"engine.stderr"),"utf8")).slice(-2500)};
+			console.error(scenario,JSON.stringify(failure));
+			report.rows.push({scenario,targets,status: "failed",failure});
 		}
 		finally
 		{await rm(directory,{recursive: true,force: true});}

@@ -764,6 +764,7 @@
               env -i \
                 PATH='${emscripten}/emscripten:${emscripten}/bin:${phpWasmToolchain.node}/bin:${pkgs.lib.makeBinPath engineInputs}' \
                 HOME="$work_home" TMPDIR="$work_home" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
+                LD_LIBRARY_PATH='${pkgs.lib.makeLibraryPath [ pkgs.zlib pkgs.stdenv.cc.cc.lib ]}' \
                 EMSDK='${emsdk}' EM_CONFIG='${emsdk}/.emscripten' \
                 EMSCRIPTEN_ROOT='${emscripten}/emscripten' EMSDK_NODE='${phpWasmToolchain.node}/bin/node' \
                 EM_CACHE="$engine_cache" \

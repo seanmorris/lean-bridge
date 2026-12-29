@@ -7,12 +7,14 @@
  */
 import { createHash } from "node:crypto";
 import { qualify, browserEngines, engineOutputs, expectedClients, scenarios, stages } from "../../scripts/lib/engine-acceptance.mjs";
+import { prepareEngineProject } from "../../scripts/lib/engine-consumers.mjs";
 import { approvedQualification, importPins } from "../../scripts/lib/engine-promotion.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
+import { readExportConfiguration } from "../../src/analyze/export-configuration.mjs";
 import { runDockerComponentEngine } from "../../src/build/canonical-build.mjs";
 import { imageEngines, engineDefinitionFiles, engineDefinitionSha256, engineImagePinsPath, selectEngineImage } from "../../src/build/engine-images.mjs";
 
@@ -41,6 +43,23 @@ const audit = workflow=>{
 		, 'test "$RESULTS" = success,success,success',"if: always()"
 	]) assert.ok(workflow.includes(requirement),requirement);
 };
+
+test("qualification projects declare the license whose terms ship in their source", async t => {
+	const root = await mkdtemp(join(tmpdir(), "engine-fixtures-"));
+	t.after(() => rm(root, { recursive: true, force: true }));
+	const terms = await read("LICENSE");
+	assert.match(terms, /^MIT License/u);
+	for(const engine of [...stages.A, "mixed"])
+		for(const [scenario, targets] of scenarios(engine))
+		{
+			const path = join(root, scenario);
+			await prepareEngineProject(path, scenario, targets);
+			const { configuration } = await readExportConfiguration(path);
+			assert.equal(configuration.package.license, "MIT", scenario);
+			assert.equal(await read(join(path, "LICENSE")), terms, scenario);
+			if(scenario === "streams") assert.equal(configuration.targets.npm.name, "@example/lean-jobs");
+		}
+});
 
 test("engine qualification cannot publish, choose a subset, or skip reproduction",async()=>{
 	const workflow=await read(".github/workflows/engine-images.yml");
@@ -168,7 +187,11 @@ test("the flake builds one layered image for each engine the builder entrypoint 
 	assert.deepEqual([...images[1].matchAll(/"([a-z-]+)"/gu)].map(match => match[1]), engines);
 	assert.match(flake, /\n {8}portablePackages \/\/ x86WasmPackages \/\/ engineImages\);\n/u);
 	const definition = await read("nix/engine-images.nix");
-	// The image holds busybox, the entrypoint, and the engine's own closure, nothing else.
+	// Only the PHP-Wasm compiler needs a conventional interpreter path. Patching the
+	// executables would break the runtime's verification of the compiler hashes.
+	assert.ok(definition.includes('optionalString (output == "php-wasm-build-engine")'));
+	assert.ok(definition.includes("ln -s ${pkgs.glibc}/lib/ld-linux-x86-64.so.2 lib64/ld-linux-x86-64.so.2"));
+	assert.ok(flake.includes("LD_LIBRARY_PATH='${pkgs.lib.makeLibraryPath [ pkgs.zlib pkgs.stdenv.cc.cc.lib ]}'"));
 	assert.match(definition, /^ {4}contents = \[ pkgs\.busybox builder engine \];$/mu);
 	assert.match(definition, /"LEAN_BRIDGE_ENGINE_PROGRAM=\$\{pkgs\.lib\.getExe engine\}"/u);
 	assert.match(definition, /"LEAN_BRIDGE_ENGINE_OUTPUT=\$\{output\}"/u);

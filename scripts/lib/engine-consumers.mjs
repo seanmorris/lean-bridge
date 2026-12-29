@@ -1,7 +1,7 @@
 /** @file Exercise applications outside the producer checkout with only the delivered archives. */
 import assert from "node:assert/strict";
 import {execFile} from "node:child_process";
-import {copyFile,mkdir,symlink,writeFile} from "node:fs/promises";
+import {copyFile,cp,mkdir,readFile,symlink,writeFile} from "node:fs/promises";
 import {join,resolve} from "node:path";
 import {promisify} from "node:util";
 import {pathToFileURL} from "node:url";
@@ -9,6 +9,46 @@ import {runNativeShopClients} from "../../tests/helpers/native-shop-clients.mjs"
 import {browserEngines,profileSet} from "./engine-acceptance.mjs";
 
 const execute=promisify(execFile);
+const fixture={owned: "onboarding/owned-dotnet-callables",imports: "javascript-host-meter",tasks: "javascript-wasm-retained-tasks",streams: "javascript-wasm-generated-tasks"};
+/**
+ * Commit the same licensed source tree for both isolated transports.
+ *
+ * @param cwd - New scratch project directory.
+ * @param scenario - Qualification case.
+ * @param targets - Package targets.
+ */
+export const prepareEngineProject=async (cwd,scenario,targets)=>{
+	const path=join(cwd,"lean-bridge.exports.json");
+	let config;
+	if(Object.hasOwn(fixture,scenario))
+	{
+		await cp(join("tests/fixtures",fixture[scenario]),cwd,{recursive: true});
+		config=JSON.parse(await readFile(path,"utf8"));
+	}
+	else
+	{
+		await mkdir(cwd);
+		await writeFile(join(cwd,"lakefile.toml"),'name = "shop"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Shop"\n');
+		await writeFile(join(cwd,"Shop.lean"),"namespace Shop\ndef quote (value : UInt32) : UInt32 := value * 2 + 6\nend Shop\n");
+		await copyFile("lean-toolchain",join(cwd,"lean-toolchain"));
+		const coordinates={
+			npm: {name: "@example/shop",version: "2.0.0"}
+			, cpan: {module: "LeanBridge::Shop",version: "1.000"}
+			, "php-wasm": {npm: {name: "@example/shop-php-wasm",version: "2.0.0"},composer: {name: "example/shop-wasm",version: "2.0.0"}}
+		};
+		config={schemaVersion: 1,modules: ["Shop"],exports: ["Shop.quote"],targets: Object.fromEntries(targets.filter(key=>coordinates[key]).map(key=>[key,coordinates[key]]))};
+		if(!Object.keys(config.targets).length)delete config.targets;
+	}
+	config.package={...config.package,license: "MIT"};
+	await writeFile(path,JSON.stringify(config)+"\n");
+	await copyFile("LICENSE",join(cwd,"LICENSE"));
+	const git=async (...args)=>(await execute("git",args,{cwd})).stdout.trim();
+	await git("init","-q");
+	await git("add",".");
+	await git("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","-qm","Engine check");
+	return git("rev-parse","HEAD");
+};
+
 const browserConsumers=async root=>{
 	const {build,preview}=await import("vite");
 	const browsers=await import("playwright");

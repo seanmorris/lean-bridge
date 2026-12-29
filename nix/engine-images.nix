@@ -10,7 +10,14 @@ let
     name = "lean-bridge-engine";
     tag = output;
     contents = [ pkgs.busybox builder engine ];
-    extraCommands = "mkdir -p workspace tmp && chmod 1777 tmp";
+    extraCommands = ''
+      mkdir -p workspace tmp
+      chmod 1777 tmp
+    '' + pkgs.lib.optionalString (output == "php-wasm-build-engine") ''
+      # The compiler's authenticated executable bytes include this ELF interpreter path.
+      mkdir -p lib64
+      ln -s ${pkgs.glibc}/lib/ld-linux-x86-64.so.2 lib64/ld-linux-x86-64.so.2
+    '';
     maxLayers = 100;
     config = {
       Entrypoint = [ "${builder}/bin/lean-bridge-builder" ];
