@@ -55,7 +55,7 @@ Use `LEAN_BRIDGE_ENGINE_IMAGES=off` to test the source builder. A custom builder
 
 ### Qualify a change
 
-[Engine images](../.github/workflows/engine-images.yml) runs manually or on the dedicated `codex/locked-engines-2523` and `codex/qualified-integration` branches. It has no registry write permission. One job prepares a CLI archive. Every runner verifies its checksum before installation.
+[Engine images](../.github/workflows/engine-images.yml) runs manually or on the dedicated `codex/locked-engines-2523` and `codex/owned-publication-qualification` branches. It has no registry write permission. One job prepares a CLI archive. Every runner verifies its checksum before installation.
 
 1. Test the component, base native, PHP-Wasm, and npm effects engines first.
 2. Run the managed, JVM, Rust, WIT, and full native engines, plus a mixed-target control using the ordinary builder.

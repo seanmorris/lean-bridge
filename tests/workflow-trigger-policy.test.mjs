@@ -41,7 +41,7 @@ const pathScopedAutomaticWorkflows = new Set([
 	, "reproducible-release.yml"
 ]);
 
-const qualificationBranch = "codex/locked-engines-2523, codex/qualified-integration";
+const qualificationBranch = "codex/locked-engines-2523, codex/owned-publication-qualification";
 const nonSweepWorkflows = new Set([
 	"candidate-jvm-corpus.yml"
 	, "candidate-native-delivery.yml"

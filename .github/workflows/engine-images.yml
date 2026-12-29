@@ -4,7 +4,7 @@ name: Engine images
 on:
   workflow_dispatch:
   push:
-    branches: [codex/locked-engines-2523, codex/qualified-integration]
+    branches: [codex/locked-engines-2523, codex/owned-publication-qualification]
 
 permissions:
   contents: read

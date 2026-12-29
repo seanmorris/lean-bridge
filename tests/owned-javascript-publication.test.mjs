@@ -20,10 +20,29 @@ import { createNpmRegistryAdapter } from "../src/release/npm-registry-adapter.mj
 import { createEnvironmentCredentialProvider } from "../src/release/credentials.mjs";
 import { createPublicationSignerPolicy, publicationSignerPolicySha256 } from "../src/release/publication-attestation.mjs";
 import { verifyPublishManifest } from "../src/release/publish-manifest.mjs";
-import { verifyComponentPublication } from "../src/release/component-publication.mjs";
+import { matchesOwnedEngine, verifyComponentPublication } from "../src/release/component-publication.mjs";
 import { collectReleaseInventory, hashReleaseInventory } from "../src/release/reproducibility.mjs";
 import { ownedAnalysisFixture } from "./helpers/owned-analysis.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
+
+test("owned publication authenticates each transport independently of the locked compiler identity", () => {
+	const engineIdentitySha256 = "a".repeat(64);
+	const manifest = { engineIdentitySha256, backend: "locked-nix" };
+	for(const [backend, transport] of [["native-nix", "nix"], ["docker-nix", "docker"]])
+	{
+		const builder = { mode: "isolated", transport };
+		const build = { engineIdentitySha256, backend, builder };
+		assert.ok(matchesOwnedEngine(build, manifest));
+		assert.ok(matchesOwnedEngine(build, { ...manifest, backend }));
+		assert.ok(!matchesOwnedEngine(build, { ...manifest, backend: transport === "nix" ? "docker-nix" : "native-nix" }));
+		assert.ok(!matchesOwnedEngine({ ...build, engineIdentitySha256: "b".repeat(64) }, manifest));
+		assert.ok(!matchesOwnedEngine({ ...build, builder: { ...builder, mode: "host" } }, manifest));
+		assert.ok(!matchesOwnedEngine({ ...build, builder: undefined }, manifest));
+		assert.ok(!matchesOwnedEngine({ ...build, builder: { ...builder, transport: transport === "nix" ? "docker" : "nix" } }, manifest));
+		for(const spoof of ["pinned-author-sdk", "unknown", "locked-nix"])
+			assert.ok(!matchesOwnedEngine({ ...build, backend: spoof }, manifest));
+	}
+});
 
 const reseal = async root => {
 	const path = join(root, "evidence/reproducibility.json"), report = JSON.parse(await readFile(path, "utf8"));
