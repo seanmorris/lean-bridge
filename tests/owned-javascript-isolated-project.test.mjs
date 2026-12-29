@@ -9,12 +9,24 @@ import assert from "node:assert/strict";
 import { readFile, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import test from "node:test";
+import { canonicalJson } from "../src/capsule/node.mjs";
+import { ownedReleaseReport } from "../src/release/owned-javascript-release-evidence.mjs";
 import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { readVerifiedPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import { ownedAnalysisFixture } from "./helpers/owned-analysis.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
+
+test("owned release evidence normalizes only verified Nix transports and retains all other fields", () => {
+	const native = Object.freeze({ backend: "native-nix", requestSha256: "a".repeat(64), sourceReadOnly: true });
+	const docker = Object.freeze({ ...native, backend: "docker-nix" });
+	assert.deepEqual(ownedReleaseReport(native), { ...native, backend: "locked-nix" });
+	assert.equal(canonicalJson(ownedReleaseReport(native)), canonicalJson(ownedReleaseReport(docker)));
+	assert.notEqual(canonicalJson(ownedReleaseReport(native)), canonicalJson(ownedReleaseReport({ ...docker, sourceReadOnly: false })));
+	for(const backend of ["locked-nix", "pinned-author-sdk", "unknown", undefined])
+		assert.throws(() => ownedReleaseReport({ ...native, backend }), /verified Nix/u);
+});
 
 for(const reviewed of [false, true]) test(`public ${reviewed ? "reviewed" : "ordinary"} owned npm build routes explicit Nix requests through the engine`, {
 	skip: process.env.LEAN_BRIDGE_OWNED_JS_WASM_BUILD_TEST !== "1", timeout: 600000
@@ -65,7 +77,9 @@ for(const reviewed of [false, true]) test(`public ${reviewed ? "reviewed" : "ord
 	assert.equal(result.engineRequest, "javascript-wasm/engine-execution-request.json");
 	assert.deepEqual(JSON.parse(await readFile(join(output, result.engineRequest), "utf8")), invocations[0]);
 	const report = JSON.parse(await readFile(join(output, result.engineReport), "utf8"));
-	assert.equal(report.backend, "native-nix"); assert.equal(report.runtimeBinaryIncluded, false);
+	assert.equal(result.builder.run.transport, "nix");
+	assert.equal(JSON.parse(await readFile(join(output, "javascript-wasm-release.json"), "utf8")).backend, "locked-nix");
+	assert.equal(report.backend, "locked-nix"); assert.equal(report.runtimeBinaryIncluded, false);
 	const receipt = await readVerifiedPackageSetReceipt({ receiptPath: join(output, result.packageSet) });
 	assert.deepEqual(receipt.result.profiles, ["javascript-wasm-owned-v1"]);
 	assert.deepEqual(await lakeInputState(root), before);

@@ -84,7 +84,9 @@ for(const reviewed of [false, true]) test(`actual Nix installs ${reviewed ? "rev
 	assert.equal(result.backend, "native-nix");
 	assert.deepEqual(await lakeInputState(root), before);
 	const report = JSON.parse(await readFile(join(output, result.engineReport), "utf8"));
-	assert.equal(report.backend, "native-nix");
+	assert.equal(result.builder.run.transport, "nix");
+	assert.equal(JSON.parse(await readFile(join(output, "javascript-wasm-release.json"), "utf8")).backend, "locked-nix");
+	assert.equal(report.backend, "locked-nix");
 	assert.equal(report.sourceReadOnly, true);
 	assert.equal(report.runtimeBinaryIncluded, false);
 	const receipt = await readVerifiedPackageSetReceipt({ receiptPath: join(output, result.packageSet) });

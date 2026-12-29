@@ -6,6 +6,21 @@
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { compiledPackageMetadata } from "../analyze/package-metadata.mjs";
 
+/** Compiler identity shared by both transports of the locked Nix derivation. */
+export const lockedOwnedBackend = "locked-nix";
+
+/**
+ * Archive the verified compiler output independently of how it was invoked.
+ * The original transport remains in the build result and the run evidence.
+ *
+ * @param report - Engine report already authenticated against the requested transport.
+ */
+export const ownedReleaseReport = report => {
+	if(!["native-nix", "docker-nix"].includes(report.backend))
+		throw new Error("Expected a verified Nix engine transport");
+	return { ...report, backend: lockedOwnedBackend };
+};
+
 /**
  * Record source, dependency, compiler and ownership evidence without proof claims.
  * The caller must verify the compilation and retained notices first.

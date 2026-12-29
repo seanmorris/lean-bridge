@@ -17,7 +17,7 @@ import { readVerifiedOwnedJavaScriptWasmComponent } from "../build/javascript-wa
 import { builderIdentityName, readBuilderIdentityClaim, readVerifiedPackageSetReceipt } from "./package-set-receipt.mjs";
 import { isSourceLicense, readVerifiedSourceNotices } from "./source-notices.mjs";
 import { collectReleaseInventory } from "./reproducibility.mjs";
-import { ownedJavaScriptReleaseEvidence } from "./owned-javascript-release-evidence.mjs";
+import { lockedOwnedBackend, ownedJavaScriptReleaseEvidence } from "./owned-javascript-release-evidence.mjs";
 
 const fail = message => { throw Object.assign(new Error(message), { code: "invalid-component-publication" }); };
 const equal = (actual, expected, message) => {
@@ -79,7 +79,8 @@ export const readVerifiedOwnedJavaScriptRelease = async ({ root, inventory = nul
 	};
 	const componentRoot = join(root, "javascript-wasm/component");
 	const manifest = json("javascript-wasm-release.json");
-	if(!["pinned-author-sdk", "native-nix", "docker-nix"].includes(manifest.backend) || !hash(manifest.engineIdentitySha256))
+	// Older releases recorded their transport directly in all three documents.
+	if(!["pinned-author-sdk", lockedOwnedBackend, "native-nix", "docker-nix"].includes(manifest.backend) || !hash(manifest.engineIdentitySha256))
 		fail("Owned release must identify its compiler backend and engine");
 	const isolated = manifest.backend !== "pinned-author-sdk";
 	const { verified, runtime, packages } = await reconstruct({
