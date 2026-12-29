@@ -29,3 +29,8 @@ After installing the owned archive and its runtime, copy these modules
 beside the install and run `node async-installed.mjs` for the two-worker
 ownership, edit, cancellation and timeout checks. The browser consumer
 edits a sequence, releases the original and checks an exact bigint.
+
+The React example in `react-consumer.mts` renders one field from the
+replacement worker after forcing timeout and stale-reference checks.
+Its effect cancels outstanding work and closes the connection when the
+input changes or the component unmounts.

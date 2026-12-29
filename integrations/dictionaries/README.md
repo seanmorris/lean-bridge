@@ -31,7 +31,28 @@ it checks the defining module, constructor, parameters and single pairs field.
 `Check.lean` exercises both paths and rejects a lookalike structure, ordinary
 pair arrays, wrong keys, custom instances and mismatched requests.
 
-This check runs independently of package generation. Generated bindings
-still need a dictionary constructor in Binding IR, fresh verification in
-the ordinary and reviewed compiler paths, and matching runtime support in
-each profile. Never infer authorization from a type name or field layout.
+## Compiled adapters
+
+Import `Derive` and request a unary operation explicitly. For example,
+`derive_dictionary hashMap for update as updateWire descriptor updateEvidence`
+derives an `Array (String × Nat) → Except String (Array (String × Nat))`
+transport for an update on `Std.HashMap String Nat`. The `entries` option
+supports `Entries` with a named recursive value type. The original Lean
+operation must be safe and preserve a closed dictionary type.
+
+The version 1 projection descriptor records the operation, generated name,
+key and value types, representation, order and duplicate policy. The optional
+`reviewed` argument accepts canonical JSON text. It is compared byte for byte
+against fresh compiler evidence before either declaration is emitted. Changes
+to the evidence, name collisions and substitutions of ordinary pairs fail
+elaboration. Both generated directions validate their own dictionary boundary.
+Values nested inside a payload still need that payload's codec.
+
+`Generated.lean` contains ordinary and reviewed examples, compiler refusal
+checks and the fixture invoked by `generated-check.mjs`. The test pipe uses
+decimal strings so a JSON number cannot round an arbitrary Lean natural.
+
+The command is opt-in. Its descriptor is separate from the released v3
+and v4 Binding IR contracts. The CLI does not yet infer dictionary sites
+or install their generated host bindings. Never infer authorization from
+a type name or field layout.
