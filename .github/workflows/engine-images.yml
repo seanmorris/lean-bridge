@@ -40,12 +40,14 @@ jobs:
       - &node
         uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "22.23.5"
           cache: npm
       - &nix
         uses: cachix/install-nix-action@v31
         with:
           install_url: https://releases.nixos.org/nix/nix-2.24.11/install
+      - name: Check the locked engine and host toolchain reference
+        run: node scripts/check-toolchain-versions.mjs --nix
       - uses: ./.github/actions/bounded-apt
       - uses: ./.github/actions/consumer-toolchains
         with:
@@ -136,11 +138,11 @@ jobs:
       - if: matrix.engine == 'native-build-engine-managed'
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '8.0.424'
       - if: matrix.engine == 'native-build-engine-managed' || matrix.engine == 'native-build-engine-full'
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          ruby-version: '3.3.12'
       - name: Build the engine, its image stream, and the pinned skopeo
         if: matrix.engine != 'mixed'
         id: build
