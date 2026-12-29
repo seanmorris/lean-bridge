@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "6ba36bbfc4dac904acfd11313f4a0a93ed60bcd9",
+  "release": "0fd84944e4e1eeb52855bd817a6bc4b283b8820b",
   "schemaVersion": 1,
   "updates": [
     {
@@ -17300,6 +17300,23 @@
       ],
       "path": "tests/helpers/type-corpus-reviewed.mjs",
       "previousSha256": "a6902fbe16b3133ed7a6c531a1a858e65c286163509835c126cd602bc4cd6c46"
+    },
+    {
+      "currentSha256": "981e8224688ff9d6eb1b577f6c7555eb8de4e7825e1d88e441ce771dd0e3d9b8",
+      "edits": [
+        {
+          "current": "// The installed references add 92 fixtures and three reference tools/tests\n// to the 2,665 unique live paths outside docs/evidence.\n",
+          "previous": "// Unique live paths outside docs/evidence, including the npm reference tools.\n",
+          "start": 455
+        },
+        {
+          "current": "export const currentLiveSourceCount = 2760;\n",
+          "previous": "export const currentLiveSourceCount = 2665;\n",
+          "start": 659
+        }
+      ],
+      "path": "tests/helpers/type-surface-contracts.mjs",
+      "previousSha256": "d8367110c6a0447e1ae7902897348605e6bfbd5946bf92cacd61921e1648fa7f"
     },
     {
       "currentSha256": "0bcbdab8752f4710f8d9a7a4853ab00c291a2ad82859228d33c493bd4735c043",
