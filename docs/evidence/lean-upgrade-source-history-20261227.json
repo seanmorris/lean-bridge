@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "a1146fa906e3f5cb023963d004f803b91cbc182b",
+  "release": "02b7844509553e5764c96da2cef26388aa629f65",
   "schemaVersion": 1,
   "updates": [
     {
@@ -19046,7 +19046,7 @@
       "previousSha256": "960fc813729e5fe3fc308b55618969279f9a483edfeb988610717487907a61da"
     },
     {
-      "currentSha256": "15d451ab7954d9de52090413b6ea108262586eefe63d3229c971dcebcae1b204",
+      "currentSha256": "cf103faf7277c1c8aa1c4167fab0561f194ba18154a81b3243a05e6d26feb5bc",
       "edits": [
         {
           "current": "const qualificationBranch = \"codex/locked-engines-2523\";\n",
@@ -19054,29 +19054,29 @@
           "start": 1509
         },
         {
-          "current": "\t\"engine-images.yml\",\n",
+          "current": "\t, \"engine-images.yml\"\n",
           "previous": "",
-          "start": 1602
+          "start": 1927
         },
         {
           "current": "\t// A new dispatchable workflow needs a way to qualify its own introduction.\n\tif(name === \"engine-images.yml\")\n\t{\n\t\tassert.deepEqual(events, [\"workflow_dispatch\", \"push\"]);\n\t\tassert.equal(eventBody(block, \"push\").trim(), \"branches: [\" + qualificationBranch + \"]\", \"engine push refs\");\n\t\treturn;\n\t}\n",
           "previous": "",
-          "start": 4238
+          "start": 4239
         },
         {
           "current": "\tassert.equal(sources.size, 132, \"review every dispatchable workflow\");\n",
           "previous": "\tassert.equal(sources.size, 131, \"review every dispatchable workflow\");\n",
-          "start": 7026
+          "start": 7027
         },
         {
           "current": "\tassert.equal(nonSweepWorkflows.size, 20);\n",
           "previous": "\tassert.equal(nonSweepWorkflows.size, 19);\n",
-          "start": 7722
+          "start": 7723
         },
         {
           "current": "test(\"engine qualification rejects broad activation and release triggers\", async () => {\n\tconst name = \"engine-images.yml\";\n\tconst source = await readFile(workflowDirectory + \"/\" + name, \"utf8\");\n\tfor(const branch of [\"master\", \"'**'\", qualificationBranch + \", master\"])\n\t\tassert.throws(() => assertWorkflowTriggerPolicy(name, source.replace(qualificationBranch, branch)), /engine push refs/u);\n\tassert.throws(() => assertWorkflowTriggerPolicy(name, source.replace(\"  push:\", \"  pull_request:\")));\n});\n\n",
           "previous": "",
-          "start": 8316
+          "start": 8317
         }
       ],
       "path": "tests/workflow-trigger-policy.test.mjs",
