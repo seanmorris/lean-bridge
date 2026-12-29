@@ -41,6 +41,7 @@ const pathScopedAutomaticWorkflows = new Set([
 	, "reproducible-release.yml"
 ]);
 
+const qualificationBranch = "codex/locked-engines-2523";
 const nonSweepWorkflows = new Set([
 	"candidate-jvm-corpus.yml"
 	, "candidate-native-delivery.yml"
@@ -52,6 +53,7 @@ const nonSweepWorkflows = new Set([
 	, "dependent-checked-record-matrix.yml"
 	, "dependent-signature-complete.yml"
 	, "direct-proof-erasure-complete.yml"
+	, "engine-images.yml"
 	, "host-null-complete.yml"
 	, "optional-parameter-complete.yml"
 	, "owned-checked-record-npm-browser.yml"
@@ -114,6 +116,13 @@ const assertWorkflowTriggerPolicy = (name, source) => {
 	assert.equal(new Set(events).size, events.length, `${name} has unique events`);
 	assert.ok(events.includes("workflow_dispatch"), `${name} remains explicitly runnable`);
 
+	// A new dispatchable workflow needs a way to qualify its own introduction.
+	if(name === "engine-images.yml")
+	{
+		assert.deepEqual(events, ["workflow_dispatch", "push"]);
+		assert.equal(eventBody(block, "push").trim(), "branches: [" + qualificationBranch + "]", "engine push refs");
+		return;
+	}
 	const actualAutomatic = events.filter(event => automaticEvents.has(event)).sort();
 	const expectedAutomatic = [...(approvedAutomaticEvents.get(name) ?? [])].sort();
 	assert.deepEqual(actualAutomatic, expectedAutomatic
@@ -169,7 +178,7 @@ const readWorkflows = async () => {
 		else sources.set(name, source);
 	}
 	assert.equal(names.length - sources.size, 187, "review new tag-only candidate producers");
-	assert.equal(sources.size, 131, "review every dispatchable workflow");
+	assert.equal(sources.size, 132, "review every dispatchable workflow");
 	return sources;
 };
 
@@ -185,7 +194,7 @@ test("all workflows obey the reviewed automatic-trigger budget", async () => {
 
 	assert.equal(approvedAutomaticEvents.size, 12);
 	assert.equal(pathScopedAutomaticWorkflows.size, 11);
-	assert.equal(nonSweepWorkflows.size, 19);
+	assert.equal(nonSweepWorkflows.size, 20);
 });
 
 test("feature pushes cannot duplicate PR checks or launch the performance suite", async () => {
@@ -201,6 +210,14 @@ test("feature pushes cannot duplicate PR checks or launch the performance suite"
 			assert.throws(() => assertWorkflowTriggerPolicy(name, changed), /push refs/u);
 		}
 	}
+});
+
+test("engine qualification rejects broad activation and release triggers", async () => {
+	const name = "engine-images.yml";
+	const source = await readFile(workflowDirectory + "/" + name, "utf8");
+	for(const branch of ["master", "'**'", qualificationBranch + ", master"])
+		assert.throws(() => assertWorkflowTriggerPolicy(name, source.replace(qualificationBranch, branch)), /engine push refs/u);
+	assert.throws(() => assertWorkflowTriggerPolicy(name, source.replace("  push:", "  pull_request:")));
 });
 
 test("candidate producers reject branch creation, arbitrary tags and bypassed jobs", async () => {

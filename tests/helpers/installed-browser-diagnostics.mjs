@@ -8,7 +8,7 @@ const legacyEhRuntimes=new Set([
 	, "4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc"
 	, "4e1d73bc8838747a13b6fa056807f0b0b3d0b47e11d9d8cc1fc00434fedbad0c"
 ]);
-const threadedRuntime="85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3";
+const threadedRuntime="5dcb7e6909778e075c6ccda5dec7c26ed43e11d76c8baa06199bd4ed090625c8";
 const instantiateThread="\t\tif (ENVIRONMENT_IS_PTHREAD) return receiveInstance(new WebAssembly.Instance(wasmModule, getWasmImports()), wasmModule);";
 const network404="Failed to load resource: the server responded with a status of 404 (Not Found)";
 const streaming={

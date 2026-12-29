@@ -15,6 +15,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import test from "node:test";
 import "./helpers/process-failure-diagnostics-tests.mjs";
 import "./helpers/canonical-fixture-plan-tests.mjs";
+import "./helpers/engine-images-tests.mjs";
 
 import {
 	buildCanonicalProject,
