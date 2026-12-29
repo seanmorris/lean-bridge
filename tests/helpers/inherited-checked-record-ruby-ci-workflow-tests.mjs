@@ -24,7 +24,7 @@ test("inherited checked-record Ruby workflow requires every Ruby selection and c
 		, ["      LEAN_NUM_THREADS: \"1\"", "      LEAN_NUM_THREADS: \"1\"\n      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: \"2.36\""]
 		, ["          fetch-depth: 0", "          fetch-depth: 1"]
 		, ["          persist-credentials: false", "          persist-credentials: true"]
-		, ["          node-version: \"22\"", "          node-version: \"24\""]
+		, ["          node-version: \"22.23.5\"", "          node-version: \"24\""]
 		, ["          ruby-version: '3.3.12'", "          ruby-version: '3.4'"]
 		, ["        uses: ruby/setup-ruby@v1", "        uses: actions/setup-node@v6"]
 		, ["          ruby_command=$(command -v ruby)", "          ruby_command=ruby"]

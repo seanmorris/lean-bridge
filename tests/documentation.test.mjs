@@ -902,7 +902,7 @@ retainedTest("consumer CI history preserves every consumer and pinned build path
   assert.match(workflow, /^\s*push:\s*$/m);
   assert.match(workflow, /^\s*pull_request:\s*$/m);
   assert.match(workflow, /^\s*workflow_dispatch:\s*$/m);
-  assert.match(workflow, /NODE_VERSION: "22"/);
+  assert.match(workflow, /NODE_VERSION: "22\.23\.5"/);
   assert.match(toolchainBootstrap, /--retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 300/);
   assert.match(toolchainBootstrap, /--connect-timeout 30 --max-time 600 --remove-on-error/);
   assert.equal([...toolchainBootstrap.matchAll(/download_archive "\$(?:ELAN|WASM_TOOLS|WABT)_URL"/gu)].length, 3);
@@ -1258,7 +1258,7 @@ retainedTest("consumer CI history preserves every consumer and pinned build path
   assert.match(workflow, /test -s build\/collections\/python\.json/);
   assert.match(workflow, /test -s build\/collections\/python-docs\.json/);
   for(const version of ["4.6.0", "4.16.0"]) assert.ok(workflow.includes(`--dest build/python-typing-wheels/${version} typing_extensions==${version}`));
-  for(const version of ["3.11", "3.12"]) assert.ok(workflow.includes(`python-version: "${version}"`));
+  for(const version of ["3.11", "3.12"]) assert.ok(workflow.includes(`python-version: "${version === "3.11" ? "3.11.18" : "3.12.16"}"`));
   assert.match(workflow, /LEAN_BRIDGE_COLLECTION_PYTHONS:.*steps\.collection_python311\.outputs\.python-path.*steps\.collection_python312\.outputs\.python-path/);
   assert.match(workflow, /python-collection-typecheck\/bin\/python -m pip install --no-cache-dir mypy==2\.3\.1/);
   assert.match(workflow, /build\/callables\/python\.json\n\s*build\/structured-callables\/python\.json\n\s*build\/recursive-callables\/python\.json\n\s*build\/compounds\/python\.json\n\s*build\/lists\/python\.json\n\s*build\/aliases\/python\.json\n\s*build\/native-fin\/python\.json\n\s*build\/native-fin\/python-reviewed\.json\n\s*build\/native-specializations\/python\.json\n\s*build\/generic-records\/python\.json\n\s*build\/generic-records\/specialized-python\.json\n\s*build\/generic-records\/array-python\.json\n\s*build\/generic-records\/python312\.json\n\s*build\/generic-records\/specialized-python312\.json\n\s*build\/generic-records\/array-python312\.json\n\s*build\/native-fin-containers\/python\.json\n\s*build\/native-fin-containers\/reviewed-python\.json\n\s*build\/native-fin-products\/python\.json\n\s*build\/native-fin-products\/reviewed-python\.json\n\s*build\/native-fin-products\/python312\.json\n\s*build\/native-fin-products\/reviewed-python312\.json\n\s*build\/native-fin-product-arrays\/python\.json\n\s*build\/native-fin-product-arrays\/reviewed-python\.json\n\s*build\/native-fin-product-arrays\/python312\.json\n\s*build\/native-fin-product-arrays\/reviewed-python312\.json\n\s*build\/native-fin-records\/python\.json\n\s*build\/native-fin-records\/reviewed-python\.json\n\s*build\/native-fin-records\/python312\.json\n\s*build\/native-fin-records\/reviewed-python312\.json\n\s*build\/native-subtype\/python\.json\n\s*build\/variants\/python\.json\n\s*build\/collections\/python\.json\n\s*build\/collections\/python-docs\.json\n\s*build\/recursive\/python-values\.json\n\s*build\/recursive\/python-conversions\.json\n\s*build\/recursive\/python-native\.json\n\s*build\/recursive\/python-packages\.json\n\s*build\/owned-python-runtime\/\n\s*build\/owned-python-values\/\n\s*build\/owned-python-transfers\/\n\s*build\/owned-python-transfer-packaging\/\n\s*build\/owned-python-borrows\/\n\s*build\/owned-python-borrow-packaging\/\n\s*build\/owned-python-borrows\.log\n\s*build\/owned-python-receivers\/\n\s*build\/owned-python-receivers\.log\n\s*build\/owned-python-packaging\/\n\s*if-no-files-found: error/);
@@ -1507,7 +1507,7 @@ retainedTest("consumer CI history preserves every consumer and pinned build path
   assert.equal((workflow.match(/^\s*overwrite: true$/gm) ?? []).length, 18);
   assert.match(workflow, /uses: \.\/\.github\/workflows\/perl-consumer\.yml/);
   assert.match(workflow, /needs:[\s\S]*- perl-consumer/);
-  assert.match(perlWorkflow, /node-version: "22"/);
+  assert.match(perlWorkflow, /node-version: "22.23.5"/);
   assert.match(perlWorkflow, /npm ci --ignore-scripts/);
   assert.match(perlWorkflow, /bootstrap-toolchains\.sh --lean-only/);
   assert.match(perlWorkflow, /npm run test:consumer:perl/);

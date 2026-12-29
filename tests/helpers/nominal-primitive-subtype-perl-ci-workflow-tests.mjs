@@ -35,7 +35,7 @@ test("primitive-base Perl workflow rejects missing ABIs and acceptance bypasses"
 		, ["contents: read", "contents: write"]
 		, ["fetch-depth: 0", "fetch-depth: 1"]
 		, ["persist-credentials: false", "persist-credentials: true"]
-		, ['node-version: "22"', 'node-version: "latest"']
+		, ['node-version: "22.23.5"', 'node-version: "latest"']
 		, ["npm ci --ignore-scripts", "npm install"]
 		, ["bash scripts/bootstrap-toolchains.sh --lean-only", "true missing-lean"]
 		, ["perl-checked-record-abi-v1", "perl-other-cache-v1"]

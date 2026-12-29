@@ -29,12 +29,20 @@ for(const file of files)
 	const lines = text.split("\n");
 	for(const [i, line] of lines.entries())
 	{
+		if(/^\s+node-version-file:/u.test(line))
+		{
+			assert.equal(line.trim(), "node-version-file: config/npm-packing.node-version", file);
+			assert.match(read("config/npm-packing.node-version").trim(), /^\d+\.\d+\.\d+$/u);
+			continue;
+		}
 		const field = line.match(/^\s+(java|ruby|dotnet|python|node)-version:\s*(.+)$/u);
 		if(!field) continue;
 		const versions = observed.get(workflowTools[field[1]]);
 		let selector = field[2].trim();
 		if(selector === "${{ env.NODE_VERSION }}")
 			selector = text.match(/^\s*NODE_VERSION:\s*(.+)$/mu)?.[1] ?? "";
+		if(field[1] === "node" || field[1] === "python")
+			assert.match(selector, /^(["']?)\d+\.\d+\.\d+\1$/u, "Expected an exact host patch in " + file + " " + line);
 		if(selector === "|")
 		{
 			selector = "";

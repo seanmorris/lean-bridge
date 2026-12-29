@@ -43,7 +43,7 @@ export const assertNestedCheckedRecordDotnetWorkflow = source => {
 	]);
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
 	assert.equal(step(names[0]), "        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n");
-	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
+	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22.23.5"\n          cache: npm\n');
 	assert.equal(step(names[2]), "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
 	assert.equal(step(names[5]), "        timeout-minutes: 20\n        uses: actions/setup-dotnet@v6\n        env:\n          DOTNET_INSTALL_DIR: ${{ runner.temp }}/lean-bridge-nested-checked-record-dotnet-8.0.424\n        with:\n          dotnet-version: '8.0.424'\n");
 	assert.ok(step(names[6]).startsWith("        id: acceptance\n        timeout-minutes: 120\n        shell: bash\n"));

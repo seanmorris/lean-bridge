@@ -37,7 +37,7 @@ test("recursive checked-record native workflow requires both C/C++ routes", asyn
 		, ["    env:\n", "    continue-on-error: true\n    env:\n"]
 		, ['      LEAN_NUM_THREADS: "1"', '      LEAN_NUM_THREADS: "8"']
 		, ["          fetch-depth: 0", "          fetch-depth: 1"]
-		, ['          node-version: "22"', '          node-version: "24"']
+		, ['          node-version: "22.23.5"', '          node-version: "24"']
 		, ["        timeout-minutes: 120", "        timeout-minutes: 1"]
 		, ["          source scripts/env.sh\n", ""]
 		, ["bash scripts/run-mutual-checked-record-native-ci.sh"

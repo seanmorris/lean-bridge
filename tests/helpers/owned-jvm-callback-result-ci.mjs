@@ -51,8 +51,8 @@ export const assertOwnedJvmCallbackResultCi = (workflow, manifest) => {
 	for(const dependency of ["build-essential", "maven", "m4", "ripgrep"
 		, "mypy==2.3.1", "typing_extensions==4.6.0", "typing_extensions==4.16.0"])
 		assert.ok(job.includes(dependency), dependency);
-	for(const setup of ["java-version: '22.0.2'", "python-version: \"3.11\""
-		, "python-version: \"3.12\"", "ruby-version: '3.3.12'"
+	for(const setup of ["java-version: '22.0.2'", "python-version: \"3.11.18\""
+		, "python-version: \"3.12.16\"", "ruby-version: '3.3.12'"
 		, "dotnet-version: '8.0.424'"
 		, "download-pinned-release-asset.sh kotlin-compiler"
 		, "bash scripts/bootstrap-toolchains.sh", "bash scripts/bootstrap-rust-ci.sh"

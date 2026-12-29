@@ -35,9 +35,9 @@ export const assertInheritedCheckedRecordPythonWorkflow = source => {
 	]);
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
 	assert.equal(step(names[0]), "        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n");
-	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
+	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22.23.5"\n          cache: npm\n');
 	for(const minor of ["3.11", "3.12"])
-		assert.equal(step("Select Python " + minor), `        id: python${minor.replace(".", "")}\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${minor}"\n`);
+		assert.equal(step("Select Python " + minor), `        id: python${minor.replace(".", "")}\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${minor === "3.11" ? "3.11.18" : "3.12.16"}"\n`);
 	assert.equal(step(names[4]), "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
 	assert.ok(step(names[7]).startsWith("        id: acceptance\n        timeout-minutes: 120\n        shell: bash\n        env:\n          INHERITED_PYTHON_311: ${{ steps.python311.outputs.python-path }}\n          INHERITED_PYTHON_312: ${{ steps.python312.outputs.python-path }}\n"));
 	assert.equal(step(names[8]), "        if: always()\n        uses: actions/upload-artifact@v7\n        with:\n          name: inherited-checked-record-python-${{ github.sha }}\n          path: |\n            build/inherited-checked-record-python-ci/\n            build/inherited-checked-record-python-toolchain.log\n          if-no-files-found: error\n          retention-days: 30\n");

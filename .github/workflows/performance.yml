@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: "22"
+  NODE_VERSION: "22.23.5"
   EVIDENCE_RETENTION_DAYS: "30"
   PART_RETENTION_DAYS: "1"
 

@@ -35,7 +35,7 @@ export const assertNestedCheckedRecordPhpWorkflow = source => {
 	]);
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
 	assert.equal(step(names[0]), "        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n");
-	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
+	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22.23.5"\n          cache: npm\n');
 	assert.equal(step(names[2]), "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
 	assert.ok(step(names[5]).startsWith("        id: acceptance\n        timeout-minutes: 120\n        shell: bash\n"));
 	assert.equal(step(names[6]), "        if: always()\n        uses: actions/upload-artifact@v7\n        with:\n          name: nested-checked-record-php-${{ github.sha }}\n          path: |\n            build/nested-checked-record-php-ci/\n            build/nested-checked-record-php-toolchain.log\n          if-no-files-found: error\n          retention-days: 30\n");

@@ -73,7 +73,7 @@ export const assertCheckedRecordValueIndexDotnetWorkflow = source => {
 	assert.equal(step(names[0])
 		, "        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n");
 	assert.equal(step(names[1])
-		, '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
+		, '        uses: actions/setup-node@v6\n        with:\n          node-version: "22.23.5"\n          cache: npm\n');
 	assert.equal(step(names[2])
 		, "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
 	assert.equal(step(names[5]), `        timeout-minutes: 20

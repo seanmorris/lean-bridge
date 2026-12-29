@@ -115,7 +115,7 @@ jobs:
 	assert.equal([...promote.matchAll(/^ {10}fetch-depth: 0$/gmu)].length, 1);
 	assert.equal([...promote.matchAll(/^ {10}persist-credentials: false$/gmu)].length, 1);
 	assert.equal([...promote.matchAll(/^ {8}uses: actions\/setup-node@v6$/gmu)].length, 1);
-	assert.equal([...promote.matchAll(/^ {10}node-version: "22"$/gmu)].length, 1);
+	assert.equal([...promote.matchAll(/^ {10}node-version: "22.23.5"$/gmu)].length, 1);
 	assert.equal([...promote.matchAll(/^ {10}cache: npm$/gmu)].length, 1);
 	assert.ok(promote.includes("        run: npm ci --ignore-scripts --no-audit --no-fund\n"));
 	assert.ok(promote.includes(`        uses: actions/download-artifact@v8

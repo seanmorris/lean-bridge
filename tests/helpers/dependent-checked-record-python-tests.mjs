@@ -206,7 +206,7 @@ test("dependent Python workflow preserves all routes, floors and failures", asyn
 	for(const required of [
 		"on:\n  workflow_dispatch:\n"
 		, "runs-on: ubuntu-24.04", "timeout-minutes: 210"
-		, "python-version: \"3.11\"", "python-version: \"3.12\""
+		, "python-version: \"3.11.18\"", "python-version: \"3.12.16\""
 		, "persist-credentials: false"
 		, "bash scripts/run-dependent-checked-record-python-ci.sh"
 		, "if: always()\n        uses: actions/upload-artifact@v7"

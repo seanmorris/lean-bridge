@@ -73,7 +73,7 @@ export const assertNominalSubtypePhpWasmWorkflow = source => {
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
 	assert.equal(step(names[0]), "        if: ${{ inputs.optional_parameters || inputs.direct_proof_erasure || inputs.host_null }}\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 1\n          persist-credentials: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/\n          sparse-checkout-cone-mode: false\n");
 	assert.equal(step(names[1]), "        if: ${{ !inputs.optional_parameters && !inputs.direct_proof_erasure && !inputs.host_null }}\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n");
-	assert.equal(step(names[2]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
+	assert.equal(step(names[2]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22.23.5"\n          cache: npm\n');
 	assert.equal(step(names[3]), "        uses: cachix/install-nix-action@v31\n");
 	assert.equal(step(names[4]), "        uses: actions/cache@v5\n        with:\n          path: |\n            .toolchains\n            build/php-wasm-sdk\n            build/php-wasm-host\n          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n");
 	assert.equal(step(names[6]), "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");

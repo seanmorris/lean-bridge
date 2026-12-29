@@ -27,12 +27,12 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "22.23.5"
           cache: npm
       - name: Select Python 3.12
         uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: "3.12.16"
       - name: Select Ruby 3.3
         uses: ruby/setup-ruby@v1
         with:

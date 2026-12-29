@@ -80,7 +80,7 @@ test("the recurring PHP-Wasm entry promotion rejects scheduling and verifier dri
 		, ["            /docs/evidence/*/index.json\n", "            /docs/evidence/*/\n"]
 		, ["          fetch-depth: 0\n", "          fetch-depth: 1\n"]
 		, ["          persist-credentials: false\n", "          persist-credentials: true\n"]
-		, ["          node-version: \"22\"\n", "          node-version: \"24\"\n"]
+		, ["          node-version: \"22.23.5\"\n", "          node-version: \"24\"\n"]
 		, ["npm ci --ignore-scripts --no-audit --no-fund"
 			, "npm install"]
 		, ["actions/download-artifact@v8", "actions/download-artifact@v7"]

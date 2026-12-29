@@ -458,7 +458,7 @@ export const assertPhpWasmRefinementCiWorkflow = (lane, workflowSource) => {
 	assert.equal(count(job, /^ {10}fetch-depth: 0$/gmu), 1);
 	assert.equal(count(job, /^ {10}persist-credentials: false$/gmu), 1);
 	assert.equal(count(job, /^ {8}uses: actions\/setup-node@v6$/gmu), 1);
-	assert.equal(count(job, /^ {10}node-version: "22"$/gmu), 1);
+	assert.equal(count(job, /^ {10}node-version: "22.23.5"$/gmu), 1);
 	assert.equal(count(job, /^ {10}cache: npm$/gmu), 1);
 	assert.equal(count(job, /^ {8}uses: cachix\/install-nix-action@v31$/gmu), 1);
 	assert.equal(count(job, /^ {8}uses: actions\/cache@v5$/gmu), 1);

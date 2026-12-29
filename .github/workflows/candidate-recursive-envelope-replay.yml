@@ -45,7 +45,7 @@ jobs:
             !/docs/evidence/
       - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '22.23.5'
       - uses: actions/setup-dotnet@v5
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/vo1224-recursive-envelope-replay-dotnet

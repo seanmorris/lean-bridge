@@ -60,7 +60,7 @@ test("recursive checked-record Python workflow runs every selection and keeps pa
 	const workflow = await readFile(workflowPath, "utf8"), script = await readFile(scriptPath, "utf8");
 	assert.match(workflow, /^name: Installed recursive checked records in Python$/mu);
 	assert.match(workflow, /^ {4}runs-on: ubuntu-24\.04$/mu);
-	for(const minor of ["3.11", "3.12"]) assert.match(workflow, new RegExp(`python-version: "${minor.replace(".", "\\.")}"`, "u"));
+	for(const patch of ["3.11.18", "3.12.16"]) assert.ok(workflow.includes(`python-version: "${patch}"`));
 	for(const version of ["4.6.0", "4.16.0"])
 		assert.ok(workflow.includes(`--dest build/python-typing-wheels/${version} typing_extensions==${version}`), version);
 	assert.ok(workflow.includes('bash scripts/run-recursive-checked-record-python-ci.sh "$RECURSIVE_PYTHON_311" "$RECURSIVE_PYTHON_312"'));

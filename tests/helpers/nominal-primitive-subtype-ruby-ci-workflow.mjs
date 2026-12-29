@@ -35,7 +35,7 @@ export const assertNominalPrimitiveSubtypeRubyWorkflow = source => {
 	]);
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
 	assertNominalPrimitiveSubtypeHistoryCheckout(step(names[0]));
-	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
+	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22.23.5"\n          cache: npm\n');
 	assert.equal(step(names[2]), "        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n");
 	assert.equal(step(names[3]), "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
 	assert.ok(step(names[6]).startsWith("        id: acceptance\n        timeout-minutes: 120\n        shell: bash\n"));

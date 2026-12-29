@@ -37,7 +37,7 @@ export const assertNominalPrimitiveSubtypeNpmWorkflow = source => {
 	]);
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
 	assertNominalPrimitiveSubtypeHistoryCheckout(step(names[0]));
-	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
+	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22.23.5"\n          cache: npm\n');
 	assert.equal(step(names[2]), "        uses: cachix/install-nix-action@v31\n");
 	assert.equal(step(names[3]), "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
 	assert.ok(step(names[8]).startsWith("        id: acceptance\n        timeout-minutes: 60\n        shell: bash\n"));

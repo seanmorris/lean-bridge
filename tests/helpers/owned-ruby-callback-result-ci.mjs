@@ -39,7 +39,7 @@ export const assertOwnedRubyCallbackResultCi = (workflow, manifest) => {
 	assert.ok(job.includes("uses: ./.github/actions/callback-runtime"));
 	assert.match(job, /bash scripts\/install-playwright-browsers\.sh chromium firefox webkit/u);
 	for(const [id, version] of [["callback_python311", "3.11"], ["callback_python312", "3.12"]])
-		assert.ok(job.includes(`        id: ${id}\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${version}"\n`));
+		assert.ok(job.includes(`        id: ${id}\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${version === "3.11" ? "3.11.18" : "3.12.16"}"\n`));
 	for(const dependency of ["mypy==2.3.1", "typing_extensions==4.6.0", "typing_extensions==4.16.0"])
 		assert.ok(job.includes(dependency));
 	assert.match(job, /uses: ruby\/setup-ruby@v1\n {8}with:\n {10}ruby-version: '3\.3\.12'/u);

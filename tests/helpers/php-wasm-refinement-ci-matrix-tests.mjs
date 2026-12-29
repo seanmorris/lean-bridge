@@ -85,7 +85,7 @@ test("the PHP-Wasm refinement CI audit rejects policy suppression", async t => {
 				, "          persist-credentials: true\n")
 			, source.replace("        uses: actions/setup-node@v6\n"
 				, "        uses: actions/setup-node@v5\n")
-			, source.replace("          node-version: \"22\"\n"
+			, source.replace("          node-version: \"22.23.5\"\n"
 				, "          node-version: \"20\"\n")
 			, source.replace("        id: acceptance\n", "        id: optional\n")
 			, source.replace("        uses: actions/upload-artifact@v7\n"

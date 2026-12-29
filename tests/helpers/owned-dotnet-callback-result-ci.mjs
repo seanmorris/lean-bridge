@@ -38,7 +38,7 @@ export const assertOwnedDotnetCallbackResultCi = (workflow, manifest) => {
 	assert.match(job, /^ {4}timeout-minutes: 240$/mu);
 	assert.match(job, /uses: actions\/setup-dotnet@v6\n {8}with:\n {10}dotnet-version: '8\.0\.424'/u);
 	assert.match(job, /uses: ruby\/setup-ruby@v1\n {8}with:\n {10}ruby-version: '3\.3\.12'/u);
-	for(const version of ["3.11", "3.12"]) assert.ok(job.includes(`python-version: "${version}"`));
+	for(const version of ["3.11", "3.12"]) assert.ok(job.includes(`python-version: "${version === "3.11" ? "3.11.18" : "3.12.16"}"`));
 	for(const dependency of ["build-essential", "m4", "ripgrep", "mypy==2.3.1", "typing_extensions==4.6.0", "typing_extensions==4.16.0"])
 		assert.ok(job.includes(dependency), dependency);
 	for(const command of ["bash scripts/bootstrap-toolchains.sh"

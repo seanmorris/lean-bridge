@@ -152,7 +152,7 @@ test("callback checked-record browser workflow cannot narrow engines, routes or 
 		, "uses: actions/checkout@v6"
 		, "fetch-depth: 0"
 		, "persist-credentials: false"
-		, 'node-version: "22"'
+		, 'node-version: "22.23.5"'
 		, "npm ci --ignore-scripts --no-audit --no-fund"
 		, "bash scripts/install-playwright-browsers.sh chromium firefox webkit"
 		, "nix build .#component-build-engine --out-link build/locked-lake-engine"

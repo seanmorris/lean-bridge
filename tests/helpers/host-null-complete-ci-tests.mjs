@@ -165,7 +165,7 @@ const assertHostNullCompleteWorkflow = source => {
 	assert.deepEqual(sparseCheckoutPatterns(receipt), sparseSourcePatterns);
 	assert.match(receipt
 		, /^ {4}if: always\(\) && inputs\.suite == 'produce'$/mu);
-	assert.match(receipt, /uses: actions\/setup-node@v6\n {8}with:\n {10}node-version: "22"\n {10}cache: npm\n {6}- name: Install locked dependencies\n {8}run: npm ci --ignore-scripts --no-audit --no-fund/u);
+	assert.match(receipt, /uses: actions\/setup-node@v6\n {8}with:\n {10}node-version: "22.23.5"\n {10}cache: npm\n {6}- name: Install locked dependencies\n {8}run: npm ci --ignore-scripts --no-audit --no-fund/u);
 	assert.match(receipt, /pattern: host-null-\*-\$\{\{ github\.sha \}\}/u);
 	assert.ok(receipt.includes(
 		"node scripts/reconcile-host-null-complete-matrix.mjs"));

@@ -242,7 +242,7 @@ test("callback Subtype native workflows preserve failures and cannot narrow the 
 			"group: callback-subtype-languages-${{ github.ref }}"
 			, "runs-on: ubuntu-24.04"
 			, "ruby-version: '3.3.12'"
-			, 'python-version: "3.12"'
+			, 'python-version: "3.12.16"'
 			, "bash scripts/bootstrap-rust-ci.sh"
 			, "bash scripts/run-callback-subtype-languages-ci.sh"
 			, "build/callback-subtype-languages-ci/"

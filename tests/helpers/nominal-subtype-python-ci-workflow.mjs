@@ -75,7 +75,7 @@ export const assertNominalSubtypePythonWorkflow = source => {
 	assert.doesNotMatch(body, /LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR|LEAN_BRIDGE_NOMINAL_SUBTYPE_PYTHONS/mu);
 	for(const [minor, suffix] of [["3.11", "311"], ["3.12", "312"]])
 	{
-		const setup = `        id: collection_python${suffix}\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${minor}"\n`;
+		const setup = `        id: collection_python${suffix}\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${minor === "3.11" ? "3.11.18" : "3.12.16"}"\n`;
 		assert.equal(body.split(setup).length, 2); assert.ok(body.indexOf(setup) < body.indexOf(nominalSubtypePythonCiBlock));
 	}
 	assert.ok(body.indexOf("          test -s build/type-corpus/reviewed-native-python.json\n") < body.indexOf(nominalSubtypePythonCiBlock));

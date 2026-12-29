@@ -22,7 +22,7 @@ export const assertDependentCheckedRecordPhpWasmWorkflow = source => {
 		, "timeout-minutes: 180"
 		, "fetch-depth: ${{ inputs.shallow_checkout && 1 || 0 }}"
 		, "persist-credentials: false"
-		, 'node-version: "22"'
+		, 'node-version: "22.23.5"'
 		, "npm ci --ignore-scripts"
 		, "uses: cachix/install-nix-action@v31"
 		, "bash scripts/bootstrap-php-wasm-ci.sh --check-prerequisites"

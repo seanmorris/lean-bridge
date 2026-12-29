@@ -158,7 +158,7 @@ test("callback Subtype browser workflow cannot narrow engines, routes or retaine
 		, "sparse-checkout-cone-mode: false"
 		, "!/docs/evidence/*"
 		, "bash scripts/prepare-browser-runner.sh"
-		, 'node-version: "22"'
+		, 'node-version: "22.23.5"'
 		, "npm ci --ignore-scripts --no-audit --no-fund"
 		, "bash scripts/install-playwright-browsers.sh chromium firefox webkit"
 		, "nix build .#component-build-engine --out-link build/locked-lake-engine"

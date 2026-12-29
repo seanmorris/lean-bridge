@@ -209,8 +209,8 @@ test("zero-payload Python workflow retains every route, both floors and failures
 		for(const required of [
 			"on:\n  workflow_dispatch:\n"
 			, "runs-on: ubuntu-24.04", "timeout-minutes: 210"
-			, "timeout-minutes: 110", "python-version: \"3.11\""
-			, "python-version: \"3.12\"", "persist-credentials: false"
+			, "timeout-minutes: 110", "python-version: \"3.11.18\""
+			, "python-version: \"3.12.16\"", "persist-credentials: false"
 			, "bash scripts/run-zero-payload-checked-record-python-ci.sh"
 			, "if: always()\n        uses: actions/upload-artifact@v7"
 			, "if-no-files-found: error"

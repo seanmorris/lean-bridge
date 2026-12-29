@@ -34,7 +34,7 @@ test("nominal PHP-Wasm workflow controls refuse skipped acceptance, altered tool
 		, ["          fetch-depth: 1\n", "          fetch-depth: 0\n"]
 		, ["            !/docs/evidence/\n", ""]
 		, ["persist-credentials: false", "persist-credentials: true"]
-		, ['node-version: "22"', 'node-version: "latest"']
+		, ['node-version: "22.23.5"', 'node-version: "latest"']
 		, ["npm ci --ignore-scripts", "npm install"]
 		, ["bash scripts/bootstrap-toolchains.sh", "true missing-tools"]
 		, ["bash scripts/install-playwright-browsers.sh chromium", "true missing-browser"]

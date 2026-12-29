@@ -23,8 +23,8 @@ const assertWorkflow = source => {
 		, "runs-on: ubuntu-24.04", "timeout-minutes: 180"
 		, "actions/checkout@v6", "fetch-depth: 0"
 		, "persist-credentials: false", "actions/setup-node@v6"
-		, 'node-version: "22"', "actions/setup-python@v7"
-		, 'python-version: "3.11"', 'python-version: "3.12"'
+		, 'node-version: "22.23.5"', "actions/setup-python@v7"
+		, 'python-version: "3.11.18"', 'python-version: "3.12.16"'
 		, "npm ci --ignore-scripts --no-audit --no-fund"
 		, "install-playwright-browsers.sh chromium firefox webkit"
 		, "LEAN_BRIDGE_NOMINAL_PRIMITIVE_SUBTYPE_SUPPLEMENT_TEST: \"1\""
@@ -65,8 +65,8 @@ test("supplemental primitive-base workflow refuses narrowed and optional gates",
 		, ["actions/checkout@v6", "actions/checkout@main"]
 		, ["fetch-depth: 0", "fetch-depth: 1"]
 		, ["persist-credentials: false", "persist-credentials: true"]
-		, ['node-version: "22"', 'node-version: "latest"']
-		, ['python-version: "3.11"', 'python-version: "3.10"']
+		, ['node-version: "22.23.5"', 'node-version: "latest"']
+		, ['python-version: "3.11.18"', 'python-version: "3.10"']
 		, ["chromium firefox webkit", "chromium firefox"]
 		, ["SUPPLEMENT_TEST: \"1\"", "SUPPLEMENT_TEST: \"0\""]
 		, ["--test-concurrency=1", "--test-concurrency=8"]

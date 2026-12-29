@@ -22,7 +22,7 @@ test("nested checked-record workflow requires every C/C++ selection", async t =>
 		, ["    env:\n", "    continue-on-error: true\n    env:\n"]
 		, ['      LEAN_NUM_THREADS: "1"', '      LEAN_NUM_THREADS: "8"']
 		, ["          fetch-depth: 0", "          fetch-depth: 1"]
-		, ['          node-version: "22"', '          node-version: "24"']
+		, ['          node-version: "22.23.5"', '          node-version: "24"']
 		, ["        timeout-minutes: 120", "        timeout-minutes: 1"]
 		, ["          set -euo pipefail", "          set -eu"]
 		, ["          source scripts/env.sh\n", ""]

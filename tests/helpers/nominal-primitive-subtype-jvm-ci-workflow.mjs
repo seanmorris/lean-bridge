@@ -43,7 +43,7 @@ export const assertNominalPrimitiveSubtypeJvmWorkflow = source => {
 	]);
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
 	assertNominalPrimitiveSubtypeHistoryCheckout(step(names[0]));
-	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
+	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22.23.5"\n          cache: npm\n');
 	assert.equal(step(names[2]), "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
 	assert.equal(step(names[3]), "        timeout-minutes: 20\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config ripgrep unzip xz-utils zstd\n");
 	assert.equal(step(names[4]), "        timeout-minutes: 30\n        shell: bash\n        run: |\n          set -euo pipefail\n          npm ci --ignore-scripts --no-audit --no-fund\n          mkdir -p build\n          bash scripts/bootstrap-toolchains.sh --lean-only 2>&1 | tee build/nominal-primitive-subtype-jvm-toolchain.log\n");

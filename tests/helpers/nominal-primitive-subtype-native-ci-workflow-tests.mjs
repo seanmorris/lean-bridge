@@ -24,7 +24,7 @@ test("primitive-base native workflow requires every C/C++ selection and complete
 		, ["      LEAN_NUM_THREADS: \"1\"", "      LEAN_NUM_THREADS: \"1\"\n      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: \"2.36\""]
 		, ["          fetch-depth: 0", "          fetch-depth: 1"]
 		, ["          persist-credentials: false", "          persist-credentials: true"]
-		, ["          node-version: \"22\"", "          node-version: \"24\""]
+		, ["          node-version: \"22.23.5\"", "          node-version: \"24\""]
 		, ["        timeout-minutes: 120", "        timeout-minutes: 1"]
 		, ["          set -euo pipefail", "          set -eu"]
 		, ["          source scripts/env.sh\n", ""]

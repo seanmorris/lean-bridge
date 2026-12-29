@@ -17,7 +17,7 @@ test("zero-payload PHP-Wasm workflow requires pinned inputs and fatal all-route 
 		, ["contents: read", "contents: write"]
 		, ["fetch-depth: 0", "fetch-depth: 1"]
 		, ["persist-credentials: false", "persist-credentials: true"]
-		, ['node-version: "22"', 'node-version: "latest"']
+		, ['node-version: "22.23.5"', 'node-version: "latest"']
 		, ["npm ci --ignore-scripts", "npm install"]
 		, ["bash scripts/build-lean-runtime.sh", "true missing-runtime"]
 		, ["bash scripts/run-zero-payload-checked-record-php-wasm-ci.sh", "true skipped"]

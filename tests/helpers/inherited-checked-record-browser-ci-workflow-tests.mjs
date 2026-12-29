@@ -16,7 +16,7 @@ const assertWorkflow = source => {
 	assert.ok(source.includes("timeout-minutes: 240"));
 	assert.ok(source.includes("fetch-depth: 0"));
 	assert.ok(source.includes("persist-credentials: false"));
-	assert.ok(source.includes('node-version: "22"'));
+	assert.ok(source.includes('node-version: "22.23.5"'));
 	assert.ok(source.includes("bash scripts/install-playwright-browsers.sh chromium firefox webkit"));
 	assert.ok(source.includes("nix build .#component-build-engine"));
 	assert.ok(source.includes("bash scripts/build-lean-link-spike.sh"));
@@ -51,7 +51,7 @@ test("inherited checked-record browser workflow refuses common acceptance bypass
 		, ["contents: read", "contents: write"]
 		, ["fetch-depth: 0", "fetch-depth: 1"]
 		, ["persist-credentials: false", "persist-credentials: true"]
-		, ['node-version: "22"', 'node-version: "latest"']
+		, ['node-version: "22.23.5"', 'node-version: "latest"']
 		, ["chromium firefox webkit", "chromium"]
 		, ["nix build .#component-build-engine", "true missing-engine"]
 		, ["bash scripts/build-lean-link-spike.sh", "true missing-runtime"]

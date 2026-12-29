@@ -35,8 +35,8 @@ export const ownedPerlCallbackResultReports = [
 const tools = ["build-essential", "cmake", "libgmp-dev", "libuv1-dev"
 	, "m4", "maven", "ripgrep"
 	, "mypy==2.3.1", "typing_extensions==4.6.0", "typing_extensions==4.16.0"];
-const setup = ["java-version: '22.0.2'", "python-version: \"3.11\""
-	, "python-version: \"3.12\"", "ruby-version: '3.3.12'"
+const setup = ["java-version: '22.0.2'", "python-version: \"3.11.18\""
+	, "python-version: \"3.12.16\"", "ruby-version: '3.3.12'"
 	, "dotnet-version: '8.0.424'"
 	, "bash scripts/bootstrap-toolchains.sh", "bash scripts/bootstrap-rust-ci.sh"];
 

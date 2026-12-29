@@ -40,7 +40,7 @@ jobs:
             docs/evidence/python-host-record-fields-20261126
       - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '22.23.5'
       - name: Install the verifier dependencies
         working-directory: verifier
         run: |

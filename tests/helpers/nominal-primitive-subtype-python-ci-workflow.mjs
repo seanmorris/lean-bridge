@@ -37,10 +37,10 @@ export const assertNominalPrimitiveSubtypePythonWorkflow = source => {
 	]);
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
 	assertNominalPrimitiveSubtypeHistoryCheckout(step(names[0]));
-	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
+	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22.23.5"\n          cache: npm\n');
 	assert.equal(step(names[2]), "        uses: cachix/install-nix-action@v31\n");
 	for(const minor of ["3.11", "3.12"])
-		assert.equal(step("Select Python " + minor), `        id: python${minor.replace(".", "")}\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${minor}"\n`);
+		assert.equal(step("Select Python " + minor), `        id: python${minor.replace(".", "")}\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${minor === "3.11" ? "3.11.18" : "3.12.16"}"\n`);
 	assert.equal(step(names[5]), "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
 	assert.ok(step(names[9]).startsWith("        id: acceptance\n        timeout-minutes: 90\n        shell: bash\n        env:\n          NOMINAL_PYTHON_311: ${{ steps.python311.outputs.python-path }}\n          NOMINAL_PYTHON_312: ${{ steps.python312.outputs.python-path }}\n"));
 	assert.equal(step(names[10]), "        if: always()\n        uses: actions/upload-artifact@v7\n        with:\n          name: nominal-primitive-subtype-python-${{ github.sha }}\n          path: |\n            build/nominal-primitive-subtype-python-ci/\n            build/nominal-primitive-subtype-python-engine.log\n          if-no-files-found: error\n          retention-days: 30\n");

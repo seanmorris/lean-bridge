@@ -24,7 +24,7 @@ test("inherited checked-record Rust workflow requires every Rust selection and c
 		, ["      LEAN_NUM_THREADS: \"1\"", "      LEAN_NUM_THREADS: \"1\"\n      LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR: \"2.36\""]
 		, ["          fetch-depth: 0", "          fetch-depth: 1"]
 		, ["          persist-credentials: false", "          persist-credentials: true"]
-		, ["          node-version: \"22\"", "          node-version: \"24\""]
+		, ["          node-version: \"22.23.5\"", "          node-version: \"24\""]
 		, ["          bash scripts/bootstrap-rust-ci.sh 2>&1", "          true 2>&1"]
 		, ["          bash scripts/bootstrap-rust-ci.sh 2>&1", "          bash scripts/bootstrap-rust-ci.sh || true 2>&1"]
 		, ["$PWD/.toolchains/rust-1.90.0/bin/rustc", "rustc"]

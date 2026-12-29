@@ -39,7 +39,7 @@ jobs:
             tests/fixtures
       - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '22.23.5'
       - uses: ./candidate/.github/actions/bounded-apt
       - name: Prepare the consumer tools without the producer runtime or SDK
         working-directory: candidate

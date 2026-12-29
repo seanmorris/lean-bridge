@@ -27,7 +27,7 @@ jobs:
             /docs/evidence/successor-c601940/native-callbacks/*-callables-hosted.json
       - uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "22.23.5"
       - uses: ./.github/actions/bounded-apt
       - name: Install downstream C and C++ build tools
         run: |

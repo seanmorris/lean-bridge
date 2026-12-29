@@ -25,7 +25,7 @@ test("browser workflow controls refuse skipped acceptance, narrowed records and 
 		, ["contents: read", "contents: write"]
 		, ["fetch-depth: 0", "fetch-depth: 1"]
 		, ["persist-credentials: false", "persist-credentials: true"]
-		, ['node-version: "22"', 'node-version: "latest"']
+		, ['node-version: "22.23.5"', 'node-version: "latest"']
 		, ["npm ci --ignore-scripts", "npm install"]
 		, ["node --test --test-name-pattern=", "true --test --test-name-pattern="]
 		, ["|filtered Nix engine", "|unknown filtered test"]

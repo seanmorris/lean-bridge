@@ -303,7 +303,7 @@ test("callback checked-record native workflows preserve failures and cannot narr
 			"group: callback-checked-record-languages-${{ github.ref }}"
 			, "runs-on: ubuntu-24.04"
 			, "ruby-version: '3.3.12'"
-			, 'python-version: "3.12"'
+			, 'python-version: "3.12.16"'
 			, "bash scripts/bootstrap-rust-ci.sh"
 			, "bash scripts/run-callback-checked-record-languages-ci.sh"
 			, "build/callback-checked-record-languages-ci/"
