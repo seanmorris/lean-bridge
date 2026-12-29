@@ -1,10 +1,28 @@
 # YAML Views
 
 Use the installed owned package with `yamlViews(bindings)` from `api.mjs`.
-Keep `read-cache.mjs` beside both `api.mjs` and `async.mjs`.
 The ordinary copy API remains available. A synchronous parse returns an
 owner whose `unwrap()` borrows the stream. Keep the owner until all reads
 finish and dispose it in a `finally` block.
+
+Choose a View to inspect a few fields or repeatedly access a child. For a full
+traversal, start with `parse` and work on the copy. A subtree's `snapshot()`
+returns detached data. Call `retain()` to keep a live child independently of
+its parent. The [Ticket example](../../ticket-views/README.md) uses the same
+owner rules and calls Lean for each scalar read.
+
+## Install the adapters
+
+Install the matching YAML archives and runtime in a fresh Node project. From
+the repository root, set `app` to that project's absolute path and preserve
+the adapter imports with these commands.
+
+```sh
+mkdir -p "$app/demos/lean-yaml/views" "$app/demos/shared"
+cp demos/shared/view-scope.mjs "$app/demos/shared/"
+cp demos/lean-yaml/views/*.{mjs,mts} "$app/demos/lean-yaml/views/"
+(cd "$app" && node demos/lean-yaml/views/installed.mjs)
+```
 
 ## Repeated reads
 
@@ -31,8 +49,8 @@ owner and send no message. Pending calls stay separate so each caller keeps
 its own cancellation behavior. A failed read can be retried while the owner
 is live. Closing the owner retires its cache.
 
-Run `node lookup-benchmark.mjs` beside the installed package, `api.mjs` and
-`read-cache.mjs` for first, distinct and repeated reads on 1, 128 and 512
+Run `node demos/lean-yaml/views/lookup-benchmark.mjs` in that project for
+first, distinct and repeated reads on 1, 128 and 512
 keys. The report gives microseconds per read, with parsing and disposal
 outside the timers. It measures scalar snapshots separately from lookups.
 Use `benchmark.mjs` with both packages for end-to-end timings.
@@ -57,8 +75,7 @@ dispatch. Aborting a dispatched request or exceeding the per-call timeout
 (default 30 seconds) terminates the worker, rejects outstanding requests
 and expires all Views on that connection. Create a new worker to recover.
 
-After installing the owned archive and its runtime, copy these modules
-beside the install and run `node async-installed.mjs` for the two-worker
+Run `node demos/lean-yaml/views/async-installed.mjs` for the two-worker
 ownership, edit, cancellation and timeout checks. The browser consumer
 edits a sequence, releases the original and checks an exact bigint.
 

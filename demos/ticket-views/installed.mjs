@@ -4,10 +4,11 @@ import api from "@owned/borrows";
 import { ticketViews } from "./api.mjs";
 
 const calls = { primary: 0, serial: 0, label: 0 };
-const views = ticketViews(Object.fromEntries(Object.keys(calls).map(name => [name, value => {
+const count = name => value => {
 	calls[name]++;
 	return api[name](value);
-}])));
+};
+const views = ticketViews({ primary: count("primary"), serial: count("serial"), label: count("label") });
 const serial = 9007199254740993n, label = "gate\0💠";
 const ticket = api.newTicket(serial, label);
 const makeBundle = () => api.copyValue({

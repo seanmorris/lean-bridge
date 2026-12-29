@@ -1,44 +1,28 @@
 /** @file Scoped access to primary Tickets in the installed anchored Bundle example. */
+import { viewScopes } from "../shared/view-scope.mjs";
 
 /**
  * Bind the installed Ticket operations. A scope owns the primary lease only.
  *
- * @param api - Initialized @owned/borrows bindings.
+ * @param api - Initialized installed Ticket bindings.
  */
 export function ticketViews(api)
 {
-	const wrap = (lease, independent) => {
-		let closed = false;
-		const live = () => {
-			if(closed || lease.disposed) throw new ReferenceError("Expired Ticket View");
-			return lease;
+	const { start, publish, live, reuse, retain, close } = viewScopes("Ticket");
+	const wrap = (owner, lease, independent = true) => publish(owner, lease, () => {
+		const serial = () => api.serial(live(view).handle.get());
+		const label = () => api.label(live(view).handle.get());
+		const view = {
+			serial, label, snapshot: () => ({ serial: serial(), label: label() })
+			, retain: () => retain(view, wrap)
+			, ...independent ? { dispose: () => close(owner) } : {}
 		};
-		const dispose = () => {
-			if(closed) return false;
-			closed = true;
-			lease.dispose();
-			return true;
-		};
-		try
-		{
-			const serial = () => api.serial(live().get());
-			const label = () => api.label(live().get());
-			const view = Object.freeze({
-				serial, label, snapshot: () => ({ serial: serial(), label: label() })
-				, retain: () => wrap(live().retain(), true)
-				, ...independent ? { dispose } : {}
-			});
-			return independent ? view : Object.freeze({
-				primary: () => { live(); return view; }, dispose
-			});
-		}
-		catch(error)
-		{
-			try
-			{ dispose(); }
-			catch { /* Preserve the original construction error. */ }
-			throw error;
-		}
-	};
-	return Object.freeze({ open: bundle => wrap(api.primary(bundle), false) });
+		return view;
+	});
+	return Object.freeze({
+		open: bundle => start(owner => {
+			const child = wrap(owner, api.primary(bundle), false);
+			return Object.freeze({ primary: () => reuse(child), dispose: () => close(owner) });
+		})
+	});
 }

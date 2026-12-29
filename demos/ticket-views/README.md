@@ -1,0 +1,90 @@
+# Read a Ticket through a scoped View
+
+Use this experimental JavaScript companion when you need several reads of the
+same primary Ticket. It wraps the installed `@owned/borrows` example. Existing
+bindings and copy operations work unchanged. The [YAML companion](../lean-yaml/views/README.md)
+uses the same [lifetime checks](../shared/view-scope.mjs).
+
+## Choose a lifetime
+
+| Need | Operation | Lifetime |
+| --- | --- | --- |
+| Repeated live reads | `scope.primary()` | Until the scope closes or its Bundle anchor expires |
+| Independent live reads | `child.retain()` | Until you dispose the retained owner or its runtime retires |
+| Plain data | `child.snapshot()` | Detached JavaScript fields that survive shutdown |
+
+Save this example as `example.mjs` in the consumer directory described below.
+
+```js
+import api from "@owned/borrows";
+import { ticketViews } from "./demos/ticket-views/api.mjs";
+
+const views = ticketViews(api);
+const ticket = api.newTicket(42n, "north");
+const bundle = api.copyValue({
+  primary: ticket.get(), spare: { tag: "none" }, peers: [], history: [],
+  payload: { count: 0n, bytes: new Uint8Array() }
+}, { resultOf: "echoRecord" });
+
+let retained, copy;
+try {
+  const scope = views.open(bundle);
+  try {
+    const child = scope.primary();
+    console.log(child.serial(), child.label()); // 42n north
+    retained = child.retain();
+    copy = child.snapshot();
+  } finally {
+    scope.dispose();
+  }
+  bundle.dispose();
+  console.log(retained.serial()); // 42n
+} finally {
+  retained?.dispose();
+  bundle.dispose();
+  ticket.dispose();
+  api.close();
+}
+console.log(copy); // { serial: 42n, label: "north" }
+```
+
+Opening a scope calls `primary` once. Repeated calls to `scope.primary()` return
+the same borrowed child. Each `serial()` or `label()` passes the live Ticket
+back to Lean. A snapshot performs both reads and returns a fresh object.
+Mutating the copy cannot edit the Ticket.
+
+Closing a scope releases only its child lease. Other scopes and the caller's
+Bundle stay usable. Closing the last shared Bundle root, consuming it or
+retiring its runtime also expires the child. A stale read throws. Calling
+`dispose()` twice on a scope or retained owner returns `false` the second time.
+Keep live references in their original worker. Send copies to another worker.
+
+## Build and install the example
+
+Run from a configured Lean Bridge producer checkout with Node 22.24 or newer.
+Run each route in its own temporary directory. Change `ordinary` to `reviewed`
+to build from reviewed Binding IR. Both routes use the same Lean declarations
+and the same package name.
+
+```sh
+work=$(mktemp -d)
+node demos/ticket-views/stage.mjs ordinary "$work/project"
+node scripts/lean-bridge.mjs build --project "$work/project" --target npm --output "$work/release"
+mkdir -p "$work/app/demos/ticket-views" "$work/app/demos/shared"
+cp demos/ticket-views/{api.mjs,api.d.mts,installed.mjs,consumer.mts,benchmark.mjs} "$work/app/demos/ticket-views/"
+cp demos/shared/{view-scope,node-benchmark,browser-benchmark}.mjs "$work/app/demos/shared/"
+printf '{"private":true,"type":"module"}\n' > "$work/app/package.json"
+(
+  cd "$work/app"
+  npm install --offline --ignore-scripts --no-audit --no-fund ../release/packages/npm/*.tgz
+  node demos/ticket-views/installed.mjs
+  node demos/ticket-views/benchmark.mjs
+)
+node_modules/.bin/tsc --strict --noEmit --target es2022 --module nodenext "$work/app/demos/ticket-views/consumer.mts"
+```
+
+The installed check also exercises aliases, consumption inside a callback,
+retention and failed calls. The benchmark compares eight fresh leases with
+eight calls on one child. Both timers include acquisition and disposal.
+The reported medians and p95s are per eight-read cycle. Measure the application
+separately before predicting an end-to-end speedup.
