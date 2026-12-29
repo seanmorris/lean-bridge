@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "ffdb810b4e07c5df6f154a8249079ba98d268fff",
+  "release": "1c18f08600ec81164671d516475af833cf4d0a86",
   "schemaVersion": 1,
   "updates": [
     {
@@ -159,7 +159,7 @@
       "previousSha256": "c6be60c4fbd51e801ec96bf6458da39772e53fae4a8fb1a5abddddc4776fffd2"
     },
     {
-      "currentSha256": "72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00",
+      "currentSha256": "d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3",
       "edits": [
         {
           "current": "\t\t\"src/abi/component-wasm-control.mjs\",\n\t\t\"src/abi/owned-wasm-control.mjs\",\n\t\t\"src/abi/wasm-task-frame.mjs\",\n",
@@ -187,244 +187,244 @@
           "start": 2325
         },
         {
-          "current": "\t\t\"src/binding-ir/public-parameters.mjs\",\n\t\t\"src/binding-ir/sha256.mjs\",\n\t\t\"src/build/javascript-wasm-task-ledger.mjs\",\n\t\t\"src/build/native-allocation-guard.mjs\",\n\t\t\"src/capsule/transactional-directory.mjs\",\n\t\t\"src/release/linux-sdk-layout.mjs\",\n\t\t\"src/release/source-identity.mjs\"\n",
+          "current": "\t\t\"src/binding-ir/public-parameters.mjs\",\n\t\t\"src/binding-ir/companions.mjs\",\n\t\t\"src/binding-ir/sha256.mjs\",\n\t\t\"src/build/javascript-wasm-task-ledger.mjs\",\n\t\t\"src/build/native-allocation-guard.mjs\",\n\t\t\"src/capsule/transactional-directory.mjs\",\n\t\t\"src/release/linux-sdk-layout.mjs\",\n\t\t\"src/release/source-identity.mjs\"\n",
           "previous": "\t\t\"src/binding-ir/public-parameters.mjs\"\n",
           "start": 2775
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/abi/component-wasm-control.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 3262
+          "start": 3297
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/abi/wasm-task-frame.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 3644
+          "start": 3679
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/native/word-host-frame.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 7069
+          "start": 7104
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/host-returned.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 8746
+          "start": 8781
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/application-future-host.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 11315
+          "start": 11350
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/application-stream-host.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 12400
+          "start": 12435
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/build/javascript-wasm-task-ledger.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 15540
+          "start": 15575
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/abi/owned-wasm-control.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 25629
+          "start": 25664
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/javascript/owned-wasm-input-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 26072
+          "start": 26107
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/native/callback-broker.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 26286
+          "start": 26321
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-assets.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 27192
+          "start": 27227
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-conversion-support.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-conversion-transfer.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 27391
+          "start": 27426
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-input-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-borrows.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-integers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 27493
+          "start": 27528
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-value-resources.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-value-walk.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 27789
+          "start": 27824
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-zend-input-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 27993
+          "start": 28028
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/perl/owned-callback-arguments.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 29708
+          "start": 29743
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/perl/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 30216
+          "start": 30251
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/jvm/owned-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/jvm/owned-thread-exit.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/jvm/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 31709
+          "start": 31744
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/dotnet/owned-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/dotnet/owned-thread-exit.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/dotnet/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 33126
+          "start": 33161
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/ruby/owned-conversion-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 34021
+          "start": 34056
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/ruby/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 34523
+          "start": 34558
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/python/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 35927
+          "start": 35962
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/c/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 37803
+          "start": 37838
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/native/owned-aggregate-leases.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/native/owned-aggregate-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 37898
+          "start": 37933
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/native/owned-value-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/native/owned-value-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 38112
+          "start": 38147
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/copied-graph-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 47400
+          "start": 47435
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/copied-graph-native.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/copied-graph-transfer.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 47718
+          "start": 47753
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/copied-graph-walk.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/copied-graph-wire.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/copied-graph-zend-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 47822
+          "start": 47857
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/checked-inputs.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 48018
+          "start": 48053
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/callable-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 48335
+          "start": 48370
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/copied-zend-support.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 49289
+          "start": 49324
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/php-wasm-libuv.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 50180
+          "start": 50215
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/canonical-arena.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 53387
+          "start": 53422
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/canonical-supervisor.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 53589
+          "start": 53624
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/host-library-hash.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 55834
+          "start": 55869
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/jvm/callable-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 59259
+          "start": 59294
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/jvm/copied-graph-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 60482
+          "start": 60517
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/dotnet/callable-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 61788
+          "start": 61823
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/dotnet/copied-graph-equality.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 62407
+          "start": 62442
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/dotnet/copied-graph-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 62730
+          "start": 62765
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/backends/native/runtime-broker.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 72416
+          "start": 72451
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/binding-ir/sha256.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 74812
+          "start": 74847
         },
         {
           "current": "\t\t{\n\t\t\t\"path\": \"src/build/engine-images.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
           "previous": "",
-          "start": 75969
+          "start": 76004
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/build/native-allocation-guard.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 77426
+          "start": 77461
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/capsule/transactional-directory.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 78312
+          "start": 78347
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/release/source-identity.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 84481
+          "start": 84516
         },
         {
           "current": "",
           "previous": "\t\t},\n\t\t{\n\t\t\t\"path\": \"src/release/linux-sdk-layout.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n",
-          "start": 86524
+          "start": 86559
         }
       ],
       "path": "config/checked-javascript.json",
@@ -7607,7 +7607,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "4894ec6361d6a05098db2a21b58119a3029d5663055069cd58bd27e64009d41c",
+      "currentSha256": "3ce2b3ead71306760f4cb009c6178da1047b77866d0f040c4358c9a9c4f9d704",
       "edits": [
         {
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
@@ -7660,7 +7660,7 @@
           "start": 51146
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 55736
         },
@@ -7750,7 +7750,7 @@
           "start": 78134
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 78294
         },
@@ -7820,7 +7820,7 @@
           "start": 95329
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 95489
         },
@@ -7890,7 +7890,7 @@
           "start": 111630
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 111790
         },
@@ -8895,7 +8895,7 @@
           "start": 432662
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 432822
         },
@@ -10345,7 +10345,7 @@
           "start": 1012152
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1012312
         },
@@ -10775,7 +10775,7 @@
           "start": 1137621
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1137944
         },
@@ -10910,7 +10910,7 @@
           "start": 1167344
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1167504
         },
@@ -10965,7 +10965,7 @@
           "start": 1177458
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1177618
         },
@@ -11035,7 +11035,7 @@
           "start": 1189219
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1189379
         },
@@ -11160,7 +11160,7 @@
           "start": 1221780
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1221940
         },
@@ -11280,7 +11280,7 @@
           "start": 1252059
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1252219
         },
@@ -11400,7 +11400,7 @@
           "start": 1285045
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1285370
         },
@@ -11550,7 +11550,7 @@
           "start": 1324846
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1325171
         },
@@ -11650,7 +11650,7 @@
           "start": 1351581
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1351741
         },
@@ -11720,7 +11720,7 @@
           "start": 1373959
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1374119
         },
@@ -11790,7 +11790,7 @@
           "start": 1393626
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1393786
         },
@@ -11890,7 +11890,7 @@
           "start": 1417014
         },
         {
-          "current": "          \"sha256\": \"72ceebebee53609a98fac045cd26e6359f01792fc5533a2d73e694e8d5580a00\"\n",
+          "current": "          \"sha256\": \"d7c5de5ed2c72e923308b53b2d5855851f51e9a9c38981b2ba682b0b32068fa3\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1417174
         },
@@ -13404,7 +13404,7 @@
       "previousSha256": "8d281f80bb24645f4ce33bf7dea4122868bca5f05054aa61edf0aee085b29545"
     },
     {
-      "currentSha256": "f1eda4fd85e02522dd28fe4ecbc4147886f5dd4872b08e2a175583ee6788a84d",
+      "currentSha256": "572c03edad8bde9caaf8c6dbd5dc16c58aab8cb646f4aa752c72bc180e069c7e",
       "edits": [
         {
           "current": "\t\t\"src/abi/component-wasm-control.mjs\",\n\t\t\"src/abi/owned-wasm-control.mjs\",\n\t\t\"src/abi/wasm-task-frame.mjs\",\n",
@@ -13432,7 +13432,7 @@
           "start": 2658
         },
         {
-          "current": "\t\t\"src/binding-ir/public-parameters.mjs\",\n\t\t\"src/binding-ir/sha256.mjs\",\n\t\t\"src/build/javascript-wasm-task-ledger.mjs\",\n\t\t\"src/build/native-allocation-guard.mjs\",\n\t\t\"src/capsule/transactional-directory.mjs\",\n\t\t\"src/release/linux-sdk-layout.mjs\",\n\t\t\"src/release/source-identity.mjs\"\n",
+          "current": "\t\t\"src/binding-ir/public-parameters.mjs\",\n\t\t\"src/binding-ir/companions.mjs\",\n\t\t\"src/binding-ir/sha256.mjs\",\n\t\t\"src/build/javascript-wasm-task-ledger.mjs\",\n\t\t\"src/build/native-allocation-guard.mjs\",\n\t\t\"src/capsule/transactional-directory.mjs\",\n\t\t\"src/release/linux-sdk-layout.mjs\",\n\t\t\"src/release/source-identity.mjs\"\n",
           "previous": "\t\t\"src/binding-ir/public-parameters.mjs\"\n",
           "start": 3108
         }
@@ -15244,6 +15244,18 @@
       "previousSha256": "f8b69391bdd8c69ee5ea89d12e99432ad5a0eea145f637b4b15eefd7c6324239"
     },
     {
+      "currentSha256": "2e8f3e62a9765124ee9795c8e5fa36636610964cf7269e3338c4a6adbc0856b6",
+      "edits": [
+        {
+          "current": "\n## Optional companion contract\n\n[companions.mjs](companions.mjs) implements version 1 of an experimental\ncompanion document. The original canonical v3 or v4 document keeps its\nidentity. Choose the validator for the source version first. Use the canonical\noutput of that validator and freshly compiled dictionary descriptors as the\ninputs to `deriveBindingCompanions`. The optional final review argument must\nmatch all resulting bytes. Never populate compiler facts from that review.\n\nEach dictionary names the original operation, its explicit adapter, its\nrepresentation and its key and value types. Only a corresponding checked\nunary pair transport can receive that projection. Each View selection\nnames a pure synchronous Lean export with a copied result. The result hash\nidentifies the root reference. The complete IR hash also binds all reachable\nnominal definitions. Recursive references are visited once per definition.\n\nAn installer that opts in must compare the independently measured backend\nreceipt using `requireBindingCompanions`. The receipt must bind the same\ncontract digest and support every selected capability. A missing or stale\nreceipt fails a companion request. Copy-only consumers pass no request and\nretain their existing loader and result semantics. The compiler test exercises\nnegotiation using a fixture receipt. Generic generators and installed loaders\nstill need to emit and verify these receipts before enabling any capability.\n\n### View lifetime contract\n\n- The companion call roots the Lean result before returning an owning View.\n  Navigation borrows from the owner. A retained child gets an independent\n  root. Disposing an owner expires its borrows and leaves retained roots live.\n- Validate runtime, owner, generation, slot and expected type before each use.\n  An expired, foreign, retired or mismatched reference must fail before a call\n  can reach Lean. Pass a compatible live reference back on its owning runtime.\n- A snapshot copies the selected subtree within the copy budgets. Mutating it\n  cannot affect the View. An edit runs the corresponding Lean constructors and\n  returns a new owner. Rejection or allocation failure leaves the original live.\n- A worker owns its handles. Cancellation of dispatched work or a timeout\n  retires the worker and all outstanding references. Release roots on every\n  exit path or retire the failed runtime. Never reuse a handle on a replacement.\n\nRun `bash integrations/dictionaries/check.sh` to compile the adapter fixture,\nextract its real interface and exercise version, selection and review checks.\n",
+          "previous": "",
+          "start": 3434
+        }
+      ],
+      "path": "src/binding-ir/README.md",
+      "previousSha256": "ea3f9d7758cf0bba38180019520e2fa38e7d291960e34349359255304586f6a9"
+    },
+    {
       "currentSha256": "d408bf809cb151a533a7d29f9ea6f47c20cb8cf46d658eac5d2a687a0d72db35",
       "edits": [
         {
@@ -15822,7 +15834,7 @@
       "previousSha256": "70c365f47f8c3ea7fbea594fdb72840613e174f682469264963d0ed77a52da7a"
     },
     {
-      "currentSha256": "0249feaa6b9284717fd3b69af3c7d2545341ab6588252055386b6ac11cc1c56b",
+      "currentSha256": "e60894b32f96d1d53618fbb98dee5178009f749ed76aafb3cf9c59610812e87c",
       "edits": [
         {
           "current": "import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\nimport { pathToFileURL } from \"node:url\";\nimport { checkedInputFiles } from \"../src/backends/javascript/checked-inputs.mjs\";\n",
@@ -15830,7 +15842,7 @@
           "start": 122
         },
         {
-          "current": "\tassert.ok(manifest.checked.length >= 67, \"Strict coverage regressed\");\n\tassert.ok(manifest.deferred.filter(entry => entry.classification === \"strict-migration-backlog\").length <= 817);\n\tconst boundaries = manifest.deferred.filter(entry => entry.classification === \"generated-runtime-import-boundary\");\n\tassert.deepEqual(boundaries.map(entry => entry.path).sort(), [\n\t\t\"src/performance/lifecycle.mjs\"\n\t\t, \"src/performance/overhead.mjs\"\n\t\t, \"src/release/component-runtime.mjs\"\n\t]);\n",
+          "current": "\tassert.ok(manifest.checked.length >= 68, \"Strict coverage regressed\");\n\tassert.ok(manifest.deferred.filter(entry => entry.classification === \"strict-migration-backlog\").length <= 817);\n\tconst boundaries = manifest.deferred.filter(entry => entry.classification === \"generated-runtime-import-boundary\");\n\tassert.deepEqual(boundaries.map(entry => entry.path).sort(), [\n\t\t\"src/performance/lifecycle.mjs\"\n\t\t, \"src/performance/overhead.mjs\"\n\t\t, \"src/release/component-runtime.mjs\"\n\t]);\n",
           "previous": "\tassert.ok(manifest.checked.length > 0);\n",
           "start": 1396
         },
