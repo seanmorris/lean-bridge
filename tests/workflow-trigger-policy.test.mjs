@@ -43,7 +43,6 @@ const pathScopedAutomaticWorkflows = new Set([
 
 const qualificationBranch = "codex/locked-engines-2523";
 const nonSweepWorkflows = new Set([
-	"engine-images.yml",
 	"candidate-jvm-corpus.yml"
 	, "candidate-native-delivery.yml"
 	, "candidate-npm-corpus.yml"
@@ -54,6 +53,7 @@ const nonSweepWorkflows = new Set([
 	, "dependent-checked-record-matrix.yml"
 	, "dependent-signature-complete.yml"
 	, "direct-proof-erasure-complete.yml"
+	, "engine-images.yml"
 	, "host-null-complete.yml"
 	, "optional-parameter-complete.yml"
 	, "owned-checked-record-npm-browser.yml"
