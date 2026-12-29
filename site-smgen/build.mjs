@@ -11,8 +11,10 @@ import { build } from 'vite';
 import { docPages, demos, demoGroups, documentationImages } from '../site/registry.mjs';
 import { featuredDemos } from '../site/demo-presentation.mjs';
 import { normalizeBase } from '../site/paths.mjs';
+import { siteOrigin } from '../site/deployment.mjs';
 import { readBuildContext } from '../site/build-context.mjs';
 import { themeScript } from '../site/theme.mjs';
+import { analyticsScript } from '../site/analytics.mjs';
 import { benchmarkGuide } from '../site/benchmark-results.mjs';
 import { publishStagedSite } from '../scripts/build-demos-site.mjs';
 import { finishGuides } from './guides.mjs';
@@ -25,7 +27,7 @@ import notes from './algorithm-notes.json' with { type: 'json' };
 const project = import.meta.dirname;
 const root = dirname(project);
 const base = normalizeBase(process.env.LEAN_BRIDGE_SITE_BASE);
-const baseUrl = 'https://seanmorris.github.io' + base.slice(0, -1);
+const baseUrl = siteOrigin + base.slice(0, -1);
 const context = readBuildContext(root);
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 ** 2 });
 context.modified ||= Boolean(git('ls-files', '--others', '--exclude-standard', '--', 'site-smgen'));
@@ -354,7 +356,7 @@ try
 	const render = await workbenches();
 	const catalog = join(scratch, 'catalog.json');
 	await writeFile(catalog, JSON.stringify({
-		base, revision, pages, navigation, demos, themeScript
+		base, revision, pages, navigation, demos, themeScript, analyticsScript
 		, groups: demoGroups, featured: featuredDemos, path: await galleryPath()
 		, record: await packageRecord()
 	}));

@@ -1,5 +1,6 @@
 /** @file Exercise public workbench controls after real generated packages load. */
 import assert from 'node:assert/strict';
+import yamlExpectations from '../demos/lean-yaml/expected.json' with { type: 'json' };
 
 /**
  * Check interactive results before loading proof or benchmark assets.
@@ -206,7 +207,7 @@ export async function checkLab(page, slug)
 			assert.equal(await host.locator('.yaml-samples button').count(), 11);
 			await headline(/^Parsed · 1 document · \d+ values/);
 			assert.equal(await host.locator('.yaml-tree').count(), 1);
-			// A block of text followed by another key, which the package's older parser reads.
+			// A block of text followed by another key must round-trip through the editor.
 			await press('CI workflow');
 			await headline(/^Parsed · 1 document/);
 			await press('Written back');
@@ -215,8 +216,14 @@ export async function checkLab(page, slug)
 			await headline(/^Parsed · 2 documents/);
 			await press('Missing bracket');
 			await headline(/^Refused$/);
-			assert.match(await text('[data-view] pre'), /^unterminated flow collection/);
+			const input = await host.locator('[data-input]').inputValue();
+			assert.equal(input, 'tasks: [lint, test\n');
+			const expected = yamlExpectations.find(sample => sample.input === input);
+			assert.deepEqual(['error', await text('[data-view] pre')], expected.parse);
 			assert.equal(await text('[data-line]'), 'Select line 1');
+			await click('[data-line]');
+			assert.equal(await host.locator('[data-input]').evaluate(
+				editor => editor.value.slice(editor.selectionStart, editor.selectionEnd)), 'tasks: [lint, test');
 			await press('Nested aliases');
 			await host.locator('[data-view] pre').filter({ hasText: '490329064 values' }).waitFor();
 			// Text the visitor types, not a sample.

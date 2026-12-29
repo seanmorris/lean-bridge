@@ -43,18 +43,18 @@ After signing, the writer checks every local archive against the authorized byte
 - `publication-signer-policy.json` and its hash record; and
 - `verify-release-archive.mjs`.
 
-The verifier imports only Node built-ins. It does not use a Lean Bridge checkout, publish manifest, transaction journal, registry client, or package-manager plugin.
+The installed CLI verifies the archive offline without a Lean Bridge checkout, publish manifest, transaction journal, or registry client. The standalone script is included for compatibility. Do not execute it from a download. Even a genuine receipt cannot establish the identity of the program reading it.
 
 The adjacent policy is a convenience copy. It cannot authenticate itself. A consumer obtains the expected policy SHA-256 from reviewed deployment configuration, a pinned application lock, or another trusted distribution channel.
 
-Verify one downloaded archive from any working directory:
+[Install the CLI independently](../consume/receive-package.md#install-the-verifier-cli). Set `LEAN_BRIDGE_POLICY_SHA256` to the reviewed policy hash. From the archive directory, verify a wheel like this:
 
 ```sh
-node verify-release-archive.mjs \
+lean-bridge verify --json \
   --archive ./lean_bridge_alpha-0.0.0-py3-none-manylinux_2_38_x86_64.whl \
   --receipt ./release-receipt.json \
   --policy ./publication-signer-policy.json \
-  --policy-sha256 <trusted-policy-sha256> \
+  --policy-sha256 "${LEAN_BRIDGE_POLICY_SHA256:?Set LEAN_BRIDGE_POLICY_SHA256 from a trusted source}" \
   --subject release/packages/pypi/lean_bridge_alpha-0.0.0-py3-none-manylinux_2_38_x86_64.whl \
   --coordinate lean-bridge-alpha==0.0.0
 ```

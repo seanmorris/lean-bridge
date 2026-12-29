@@ -28,6 +28,7 @@ const expected = rows.map(([indexed]) => indexed);
 const safeDifferences = cases.flatMap(([name], i) =>
 	JSON.stringify(rows[i][0]) === JSON.stringify(rows[i][1]) ? [] : [name]);
 assert.equal(expected.length, cases.length);
+assert.deepEqual({ expected, safeDifferences }, JSON.parse(readFileSync(new URL("reference.json", import.meta.url))));
 for(const [i, [name, kind]] of cases.entries())
 	assert.equal(expected[i][0], kind, name);
 

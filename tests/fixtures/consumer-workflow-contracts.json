@@ -1,0 +1,591 @@
+{
+  "tests/dotnet-copied-graph-conversions.test.mjs": {
+    "early": [
+      "downstream CI requires isolated and compiled C# graph conversions"
+    ],
+    "consumerOnly": [
+      "recorded C# graph conversions bind independent probes and compiled Lean without claiming NuGet",
+      "C# graph conversions keep deterministic native storage and prevalidate before allocation and initialization",
+      "C# converter source budgets reject repeated large signatures before expansion",
+      "C# graph adapters match independent C layouts and clean up injected conversion failures",
+      "ordinary and reviewed Lean graphs execute through C# with cleanup and retirement"
+    ]
+  },
+  "tests/helpers/checked-record-admission-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Checked-record admission authenticates each exact source predecessor"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-browser-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent browser archive authenticates every retained route"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-dotnet-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent .NET archive authenticates every retained route"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-jvm-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent JVM archive authenticates every retained route"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-native-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent native archive authenticates every retained route"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-perl-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent Perl archive authenticates every retained route",
+      "hosted dependent Perl archive rejects a changed retained record",
+      "hosted dependent Perl archive rejects a changed original ZIP part"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-php-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent native-PHP archive authenticates every retained route"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-php-wasm-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent PHP-Wasm archive authenticates every retained route"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-python-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent Python archive authenticates every retained route"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-ruby-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent Ruby archive authenticates every retained route",
+      "hosted dependent Ruby archive rejects a changed retained record",
+      "hosted dependent Ruby archive rejects a changed original ZIP part"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-rust-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent Rust archive authenticates every retained route",
+      "hosted dependent Rust archive rejects a changed retained record",
+      "hosted dependent Rust archive rejects a changed original ZIP part"
+    ]
+  },
+  "tests/helpers/dependent-checked-record-wit-evidence-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted dependent WIT archive authenticates every retained route"
+    ]
+  },
+  "tests/helpers/dependent-generic-subtype-ci-source-history-tests.mjs": {
+    "early": [
+      "dependent generic Subtype CI runs the complete foundation contract"
+    ],
+    "consumerOnly": [
+      "dependent generic Subtype CI history restores every source",
+      "dependent generic Subtype CI history rejects alteration",
+      "dependent generic Subtype CI history writer refuses unrelated checkouts"
+    ]
+  },
+  "tests/helpers/fin-container-hosted-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted Fin archive authenticates eight successful jobs, nine selections and their exact producer sources",
+      "hosted Fin archive rejects every missing or corrupted original without reading old installation paths",
+      "hosted Fin checks require every original case record including both Python floors",
+      "hosted Fin jobs reject wrong revisions, unsuccessful gates, substituted artifacts and malformed ZIPs",
+      "hosted Fin reports reject weakened public, raw, foreign and late-input observations"
+    ]
+  },
+  "tests/helpers/fin-container-late-ci-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "late-input CI history preserves exact predecessors and prior inventory claims",
+      "late-input CI history writer refuses an unrelated checkout without creating files"
+    ]
+  },
+  "tests/helpers/fin-container-late-ci-workflow-tests.mjs": {
+    "early": [
+      "late-input CI runs nine selections with both Python floors, WIT and original artifact uploads",
+      "late-input CI rejects missing or weakened calls, toolchain selections and uploads"
+    ],
+    "consumerOnly": []
+  },
+  "tests/helpers/fin-container-late-native-archive-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "complete native late-input archive binds all nine hosts, both Python floors and original runs"
+    ]
+  },
+  "tests/helpers/fin-container-late-report-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "late-input checker binds all nine synthetic host formats without claiming execution",
+      "late-input TAP checker refuses wrong gates, skips, failures and ambiguous totals",
+      "late-input C-family checker requires the receipt-pinned original model and component metadata"
+    ]
+  },
+  "tests/helpers/fin-product-arrays-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Fin product arrays authenticates each exact source predecessor",
+      "Fin product arrays changes current source pins without inventing installed evidence"
+    ]
+  },
+  "tests/helpers/fin-products-ci-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Fin products CI authenticates each exact source predecessor",
+      "Fin products CI changes current source pins without inventing installed evidence"
+    ]
+  },
+  "tests/helpers/fin-products-floors-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Fin products floors authenticates each exact source predecessor",
+      "Fin products floors changes current source pins without inventing installed evidence"
+    ]
+  },
+  "tests/helpers/fin-record-zero-ci-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Fin zero CI integration authenticates every transition and refuses unrecorded edits",
+      "Fin zero CI integration is exactly the enable edit of both workflows at its milestone",
+      "Fin zero CI integration preserves the earlier source ledgers",
+      "Fin zero CI integration history writer refuses an unrelated HEAD before writing",
+      "Fin zero installed root has an explicit component test profile",
+      "Fin zero integration changes current source pins only and adds no installed support claims"
+    ]
+  },
+  "tests/helpers/fin-record-zero-ci-tests.mjs": {
+    "early": [
+      "Fin 0 CI covers all native consumers, both Python selections and the four Perl configurations",
+      "Fin 0 CI refuses skipped producers, missing route reports, wrong selections and unenforced steps"
+    ],
+    "consumerOnly": []
+  },
+  "tests/helpers/native-fin-callback-admission-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Native Fin callback admission authenticates each exact source predecessor"
+    ]
+  },
+  "tests/helpers/native-fin-nix-boundary-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Nix Fin boundary history authenticates both source identities and preserves the earlier ledger",
+      "Nix Fin boundary refreshes exactly eighteen source pins without changing support or observations"
+    ]
+  },
+  "tests/helpers/native-fin-records-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Native Fin records authenticates each exact source predecessor",
+      "Native Fin records changes current source pins without inventing installed evidence"
+    ]
+  },
+  "tests/helpers/native-fin-reply-ci-tests.mjs": {
+    "early": [
+      "C-family CI runs fresh Lean, checked/stripped wrappers and installed reply packages, preserving reports",
+      "native Fin reply CI rejects skipped producers, missing reports and lost failure artifacts",
+      "fresh-Lean CI transcript assertions reject skipped, absent and failing compiler tests"
+    ],
+    "consumerOnly": []
+  },
+  "tests/helpers/native-fin-reply-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Native Fin reply integration authenticates each exact source predecessor",
+      "Native Fin reply source pins do not change observations or other inventory claims",
+      "the native Fin reply history updater refuses another HEAD before any evidence write"
+    ]
+  },
+  "tests/helpers/native-history-checkout-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Native history checkout authenticates exact changes and restores the original support inventory",
+      "Native history checkout history writer refuses an unrelated checkout before writing"
+    ]
+  },
+  "tests/helpers/native-history-checkout-tests.mjs": {
+    "early": [
+      "native, managed and WIT consumer CI require full source history before installing tools",
+      "native, managed and WIT history gates reject shallow, missing, misplaced or bypassed checks"
+    ],
+    "consumerOnly": [
+      "the source-history preflight refuses a real shallow clone and accepts its unchanged unshallowed HEAD"
+    ]
+  },
+  "tests/helpers/owned-checked-record-evidence-contract-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "owned checked-record evidence contract restores every source",
+      "owned checked-record evidence contract range is exact",
+      "owned checked-record evidence contract rejects alterations",
+      "owned checked-record evidence writer refuses unrelated checkouts"
+    ]
+  },
+  "tests/helpers/owned-checked-record-javascript-hosted-lane-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "owned checked-record JavaScript hosted-lane history restores every source",
+      "owned checked-record JavaScript hosted-lane history is one exact commit",
+      "owned checked-record JavaScript hosted-lane history refreshes exact live pins",
+      "owned checked-record JavaScript hosted-lane lets the hub reach its older layer",
+      "owned checked-record JavaScript hosted-lane history rejects alteration",
+      "owned checked-record JavaScript hosted-lane writer refuses another checkout"
+    ]
+  },
+  "tests/helpers/owned-checked-record-javascript-retention-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "owned checked-record JavaScript retention history restores every source",
+      "owned checked-record JavaScript retention history range is exact",
+      "owned checked-record JavaScript retention history rejects alterations",
+      "owned checked-record JavaScript retention writer refuses unrelated checkouts"
+    ]
+  },
+  "tests/helpers/owned-subtype-hosted-evidence-contract-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "owned Subtype hosted evidence history restores every source",
+      "owned Subtype hosted evidence history range is exact",
+      "owned Subtype hosted evidence history rejects alterations",
+      "owned Subtype hosted evidence writer refuses unrelated checkouts"
+    ]
+  },
+  "tests/helpers/owned-subtype-php-wasm-package-gap-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "owned-Subtype PHP-Wasm package gap restores exact Git states",
+      "owned-Subtype PHP-Wasm package gap rejects altered transitions",
+      "owned-Subtype PHP-Wasm package-gap writer refuses another checkout"
+    ]
+  },
+  "tests/helpers/owned-subtype-python-dependency-repair-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "owned Subtype Python dependency history restores every source",
+      "owned Subtype Python dependency history range is exact",
+      "owned Subtype Python dependency history rejects alterations",
+      "owned Subtype Python dependency writer refuses another checkout"
+    ]
+  },
+  "tests/helpers/perl-history-checkout-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Perl history checkout authenticates exact changes and restores the original support inventory",
+      "Perl history checkout history writer refuses an unrelated checkout before writing"
+    ]
+  },
+  "tests/helpers/php-callback-acceptance-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "PHP callback acceptance history rejects altered chronology, scope and schemas",
+      "PHP callback acceptance history reverses exact sources and preserves unknown bytes",
+      "PHP callback acceptance history preserves the receipt without promoting support"
+    ]
+  },
+  "tests/helpers/php-wasm-entry-ci-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "PHP-Wasm Subtype installed entry CI integration authenticates every transition and refuses unrecorded edits",
+      "PHP-Wasm Subtype installed entry CI integration preserves the earlier source ledgers",
+      "PHP-Wasm Subtype installed entry CI changes source pins without changing any support claim",
+      "PHP-Wasm Subtype installed entry CI integration history writer refuses an unrelated HEAD before writing"
+    ]
+  },
+  "tests/helpers/php-wasm-fin-direct-ci-tests.mjs": {
+    "early": [
+      "direct PHP-Wasm Fin CI preserves the earlier workflow and requires both installed source routes",
+      "direct PHP-Wasm Fin CI refuses lost producers, checks, uploads and failure suppression"
+    ],
+    "consumerOnly": []
+  },
+  "tests/helpers/php-wasm-fin-direct-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Direct PHP-Wasm Fin integration authenticates every transition and refuses unrecorded edits",
+      "Direct PHP-Wasm Fin integration preserves the earlier source ledgers",
+      "Direct PHP-Wasm Fin integration history writer refuses an unrelated HEAD before writing",
+      "Direct PHP-Wasm Fin integration changes current source pins only and adds no installed support claims"
+    ]
+  },
+  "tests/helpers/php-wasm-fin-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "PHP-Wasm Fin admission authenticates each exact source predecessor",
+      "PHP-Wasm Fin admission changes current source pins without inventing installed evidence"
+    ]
+  },
+  "tests/helpers/php-wasm-indexed-refinement-entry-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "indexed PHP-Wasm entry history restores every source",
+      "indexed PHP-Wasm entry implementation range is exact",
+      "indexed PHP-Wasm entry history rejects altered transitions",
+      "indexed PHP-Wasm entry history writer refuses unrelated checkouts"
+    ]
+  },
+  "tests/helpers/php-wasm-owned-refinement-entry-ci-tests.mjs": {
+    "early": [
+      "hosted owned entry workflow covers both families and source routes",
+      "hosted owned entry shell refuses ambiguous or incomplete selection"
+    ],
+    "consumerOnly": []
+  },
+  "tests/helpers/php-wasm-owned-refinement-entry-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "owned-refinement entry history restores every source",
+      "owned-refinement entry implementation range is exact",
+      "owned-refinement entry history rejects altered transitions",
+      "owned-refinement entry history writer refuses unrelated checkouts"
+    ]
+  },
+  "tests/helpers/php-wasm-refinement-ci-matrix-tests.mjs": {
+    "early": [
+      "the PHP-Wasm refinement CI matrix names every dedicated admitted lane",
+      "every PHP-Wasm refinement workflow retains its bounded fatal policy",
+      "the PHP-Wasm refinement CI audit rejects policy suppression"
+    ],
+    "consumerOnly": []
+  },
+  "tests/helpers/php-wasm-refinement-entry-documentation-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "PHP-Wasm docs separate prepared-package support from entry probes",
+      "the type surface records probes without widening installed support"
+    ]
+  },
+  "tests/helpers/php-wasm-refinement-entry-hosted-summary-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "hosted PHP-Wasm entry promotion closes its source paths and verifier runtime",
+      "hosted PHP-Wasm entry promotion anchors Git observations to its repository",
+      "hosted PHP-Wasm entry promotion rechecks the complete closed artifact matrix",
+      "hosted PHP-Wasm entry promotion rejects artifact identity and closure drift",
+      "hosted PHP-Wasm entry promotion defaults to the real route verifiers"
+    ]
+  },
+  "tests/helpers/php-wasm-refinement-entry-installed-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "installed graph-entry history restores every source",
+      "installed graph-entry implementation range is exact",
+      "installed graph-entry history rejects altered transitions",
+      "installed graph-entry history writer refuses unrelated checkouts"
+    ]
+  },
+  "tests/helpers/php-wasm-refinement-entry-matrix-tests.mjs": {
+    "early": [
+      "the complete PHP-Wasm refinement entry topology has 30 exact route cells",
+      "the entry topology is pinned to workflow matrices, artifacts and run layouts"
+    ],
+    "consumerOnly": [
+      "the complete PHP-Wasm refinement entry matrix accepts one closed verifier set",
+      "the complete PHP-Wasm refinement entry matrix rejects structural forgery"
+    ]
+  },
+  "tests/helpers/php-wasm-refinement-entry-promotion-ci-tests.mjs": {
+    "early": [
+      "the recurring PHP-Wasm entry promotion has one bounded same-run topology",
+      "PHP-Wasm entry promotion admits only exact revision tags before default-branch registration",
+      "the recurring PHP-Wasm entry promotion rejects scheduling and verifier drift"
+    ],
+    "consumerOnly": []
+  },
+  "tests/helpers/php-wasm-refinement-entry-promotion-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "recurring PHP-Wasm entry promotion restores every source",
+      "recurring PHP-Wasm entry promotion implementation range is exact",
+      "recurring PHP-Wasm entry promotion history rejects alterations",
+      "recurring PHP-Wasm entry promotion writer refuses unrelated checkouts"
+    ]
+  },
+  "tests/helpers/php-wasm-reviewed-fin-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Reviewed PHP-Wasm Fin integration authenticates each exact source predecessor",
+      "Reviewed PHP-Wasm Fin source pins do not change observations or other inventory claims"
+    ]
+  },
+  "tests/helpers/php-wasm-subtype-acceptance-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "PHP-Wasm Subtype acceptance integration authenticates every transition and refuses unrecorded edits",
+      "PHP-Wasm Subtype acceptance integration preserves the earlier source ledgers",
+      "PHP-Wasm Subtype acceptance integration history writer refuses an unrelated HEAD before writing",
+      "PHP-Wasm Subtype acceptance archive and CI refresh source pins without changing support observations"
+    ]
+  },
+  "tests/helpers/php-wasm-subtype-ci-tests.mjs": {
+    "early": [
+      "PHP-Wasm Subtype CI preserves the earlier workflow and requires both installed source routes and fresh constructor analysis",
+      "PHP-Wasm Subtype CI refuses lost producers, checks, uploads and failure suppression"
+    ],
+    "consumerOnly": []
+  },
+  "tests/helpers/php-wasm-subtype-entry-ci-tests.mjs": {
+    "early": [
+      "installed PHP-Wasm entry CI preserves the prior workflow and enforces both source routes",
+      "installed PHP-Wasm entry CI refuses changed gates, discarded originals and suppressed failures",
+      "actual CI shell propagates preparation, producer and checker failures while preserving original logs"
+    ],
+    "consumerOnly": [
+      "installed entry TAP requires actual ordinary and reviewed passes and rejects missing or skipped execution",
+      "entry runtime preparation refuses malformed arguments and existing output before compilation",
+      "paired report CLI checks an explicitly supplied original TAP before accepting any reports"
+    ]
+  },
+  "tests/helpers/php-wasm-subtype-entry-installed-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "portable PHP-Wasm probe setup reproduces the executed source and explicit selection"
+    ]
+  },
+  "tests/helpers/refinement-perl-ci-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Perl CI documentation repair restores exact predecessors and rejects unrecorded edits",
+      "Perl CI documentation repair leaves support observations and earlier ledger bytes unchanged",
+      "Perl CI documentation history writer refuses an unrelated checkout without creating files",
+      "native CI repair retains all four original hosted failures and the reproduced assertion"
+    ]
+  },
+  "tests/helpers/reviewed-npm-snapshot-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Reviewed npm snapshot verification authenticates each exact source predecessor"
+    ]
+  },
+  "tests/helpers/reviewed-specialization-admission-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Reviewed finite-specialization admission authenticates each exact source predecessor"
+    ]
+  },
+  "tests/helpers/subtype-xs-archive-source-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "Subtype XS archive authenticates each exact source predecessor"
+    ]
+  },
+  "tests/helpers/wit-history-checkout-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "WIT history checkout authenticates exact changes without changing support claims",
+      "WIT history checkout writer refuses an unrelated checkout before writing"
+    ]
+  },
+  "tests/helpers/wit-history-checkout-repair-history-tests.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "WIT workflow comparison repair preserves exact original sources and support claims",
+      "WIT workflow repair writer refuses an unrelated checkout before writing"
+    ]
+  },
+  "tests/native-fin-callbacks.test.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "leased closures carry checked argument trees and a distinct native type; Lean-produced bounds are erased",
+      "Lean adapters build each closure argument's Fin from its proof, answer none instead of a value, and erase what Lean gives the host",
+      "the C lease call compares every bound on caller limbs before borrowing Lean, and each public slot calls only its own closure type",
+      "the generated frame reports a Fin rejection as an invalid argument and keeps host codes, bounded text and the first error",
+      "the Binding IR that npm reads carries exactly the callback bounds the native model checks",
+      "C and C++ READMEs document only the callable bounds a package admits, and other packages keep their text",
+      "host replies without a Fin-free failure value, nested callbacks, mixed bounds and packages without callback checks stay refused",
+      "host replies are admitted only when their failure value holds no Fin, and Lean rebuilds each Fin from its decidable proof",
+      "checked host replies keep distinct identities in either declaration order",
+      "checked host replies never assign a public closure slot twice, in either declaration order and beside a returned closure",
+      "the C reply walk and Lean's reconstruction are independent, and packages without replies keep their sources",
+      "fresh Lean admits every safe direction and compiles the generated adapter",
+      "fresh Lean refuses a host callback's result without a Fin-free failure value and admits one with it",
+      "fresh Lean admits every checked host reply family and compiles each typed reconstruction",
+      "relocated source-free C and C++ packages check leased-closure arguments and keep Lean-produced bounds"
+    ]
+  },
+  "tests/native-subtype.test.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "archived Subtype XS remains readable without a PATH-provided decompressor",
+      "native types admit primitive Subtype at top-level and structural-container sites",
+      "Lean adapters construct each Subtype through its checked constructor and export one validator per checked parameter",
+      "every native profile has a Subtype consumer",
+      "native builds reject misplaced or missing Subtype constructors and unsupported positions",
+      "relocated source-free native packages run author-checked constructors at every refined site"
+    ]
+  },
+  "tests/perl-fin-containers.test.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "generated XS walks every container element against its exact bound before the guarded adapter runs",
+      "a checked constructor beside container bounds runs after every bound, through the exported validator",
+      "the Perl dispatch interposers repeat the exported prototypes they wrap"
+    ]
+  },
+  "tests/php-wasm-fin.test.mjs": {
+    "early": [
+      "CI runs the reviewed PHP-Wasm Fin reconciliation and installed gates and keeps their report"
+    ],
+    "consumerOnly": [
+      "plain copied PHP-Wasm models carry the native Fin trees and the same Lean guards",
+      "every PHP Fin fixture's export names generate native PHP and PHP-Wasm packages before any long run",
+      "the PHP-Wasm side module compares caller limbs with each bound before the only conversion into Lean",
+      "PHP-Wasm preserves scalar, structural and owned checks while mixed copied callables remain refused",
+      "PHP-Wasm packages document each checked path, and packages without bounds document nothing new",
+      "PHP-Wasm callers are the native PHP Fin consumers with only loading and reporting changed",
+      "relocated PHP-Wasm packages check Fin before Lean in Node and browser hosts (dispatch not measured)",
+      "independent Fin reviews reconcile with fresh Lean in the wasm32 model, and a changed bound is refused",
+      "independently reviewed PHP-Wasm packages check Fin before Lean in Node and browser hosts (dispatch not measured)"
+    ]
+  },
+  "tests/php-wasm-recursive-callable-generated.test.mjs": {
+    "early": [],
+    "consumerOnly": [
+      "generated recursive Zend callables execute in actual wasm32 PHP with allocation-failure cleanup"
+    ]
+  },
+  "tests/reviewed-npm-packaging.test.mjs": {
+    "early": [
+      "CI executes the reviewed npm snapshot regression through the locked engine"
+    ],
+    "consumerOnly": [
+      "a reviewed npm bundle packages when the project also holds files outside the compiler inputs",
+      "a reviewed npm bundle refuses changed, missing or extra inputs even with a refreshed outer manifest"
+    ]
+  },
+  "tests/reviewed-specializations.test.mjs": {
+    "early": [
+      "CI runs every reviewed specialization host gate against fresh Lean and retains its report"
+    ],
+    "consumerOnly": [
+      "a review selects closed specializations beside ordinary exports, never their application text",
+      "the author recipe names the independently reviewed specialization and its compiled application",
+      "malformed, extra, colliding and indirect specialization decisions are refused before compilation",
+      "the export configuration's count limit applies to reviewed specializations",
+      "fresh Lean decides the application, and closed arguments must match the authorized selection",
+      "a review that chooses another valid specialization is an API change, refused only against the authenticated review",
+      "a reviewed project specializes generics through fresh Lean, with stable public names after relocation",
+      "fresh Lean contradictions stop a reviewed specialization at the exact decision",
+      "the independent native review reconciles with fresh Lean and leaves no configured decision",
+      "independently reviewed native packages install every chosen specialization without its generic",
+      "an independently reviewed npm package installs the chosen specializations for Node and strict TypeScript",
+      "installed ordinary and reviewed specialization packages execute selected instances in every browser realm",
+      "installed ordinary and reviewed PHP-Wasm packages execute selected instances in every loading arrangement"
+    ]
+  }
+}

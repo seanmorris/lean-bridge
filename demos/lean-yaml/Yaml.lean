@@ -30,50 +30,20 @@ call-stack bound as `maxTokens`, applied after aliases are counted. -/
 def maxNodes : Nat := 2048
 
 /-!
-## A scanner loop that does not keep the previous state
+## Releasing the scanner state before dispatch
 
-L4YAML's `scanLoop` reads the state it passed to `scanNextToken` again when the input ends, and
-`scanNextToken` passes its state to helpers that answer `none` for "not mine". Both keep the old
-state alive during the call, so the first token appended inside cannot be written in place and the
-whole token array is copied, once or more for every token. `scanValue` does the same for every
-mapping key, because it reads the column from its original state after updating it.
-
-The functions in `Loop` call the same scanning functions and hand the state back with a flag.
-`Loop.value_eq` proves `Loop.value` equal to `scanValue`, and `Loop.run_eq` proves the loop equal to
-`L4YAML.Scanner.scanLoop` for every state and step budget.
+Version 0.7.0 checks both the previous and current states after preprocessing.
+Once those checks finish, the dispatch functions can still hand the state back
+with a flag so the next function can append to the token array in place.
+`value` reads the fields needed after the append ahead of time.
 -/
 namespace Loop
 open L4YAML.Scanner
 
-/-- The indentation step of preprocessing: close the block collections the next token is left of. -/
-def settle (t : ScannerState) : ScannerState :=
-  if !t.inFlow && t.needIndentCheck then
-    let t := unwindIndents t t.col
-    { t with needIndentCheck := false }
-  else t
-
-/-- `scanNextToken_preprocess`. At the end of the input it returns the state it was given. -/
-def preprocess (s : ScannerState) : Except ScanError (ScannerState × Option Char) :=
-  match skipToContent s with
-  | .error e => .error e
-  | .ok t =>
-    if t.offset < t.inputEnd then
-      -- `s` is not read below, so `t` holds the only reference to the token array from here on.
-      let c := String.Pos.Raw.get t.input ⟨t.offset⟩
-      let savedIndentSize := t.indents.size
-      let u := settle t
-      if u.indents.size < savedIndentSize && (u.col : Int) > u.currentIndent then
-        .error (.trailingContent u.line u.col)
-      else
-        .ok (saveSimpleKey u, some c)
-    else
-      .ok (s, none)
-
 /-- `scanNextToken_dispatchStructural`, with the state handed back when it does not apply. -/
 def structural (s : ScannerState) (c : Char) : Except ScanError (ScannerState × Bool) := do
   if s.inFlow && s.currentIndent >= 0 && (s.col : Int) <= s.currentIndent then
-    if c != ']' && c != '}' then
-      return ← .error (.underIndentedFlowContent s.line s.col)
+    return ← .error (.underIndentedFlowContent s.line s.col)
   if s.col == 0 && s.inFlow && (atDocumentStart s || atDocumentEnd s) then
     return ← .error (.documentMarkerInFlow s.line)
   if s.col == 0 && atDocumentStart s then return (scanDocumentStart s, true)
@@ -87,15 +57,18 @@ def structural (s : ScannerState) (c : Char) : Except ScanError (ScannerState ×
 
 /-- `scanNextToken_dispatchFlowIndicators`, with the state handed back when it does not apply. -/
 def flow (s : ScannerState) (c : Char) : Except ScanError (ScannerState × Bool) := do
+  scanNextToken_checkFlowAdjacency s c
   if c == '[' then return (scanFlowSequenceStart s, true)
   if c == ']' then
     if s.flowLevel == 0 then return ← .error (.flowEndOutsideFlow ']' s.line s.col)
+    if s.flowStack.back? != some true then return ← .error (.mismatchedFlowClose ']' s.line s.col)
     let s' := scanFlowSequenceEnd s
     validateFlowClose s'
     return (s', true)
   if c == '{' then return (scanFlowMappingStart s, true)
   if c == '}' then
     if s.flowLevel == 0 then return ← .error (.flowEndOutsideFlow '}' s.line s.col)
+    if s.flowStack.back? != some false then return ← .error (.mismatchedFlowClose '}' s.line s.col)
     let s' := scanFlowMappingEnd s
     validateFlowClose s'
     return (s', true)
@@ -105,27 +78,39 @@ def flow (s : ScannerState) (c : Char) : Except ScanError (ScannerState × Bool)
     return (s', true)
   return (s, false)
 
-/-- `scanValue`, reading the column and the indentation before the state is updated. L4YAML reads
-them from the original state afterwards, which keeps that state alive while the key's tokens are
-written, so the token array is copied once for every mapping key. -/
-def value (s : ScannerState) : Except ScanError ScannerState :=
+/-- Capture the pending key and its position before appending the value token. -/
+def value (s : ScannerState) : Except ScanError ScannerState := do
   let col : Int := s.col
+  let line := s.line
+  let inFlow := s.inFlow
   let indent := s.currentIndent
   let cleared := scanValueClearKey s
-  match scanValueValidate cleared with
-  | .error e => .error e
-  | .ok _ =>
-    let advanced := ((scanValuePrepare cleared).emit .value).advance
-    match scanValueTabCheck col indent advanced with
-    | .error e => .error e
-    | .ok _ => .ok { advanced with simpleKeyAllowed := true, explicitKeyLine := none }
+  scanValueValidate cleared
+  scanValueIndentTabCheck cleared
+  let keyLine := cleared.explicitKeyLine
+  let keyCol := cleared.explicitKeyCol
+  let explicit := keyLine.isSome && !cleared.simpleKey.possible && (inFlow || col == keyCol)
+  let survives := scanValueKeySurvives s cleared
+  let advanced := ((scanValuePrepare cleared).emit .value).advance
+  scanValueTabCheck col indent advanced
+  let implicitLine := if inFlow || explicit then advanced.implicitValueLine else some line
+  let settled : Array (Option Nat) × Option Nat × Int :=
+    if inFlow then (advanced.pendingKeys, none, -1)
+    else if survives then (advanced.pendingKeys, keyLine, if keyLine.isSome then keyCol else -1)
+    else PendingKeys.close advanced.indentColumns advanced.pendingKeys keyCol
+  .ok { advanced with
+    simpleKeyAllowed := true
+    explicitKeyLine := settled.2.1
+    explicitKeyCol := settled.2.2
+    pendingKeys := settled.1
+    implicitValueLine := implicitLine }
 
 /-- `scanNextToken_dispatchBlockIndicators`, with the state handed back when it does not apply. -/
 def block (s : ScannerState) (c : Char) : Except ScanError (ScannerState × Bool) := do
   if c == '-' && !s.inFlow && isBlockEntryCandidate s then
     let s' ← scanBlockEntry s
     return (s', true)
-  if c == '?' && isKeyCandidate s then
+  if c == '?' && isKeyCandidate s && flowKeyPredecessorOk s && flowKeyFollowerOk s then
     let s' ← scanKey s
     return (s', true)
   if c == ':' && isValueCandidate s then
@@ -148,10 +133,10 @@ def dispatch (s : ScannerState) (c : Char) : Except ScanError ScannerState :=
     match scanNextToken_checkNoPendingDirectives s with
     | .error e => .error e
     | .ok _ =>
-      let s := openDocument s
-      match scanNextToken_checkBlockFlowIndent s c with
+      match scanNextToken_checkBareDocument s with
       | .error e => .error e
       | .ok _ =>
+        let s := openDocument s
         match flow s c with
         | .error e => .error e
         | .ok (s, true) => .ok s
@@ -159,17 +144,21 @@ def dispatch (s : ScannerState) (c : Char) : Except ScanError ScannerState :=
           match block s c with
           | .error e => .error e
           | .ok (s, true) => .ok s
-          | .ok (s, false) => scanNextToken_dispatchContent s c
+          | .ok (s, false) =>
+            match scanNextToken_checkAdjacentValue s c with
+            | .error e => .error e
+            | .ok _ => scanNextToken_dispatchContent s c
 
 /-- `scanNextToken`. The flag is `false` when the input has ended. -/
 def step (s : ScannerState) : Except ScanError (ScannerState × Bool) :=
-  match preprocess s with
+  match scanNextToken_preprocess s with
   | .error e => .error e
-  | .ok (s, none) => .ok (s, false)
-  | .ok (s, some c) =>
-    match dispatch s c with
-    | .error e => .error e
-    | .ok s => .ok (s, true)
+  | .ok none => .ok (s, false)
+  | .ok (some (t, c)) => do
+    scanNextToken_checkDanglingNode s t
+    scanNextToken_checkFlowValueIndent s t
+    let next ← dispatch t c
+    return (next, true)
 
 /-- `L4YAML.Scanner.scanLoop`, proved equal to it in `run_eq`. -/
 def run (s : ScannerState) (fuel : Nat) : Except ScanError (Array (Positioned YamlToken)) :=
@@ -184,95 +173,18 @@ def run (s : ScannerState) (fuel : Nat) : Except ScanError (Array (Positioned Ya
       else if s.directivesPresent then
         .error (.directiveWithoutDocument s.line)
       else
+        match scanLoop_checkDanglingNode s with
+        | .error e => .error e
+        | .ok _ =>
+        match scanLoop_checkFlowValueIndent s with
+        | .error e => .error e
+        | .ok _ =>
         let final := unwindIndents s (-1)
         let final := final.emit .streamEnd
         .ok final.tokens
     | .ok (s, true) => run s fuel
 
 /-! ## Equality with L4YAML's loop -/
-
-theorem peek_emit (s : ScannerState) (t : YamlToken) : (s.emit t).peek? = s.peek? := rfl
-
-theorem peek_unwindLoop (fuel : Nat) : ∀ (s : ScannerState) (col : Int),
-    (unwindIndentsLoop s col fuel).peek? = s.peek? := by
-  induction fuel with
-  | zero => intro s col; unfold unwindIndentsLoop; rfl
-  | succ n ih =>
-    intro s col
-    unfold unwindIndentsLoop
-    split
-    · rw [ih]; rfl
-    · rfl
-
-theorem peek_saveSimpleKey (s : ScannerState) : (saveSimpleKey s).peek? = s.peek? := by
-  unfold saveSimpleKey
-  split
-  · rfl
-  · split <;> rfl
-
-theorem peek_unwind (s : ScannerState) (col : Int) : (unwindIndents s col).peek? = s.peek? := by
-  unfold unwindIndents
-  exact peek_unwindLoop _ s col
-
-theorem peek_settle (t : ScannerState) : (settle t).peek? = t.peek? := by
-  unfold settle
-  split
-  · show (unwindIndents t t.col).peek? = t.peek?
-    exact peek_unwind t t.col
-  · rfl
-
-theorem preprocess_up (s : ScannerState) :
-    scanNextToken_preprocess s = match skipToContent s with
-      | .error e => .error e
-      | .ok t =>
-        if t.offset < t.inputEnd then
-          if (settle t).indents.size < t.indents.size && ((settle t).col : Int) > (settle t).currentIndent then
-            .error (.trailingContent (settle t).line (settle t).col)
-          else match (saveSimpleKey (settle t)).peek? with
-            | none => .ok none
-            | some c => .ok (some (saveSimpleKey (settle t), c))
-        else .ok none := by
-  unfold scanNextToken_preprocess
-  cases h : skipToContent s with
-  | error e => rfl
-  | ok t =>
-    show (do
-        if !t.hasMore then return none
-        let savedIndentSize := t.indents.size
-        let u := settle t
-        if u.indents.size < savedIndentSize && (u.col : Int) > u.currentIndent then
-          return ← .error (.trailingContent u.line u.col)
-        let u := saveSimpleKey u
-        match u.peek? with
-        | none => return none
-        | some c => return some (u, c) : Except ScanError (Option (ScannerState × Char))) = _
-    by_cases hm : t.offset < t.inputEnd
-    · have h1 : t.hasMore = true := by simp [ScannerState.hasMore, hm]
-      simp only [h1, hm]
-      rfl
-    · have h1 : t.hasMore = false := by simp [ScannerState.hasMore, hm]
-      simp only [h1, hm]
-      rfl
-
-theorem preprocess_eq (s : ScannerState) :
-    preprocess s = match scanNextToken_preprocess s with
-      | .error e => .error e
-      | .ok none => .ok (s, none)
-      | .ok (some (t, c)) => .ok (t, some c) := by
-  rw [preprocess_up]
-  unfold preprocess
-  cases h : skipToContent s with
-  | error e => rfl
-  | ok t =>
-    by_cases hm : t.offset < t.inputEnd
-    · have hp : (saveSimpleKey (settle t)).peek? = some (String.Pos.Raw.get t.input ⟨t.offset⟩) := by
-        rw [peek_saveSimpleKey, peek_settle]
-        simp [ScannerState.peek?, hm]
-      simp only [hm, hp]
-      repeat' split
-      all_goals (first | rfl | simp_all)
-    · simp only [hm]
-      rfl
 
 theorem structural_eq (s : ScannerState) (c : Char) :
     structural s c = match scanNextToken_dispatchStructural s c with
@@ -295,15 +207,7 @@ theorem flow_eq (s : ScannerState) (c : Char) :
   all_goals (first | rfl | simp_all)
 
 theorem value_eq (s : ScannerState) : value s = scanValue s := by
-  unfold value scanValue
-  simp only [bind, Except.bind]
-  cases scanValueValidate (scanValueClearKey s) with
-  | error e => rfl
-  | ok u =>
-    dsimp only
-    cases scanValueTabCheck (↑s.col) s.currentIndent ((scanValuePrepare (scanValueClearKey s)).emit YamlToken.value).advance with
-    | error e => rfl
-    | ok v => rfl
+  rfl
 
 theorem block_eq (s : ScannerState) (c : Char) :
     block s c = match scanNextToken_dispatchBlockIndicators s c with
@@ -321,14 +225,15 @@ def upstreamTail (t : ScannerState) (c : Char) : Except ScanError (Option Scanne
   | some s' => return some s'
   | none =>
     scanNextToken_checkNoPendingDirectives t
+    scanNextToken_checkBareDocument t
     let u := openDocument t
-    scanNextToken_checkBlockFlowIndent u c
     match ← scanNextToken_dispatchFlowIndicators u c with
     | some s' => return some s'
     | none =>
       match ← scanNextToken_dispatchBlockIndicators u c with
       | some s' => return some s'
       | none =>
+        scanNextToken_checkAdjacentValue u c
         let s' ← scanNextToken_dispatchContent u c
         return some s'
 
@@ -336,7 +241,10 @@ theorem scanNextToken_up (s : ScannerState) :
     scanNextToken s = (do
       match ← scanNextToken_preprocess s with
       | none => return none
-      | some (t, c) => upstreamTail t c) := by
+      | some (t, c) =>
+        scanNextToken_checkDanglingNode s t
+        scanNextToken_checkFlowValueIndent s t
+        upstreamTail t c) := by
   unfold scanNextToken upstreamTail openDocument
   rfl
 
@@ -357,7 +265,7 @@ theorem tail_eq (t : ScannerState) (c : Char) :
       | error e => rfl
       | ok x =>
         dsimp only
-        cases scanNextToken_checkBlockFlowIndent (openDocument t) c with
+        cases scanNextToken_checkBareDocument t with
         | error e => rfl
         | ok y =>
           dsimp only
@@ -375,9 +283,11 @@ theorem tail_eq (t : ScannerState) (c : Char) :
                 | some u => rfl
                 | none =>
                   dsimp only
-                  cases scanNextToken_dispatchContent (openDocument t) c with
+                  cases scanNextToken_checkAdjacentValue (openDocument t) c with
                   | error e => rfl
-                  | ok u => rfl
+                  | ok _ =>
+                    dsimp only
+                    cases scanNextToken_dispatchContent (openDocument t) c <;> rfl
 
 theorem step_eq (s : ScannerState) :
     step s = match scanNextToken s with
@@ -385,7 +295,7 @@ theorem step_eq (s : ScannerState) :
       | .ok none => .ok (s, false)
       | .ok (some t) => .ok (t, true) := by
   unfold step
-  rw [preprocess_eq, scanNextToken_up]
+  rw [scanNextToken_up]
   cases scanNextToken_preprocess s with
   | error e => rfl
   | ok o =>
@@ -393,17 +303,16 @@ theorem step_eq (s : ScannerState) :
     | none => rfl
     | some p =>
       obtain ⟨t, c⟩ := p
-      show (match dispatch t c with
-          | Except.error e => Except.error e
-          | Except.ok u => Except.ok (u, true) : Except ScanError (ScannerState × Bool)) =
-        match upstreamTail t c with
-          | Except.error e => Except.error e
-          | Except.ok none => Except.ok (s, false)
-          | Except.ok (some u) => Except.ok (u, true)
-      rw [tail_eq]
-      cases dispatch t c with
+      simp only [bind, Except.bind, pure, Except.pure, tail_eq]
+      cases scanNextToken_checkDanglingNode s t with
       | error e => rfl
-      | ok u => rfl
+      | ok _ =>
+        dsimp only
+        cases scanNextToken_checkFlowValueIndent s t with
+        | error e => rfl
+        | ok _ =>
+          dsimp only
+          cases dispatch t c <;> rfl
 
 /-- The loop above computes exactly what L4YAML's `scanLoop` computes, for every state and fuel. -/
 theorem run_eq (fuel : Nat) : ∀ s : ScannerState, run s fuel = L4YAML.Scanner.scanLoop s fuel := by
@@ -430,7 +339,7 @@ def scanAll (input : String) : Except ScanError (Array (Positioned YamlToken)) :
   let s := Scanner.ScannerState.mk' input
   let s := s.emit .streamStart
   let s := match s.peek? with
-    | some '\uFEFF' => s.advance
+    | some '\uFEFF' => s.consumeBOM
     | _ => s
   let fuel := input.utf8ByteSize + 1
   Loop.run s (fuel * 4)
@@ -463,7 +372,7 @@ prologue is `Scanner.scan`'s, and the loop is `Loop.run`, which `Loop.run_eq` pr
 def scan (input : String) : Except String (Array (Positioned YamlToken)) :=
   let s := (Scanner.ScannerState.mk' input).emit .streamStart
   let s := match s.peek? with
-    | some '﻿' => s.advance
+    | some '﻿' => s.consumeBOM
     | _ => s
   match Loop.run s (2 * maxTokens) with
   | .error (.fuelExhausted ..) => .error s!"input has more than {maxTokens} tokens"
@@ -657,20 +566,9 @@ def canonical (input : String) : Except String String :=
   | .error err => .error err
   | .ok values => checked Emit.emit values
 
-/-- Expand the `!!` shorthand to the tag the Core schema names. -/
-def fullTag (tag : String) : String :=
-  if tag.startsWith "!!" then "tag:yaml.org,2002:" ++ (tag.drop 2).toString else tag
-
-/-- Resolve one scalar. An explicit tag decides first. Without one, only a plain scalar is
-read as null, a boolean, or a number. A quoted or block scalar is a string. -/
-def scalarType (s : Scalar) : Schema.YamlType :=
-  match s.tag with
-  | some tag => Schema.resolveScalar s.content (some (fullTag tag))
-  | none => if s.style == .plain then Schema.resolveImplicit s.content else .str s.content
-
 /-- Resolve a value to typed data. A scalar mapping key keeps its source text. -/
 def typed : YamlValue → Schema.YamlType
-  | .scalar s => scalarType s
+  | .scalar s => Schema.scalarType s
   | .alias name => .str ("*" ++ name)
   | .sequence _ items _ _ => .seq (goItems items.toList []).toArray
   | .mapping _ pairs _ _ => .map (goPairs pairs.toList []).toArray

@@ -15,13 +15,15 @@ if they aren't already installed. Then, from the repository root:
 
 ```sh
 npm --prefix site-smgen ci --ignore-scripts
-LEAN_BRIDGE_SITE_BASE=/lean-bridge/ npm --prefix site-smgen run build
+export $(node site/deployment-env.mjs)
+npm --prefix site-smgen run build
 npm --prefix site-smgen test
 npm --prefix site-smgen run preview
 ```
 
-Open the loopback URL printed by the preview server. Omit
-`LEAN_BRIDGE_SITE_BASE` to build at the domain root. Rerun the build after
+Open the loopback URL printed by the preview server. The `export` line builds
+for the published address in `site/deployment.mjs`. Skip it in a new shell to
+build at the domain root. Rerun the build after
 editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chromium at
 `/usr/bin/chromium`, or Playwright's Chromium (`npx playwright install chromium`).
 

@@ -170,6 +170,8 @@ After publication, download the released bytes and run the matching [consumer ex
 
 Use [prepared-release verification](consume/receive-package.md) for the record actually supplied with a package.
 
+For a signed release, share the signer-policy SHA-256, signed subject path, and package coordinate through a channel independent of the download. For example, your release team can review them in the application's deployment configuration. Recipients obtain the CLI and its reviewed checksum separately from the Lean Bridge maintainers or their tools administrator. Never ask recipients to execute a verifier shipped with the files it checks.
+
 ## Current publication prerequisites
 
 Only npm has an installed adapter for the shared registry transaction. Ordinary npm authors configure their registry and signing authority through [the npm guide](publish/npm.md#publish-an-ordinary-component); the runtime must already exist at its exact registry identity. Native Perl builds CPAN archives for operator upload to PAUSE.

@@ -56,7 +56,7 @@ npm run verify:release-receipt -- \
   --policy trusted-publication-signer-policy.json
 ```
 
-Each published archive also receives a copied Node-only verifier, the signed receipt, and the public signer policy. Consumers can verify one archive without Lean or the full gate directory. Give them the policy's SHA-256 through an independent trusted channel. The [release receipt guide](../evidence/release-receipt.md) gives the exact per-archive command and subject selection.
+Give recipients the signed receipt, its hash sidecar, and the public signer policy. Supply the expected signer-policy SHA-256, package coordinate, and signed subject path through an independent trusted channel. Recipients use a [separately installed CLI](../consume/receive-package.md#install-the-verifier-cli), even for offline checks. The [release receipt guide](../evidence/release-receipt.md) gives the exact per-archive command and subject selection.
 
 An adjacent unsigned policy cannot authenticate itself. The archive verifier checks that the supplied policy matches the trusted policy hash before accepting the receipt's signer.
 
