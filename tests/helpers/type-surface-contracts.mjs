@@ -10,9 +10,10 @@ import { typeSurfaceEvidenceSourcePaths } from "../../src/adoption/type-surface-
 
 const [, irSchemaPath, consumersPath] = typeSurfaceEvidenceSourcePaths;
 
-// Unique live paths outside docs/evidence, including the npm reference tools.
+// The installed references add 92 fixtures and three reference tools/tests
+// to the 2,665 unique live paths outside docs/evidence.
 // Historical receipts retain their own counts at the time of capture.
-export const currentLiveSourceCount = 2665;
+export const currentLiveSourceCount = 2760;
 
 /**
  * Parse the binding-IR schema and consumer contracts exactly as
