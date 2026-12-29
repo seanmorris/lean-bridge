@@ -212,6 +212,16 @@ export async function checkLab(page, slug)
 			await headline(/^Parsed · 1 document/);
 			await press('Written back');
 			await host.locator('[data-view] pre').filter({ hasText: 'run: |' }).waitFor();
+			await press('JavaScript');
+			await host.locator('[data-view] pre').filter({ hasText: '["jobs"]' }).waitFor();
+			await press('Live View');
+			await host.locator('[data-view] pre').filter({ hasText: 'New document' }).waitFor();
+			await host.locator('[data-view] input').fill('retries: 77');
+			await press('Preview edit in Lean');
+			const preview = host.locator('[data-view] pre').filter({ hasText: '77' });
+			await preview.waitFor();
+			assert.match(await preview.textContent(), /Original after editing[\s\S]+jobs[\s\S]+New document[\s\S]+retries/);
+			await press('Written back');
 			await press('Two documents');
 			await headline(/^Parsed · 2 documents/);
 			await press('Missing bracket');

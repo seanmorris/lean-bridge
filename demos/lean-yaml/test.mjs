@@ -3,7 +3,8 @@ import { text, typed } from "./oracle-results.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { canonical, limits, normalize, parse } from "./runtime.mjs";
+import { canonical, limits, normalize, parse, parsePlain } from "./runtime.mjs";
+import { displayPlain, plainDocuments } from "./plain.mjs";
 import { samples } from "./samples.mjs";
 import { scenarios } from "./scenario.mjs";
 import { countValues, errorLine, inline, outline } from "./view.mjs";
@@ -235,4 +236,45 @@ test("an error's line is offered only when the text has that line", () => {
 	assert.equal(errorLine("tab character in indentation at line 1, column 0", "tasks:\n\t- lint\n"), 1);
 	assert.equal(errorLine("input has more than 4096 tokens", "a: 1\n"), null);
 	assert.equal(errorLine("invalid implicit key at line 9", "a: 1\n"), null);
+});
+
+test("plain documents keep scalar keys, integers, special floats and document boundaries", () => {
+	const input = "---\n__proto__: {constructor: 9007199254740993}\ntrue: [null, .nan, .inf, -.inf, -0.0]\n01: false\n---\n[one, two]\n";
+	const { ok: documents } = parsePlain(input);
+	assert.equal(documents.length, 2);
+	const [map, array] = documents;
+	assert.equal(Object.getPrototypeOf(map), null);
+	assert.equal(Object.getPrototypeOf(map.__proto__), null);
+	assert.equal(map.__proto__.constructor, 9007199254740993n);
+	assert.deepEqual(map.true, [null, NaN, Infinity, -Infinity, -0]);
+	assert.equal(map["01"], false);
+	assert.deepEqual(array, ["one", "two"]);
+	assert.match(displayPlain(documents), /9007199254740993n/u);
+	assert.match(displayPlain(documents), /NaN, Infinity, -Infinity, -0/u);
+	assert.deepEqual(parsePlain("bad: ["), parse("bad: ["));
+});
+
+test("plain conversion refuses collisions and collection keys without losing the typed result", () => {
+	for(const [input, message] of [["a: 1\na: 2\n", /Duplicate/u], ["? [a, b]\n: value\n", /complex/u]])
+	{
+		const typedResult = parse(input);
+		assert.equal(typedResult.ok[0].kind, "map");
+		assert.match(parsePlain(input).error, message);
+		assert.deepEqual(parse(input), typedResult);
+	}
+	const { ok: [keys] } = parsePlain("é: 1\ne\u0301: 2\nhasOwnProperty: 3\n");
+	assert.equal(keys.é, 1n);
+	assert.equal(keys["e\u0301"], 2n);
+	assert.equal(keys.hasOwnProperty, 3n);
+});
+
+test("plain projection uses an explicit work stack and recovers at its depth boundary", () => {
+	const nest = value => ({ kind: "seq", items: [value] });
+	let value = { kind: "int", n: 3n };
+	for(let i = 0; i < 1024; i++) value = nest(value);
+	let result = plainDocuments({ ok: [value] }).ok[0];
+	for(let i = 0; i < 1024; i++) result = result[0];
+	assert.equal(result, 3n);
+	assert.match(plainDocuments({ ok: [nest(value)] }).error, /limit/u);
+	assert.deepEqual(parsePlain("42"), { ok: [42n] });
 });

@@ -14,6 +14,59 @@ This demo runs [L4YAML 0.7.0](https://github.com/nasa-jpl/L4YAML/tree/d5cf364dd6
 
 `normalize` and `canonical` read their own text back with L4YAML's `parseYaml` and return an error if it does not parse, or if any document's scalar text, item order, or structure changed. Tags, anchors, and formatting are not compared.
 
+## Plain values and live Views
+
+The demo's `runtime.mjs` adds `parsePlain(input)`. It returns `{ ok: documents }` or
+`{ error: message }`. Each document is a null-prototype object, an array, or a scalar.
+Integers are `bigint`. The usual JavaScript floating-point values preserve negative
+zero, infinities and NaN. Scalar keys keep their exact spelling, including
+`__proto__`. Check keys with `Object.hasOwn`. For duplicate or collection keys,
+use `parse` and inspect the ordered pairs.
+
+The optional owned package keeps a stream in Lean. The Live View tab loads it on
+demand in the worker. It passes a replacement document back to Lean, snapshots
+both versions and disposes their owners before posting the display text.
+
+```js
+import bindings from "@lean-bridge/yaml-views";
+import { yamlViews } from "./views/api.mjs";
+
+const views = yamlViews(bindings);
+const result = views.parse("tasks: [lint, test]\n");
+try {
+  const tasks = result.unwrap().at(0).get("tasks");
+  const edited = tasks.withIndex(0, tasks.at(1));
+  try {
+    console.log(tasks.at(0).snapshot());  // { kind: "str", s: "lint" }
+    console.log(edited.at(0).snapshot()); // { kind: "str", s: "test" }
+  } finally {
+    edited.dispose();
+  }
+} finally {
+  result.dispose();
+}
+```
+
+`unwrap()` throws on a parse error. It borrows the sequence of documents.
+`at`, `keyAt`, `get` and `entries` borrow children from the same owner. An absent
+entry yields `undefined`. Use `retain()` to keep an independent owner. Dispose
+each retained or edited root. `withKey` and `withIndex` require a live replacement
+from the same instance. Invalid edits leave the original unchanged.
+
+For an independent build, stage the companion with
+`node demos/lean-yaml/views/stage.mjs L4YAML_CHECKOUT WORK/source`. Build
+that project for npm into `WORK/release`, then run
+`node demos/lean-yaml/bundle.mjs WORK --views`. The bundler verifies the
+receipt, installs the archives offline without lifecycle scripts, runs the
+installed checks and compares the shared runtime bytes before writing assets.
+
+To measure composition, install both component archives and their matching
+runtime into one empty Node project. Copy `views/api.mjs` and
+`views/benchmark.mjs` beside its package manifest and run
+`node --expose-gc benchmark.mjs`. It alternates order after eight warmups and
+records 31 samples per operation. The heap delta includes retained JS state and
+measurement storage. It cannot establish a leak or bound Lean allocations.
+
 ## Limits the wrapper sets
 
 | Limit | Value | Checked |
