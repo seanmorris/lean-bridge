@@ -105,7 +105,7 @@ async function copyYamlDemo(views)
 	if(views)
 	{
 		await check(join(root, 'demos/lean-yaml/Yaml.lean'), digests[slug + '/Yaml.lean']);
-		for(const file of ['YamlViews.lean', 'api.mjs', 'lean-bridge.exports.json'])
+		for(const file of ['YamlViews.lean', 'api.mjs', 'read-cache.mjs', 'lean-bridge.exports.json'])
 			await check(join(root, 'demos/lean-yaml/views', file), digests[slug + '/' + file]);
 	}
 	await cp(notice, join(assets, 'constraints', target, 'LICENSE.txt'));

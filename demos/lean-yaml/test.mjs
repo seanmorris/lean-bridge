@@ -346,7 +346,10 @@ test("borrowed YAML reads reuse live leases, bound misses and retry failures", (
 test("worker borrows share one ID and cached reads need no messages", async () => {
 	const resource = () => ({ disposed: false, dispose: () => true });
 	const dispatch = serveYamlViews({
-		openStream: () => ({ ok: resource() })
+		kind: () => "finite"
+		, size: () => 0n
+		, snapshot: () => ({ kind: "float", f: { kind: "finite", f: -0 } })
+		, openStream: () => ({ ok: resource() })
 		, lookup: (_, key) => ({ ok: key === "x" ? { tag: "some", value: resource() } : { tag: "none" } })
 		, close: () => true
 	});
@@ -369,9 +372,82 @@ test("worker borrows share one ID and cached reads need no messages", async () =
 		assert.equal(await owner.get("y"), undefined);
 		assert.equal(await owner.get("y"), undefined);
 		assert.deepEqual(responses, [1, 2, 2, undefined]);
+		for(let i = 0; i < 3; ++i)
+		{
+			assert.equal(await first.kind(), "finite");
+			assert.equal(await first.size(), 0);
+			const copy = await first.snapshot();
+			assert.equal(copy.f.f, -0);
+			copy.f.f = 5;
+		}
+		for(const op of ["kind", "size", "snapshot"])
+			await assert.rejects(first[op]({ signal: AbortSignal.abort() }), { name: "AbortError" });
+		assert.equal(responses.length, 7);
 		await owner.dispose();
+		for(const op of ["kind", "size", "snapshot"])
+			await assert.rejects(first[op](), ReferenceError);
 		await assert.rejects(owner.get("x"), ReferenceError);
 	}
 	finally
 	{ await connection.close(); }
+});
+
+test("View metadata retries failures and checks the handle even on a hit", () => {
+	const resource = { disposed: false, dispose: () => true };
+	let sizes = 0, kinds = 0;
+	const root = yamlViews({
+		openStream: () => ({ ok: resource })
+		, size: () => {
+			if(++sizes === 1) throw new Error("allocation failed");
+			return 0n;
+		}
+		, kind: () => { ++kinds; return "null"; }
+	}).parse("");
+	const view = root.unwrap();
+	assert.throws(() => view.size, /allocation failed/u);
+	assert.deepEqual([view.size, view.kind, view.size, view.kind], [0, "null", 0, "null"]);
+	assert.deepEqual([sizes, kinds], [2, 1]);
+	resource.disposed = true;
+	assert.throws(() => view.size, ReferenceError);
+	assert.throws(() => view.kind, ReferenceError);
+	root.dispose();
+});
+
+test("View snapshot caching is bounded and keeps mutable copies detached", () => {
+	for(const [sample, cached] of [
+		[{ kind: "null" }, true]
+		, [{ kind: "bool", b: false }, true]
+		, [{ kind: "float", f: { kind: "finite", f: -0 } }, true]
+		, [{ kind: "float", f: { kind: "inf", positive: false } }, true]
+		, [{ kind: "float", f: { kind: "nan" } }, true]
+		, [{ kind: "int", n: -(1n << 63n) }, true]
+		, [{ kind: "int", n: (1n << 63n) - 1n }, true]
+		, [{ kind: "int", n: -(1n << 63n) - 1n }, false]
+		, [{ kind: "int", n: 1n << 63n }, false]
+		, [{ kind: "str", s: "🌍".repeat(64) }, true]
+		, [{ kind: "str", s: "🌍".repeat(64) + "x" }, false]
+		, [{ kind: "seq", items: [] }, false]
+		, [{ kind: "map", pairs: [] }, false]
+	]) {
+		let calls = 0;
+		const owner = yamlViews({
+			openStream: () => ({ ok: { disposed: false, dispose: () => true } })
+			, snapshot: () => {
+				if(++calls === 1) throw new Error("snapshot failed");
+				return structuredClone(sample);
+			}
+		}).parse("");
+		const view = owner.unwrap();
+		assert.throws(() => view.snapshot(), /snapshot failed/u);
+		for(let i = 0; i < 3; ++i)
+		{
+			const copy = view.snapshot();
+			assert.deepEqual(copy, sample);
+			if(copy.f) copy.f.kind = "changed";
+			copy.kind = "changed";
+		}
+		assert.equal(calls, cached ? 2 : 4);
+		owner.dispose();
+		assert.throws(() => view.snapshot(), ReferenceError);
+	}
 });

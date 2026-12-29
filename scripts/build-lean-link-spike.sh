@@ -237,11 +237,25 @@ compile_main_objects() {
     -c "$SOURCE_DIR/component_scalar.cpp" -o "$output_dir/component_scalar.o"
 }
 
+# Scope the compiler change to dynamic main links. Only this scratch
+# directory is mutable, including with a read-only archive-based SDK.
+link_scratch=$(mktemp -d)
+trap 'rm -rf -- "$link_scratch"' EXIT
+link_compiler="$link_scratch/compiler"
+node --input-type=module - "$LEAN_WASM_PROJECT_ROOT" "$LEAN_WASM_EMSDK" "$link_compiler" <<'NODE' > "$AUDIT_DIR/emscripten-lookup.json"
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+const [root, sdk, output] = process.argv.slice(2);
+const { stageLookup } = await import(pathToFileURL(join(root, "src/build/emscripten-lookup.mjs")));
+console.log(JSON.stringify(await stageLookup(join(sdk, "upstream/emscripten"), output)));
+NODE
+
 build_main() {
   local output_dir=$1
   shift
   compile_main_objects "$output_dir"
-  em++ \
+  EM_CONFIG="${EM_CONFIG:-$LEAN_WASM_EMSDK/.emscripten}" EM_CACHE="$link_compiler/cache" \
+    "$link_compiler/em++" \
     "$output_dir/main.o" \
     "$output_dir/runtime_lifecycle.o" \
     "$output_dir/component_scalar.o" \
@@ -254,6 +268,7 @@ build_main() {
     "$@" \
     "${MAIN_FLAGS[@]}" \
     -o "$output_dir/main.mjs"
+  grep -Fq 'propertyIsEnumerable.call(lib.exports,' "$output_dir/main.mjs"
 }
 
 for library in "${LEAN_LIBRARIES[@]}"; do

@@ -44,6 +44,11 @@ const run = ({ size, input, samplesUs }, save) => {
 		assert.equal(repeated.snapshot().n, BigInt(size - 1));
 		assert.equal(item.snapshot().n, 0n);
 		assert.equal(indexed.snapshot().n, 0n);
+		assert.equal(doc.kind, "map");
+		assert.equal(doc.size, size);
+		assert.equal(measure("repeatKind", batch, () => doc.kind), "map");
+		assert.equal(measure("repeatSize", batch, () => doc.size), size);
+		assert.equal(measure("repeatScalar", batch, () => first.snapshot()).n, BigInt(size - 1));
 	}
 	finally
 	{ root.dispose(); }

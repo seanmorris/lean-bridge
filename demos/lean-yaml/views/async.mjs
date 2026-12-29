@@ -1,4 +1,5 @@
 /** @file Promise-based access to a dedicated YAML View worker. */
+import { rememberScalar } from "./read-cache.mjs";
 
 /**
  * Own one Worker for the lifetime of this connection. Cancellation during a
@@ -14,11 +15,11 @@ export function connectYamlViews(worker, { timeoutMs = 30000 } = {})
 		throw new RangeError("Invalid YAML worker timeout");
 	const pending = new Map(), records = new WeakMap();
 	let last = 0, stopped = false, closing;
-	let children = new WeakMap();
+	let reads = new WeakMap();
 	const retire = error => {
 		if(stopped) return;
 		stopped = true;
-		children = new WeakMap();
+		reads = new WeakMap();
 		for(const call of pending.values()) call.finish(error);
 		worker.terminate();
 	};
@@ -78,14 +79,30 @@ export function connectYamlViews(worker, { timeoutMs = 30000 } = {})
 		const owner = parent ?? { closed: false };
 		const invoke = async (op, arg, replacement, options) =>
 			call(op, live(view), arg, replacement, options?.signal);
+		const slotsFor = target => {
+			let cache = reads.get(owner);
+			if(!cache) reads.set(owner, cache = new Map());
+			let slots = cache.get(target);
+			if(!slots) cache.set(target, slots = Object.create(null));
+			return slots;
+		};
+		const read = async (op, options) => {
+			const target = live(view);
+			const signal = options?.signal;
+			signal?.throwIfAborted();
+			const slots = slotsFor(target);
+			if(slots[op] !== undefined)
+				return op === "snapshot" ? structuredClone(slots.snapshot) : slots[op];
+			const value = await call(op, target, undefined, undefined, signal);
+			if(op === "snapshot") rememberScalar(slots, value);
+			else slots[op] = value;
+			return value;
+		};
 		const child = async (op, arg, options) => {
 			const target = live(view);
 			const signal = options?.signal;
 			signal?.throwIfAborted();
-			let cache = children.get(owner);
-			if(!cache) children.set(owner, cache = new Map());
-			let slots = cache.get(target);
-			if(!slots) cache.set(target, slots = Object.create(null));
+			const slots = slotsFor(target);
 			const slot = slots[op] ??= { hits: new Map(), miss: undefined };
 			const cached = slot.hits.get(arg);
 			if(cached !== undefined || (arg !== undefined && slot.miss === arg)) return cached;
@@ -114,9 +131,9 @@ export function connectYamlViews(worker, { timeoutMs = 30000 } = {})
 				yield [mapping ? await view.keyAt(i, options) : i, await view.at(i, options)];
 		}
 		const view = {
-			kind: options => invoke("kind", undefined, undefined, options)
-			, size: options => invoke("size", undefined, undefined, options)
-			, snapshot: options => invoke("snapshot", undefined, undefined, options)
+			kind: options => read("kind", options)
+			, size: options => read("size", options)
+			, snapshot: options => read("snapshot", options)
 			, at: (index, options) => child("at", index, options)
 			, keyAt: (index, options) => child("keyAt", index, options)
 			, get: (key, options) => child("get", key, options)
@@ -128,7 +145,7 @@ export function connectYamlViews(worker, { timeoutMs = 30000 } = {})
 		if(!parent) Object.defineProperty(view, "dispose", { value: async () => {
 			if(owner.closed) return false;
 			owner.closed = true;
-			children.delete(owner);
+			reads.delete(owner);
 			return call("dispose", id);
 		} });
 		records.set(view, { id, owner });

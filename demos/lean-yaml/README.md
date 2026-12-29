@@ -61,37 +61,30 @@ receipt, installs the archives offline without lifecycle scripts, runs the
 installed checks and compares the shared runtime bytes before writing assets.
 
 To measure composition, install both component archives and their matching
-runtime into one empty Node project. Copy `views/api.mjs` and
+runtime into one empty Node project. Copy `views/api.mjs`, `views/read-cache.mjs` and
 `views/benchmark.mjs` beside its package manifest and run
 `node --expose-gc benchmark.mjs`. It alternates order after eight warmups and
 records 31 samples per operation. The heap delta includes retained JS state and
 measurement storage. It cannot establish a leak or bound Lean allocations.
 
-### Experimental dynamic lookup
+### Measuring lookups
 
-To compare against an in-memory change to the pinned Emscripten 6.0.6
-loader, copy `views/installed.mjs` and `views/lookup-trial.mjs` into that
-same project. With Node 22.24.0, run the baseline and both sides of the
-comparison in fresh processes.
+The [View adapters](views/README.md#repeated-reads) reuse live children,
+metadata and small scalar snapshots. To time the first lookup on a parsed
+mapping separately from repeated reads, copy `views/lookup-benchmark.mjs`
+and `views/installed.mjs` into the same project and run both commands.
 
 ```sh
 node installed.mjs
-node --import ./lookup-trial.mjs installed.mjs
-node --import ./lookup-trial.mjs --expose-gc benchmark.mjs > trial-before.json
-node --expose-gc benchmark.mjs > baseline.json
-node --import ./lookup-trial.mjs --expose-gc benchmark.mjs > trial-after.json
+node lookup-benchmark.mjs
 ```
 
-The measured loader enumerates all exported symbols on each dynamic lookup.
-The trial preserves the enumerable own-property and stub checks. It computes
-the symbol index only when registering a function for the first time. There
-is no persistent address cache. A different loader digest stops the trial.
-
-Keep trial results separate from installed qualification. The hook modifies
-one module in memory for that process. Package archives, runtime files,
-published gallery assets and engine pins stay unchanged. Shipping a loader
-change requires a source-level SDK fix, rebuilt runtimes and qualification
-of dynamic loading, shared heaps, callbacks and threaded workers.
+The shared JavaScript runtime defers export enumeration until it needs to
+register a new function. This happens when building the runtime. No Node
+import hook is needed. Use the [paired loader test](../../integrations/emscripten/README.md#paired-benchmark)
+to measure the loader with the same YAML adapters and Wasm on both sides.
+An older runtime archive has a different identity. Install both YAML
+packages with the matching runtime from the same build.
 
 ## Limits the wrapper sets
 

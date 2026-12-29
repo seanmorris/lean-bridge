@@ -7,7 +7,7 @@ export EM_CONFIG="${EM_CONFIG:-$sdk/.emscripten}"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 node check.mjs "$sdk/upstream/emscripten/src/lib/libdylink.js"
-node --input-type=module -e 'import {stageLookup} from "./lookup.mjs"; await stageLookup(process.argv[1], process.argv[2])' "$sdk/upstream/emscripten" "$work/compiler"
+node --input-type=module -e 'import {stageLookup} from "../../src/build/emscripten-lookup.mjs"; await stageLookup(process.argv[1], process.argv[2])' "$sdk/upstream/emscripten" "$work/compiler"
 export EM_CACHE="$work/compiler/cache"
 export EMCC_CORES="${EMCC_CORES:-4}"
 export PATH="$work/compiler:$PATH"

@@ -5,6 +5,7 @@ import {fileURLToPath} from "node:url";
 import {canonicalJson,sha256} from "../capsule/node.mjs";
 import {generateOwnedWasmBroker} from "../backends/javascript/owned-wasm-broker.mjs";
 import {readTaskInputs,taskInputsName,taskInputPaths,taskStamp,taskProfile} from "../release/javascript-wasm-task-inputs.mjs";
+import {stageLookup} from "./emscripten-lookup.mjs";
 import {processBuildRunner} from "./process-runner.mjs";
 import {wasmLeasePrefix,wasmTaskLedgerHeader,wasmTaskLedgerSource} from "./javascript-wasm-task-ledger.mjs";
 import {identifyJavaScriptWasmCompiler,javascriptWasmTargetHeaders,javascriptWasmOwnedPins} from "./javascript-wasm-toolchain.mjs";
@@ -53,7 +54,7 @@ export const prepareTaskSdk=async options => {
 	{
 		const environment={...options.environment,EMSDK: sdk,EM_CONFIG: join(sdk,".emscripten"),EMCC_CORES: "1",BINARYEN_CORES: "1",LANG: "C",LC_ALL: "C"};
 		for(const k of ["CFLAGS","CPPFLAGS","CXXFLAGS","CPATH","C_INCLUDE_PATH","CPLUS_INCLUDE_PATH","LIBRARY_PATH","COMPILER_PATH","GCC_EXEC_PREFIX","LDFLAGS","EMCC_CFLAGS","CCC_OVERRIDE_OPTIONS"]) delete environment[k];
-		const run=(command,args) => processBuildRunner.capture({command,args,cwd: work,env: environment,signal});
+		const run=(command,args,env=environment) => processBuildRunner.capture({command,args,cwd: work,env,signal});
 		const compiler=await identifyJavaScriptWasmCompiler({sdkRoot: sdk,run});
 		const headers=Object.fromEntries(await Promise.all(javascriptWasmTargetHeaders.map(async n => [n,await readFile(join(core,"include/lean",n))])));
 		const hashes=async () => ({core: sha256(await readFile(rt)),uv: sha256(await readFile(uv)),init: sha256(await readFile(init))});
@@ -98,7 +99,9 @@ export const prepareTaskSdk=async options => {
 		roots.push("lean_initialize_runtime_module");
 		roots.sort();
 		await writeFile(join(work,"roots.json"),JSON.stringify(roots.map(name => "_"+name)),{flag: "wx"});
-		await run(join(sdk,"upstream/emscripten/emcc"),[...flags
+		const staged=join(work,"compiler");
+		const lookup=await stageLookup(join(sdk,"upstream/emscripten"),staged);
+		await run(join(staged,"emcc"),[...flags
 			, "-I."
 			, "-I"
 			, join(core,"include")
@@ -114,12 +117,15 @@ export const prepareTaskSdk=async options => {
 			, "task-resource-ledger.c"
 			, rt,uv,init
 			, "-sEXPORTED_FUNCTIONS=@roots.json"
-			, "-o","task.mjs"]);
+			, "-o","task.mjs"],{...environment,EM_CACHE: join(staged,"cache")});
 		if(canonicalJson(libs)!==canonicalJson(await hashes()) || canonicalJson(compiler)!==canonicalJson(await identifyJavaScriptWasmCompiler({sdkRoot: sdk,run}))) throw new Error("Task SDK inputs changed during the link");
 		const dir=join(work,"output"); await mkdir(dir);
 		const files=new Map(Object.entries(headers)); files.set("LICENSE.lean",await readFile(join(target,"source/LICENSE")));
 		for(const name of ["task.mjs","task.wasm"]) files.set(name,await readFile(join(work,name)));
+		if(!files.get("task.mjs").includes("propertyIsEnumerable.call(lib.exports,"))
+			throw new Error("Missing deferred dynamic lookup in the task loader");
 		const recipe=sha256(canonicalJson({flags
+			, lookup
 			, roots
 			, leaseHeader: sha256(leaseHeader)
 			, leaseSource: sha256(leaseSource)

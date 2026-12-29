@@ -1,4 +1,5 @@
 /** @file JavaScript companion for the installed owned Lean YAML package. */
+import { rememberScalar } from "./read-cache.mjs";
 
 const unwrap = result => {
 	if(Object.hasOwn(result, "error")) throw new TypeError(result.error);
@@ -71,9 +72,17 @@ export function yamlViews(api)
 		class BorrowedView
 		{
 			/** Read the selected constructor. */
-			get kind() { return api.kind(handle(view)); }
+			get kind()
+			{
+				const h = handle(view);
+				return owner.leases.get(h).kind ??= api.kind(h);
+			}
 			/** Count children. */
-			get size() { return Number(api.size(handle(view))); }
+			get size()
+			{
+				const h = handle(view);
+				return owner.leases.get(h).size ??= Number(api.size(h));
+			}
 			/**
 			 * Borrow the item or mapping value at a position.
 			 *
@@ -99,7 +108,15 @@ export function yamlViews(api)
 				for(let i = 0; i < n; i++) yield [mapping ? view.keyAt(i) : i, view.at(i)];
 			}
 			/** Decode a detached typed copy of this subtree. */
-			snapshot() { return api.snapshot(handle(view)); }
+			snapshot()
+			{
+				const h = handle(view);
+				const cache = owner.leases.get(h);
+				if(cache.snapshot) return structuredClone(cache.snapshot);
+				const value = api.snapshot(h);
+				rememberScalar(cache, value);
+				return value;
+			}
 			/** Keep a separate owner after the original root closes. */
 			retain() { return own(handle(view).retain()); }
 			/**

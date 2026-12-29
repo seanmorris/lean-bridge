@@ -26,7 +26,13 @@ try
 	assert.equal(await doc.get("absent"), undefined);
 	assert.equal(await tasks.at(2), undefined);
 	await assert.rejects(tasks.at(-1), RangeError);
+	const retries = await doc.get("retries");
+	(await retries.snapshot()).n = 0n;
+	assert.equal((await retries.snapshot()).n, 9007199254740993n);
 	const stopped = AbortSignal.abort();
+	await assert.rejects(tasks.kind({ signal: stopped }), { name: "AbortError" });
+	await assert.rejects(tasks.size({ signal: stopped }), { name: "AbortError" });
+	await assert.rejects(retries.snapshot({ signal: stopped }), { name: "AbortError" });
 	await assert.rejects(doc.get("tasks", { signal: stopped }), { name: "AbortError" });
 	await assert.rejects(doc.get("absent", { signal: stopped }), { name: "AbortError" });
 	assert.equal(await doc.get("tasks"), tasks);
@@ -44,6 +50,9 @@ try
 	assert.equal(await left.dispose(), true);
 	assert.equal(await left.dispose(), false);
 	await assert.rejects(tasks.snapshot(), ReferenceError);
+	await assert.rejects(tasks.size(), ReferenceError);
+	await assert.rejects(tasks.kind(), ReferenceError);
+	await assert.rejects(retries.snapshot(), ReferenceError);
 	await assert.rejects(doc.get("tasks"), ReferenceError);
 	await assert.rejects(doc.get("absent"), ReferenceError);
 	await assert.rejects(edited.withKey("expired", replacement), ReferenceError);

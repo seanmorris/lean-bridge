@@ -1,6 +1,7 @@
 # YAML Views
 
 Use the installed owned package with `yamlViews(bindings)` from `api.mjs`.
+Keep `read-cache.mjs` beside both `api.mjs` and `async.mjs`.
 The ordinary copy API remains available. A synchronous parse returns an
 owner whose `unwrap()` borrows the stream. Keep the owner until all reads
 finish and dispose it in a `finally` block.
@@ -13,15 +14,27 @@ and compares the exact key text. Iteration, positional reads and snapshots
 still use the original ordered pairs, including duplicate and complex keys.
 
 For each parent, `get`, `at` and `keyAt` reuse successful borrows until
-the owner is disposed. A repeated read checks the lease and needs no Wasm
-call or worker message. Each operation also remembers one missing position
+the owner is disposed. Each operation also remembers one missing position
 or short key (up to 128 UTF-16 code units). Distinct children still consume
 resource slots. A retained or edited owner has its own lifetime and cache.
-Every `snapshot()` makes a fresh copy.
 
-Run `node lookup-benchmark.mjs` beside the installed package and `api.mjs`
-for first, distinct and repeated reads on 1, 128 and 512 keys. The report
-uses microseconds per read. It excludes parsing, snapshots and disposal.
+Both adapters remember the first successful `size` and `kind` reads, including
+a size of zero. For `snapshot()`, they keep a private copy of null, boolean,
+float, signed 64-bit integer and short string values (up to 128 UTF-16 code
+units). Larger values and whole collections go back to Lean on every read.
+Every snapshot is detached, including nested float tags and signed zero.
+
+Cache hits still check liveness. A repeated synchronous `get` checks the
+parent and child handles, including lightweight Wasm status checks, without
+dispatching a component operation. Worker hits check the signal and local
+owner and send no message. Pending calls stay separate so each caller keeps
+its own cancellation behavior. A failed read can be retried while the owner
+is live. Closing the owner retires its cache.
+
+Run `node lookup-benchmark.mjs` beside the installed package, `api.mjs` and
+`read-cache.mjs` for first, distinct and repeated reads on 1, 128 and 512
+keys. The report gives microseconds per read, with parsing and disposal
+outside the timers. It measures scalar snapshots separately from lookups.
 Use `benchmark.mjs` with both packages for end-to-end timings.
 
 ## Dedicated workers

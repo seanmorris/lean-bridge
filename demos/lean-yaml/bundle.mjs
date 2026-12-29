@@ -55,7 +55,7 @@ execFileSync("npm", [
 // The installed package has to run the page's example before anything is bundled.
 if(views)
 {
-	for(const file of ["api.mjs", "installed.mjs"])
+	for(const file of ["api.mjs", "read-cache.mjs", "installed.mjs"])
 		await copyFile("demos/lean-yaml/views/" + file, work + "/" + file);
 }
 else await copyFile("demos/" + target + "/example.mjs", work + "/example.mjs");
@@ -105,7 +105,8 @@ const sources = (await readdir(source, { recursive: true, withFileTypes: true })
 // A Lake build inside the staged tree would add its outputs to the record. Stage a fresh tree instead.
 assert.ok(sources.every(file => !file.slice(source.length).includes("/.lake/")), "Bundle from a freshly staged source tree");
 for(const file of sources) digests[target + "/" + file.slice(source.length + 1)] = sha256(await readFile(file));
-if(views) digests[target + "/api.mjs"] = sha256(await readFile(work + "/api.mjs"));
+if(views) for(const file of ["api.mjs", "read-cache.mjs"])
+	digests[target + "/" + file] = sha256(await readFile(work + "/" + file));
 const served = [out + target + ".mjs", out + target + ".wasm"];
 for(const file of [...served, ...shared.map(file => "shared/" + file)])
 	digests[file] = sha256(await readFile(dist + "/" + file));

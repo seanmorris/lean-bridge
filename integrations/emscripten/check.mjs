@@ -1,13 +1,42 @@
 /** @file Differential checks for the pinned dlsym implementation without a Wasm table. */
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { runInNewContext } from "node:vm";
-import { deferLookup } from "./lookup.mjs";
+import { deferLookup, stageLookup } from "../../src/build/emscripten-lookup.mjs";
 
 const original = await readFile(process.argv[2], "utf8");
 const patched = deferLookup(original);
 assert.throws(() => deferLookup(original + "\n"), /Unrecognized/u);
 assert.throws(() => deferLookup(patched), /Unrecognized/u);
+
+// Exercise the private copy with read-only inputs and an aliased path.
+const root = await mkdtemp(join(tmpdir(), "lookup-check-"));
+const sdk = join(root, "sdk"), library = "src/lib/libdylink.js";
+const staged = join(root, "compiler");
+const directories = [sdk, join(sdk, "src"), join(sdk, "src/lib"), join(sdk, "cache")];
+try
+{
+	for(const dir of directories) await mkdir(dir);
+	await symlink(sdk, join(root, "alias"));
+	await writeFile(join(sdk, library), original + "\n");
+	await assert.rejects(stageLookup(sdk, staged), /Unrecognized/u);
+	await writeFile(join(sdk, library), original, "utf8");
+	await chmod(join(sdk, library), 0o444);
+	for(const dir of directories) await chmod(dir, 0o555);
+	await assert.rejects(stageLookup(sdk, join(root, "alias", "copy")), /outside/u);
+	await stageLookup(sdk, staged);
+	await assert.rejects(stageLookup(sdk, staged), { code: "EEXIST" });
+	await writeFile(join(staged, "cache", "private"), "ok");
+	assert.equal(await readFile(join(sdk, library), "utf8"), original);
+	assert.equal(await readFile(join(staged, library), "utf8"), patched);
+}
+finally
+{
+	for(const dir of directories) await chmod(dir, 0o755);
+	await rm(root, { recursive: true, force: true });
+}
 
 // Isolate the digest-checked loader's own implementation. Exercise all four
 // combinations of the two compile-time features that change symbol selection.
