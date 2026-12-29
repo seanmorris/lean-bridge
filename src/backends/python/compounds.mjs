@@ -7,7 +7,7 @@
 /**
  * Public constructors and aliases required by this package's copied types.
  *
- * @param model - Admitted Python projection.
+ * @param {{surface: {copies: {compound?: string}[]}, taggedOptions?: boolean}} model - Admitted Python projection.
  */
 export const pythonCompoundNames = model => [
 	...model.surface.copies.some(copy => copy.compound === "option")
@@ -18,7 +18,7 @@ export const pythonCompoundNames = model => [
 /**
  * Emit immutable tagged values rather than collapsing nested optional states.
  *
- * @param model - Admitted Python projection.
+ * @param {{surface: {copies: {compound?: string}[]}, taggedOptions?: boolean}} model - Admitted Python projection.
  */
 export const pythonCompoundPublic = model => {
 	const names = pythonCompoundNames(model);

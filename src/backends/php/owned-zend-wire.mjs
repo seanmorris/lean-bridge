@@ -5,6 +5,11 @@
  */
 import { phpGraphWire } from "./copied-graph-wire.mjs";
 
+/**
+ * Replace a unique generated wire fragment.
+ *
+ * @type {(source: string, before: string, after: string) => string}
+ */
 const replace = (source, before, after) => {
 	if(source.split(before).length !== 2) throw new TypeError("Owned Zend wire source anchor changed");
 	return source.replace(before, after);
@@ -14,8 +19,8 @@ const replace = (source, before, after) => {
  * Reuse the bounded graph conversion algorithm, with explicit ownership hooks
  * and the private owned ABI's canonical error-bit result tag.
  *
- * @param namespace - Exact generated PHP namespace.
- * @param recordInputs - Account for the root record above independently encoded fields.
+ * @param {string} namespace - Exact generated PHP namespace.
+ * @param {boolean} recordInputs - Account for the root record above independently encoded fields.
  */
 export const ownedZendPhpWire = (namespace,recordInputs = false) => {
 	let source = phpGraphWire;

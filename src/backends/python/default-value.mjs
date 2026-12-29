@@ -10,12 +10,17 @@
  */
 
 /**
+ * @typedef {{kind: "unit"|"option-none"} | {kind: "boolean", value: boolean} | {kind: "integer"|"string"|"char", value: string} | {kind: "option-some", value: PythonDefault}} PythonDefault
+ */
+
+/**
  * Render one canonical Binding IR default.
  *
- * @param value - Canonical default from Binding IR.
- * @param options - Host representation used by the selected Python surface.
- * @param options.taggedOptions - Preserve Option.some with the public `Some`
+ * @param {PythonDefault} value - Canonical default from Binding IR.
+ * @param {object} options - Host representation used by the selected Python surface.
+ * @param {boolean} [options.taggedOptions] - Preserve Option.some with the public `Some`
  * constructor used by ordinary copied packages.
+ * @returns {string} Exact Python source for the value.
  */
 export const renderPythonDefault = (value, { taggedOptions = true } = {}) => {
 	if(value.kind === "unit" || value.kind === "option-none") return "None";

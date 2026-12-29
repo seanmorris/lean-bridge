@@ -4,7 +4,7 @@
  * Service native owner requests until the specific suspended turn completes.
  * Only callback-bearing task channels can invoke a registration.
  *
- * @param idx - Checked callback slot, or null for an object-only future.
+ * @param {number|null} idx - Checked callback slot, or null for an object-only future.
  */
 export const witTurnFutureDrive=idx=>`          (func $drive (param $op i32) (param $key i32) (param $x i64) (param $y i64)
             (local $kind i32) (local $rc i32)
@@ -29,8 +29,8 @@ export const witTurnFutureDrive=idx=>`          (func $drive (param $op i32) (pa
  * owner parks when it needs the callback; only this component invokes the
  * defining guest. The consumer receives an ordinary canonical future.
  *
- * @param m - Source-checked task coordinates and private signature slot.
- * @param writer - Canonical future from the same source declaration.
+ * @param {{a:number, z:number, err:number, cb:number, idx:number, param:string, callbackParam:string}} m - Source-checked task coordinates and private signature slot.
+ * @param {string} writer - Canonical future from the same source declaration.
  */
 export const witTurnRelayGraph=(m,writer)=>{
 	const {a,z,err,cb,idx,param,callbackParam}=m,slots=[...new Set([a,z,err,cb])];

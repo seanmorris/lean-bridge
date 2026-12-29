@@ -7,16 +7,28 @@ import { createHash } from "node:crypto";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
+/**
+ * Quote a CSV field when delimiters are present.
+ *
+ * @type {(path: string) => string}
+ */
 const field = path => /[",\r\n]/u.test(path) ? `"${path.replaceAll('"', '""')}"` : path;
 
 /**
  * Record each staged regular file; the RECORD row itself has no hash or size.
  *
- * @param wheelRoot - Private wheel staging directory.
- * @param distInfo - Metadata directory relative to the root.
+ * @param {string} wheelRoot - Private wheel staging directory.
+ * @param {string} distInfo - Metadata directory relative to the root.
  */
 export const writeWheelRecord = async (wheelRoot, distInfo) => {
 	const lines = [];
+	/**
+	 * Hash each regular file in the staged directory tree.
+	 *
+	 * @param {string} directory - Absolute staging directory.
+	 * @param {string} prefix - Relative wheel entry prefix.
+	 * @returns {Promise<void>} Completion of all directory entries.
+	 */
 	const visit = async (directory, prefix) => {
 		const entries = await readdir(directory, { withFileTypes: true });
 		for(const entry of entries.sort((a, b) => a.name.localeCompare(b.name)))
