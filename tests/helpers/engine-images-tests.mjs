@@ -31,7 +31,7 @@ const audit = workflow=>{
 	assert.match(workflow,/\npermissions:\n {2}contents: read\n\n/u);
 	assert.doesNotMatch(workflow,/packages:|secrets\.|continue-on-error|\sinputs\.|ghcr\.io|pull_request|workflow_run|\|\| true/u);
 	for(const requirement of [
-		"branches: [codex/locked-engines-2523, codex/qualified-integration]"
+		"branches: [codex/locked-engines-2523, codex/owned-publication-qualification]"
 		, "needs: [prepare, first]"
 		, "steps: *qualification"
 		, "nix build --no-link --rebuild"

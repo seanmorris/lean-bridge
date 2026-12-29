@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "bc8baace7fbfda68684ca0e51c20c2562395e27f",
+  "release": "22ae9a54bbb82a74e2fae210f298fb432771a115",
   "schemaVersion": 1,
   "updates": [
     {
@@ -3215,10 +3215,10 @@
       "previousSha256": "f3ecc2879fc8f588df7c88a9235264a7b2e1b66f251fe840b556ce87def75256"
     },
     {
-      "currentSha256": "b1717c3d327294f75c75dcc301e64498fb34688d4156d867261e64d539f24afb",
+      "currentSha256": "2c0008593ee164fe19aab62f0261922741489ec815c91eb14ecde10dfcb2300d",
       "edits": [
         {
-          "current": "## Prebuilt engine images\n\nNo images are pinned in [the CLI’s pin file](engine-images.json) yet. Docker still uses the source builder by default. A pin names an engine, its Nix store path, the hash of its inputs, and the registry digest. Docker pulls a matching image by digest and runs it without a network. A missing or outdated pin selects the source builder; a failed image run stops the build.\n\nUse `LEAN_BRIDGE_ENGINE_IMAGES=off` to test the source builder. A custom builder image or an explicit cache policy of `off` or `refresh` also bypasses prebuilt images. The test harness uses `LEAN_BRIDGE_ENGINE_IMAGE_PINS` for a temporary loopback registry. This setting chooses code that runs the compiler. Only use a pin file you trust.\n\n### Qualify a change\n\n[Engine images](../.github/workflows/engine-images.yml) runs manually or on the dedicated `codex/locked-engines-2523` and `codex/qualified-integration` branches. It has no registry write permission. One job prepares a CLI archive. Every runner verifies its checksum before installation.\n\n1. Test the component, base native, PHP-Wasm, and npm effects engines first.\n2. Run the managed, JVM, Rust, WIT, and full native engines, plus a mixed-target control using the ordinary builder.\n3. Check all ten reports against the same Git revision, CLI, engine inputs, and run ID. A missing report, a skipped client, or an unsuccessful stage blocks qualification.\n\nThe image jobs rebuild locally built derivations, compare two image streams, and check the digest in a loopback registry. Each scenario calls the installed CLI’s `publish --dry-run` with Docker and Nix, compares both pairs of clean builds, verifies the receipt, installs the archives, and runs the consumer. Host publication and a damaged archive must fail. The reports distinguish first engine compilation, loopback image transfer, local image inspection, each dry run, and each clean build. Loopback transfer time is not an estimate of internet download speed.\n\nThe owned npm build checks the transport on the raw engine report. Its release manifest, archived report and provenance identify the compiler as `locked-nix` so both routes produce identical files. The build result and run evidence retain the actual transport. Existing releases with matching transport-specific metadata remain verifiable.\n\n### Release review\n\nThe [release template](engine-images-release.yml.disabled) cannot run in its current location. Enabling it requires a separate review, explicit approval, and a protected `engine-release` environment. Use a successful manual qualification of the exact protected master commit. Independently review the SHA-256 of `qualification.json`. The release job must reproduce each stream and digest before it can push and read the manifest back anonymously. A new private package will fail anonymous readback.\n\nOnly after that review, on a clean checkout of the qualified commit, collect all nine publication records and run:\n\n```sh\nnode scripts/pin-engine-images.mjs qualification.json \"$APPROVED_SHA256\" published/*.json\ngit diff -- containers/engine-images.json\n```\n\nThe importer validates local records against the approved evidence. It does not contact the registry or establish who supplied those files. Review the change separately before committing any pins.\n\n",
+          "current": "## Prebuilt engine images\n\nNo images are pinned in [the CLI’s pin file](engine-images.json) yet. Docker still uses the source builder by default. A pin names an engine, its Nix store path, the hash of its inputs, and the registry digest. Docker pulls a matching image by digest and runs it without a network. A missing or outdated pin selects the source builder; a failed image run stops the build.\n\nUse `LEAN_BRIDGE_ENGINE_IMAGES=off` to test the source builder. A custom builder image or an explicit cache policy of `off` or `refresh` also bypasses prebuilt images. The test harness uses `LEAN_BRIDGE_ENGINE_IMAGE_PINS` for a temporary loopback registry. This setting chooses code that runs the compiler. Only use a pin file you trust.\n\n### Qualify a change\n\n[Engine images](../.github/workflows/engine-images.yml) runs manually or on the dedicated `codex/locked-engines-2523` and `codex/owned-publication-qualification` branches. It has no registry write permission. One job prepares a CLI archive. Every runner verifies its checksum before installation.\n\n1. Test the component, base native, PHP-Wasm, and npm effects engines first.\n2. Run the managed, JVM, Rust, WIT, and full native engines, plus a mixed-target control using the ordinary builder.\n3. Check all ten reports against the same Git revision, CLI, engine inputs, and run ID. A missing report, a skipped client, or an unsuccessful stage blocks qualification.\n\nThe image jobs rebuild locally built derivations, compare two image streams, and check the digest in a loopback registry. Each scenario calls the installed CLI’s `publish --dry-run` with Docker and Nix, compares both pairs of clean builds, verifies the receipt, installs the archives, and runs the consumer. Host publication and a damaged archive must fail. The reports distinguish first engine compilation, loopback image transfer, local image inspection, each dry run, and each clean build. Loopback transfer time is not an estimate of internet download speed.\n\nThe owned npm build checks the transport on the raw engine report. Its release manifest, archived report and provenance identify the compiler as `locked-nix` so both routes produce identical files. The build result and run evidence retain the actual transport. Existing releases with matching transport-specific metadata remain verifiable.\n\n### Release review\n\nThe [release template](engine-images-release.yml.disabled) cannot run in its current location. Enabling it requires a separate review, explicit approval, and a protected `engine-release` environment. Use a successful manual qualification of the exact protected master commit. Independently review the SHA-256 of `qualification.json`. The release job must reproduce each stream and digest before it can push and read the manifest back anonymously. A new private package will fail anonymous readback.\n\nOnly after that review, on a clean checkout of the qualified commit, collect all nine publication records and run:\n\n```sh\nnode scripts/pin-engine-images.mjs qualification.json \"$APPROVED_SHA256\" published/*.json\ngit diff -- containers/engine-images.json\n```\n\nThe importer validates local records against the approved evidence. It does not contact the registry or establish who supplied those files. Review the change separately before committing any pins.\n\n",
           "previous": "",
           "start": 3810
         }
@@ -14526,6 +14526,28 @@
       "previousSha256": "bf9ca0e1a9021208982511c3c11d8d0ee294ccb8ac28cc3a1160f157166b6508"
     },
     {
+      "currentSha256": "273635f6ed9e60d2919984bc2721e6ee795d99962ac846acb902c674ed26e652",
+      "edits": [
+        {
+          "current": "import { lockedOwnedBackend } from \"./owned-javascript-release-evidence.mjs\";\n",
+          "previous": "",
+          "start": 901
+        },
+        {
+          "current": "/**\n * Match a clean build to the verified compiler and the actual invocation.\n * Older manifests name one specific transport and remain restricted to it.\n *\n * @param build One reproducibility report entry.\n * @param manifest Verified owned release manifest.\n */\nexport const matchesOwnedEngine = (build, manifest) => {\n\tif(build.engineIdentitySha256 !== manifest.engineIdentitySha256) return false;\n\tif(manifest.backend !== lockedOwnedBackend) return build.backend === manifest.backend;\n\tif(build.builder?.mode !== \"isolated\") return false;\n\treturn (build.backend === \"native-nix\" && build.builder.transport === \"nix\")\n\t\t|| (build.backend === \"docker-nix\" && build.builder.transport === \"docker\");\n};\n\n",
+          "previous": "",
+          "start": 6543
+        },
+        {
+          "current": "\tif(report.builds.some(build => !matchesOwnedEngine(build, release.manifest)))\n",
+          "previous": "\tif(report.builds.some(build => build.engineIdentitySha256 !== release.manifest.engineIdentitySha256 || build.backend !== release.manifest.backend))\n",
+          "start": 7501
+        }
+      ],
+      "path": "src/release/component-publication.mjs",
+      "previousSha256": "6d09c1b498cc7c723d403015e6b0eb4e407af756aa2e4c4cdc9060bcbb618c5d"
+    },
+    {
       "currentSha256": "3d3cbc15b760b7b0e0e14f3682ac7d3b46ba78ecec04f58872f506df337a32ff",
       "edits": [
         {
@@ -20881,7 +20903,7 @@
       "previousSha256": "778280ffbeb9d2db0d0e85db62773e213f68234a5746b07e07f644f4dfbc46ef"
     },
     {
-      "currentSha256": "3aef1c3fe3c29248887aeb61c8c200b3e068ca864e6f2dce18c7f843b46abeab",
+      "currentSha256": "2fa719ff5be1513a5cedb7f3d5c4263a92067e6686c283ed11ef486d9de77451",
       "edits": [
         {
           "current": "import { browserRuntimePath, leanToolchainPrefix } from \"./helpers/lean-toolchain.mjs\";\n",
@@ -20889,14 +20911,24 @@
           "start": 99
         },
         {
+          "current": "import { matchesOwnedEngine, verifyComponentPublication } from \"../src/release/component-publication.mjs\";\n",
+          "previous": "import { verifyComponentPublication } from \"../src/release/component-publication.mjs\";\n",
+          "start": 1307
+        },
+        {
+          "current": "test(\"owned publication authenticates each transport independently of the locked compiler identity\", () => {\n\tconst engineIdentitySha256 = \"a\".repeat(64);\n\tconst manifest = { engineIdentitySha256, backend: \"locked-nix\" };\n\tfor(const [backend, transport] of [[\"native-nix\", \"nix\"], [\"docker-nix\", \"docker\"]])\n\t{\n\t\tconst builder = { mode: \"isolated\", transport };\n\t\tconst build = { engineIdentitySha256, backend, builder };\n\t\tassert.ok(matchesOwnedEngine(build, manifest));\n\t\tassert.ok(matchesOwnedEngine(build, { ...manifest, backend }));\n\t\tassert.ok(!matchesOwnedEngine(build, { ...manifest, backend: transport === \"nix\" ? \"docker-nix\" : \"native-nix\" }));\n\t\tassert.ok(!matchesOwnedEngine({ ...build, engineIdentitySha256: \"b\".repeat(64) }, manifest));\n\t\tassert.ok(!matchesOwnedEngine({ ...build, builder: { ...builder, mode: \"host\" } }, manifest));\n\t\tassert.ok(!matchesOwnedEngine({ ...build, builder: undefined }, manifest));\n\t\tassert.ok(!matchesOwnedEngine({ ...build, builder: { ...builder, transport: transport === \"nix\" ? \"docker\" : \"nix\" } }, manifest));\n\t\tfor(const spoof of [\"pinned-author-sdk\", \"unknown\", \"locked-nix\"])\n\t\t\tassert.ok(!matchesOwnedEngine({ ...build, backend: spoof }, manifest));\n\t}\n});\n\n",
+          "previous": "",
+          "start": 1645
+        },
+        {
           "current": "\t\t, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? leanToolchainPrefix)\n",
           "previous": "\t\t, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? \".toolchains/elan/toolchains/leanprover--lean4---v4.32.2\")\n",
-          "start": 3697
+          "start": 4930
         },
         {
           "current": "\t\t, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? browserRuntimePath) };\n",
           "previous": "\t\t, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? \"build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser\") };\n",
-          "start": 3885
+          "start": 5118
         }
       ],
       "path": "tests/owned-javascript-publication.test.mjs",
@@ -22171,37 +22203,37 @@
       "previousSha256": "960fc813729e5fe3fc308b55618969279f9a483edfeb988610717487907a61da"
     },
     {
-      "currentSha256": "d16738e4f79b94d8297e2f2517bdf682c87d39d5909f1903a4ef6a32cf237a16",
+      "currentSha256": "d89c9db2840b2dd04d65f5e8e1871280287643f0bddbb0bac417ec11fa7e43fe",
       "edits": [
         {
-          "current": "const qualificationBranch = \"codex/locked-engines-2523, codex/qualified-integration\";\n",
+          "current": "const qualificationBranch = \"codex/locked-engines-2523, codex/owned-publication-qualification\";\n",
           "previous": "",
           "start": 1509
         },
         {
           "current": "\t, \"engine-images.yml\"\n",
           "previous": "",
-          "start": 1956
+          "start": 1966
         },
         {
           "current": "\t// A new dispatchable workflow needs a way to qualify its own introduction.\n\tif(name === \"engine-images.yml\")\n\t{\n\t\tassert.deepEqual(events, [\"workflow_dispatch\", \"push\"]);\n\t\tassert.equal(eventBody(block, \"push\").trim(), \"branches: [\" + qualificationBranch + \"]\", \"engine push refs\");\n\t\treturn;\n\t}\n",
           "previous": "",
-          "start": 4268
+          "start": 4278
         },
         {
           "current": "\tassert.equal(sources.size, 132, \"review every dispatchable workflow\");\n",
           "previous": "\tassert.equal(sources.size, 131, \"review every dispatchable workflow\");\n",
-          "start": 7056
+          "start": 7066
         },
         {
           "current": "\tassert.equal(nonSweepWorkflows.size, 20);\n",
           "previous": "\tassert.equal(nonSweepWorkflows.size, 19);\n",
-          "start": 7752
+          "start": 7762
         },
         {
           "current": "test(\"engine qualification rejects broad activation and release triggers\", async () => {\n\tconst name = \"engine-images.yml\";\n\tconst source = await readFile(workflowDirectory + \"/\" + name, \"utf8\");\n\tfor(const branch of [\"master\", \"'**'\", qualificationBranch + \", master\"])\n\t\tassert.throws(() => assertWorkflowTriggerPolicy(name, source.replace(qualificationBranch, branch)), /engine push refs/u);\n\tassert.throws(() => assertWorkflowTriggerPolicy(name, source.replace(\"  push:\", \"  pull_request:\")));\n});\n\n",
           "previous": "",
-          "start": 8346
+          "start": 8356
         }
       ],
       "path": "tests/workflow-trigger-policy.test.mjs",
