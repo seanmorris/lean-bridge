@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "22ae9a54bbb82a74e2fae210f298fb432771a115",
+  "release": "1d5f72ce9227380510b83ff2b27b5ec0bfaa75a8",
   "schemaVersion": 1,
   "updates": [
     {
@@ -159,12 +159,222 @@
       "previousSha256": "c6be60c4fbd51e801ec96bf6458da39772e53fae4a8fb1a5abddddc4776fffd2"
     },
     {
-      "currentSha256": "9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8",
+      "currentSha256": "94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453",
       "edits": [
+        {
+          "current": "\t\t\"src/abi/owned-wasm-control.mjs\",\n\t\t\"src/abi/wasm-task-frame.mjs\",\n",
+          "previous": "",
+          "start": 37
+        },
+        {
+          "current": "\t\t\"src/backends/c/owned-transfers.mjs\",\n\t\t\"src/backends/dotnet/callable-graph-runtime.mjs\",\n\t\t\"src/backends/dotnet/copied-graph-equality.mjs\",\n\t\t\"src/backends/dotnet/copied-graph-scalars.mjs\",\n\t\t\"src/backends/dotnet/owned-scalars.mjs\",\n\t\t\"src/backends/dotnet/owned-thread-exit.mjs\",\n\t\t\"src/backends/dotnet/owned-transfers.mjs\",\n",
+          "previous": "",
+          "start": 224
+        },
+        {
+          "current": "\t\t\"src/backends/jvm/callable-graph-runtime.mjs\",\n\t\t\"src/backends/jvm/copied-graph-scalars.mjs\",\n\t\t\"src/backends/jvm/owned-scalars.mjs\",\n\t\t\"src/backends/jvm/owned-thread-exit.mjs\",\n\t\t\"src/backends/jvm/owned-transfers.mjs\",\n\t\t\"src/backends/native/callback-broker.mjs\",\n\t\t\"src/backends/native/owned-aggregate-leases.mjs\",\n\t\t\"src/backends/native/owned-value-runtime.mjs\",\n\t\t\"src/backends/native/owned-value-transfers.mjs\",\n\t\t\"src/backends/native/word-host-frame.mjs\",\n\t\t\"src/backends/perl/owned-callback-arguments.mjs\",\n\t\t\"src/backends/perl/owned-transfers.mjs\",\n\t\t\"src/backends/php/callable-graph-runtime.mjs\",\n\t\t\"src/backends/php/copied-graph-native.mjs\",\n\t\t\"src/backends/php/copied-graph-scalars.mjs\",\n\t\t\"src/backends/php/copied-graph-transfer.mjs\",\n\t\t\"src/backends/php/copied-graph-walk.mjs\",\n\t\t\"src/backends/php/copied-graph-wire.mjs\",\n\t\t\"src/backends/php/copied-graph-zend-runtime.mjs\",\n\t\t\"src/backends/php/copied-zend-support.mjs\",\n\t\t\"src/backends/php/owned-assets.mjs\",\n\t\t\"src/backends/php/owned-borrows.mjs\",\n\t\t\"src/backends/php/owned-conversion-transfer.mjs\",\n\t\t\"src/backends/php/owned-input-transfers.mjs\",\n\t\t\"src/backends/php/owned-integers.mjs\",\n\t\t\"src/backends/php/owned-value-resources.mjs\",\n\t\t\"src/backends/php/owned-zend-input-transfers.mjs\",\n",
+          "previous": "",
+          "start": 646
+        },
+        {
+          "current": "\t\t\"src/backends/php/php-wasm-libuv.mjs\",\n\t\t\"src/backends/python/owned-transfers.mjs\",\n\t\t\"src/backends/ruby/owned-conversion-runtime.mjs\",\n\t\t\"src/backends/ruby/owned-transfers.mjs\",\n\t\t\"src/backends/wit/canonical-supervisor.mjs\",\n\t\t\"src/backends/wit/host-library-hash.mjs\",\n",
+          "previous": "",
+          "start": 1951
+        },
+        {
+          "current": "\t\t\"src/binding-ir/public-parameters.mjs\",\n\t\t\"src/build/javascript-wasm-task-ledger.mjs\",\n\t\t\"src/build/native-allocation-guard.mjs\",\n\t\t\"src/capsule/transactional-directory.mjs\",\n\t\t\"src/release/linux-sdk-layout.mjs\",\n\t\t\"src/release/source-identity.mjs\"\n",
+          "previous": "\t\t\"src/binding-ir/public-parameters.mjs\"\n",
+          "start": 2259
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/abi/wasm-task-frame.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 3195
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/native/word-host-frame.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 6620
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/build/javascript-wasm-task-ledger.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 15405
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/abi/owned-wasm-control.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 25494
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/native/callback-broker.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 26269
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/owned-assets.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 27175
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/owned-conversion-transfer.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 27483
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/owned-input-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-borrows.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-integers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 27585
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/owned-value-resources.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 27881
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/owned-zend-input-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 28186
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/perl/owned-callback-arguments.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 29901
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/perl/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 30409
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/jvm/owned-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/jvm/owned-thread-exit.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/jvm/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 31902
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/dotnet/owned-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/dotnet/owned-thread-exit.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/dotnet/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 33319
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/ruby/owned-conversion-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 34214
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/ruby/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 34716
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/python/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 36120
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/c/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 37996
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/native/owned-aggregate-leases.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 38091
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/native/owned-value-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/native/owned-value-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 38418
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/copied-graph-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 47706
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/copied-graph-native.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/copied-graph-transfer.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 48024
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/copied-graph-walk.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/copied-graph-wire.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/copied-graph-zend-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 48128
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/callable-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 48740
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/copied-zend-support.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 49694
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/php/php-wasm-libuv.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 50585
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/wit/canonical-supervisor.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 54094
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/wit/host-library-hash.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 56339
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/jvm/callable-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 59764
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/jvm/copied-graph-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 60987
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/dotnet/callable-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 62293
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/dotnet/copied-graph-equality.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 62912
+        },
+        {
+          "current": "",
+          "previous": "\t\t{ \"path\": \"src/backends/dotnet/copied-graph-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "start": 63235
+        },
         {
           "current": "\t\t{\n\t\t\t\"path\": \"src/build/engine-images.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
           "previous": "",
-          "start": 79012
+          "start": 76681
+        },
+        {
+          "current": "",
+          "previous": "\t\t{\n\t\t\t\"path\": \"src/build/native-allocation-guard.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
+          "start": 78138
+        },
+        {
+          "current": "",
+          "previous": "\t\t{\n\t\t\t\"path\": \"src/capsule/transactional-directory.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
+          "start": 79024
+        },
+        {
+          "current": "",
+          "previous": "\t\t{\n\t\t\t\"path\": \"src/release/source-identity.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
+          "start": 85193
+        },
+        {
+          "current": "",
+          "previous": "\t\t},\n\t\t{\n\t\t\t\"path\": \"src/release/linux-sdk-layout.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n",
+          "start": 87236
         }
       ],
       "path": "config/checked-javascript.json",
@@ -5969,7 +6179,7 @@
       "previousSha256": "4413a7876819659663464196b9bbfc1e25a13ec5901b7efc7f49830c2f18896c"
     },
     {
-      "currentSha256": "ce8be1462eac7edecd5405ff74be85ff778f59c807ec937d64160e20930e9228",
+      "currentSha256": "26a3c0ed291eb0c84ee01b1b1d530937cae77c27489c66a74afff09481a97e07",
       "edits": [
         {
           "current": "This demo runs [L4YAML 0.7.0](https://github.com/nasa-jpl/L4YAML/tree/d5cf364dd623863b4c4ccae06bb6753e2c12df72), a YAML parser written in Lean, on documents typed into the page. Lean Bridge maintains this independent experiment without upstream endorsement.\n",
@@ -5977,64 +6187,69 @@
           "start": 28
         },
         {
+          "current": "## Plain values and live Views\n\nThe demo's `runtime.mjs` adds `parsePlain(input)`. It returns `{ ok: documents }` or\n`{ error: message }`. Each document is a null-prototype object, an array, or a scalar.\nIntegers are `bigint`. The usual JavaScript floating-point values preserve negative\nzero, infinities and NaN. Scalar keys keep their exact spelling, including\n`__proto__`. Check keys with `Object.hasOwn`. For duplicate or collection keys,\nuse `parse` and inspect the ordered pairs.\n\nThe optional owned package keeps a stream in Lean. The Live View tab loads it on\ndemand in the worker. It passes a replacement document back to Lean, snapshots\nboth versions and disposes their owners before posting the display text.\n\n```js\nimport bindings from \"@lean-bridge/yaml-views\";\nimport { yamlViews } from \"./views/api.mjs\";\n\nconst views = yamlViews(bindings);\nconst result = views.parse(\"tasks: [lint, test]\\n\");\ntry {\n  const tasks = result.unwrap().at(0).get(\"tasks\");\n  const edited = tasks.withIndex(0, tasks.at(1));\n  try {\n    console.log(tasks.at(0).snapshot());  // { kind: \"str\", s: \"lint\" }\n    console.log(edited.at(0).snapshot()); // { kind: \"str\", s: \"test\" }\n  } finally {\n    edited.dispose();\n  }\n} finally {\n  result.dispose();\n}\n```\n\n`unwrap()` throws on a parse error. It borrows the sequence of documents.\n`at`, `keyAt`, `get` and `entries` borrow children from the same owner. An absent\nentry yields `undefined`. Use `retain()` to keep an independent owner. Dispose\neach retained or edited root. `withKey` and `withIndex` require a live replacement\nfrom the same instance. Invalid edits leave the original unchanged.\n\nFor an independent build, stage the companion with\n`node demos/lean-yaml/views/stage.mjs L4YAML_CHECKOUT WORK/source`. Build\nthat project for npm into `WORK/release`, then run\n`node demos/lean-yaml/bundle.mjs WORK --views`. The bundler verifies the\nreceipt, installs the archives offline without lifecycle scripts, runs the\ninstalled checks and compares the shared runtime bytes before writing assets.\n\nTo measure composition, install both component archives and their matching\nruntime into one empty Node project. Copy `views/api.mjs` and\n`views/benchmark.mjs` beside its package manifest and run\n`node --expose-gc benchmark.mjs`. It alternates order after eight warmups and\nrecords 31 samples per operation. The heap delta includes retained JS state and\nmeasurement storage. It cannot establish a leak or bound Lean allocations.\n\n",
+          "previous": "",
+          "start": 1147
+        },
+        {
           "current": "The limits come from measurements on L4YAML 0.6.0 with Node 22.23.5, Chromium 151, Firefox 153 and WebKit 26.5. The build numbers, timings and overflow thresholds below refer to that earlier release. The 0.7.0 package keeps the same limits.\n",
           "previous": "The limits were set from measurements of the package's second build, in Node 22.23.5, Chromium 151, Firefox 153, and WebKit 26.5. The package published here is the third build. It has the same wrapper and the same limits, runs on a shared runtime rebuilt with one more Lean patch, and calls `pow` where the second build multiplied. Numbers below say which build they are from:\n",
-          "start": 1662
+          "start": 4129
         },
         {
           "current": "- The bounded stream reader uses `TokenParser` and calls the upstream `Schema.scalarType` resolver directly. The [guide pilot](../../integrations/l4yaml/README.md) uses the indexed single-document parser.\n- The two [mapping key fixes](../../integrations/l4yaml/README.md#carried-dumper-fixes) are the original diffs from pull requests 750 and 753.\n- [Browser staging](../../integrations/l4yaml/stage-source.mjs) selects 21 upstream modules, converts public imports to ordinary imports, expands `lemma` to `theorem` and omits documentation attributes and unused JSON codecs. The shared runtime supplies C’s `pow` for upstream’s `Float.pow`.\n",
           "previous": "- **The older parser.** 0.6.0 has two parsers. Its newer indexed one, which `parseYamlSafe` calls, rejects a block scalar that is followed by another key (\"invalid implicit key\") and accepts a tab as indentation. This package calls the older `TokenParser`, which reads those documents and rejects the tab.\n- **Two carried dumper fixes.** [dump-keys.patch](../../integrations/l4yaml/dump-keys.patch), sent upstream as pull requests 750 and 753.\n- **Browser adaptations**, applied by [stage.mjs](stage.mjs) to the 18 modules the wrapper imports: `lemma` is written out as `theorem`, and `yaml_spec` annotations and the JSON codecs for dump settings are removed, because the shared Wasm runtime has no Lean compiler. `Schema.parseFloat?` calls `Float.pow` as upstream wrote it, and the shared runtime supplies C's `pow`.\n",
-          "start": 4328
+          "start": 6795
         },
         {
           "current": "- **Proved equal.** `Loop.run_eq` and `Loop.value_eq` prove equality with upstream’s scanner loop and value scan. `scanAll_eq` and `parseText_eq` extend that result to `Scanner.scan` and `TokenParser.parseYaml`. Lean 4.37.1 checked the proofs against both native and browser sources. They depend only on `propext`, `Classical.choice` and `Quot.sound`.\n",
           "previous": "- **Proved equal.** `Loop.run_eq` states that `Loop.run s fuel = L4YAML.Scanner.scanLoop s fuel` for every state and step budget, and `Loop.value_eq` that `Loop.value s = scanValue s`. `scanAll_eq` and `parseText_eq` carry that to `Scanner.scan` and to `parseYaml`, which the read-back check uses. The proofs are in the wrapper, so every build of the package checks them. Lean 4.32.2 accepts them against unmodified L4YAML 0.6.0 and against the staged sources, and they depend only on `propext`, `Classical.choice`, and `Quot.sound`.\n",
-          "start": 5838
+          "start": 8305
         },
         {
           "current": "- **Historical timings on 0.6.0** (Lean's interpreter, scanner only)\n",
           "previous": "- **Measured natively** (Lean's interpreter, scanner only):\n",
-          "start": 6570
+          "start": 9037
         },
         {
           "current": "## Historical 32-bit string issue\n",
           "previous": "## A Lean runtime defect, patched in the shared runtime\n",
-          "start": 8651
+          "start": 11118
         },
         {
           "current": "- The shared runtime now uses Lean 4.37.1, which includes the fix. The earlier runtime used [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).\n- The 0.6.0 wrapper used `(tag.drop 2).toString` as a workaround for a trailing NUL when expanding `!!` tags. With Lean 4.37.1 the wrapper delegates tag handling to the upstream resolver.\n\nThe demo and guide share [scanner proof updates](../../integrations/l4yaml/scanner-proofs.mjs) for Lean 4.37.1. These change how the proofs reason about strings, not how the scanner reads YAML.\n",
           "previous": "- The shared runtime this package loads is built with Lean Bridge's patch for the defect, [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).\n- The package does not rely on the patch. The wrapper expands a `!!` tag with `(tag.drop 2).toString`. On the second build's runtime, which had no patch, upstream's idiom, `String.ofList (tag.toList.drop 2)`, returned `tag:yaml.org,2002:int` with a NUL character appended, so `!!int 3` came back as a string, and a later call ended with a memory fault. Upstream's idiom has not been tried in this package on the patched runtime.\n- L4YAML 0.6.0 uses that idiom in `Output/Json.lean`, `Output/Events.lean`, and in `Output/Dump.lean` under the `preserve` scalar preference. This package holds neither `Json` nor `Events` and uses the default preference, so it does not reach those lines. `a: -1` returns `a: \"-1\"` with no fault.\n",
-          "start": 9037
+          "start": 11504
         },
         {
           "current": "- **Scalar fidelity.** The guard compares raw content after the first parse. It cannot detect a change in type or an incorrect first parse. The [known block scalar limitations](../../integrations/l4yaml/README.md#round-trip-guard) apply here too.\n",
           "previous": "- **`normalize` can change types.** The 0.6.0 dumper chooses quotes from the text alone: `true`, `false`, `null`, and `~` come back quoted, and a quoted number comes back unquoted. The read-back check compares text, not types. `parse` is not affected.\n",
-          "start": 9635
+          "start": 12102
         },
         {
           "current": "node demos/lean-yaml/browser-parity.mjs\n",
           "previous": "",
-          "start": 10446
+          "start": 12913
         },
         {
           "current": "[expected.json](expected.json) captures the [native wrapper results](Expect.lean) from Lean 4.37.1 and L4YAML 0.7.0 with the two writer fixes and no browser transformations. The 24 inputs include 11 demo samples, ten [guide inputs](scenario.mjs) and three documents of tags and scalar types. The test compares all three functions, 72 results in all. Chromium 151, Firefox 153 and WebKit 26.5 each matched all 72.\n",
           "previous": "[expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) from L4YAML 0.6.0 sources without the browser changes, with the same two writer fixes. The 24 documents include this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.\n",
-          "start": 10491
+          "start": 12958
         },
         {
           "current": "git -C \"$work/upstream\" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git d5cf364dd623863b4c4ccae06bb6753e2c12df72\n",
           "previous": "git -C \"$work/upstream\" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git 122064d0c853be8d6c2f4cd255c6fcd67acc4ae8\n",
-          "start": 11850
+          "start": 14317
         },
         {
           "current": "For an independent native comparison, stage a second project and pass one YAML file per argument to the reference program. It prints one JSON object per document stream.\n\n```sh\nnode demos/lean-yaml/stage.mjs \"$work/upstream\" \"$work/native\" --native\nlake -d \"$work/native\" build Yaml\nreference=\"$PWD/demos/lean-yaml/Expect.lean\"\nprintf 'n: 6.02e23\\n' > \"$work/input.yaml\"\n(cd \"$work/native\" && lake env lean --run \"$reference\" \"$work/input.yaml\")\n```\n\n",
           "previous": "",
-          "start": 12129
+          "start": 14596
         },
         {
           "current": "The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/LICENSE) with source and binary distributions.\n",
           "previous": "The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/LICENSE) with source and binary distributions.\n",
-          "start": 13502
+          "start": 15969
         }
       ],
       "path": "demos/lean-yaml/README.md",
@@ -6213,6 +6428,53 @@
       "previousSha256": "d46b3a274159a97c84ca1ba4fdebb082a4fdfe479191f32fa4baa752c7bf41ee"
     },
     {
+      "currentSha256": "f48b3e04ba1020c13dfc362808698f83085477db7bb406bb4f43d88f1aca941d",
+      "edits": [
+        {
+          "current": " * Use: node demos/lean-yaml/bundle.mjs WORK [--views]\n",
+          "previous": " * Use: node demos/lean-yaml/bundle.mjs WORK\n",
+          "start": 100
+        },
+        {
+          "current": "assert.ok(process.argv[2], \"Use: node demos/lean-yaml/bundle.mjs WORK [--views]\");\n",
+          "previous": "assert.ok(process.argv[2], \"Use: node demos/lean-yaml/bundle.mjs WORK\");\n",
+          "start": 634
+        },
+        {
+          "current": "const views = process.argv[3] === \"--views\";\nconst target = views ? \"lean-yaml-views\" : \"lean-yaml\";\nconst name = views ? \"@lean-bridge/yaml-views\" : \"@lean-bridge/yaml\";\n",
+          "previous": "const target = \"lean-yaml\";\nconst name = \"@lean-bridge/yaml\";\n",
+          "start": 756
+        },
+        {
+          "current": "const out = views ? \"lean-yaml/views/\" : target + \"/runtime/\";\n",
+          "previous": "const out = target + \"/runtime/\";\n",
+          "start": 975
+        },
+        {
+          "current": "assert.equal(receipt.component.name, views ? \"yamlviews\" : \"yaml\");\n",
+          "previous": "assert.equal(receipt.component.name, \"yaml\");\n",
+          "start": 1978
+        },
+        {
+          "current": "if(views)\n{\n\tfor(const file of [\"api.mjs\", \"installed.mjs\"])\n\t\tawait copyFile(\"demos/lean-yaml/views/\" + file, work + \"/\" + file);\n}\nelse await copyFile(\"demos/\" + target + \"/example.mjs\", work + \"/example.mjs\");\nexecFileSync(process.execPath, [views ? \"installed.mjs\" : \"example.mjs\"], { cwd: work, stdio: \"inherit\" });\n",
+          "previous": "await copyFile(\"demos/\" + target + \"/example.mjs\", work + \"/example.mjs\");\nexecFileSync(process.execPath, [\"example.mjs\"], { cwd: work, stdio: \"inherit\" });\n",
+          "start": 2610
+        },
+        {
+          "current": "const entry = views\n\t? 'import api from \"@lean-bridge/yaml-views\"; import { yamlViews } from \"./api.mjs\"; export const views = yamlViews(api);'\n\t: \"export * from '\" + name + \"';\";\nawait writeFile(work + \"/entry.mjs\", entry);\n",
+          "previous": "await writeFile(work + \"/entry.mjs\", \"export * from '\" + name + \"';\");\n",
+          "start": 2961
+        },
+        {
+          "current": "if(views) digests[target + \"/api.mjs\"] = sha256(await readFile(work + \"/api.mjs\"));\n",
+          "previous": "",
+          "start": 5001
+        }
+      ],
+      "path": "demos/lean-yaml/bundle.mjs",
+      "previousSha256": "16cffca270366632257bb95320dae8df6970731102840bc7ab0454243154f28a"
+    },
+    {
       "currentSha256": "d623229dd0ac7e2ebc516f284badcf6674484db3ecfcaba5fd82ea1ae21dca6a",
       "edits": [
         {
@@ -6235,6 +6497,23 @@
       ],
       "path": "demos/lean-yaml/lean-toolchain",
       "previousSha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
+    },
+    {
+      "currentSha256": "234c04c53fbe8ba7c5e8b69b090bf6fe676adeaec5ee12759a730e0adfc53268",
+      "edits": [
+        {
+          "current": "import { plainDocuments } from \"./plain.mjs\";\n\n",
+          "previous": "",
+          "start": 98
+        },
+        {
+          "current": "/**\n * Read one YAML stream as an array of ordinary host values.\n *\n * @param input YAML stream text.\n */\nexport const parsePlain = input => plainDocuments(parse(input));\n\n",
+          "previous": "",
+          "start": 667
+        }
+      ],
+      "path": "demos/lean-yaml/runtime.mjs",
+      "previousSha256": "f97021aed91175cd8f8de87287f567326d3b58217b09ed213c039328d60a1dea"
     },
     {
       "currentSha256": "f0d77e92e17c4f2e9e8831db6f3d2b7f8ef0d4d8bba5f86b0ee8ead6a5ee7d2b",
@@ -6281,7 +6560,7 @@
       "previousSha256": "79d98b7767b6cdd012614fbe5e4d15b0bb83643480978390a871b169ad2ccbca"
     },
     {
-      "currentSha256": "d67b08ed3cbe18cb0051f08f1fbc8d5e839db6a21b48741ccf90a1c9ded2b1a2",
+      "currentSha256": "071c641191121701548a8657c72701aec136926725025095a1f82567bce0c364",
       "edits": [
         {
           "current": "import { text, typed } from \"./oracle-results.mjs\";\n",
@@ -6289,14 +6568,24 @@
           "start": 114
         },
         {
+          "current": "import { canonical, limits, normalize, parse, parsePlain } from \"./runtime.mjs\";\nimport { displayPlain, plainDocuments } from \"./plain.mjs\";\n",
+          "previous": "import { canonical, limits, normalize, parse } from \"./runtime.mjs\";\n",
+          "start": 282
+        },
+        {
           "current": "",
           "previous": "const bits = value => {\n\tconst view = new DataView(new ArrayBuffer(8));\n\tview.setFloat64(0, value);\n\treturn view.getBigUint64(0).toString();\n};\n\n/**\n * Write a typed value the way expected.json records one, so the two can be compared as text.\n *\n * @param value Typed value from the package.\n */\nfunction neutral(value)\n{\n\tswitch(value.kind)\n\t{\n\t\tcase \"null\": return null;\n\t\tcase \"bool\": return value.b;\n\t\tcase \"int\": return { int: value.n.toString() };\n\t\tcase \"float\": return { float: value.f.kind === \"finite\" ? bits(value.f.f) : value.f.kind === \"nan\" ? \"nan\" : value.f.positive ? \"inf\" : \"-inf\" };\n\t\tcase \"str\": return value.s;\n\t\tcase \"seq\": return value.items.map(neutral);\n\t\tcase \"map\": return { map: value.pairs.map(([key, item]) => [neutral(key), neutral(item)]) };\n\t\tdefault: throw new TypeError(\"Unexpected kind \" + value.kind);\n\t}\n}\nconst text = result => Object.hasOwn(result, \"ok\") ? [\"ok\", result.ok] : [\"error\", result.error];\nconst typed = result => Object.hasOwn(result, \"ok\") ? [\"ok\", result.ok.map(neutral)] : [\"error\", result.error];\n",
-          "start": 578
+          "start": 650
         },
         {
           "current": "\tassert.equal(errorLine(\"under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1\", \"tasks: [lint, test\\n\"), 0);\n\tassert.equal(errorLine(\"unexpected end at line 2\", \"name: task\\nitems: [a, b\\n\"), 1);\n",
           "previous": "",
-          "start": 11983
+          "start": 12055
+        },
+        {
+          "current": "\ntest(\"plain documents keep scalar keys, integers, special floats and document boundaries\", () => {\n\tconst input = \"---\\n__proto__: {constructor: 9007199254740993}\\ntrue: [null, .nan, .inf, -.inf, -0.0]\\n01: false\\n---\\n[one, two]\\n\";\n\tconst { ok: documents } = parsePlain(input);\n\tassert.equal(documents.length, 2);\n\tconst [map, array] = documents;\n\tassert.equal(Object.getPrototypeOf(map), null);\n\tassert.equal(Object.getPrototypeOf(map.__proto__), null);\n\tassert.equal(map.__proto__.constructor, 9007199254740993n);\n\tassert.deepEqual(map.true, [null, NaN, Infinity, -Infinity, -0]);\n\tassert.equal(map[\"01\"], false);\n\tassert.deepEqual(array, [\"one\", \"two\"]);\n\tassert.match(displayPlain(documents), /9007199254740993n/u);\n\tassert.match(displayPlain(documents), /NaN, Infinity, -Infinity, -0/u);\n\tassert.deepEqual(parsePlain(\"bad: [\"), parse(\"bad: [\"));\n});\n\ntest(\"plain conversion refuses collisions and collection keys without losing the typed result\", () => {\n\tfor(const [input, message] of [[\"a: 1\\na: 2\\n\", /Duplicate/u], [\"? [a, b]\\n: value\\n\", /complex/u]])\n\t{\n\t\tconst typedResult = parse(input);\n\t\tassert.equal(typedResult.ok[0].kind, \"map\");\n\t\tassert.match(parsePlain(input).error, message);\n\t\tassert.deepEqual(parse(input), typedResult);\n\t}\n\tconst { ok: [keys] } = parsePlain(\"é: 1\\ne\\u0301: 2\\nhasOwnProperty: 3\\n\");\n\tassert.equal(keys.é, 1n);\n\tassert.equal(keys[\"e\\u0301\"], 2n);\n\tassert.equal(keys.hasOwnProperty, 3n);\n});\n\ntest(\"plain projection uses an explicit work stack and recovers at its depth boundary\", () => {\n\tconst nest = value => ({ kind: \"seq\", items: [value] });\n\tlet value = { kind: \"int\", n: 3n };\n\tfor(let i = 0; i < 1024; i++) value = nest(value);\n\tlet result = plainDocuments({ ok: [value] }).ok[0];\n\tfor(let i = 0; i < 1024; i++) result = result[0];\n\tassert.equal(result, 3n);\n\tassert.match(plainDocuments({ ok: [nest(value)] }).error, /limit/u);\n\tassert.deepEqual(parsePlain(\"42\"), { ok: [42n] });\n});\n",
+          "previous": "",
+          "start": 12635
         }
       ],
       "path": "demos/lean-yaml/test.mjs",
@@ -6320,16 +6609,68 @@
       "previousSha256": "5946e35d2702bf81a778993e057ef5a32e9e048a6f931d9b1543c59427a2f057"
     },
     {
-      "currentSha256": "fa5fb239cc489a5d0181b39037a829308a81b8de6a9489bf705ab29f6a562f1a",
+      "currentSha256": "3048f0160583676a936967a926ce97ff8129d0151c8f94de84c4435725b814d7",
       "edits": [
+        {
+          "current": "import { plainDocuments, displayPlain } from \"./plain.mjs\";\n",
+          "previous": "",
+          "start": 159
+        },
+        {
+          "current": "const views = [[\"values\", \"Values\"], [\"plain\", \"JavaScript\"], [\"live\", \"Live View\"], [\"written\", \"Written back\"], [\"canonical\", \"Canonical\"]];\n",
+          "previous": "const views = [[\"values\", \"Values\"], [\"written\", \"Written back\"], [\"canonical\", \"Canonical\"]];\n",
+          "start": 423
+        },
+        {
+          "current": " * Mount the editor, the sample list, and the result views.\n",
+          "previous": " * Mount the editor, the sample list, and the three result views.\n",
+          "start": 735
+        },
         {
           "current": " <p class=\"yaml-facts\"><span data-limits></span><span>L4YAML 0.7.0 · Lean 4.37.1</span>\n",
           "previous": " <p class=\"yaml-facts\"><span data-limits></span><span>L4YAML 0.6.0 · Lean 4.32.2</span>\n",
-          "start": 1640
+          "start": 1742
+        },
+        {
+          "current": "\t\t// Show a single diagnostic for refused documents.\n",
+          "previous": "\t\t// A refused document has one answer, not three.\n",
+          "start": 4379
+        },
+        {
+          "current": "\t\tif(selected === \"live\")\n\t\t{\n\t\t\tliveEditor();\n\t\t\treturn;\n\t\t}\n\t\tconst answer = selected === \"plain\" ? plainDocuments(result.parse)\n\t\t\t: selected === \"written\" ? result.normalize : result.canonical;\n",
+          "previous": "\t\tconst answer = selected === \"written\" ? result.normalize : result.canonical;\n",
+          "start": 4994
+        },
+        {
+          "current": "\t\ttext.textContent = Object.hasOwn(answer, \"error\") ? answer.error\n\t\t\t: selected === \"plain\" ? displayPlain(answer.ok) : answer.ok;\n",
+          "previous": "\t\ttext.textContent = Object.hasOwn(answer, \"ok\") ? answer.ok : answer.error;\n",
+          "start": 5306
+        },
+        {
+          "current": "\t/** Preview an immutable edit inside the worker, with no live handles on the page. */\n\tfunction liveEditor()\n\t{\n\t\tconst label = document.createElement(\"label\");\n\t\tlabel.textContent = \"Replace the first document with \";\n\t\tconst edit = document.createElement(\"input\");\n\t\tedit.value = \"tasks: [build, test]\";\n\t\tlabel.append(edit);\n\t\tconst button = document.createElement(\"button\");\n\t\tbutton.type = \"button\";\n\t\tbutton.textContent = \"Preview edit in Lean\";\n\t\tconst output = document.createElement(\"pre\");\n\t\toutput.setAttribute(\"aria-live\", \"polite\");\n\t\tview.append(label, button, output);\n\t\tconst update = async () => {\n\t\t\tconst source = input.value;\n\t\t\tbutton.disabled = true;\n\t\t\toutput.textContent = \"Reading the first document in Lean…\";\n\t\t\tconst reply = await engine.run({ source, replacement: edit.value });\n\t\t\tif(signal?.aborted || !view.contains(output) || input.value !== source) return;\n\t\t\tbutton.disabled = false;\n\t\t\tif(reply.type !== \"result\") output.textContent = reply.message ?? \"Preview stopped\";\n\t\t\telse if(reply.result.error) output.textContent = reply.result.error;\n\t\t\telse\n\t\t\t{\n\t\t\t\tconst { before, after } = reply.result;\n\t\t\t\toutput.textContent = \"Original after editing\\n\" + before + \"\\n\\nNew document\\n\" + after;\n\t\t\t}\n\t\t};\n\t\tbutton.addEventListener(\"click\", update);\n\t\tvoid update();\n\t}\n\n",
+          "previous": "",
+          "start": 5463
         }
       ],
       "path": "demos/lean-yaml/workbench.mjs",
       "previousSha256": "1d14ad8538dac56f544ab087eae51d76713e15d83a2271ba0a9147e8522b8e7e"
+    },
+    {
+      "currentSha256": "81d583a3fd892a49246ac8d05fe2f1b746ef06475140b24b1a0e7cbbcc1fdf40",
+      "edits": [
+        {
+          "current": "\t\tconst result = typeof data.input === \"string\"\n\t\t\t? { normalize: api.normalize(data.input), canonical: api.canonical(data.input), parse: api.parse(data.input) }\n\t\t\t: await preview(data.input);\n",
+          "previous": "\t\tconst result = { normalize: api.normalize(data.input), canonical: api.canonical(data.input), parse: api.parse(data.input) };\n",
+          "start": 755
+        },
+        {
+          "current": "\n/**\n * Pass a live replacement into Lean. Only selected snapshots cross the worker boundary.\n *\n * @param request Preview request from the workbench.\n * @param request.source Original stream text.\n * @param request.replacement A single replacement document.\n */\nasync function preview({ source, replacement })\n{\n\tconst { views } = await import(\"../assets/constraints/lean-yaml/views/lean-yaml-views.mjs\");\n\tconst { inline } = await import(\"./view.mjs\");\n\tconst stream = views.parse(source);\n\ttry\n\t{\n\t\tconst original = stream.unwrap();\n\t\tif(!original.size) return { error: \"Enter a document to preview an edit.\" };\n\t\tconst input = views.parse(replacement);\n\t\ttry\n\t\t{\n\t\t\tconst values = input.unwrap();\n\t\t\tif(values.size !== 1) return { error: \"Use one replacement document.\" };\n\t\t\tconst result = original.withIndex(0, values.at(0));\n\t\t\ttry\n\t\t\t{\n\t\t\t\treturn { before: inline(original.at(0).snapshot()), after: inline(result.at(0).snapshot()) };\n\t\t\t}\n\t\t\tfinally\n\t\t\t{ result.dispose(); }\n\t\t}\n\t\tfinally\n\t\t{ input.dispose(); }\n\t}\n\tcatch(error)\n\t{\n\t\tif(error instanceof TypeError) return { error: error.message };\n\t\tthrow error;\n\t}\n\tfinally\n\t{ stream.dispose(); }\n}\n",
+          "previous": "",
+          "start": 1261
+        }
+      ],
+      "path": "demos/lean-yaml/worker.mjs",
+      "previousSha256": "2895f1e40306ecfcb7f2da9f7d34b6a8f6a7e9a709c0776a7c4681f49d5b3ee1"
     },
     {
       "currentSha256": "eca2a66ad6cdd6bc2e17f4fc007f1995bd97f93b439a6d34110c9c7a20249c37",
@@ -7216,7 +7557,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "ce6541b14510d361910ddd871b932ad5e7d3ec5637fbe3a82effcc891d2ded3d",
+      "currentSha256": "08135625f9c34fcd89b0d9ce3635d521c64ccff8108f9278f5c7d0893291b88c",
       "edits": [
         {
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
@@ -7269,7 +7610,7 @@
           "start": 51146
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 55736
         },
@@ -7354,7 +7695,7 @@
           "start": 78134
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 78294
         },
@@ -7419,7 +7760,7 @@
           "start": 95329
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 95489
         },
@@ -7484,7 +7825,7 @@
           "start": 111630
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 111790
         },
@@ -8479,7 +8820,7 @@
           "start": 432662
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 432822
         },
@@ -9924,7 +10265,7 @@
           "start": 1012152
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1012312
         },
@@ -9942,6 +10283,26 @@
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
           "previous": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "start": 1016494
+        },
+        {
+          "current": "          \"sha256\": \"0fe486dcf845eb41ea3d129c43fd065e26fb4d88117225dc895e7384b35b5e2c\"\n",
+          "previous": "          \"sha256\": \"c8639f5554f64b28b20aa5a071b07be973878dadb193a84936e211df6e8e1e26\"\n",
+          "start": 1023771
+        },
+        {
+          "current": "          \"sha256\": \"35ece590c00602878fcf581055fc12f02ac30dca77721190bf153ac240381cc4\"\n",
+          "previous": "          \"sha256\": \"d7584daf554ccc91a3f8f30ec08fdfe30dcd4b1bc7be6f13e53ca746252a8280\"\n",
+          "start": 1031993
+        },
+        {
+          "current": "          \"sha256\": \"fc0a0191d01438468c68322499a4eb45e6ecbcac7cff48588b5f060ebe67c7ed\"\n",
+          "previous": "          \"sha256\": \"9c6642a6a02eb8c25e129df361c5d3c6b83a342aee46324f66db3e809f5a9e2b\"\n",
+          "start": 1032331
+        },
+        {
+          "current": "          \"sha256\": \"33d2d5b7e4672b47cdae1a93db83705a2cec1c534339ffa1417aab85bf3587f3\"\n",
+          "previous": "          \"sha256\": \"af281bbce49ecb92751c80675f0072c7dfd3d2eee6a1ce16167f98c61502a936\"\n",
+          "start": 1032675
         },
         {
           "current": "          \"sha256\": \"e59dc62fbfafe0e8b66751357797af4fb266ed307b2d6e50d189e30cf5e8c3d8\"\n",
@@ -10324,7 +10685,7 @@
           "start": 1137621
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1137944
         },
@@ -10459,7 +10820,7 @@
           "start": 1167344
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1167504
         },
@@ -10514,7 +10875,7 @@
           "start": 1177458
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1177618
         },
@@ -10584,7 +10945,7 @@
           "start": 1189219
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1189379
         },
@@ -10704,7 +11065,7 @@
           "start": 1221780
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1221940
         },
@@ -10819,7 +11180,7 @@
           "start": 1252059
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1252219
         },
@@ -10934,7 +11295,7 @@
           "start": 1285045
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1285370
         },
@@ -11079,7 +11440,7 @@
           "start": 1324846
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1325171
         },
@@ -11134,6 +11495,11 @@
           "start": 1330686
         },
         {
+          "current": "          \"sha256\": \"d3e921af227b92e7d352e5ff5ea37dc2084d2ae7ecc45b873e6d6e05cb271c58\"\n",
+          "previous": "          \"sha256\": \"8cb9b66ce64349baf40d48fb10043fb5b15f14ca7ee02e22038d750de83c5870\"\n",
+          "start": 1333084
+        },
+        {
           "current": "          \"sha256\": \"2dde095609c6b3d6ad2403d18677bfd09bcc47aedb98b8394640070c5a436323\"\n",
           "previous": "          \"sha256\": \"bc396e4e0bd1e3e8805553e807d86f41e551e0adba6c372de415902acac30012\"\n",
           "start": 1334246
@@ -11174,7 +11540,7 @@
           "start": 1351581
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1351741
         },
@@ -11214,6 +11580,11 @@
           "start": 1356238
         },
         {
+          "current": "          \"sha256\": \"10cec36ae82439ff73532e950f0f48a6acbeced600133e91069ab7ee4595d6bc\"\n",
+          "previous": "          \"sha256\": \"8619cf3f536b5c735222fb1f1320ad5fd922e98f6db48d8270d0654fa37ac261\"\n",
+          "start": 1357246
+        },
+        {
           "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
           "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
           "start": 1359864
@@ -11239,7 +11610,7 @@
           "start": 1373959
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1374119
         },
@@ -11309,7 +11680,7 @@
           "start": 1393626
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1393786
         },
@@ -11359,6 +11730,11 @@
           "start": 1398467
         },
         {
+          "current": "          \"sha256\": \"33d2d5b7e4672b47cdae1a93db83705a2cec1c534339ffa1417aab85bf3587f3\"\n",
+          "previous": "          \"sha256\": \"af281bbce49ecb92751c80675f0072c7dfd3d2eee6a1ce16167f98c61502a936\"\n",
+          "start": 1399837
+        },
+        {
           "current": "          \"sha256\": \"fa31c576c6af7fc0f4beca2a29f30ee4c24a6e42dfc8df46acec7c560eccddac\"\n",
           "previous": "          \"sha256\": \"d590f77415b9154edc9b5ccca67537b013c14396b4fb301dc4e672ab40521f9b\"\n",
           "start": 1401828
@@ -11404,7 +11780,7 @@
           "start": 1417014
         },
         {
-          "current": "          \"sha256\": \"9201678e17cb15cd937703516df900b881126716ae75e54b68da8bde4016b5e8\"\n",
+          "current": "          \"sha256\": \"94ab1142be78aabe0829d96141bbc1350cd7d287ad6411608629ce45624cf453\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1417174
         },
@@ -12434,6 +12810,16 @@
           "start": 35299267
         },
         {
+          "current": "          \"sha256\": \"d3e921af227b92e7d352e5ff5ea37dc2084d2ae7ecc45b873e6d6e05cb271c58\"\n",
+          "previous": "          \"sha256\": \"8cb9b66ce64349baf40d48fb10043fb5b15f14ca7ee02e22038d750de83c5870\"\n",
+          "start": 53286484
+        },
+        {
+          "current": "          \"sha256\": \"10cec36ae82439ff73532e950f0f48a6acbeced600133e91069ab7ee4595d6bc\"\n",
+          "previous": "          \"sha256\": \"8619cf3f536b5c735222fb1f1320ad5fd922e98f6db48d8270d0654fa37ac261\"\n",
+          "start": 53286999
+        },
+        {
           "current": "          \"sha256\": \"26fd17104e860fc14453e1b862c41a8d57c8759b599db236b98707b87c8f6e13\"\n",
           "previous": "          \"sha256\": \"d728115b8da4baa51fcea007a99f7ab1cf7f9b3e8e652a8d4f74a683036da3cd\"\n",
           "start": 75698704
@@ -12908,6 +13294,38 @@
       "previousSha256": "8d281f80bb24645f4ce33bf7dea4122868bca5f05054aa61edf0aee085b29545"
     },
     {
+      "currentSha256": "87f7be215883d0f50c0eb6aeb653caadd6e19e52ac3c227b42485c7ceda25821",
+      "edits": [
+        {
+          "current": "\t\t\"src/abi/owned-wasm-control.mjs\",\n\t\t\"src/abi/wasm-task-frame.mjs\",\n",
+          "previous": "",
+          "start": 370
+        },
+        {
+          "current": "\t\t\"src/backends/c/owned-transfers.mjs\",\n\t\t\"src/backends/dotnet/callable-graph-runtime.mjs\",\n\t\t\"src/backends/dotnet/copied-graph-equality.mjs\",\n\t\t\"src/backends/dotnet/copied-graph-scalars.mjs\",\n\t\t\"src/backends/dotnet/owned-scalars.mjs\",\n\t\t\"src/backends/dotnet/owned-thread-exit.mjs\",\n\t\t\"src/backends/dotnet/owned-transfers.mjs\",\n",
+          "previous": "",
+          "start": 557
+        },
+        {
+          "current": "\t\t\"src/backends/jvm/callable-graph-runtime.mjs\",\n\t\t\"src/backends/jvm/copied-graph-scalars.mjs\",\n\t\t\"src/backends/jvm/owned-scalars.mjs\",\n\t\t\"src/backends/jvm/owned-thread-exit.mjs\",\n\t\t\"src/backends/jvm/owned-transfers.mjs\",\n\t\t\"src/backends/native/callback-broker.mjs\",\n\t\t\"src/backends/native/owned-aggregate-leases.mjs\",\n\t\t\"src/backends/native/owned-value-runtime.mjs\",\n\t\t\"src/backends/native/owned-value-transfers.mjs\",\n\t\t\"src/backends/native/word-host-frame.mjs\",\n\t\t\"src/backends/perl/owned-callback-arguments.mjs\",\n\t\t\"src/backends/perl/owned-transfers.mjs\",\n\t\t\"src/backends/php/callable-graph-runtime.mjs\",\n\t\t\"src/backends/php/copied-graph-native.mjs\",\n\t\t\"src/backends/php/copied-graph-scalars.mjs\",\n\t\t\"src/backends/php/copied-graph-transfer.mjs\",\n\t\t\"src/backends/php/copied-graph-walk.mjs\",\n\t\t\"src/backends/php/copied-graph-wire.mjs\",\n\t\t\"src/backends/php/copied-graph-zend-runtime.mjs\",\n\t\t\"src/backends/php/copied-zend-support.mjs\",\n\t\t\"src/backends/php/owned-assets.mjs\",\n\t\t\"src/backends/php/owned-borrows.mjs\",\n\t\t\"src/backends/php/owned-conversion-transfer.mjs\",\n\t\t\"src/backends/php/owned-input-transfers.mjs\",\n\t\t\"src/backends/php/owned-integers.mjs\",\n\t\t\"src/backends/php/owned-value-resources.mjs\",\n\t\t\"src/backends/php/owned-zend-input-transfers.mjs\",\n",
+          "previous": "",
+          "start": 979
+        },
+        {
+          "current": "\t\t\"src/backends/php/php-wasm-libuv.mjs\",\n\t\t\"src/backends/python/owned-transfers.mjs\",\n\t\t\"src/backends/ruby/owned-conversion-runtime.mjs\",\n\t\t\"src/backends/ruby/owned-transfers.mjs\",\n\t\t\"src/backends/wit/canonical-supervisor.mjs\",\n\t\t\"src/backends/wit/host-library-hash.mjs\",\n",
+          "previous": "",
+          "start": 2284
+        },
+        {
+          "current": "\t\t\"src/binding-ir/public-parameters.mjs\",\n\t\t\"src/build/javascript-wasm-task-ledger.mjs\",\n\t\t\"src/build/native-allocation-guard.mjs\",\n\t\t\"src/capsule/transactional-directory.mjs\",\n\t\t\"src/release/linux-sdk-layout.mjs\",\n\t\t\"src/release/source-identity.mjs\"\n",
+          "previous": "\t\t\"src/binding-ir/public-parameters.mjs\"\n",
+          "start": 2592
+        }
+      ],
+      "path": "jsconfig.checked.json",
+      "previousSha256": "4f479933975bbaf8973e4de7b188e4b4db8dc4e86d02bd00dd9201be9c0233ce"
+    },
+    {
       "currentSha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
       "edits": [
         {
@@ -13310,6 +13728,18 @@
       ],
       "path": "scripts/bootstrap-toolchains.sh",
       "previousSha256": "fb13d81c5872daa51436e84dd9c2ba0768d2c31e27298c1c7f29a9bca78f4add"
+    },
+    {
+      "currentSha256": "5b507f7568fea7780ebabc8a6897093611c31ca162384dcbdfae5d34f15880e7",
+      "edits": [
+        {
+          "current": "\tif(parts.length === 2 && parts[0] === 'lean-yaml' && ['worker.mjs', 'engine.mjs', 'view.mjs', 'plain.mjs', 'samples.mjs'].includes(parts[1])) return true;\n",
+          "previous": "\tif(parts.length === 2 && parts[0] === 'lean-yaml' && ['worker.mjs', 'engine.mjs', 'view.mjs', 'samples.mjs'].includes(parts[1])) return true;\n",
+          "start": 4100
+        }
+      ],
+      "path": "scripts/build-demos-site.mjs",
+      "previousSha256": "3706cf326ce30d0196950f18b267f108a55a1552257e95fcd429b0118a2448fb"
     },
     {
       "currentSha256": "0ad7acfd9991605c742a512ee478f0d4ed78ae0909726bbf08fcb45793a1e4ec",
@@ -13754,7 +14184,7 @@
       "previousSha256": "effe7dd95d9a0a1cc3b06c12605b88baa4b517a8cea26ab50dc9069341e210e4"
     },
     {
-      "currentSha256": "4d102e6dedd7ae3773a4d53a59faf0cfc0dd9b2f30afcb45e5031cb3d4bad181",
+      "currentSha256": "64bbff36e33f914ecadb567d89b955f6bf305dbca6dd49921ee9ac666896454b",
       "edits": [
         {
           "current": "import { siteOrigin } from '../site/deployment.mjs';\n",
@@ -13772,9 +14202,39 @@
           "start": 1334
         },
         {
+          "current": "/**\n * Check the installed package and reuse the guide's shared runtime.\n *\n * @param views Select the optional owned companion.\n */\nasync function copyYamlDemo(views)\n",
+          "previous": "/** Publish the YAML demo's own package beside the guide's. Both are linked against the guide's shared runtime. */\nasync function copyYamlDemo()\n",
+          "start": 4418
+        },
+        {
+          "current": "\tconst slug = views ? 'lean-yaml-views' : 'lean-yaml';\n\tconst target = views ? 'lean-yaml/views' : 'lean-yaml/runtime';\n",
+          "previous": "\tconst target = 'lean-yaml/runtime';\n",
+          "start": 4641
+        },
+        {
+          "current": "\tif(name !== (views ? '@lean-bridge/yaml-views' : '@lean-bridge/yaml')) throw Error('Unexpected YAML demo package');\n",
+          "previous": "\tif(name !== '@lean-bridge/yaml') throw Error('Unexpected YAML demo package');\n",
+          "start": 4879
+        },
+        {
+          "current": "\tawait check(notice, digests[slug + '/LICENSE']);\n\tif(views)\n\t{\n\t\tawait check(join(root, 'demos/lean-yaml/Yaml.lean'), digests[slug + '/Yaml.lean']);\n\t\tfor(const file of ['YamlViews.lean', 'api.mjs', 'lean-bridge.exports.json'])\n\t\t\tawait check(join(root, 'demos/lean-yaml/views', file), digests[slug + '/' + file]);\n\t}\n",
+          "previous": "\tawait check(notice, digests['lean-yaml/LICENSE']);\n",
+          "start": 5308
+        },
+        {
+          "current": "\t\tconst file = target + '/' + slug + '.' + ext;\n",
+          "previous": "\t\tconst file = target + '/lean-yaml.' + ext;\n",
+          "start": 5736
+        },
+        {
           "current": "\t\tbase, revision, pages, navigation, demos, themeScript, analyticsScript\n",
           "previous": "\t\tbase, revision, pages, navigation, demos, themeScript\n",
-          "start": 17572
+          "start": 17986
+        },
+        {
+          "current": "\tawait copyYamlDemo(false);\n\tawait copyYamlDemo(true);\n",
+          "previous": "\tawait copyYamlDemo();\n",
+          "start": 19408
         }
       ],
       "path": "site-smgen/build.mjs",
@@ -13843,7 +14303,7 @@
       "previousSha256": "bf2ffd27a6d49da72619577d0986958b10d4d05705ff0b20c8c964cdf0095e5c"
     },
     {
-      "currentSha256": "b02291537c17fe3f7502768c77d245cf1d4f8c5691451889343815d0df610773",
+      "currentSha256": "61eccbd69948601aebdf9fdcae8480373fb80c7042c38d97950f1ca70dc97917",
       "edits": [
         {
           "current": "import yamlExpectations from '../demos/lean-yaml/expected.json' with { type: 'json' };\n",
@@ -13856,14 +14316,19 @@
           "start": 8643
         },
         {
+          "current": "\t\t\tawait press('JavaScript');\n\t\t\tawait host.locator('[data-view] pre').filter({ hasText: '[\"jobs\"]' }).waitFor();\n\t\t\tawait press('Live View');\n\t\t\tawait host.locator('[data-view] pre').filter({ hasText: 'New document' }).waitFor();\n\t\t\tawait host.locator('[data-view] input').fill('retries: 77');\n\t\t\tawait press('Preview edit in Lean');\n\t\t\tconst preview = host.locator('[data-view] pre').filter({ hasText: '77' });\n\t\t\tawait preview.waitFor();\n\t\t\tassert.match(await preview.textContent(), /Original after editing[\\s\\S]+jobs[\\s\\S]+New document[\\s\\S]+retries/);\n\t\t\tawait press('Written back');\n",
+          "previous": "",
+          "start": 8913
+        },
+        {
           "current": "\t\t\tconst input = await host.locator('[data-input]').inputValue();\n\t\t\tassert.equal(input, 'tasks: [lint, test\\n');\n\t\t\tconst expected = yamlExpectations.find(sample => sample.input === input);\n\t\t\tassert.deepEqual(['error', await text('[data-view] pre')], expected.parse);\n",
           "previous": "\t\t\tassert.match(await text('[data-view] pre'), /^unterminated flow collection/);\n",
-          "start": 9057
+          "start": 9646
         },
         {
           "current": "\t\t\tawait click('[data-line]');\n\t\t\tassert.equal(await host.locator('[data-input]').evaluate(\n\t\t\t\teditor => editor.value.slice(editor.selectionStart, editor.selectionEnd)), 'tasks: [lint, test');\n",
           "previous": "",
-          "start": 9388
+          "start": 9977
         }
       ],
       "path": "site-smgen/check-labs.mjs",
@@ -14213,6 +14678,103 @@
       "previousSha256": "7420e151edb8c9c678b792b69e7e99cb75b6e9f06d7a41f9a8b9857a8bb1e02e"
     },
     {
+      "currentSha256": "c4224e928066dfa6559261efae50b0eea9d29c11c4aa459bbde9000393ada545",
+      "edits": [
+        {
+          "current": " * @param {{ prefix: string, native: { model: { component: { id: string } } }, anchoredResults?: boolean }} values - Checked public C layout with transferred-input capability.\n",
+          "previous": " * @param values - Checked public C layout with transferred-input capability.\n",
+          "start": 261
+        }
+      ],
+      "path": "src/backends/c/owned-transfers.mjs",
+      "previousSha256": "b4be48cbe435fca5525d5f3ed02eaa157578ce428006506a3c6d9b928f1601eb"
+    },
+    {
+      "currentSha256": "d3e921af227b92e7d352e5ff5ea37dc2084d2ae7ecc45b873e6d6e05cb271c58",
+      "edits": [
+        {
+          "current": " * @param {boolean} recovery - Record which checked callback produced a reply.\n",
+          "previous": " * @param recovery - Record which checked callback produced a reply.\n",
+          "start": 166
+        },
+        {
+          "current": " * @param {boolean} recovery - Include the host-direction selected-Subtype wrapper.\n",
+          "previous": " * @param recovery - Include the host-direction selected-Subtype wrapper.\n",
+          "start": 5149
+        }
+      ],
+      "path": "src/backends/dotnet/callable-graph-runtime.mjs",
+      "previousSha256": "8cb9b66ce64349baf40d48fb10043fb5b15f14ca7ee02e22038d750de83c5870"
+    },
+    {
+      "currentSha256": "0fe486dcf845eb41ea3d129c43fd065e26fb4d88117225dc895e7384b35b5e2c",
+      "edits": [
+        {
+          "current": " * @param {{ ref: { name: string }, raw: string }} node - Native graph leaf and its public C# type.\n",
+          "previous": " * @param node - Native graph leaf and its public C# type.\n",
+          "start": 166
+        }
+      ],
+      "path": "src/backends/dotnet/copied-graph-scalars.mjs",
+      "previousSha256": "c8639f5554f64b28b20aa5a071b07be973878dadb193a84936e211df6e8e1e26"
+    },
+    {
+      "currentSha256": "736856b0314d8a454bb15ae0d19ff75d1fa30535d68d52314b184eb7ceaca04c",
+      "edits": [
+        {
+          "current": " * @param {{ name: string, raw: string }} node - Checked native scalar node and raw C# layout.\n",
+          "previous": " * @param node - Checked native scalar node and raw C# layout.\n",
+          "start": 175
+        }
+      ],
+      "path": "src/backends/dotnet/owned-scalars.mjs",
+      "previousSha256": "7d054940be36575281bd5caee0c933d45120238adcdb43042a6186d5b093ea15"
+    },
+    {
+      "currentSha256": "040f595bbbb990e805726bd35980f105faaad9a00a15e36d1a9b5456ebb1fa18",
+      "edits": [
+        {
+          "current": " * @param {string} prefix - Checked public C package identifier.\n",
+          "previous": " * @param prefix - Checked public C package identifier.\n",
+          "start": 336
+        }
+      ],
+      "path": "src/backends/dotnet/owned-thread-exit.mjs",
+      "previousSha256": "c7a5696e116f30724d9f852e10da4bd318fc8919424b1b813088022daaa0b2f3"
+    },
+    {
+      "currentSha256": "0de98457d6b856c9facaf7cac0342b6771f4b97b49b790f3505da0b0a23ddb02",
+      "edits": [
+        {
+          "current": "  let nodes = ${componentRecursiveLimits.valueNodes} - args.length, bytes = ${scalarCopyLimit};\n  // This pass protects the token's private copy. The runtime separately enforces\n  // the installed ABI's value limits and all type-specific constraints.\n  const path = new Set(), stack = [];\n  function capture(value, depth) {\n    if (nodes < 0 || depth > 1024) throw new RangeError(\"Checked input exceeds copy limits\");\n",
+          "previous": "  let nodes = ${componentRecursiveLimits.valueNodes}, bytes = ${scalarCopyLimit};\n  function copy(value, depth) {\n    if (--nodes < 0 || depth > ${componentRecursiveLimits.valueDepth}) throw new RangeError(\"Checked input exceeds copy limits\");\n",
+          "start": 2588
+        },
+        {
+          "current": "    if (path.has(value)) throw new RangeError(\"Cyclic checked input\");\n",
+          "previous": "",
+          "start": 3326
+        },
+        {
+          "current": "    if (array && Object.getOwnPropertyDescriptor(value, \"length\").value > nodes) throw new RangeError(\"Checked input exceeds copy limits\");\n    const keys = Reflect.ownKeys(value);\n    nodes -= keys.length - Number(array);\n    if (nodes < 0) throw new RangeError(\"Checked input exceeds copy limits\");\n",
+          "previous": "",
+          "start": 3611
+        },
+        {
+          "current": "    path.add(value);\n    stack.push({ value, output, array, keys, next: 0 });\n",
+          "previous": "    for (const key of Reflect.ownKeys(value)) {\n      const field = Object.getOwnPropertyDescriptor(value, key);\n      if (!field || !Object.hasOwn(field, \"value\")) throw new TypeError(\"Expected data fields, not accessors\");\n      if (array && key === \"length\") { output.length = field.value; continue; }\n      Object.defineProperty(output, key, { value: copy(field.value, depth + 1), enumerable: field.enumerable });\n    }\n",
+          "start": 3965
+        },
+        {
+          "current": "  return args.map(input => {\n    const root = capture(input, 0);\n    while (stack.length) {\n      const frame = stack[stack.length - 1];\n      if (frame.next === frame.keys.length) {\n        path.delete(frame.value);\n        stack.pop();\n        continue;\n      }\n      const key = frame.keys[frame.next++];\n      const field = Object.getOwnPropertyDescriptor(frame.value, key);\n      if (!field || !Object.hasOwn(field, \"value\")) throw new TypeError(\"Expected data fields, not accessors\");\n      if (frame.array && key === \"length\") { frame.output.length = field.value; continue; }\n      const value = capture(field.value, stack.length);\n      Object.defineProperty(frame.output, key, { value, enumerable: field.enumerable });\n    }\n    return root;\n  });\n",
+          "previous": "  return args.map(value => copy(value, 0));\n",
+          "start": 4066
+        }
+      ],
+      "path": "src/backends/javascript/checked-inputs.mjs",
+      "previousSha256": "0ee937d293d912a5303511b9b4a12e1772aa47219da907b4cd465db54a8f7c9f"
+    },
+    {
       "currentSha256": "866e04d8584e04d740b5e8de7fd41bde2f94fa819e49e6f7f7ed6fbc16827fe5",
       "edits": [
         {
@@ -14242,6 +14804,30 @@
       "previousSha256": "870fb78c1334a58c40f730767081992cbb405923c54e2790beb32daee3de1db6"
     },
     {
+      "currentSha256": "10cec36ae82439ff73532e950f0f48a6acbeced600133e91069ab7ee4595d6bc",
+      "edits": [
+        {
+          "current": " * @param {boolean} recovery - Whether checked callbacks report their position.\n",
+          "previous": " * @param recovery - Whether checked callbacks report their position.\n",
+          "start": 175
+        }
+      ],
+      "path": "src/backends/jvm/callable-graph-runtime.mjs",
+      "previousSha256": "8619cf3f536b5c735222fb1f1320ad5fd922e98f6db48d8270d0654fa37ac261"
+    },
+    {
+      "currentSha256": "ab3ee986b664009f9081f1ab30de148409083729fb51926f0837ad73f9a3aa12",
+      "edits": [
+        {
+          "current": " * @param {string} prefix - Checked public C package identifier.\n",
+          "previous": " * @param prefix - Checked public C package identifier.\n",
+          "start": 253
+        }
+      ],
+      "path": "src/backends/jvm/owned-thread-exit.mjs",
+      "previousSha256": "f2717a37032ca0d2f9abfe0374c58b473a5f6d8e28c118761661313ac81d68c7"
+    },
+    {
       "currentSha256": "b45a17a6627a25fbee4c8d3e8b5036f0825d2b1bb01ac6364582d22e286d77a0",
       "edits": [
         {
@@ -14252,6 +14838,126 @@
       ],
       "path": "src/backends/lean/host-object.mjs",
       "previousSha256": "b3945e24905441b238937e75753d02c964bfee97f02f35eab09d22c5ddc8a76c"
+    },
+    {
+      "currentSha256": "2c22ccf751c0a58f9e3929d0dc50a0a5c5d2bd1980af9d51b895043d486260f4",
+      "edits": [
+        {
+          "current": " * @param {object} [options] - Internal runtime capabilities, never an authored contract.\n * @param {boolean} [options.anchoredResults] - Track bounded borrowed-result owner trees.\n",
+          "previous": " * @param options - Internal runtime capabilities, never an authored contract.\n * @param options.anchoredResults - Track bounded borrowed-result owner trees.\n",
+          "start": 340
+        }
+      ],
+      "path": "src/backends/native/owned-aggregate-leases.mjs",
+      "previousSha256": "f13148cef15496c088da53156b77f7ecef106d30d4e8208cb7363327d833b2b5"
+    },
+    {
+      "currentSha256": "4d7e5ea09a7a669160a259e8f0b1eb7b073bacfa759f432753099d3f6e3dd2c8",
+      "edits": [
+        {
+          "current": " * @param {{ depth: number, visits: number, bytes: number }} limits - Immutable model limits, not host-controlled overrides.\n",
+          "previous": " * @param limits - Immutable model limits, not host-controlled overrides.\n",
+          "start": 172
+        }
+      ],
+      "path": "src/backends/native/owned-value-runtime.mjs",
+      "previousSha256": "56a8bdf29a85dafd6d532f97f42f57247ea89ba2398775f4b72b003ca0578ad9"
+    },
+    {
+      "currentSha256": "49dbf73ea943630808c9043c54fd8df2947d6c7e8d896e65f2068a68e20419cd",
+      "edits": [
+        {
+          "current": " * @param {\"c\" | \"cpp\" | \"dotnet\" | \"php\" | \"rust\" | \"wit-wasi\"} target - Native owner profile.\n",
+          "previous": " * @param target - Native owner profile.\n",
+          "start": 244
+        }
+      ],
+      "path": "src/backends/native/word-host-frame.mjs",
+      "previousSha256": "0e28ac9cd8da57a65fc9908629f43f64209528e2bfbdba83fe19f4a8313d4fab"
+    },
+    {
+      "currentSha256": "3956ebd350e7add69e0a9cef50c6dee7db2e25a1b4e8abe3973dd04409eedb56",
+      "edits": [
+        {
+          "current": " * @param {string} prefix - Validated public ownership C prefix.\n",
+          "previous": " * @param prefix - Validated public ownership C prefix.\n",
+          "start": 185
+        }
+      ],
+      "path": "src/backends/perl/owned-transfers.mjs",
+      "previousSha256": "a42e98c3cb04ceba53f5ffde36c9e4cfda9607b8b6f9edc72667b319d98799ae"
+    },
+    {
+      "currentSha256": "35ece590c00602878fcf581055fc12f02ac30dca77721190bf153ac240381cc4",
+      "edits": [
+        {
+          "current": " * @param {string} prefix - Native component prefix that owns the diagnostic symbol.\n",
+          "previous": " * @param prefix - Native component prefix that owns the diagnostic symbol.\n",
+          "start": 11884
+        }
+      ],
+      "path": "src/backends/php/copied-graph-transfer.mjs",
+      "previousSha256": "d7584daf554ccc91a3f8f30ec08fdfe30dcd4b1bc7be6f13e53ca746252a8280"
+    },
+    {
+      "currentSha256": "fc0a0191d01438468c68322499a4eb45e6ecbcac7cff48588b5f060ebe67c7ed",
+      "edits": [
+        {
+          "current": " * @param {string} namespace - Checked generated PHP namespace, without a leading slash.\n",
+          "previous": " * @param namespace - Checked generated PHP namespace, without a leading slash.\n",
+          "start": 268
+        }
+      ],
+      "path": "src/backends/php/copied-graph-walk.mjs",
+      "previousSha256": "9c6642a6a02eb8c25e129df361c5d3c6b83a342aee46324f66db3e809f5a9e2b"
+    },
+    {
+      "currentSha256": "33d2d5b7e4672b47cdae1a93db83705a2cec1c534339ffa1417aab85bf3587f3",
+      "edits": [
+        {
+          "current": " * @param {boolean} nativeOutputPreflight - Validate output spans before conversion limits.\n",
+          "previous": " * @param nativeOutputPreflight - Validate output spans before conversion limits.\n",
+          "start": 3558
+        }
+      ],
+      "path": "src/backends/php/copied-graph-zend-runtime.mjs",
+      "previousSha256": "af281bbce49ecb92751c80675f0072c7dfd3d2eee6a1ce16167f98c61502a936"
+    },
+    {
+      "currentSha256": "e9352f7ba1b8d76e0e352645884a9dc998beaf9e1d888c6bc71da68673d4a4bc",
+      "edits": [
+        {
+          "current": " * @param {string} prefix - Validated component identifier from the public C generator.\n",
+          "previous": " * @param prefix - Validated component identifier from the public C generator.\n",
+          "start": 318
+        }
+      ],
+      "path": "src/backends/php/owned-integers.mjs",
+      "previousSha256": "f894bf929f0289e8eaa8e7108950e839d1e3871b47519cf4a4260454cd3564b6"
+    },
+    {
+      "currentSha256": "da1ce6fff8d0d7ac25c8d8036b2db9229bd0396a96ba34af8488d972e73334e8",
+      "edits": [
+        {
+          "current": " * @param {{ layout: { model: { component: { id: string } } } }} model - Compiler-authenticated Zend ownership model.\n",
+          "previous": " * @param model - Compiler-authenticated Zend ownership model.\n",
+          "start": 587
+        }
+      ],
+      "path": "src/backends/php/owned-zend-input-transfers.mjs",
+      "previousSha256": "a54bbe5d0645eef281350c240d0e844902b2738ec2bdf0b4fc037051f0414ec2"
+    },
+    {
+      "currentSha256": "dba32b65ca00114599a3930faf41003602d001dff774e5610cb96af83f69e8ff",
+      "edits": [
+        {
+          "current": " * @param {{ depth: number, visits: number, bytes: number }} limits - Authenticated native conversion limits.\n",
+          "previous": " * @param limits - Authenticated native conversion limits.\n",
+          "start": 174
+        }
+      ],
+      "path": "src/backends/ruby/owned-conversion-runtime.mjs",
+      "previousSha256": "e1b8e78b487e8998cd71866648bb45499708b4154924bb624d2056e27e8d00b8"
     },
     {
       "currentSha256": "e59dc62fbfafe0e8b66751357797af4fb266ed307b2d6e50d189e30cf5e8c3d8",
@@ -14400,6 +15106,18 @@
       "previousSha256": "f75fedd4a39ed9a963e4510478fef32ca5de4b002db15feb38389b4f0974b349"
     },
     {
+      "currentSha256": "53ae0ebbee5976ec235d88463a31fff0bd933e41162c8691d071970ab663b022",
+      "edits": [
+        {
+          "current": "/**\n * Read the native lease support source.\n *\n * @param {string} name - Local native support file.\n */\n",
+          "previous": "",
+          "start": 179
+        }
+      ],
+      "path": "src/build/javascript-wasm-task-ledger.mjs",
+      "previousSha256": "c627d0856d50a317c2e01929622c570359ad654643624463f4bf5a4d351e5150"
+    },
+    {
       "currentSha256": "0dfb60d88132146eb5e5e981f8f02607df26f9027910ce6cfeb93dc721122f69",
       "edits": [
         {
@@ -14495,6 +15213,18 @@
       ],
       "path": "src/build/php-wasm-copied-artifacts.mjs",
       "previousSha256": "4d65293ee8f790d613ef899d540c7149eda5144c5fcbd01e67bfc4506efe832c"
+    },
+    {
+      "currentSha256": "70023ede6091a87ca1f8c6064f9ab4a1b08ad2b82be2e73e0fe20056db5c4e27",
+      "edits": [
+        {
+          "current": " * @param {string} destination - Repository-relative or absolute final directory.\n",
+          "previous": " * @param destination - Repository-relative or absolute final directory.\n",
+          "start": 525
+        }
+      ],
+      "path": "src/capsule/transactional-directory.mjs",
+      "previousSha256": "63c109d5825db04b5428bbf5269aa075f65c978c6327e6d43c61e96ae7e81149"
     },
     {
       "currentSha256": "9851cdc547fa4f73a1d568df7ed700994d34eb06f920212ea88c0b85579b0d2d",
@@ -14599,6 +15329,18 @@
       "previousSha256": "43c9a761e93e90c4e7dd69e405d5d098b628a9e68285240a2e23a376f5ccf527"
     },
     {
+      "currentSha256": "a1f15cf4f19132bba2869699dbb7e8e8ef39d9d5537c91c067b7888331f262ec",
+      "edits": [
+        {
+          "current": " * @param {string} prefix - Literal prefix variable used by the generated CMake config.\n",
+          "previous": " * @param prefix - Literal prefix variable used by the generated CMake config.\n",
+          "start": 542
+        }
+      ],
+      "path": "src/release/linux-sdk-layout.mjs",
+      "previousSha256": "3d999895afc8f1187d5ea7c79c9df3491e945fea656cbafecb79037c5c52c9a4"
+    },
+    {
       "currentSha256": "858038503e7f488b8845d61983ca70d91e253097ac56ae0661b4c10e47d1e492",
       "edits": [
         {
@@ -14670,6 +15412,18 @@
       ],
       "path": "src/release/release-receipt.mjs",
       "previousSha256": "22bd1f6d18cbfabff4fec5ac51489f1577b9c24bd8f332254b28b99f028f2c57"
+    },
+    {
+      "currentSha256": "71ce131c0b034513d6a9f415c89b9ddbd5284dc5a60d0f1b9d2e8d706ef91622",
+      "edits": [
+        {
+          "current": " * @param {string} remote - Git remote URL or local repository fallback to sanitize.\n",
+          "previous": " * @param remote - Git remote URL or local repository fallback to sanitize.\n",
+          "start": 104
+        }
+      ],
+      "path": "src/release/source-identity.mjs",
+      "previousSha256": "6789ca8a2c7e6cdbc041b5fd09e67ac8b8dd0903782e4f080cbfe62179d0085e"
     },
     {
       "currentSha256": "dfef4a243687a933f17f511804d8424247300c0593ff5826eb30b04ef879da28",
@@ -14777,6 +15531,28 @@
       ],
       "path": "tests/canonical-package-manifest.test.mjs",
       "previousSha256": "70c365f47f8c3ea7fbea594fdb72840613e174f682469264963d0ed77a52da7a"
+    },
+    {
+      "currentSha256": "11aac440b2f14057cc0a778b0d3968e8db82b7131351e1d760d43aea835deb41",
+      "edits": [
+        {
+          "current": "import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\nimport { pathToFileURL } from \"node:url\";\nimport { checkedInputFiles } from \"../src/backends/javascript/checked-inputs.mjs\";\n",
+          "previous": "import { readFile, readdir } from \"node:fs/promises\";\n",
+          "start": 122
+        },
+        {
+          "current": "\tassert.ok(manifest.checked.length >= 55, \"Strict coverage regressed\");\n\tassert.ok(manifest.deferred.filter(entry => entry.classification === \"strict-migration-backlog\").length <= 829);\n\tconst boundaries = manifest.deferred.filter(entry => entry.classification === \"generated-runtime-import-boundary\");\n\tassert.deepEqual(boundaries.map(entry => entry.path).sort(), [\n\t\t\"src/performance/lifecycle.mjs\"\n\t\t, \"src/performance/overhead.mjs\"\n\t\t, \"src/release/component-runtime.mjs\"\n\t]);\n",
+          "previous": "\tassert.ok(manifest.checked.length > 0);\n",
+          "start": 1396
+        },
+        {
+          "current": "\ntest(\"generated checked input capture uses bounded iterative traversal before runtime validation\", async t => {\n\tconst root = await mkdtemp(resolve(tmpdir(), \"checked-inputs-\"));\n\tt.after(() => rm(root, { recursive: true, force: true }));\n\tconst fixture = {\n\t\tschemaVersion: 4, types: []\n\t\t, declarations: [{ name: \"echo\", id: \"echo\", parameters: [{ name: \"x\" }], source: { extensions: {} } }]\n\t};\n\tconst source = checkedInputFiles(fixture)[\"checked.mjs\"];\n\tawait mkdir(resolve(root, \"internal\"));\n\tawait writeFile(resolve(root, \"index.mjs\"), \"export const echo = value => value;\");\n\tawait writeFile(resolve(root, \"internal/runtime.mjs\"), `export const runtime = {\n\t\tisIdentity: () => false,\n\t\tcheck(id, args) { if (args[0] === \"blocked\") throw new Error(\"runtime check\"); }\n\t};`);\n\tawait writeFile(resolve(root, \"checked.mjs\"), source);\n\tconst { echo } = await import(pathToFileURL(resolve(root, \"checked.mjs\")).href);\n\tlet nested = { end: 1 };\n\tfor(let depth = 1; depth < 1024; depth++) nested = [nested];\n\tconst token = echo.create(nested);\n\tlet copy = echo(token);\n\tfor(let depth = 1; depth < 1024; depth++) copy = copy[0];\n\tassert.equal(copy.end, 1);\n\tassert.throws(() => echo.create([nested]), /copy limits/u);\n\tconst cyclic = [];\n\tcyclic.push(cyclic);\n\tassert.throws(() => echo.create(cyclic), /Cyclic/u);\n\tconst bytes = new Uint8Array(8388609);\n\tassert.throws(() => echo.create([bytes, bytes]), /copy limits/u);\n\tassert.throws(() => echo.create(Array(262144)), /copy limits/u);\n\tconst hostile = Object.defineProperty({}, \"bad\", { get: () => assert.fail(\"accessor ran\") });\n\tassert.throws(() => echo.create(hostile), /data fields/u);\n\tassert.throws(() => echo.create(\"blocked\"), /runtime check/u);\n\tconst value = { x: 3 };\n\tconst repeated = echo.create([value, value]);\n\tvalue.x = 4;\n\tconst [left, right] = echo(repeated);\n\tassert.equal(left.x, 3);\n\tassert.notEqual(left, right);\n});\n",
+          "previous": "",
+          "start": 3842
+        }
+      ],
+      "path": "tests/checked-javascript.test.mjs",
+      "previousSha256": "e117022bc8a04f6e534e1600be3db8488d81f6deac1e611c21a404b0961454a2"
     },
     {
       "currentSha256": "474055562e6dcede5dba40390ac8adc204adf63c6b524ca78f8740a44461af3e",
