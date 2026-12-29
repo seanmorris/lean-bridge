@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "ffdb810b4e07c5df6f154a8249079ba98d268fff",
+  "release": "23b3adefac538b71ea68efa37eca73f0a5967499",
   "schemaVersion": 1,
   "updates": [
     {
@@ -7607,7 +7607,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "4894ec6361d6a05098db2a21b58119a3029d5663055069cd58bd27e64009d41c",
+      "currentSha256": "0b6c1f517f9587aceca2630ded197ae1dd438b8b90cda19646b95746f731799d",
       "edits": [
         {
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
@@ -8023,6 +8023,16 @@
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
           "previous": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "start": 138040
+        },
+        {
+          "current": "          \"sha256\": \"ecc56507141568e39a46d09fecb7e06152ebd44058c8720612d10159f4330e0c\"\n",
+          "previous": "          \"sha256\": \"8b2e79a44289e7f5148cca3e8a24ba71e87aefe4b9cfa20b809eec5ff97e8d8a\"\n",
+          "start": 139889
+        },
+        {
+          "current": "          \"sha256\": \"7e12dc627e1eef0ad71a4ce26ff1fcd784825dec9627d5ed9fe63f43c96a7f42\"\n",
+          "previous": "          \"sha256\": \"094ca7ea8dbd37d25f8126818dbb48af366cbcbfb5c03b02463f7aea2ad267dd\"\n",
+          "start": 140562
         },
         {
           "current": "          \"sha256\": \"8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205\"\n",
@@ -10423,6 +10433,11 @@
           "current": "          \"sha256\": \"455beb0c5a5d8ba156b993bebba03d2298ead9c34b04cca588094f4c59cda6b6\"\n",
           "previous": "          \"sha256\": \"4d65293ee8f790d613ef899d540c7149eda5144c5fcbd01e67bfc4506efe832c\"\n",
           "start": 1051066
+        },
+        {
+          "current": "          \"sha256\": \"ecc56507141568e39a46d09fecb7e06152ebd44058c8720612d10159f4330e0c\"\n",
+          "previous": "          \"sha256\": \"8b2e79a44289e7f5148cca3e8a24ba71e87aefe4b9cfa20b809eec5ff97e8d8a\"\n",
+          "start": 1053519
         },
         {
           "current": "          \"sha256\": \"3d3cbc15b760b7b0e0e14f3682ac7d3b46ba78ecec04f58872f506df337a32ff\"\n",
@@ -15567,6 +15582,33 @@
       "previousSha256": "6d09c1b498cc7c723d403015e6b0eb4e407af756aa2e4c4cdc9060bcbb618c5d"
     },
     {
+      "currentSha256": "ecc56507141568e39a46d09fecb7e06152ebd44058c8720612d10159f4330e0c",
+      "edits": [
+        {
+          "current": "",
+          "previous": "const depthCheck = depth => {\n\tif(depth > componentRecursiveLimits.valueDepth) throw new RangeError(\"Component recursive value depth exceeded\");\n};\n\n",
+          "start": 3223
+        },
+        {
+          "current": " * Installed callers keep the negotiated legacy limit. The standalone JS\n * codec can exercise a deeper graph without changing other ABI consumers.\n *\n * @param descriptor - Version one copied graph.\n * @param valueDepth - Maximum child edges from the root in either direction.\n",
+          "previous": " * @param descriptor - Version one copied graph, not an installed component ABI.\n",
+          "start": 3395
+        },
+        {
+          "current": "export const compileComponentRecursiveCodec = (descriptor, valueDepth = componentRecursiveLimits.valueDepth) => {\n\tif(!Number.isSafeInteger(valueDepth) || valueDepth < 0 || valueDepth > 1024)\n\t\tthrow new RangeError(\"Invalid recursive value depth limit\");\n\tconst depthCheck = depth => {\n\t\tif(depth > valueDepth) throw new RangeError(\"Component recursive value depth exceeded\");\n\t};\n",
+          "previous": "export const compileComponentRecursiveCodec = descriptor => {\n",
+          "start": 3677
+        },
+        {
+          "current": "\t\tif(path.length > valueDepth) return false;\n",
+          "previous": "\t\tif(path.length > componentRecursiveLimits.valueDepth) return false;\n",
+          "start": 4402
+        }
+      ],
+      "path": "src/release/component-recursive-codec.mjs",
+      "previousSha256": "8b2e79a44289e7f5148cca3e8a24ba71e87aefe4b9cfa20b809eec5ff97e8d8a"
+    },
+    {
       "currentSha256": "3d3cbc15b760b7b0e0e14f3682ac7d3b46ba78ecec04f58872f506df337a32ff",
       "edits": [
         {
@@ -15962,6 +16004,18 @@
       ],
       "path": "tests/compiler-variant-metadata.test.mjs",
       "previousSha256": "f3e6637ecb8b161ffb92a618ca9fd5ca568a1d6f9cf02d1abcde928d3c6ca4d3"
+    },
+    {
+      "currentSha256": "7e12dc627e1eef0ad71a4ce26ff1fcd784825dec9627d5ed9fe63f43c96a7f42",
+      "edits": [
+        {
+          "current": "\ntest(\"deep iterative host codecs enforce the same 1024 edges for writes, reads and rejection paths\", () => {\n\tconst f = fixture(), codec = compileComponentRecursiveCodec(chainGraph(), 1024);\n\tconst path = [], budget = createComponentRecursiveBudget();\n\ttry\n\t{\n\t\tcodec.write(f.module, f.slot, chainValue(1024), f.allocate, budget, path);\n\t\tassert.equal(path.length, 1024);\n\t\tassert.equal(codec.acceptsPath(f.view(), f.slot, path), true);\n\t\tassert.equal(codec.acceptsPath(f.view(), f.slot, [...path, \"value\"]), false);\n\t\tlet value = codec.read(f.module, f.slot, budget);\n\t\tfor(let i = 0; i < 1024; i++)\n\t\t{\n\t\t\tassert.equal(value.kind, \"next\");\n\t\t\tvalue = value.value;\n\t\t}\n\t\tassert.deepEqual(value, { kind: \"end\" });\n\t\tassert.equal(budget.nodes, 2050);\n\t\tassert.equal(budget.used, 2050 * scalarSlotBytes);\n\t\tassert.throws(() => codec.read(f.module, f.slot, createComponentRecursiveBudget(16384)), /copy budget/);\n\t\tassert.throws(() => codec.read(f.module, f.slot, createComponentRecursiveBudget(65536, 1024)), /node budget/);\n\t\tconst put = (slot, flags, pointer, count) => [37, flags, pointer, count].forEach((item, i) => f.view().setUint32(slot + i * 4, item, true));\n\t\tfor(let i = 0; i < 1025; i++) put(f.slot + i * 16, 0, f.slot + (i + 1) * 16, 1);\n\t\tput(f.slot + 1025 * 16, 4, 0, 0);\n\t\tassert.throws(() => codec.read(f.module, f.slot), /value depth exceeded/);\n\t\tassert.throws(() => codec.write(f.module, f.slot, chainValue(1025), f.allocate), /value depth exceeded/);\n\t\tcodec.write(f.module, f.slot, chainValue(1), f.allocate);\n\t\tassert.deepEqual(codec.read(f.module, f.slot), chainValue(1));\n\t}\n\tfinally\n\t{\n\t\tf.release();\n\t\tassert.equal(f.live.size, 0);\n\t}\n\tfor(const depth of [-1, 1025, Infinity, 1.5, NaN, \"1024\", null])\n\t\tassert.throws(() => compileComponentRecursiveCodec(chainGraph(), depth), /depth limit/);\n\tconst broken = fixture({ failAt: 1024 });\n\ttry\n\t{ assert.throws(() => codec.write(broken.module, broken.slot, chainValue(1024), broken.allocate), /injected/); }\n\tfinally\n\t{ broken.release(); }\n\tassert.equal(broken.live.size, 0);\n});\n",
+          "previous": "",
+          "start": 60380
+        }
+      ],
+      "path": "tests/component-structured-codec.test.mjs",
+      "previousSha256": "094ca7ea8dbd37d25f8126818dbb48af366cbcbfb5c03b02463f7aea2ad267dd"
     },
     {
       "currentSha256": "7c1d8b80d74a06677fad62f1c29515a4831013cb6c76711717f760ac4d4293b1",
