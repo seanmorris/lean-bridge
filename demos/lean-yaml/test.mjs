@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonical, limits, normalize, parse, parsePlain } from "./runtime.mjs";
 import { displayPlain, plainDocuments } from "./plain.mjs";
+import { yamlViews } from "./views/api.mjs";
 import { samples } from "./samples.mjs";
 import { scenarios } from "./scenario.mjs";
 import { countValues, errorLine, inline, outline } from "./view.mjs";
@@ -277,4 +278,38 @@ test("plain projection uses an explicit work stack and recovers at its depth bou
 	assert.equal(result, 3n);
 	assert.match(plainDocuments({ ok: [nest(value)] }).error, /limit/u);
 	assert.deepEqual(parsePlain("42"), { ok: [42n] });
+});
+
+test("YAML Views recover from allocation failures and finish cleanup after a release error", () => {
+	const released = [];
+	const resource = id => ({
+		disposed: false
+		, /** Simulate a release failure after recording the cleanup attempt. */
+		dispose() {
+			released.push(id);
+			if(id === 1) throw new Error("release failed");
+		}
+	});
+	let next = 0;
+	const views = yamlViews({
+		openStream: () => ({ ok: resource(next++) })
+		, child: (_, i) => {
+			if(i === 1n) throw new Error("allocation failed");
+			return { tag: "some", value: resource(next++) };
+		}
+		, snapshot: () => ({ kind: "null" })
+	});
+	const first = views.parse("");
+	const item = first.unwrap().at(0);
+	assert.throws(() => first.unwrap().at(1), /allocation failed/u);
+	const second = views.parse("");
+	assert.deepEqual(item.snapshot(), { kind: "null" });
+	first.unwrap().at(2);
+	assert.throws(() => first.dispose(), /release failed/u);
+	assert.deepEqual(released, [0, 1, 3]);
+	assert.throws(() => item.snapshot(), ReferenceError);
+	assert.equal(first.dispose(), false);
+	assert.deepEqual(second.unwrap().snapshot(), { kind: "null" });
+	assert.equal(second.dispose(), true);
+	assert.deepEqual(released, [0, 1, 3, 2]);
 });
