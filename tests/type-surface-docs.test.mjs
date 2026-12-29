@@ -39,6 +39,17 @@ const { document, ...contracts } = inventory;
 const cells = typeSurfaceCells(document, contracts);
 const section = source => source.split("### Type conversions\n")[1]?.split(/^#{1,3} /mu)[0];
 const row = (source, lean) => section(source).split("\n").find(line => line.startsWith(`| \`${lean}\` |`));
+const installedOnBothRoutes = /Ordinary source: Installed checks passed\. Reviewed IR: Installed checks passed \|/u;
+const checkInstalledResource = (source, profile) => {
+	const resource = row(source, "Identity-bearing value");
+	assert.match(resource, installedOnBothRoutes);
+	assert.match(resource, profile === "perl" ? /`Ticket object`/u : /`Ticket`/u);
+	for(const route of ["ordinary-source", "reviewed-ir"])
+	{
+		const field = cells.find(cell => cell.id === `${profile}/resource/${route}/field`);
+		assert.deepEqual(field.stages.installedExecution.evidence, [`installed-repair-${profile}`]);
+	}
+};
 const nestedCheckedRecordLanes = Object.freeze({
 	browser: ["node-javascript", "node-typescript", "browser-javascript"
 		, "browser-react", "browser-worker"]
@@ -466,7 +477,8 @@ test("PHP keeps checked collection fields and primitive callables separate from 
 	assert.deepEqual(cells.find(cell => cell.id === "php-wasm/nat/reviewed-ir/field").stages.installedExecution.evidence, ["php-wasm-collections-installed"]);
 	const callback = row(source, "Host function passed to Lean");
 	assert.match(callback, /`callable` \(input\)/u);
-	assert.match(callback, /Ordinary source: Installed checks passed \(input\).*Reviewed IR: Installed checks passed \(input\)/u);
+	assert.match(callback, installedOnBothRoutes);
+	assert.match(callback, /Native PHP: .*`PHP callable`.*PHP-Wasm: .*`PHP callable using BigInteger`/u);
 	assert.match(row(source, "Lean function returned to the host"), /`LeanClosure` \(result\)/u);
 	for(const profile of ["php-native", "php-wasm"]) for(const path of ["ordinary-source", "reviewed-ir"])
 	{
@@ -474,7 +486,9 @@ test("PHP keeps checked collection fields and primitive callables separate from 
 		assert.equal(closure.hostType, "LeanClosure");
 		assert.deepEqual(closure.stages.installedExecution.evidence, [`${profile}-callables-installed`]);
 	}
-	assert.doesNotMatch(row(source, "Task α / asynchronous result"), /Installed checks passed/u);
+	const task = row(source, "Task α / asynchronous result");
+	assert.match(task, installedOnBothRoutes);
+	assert.match(task, /Native PHP: `Amp\\Future`.*PHP-Wasm: `Task object with await\(\) and awaitCleanup\(\)`/u);
 });
 
 test("Perl recursive documentation binds copied and callback positions to their separate receipts", async () => {
@@ -501,11 +515,11 @@ test("C# recursive tables distinguish installed callback and copied-value receip
 	assert.doesNotMatch(recursive, /Not audited/u);
 	for(const cell of cells.filter(cell => cell.profile === "dotnet" && cell.shape === "recursive"))
 		assert.deepEqual(cell.stages.installedExecution.evidence, [cell.position.startsWith("callback-") ? "dotnet-recursive-callables-installed" : "managed-recursive-installed"]);
-	assert.match(row(source, "Identity-bearing value"), /Not audited/u);
+	checkInstalledResource(source, "dotnet");
 	assert.match(source, /dotnet-recursive-callables-20260926\.md/u);
 });
 
-test("JVM recursive tables preserve distinct Java and Kotlin APIs and retain resource gaps", async () => {
+test("JVM recursive tables preserve distinct Java and Kotlin APIs and installed resource evidence", async () => {
 	for(const profile of ["java", "kotlin"])
 	{
 		const source = await readFile(`docs/consume/${profile}.md`, "utf8");
@@ -514,7 +528,7 @@ test("JVM recursive tables preserve distinct Java and Kotlin APIs and retain res
 		assert.doesNotMatch(recursive, /Not audited/u);
 		for(const cell of cells.filter(cell => cell.profile === profile && cell.shape === "recursive"))
 			assert.deepEqual(cell.stages.installedExecution.evidence, [cell.position.startsWith("callback-") ? "jvm-recursive-callables-installed" : "managed-recursive-installed"]);
-		assert.match(row(source, "Identity-bearing value"), /Not audited/u);
+		checkInstalledResource(source, profile);
 		assert.match(source, /jvm-recursive-callables-20260926\.md/u);
 	}
 });
@@ -560,7 +574,7 @@ test("npm copied callback rows include all nine shapes and retain resource exclu
 	assert.match(source, /resource identities cannot be fields or elements/u);
 });
 
-test("Perl copied callback rows include recursive payloads and retain resource exclusions", async () => {
+test("Perl guides distinguish recursive callbacks from installed resources", async () => {
 	const source = await readFile("docs/consume/perl.md", "utf8");
 	for(const shape of ["Array α", "List α", "Option α", "Except ε α", "Prod α β / tuples", "Copied structure", "Type alias", "Inductive sum", "Recursive copied structures"])
 	{
@@ -568,7 +582,7 @@ test("Perl copied callback rows include recursive payloads and retain resource e
 		assert.match(mapping, /callback input, callback result/u);
 		assert.doesNotMatch(mapping, /Not audited/u);
 	}
-	assert.match(row(source, "Identity-bearing value"), /Not audited/u);
+	checkInstalledResource(source, "perl");
 	assert.match(source, /perl-structured-callables-20260925\.md/u);
 	assert.match(source, /perl-recursive-callables-20260925\.md/u);
 	assert.match(source, /Some\(undef\)/u);
@@ -601,7 +615,7 @@ test("C++ copied callback rows include recursive payloads and preserve resource 
 	assert.match(source, /cpp-structured-callables-20260924\.md/u);
 });
 
-test("Rust copied callback rows include recursive payloads and preserve resource exclusions", async () => {
+test("Rust guides distinguish recursive callbacks from installed resources", async () => {
 	const source = await readFile("docs/consume/rust.md", "utf8");
 	for(const shape of ["Array α", "List α", "Option α", "Except ε α", "Prod α β / tuples", "Copied structure", "Type alias", "Inductive sum", "Recursive copied structures"])
 	{
@@ -609,12 +623,12 @@ test("Rust copied callback rows include recursive payloads and preserve resource
 		assert.match(mapping, /callback input, callback result/u);
 		assert.doesNotMatch(mapping, /Not audited/u);
 	}
-	assert.match(row(source, "Identity-bearing value"), /Not audited/u);
+	checkInstalledResource(source, "rust");
 	assert.match(source, /rust-structured-callables-20260924\.md/u);
 	assert.match(source, /rust-recursive-callables-20260925\.md/u);
 });
 
-test("Python copied callback rows include recursive payloads and preserve resource exclusions", async () => {
+test("Python guides distinguish recursive callbacks from installed resources", async () => {
 	const source = await readFile("docs/consume/python.md", "utf8");
 	for(const shape of ["Array α", "List α", "Option α", "Except ε α", "Prod α β / tuples", "Copied structure", "Type alias", "Inductive sum", "Recursive copied structures"])
 	{
@@ -622,12 +636,12 @@ test("Python copied callback rows include recursive payloads and preserve resour
 		assert.match(mapping, /callback input, callback result/u);
 		assert.doesNotMatch(mapping, /Not audited/u);
 	}
-	assert.match(row(source, "Identity-bearing value"), /Not audited/u);
+	checkInstalledResource(source, "python");
 	assert.match(source, /python-structured-callables-20260924\.md/u);
 	assert.match(source, /python-recursive-callables-20260925\.md/u);
 });
 
-test("Ruby copied callback rows include recursive values but retain resource exclusions", async () => {
+test("Ruby guides distinguish recursive callbacks from installed resources", async () => {
 	const source = await readFile("docs/consume/ruby.md", "utf8");
 	for(const shape of ["Array α", "List α", "Option α", "Except ε α", "Prod α β / tuples", "Copied structure", "Type alias", "Inductive sum", "Recursive copied structures"])
 	{
@@ -635,12 +649,12 @@ test("Ruby copied callback rows include recursive values but retain resource exc
 		assert.match(mapping, /callback input, callback result/u);
 		assert.doesNotMatch(mapping, /Not audited/u);
 	}
-	assert.match(row(source, "Identity-bearing value"), /Not audited/u);
+	checkInstalledResource(source, "ruby");
 	assert.match(source, /ruby-structured-callables-20260924\.md/u);
 	assert.match(source, /ruby-recursive-callables-20260925\.md/u);
 });
 
-test("C# copied callback rows include recursive payloads and retain resource exclusions", async () => {
+test("C# guides distinguish recursive callbacks from installed resources", async () => {
 	const source = await readFile("docs/consume/dotnet.md", "utf8");
 	for(const shape of ["Array α", "List α", "Option α", "Except ε α", "Prod α β / tuples", "Copied structure", "Type alias", "Inductive sum", "Recursive copied structures"])
 	{
@@ -648,7 +662,7 @@ test("C# copied callback rows include recursive payloads and retain resource exc
 		assert.match(mapping, /callback input, callback result/u);
 		assert.doesNotMatch(mapping, /Not audited/u);
 	}
-	assert.match(row(source, "Identity-bearing value"), /Not audited/u);
+	checkInstalledResource(source, "dotnet");
 	assert.match(source, /dotnet-structured-callables-20260924\.md/u);
 	assert.match(source, /dotnet-recursive-callables-20260926\.md/u);
 });
@@ -677,8 +691,10 @@ test("Java and Kotlin distinguish callable, collection-field and asynchronous ev
 		assert.match(row(source, "Nat"), /`BigInteger` \(input, result, field, callback input, callback result\).*Ordinary source: Installed checks passed\./u);
 		assert.match(row(source, "Host function passed to Lean"), /Typed Fn\.\.\.To\.\.\. functional interface/u);
 		assert.match(row(source, "Lean function returned to the host"), /Signature-specific LeanClosure \(AutoCloseable\)/u);
-		assert.match(row(source, "Identity-bearing value"), /Ordinary source: Not audited\./u);
-		assert.match(row(source, "Task α / asynchronous result"), /Generation rejected/u);
+		checkInstalledResource(source, source === java ? "java" : "kotlin");
+		const task = row(source, "Task α / asynchronous result");
+		assert.match(task, installedOnBothRoutes);
+		assert.match(task, source === java ? /`CompletableFuture<Box>`/u : /`Suspending function returning Installed\.Box`/u);
 		assert.doesNotMatch(source, /Alpha.*exposes no `Nat`/u);
 	}
 });

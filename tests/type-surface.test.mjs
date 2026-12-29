@@ -452,12 +452,18 @@ test("Perl installed evidence stays scoped to audited source paths and positions
 			for(const position of ["callback-parameter", "callback-result"])
 				assert.equal(state(shape, position, path), "passed", `${shape}/${path}/${position}`);
 	assert.equal(state("resource", "result"), "passed");
-	assert.equal(state("resource", "field"), "unreviewed");
+	for(const route of document.paths)
+		for(const [shape, slot] of [["resource", "field"], ["task", "signature"]])
+		{
+			const cell = cells.find(item => item.shape === shape && item.position === slot && item.path === route);
+			assert.equal(cell.stages.installedExecution.state, "passed");
+			assert.deepEqual(cell.stages.installedExecution.evidence, ["installed-repair-perl"]);
+			assert.equal(cell.hostType, shape === "resource" ? "Ticket object" : "Future");
+		}
 	assert.equal(state("callback", "parameter"), "passed");
 	assert.equal(state("closure", "result"), "passed");
 	assert.equal(state("nat", "parameter", "reviewed-ir"), "passed");
 	assert.equal(state("nat", "field", "reviewed-ir"), "passed");
-	assert.equal(state("task", "signature"), "unreviewed");
 });
 
 test("Perl primitive callable evidence promotes no other profile or copied fields", () => {
@@ -1100,17 +1106,22 @@ test("rejections and partial ranges remain required work, and exclusions need re
 	assert.throws(() => validateTypeSurface(candidate, contracts), /recorded review decision/);
 });
 
-test("the inventory command keeps unknown filters closed and emits unreviewed cells as JSON", async () => {
+test("the inventory command keeps unknown filters closed and reports the installed WIT resource positions", async () => {
 	const result = await execute(process.execPath, ["scripts/type-surface.mjs", "--json", "--profile", "wit-wasi", "--shape", "resource"], { cwd: root });
 	const report = JSON.parse(result.stdout);
-	assert.equal(report.complete, false);
+	assert.equal(report.complete, true);
 	assert.equal(report.selectedCells.length, 10);
 	assert.equal(report.cells, 10);
 	assert.equal(report.profiles, 1);
 	assert.equal(report.shapes, 1);
-	assert.equal(report.requiredGaps, report.gaps.length);
-	assert.ok(report.selectedCells.every(cell => cell.profile === "wit-wasi" && cell.shape === "resource"));
-	assert.ok(report.gaps.every(gap => gap.cell.startsWith("wit-wasi/resource/") && gap.state === "unreviewed"));
+	assert.equal(report.requiredGaps, 0);
+	assert.deepEqual(report.gaps, []);
+	for(const cell of report.selectedCells)
+	{
+		assert.equal(cell.profile, "wit-wasi");
+		assert.equal(cell.shape, "resource");
+		assert.deepEqual(cell.stages.installedExecution.evidence, ["installed-repair-wit-wasi"]);
+	}
 	const recursive = JSON.parse((await execute(process.execPath, ["scripts/type-surface.mjs", "--json", "--profile", "wit-wasi", "--shape", "recursive"], { cwd: root })).stdout);
 	assert.equal(recursive.complete, true); assert.equal(recursive.requiredGaps, 0); assert.equal(recursive.selectedCells.length, 10);
 	const complete = JSON.parse((await execute(process.execPath, ["scripts/type-surface.mjs", "--json", "--profile", "php-wasm", "--shape", "char"], { cwd: root })).stdout);
