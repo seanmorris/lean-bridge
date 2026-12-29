@@ -62,6 +62,30 @@ const inspect=async (root,transport)=>{
 	return evidence;
 };
 
+// Read the gate before the per-scenario finally removes it. Only retain the
+// failure and completed build names, never the invocation environment.
+const diagnostic=value=>String(value??"").replaceAll(work,"<work>").replaceAll(process.env.HOME,"<home>").slice(-3000);
+const failedGates=async directory=>{
+	const failed=[];
+	for(const transport of ["docker","nix"])
+	{
+		try
+		{
+			const gate=await json(join(directory,transport,"evidence/reproducibility.json"));
+			if(gate.result!=="passed")
+				failed.push({transport,completed: gate.builds.map(build=>build.name)
+					, code: gate.failure?.code
+					, message: diagnostic(gate.failure?.message)
+					, hint: diagnostic(gate.failure?.hint)});
+		}
+		catch(error)
+		{
+			if(error.code!=="ENOENT")failed.push({transport,unreadable: true});
+		}
+	}
+	return failed;
+};
+
 const refusal=async (args,pattern)=>assert.rejects(call(args,"host"),e=>e.code>0&&pattern.test(e.stdout+"\n"+e.stderr));
 const check=async (directory,scenario,targets)=>{
 	const project=join(directory,"project");
@@ -113,6 +137,17 @@ try
 	await mkdir(audit);
 	for(const tool of ["lean","leanc","lake","emcc","cc","clang","gcc"])
 		await writeFile(join(audit,tool),"#!/bin/sh\necho 'unexpected host compiler' >&2\nexit 97\n",{mode: 0o755});
+	// A native engine can fail before Node starts, for example while setting
+	// up compiler inputs. Forward its exit status and keep stderr independently.
+	const nix=(await execute("which",["nix"])).stdout.trim();
+	assert.match(nix,/^\/[\w./-]+$/u);
+	await writeFile(join(audit,"nix"),`#!/bin/bash
+set -eu
+case " $* " in
+  *" run "*) exec 2> >(tee "$(dirname "$0")/nix.stderr" >&2) ;;
+esac
+exec ${nix} "$@"
+`,{mode: 0o755});
 	if(engine!=="mixed")
 	{
 		const record=await readEngineImagePins(pins);
@@ -149,6 +184,7 @@ exec ${docker} "$@"
 		{
 			await writeFile(join(audit,"runs"),"");
 			await writeFile(join(audit,"engine.stderr"),"");
+			await writeFile(join(audit,"nix.stderr"),"");
 			const row=await check(directory,scenario,targets);
 			if(engine!=="mixed")
 			{
@@ -162,10 +198,12 @@ exec ${docker} "$@"
 		{
 			// The CLI puts diagnostics before progress events and may summarize process
 			// failures. Preserve the engine's last diagnostic before removing the scratch tree.
-			const failure={message: error.message.slice(0,1500)
-				, output: error.stdout?.slice(0,2500)
-				, stderr: error.stderr?.slice(-2500)
-				, engine: (await readFile(join(audit,"engine.stderr"),"utf8")).slice(-2500)};
+			const failure={message: diagnostic(error.message.slice(0,1500))
+				, output: diagnostic(error.stdout?.slice(0,2500))
+				, stderr: diagnostic(error.stderr)
+				, engine: diagnostic(await readFile(join(audit,"engine.stderr"),"utf8"))
+				, nix: diagnostic(await readFile(join(audit,"nix.stderr"),"utf8"))
+				, gates: await failedGates(directory)};
 			console.error(scenario,JSON.stringify(failure));
 			report.rows.push({scenario,targets,status: "failed",failure});
 		}

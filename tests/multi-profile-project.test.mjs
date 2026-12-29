@@ -11,7 +11,7 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { buildCanonicalProject, processBuildRunner } from "../src/build/canonical-build.mjs";
-import { assertCompiledProfileApiAgreement, assertProfileApiAgreement, buildMultiProfileProject } from "../src/build/multi-profile-project.mjs";
+import { assertCompiledProfileApiAgreement, assertProfileApiAgreement, combinedWasmReport, buildMultiProfileProject } from "../src/build/multi-profile-project.mjs";
 import { createComponentBuildPlan } from "../src/build/component-plan.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
 import { createNativeModel, createPhpWasmCopiedModel } from "../src/build/native-model.mjs";
@@ -322,4 +322,24 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 	const expected = variant === "shop" ? "46" : "66";
 	assert.equal((await processBuildRunner.capture({ command: process.execPath, args: ["index.mjs"], cwd: consumer })).stdout.trim(), expected);
 	await runNativeShopClients({ release: builds[0], nativeTargets, context, consumer, expected, environment, perl });
+});
+
+test("mixed archives bind the verified report to the transport before hashing portable evidence", () => {
+	const digest = report => sha256(canonicalJson(report));
+	const archive = (backend, transport) => {
+		const report = { backend, engineIdentitySha256: "1".repeat(64), requestSha256: "2".repeat(64) };
+		const wasm = { backend: transport, executionReportSha256: digest(report) };
+		const result = combinedWasmReport(wasm, report);
+		assert.deepEqual(result, { ...report, backend: "locked-nix" });
+		assert.equal(report.backend, backend);
+		assert.equal(wasm.backend, transport);
+		const mismatch = { code: "multi-profile-mismatch" };
+		for(const other of ["host", transport === "nix" ? "docker" : "nix"])
+			assert.throws(() => combinedWasmReport({ ...wasm, backend: other }, report), mismatch);
+		for(const change of [{ engineIdentitySha256: "3".repeat(64) }, { requestSha256: "4".repeat(64) }, { backend: "locked-nix" }])
+			assert.throws(() => combinedWasmReport(wasm, { ...report, ...change }), mismatch);
+		const profile = { path: "profiles/wasm/engine-execution-report.json", sha256: digest(result) };
+		return [profile.sha256, digest({ profiles: [profile] })];
+	};
+	assert.deepEqual(archive("docker-nix", "docker"), archive("native-nix", "nix"));
 });

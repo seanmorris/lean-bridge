@@ -383,3 +383,16 @@ test("the Docker transport runs a matching pinned image offline and otherwise bu
 		await rm(root, { recursive: true, force: true });
 	}
 });
+
+test("native engines isolate Cargo state on both clean builds and resolve the MSBuild user",async ()=>{
+	const flake=await read("flake.nix");
+	const wrapper=flake.slice(flake.indexOf("mkNativeEngine ="),flake.indexOf("nativeEngineFamilies ="));
+	assert.ok(wrapper.includes('work_home=$(mktemp -d "'));
+	assert.ok(wrapper.includes("trap 'rm -rf -- \"$work_home\"' EXIT"));
+	assert.ok(!wrapper.includes("exec env"));
+	assert.ok(flake.includes('cp \'${cargoOfflineConfig}\' "$work_home/cargo-home/config.toml"'));
+	const images=await read("nix/engine-images.nix");
+	assert.ok(images.includes('[ "native-build-engine-managed" "native-build-engine-full" ]'));
+	assert.ok(images.includes("'root:x:0:0:root:/root:/bin/sh' > etc/passwd"));
+	assert.ok(images.includes("'root:x:0:' > etc/group"));
+});

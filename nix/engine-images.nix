@@ -13,6 +13,11 @@ let
     extraCommands = ''
       mkdir -p workspace tmp
       chmod 1777 tmp
+    '' + pkgs.lib.optionalString (builtins.elem output [ "native-build-engine-managed" "native-build-engine-full" ]) ''
+      # MSBuild resolves the entrypoint's effective uid through libc.
+      mkdir -p etc
+      printf '%s\n' 'root:x:0:0:root:/root:/bin/sh' > etc/passwd
+      printf '%s\n' 'root:x:0:' > etc/group
     '' + pkgs.lib.optionalString (output == "php-wasm-build-engine") ''
       # The compiler's authenticated executable bytes include this ELF interpreter path.
       mkdir -p lib64
