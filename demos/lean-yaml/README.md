@@ -67,6 +67,32 @@ runtime into one empty Node project. Copy `views/api.mjs` and
 records 31 samples per operation. The heap delta includes retained JS state and
 measurement storage. It cannot establish a leak or bound Lean allocations.
 
+### Experimental dynamic lookup
+
+To compare against an in-memory change to the pinned Emscripten 6.0.6
+loader, copy `views/installed.mjs` and `views/lookup-trial.mjs` into that
+same project. With Node 22.24.0, run the baseline and both sides of the
+comparison in fresh processes.
+
+```sh
+node installed.mjs
+node --import ./lookup-trial.mjs installed.mjs
+node --import ./lookup-trial.mjs --expose-gc benchmark.mjs > trial-before.json
+node --expose-gc benchmark.mjs > baseline.json
+node --import ./lookup-trial.mjs --expose-gc benchmark.mjs > trial-after.json
+```
+
+The measured loader enumerates all exported symbols on each dynamic lookup.
+The trial preserves the enumerable own-property and stub checks. It computes
+the symbol index only when registering a function for the first time. There
+is no persistent address cache. A different loader digest stops the trial.
+
+Keep trial results separate from installed qualification. The hook modifies
+one module in memory for that process. Package archives, runtime files,
+published gallery assets and engine pins stay unchanged. Shipping a loader
+change requires a source-level SDK fix, rebuilt runtimes and qualification
+of dynamic loading, shared heaps, callbacks and threaded workers.
+
 ## Limits the wrapper sets
 
 | Limit | Value | Checked |
