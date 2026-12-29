@@ -35,7 +35,7 @@ test("every owned source module has one explicit typecheck disposition", async (
 	const paths = [...manifest.checked, ...manifest.deferred.map(entry => entry.path)];
 	assert.deepEqual(paths.toSorted(), await visit(resolve(root, "src")));
 	assert.equal(new Set(paths).size, paths.length);
-	assert.ok(manifest.checked.length >= 67, "Strict coverage regressed");
+	assert.ok(manifest.checked.length >= 68, "Strict coverage regressed");
 	assert.ok(manifest.deferred.filter(entry => entry.classification === "strict-migration-backlog").length <= 817);
 	const boundaries = manifest.deferred.filter(entry => entry.classification === "generated-runtime-import-boundary");
 	assert.deepEqual(boundaries.map(entry => entry.path).sort(), [

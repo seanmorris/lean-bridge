@@ -22,6 +22,14 @@ derive_dictionary entries for keep as treeWire descriptor treeEvidence
 #guard (treeWire #[("a", .node ⟨#[("é", .leaf 1)]⟩)]).toOption.isSome
 
 
+inductive Payload where
+  | branch (items : Array Payload)
+  | leaf (n : Nat)
+
+def preserve (m : Entries Payload) := m
+derive_dictionary entries for preserve as preserveWire descriptor preserveEvidence
+#guard (preserveWire #[("x", .branch #[.leaf 8])]).isOk
+
 end Fixture
 
 namespace Reviewed

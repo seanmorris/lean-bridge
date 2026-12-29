@@ -56,3 +56,18 @@ The command is opt-in. Its descriptor is separate from the released v3
 and v4 Binding IR contracts. The CLI does not yet infer dictionary sites
 or install their generated host bindings. Never infer authorization from
 a type name or field layout.
+
+## Binding IR checks
+
+The same check now also runs the native metadata extractor on the compiled
+fixture. It binds the ordinary and reviewed adapters and an `Entries Payload`
+operation with recursively nested array payloads to the companion contract.
+It also checks that ordinary pairs receive no dictionary semantics and that
+an approved v3 companion cannot authorize a different v4 document.
+
+Lean accepts the separate recursive `Tree` example with an `Entries Tree`
+field. The native extractor currently requires a named instantiation for the
+nested generic structure. That export is excluded from companion selection.
+The test records this limitation. See the
+[contract and lifecycle](../../src/binding-ir/README.md#optional-companion-contract)
+for the scope of the compiler and loader checks.
