@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "1ef165346d6140b7d9e52223abecd961cbf9488c",
+  "release": "114a8dac84c082342f9c9c8b77252667c8a5ea7b",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6887,10 +6887,10 @@
       "previousSha256": "175901ecec40e57eba5eff3668df1321ff5a0bf484a829a780bd1b8e1227d909"
     },
     {
-      "currentSha256": "93afe5367320c56920b8bc08357366594cc3520f604598dcedc32ab4a8b1121e",
+      "currentSha256": "301066a4086ef64aa06b3fc1c87fd14e73971e40f4036d05f1f30eac7db020b1",
       "edits": [
         {
-          "current": "## Borrow a child View\n\nThe experimental [Ticket](../../demos/ticket-views/README.md) and\n[YAML](../../demos/lean-yaml/views/README.md) adapters let JavaScript and\nTypeScript callers read part of a Lean value while its owner is live.\nChoose what should survive the next step.\n\n| What you need | What to keep | What to release |\n| --- | --- | --- |\n| Several reads in one scope | The borrowed child | Dispose the scope after the last read. |\n| A live child after the scope closes | A new owner from `child.retain()` | Dispose the new owner when finished. |\n| Data to store or send to another worker | A detached copy from `child.snapshot()` | The copy needs no cleanup. |\n\nFor example, given a caller-owned Bundle and `views = ticketViews(api)`, this\nfunction reads the label only if the serial number matches.\n\n```js\nfunction labelFor(bundle, serial) {\n  const scope = views.open(bundle);\n  try {\n    const ticket = scope.primary();\n    return ticket.serial() === serial ? ticket.label() : undefined;\n  } finally {\n    scope.dispose();\n  }\n}\n```\n\nEach Ticket read calls Lean. Repeated calls to `scope.primary()` return the same\nchild. Closing the scope releases its lease and leaves the caller’s Bundle\nusable. Closing the last shared Bundle owner or consuming it also expires\nthe child. Retain the child before that happens if you need it later.\n\nIn the [YAML example](../../demos/lean-yaml/README.md#plain-values-and-live-views),\nthe parse result owns the stream. A named lookup borrows a child. An edit\nwith `withKey` or `withIndex` passes a live replacement back to Lean and\nreturns a new owner. Dispose both owners in `finally` blocks. The original\nremains readable until you dispose it. Keep live Views in their own worker.\n\n",
+          "current": "## Borrow a child View\n\nThe experimental [Ticket](../../demos/ticket-views/README.md) and\n[YAML](../../demos/lean-yaml/views/README.md) adapters let JavaScript and\nTypeScript callers read part of a Lean value while its owner is live.\nChoose what should survive the next step.\n\n| What you need | What to keep | What to release |\n| --- | --- | --- |\n| Several reads in one scope | The borrowed child | Dispose the scope after the last read. |\n| A live child after the scope closes | A new owner from `child.retain()` | Dispose the new owner when finished. |\n| Data to store or send to another worker | A detached copy from `child.snapshot()` | The copy needs no cleanup. |\n\nIn the [conditional Ticket lookup](../../demos/ticket-views/README.md#read-a-label-by-serial-number),\neach read calls Lean. Repeated calls to `scope.primary()` return the same\nchild. Closing the scope releases its lease and leaves the caller’s Bundle\nusable. Closing the last shared Bundle owner or consuming it also expires\nthe child. Retain the child before that happens if you need it later.\n\nIn the [YAML example](../../demos/lean-yaml/README.md#plain-values-and-live-views),\nthe parse result owns the stream. A named lookup borrows a child. An edit\nwith `withKey` or `withIndex` passes a live replacement back to Lean and\nreturns a new owner. Dispose both owners in `finally` blocks. The original\nremains readable until you dispose it. Keep live Views in their own worker.\n\n",
           "previous": "",
           "start": 1081
         }
