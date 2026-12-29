@@ -9,7 +9,13 @@ const insert = "result=addFunction(result,result.sig);HEAPU32[symbolIndex>>2]=ne
 let applied = false;
 
 registerHooks({
-	/** Load only the measured Wasm runtime with the experimental lookup. */
+	/**
+	 * Load only the measured Wasm runtime with the experimental lookup.
+	 *
+	 * @param url Resolved module location.
+	 * @param context Module loader context.
+	 * @param nextLoad Remaining Node loaders.
+	 */
 	load(url, context, nextLoad) {
 		const loaded = nextLoad(url, context);
 		if(!url.endsWith("/@lean-bridge/runtime/internal/main.mjs")) return loaded;

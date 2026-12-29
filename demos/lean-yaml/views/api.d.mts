@@ -1,3 +1,4 @@
+/** @file Typed access to owned and borrowed YAML Views. */
 import type api from "@lean-bridge/yaml-views";
 import type { YamlType } from "@lean-bridge/yaml-views";
 
