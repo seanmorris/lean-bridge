@@ -6,6 +6,8 @@ import { readFile } from "node:fs/promises";
 import { canonical, limits, normalize, parse, parsePlain } from "./runtime.mjs";
 import { displayPlain, plainDocuments } from "./plain.mjs";
 import { yamlViews } from "./views/api.mjs";
+import { connectYamlViews } from "./views/async.mjs";
+import { serveYamlViews } from "./views/worker-service.mjs";
 import { samples } from "./samples.mjs";
 import { scenarios } from "./scenario.mjs";
 import { countValues, errorLine, inline, outline } from "./view.mjs";
@@ -312,4 +314,64 @@ test("YAML Views recover from allocation failures and finish cleanup after a rel
 	assert.deepEqual(second.unwrap().snapshot(), { kind: "null" });
 	assert.equal(second.dispose(), true);
 	assert.deepEqual(released, [0, 1, 3, 2]);
+});
+
+test("borrowed YAML reads reuse live leases, bound misses and retry failures", () => {
+	let lookups = 0, releases = 0;
+	const resource = () => ({ disposed: false, dispose: () => releases++ });
+	const value = resource();
+	const views = yamlViews({
+		openStream: () => ({ ok: resource() })
+		, lookup: (_, key) => {
+			if(++lookups === 1) throw new Error("allocation failed");
+			return { ok: key === "x" ? { tag: "some", value } : { tag: "none" } };
+		}
+	});
+	const owner = views.parse("");
+	const doc = owner.unwrap();
+	const { get } = doc;
+	assert.throws(() => get("x"), /allocation failed/u);
+	const hit = get("x");
+	assert.equal(get("x"), hit);
+	assert.equal(lookups, 2);
+	for(const key of ["a", "a", "b", "a"]) assert.equal(get(key), undefined);
+	assert.equal(lookups, 5);
+	value.disposed = true;
+	assert.throws(() => get("x"), ReferenceError);
+	owner.dispose();
+	assert.equal(releases, 2);
+	assert.throws(() => get("a"), ReferenceError);
+});
+
+test("worker borrows share one ID and cached reads need no messages", async () => {
+	const resource = () => ({ disposed: false, dispose: () => true });
+	const dispatch = serveYamlViews({
+		openStream: () => ({ ok: resource() })
+		, lookup: (_, key) => ({ ok: key === "x" ? { tag: "some", value: resource() } : { tag: "none" } })
+		, close: () => true
+	});
+	const responses = [], listeners = new Map();
+	const connection = connectYamlViews({
+		on: (name, fn) => listeners.set(name, fn)
+		, terminate: () => true
+		, postMessage: request => {
+			const value = dispatch(request);
+			responses.push(value);
+			queueMicrotask(() => listeners.get("message")({ id: request.id, value }));
+		}
+	});
+	try
+	{
+		const owner = await connection.parse("");
+		const [first, second] = await Promise.all([owner.get("x"), owner.get("x")]);
+		assert.equal(first, second);
+		assert.equal(await owner.get("x"), first);
+		assert.equal(await owner.get("y"), undefined);
+		assert.equal(await owner.get("y"), undefined);
+		assert.deepEqual(responses, [1, 2, 2, undefined]);
+		await owner.dispose();
+		await assert.rejects(owner.get("x"), ReferenceError);
+	}
+	finally
+	{ await connection.close(); }
 });

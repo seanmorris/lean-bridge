@@ -26,12 +26,12 @@ export function yamlViews(api)
 		return record;
 	};
 	const handle = view => live(view).handle;
-	const ownerOf = () => ({ leases: new Set(), closed: false });
+	const ownerOf = () => ({ leases: new Map(), closed: false });
 	const close = owner => {
 		if(owner.closed) return false;
 		owner.closed = true;
 		let failure;
-		for(const resource of owner.leases)
+		for(const resource of owner.leases.keys())
 		{
 			try
 			{ resource.dispose(); }
@@ -43,10 +43,30 @@ export function yamlViews(api)
 		return true;
 	};
 
+	// Children already live until their owner closes. Index those same leases
+	// by parent, operation and argument. Keep at most one miss per operation.
+	const borrow = (view, op, arg) => {
+		const { owner, handle: parent } = live(view);
+		const children = owner.leases.get(parent);
+		const slot = children[op] ??= { hits: new Map(), miss: undefined };
+		const cached = slot.hits.get(arg);
+		if(cached !== undefined)
+		{
+			live(cached);
+			return cached;
+		}
+		if(arg !== undefined && slot.miss === arg) return undefined;
+		const result = op === "get" ? unwrap(api.lookup(parent, arg)) : api[op](parent, index(arg));
+		const child = wrap(optional(result), owner);
+		if(child !== undefined) slot.hits.set(arg, child);
+		else if(typeof arg !== "string" || arg.length <= 128) slot.miss = arg;
+		return child;
+	};
+
 	// The owned ABI authenticates the runtime slot and generation on every call.
 	const wrap = (resource, owner, root = false) => {
 		if(resource === undefined) return undefined;
-		owner.leases.add(resource);
+		owner.leases.set(resource, Object.create(null));
 		/** A borrowed subtree tied to one root. */
 		class BorrowedView
 		{
@@ -59,19 +79,19 @@ export function yamlViews(api)
 			 *
 			 * @param i Zero-based index.
 			 */
-			at(i) { return wrap(optional(api.child(handle(view), index(i))), owner); }
+			at(i) { return borrow(view, "child", i); }
 			/**
 			 * Borrow a mapping key, including a complex key.
 			 *
 			 * @param i Zero-based position.
 			 */
-			keyAt(i) { return wrap(optional(api.keyAt(handle(view), index(i))), owner); }
+			keyAt(i) { return borrow(view, "keyAt", i); }
 			/**
 			 * Look up a unique scalar key through Lean.
 			 *
 			 * @param key Exact key text.
 			 */
-			get(key) { return wrap(optional(unwrap(api.lookup(handle(view), key))), owner); }
+			get(key) { return borrow(view, "get", key); }
 			/** Iterate over key and value Views in source order. */
 			*entries()
 			{
@@ -97,6 +117,7 @@ export function yamlViews(api)
 			 */
 			withIndex(i, replacement) { return own(unwrap(api.withIndex(handle(view), index(i), handle(replacement)))); }
 		}
+		Object.freeze(BorrowedView.prototype);
 		const view = new BorrowedView();
 		if(root) Object.defineProperty(view, "dispose", { value: () => close(owner) });
 		Object.freeze(view);
@@ -113,12 +134,15 @@ export function yamlViews(api)
 		parse(input) {
 			const result = api.openStream(input);
 			const owner = ownerOf();
-			if(Object.hasOwn(result, "ok")) owner.leases.add(result.ok);
+			if(Object.hasOwn(result, "ok")) owner.leases.set(result.ok, null);
+			let stream;
 			return Object.freeze({
 				/** Borrow the document array or throw the parse error. */
 				unwrap() {
 					if(owner.closed) throw new ReferenceError("Expired YAML result");
-					return wrap(unwrap(result), owner);
+					stream ??= wrap(unwrap(result), owner);
+					live(stream);
+					return stream;
 				}
 				, /** Release the stream and all borrowed children. */
 				dispose() { return close(owner); }

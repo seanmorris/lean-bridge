@@ -21,7 +21,7 @@ export function serveYamlViews(api)
 		const owner = owners.get(id);
 		if(!owner) throw new ReferenceError("Expected a live YAML owner");
 		owners.delete(id);
-		for(const key of owner.children) values.delete(key);
+		for(const key of owner.children.values()) values.delete(key);
 		return owner.resource.dispose();
 	};
 	const close = () => {
@@ -46,12 +46,13 @@ export function serveYamlViews(api)
 		last = id;
 		const borrow = (value, owner) => {
 			if(value === undefined) return undefined;
-			owner.children.add(id);
+			if(owner.children.has(value)) return owner.children.get(value);
+			owner.children.set(value, id);
 			values.set(id, { value, owner });
 			return id;
 		};
 		const own = (resource, value = resource) => {
-			const owner = { resource, children: new Set() };
+			const owner = { resource, children: new Map() };
 			owners.set(id, owner);
 			return borrow(value, owner);
 		};

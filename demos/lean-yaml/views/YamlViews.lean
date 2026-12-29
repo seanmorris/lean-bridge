@@ -5,13 +5,43 @@ Children share Lean values with their parent. Updates allocate new immutable con
 namespace YamlViews
 open L4YAML.Schema
 
+private abbrev Positions := Array (Array (String × Nat))
+
+private def bucket (key : String) (count : Nat) : Nat := (hash key % count.toUInt64).toNat
+
+/-- Validate the entire mapping on first named access. Complex keys still take
+precedence over duplicates, even when the duplicate comes first. -/
+private def buildIndex (pairs : Array (YamlType × YamlType)) : Except String Positions := do
+  let mut positions : Positions := Array.replicate pairs.size #[]
+  for h : i in [:pairs.size] do
+    let .str k := pairs[i].1 | throw "Expected a scalar YAML key"
+    positions := positions.modify (bucket k pairs.size) fun xs => xs.push (k, i)
+  -- Sorting only collisions keeps validation bounded for adversarial keys.
+  for i in [:positions.size] do
+    let some xs := positions[i]? | continue
+    if xs.size < 2 then continue
+    let sorted := xs.mergeSort fun a b => a.1 <= b.1
+    let mut previous : Option String := none
+    for (k, _) in sorted do
+      if previous == some k then throw "Duplicate YAML key"
+      previous := some k
+    positions := positions.setIfInBounds i sorted
+  return positions
+
 structure Root where
   value : YamlType
   isStream : Bool
+  private positions : Thunk (Except String Positions)
+
+private def root (value : YamlType) (isStream := false) : Root :=
+  let positions := match value with
+    | .map pairs => Thunk.mk fun _ => buildIndex pairs
+    | _ => Thunk.pure (.error "Expected a mapping")
+  ⟨value, isStream, positions⟩
 
 /-- A successful stream has a sequence root, including empty and multi-document streams. -/
 def openStream (input : String) : Except String Root :=
-  (Yaml.parse input).map fun docs => ⟨.seq docs, true⟩
+  (Yaml.parse input).map fun docs => root (.seq docs) true
 
 def kind (r : Root) : String :=
   match r.value with
@@ -34,32 +64,23 @@ def size (r : Root) : Nat :=
 
 def child (r : Root) (i : Nat) : Option Root :=
   match r.value with
-  | .seq xs => xs[i]?.map fun x => ⟨x, false⟩
-  | .map xs => xs[i]?.map fun pair => ⟨pair.2, false⟩
+  | .seq xs => xs[i]?.map fun x => root x
+  | .map xs => xs[i]?.map fun pair => root pair.2
   | _ => none
 
 def keyAt (r : Root) (i : Nat) : Option Root :=
   match r.value with
-  | .map xs => xs[i]?.map fun pair => ⟨pair.1, false⟩
+  | .map xs => xs[i]?.map fun pair => root pair.1
   | _ => none
 
-private def indexOf (pairs : Array (YamlType × YamlType)) (key : String) :
-    Except String (Option Nat) := do
-  let mut found := none
-  let mut keys : Array String := #[]
-  for h : i in [:pairs.size] do
-    let .str k := pairs[i].1 | throw "Expected a scalar YAML key"
-    keys := keys.push k
-    if k == key then found := some i
-  let mut previous : Option String := none
-  for k in keys.mergeSort do
-    if previous == some k then throw "Duplicate YAML key"
-    previous := some k
-  return found
+private def indexOf (r : Root) (key : String) : Except String (Option Nat) := do
+  let positions ← r.positions.get
+  if positions.isEmpty then return none
+  let some xs := positions[bucket key positions.size]? | return none
+  return (xs.binSearch (key, 0) fun a b => a.1 < b.1).map Prod.snd
 
 def lookup (r : Root) (key : String) : Except String (Option Root) := do
-  let .map pairs := r.value | throw "Expected a mapping"
-  return (← indexOf pairs key).bind (child r)
+  return (← indexOf r key).bind (child r)
 
 /-- Bound edits even when a caller inserts a persistent tree into itself repeatedly. -/
 private def checked (v : YamlType) (stream : Bool) : Except String Root := do
@@ -67,7 +88,7 @@ private def checked (v : YamlType) (stream : Bool) : Except String Root := do
   let mut bytes := 0
   let budget := Yaml.maxNodes + (if stream then 1 else 0)
   for _ in [:budget] do
-    let (node, depth) :: rest := todo | return ⟨v, stream⟩
+    let (node, depth) :: rest := todo | return root v stream
     todo := rest
     if depth > Yaml.maxDepth then throw "YAML depth limit exceeded"
     match node with
@@ -79,14 +100,14 @@ private def checked (v : YamlType) (stream : Bool) : Except String Root := do
       for x in xs do todo := (x, depth+1) :: todo
     | _ => pure ()
     if bytes > Yaml.maxBytes then throw "YAML byte limit exceeded"
-  if todo.isEmpty then return ⟨v, stream⟩
+  if todo.isEmpty then return root v stream
   throw "YAML node limit exceeded"
 
 def withKey (r : Root) (key : String) (replacement : Root) : Except String Root := do
   let .map pairs := r.value | throw "Expected a mapping"
   if replacement.isStream then throw "Expected one value"
   let pair : YamlType × YamlType := (YamlType.str key, replacement.value)
-  match ← indexOf pairs key with
+  match ← indexOf r key with
   | some i => checked (.map (pairs.setIfInBounds i pair)) false
   | none => checked (.map (pairs.push pair)) false
 

@@ -14,9 +14,11 @@ export function connectYamlViews(worker, { timeoutMs = 30000 } = {})
 		throw new RangeError("Invalid YAML worker timeout");
 	const pending = new Map(), records = new WeakMap();
 	let last = 0, stopped = false, closing;
+	let children = new WeakMap();
 	const retire = error => {
 		if(stopped) return;
 		stopped = true;
+		children = new WeakMap();
 		for(const call of pending.values()) call.finish(error);
 		worker.terminate();
 	};
@@ -76,7 +78,28 @@ export function connectYamlViews(worker, { timeoutMs = 30000 } = {})
 		const owner = parent ?? { closed: false };
 		const invoke = async (op, arg, replacement, options) =>
 			call(op, live(view), arg, replacement, options?.signal);
-		const child = async (op, arg, options) => wrap(await invoke(op, arg, undefined, options), owner);
+		const child = async (op, arg, options) => {
+			const target = live(view);
+			const signal = options?.signal;
+			signal?.throwIfAborted();
+			let cache = children.get(owner);
+			if(!cache) children.set(owner, cache = new Map());
+			let slots = cache.get(target);
+			if(!slots) cache.set(target, slots = Object.create(null));
+			const slot = slots[op] ??= { hits: new Map(), miss: undefined };
+			const cached = slot.hits.get(arg);
+			if(cached !== undefined || (arg !== undefined && slot.miss === arg)) return cached;
+
+			// Do not share pending calls. Each caller keeps its own abort signal.
+			const childId = await call(op, target, arg, undefined, signal);
+			if(childId === undefined)
+			{
+				if(typeof arg !== "string" || arg.length <= 128) slot.miss = arg;
+				return undefined;
+			}
+			if(!slot.hits.has(arg)) slot.hits.set(arg, wrap(childId, owner));
+			return slot.hits.get(arg);
+		};
 		const edit = async (op, arg, other, options) => wrap(await invoke(op, arg, live(other), options));
 		/**
 		 * Borrow entries in source order.
@@ -105,6 +128,7 @@ export function connectYamlViews(worker, { timeoutMs = 30000 } = {})
 		if(!parent) Object.defineProperty(view, "dispose", { value: async () => {
 			if(owner.closed) return false;
 			owner.closed = true;
+			children.delete(owner);
 			return call("dispose", id);
 		} });
 		records.set(view, { id, owner });
