@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "3a3654b2a78484b21202c60c64633c567b20de65",
+  "release": "1353239d4a3ba556316a44667c6225b6e07f9dc5",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6179,7 +6179,7 @@
       "previousSha256": "4413a7876819659663464196b9bbfc1e25a13ec5901b7efc7f49830c2f18896c"
     },
     {
-      "currentSha256": "26a3c0ed291eb0c84ee01b1b1d530937cae77c27489c66a74afff09481a97e07",
+      "currentSha256": "1e688a43d4c46006e003cc67c1682f76c97935e10935051d8af3ee56903f4284",
       "edits": [
         {
           "current": "This demo runs [L4YAML 0.7.0](https://github.com/nasa-jpl/L4YAML/tree/d5cf364dd623863b4c4ccae06bb6753e2c12df72), a YAML parser written in Lean, on documents typed into the page. Lean Bridge maintains this independent experiment without upstream endorsement.\n",
@@ -6187,69 +6187,69 @@
           "start": 28
         },
         {
-          "current": "## Plain values and live Views\n\nThe demo's `runtime.mjs` adds `parsePlain(input)`. It returns `{ ok: documents }` or\n`{ error: message }`. Each document is a null-prototype object, an array, or a scalar.\nIntegers are `bigint`. The usual JavaScript floating-point values preserve negative\nzero, infinities and NaN. Scalar keys keep their exact spelling, including\n`__proto__`. Check keys with `Object.hasOwn`. For duplicate or collection keys,\nuse `parse` and inspect the ordered pairs.\n\nThe optional owned package keeps a stream in Lean. The Live View tab loads it on\ndemand in the worker. It passes a replacement document back to Lean, snapshots\nboth versions and disposes their owners before posting the display text.\n\n```js\nimport bindings from \"@lean-bridge/yaml-views\";\nimport { yamlViews } from \"./views/api.mjs\";\n\nconst views = yamlViews(bindings);\nconst result = views.parse(\"tasks: [lint, test]\\n\");\ntry {\n  const tasks = result.unwrap().at(0).get(\"tasks\");\n  const edited = tasks.withIndex(0, tasks.at(1));\n  try {\n    console.log(tasks.at(0).snapshot());  // { kind: \"str\", s: \"lint\" }\n    console.log(edited.at(0).snapshot()); // { kind: \"str\", s: \"test\" }\n  } finally {\n    edited.dispose();\n  }\n} finally {\n  result.dispose();\n}\n```\n\n`unwrap()` throws on a parse error. It borrows the sequence of documents.\n`at`, `keyAt`, `get` and `entries` borrow children from the same owner. An absent\nentry yields `undefined`. Use `retain()` to keep an independent owner. Dispose\neach retained or edited root. `withKey` and `withIndex` require a live replacement\nfrom the same instance. Invalid edits leave the original unchanged.\n\nFor an independent build, stage the companion with\n`node demos/lean-yaml/views/stage.mjs L4YAML_CHECKOUT WORK/source`. Build\nthat project for npm into `WORK/release`, then run\n`node demos/lean-yaml/bundle.mjs WORK --views`. The bundler verifies the\nreceipt, installs the archives offline without lifecycle scripts, runs the\ninstalled checks and compares the shared runtime bytes before writing assets.\n\nTo measure composition, install both component archives and their matching\nruntime into one empty Node project. Copy `views/api.mjs` and\n`views/benchmark.mjs` beside its package manifest and run\n`node --expose-gc benchmark.mjs`. It alternates order after eight warmups and\nrecords 31 samples per operation. The heap delta includes retained JS state and\nmeasurement storage. It cannot establish a leak or bound Lean allocations.\n\n",
+          "current": "## Plain values and live Views\n\nThe demo's `runtime.mjs` adds `parsePlain(input)`. It returns `{ ok: documents }` or\n`{ error: message }`. Each document is a null-prototype object, an array, or a scalar.\nIntegers are `bigint`. The usual JavaScript floating-point values preserve negative\nzero, infinities and NaN. Scalar keys keep their exact spelling, including\n`__proto__`. Check keys with `Object.hasOwn`. For duplicate or collection keys,\nuse `parse` and inspect the ordered pairs.\n\nThe optional owned package keeps a stream in Lean. The Live View tab loads it on\ndemand in the worker. It passes a replacement document back to Lean, snapshots\nboth versions and disposes their owners before posting the display text.\n\n```js\nimport bindings from \"@lean-bridge/yaml-views\";\nimport { yamlViews } from \"./views/api.mjs\";\n\nconst views = yamlViews(bindings);\nconst result = views.parse(\"tasks: [lint, test]\\n\");\ntry {\n  const tasks = result.unwrap().at(0).get(\"tasks\");\n  const edited = tasks.withIndex(0, tasks.at(1));\n  try {\n    console.log(tasks.at(0).snapshot());  // { kind: \"str\", s: \"lint\" }\n    console.log(edited.at(0).snapshot()); // { kind: \"str\", s: \"test\" }\n  } finally {\n    edited.dispose();\n  }\n} finally {\n  result.dispose();\n}\n```\n\n`unwrap()` throws on a parse error. It borrows the sequence of documents.\n`at`, `keyAt`, `get` and `entries` borrow children from the same owner. An absent\nentry yields `undefined`. Use `retain()` to keep an independent owner. Dispose\neach retained or edited root. `withKey` and `withIndex` require a live replacement\nfrom the same instance. Invalid edits leave the original unchanged.\n\nFor an independent build, stage the companion with\n`node demos/lean-yaml/views/stage.mjs L4YAML_CHECKOUT WORK/source`. Build\nthat project for npm into `WORK/release`, then run\n`node demos/lean-yaml/bundle.mjs WORK --views`. The bundler verifies the\nreceipt, installs the archives offline without lifecycle scripts, runs the\ninstalled checks and compares the shared runtime bytes before writing assets.\n\nTo measure composition, install both component archives and their matching\nruntime into one empty Node project. Copy `views/api.mjs` and\n`views/benchmark.mjs` beside its package manifest and run\n`node --expose-gc benchmark.mjs`. It alternates order after eight warmups and\nrecords 31 samples per operation. The heap delta includes retained JS state and\nmeasurement storage. It cannot establish a leak or bound Lean allocations.\n\n### Experimental dynamic lookup\n\nTo compare against an in-memory change to the pinned Emscripten 6.0.6\nloader, copy `views/installed.mjs` and `views/lookup-trial.mjs` into that\nsame project. With Node 22.24.0, run the baseline and both sides of the\ncomparison in fresh processes.\n\n```sh\nnode installed.mjs\nnode --import ./lookup-trial.mjs installed.mjs\nnode --import ./lookup-trial.mjs --expose-gc benchmark.mjs > trial-before.json\nnode --expose-gc benchmark.mjs > baseline.json\nnode --import ./lookup-trial.mjs --expose-gc benchmark.mjs > trial-after.json\n```\n\nThe measured loader enumerates all exported symbols on each dynamic lookup.\nThe trial preserves the enumerable own-property and stub checks. It computes\nthe symbol index only when registering a function for the first time. There\nis no persistent address cache. A different loader digest stops the trial.\n\nKeep trial results separate from installed qualification. The hook modifies\none module in memory for that process. Package archives, runtime files,\npublished gallery assets and engine pins stay unchanged. Shipping a loader\nchange requires a source-level SDK fix, rebuilt runtimes and qualification\nof dynamic loading, shared heaps, callbacks and threaded workers.\n\n",
           "previous": "",
           "start": 1147
         },
         {
           "current": "The limits come from measurements on L4YAML 0.6.0 with Node 22.23.5, Chromium 151, Firefox 153 and WebKit 26.5. The build numbers, timings and overflow thresholds below refer to that earlier release. The 0.7.0 package keeps the same limits.\n",
           "previous": "The limits were set from measurements of the package's second build, in Node 22.23.5, Chromium 151, Firefox 153, and WebKit 26.5. The package published here is the third build. It has the same wrapper and the same limits, runs on a shared runtime rebuilt with one more Lean patch, and calls `pow` where the second build multiplied. Numbers below say which build they are from:\n",
-          "start": 4129
+          "start": 5361
         },
         {
           "current": "- The bounded stream reader uses `TokenParser` and calls the upstream `Schema.scalarType` resolver directly. The [guide pilot](../../integrations/l4yaml/README.md) uses the indexed single-document parser.\n- The two [mapping key fixes](../../integrations/l4yaml/README.md#carried-dumper-fixes) are the original diffs from pull requests 750 and 753.\n- [Browser staging](../../integrations/l4yaml/stage-source.mjs) selects 21 upstream modules, converts public imports to ordinary imports, expands `lemma` to `theorem` and omits documentation attributes and unused JSON codecs. The shared runtime supplies C’s `pow` for upstream’s `Float.pow`.\n",
           "previous": "- **The older parser.** 0.6.0 has two parsers. Its newer indexed one, which `parseYamlSafe` calls, rejects a block scalar that is followed by another key (\"invalid implicit key\") and accepts a tab as indentation. This package calls the older `TokenParser`, which reads those documents and rejects the tab.\n- **Two carried dumper fixes.** [dump-keys.patch](../../integrations/l4yaml/dump-keys.patch), sent upstream as pull requests 750 and 753.\n- **Browser adaptations**, applied by [stage.mjs](stage.mjs) to the 18 modules the wrapper imports: `lemma` is written out as `theorem`, and `yaml_spec` annotations and the JSON codecs for dump settings are removed, because the shared Wasm runtime has no Lean compiler. `Schema.parseFloat?` calls `Float.pow` as upstream wrote it, and the shared runtime supplies C's `pow`.\n",
-          "start": 6795
+          "start": 8027
         },
         {
           "current": "- **Proved equal.** `Loop.run_eq` and `Loop.value_eq` prove equality with upstream’s scanner loop and value scan. `scanAll_eq` and `parseText_eq` extend that result to `Scanner.scan` and `TokenParser.parseYaml`. Lean 4.37.1 checked the proofs against both native and browser sources. They depend only on `propext`, `Classical.choice` and `Quot.sound`.\n",
           "previous": "- **Proved equal.** `Loop.run_eq` states that `Loop.run s fuel = L4YAML.Scanner.scanLoop s fuel` for every state and step budget, and `Loop.value_eq` that `Loop.value s = scanValue s`. `scanAll_eq` and `parseText_eq` carry that to `Scanner.scan` and to `parseYaml`, which the read-back check uses. The proofs are in the wrapper, so every build of the package checks them. Lean 4.32.2 accepts them against unmodified L4YAML 0.6.0 and against the staged sources, and they depend only on `propext`, `Classical.choice`, and `Quot.sound`.\n",
-          "start": 8305
+          "start": 9537
         },
         {
           "current": "- **Historical timings on 0.6.0** (Lean's interpreter, scanner only)\n",
           "previous": "- **Measured natively** (Lean's interpreter, scanner only):\n",
-          "start": 9037
+          "start": 10269
         },
         {
           "current": "## Historical 32-bit string issue\n",
           "previous": "## A Lean runtime defect, patched in the shared runtime\n",
-          "start": 11118
+          "start": 12350
         },
         {
           "current": "- The shared runtime now uses Lean 4.37.1, which includes the fix. The earlier runtime used [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).\n- The 0.6.0 wrapper used `(tag.drop 2).toString` as a workaround for a trailing NUL when expanding `!!` tags. With Lean 4.37.1 the wrapper delegates tag handling to the upstream resolver.\n\nThe demo and guide share [scanner proof updates](../../integrations/l4yaml/scanner-proofs.mjs) for Lean 4.37.1. These change how the proofs reason about strings, not how the scanner reads YAML.\n",
           "previous": "- The shared runtime this package loads is built with Lean Bridge's patch for the defect, [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).\n- The package does not rely on the patch. The wrapper expands a `!!` tag with `(tag.drop 2).toString`. On the second build's runtime, which had no patch, upstream's idiom, `String.ofList (tag.toList.drop 2)`, returned `tag:yaml.org,2002:int` with a NUL character appended, so `!!int 3` came back as a string, and a later call ended with a memory fault. Upstream's idiom has not been tried in this package on the patched runtime.\n- L4YAML 0.6.0 uses that idiom in `Output/Json.lean`, `Output/Events.lean`, and in `Output/Dump.lean` under the `preserve` scalar preference. This package holds neither `Json` nor `Events` and uses the default preference, so it does not reach those lines. `a: -1` returns `a: \"-1\"` with no fault.\n",
-          "start": 11504
+          "start": 12736
         },
         {
           "current": "- **Scalar fidelity.** The guard compares raw content after the first parse. It cannot detect a change in type or an incorrect first parse. The [known block scalar limitations](../../integrations/l4yaml/README.md#round-trip-guard) apply here too.\n",
           "previous": "- **`normalize` can change types.** The 0.6.0 dumper chooses quotes from the text alone: `true`, `false`, `null`, and `~` come back quoted, and a quoted number comes back unquoted. The read-back check compares text, not types. `parse` is not affected.\n",
-          "start": 12102
+          "start": 13334
         },
         {
           "current": "node demos/lean-yaml/browser-parity.mjs\n",
           "previous": "",
-          "start": 12913
+          "start": 14145
         },
         {
           "current": "[expected.json](expected.json) captures the [native wrapper results](Expect.lean) from Lean 4.37.1 and L4YAML 0.7.0 with the two writer fixes and no browser transformations. The 24 inputs include 11 demo samples, ten [guide inputs](scenario.mjs) and three documents of tags and scalar types. The test compares all three functions, 72 results in all. Chromium 151, Firefox 153 and WebKit 26.5 each matched all 72.\n",
           "previous": "[expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) from L4YAML 0.6.0 sources without the browser changes, with the same two writer fixes. The 24 documents include this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.\n",
-          "start": 12958
+          "start": 14190
         },
         {
           "current": "git -C \"$work/upstream\" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git d5cf364dd623863b4c4ccae06bb6753e2c12df72\n",
           "previous": "git -C \"$work/upstream\" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git 122064d0c853be8d6c2f4cd255c6fcd67acc4ae8\n",
-          "start": 14317
+          "start": 15549
         },
         {
           "current": "For an independent native comparison, stage a second project and pass one YAML file per argument to the reference program. It prints one JSON object per document stream.\n\n```sh\nnode demos/lean-yaml/stage.mjs \"$work/upstream\" \"$work/native\" --native\nlake -d \"$work/native\" build Yaml\nreference=\"$PWD/demos/lean-yaml/Expect.lean\"\nprintf 'n: 6.02e23\\n' > \"$work/input.yaml\"\n(cd \"$work/native\" && lake env lean --run \"$reference\" \"$work/input.yaml\")\n```\n\n",
           "previous": "",
-          "start": 14596
+          "start": 15828
         },
         {
           "current": "The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/LICENSE) with source and binary distributions.\n",
           "previous": "The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/LICENSE) with source and binary distributions.\n",
-          "start": 15969
+          "start": 17201
         }
       ],
       "path": "demos/lean-yaml/README.md",
@@ -15261,7 +15261,7 @@
       "previousSha256": "bf9ca0e1a9021208982511c3c11d8d0ee294ccb8ac28cc3a1160f157166b6508"
     },
     {
-      "currentSha256": "273635f6ed9e60d2919984bc2721e6ee795d99962ac846acb902c674ed26e652",
+      "currentSha256": "64fa8a1d1d3555d227f0736f005f25ff35e3e4dd79d54547ac710daf092ce732",
       "edits": [
         {
           "current": "import { lockedOwnedBackend } from \"./owned-javascript-release-evidence.mjs\";\n",
@@ -15269,14 +15269,14 @@
           "start": 901
         },
         {
-          "current": "/**\n * Match a clean build to the verified compiler and the actual invocation.\n * Older manifests name one specific transport and remain restricted to it.\n *\n * @param build One reproducibility report entry.\n * @param manifest Verified owned release manifest.\n */\nexport const matchesOwnedEngine = (build, manifest) => {\n\tif(build.engineIdentitySha256 !== manifest.engineIdentitySha256) return false;\n\tif(manifest.backend !== lockedOwnedBackend) return build.backend === manifest.backend;\n\tif(build.builder?.mode !== \"isolated\") return false;\n\treturn (build.backend === \"native-nix\" && build.builder.transport === \"nix\")\n\t\t|| (build.backend === \"docker-nix\" && build.builder.transport === \"docker\");\n};\n\n",
+          "current": "/**\n * Match a clean build to the verified compiler and the actual invocation.\n * Older manifests name one specific transport and remain restricted to it.\n *\n * @param {{engineIdentitySha256: string, backend: string, builder?: {mode: string, transport: string}}} build One reproducibility report entry.\n * @param {{engineIdentitySha256: string, backend: string}} manifest Verified owned release manifest.\n */\nexport const matchesOwnedEngine = (build, manifest) => {\n\tif(build.engineIdentitySha256 !== manifest.engineIdentitySha256) return false;\n\tif(manifest.backend !== lockedOwnedBackend) return build.backend === manifest.backend;\n\tif(build.builder?.mode !== \"isolated\") return false;\n\treturn (build.backend === \"native-nix\" && build.builder.transport === \"nix\")\n\t\t|| (build.backend === \"docker-nix\" && build.builder.transport === \"docker\");\n};\n\n",
           "previous": "",
           "start": 6543
         },
         {
           "current": "\tif(report.builds.some(build => !matchesOwnedEngine(build, release.manifest)))\n",
           "previous": "\tif(report.builds.some(build => build.engineIdentitySha256 !== release.manifest.engineIdentitySha256 || build.backend !== release.manifest.backend))\n",
-          "start": 7501
+          "start": 7646
         }
       ],
       "path": "src/release/component-publication.mjs",
