@@ -14,6 +14,45 @@ Use the release's public API to decide who owns a result. Do not add a runtime l
 
 Reviewed native and managed packages can expose other resource wrappers. Use the cleanup operation in that language's generated API, such as an explicit close operation or a scoped wrapper. The [consumer guides](../consume.md) show the appropriate pattern for each release profile.
 
+## Borrow a child View
+
+The experimental [Ticket](../../demos/ticket-views/README.md) and
+[YAML](../../demos/lean-yaml/views/README.md) adapters let JavaScript and
+TypeScript callers read part of a Lean value while its owner is live.
+Choose what should survive the next step.
+
+| What you need | What to keep | What to release |
+| --- | --- | --- |
+| Several reads in one scope | The borrowed child | Dispose the scope after the last read. |
+| A live child after the scope closes | A new owner from `child.retain()` | Dispose the new owner when finished. |
+| Data to store or send to another worker | A detached copy from `child.snapshot()` | The copy needs no cleanup. |
+
+For example, given a caller-owned Bundle and `views = ticketViews(api)`, this
+function reads the label only if the serial number matches.
+
+```js
+function labelFor(bundle, serial) {
+  const scope = views.open(bundle);
+  try {
+    const ticket = scope.primary();
+    return ticket.serial() === serial ? ticket.label() : undefined;
+  } finally {
+    scope.dispose();
+  }
+}
+```
+
+Each Ticket read calls Lean. Repeated calls to `scope.primary()` return the same
+child. Closing the scope releases its lease and leaves the caller’s Bundle
+usable. Closing the last shared Bundle owner or consuming it also expires
+the child. Retain the child before that happens if you need it later.
+
+In the [YAML example](../../demos/lean-yaml/README.md#plain-values-and-live-views),
+the parse result owns the stream. A named lookup borrows a child. An edit
+with `withKey` or `withIndex` passes a live replacement back to Lean and
+returns a new owner. Dispose both owners in `finally` blocks. The original
+remains readable until you dispose it. Keep live Views in their own worker.
+
 ## Release a prepared solver
 
 This repository-local example owns an immutable graph until the query is finished. Run it from the checkout root with the maintained Dijkstra artifacts present:

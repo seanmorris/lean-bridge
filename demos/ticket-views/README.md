@@ -88,3 +88,23 @@ retention and failed calls. The benchmark compares eight fresh leases with
 eight calls on one child. Both timers include acquisition and disposal.
 The reported medians and p95s are per eight-read cycle. Measure the application
 separately before predicting an end-to-end speedup.
+
+## Local measurements
+
+On 29 December 2026 we tested the ordinary and reviewed Ticket packages
+at revision `81450fe`. Each comparison used nine fresh processes per route
+and client. Both paths called Lean for every serial number and included
+setup and disposal of the child leases.
+
+| Client | Median speedup for eight reads on one child |
+| --- | --- |
+| Node, JavaScript and compiled TypeScript | 2.67–2.80× |
+| Chromium, Firefox and WebKit | 2.00–3.00× |
+
+The ranges span the median paired ratios for the clients and routes in
+each row. Browser clock resolution and machine load affect these timings.
+
+The [YAML comparison](../lean-yaml/README.md#plain-values-and-live-views)
+included parsing and cleanup of the same 32-key document. A View was faster
+when selecting one key. Copying was faster when reading all 32. Measure the
+keys your application actually reads before choosing between the two.

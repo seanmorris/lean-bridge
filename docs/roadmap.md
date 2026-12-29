@@ -20,6 +20,23 @@ The project has tested the release archives in clean applications across 17 lang
 
 We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
 
+### Scoped Views in JavaScript and TypeScript
+
+The [Ticket and YAML examples](concepts/ownership.md#borrow-a-child-view)
+now share lifetime checks for borrowed children. Both let callers reuse a
+child, retain it independently or copy its data. These experimental adapters
+are optional. Existing copy APIs stay available.
+
+We tested installed packages in Node, Chromium, Firefox and WebKit. In the
+[local comparisons](../demos/ticket-views/README.md#local-measurements),
+reusing a Ticket saved time across eight reads. For YAML, a View was faster
+for one key and a copy was faster for the whole mapping.
+
+Next, the Lean compiler needs to verify string-keyed dictionaries and
+distinguish explicitly declared dictionaries from ordinary arrays of pairs.
+Then we can generate typed View operations, check edits against the original
+Lean constraints and test each additional runtime with installed packages.
+
 ### Library pilots
 
 The checkout examples use `@lean-bridge/discount` in JavaScript, `lean-bridge/discount` in PHP, and `lean-bridge-discount` in Python. We tested local archives, not public registry listings.
@@ -28,7 +45,7 @@ The [L4YAML pilot](../integrations/l4yaml/README.md) compared an installed Pytho
 
 Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.
 
-[Try the parser in your browser](concepts/adoption.md#try-l4yaml) to see how a missing bracket, an alias, or a second document changes the result. The demo uses fixed examples because the separate resource-limited API still needs review.
+The [adoption guide](concepts/adoption.md#try-l4yaml) uses fixed examples to show how a missing bracket, an alias, or a second document changes the result. In the separate [YAML demo](../demos/lean-yaml/), you can type your own input and compare a live edit with the original using L4YAML 0.7.0.
 
 Testing more YAML inputs exposed two problems in the shared Wasm runtime. Converting a string to a list could add an extra character, and packages using `Float.pow` could fail to load. With both fixes, the installed npm package matched native Lean on 24 documents across three operations. Before changing Lean versions, repeat those checks without the [temporary string patch](architecture/patches.md).
 

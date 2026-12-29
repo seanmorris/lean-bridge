@@ -721,6 +721,12 @@ method creates an independent `LeanValue`. Compare resource identity with
 `view.equals(otherView)`, including views obtained from different owners.
 Returned functions can also borrow results from their own arguments.
 
+For repeated reads, the experimental Ticket and YAML adapters let you
+[borrow a child View](concepts/ownership.md#borrow-a-child-view).
+Keep the scope open while reading, call `retain()` for independent use,
+or take a `snapshot()` for plain data. These helpers come from the example
+adapters. Existing generated packages keep their usual APIs.
+
 When a generated record exposes a **leased function field**, use `retain()`
 if you need the function after closing the original handle. For example, in
 the [Tariff package and its five clients](evidence/npm-function-fields-20261126.md):
