@@ -56,23 +56,28 @@ const layout = (type, kind, branch) => {
 	if(kind === "option") return { count: branch, key: () => "value", type: () => type.arguments[0] };
 	return { count: 1, key: () => branch ? "error" : "ok", type: () => type.arguments[branch] };
 };
-const depthCheck = depth => {
-	if(depth > componentRecursiveLimits.valueDepth) throw new RangeError("Component recursive value depth exceeded");
-};
-
 /**
  * Compile a finite descriptor graph. Repeated host objects are copied separately;
  * ancestor cycles are rejected. The caller owns every allocation, even on error.
  *
- * @param descriptor - Version one copied graph, not an installed component ABI.
+ * Installed callers keep the negotiated legacy limit. The standalone JS
+ * codec can exercise a deeper graph without changing other ABI consumers.
+ *
+ * @param descriptor - Version one copied graph.
+ * @param valueDepth - Maximum child edges from the root in either direction.
  */
-export const compileComponentRecursiveCodec = descriptor => {
+export const compileComponentRecursiveCodec = (descriptor, valueDepth = componentRecursiveLimits.valueDepth) => {
+	if(!Number.isSafeInteger(valueDepth) || valueDepth < 0 || valueDepth > 1024)
+		throw new RangeError("Invalid recursive value depth limit");
+	const depthCheck = depth => {
+		if(depth > valueDepth) throw new RangeError("Component recursive value depth exceeded");
+	};
 	const { graph, resolve } = compileComponentCopiedGraph(descriptor);
 	// Check a rejection against the encoded argument, without reading host
 	// properties twice. In particular, do not accept erased proof fields, absent
 	// variant arms, or array positions beyond the end of this particular input.
 	const acceptsPath = (data, slot, path) => {
-		if(path.length > componentRecursiveLimits.valueDepth) return false;
+		if(path.length > valueDepth) return false;
 		let type = graph.root;
 		for(const part of path)
 		{

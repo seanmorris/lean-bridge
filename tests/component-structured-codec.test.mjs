@@ -1069,3 +1069,46 @@ test("recursive npm evidence binds installed archives to both source paths and e
 	assert.match(workflow, /test -s build\/recursive\/npm\/report\.json/);
 	assert.match(workflow, /build\/recursive\/npm\//);
 });
+
+test("deep iterative host codecs enforce the same 1024 edges for writes, reads and rejection paths", () => {
+	const f = fixture(), codec = compileComponentRecursiveCodec(chainGraph(), 1024);
+	const path = [], budget = createComponentRecursiveBudget();
+	try
+	{
+		codec.write(f.module, f.slot, chainValue(1024), f.allocate, budget, path);
+		assert.equal(path.length, 1024);
+		assert.equal(codec.acceptsPath(f.view(), f.slot, path), true);
+		assert.equal(codec.acceptsPath(f.view(), f.slot, [...path, "value"]), false);
+		let value = codec.read(f.module, f.slot, budget);
+		for(let i = 0; i < 1024; i++)
+		{
+			assert.equal(value.kind, "next");
+			value = value.value;
+		}
+		assert.deepEqual(value, { kind: "end" });
+		assert.equal(budget.nodes, 2050);
+		assert.equal(budget.used, 2050 * scalarSlotBytes);
+		assert.throws(() => codec.read(f.module, f.slot, createComponentRecursiveBudget(16384)), /copy budget/);
+		assert.throws(() => codec.read(f.module, f.slot, createComponentRecursiveBudget(65536, 1024)), /node budget/);
+		const put = (slot, flags, pointer, count) => [37, flags, pointer, count].forEach((item, i) => f.view().setUint32(slot + i * 4, item, true));
+		for(let i = 0; i < 1025; i++) put(f.slot + i * 16, 0, f.slot + (i + 1) * 16, 1);
+		put(f.slot + 1025 * 16, 4, 0, 0);
+		assert.throws(() => codec.read(f.module, f.slot), /value depth exceeded/);
+		assert.throws(() => codec.write(f.module, f.slot, chainValue(1025), f.allocate), /value depth exceeded/);
+		codec.write(f.module, f.slot, chainValue(1), f.allocate);
+		assert.deepEqual(codec.read(f.module, f.slot), chainValue(1));
+	}
+	finally
+	{
+		f.release();
+		assert.equal(f.live.size, 0);
+	}
+	for(const depth of [-1, 1025, Infinity, 1.5, NaN, "1024", null])
+		assert.throws(() => compileComponentRecursiveCodec(chainGraph(), depth), /depth limit/);
+	const broken = fixture({ failAt: 1024 });
+	try
+	{ assert.throws(() => codec.write(broken.module, broken.slot, chainValue(1024), broken.allocate), /injected/); }
+	finally
+	{ broken.release(); }
+	assert.equal(broken.live.size, 0);
+});
