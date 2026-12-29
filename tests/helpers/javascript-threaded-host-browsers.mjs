@@ -16,10 +16,10 @@ import {sha256} from "../../src/capsule/node.mjs";
  */
 export const checkMemberTrap=(events,url,hashes)=>{
 	assert.ok(hashes.length>0);
-	for(const hash of hashes)assert.equal(hash,"85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3");
+	for(const hash of hashes)assert.equal(hash,"5dcb7e6909778e075c6ccda5dec7c26ed43e11d76c8baa06199bd4ed090625c8");
 	assert.deepEqual(events,[{
 		kind: "RuntimeError",message: "unreachable",page: url
-		, location: {url: url+"task.wasm",line: 0,column: 0x236f79}
+		, location: {url: url+"task.wasm",line: 0,column: 0x2314dd}
 	}]);
 };
 

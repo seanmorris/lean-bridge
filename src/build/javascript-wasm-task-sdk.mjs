@@ -94,6 +94,8 @@ export const prepareTaskSdk=async options => {
 		roots.push("lean_bridge_wasm_callback_acquire_v1","lean_bridge_wasm_callback_release_v1");
 		for(const op of ["wrap","token","admit","collect","retire"]) roots.push("lb_jst_"+op+"_v1");
 		roots.push("lb_jst_member_v1","lb_jst_run_member_v1","lb_jst_error_ticket_v1","lean_isize_of_big_int");
+		// Lean 4.37 emits this import in the initializer of each task side module.
+		roots.push("lean_initialize_runtime_module");
 		roots.sort();
 		await writeFile(join(work,"roots.json"),JSON.stringify(roots.map(name => "_"+name)),{flag: "wx"});
 		await run(join(sdk,"upstream/emscripten/emcc"),[...flags

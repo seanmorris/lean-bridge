@@ -36,6 +36,7 @@ test("real Lean pthreads preserve JavaScript host identity, member results, exce
 		, environment: env});
 	const {files}=await readTaskInputs(kit);
 	const exported=WebAssembly.Module.exports(await WebAssembly.compile(files.get("task.wasm")));
+	assert.ok(exported.some(e=>e.name==="lean_initialize_runtime_module" && e.kind==="function"),"missing Lean module initializer");
 	for(const op of ["wrap","token","admit","collect","retire","member","run_member","error_ticket"])
 		assert.ok(exported.some(e=>e.name==="lb_jst_"+op+"_v1" && e.kind==="function"),"missing host identity operation: "+op);
 	assert.ok(!exported.some(e=>e.name==="bridge_scalar_call" || e.name.startsWith("bridge_callable_")));

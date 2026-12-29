@@ -40,6 +40,8 @@ const visit = async name => {
 };
 await visit("Init.System.Promise");
 await visit("Init.Data.SInt.Basic");
+// Float32 imports Float. Lean 4.37's Promise module no longer brings either into scope.
+await visit("Init.Data.Float.Float32");
 // Lean's non-GMP runtime calls this export from object.cpp. It is a native
 // dependency, so the Lean imports above do not bring it into the archive.
 await visit("Init.Data.Nat.ExtendedGcd");
