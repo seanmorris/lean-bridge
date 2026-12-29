@@ -7,10 +7,10 @@
 /**
  * Every FFI binding comes from the pinned loader.
  *
- * @param options - Explicit transport capabilities.
- * @param options.transferredInputs - Reserve identities during consuming conversion.
- * @param options.anchoredResults - Pin storage separately from the whole root count.
- * @param options.callbackResultAnchors - Pin whole host replies through native snapshotting.
+ * @param {object} [options] - Explicit transport capabilities.
+ * @param {boolean} [options.transferredInputs] - Reserve identities during consuming conversion.
+ * @param {boolean} [options.anchoredResults] - Pin storage separately from the whole root count.
+ * @param {boolean} [options.callbackResultAnchors] - Pin whole host replies through native snapshotting.
  */
 export const ownedPhpConversionSupport = ({ transferredInputs = false, anchoredResults = false, callbackResultAnchors = false } = {}) => String.raw`
 final class OwnedInvalidNative extends \RuntimeException

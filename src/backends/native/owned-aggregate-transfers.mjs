@@ -17,9 +17,9 @@ import { ownedAggregateLeaseRuntime } from "./owned-aggregate-leases.mjs";
  * Copied payload storage and host wrapper invalidation belong to the caller.
  * The array is generated adapter storage, not an untrusted public C span.
  *
- * @param options - Internal runtime capabilities.
- * @param options.anchoredResults - Expire borrowed descendants on owner transfer.
- * @param options.inputChecks - Allow C preflight to stop after checking the entire batch.
+ * @param {object} [options] - Internal runtime capabilities.
+ * @param {boolean} [options.anchoredResults] - Expire borrowed descendants on owner transfer.
+ * @param {boolean} [options.inputChecks] - Allow C preflight to stop after checking the entire batch.
  */
 export const ownedAggregateTransferRuntime = ({ anchoredResults = false, inputChecks = false } = {}) => ownedAggregateLeaseRuntime({ anchoredResults }) + `
 /* Conversion may inspect an input only through the owner supplied for that

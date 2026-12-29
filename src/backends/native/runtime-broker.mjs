@@ -10,6 +10,11 @@ const linuxPollDeclarations = `
    registration per successful watch; do not read or close the descriptor. */
 LEAN_BRIDGE_NATIVE_API int lean_bridge_native_retirement_watch(void);
 LEAN_BRIDGE_NATIVE_API void lean_bridge_native_retirement_unwatch(void);`;
+/**
+ * Generate the native broker header for a single platform.
+ *
+ * @param {boolean} linux - Enable the Linux poll implementation.
+ */
 const makeBrokerHeader = linux => `#ifndef LEAN_BRIDGE_NATIVE_RUNTIME_H
 #define LEAN_BRIDGE_NATIVE_RUNTIME_H
 
@@ -68,6 +73,11 @@ LEAN_BRIDGE_NATIVE_API void lean_bridge_native_snapshot_read(lean_bridge_native_
 export const brokerHeader = makeBrokerHeader(false);
 export const linuxBrokerHeader = makeBrokerHeader(true);
 
+/**
+ * Generate the native broker source for a single platform.
+ *
+ * @param {boolean} linux - Enable the Linux poll implementation.
+ */
 const makeBrokerSource = linux => `#include "lean_bridge_native_runtime.h"
 
 #include <lean/lean.h>

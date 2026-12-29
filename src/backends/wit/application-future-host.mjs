@@ -5,7 +5,7 @@
  * address-stable slot until the graph takes it; a Wasmtime value wrapper alone
  * cannot stand in for the defining component's resource destructor.
  *
- * @param m - Reconciled nominal input, output, native declarations and row limit.
+ * @param {{p: string, n: string, label: string, capacity: number, a: number, z: number, from: string, to: string, input: string, output: string, shape: "owned"|"returned"|"factory"|"callback", callback?: string, err?: number, fault?: string|null}} m - Reconciled nominal input, output, native declarations and row limit.
  */
 export const objectFutureHost=m=>{
 	const {p,n,label,capacity,a,z,from,to,input,output,fault,shape}=m,f="lwit_future_"+n,j=p+n;
