@@ -185,7 +185,7 @@ const invocation = "            self::status($target->ffi->{$target->symbol}(...
  * Read the adapter's one-shot checked-refinement text when a call rejects its input.
  * The adapter resets the text at every call, so missing text keeps the fixed message.
  *
- * @param prefix - Native component prefix that owns the diagnostic symbol.
+ * @param {string} prefix - Native component prefix that owns the diagnostic symbol.
  */
 export const phpGraphDiagnosticTransfer = prefix => {
 	if(!/^[A-Za-z_][A-Za-z0-9_]*$/u.test(prefix)) throw new TypeError("Invalid PHP graph diagnostic prefix");

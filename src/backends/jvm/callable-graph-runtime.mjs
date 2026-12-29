@@ -6,7 +6,7 @@
 /**
  * Generate exception handling for the package’s callback contract.
  *
- * @param recovery - Whether checked callbacks report their position.
+ * @param {boolean} recovery - Whether checked callbacks report their position.
  */
 export const state = recovery => `
     static final class ProcessGuard {

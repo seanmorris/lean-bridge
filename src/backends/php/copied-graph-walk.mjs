@@ -8,7 +8,7 @@
  * Render a bounded cursor walk over finite type descriptors. Reference identity
  * is path-local: shared acyclic values remain valid, actual back edges reject.
  *
- * @param namespace - Checked generated PHP namespace, without a leading slash.
+ * @param {string} namespace - Checked generated PHP namespace, without a leading slash.
  */
 export const phpGraphWalk = namespace => String.raw`
 final class Values

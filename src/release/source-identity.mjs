@@ -2,7 +2,7 @@
  * Removes access credentials and local machine paths from distributed source evidence.
  *
  * @file
- * @param remote - Git remote URL or local repository fallback to sanitize.
+ * @param {string} remote - Git remote URL or local repository fallback to sanitize.
  */
 export const publicRepositoryIdentity = remote => {
 	const source = String(remote).trim();

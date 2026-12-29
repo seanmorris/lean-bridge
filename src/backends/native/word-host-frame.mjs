@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 /**
  * CLR registry fingerprints include these exact bytes; PHP has its own diagnostic labels.
  *
- * @param target - Native owner profile.
+ * @param {"c" | "cpp" | "dotnet" | "php" | "rust" | "wit-wasi"} target - Native owner profile.
  */
 export const wordHostFrame = async target => {
 	const label = target === "dotnet" ? "CLR" : target === "php" ? "PHP" : target === "c" ? "C" : target === "cpp" ? "C++" : target === "rust" ? "Rust" : target === "wit-wasi" ? "WIT/WASI" : null;

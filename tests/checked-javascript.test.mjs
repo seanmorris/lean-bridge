@@ -32,7 +32,14 @@ test("every owned source module has one explicit typecheck disposition", async (
 	const paths = [...manifest.checked, ...manifest.deferred.map(entry => entry.path)];
 	assert.deepEqual(paths.toSorted(), await visit(resolve(root, "src")));
 	assert.equal(new Set(paths).size, paths.length);
-	assert.ok(manifest.checked.length > 0);
+	assert.ok(manifest.checked.length >= 55, "Strict coverage regressed");
+	assert.ok(manifest.deferred.filter(entry => entry.classification === "strict-migration-backlog").length <= 829);
+	const boundaries = manifest.deferred.filter(entry => entry.classification === "generated-runtime-import-boundary");
+	assert.deepEqual(boundaries.map(entry => entry.path).sort(), [
+		"src/performance/lifecycle.mjs"
+		, "src/performance/overhead.mjs"
+		, "src/release/component-runtime.mjs"
+	]);
 	assert.ok(manifest.deferred.every(entry => new Set(["strict-migration-backlog", "generated-runtime-import-boundary"]).has(entry.classification)));
 });
 

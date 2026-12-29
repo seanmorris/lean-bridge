@@ -9,7 +9,7 @@
  * runs before glibc's pthread-key destructors, including mimalloc's cleanup.
  * This private adapter shares the unchanged C ownership implementation.
  *
- * @param prefix - Checked public C package identifier.
+ * @param {string} prefix - Checked public C package identifier.
  */
 export const ownedDotnetThreadExit = prefix => {
 	if(!/^[a-z][a-z0-9_]*$/u.test(prefix) || prefix.includes("__")) throw new TypeError("Invalid owned .NET prefix");

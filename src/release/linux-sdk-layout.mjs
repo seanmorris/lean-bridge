@@ -9,6 +9,6 @@ export const sdkPkgConfigOption = `@\${libdir}/${name}`;
 /**
  * Attach the same driver option to consumers of an imported CMake target.
  *
- * @param prefix - Literal prefix variable used by the generated CMake config.
+ * @param {string} prefix - Literal prefix variable used by the generated CMake config.
  */
 export const sdkCmakeLinkProperty = prefix => `INTERFACE_LINK_OPTIONS "@${prefix}/${sdkLayoutFile}"`;

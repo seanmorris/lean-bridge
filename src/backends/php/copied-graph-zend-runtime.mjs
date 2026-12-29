@@ -98,7 +98,7 @@ typedef struct { lb_scope scope; size_t visits; lg_frame frames[129]; } lg_walk;
 /**
  * The lg_nodes table is emitted immediately before this walker.
  *
- * @param nativeOutputPreflight - Validate output spans before conversion limits.
+ * @param {boolean} nativeOutputPreflight - Validate output spans before conversion limits.
  * @param recordInputs - Enter a borrowed input's child at its original nesting depth.
  */
 const graphZendWalkSource = (nativeOutputPreflight, recordInputs = false) => String.raw`

@@ -8,8 +8,8 @@
  * Emit the existing ledger or its explicit owner-anchored lifetime extension.
  * The default keeps the previously published adapter bytes unchanged.
  *
- * @param options - Internal runtime capabilities, never an authored contract.
- * @param options.anchoredResults - Track bounded borrowed-result owner trees.
+ * @param {object} [options] - Internal runtime capabilities, never an authored contract.
+ * @param {boolean} [options.anchoredResults] - Track bounded borrowed-result owner trees.
  */
 export const ownedAggregateLeaseRuntime = ({ anchoredResults = false } = {}) => `
 #include <lean/lean.h>
