@@ -22,3 +22,18 @@ modules to the first global of that name.
 
 This is an opt-in compiler experiment. The locked runtime, release digests
 and the PHP-Wasm toolchain have no dependency on this directory.
+
+## Paired benchmark
+
+After a browser-profile build, run
+`bash integrations/emscripten/relink.sh /path/to/consumer /path/to/new-results`.
+The consumer must have the runtime and both YAML packages installed.
+Use `LEAN_BRIDGE_RUNTIME_ROOT` to select a prepared lazy main directory
+and `LEAN_BRIDGE_JS_TARGET_RUNTIME` to select its matching runtime sources.
+
+The script relinks from the original objects and refuses a different Wasm
+binary. It checks both loaders in disposable copies of the install, then
+runs the same prewarmed workloads in stock, rebuilt, rebuilt, stock order.
+Results include hashes, initialization, raw samples and heap changes. Only
+the JavaScript loader changes in the experimental copy. The copy is a
+benchmark fixture and has no release provenance.
