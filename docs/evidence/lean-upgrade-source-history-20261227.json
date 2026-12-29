@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "1c3afb2bb8968d35b7a1747efd747ba064c02e67",
+  "release": "07e95d71d2b117074afd78295b72620251a381cd",
   "schemaVersion": 1,
   "updates": [
     {
@@ -159,7 +159,7 @@
       "previousSha256": "c6be60c4fbd51e801ec96bf6458da39772e53fae4a8fb1a5abddddc4776fffd2"
     },
     {
-      "currentSha256": "4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0",
+      "currentSha256": "86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454",
       "edits": [
         {
           "current": "\t\t\"src/abi/component-wasm-control.mjs\",\n\t\t\"src/abi/owned-wasm-control.mjs\",\n\t\t\"src/abi/wasm-task-frame.mjs\",\n",
@@ -187,284 +187,284 @@
           "start": 2462
         },
         {
-          "current": "\t\t\"src/binding-ir/public-parameters.mjs\",\n\t\t\"src/binding-ir/sha256.mjs\",\n\t\t\"src/build/javascript-wasm-task-ledger.mjs\",\n\t\t\"src/build/native-allocation-guard.mjs\",\n\t\t\"src/capsule/transactional-directory.mjs\",\n\t\t\"src/release/linux-sdk-layout.mjs\",\n\t\t\"src/release/source-identity.mjs\",\n\t\t\"src/release/wheel-record.mjs\"\n",
+          "current": "\t\t\"src/binding-ir/public-parameters.mjs\",\n\t\t\"src/binding-ir/sha256.mjs\",\n\t\t\"src/build/emscripten-lookup.mjs\",\n\t\t\"src/build/javascript-wasm-task-ledger.mjs\",\n\t\t\"src/build/native-allocation-guard.mjs\",\n\t\t\"src/capsule/transactional-directory.mjs\",\n\t\t\"src/release/linux-sdk-layout.mjs\",\n\t\t\"src/release/source-identity.mjs\",\n\t\t\"src/release/wheel-record.mjs\"\n",
           "previous": "\t\t\"src/binding-ir/public-parameters.mjs\"\n",
           "start": 3126
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/abi/component-wasm-control.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 3647
+          "start": 3684
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/abi/wasm-task-frame.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 4029
+          "start": 4066
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/native/word-host-frame.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 7454
+          "start": 7491
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/host-returned.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 9131
+          "start": 9168
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/application-future-host.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 11700
+          "start": 11737
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/application-stream-host.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 12785
+          "start": 12822
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/application-turn-future.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 13224
+          "start": 13261
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/build/javascript-wasm-task-ledger.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 15817
+          "start": 15854
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/release/wheel-record.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 23915
+          "start": 23952
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/abi/owned-wasm-control.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 25814
+          "start": 25851
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/javascript/owned-wasm-input-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 26257
+          "start": 26294
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/native/callback-broker.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 26471
+          "start": 26508
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-assets.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 27377
+          "start": 27414
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-conversion-support.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-conversion-transfer.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 27576
+          "start": 27613
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-input-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-borrows.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-integers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 27678
+          "start": 27715
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-value-resources.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/owned-value-walk.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 27974
+          "start": 28011
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-zend-input-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 28178
+          "start": 28215
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-zend-wire.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 28905
+          "start": 28942
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/owned-zend-readme.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 29004
+          "start": 29041
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/perl/owned-callback-arguments.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 29691
+          "start": 29728
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/perl/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 30199
+          "start": 30236
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/jvm/owned-callback-arguments.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 30786
+          "start": 30823
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/jvm/owned-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/jvm/owned-thread-exit.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/jvm/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 31583
+          "start": 31620
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/dotnet/owned-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/dotnet/owned-thread-exit.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/dotnet/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 33000
+          "start": 33037
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/ruby/owned-conversion-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 33895
+          "start": 33932
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/ruby/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 34397
+          "start": 34434
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/python/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 35801
+          "start": 35838
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/c/owned-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 37677
+          "start": 37714
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/native/owned-aggregate-leases.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/native/owned-aggregate-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 37772
+          "start": 37809
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/native/owned-value-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/native/owned-value-transfers.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 37986
+          "start": 38023
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/copied-graph-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 47274
+          "start": 47311
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/copied-graph-native.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/copied-graph-transfer.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 47592
+          "start": 47629
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/copied-graph-walk.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/copied-graph-wire.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/php/copied-graph-zend-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 47696
+          "start": 47733
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/checked-inputs.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 47892
+          "start": 47929
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/callable-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 48209
+          "start": 48246
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/copied-zend-support.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 49163
+          "start": 49200
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/php/php-wasm-libuv.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 50054
+          "start": 50091
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/python/compounds.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 51847
+          "start": 51884
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/canonical-arena.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 53164
+          "start": 53201
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/canonical-supervisor.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 53366
+          "start": 53403
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/copied-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 55408
+          "start": 55445
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/wit/host-library-hash.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 55506
+          "start": 55543
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/jvm/callable-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 58931
+          "start": 58968
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/jvm/copied-graph-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 60154
+          "start": 60191
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/dotnet/callable-graph-runtime.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 61460
+          "start": 61497
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/dotnet/copied-graph-equality.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 62079
+          "start": 62116
         },
         {
           "current": "",
           "previous": "\t\t{ \"path\": \"src/backends/dotnet/copied-graph-scalars.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
-          "start": 62402
+          "start": 62439
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/backends/native/runtime-broker.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 72088
+          "start": 72125
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/binding-ir/sha256.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 74484
+          "start": 74521
         },
         {
           "current": "\t\t{\n\t\t\t\"path\": \"src/build/engine-images.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
           "previous": "",
-          "start": 75641
+          "start": 75678
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/build/native-allocation-guard.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 77098
+          "start": 77135
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/capsule/transactional-directory.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 77984
+          "start": 78021
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/release/source-identity.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 84153
+          "start": 84190
         },
         {
           "current": "",
           "previous": "\t\t{\n\t\t\t\"path\": \"src/backends/python/default-value.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
-          "start": 85324
+          "start": 85361
         },
         {
           "current": "",
           "previous": "\t\t},\n\t\t{\n\t\t\t\"path\": \"src/release/linux-sdk-layout.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n",
-          "start": 86087
+          "start": 86124
         }
       ],
       "path": "config/checked-javascript.json",
@@ -6274,7 +6274,7 @@
       "previousSha256": "4413a7876819659663464196b9bbfc1e25a13ec5901b7efc7f49830c2f18896c"
     },
     {
-      "currentSha256": "1d86f12a3fe96b34f94c9e91ccd1cb38a1ca1f22fb7dec8fa15eff653f6c31d2",
+      "currentSha256": "0a85af33cbf491ee94cdb420d84c94bc038d48b6632d475fdd6feecd2b523a39",
       "edits": [
         {
           "current": "This demo runs [L4YAML 0.7.0](https://github.com/nasa-jpl/L4YAML/tree/d5cf364dd623863b4c4ccae06bb6753e2c12df72), a YAML parser written in Lean, on documents typed into the page. Lean Bridge maintains this independent experiment without upstream endorsement.\n",
@@ -6282,69 +6282,69 @@
           "start": 28
         },
         {
-          "current": "## Plain values and live Views\n\nThe demo's `runtime.mjs` adds `parsePlain(input)`. It returns `{ ok: documents }` or\n`{ error: message }`. Each document is a null-prototype object, an array, or a scalar.\nIntegers are `bigint`. The usual JavaScript floating-point values preserve negative\nzero, infinities and NaN. Scalar keys keep their exact spelling, including\n`__proto__`. Check keys with `Object.hasOwn`. For duplicate or collection keys,\nuse `parse` and inspect the ordered pairs.\n\nThe optional owned package keeps a stream in Lean. The Live View tab loads it on\ndemand in the worker. It passes a replacement document back to Lean, snapshots\nboth versions and disposes their owners before posting the display text.\n\n```js\nimport bindings from \"@lean-bridge/yaml-views\";\nimport { yamlViews } from \"./views/api.mjs\";\n\nconst views = yamlViews(bindings);\nconst result = views.parse(\"tasks: [lint, test]\\n\");\ntry {\n  const tasks = result.unwrap().at(0).get(\"tasks\");\n  const edited = tasks.withIndex(0, tasks.at(1));\n  try {\n    console.log(tasks.at(0).snapshot());  // { kind: \"str\", s: \"lint\" }\n    console.log(edited.at(0).snapshot()); // { kind: \"str\", s: \"test\" }\n  } finally {\n    edited.dispose();\n  }\n} finally {\n  result.dispose();\n}\n```\n\n`unwrap()` throws on a parse error. It borrows the sequence of documents.\n`at`, `keyAt`, `get` and `entries` borrow children from the same owner. An absent\nentry yields `undefined`. Use `retain()` to keep an independent owner. Dispose\neach retained or edited root. `withKey` and `withIndex` require a live replacement\nfrom the same instance. Invalid edits leave the original unchanged.\n\nFor an independent build, stage the companion with\n`node demos/lean-yaml/views/stage.mjs L4YAML_CHECKOUT WORK/source`. Build\nthat project for npm into `WORK/release`, then run\n`node demos/lean-yaml/bundle.mjs WORK --views`. The bundler verifies the\nreceipt, installs the archives offline without lifecycle scripts, runs the\ninstalled checks and compares the shared runtime bytes before writing assets.\n\nTo measure composition, install both component archives and their matching\nruntime into one empty Node project. Copy `views/api.mjs`, `views/read-cache.mjs` and\n`views/benchmark.mjs` beside its package manifest and run\n`node --expose-gc benchmark.mjs`. It alternates order after eight warmups and\nrecords 31 samples per operation. The heap delta includes retained JS state and\nmeasurement storage. It cannot establish a leak or bound Lean allocations.\n\n### Measuring lookups\n\nThe [View adapters](views/README.md#repeated-reads) reuse live children,\nmetadata and small scalar snapshots. To time the first lookup on a parsed\nmapping separately from repeated reads, copy `views/lookup-benchmark.mjs`\nand `views/installed.mjs` into the same project and run both commands.\n\n```sh\nnode installed.mjs\nnode lookup-benchmark.mjs\n```\n\nThe shared JavaScript runtime defers export enumeration until it needs to\nregister a new function. This happens when building the runtime. No Node\nimport hook is needed. Use the [paired loader test](../../integrations/emscripten/README.md#paired-benchmark)\nto measure the loader with the same YAML adapters and Wasm on both sides.\nAn older runtime archive has a different identity. Install both YAML\npackages with the matching runtime from the same build.\n\n",
+          "current": "## Plain values and live Views\n\nThe demo's `runtime.mjs` adds `parsePlain(input)`. It returns `{ ok: documents }` or\n`{ error: message }`. Each document is a null-prototype object, an array, or a scalar.\nIntegers are `bigint`. The usual JavaScript floating-point values preserve negative\nzero, infinities and NaN. Scalar keys keep their exact spelling, including\n`__proto__`. Check keys with `Object.hasOwn`. For duplicate or collection keys,\nuse `parse` and inspect the ordered pairs.\n\nThe optional owned package keeps a stream in Lean. The Live View tab loads it on\ndemand in the worker. It passes a replacement document back to Lean, snapshots\nboth versions and disposes their owners before posting the display text.\n\n```js\nimport bindings from \"@lean-bridge/yaml-views\";\nimport { yamlViews } from \"./views/api.mjs\";\n\nconst views = yamlViews(bindings);\nconst result = views.parse(\"tasks: [lint, test]\\n\");\ntry {\n  const tasks = result.unwrap().at(0).get(\"tasks\");\n  const edited = tasks.withIndex(0, tasks.at(1));\n  try {\n    console.log(tasks.at(0).snapshot());  // { kind: \"str\", s: \"lint\" }\n    console.log(edited.at(0).snapshot()); // { kind: \"str\", s: \"test\" }\n  } finally {\n    edited.dispose();\n  }\n} finally {\n  result.dispose();\n}\n```\n\n`unwrap()` throws on a parse error. It borrows the sequence of documents.\n`at`, `keyAt`, `get` and `entries` borrow children from the same owner. An absent\nentry yields `undefined`. Use `retain()` to keep an independent owner. Dispose\neach retained or edited root. `withKey` and `withIndex` require a live replacement\nfrom the same instance. Invalid edits leave the original unchanged.\n\nFor an independent build, stage the companion with\n`node demos/lean-yaml/views/stage.mjs L4YAML_CHECKOUT WORK/source`. Build\nthat project for npm into `WORK/release`, then run\n`node demos/lean-yaml/bundle.mjs WORK --views`. The bundler verifies the\nreceipt, installs the archives offline without lifecycle scripts, runs the\ninstalled checks and compares the shared runtime bytes before writing assets.\n\nTo measure composition, install both component archives and their matching\nruntime into one empty Node project. Follow the [adapter setup](views/README.md#install-the-adapters)\nand run `node --expose-gc demos/lean-yaml/views/benchmark.mjs` there. It alternates order after eight warmups and\nrecords 31 samples per operation. The heap delta includes retained JS state and\nmeasurement storage. It cannot establish a leak or bound Lean allocations.\n\n### Measuring lookups\n\nThe [View adapters](views/README.md#repeated-reads) reuse live children,\nmetadata and small scalar snapshots. To time the first lookup on a parsed\nmapping separately from repeated reads, run these checks in the same consumer directory.\n\n```sh\nnode demos/lean-yaml/views/installed.mjs\nnode demos/lean-yaml/views/lookup-benchmark.mjs\n```\n\nThe shared JavaScript runtime defers export enumeration until it needs to\nregister a new function. This happens when building the runtime. No Node\nimport hook is needed. Use the [paired loader test](../../integrations/emscripten/README.md#paired-benchmark)\nto measure the loader with the same YAML adapters and Wasm on both sides.\nAn older runtime archive has a different identity. Install both YAML\npackages with the matching runtime from the same build.\n\n",
           "previous": "",
           "start": 1147
         },
         {
           "current": "The limits come from measurements on L4YAML 0.6.0 with Node 22.23.5, Chromium 151, Firefox 153 and WebKit 26.5. The build numbers, timings and overflow thresholds below refer to that earlier release. The 0.7.0 package keeps the same limits.\n",
           "previous": "The limits were set from measurements of the package's second build, in Node 22.23.5, Chromium 151, Firefox 153, and WebKit 26.5. The package published here is the third build. It has the same wrapper and the same limits, runs on a shared runtime rebuilt with one more Lean patch, and calls `pow` where the second build multiplied. Numbers below say which build they are from:\n",
-          "start": 4982
+          "start": 4964
         },
         {
           "current": "- The bounded stream reader uses `TokenParser` and calls the upstream `Schema.scalarType` resolver directly. The [guide pilot](../../integrations/l4yaml/README.md) uses the indexed single-document parser.\n- The two [mapping key fixes](../../integrations/l4yaml/README.md#carried-dumper-fixes) are the original diffs from pull requests 750 and 753.\n- [Browser staging](../../integrations/l4yaml/stage-source.mjs) selects 21 upstream modules, converts public imports to ordinary imports, expands `lemma` to `theorem` and omits documentation attributes and unused JSON codecs. The shared runtime supplies C’s `pow` for upstream’s `Float.pow`.\n",
           "previous": "- **The older parser.** 0.6.0 has two parsers. Its newer indexed one, which `parseYamlSafe` calls, rejects a block scalar that is followed by another key (\"invalid implicit key\") and accepts a tab as indentation. This package calls the older `TokenParser`, which reads those documents and rejects the tab.\n- **Two carried dumper fixes.** [dump-keys.patch](../../integrations/l4yaml/dump-keys.patch), sent upstream as pull requests 750 and 753.\n- **Browser adaptations**, applied by [stage.mjs](stage.mjs) to the 18 modules the wrapper imports: `lemma` is written out as `theorem`, and `yaml_spec` annotations and the JSON codecs for dump settings are removed, because the shared Wasm runtime has no Lean compiler. `Schema.parseFloat?` calls `Float.pow` as upstream wrote it, and the shared runtime supplies C's `pow`.\n",
-          "start": 7648
+          "start": 7630
         },
         {
           "current": "- **Proved equal.** `Loop.run_eq` and `Loop.value_eq` prove equality with upstream’s scanner loop and value scan. `scanAll_eq` and `parseText_eq` extend that result to `Scanner.scan` and `TokenParser.parseYaml`. Lean 4.37.1 checked the proofs against both native and browser sources. They depend only on `propext`, `Classical.choice` and `Quot.sound`.\n",
           "previous": "- **Proved equal.** `Loop.run_eq` states that `Loop.run s fuel = L4YAML.Scanner.scanLoop s fuel` for every state and step budget, and `Loop.value_eq` that `Loop.value s = scanValue s`. `scanAll_eq` and `parseText_eq` carry that to `Scanner.scan` and to `parseYaml`, which the read-back check uses. The proofs are in the wrapper, so every build of the package checks them. Lean 4.32.2 accepts them against unmodified L4YAML 0.6.0 and against the staged sources, and they depend only on `propext`, `Classical.choice`, and `Quot.sound`.\n",
-          "start": 9158
+          "start": 9140
         },
         {
           "current": "- **Historical timings on 0.6.0** (Lean's interpreter, scanner only)\n",
           "previous": "- **Measured natively** (Lean's interpreter, scanner only):\n",
-          "start": 9890
+          "start": 9872
         },
         {
           "current": "## Historical 32-bit string issue\n",
           "previous": "## A Lean runtime defect, patched in the shared runtime\n",
-          "start": 11971
+          "start": 11953
         },
         {
           "current": "- The shared runtime now uses Lean 4.37.1, which includes the fix. The earlier runtime used [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).\n- The 0.6.0 wrapper used `(tag.drop 2).toString` as a workaround for a trailing NUL when expanding `!!` tags. With Lean 4.37.1 the wrapper delegates tag handling to the upstream resolver.\n\nThe demo and guide share [scanner proof updates](../../integrations/l4yaml/scanner-proofs.mjs) for Lean 4.37.1. These change how the proofs reason about strings, not how the scanner reads YAML.\n",
           "previous": "- The shared runtime this package loads is built with Lean Bridge's patch for the defect, [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).\n- The package does not rely on the patch. The wrapper expands a `!!` tag with `(tag.drop 2).toString`. On the second build's runtime, which had no patch, upstream's idiom, `String.ofList (tag.toList.drop 2)`, returned `tag:yaml.org,2002:int` with a NUL character appended, so `!!int 3` came back as a string, and a later call ended with a memory fault. Upstream's idiom has not been tried in this package on the patched runtime.\n- L4YAML 0.6.0 uses that idiom in `Output/Json.lean`, `Output/Events.lean`, and in `Output/Dump.lean` under the `preserve` scalar preference. This package holds neither `Json` nor `Events` and uses the default preference, so it does not reach those lines. `a: -1` returns `a: \"-1\"` with no fault.\n",
-          "start": 12357
+          "start": 12339
         },
         {
           "current": "- **Scalar fidelity.** The guard compares raw content after the first parse. It cannot detect a change in type or an incorrect first parse. The [known block scalar limitations](../../integrations/l4yaml/README.md#round-trip-guard) apply here too.\n",
           "previous": "- **`normalize` can change types.** The 0.6.0 dumper chooses quotes from the text alone: `true`, `false`, `null`, and `~` come back quoted, and a quoted number comes back unquoted. The read-back check compares text, not types. `parse` is not affected.\n",
-          "start": 12955
+          "start": 12937
         },
         {
           "current": "node demos/lean-yaml/browser-parity.mjs\n",
           "previous": "",
-          "start": 13766
+          "start": 13748
         },
         {
           "current": "[expected.json](expected.json) captures the [native wrapper results](Expect.lean) from Lean 4.37.1 and L4YAML 0.7.0 with the two writer fixes and no browser transformations. The 24 inputs include 11 demo samples, ten [guide inputs](scenario.mjs) and three documents of tags and scalar types. The test compares all three functions, 72 results in all. Chromium 151, Firefox 153 and WebKit 26.5 each matched all 72.\n",
           "previous": "[expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) from L4YAML 0.6.0 sources without the browser changes, with the same two writer fixes. The 24 documents include this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.\n",
-          "start": 13811
+          "start": 13793
         },
         {
           "current": "git -C \"$work/upstream\" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git d5cf364dd623863b4c4ccae06bb6753e2c12df72\n",
           "previous": "git -C \"$work/upstream\" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git 122064d0c853be8d6c2f4cd255c6fcd67acc4ae8\n",
-          "start": 15170
+          "start": 15152
         },
         {
           "current": "For an independent native comparison, stage a second project and pass one YAML file per argument to the reference program. It prints one JSON object per document stream.\n\n```sh\nnode demos/lean-yaml/stage.mjs \"$work/upstream\" \"$work/native\" --native\nlake -d \"$work/native\" build Yaml\nreference=\"$PWD/demos/lean-yaml/Expect.lean\"\nprintf 'n: 6.02e23\\n' > \"$work/input.yaml\"\n(cd \"$work/native\" && lake env lean --run \"$reference\" \"$work/input.yaml\")\n```\n\n",
           "previous": "",
-          "start": 15449
+          "start": 15431
         },
         {
           "current": "The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/LICENSE) with source and binary distributions.\n",
           "previous": "The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/LICENSE) with source and binary distributions.\n",
-          "start": 16822
+          "start": 16804
         }
       ],
       "path": "demos/lean-yaml/README.md",
@@ -6523,7 +6523,7 @@
       "previousSha256": "d46b3a274159a97c84ca1ba4fdebb082a4fdfe479191f32fa4baa752c7bf41ee"
     },
     {
-      "currentSha256": "0c8baf2f15a75ac5713ee30b94390d7ea629178b39d9216a6501897722e9e451",
+      "currentSha256": "9d166ddd56d85a163686a137518677ddb264ae1557ac98e5d844a836f66b0bf1",
       "edits": [
         {
           "current": " * Use: node demos/lean-yaml/bundle.mjs WORK [--views]\n",
@@ -6546,24 +6546,29 @@
           "start": 975
         },
         {
+          "current": "const adapterFiles = [\"lean-yaml/views/api.mjs\", \"lean-yaml/views/read-cache.mjs\", \"shared/view-scope.mjs\"];\n",
+          "previous": "",
+          "start": 1815
+        },
+        {
           "current": "assert.equal(receipt.component.name, views ? \"yamlviews\" : \"yaml\");\n",
           "previous": "assert.equal(receipt.component.name, \"yaml\");\n",
-          "start": 1978
+          "start": 2087
         },
         {
-          "current": "if(views)\n{\n\tfor(const file of [\"api.mjs\", \"read-cache.mjs\", \"installed.mjs\"])\n\t\tawait copyFile(\"demos/lean-yaml/views/\" + file, work + \"/\" + file);\n}\nelse await copyFile(\"demos/\" + target + \"/example.mjs\", work + \"/example.mjs\");\nexecFileSync(process.execPath, [views ? \"installed.mjs\" : \"example.mjs\"], { cwd: work, stdio: \"inherit\" });\n",
+          "current": "if(views)\n{\n\tfor(const file of [...adapterFiles, \"lean-yaml/views/installed.mjs\"])\n\t{\n\t\tconst dest = work + \"/demos/\" + file;\n\t\tawait mkdir(resolve(dest, \"..\"), { recursive: true });\n\t\tawait copyFile(\"demos/\" + file, dest);\n\t}\n}\nelse await copyFile(\"demos/\" + target + \"/example.mjs\", work + \"/example.mjs\");\nexecFileSync(process.execPath, [views ? \"demos/lean-yaml/views/installed.mjs\" : \"example.mjs\"], { cwd: work, stdio: \"inherit\" });\n",
           "previous": "await copyFile(\"demos/\" + target + \"/example.mjs\", work + \"/example.mjs\");\nexecFileSync(process.execPath, [\"example.mjs\"], { cwd: work, stdio: \"inherit\" });\n",
-          "start": 2610
+          "start": 2719
         },
         {
-          "current": "const entry = views\n\t? 'import api from \"@lean-bridge/yaml-views\"; import { yamlViews } from \"./api.mjs\"; export const views = yamlViews(api);'\n\t: \"export * from '\" + name + \"';\";\nawait writeFile(work + \"/entry.mjs\", entry);\n",
+          "current": "const entry = views\n\t? 'import api from \"@lean-bridge/yaml-views\"; import { yamlViews } from \"./demos/lean-yaml/views/api.mjs\"; export const views = yamlViews(api);'\n\t: \"export * from '\" + name + \"';\";\nawait writeFile(work + \"/entry.mjs\", entry);\n",
           "previous": "await writeFile(work + \"/entry.mjs\", \"export * from '\" + name + \"';\");\n",
-          "start": 2979
+          "start": 3188
         },
         {
-          "current": "if(views) for(const file of [\"api.mjs\", \"read-cache.mjs\"])\n\tdigests[target + \"/\" + file] = sha256(await readFile(work + \"/\" + file));\n",
+          "current": "if(views) for(const file of adapterFiles)\n\tdigests[target + \"/\" + file.split(\"/\").at(-1)] = sha256(await readFile(work + \"/demos/\" + file));\n",
           "previous": "",
-          "start": 5019
+          "start": 5250
         }
       ],
       "path": "demos/lean-yaml/bundle.mjs",
@@ -7657,7 +7662,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "fa64be6cdd99589cae22f49e086ad128d6f302f88e6e0f5bb92e56930f6a3b90",
+      "currentSha256": "4c4a8b6d005589fddfbb83d27228a9399aa3b6d37e4b098245acfaf0c6e2417f",
       "edits": [
         {
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
@@ -7710,7 +7715,7 @@
           "start": 51146
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 55736
         },
@@ -7800,7 +7805,7 @@
           "start": 78134
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 78294
         },
@@ -7870,7 +7875,7 @@
           "start": 95329
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 95489
         },
@@ -7940,7 +7945,7 @@
           "start": 111630
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 111790
         },
@@ -8950,7 +8955,7 @@
           "start": 432662
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 432822
         },
@@ -10440,7 +10445,7 @@
           "start": 1012152
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1012312
         },
@@ -10880,7 +10885,7 @@
           "start": 1137621
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1137944
         },
@@ -11015,7 +11020,7 @@
           "start": 1167344
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1167504
         },
@@ -11070,7 +11075,7 @@
           "start": 1177458
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1177618
         },
@@ -11140,7 +11145,7 @@
           "start": 1189219
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1189379
         },
@@ -11265,7 +11270,7 @@
           "start": 1221780
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1221940
         },
@@ -11385,7 +11390,7 @@
           "start": 1252059
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1252219
         },
@@ -11505,7 +11510,7 @@
           "start": 1285045
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1285370
         },
@@ -11655,7 +11660,7 @@
           "start": 1324846
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1325171
         },
@@ -11755,7 +11760,7 @@
           "start": 1351581
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1351741
         },
@@ -11825,7 +11830,7 @@
           "start": 1373959
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1374119
         },
@@ -11895,7 +11900,7 @@
           "start": 1393626
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1393786
         },
@@ -11995,7 +12000,7 @@
           "start": 1417014
         },
         {
-          "current": "          \"sha256\": \"4365646f63ac2be0d55de7e9a704ecee7983882f2e68e46bbeb558a7050178f0\"\n",
+          "current": "          \"sha256\": \"86690540de7ed5bc689ce4c1c8ecd013b688d50a85a270e69b6d09bb44d37454\"\n",
           "previous": "          \"sha256\": \"1e6bd64124d22d1a8217519fee0a95de6cec6538dcf06f19fa3d93bc9dfe4824\"\n",
           "start": 1417174
         },
@@ -14441,7 +14446,7 @@
       "previousSha256": "effe7dd95d9a0a1cc3b06c12605b88baa4b517a8cea26ab50dc9069341e210e4"
     },
     {
-      "currentSha256": "6891cfb4d0019617aff49f20e7141af24e13ef4e89b2d8ee8e84d858c5c49416",
+      "currentSha256": "f25456469f3e198c503c09be499b9fdbdee94cfdf57912d94643a7c4735043c7",
       "edits": [
         {
           "current": "import { siteOrigin } from '../site/deployment.mjs';\n",
@@ -14474,24 +14479,24 @@
           "start": 4879
         },
         {
-          "current": "\tawait check(notice, digests[slug + '/LICENSE']);\n\tif(views)\n\t{\n\t\tawait check(join(root, 'demos/lean-yaml/Yaml.lean'), digests[slug + '/Yaml.lean']);\n\t\tfor(const file of ['YamlViews.lean', 'api.mjs', 'read-cache.mjs', 'lean-bridge.exports.json'])\n\t\t\tawait check(join(root, 'demos/lean-yaml/views', file), digests[slug + '/' + file]);\n\t}\n",
+          "current": "\tawait check(notice, digests[slug + '/LICENSE']);\n\tif(views)\n\t{\n\t\tawait check(join(root, 'demos/shared/view-scope.mjs'), digests[slug + '/view-scope.mjs']);\n\t\tawait check(join(root, 'demos/lean-yaml/Yaml.lean'), digests[slug + '/Yaml.lean']);\n\t\tfor(const file of ['YamlViews.lean', 'api.mjs', 'read-cache.mjs', 'lean-bridge.exports.json'])\n\t\t\tawait check(join(root, 'demos/lean-yaml/views', file), digests[slug + '/' + file]);\n\t}\n",
           "previous": "\tawait check(notice, digests['lean-yaml/LICENSE']);\n",
           "start": 5308
         },
         {
           "current": "\t\tconst file = target + '/' + slug + '.' + ext;\n",
           "previous": "\t\tconst file = target + '/lean-yaml.' + ext;\n",
-          "start": 5754
+          "start": 5847
         },
         {
           "current": "\t\tbase, revision, pages, navigation, demos, themeScript, analyticsScript\n",
           "previous": "\t\tbase, revision, pages, navigation, demos, themeScript\n",
-          "start": 18004
+          "start": 18097
         },
         {
           "current": "\tawait copyYamlDemo(false);\n\tawait copyYamlDemo(true);\n",
           "previous": "\tawait copyYamlDemo();\n",
-          "start": 19426
+          "start": 19519
         }
       ],
       "path": "site-smgen/build.mjs",
@@ -14864,7 +14869,7 @@
       "previousSha256": "3ba6b35f16486b89e80c9e161824a630ef84a83dabd6e3211dcf184fd217c494"
     },
     {
-      "currentSha256": "270871b859c1c128be9895c42ff7662020e41897949ee98d4f9e7a8908b00094",
+      "currentSha256": "5e42a63ec27a9fbfcbbacee109996ba284c1e14617a955efa38c03e5d3438baa",
       "edits": [
         {
           "current": "\t// Both browser packages must use the same dumper and anchor lookup implementation.\n\tconst pilot = JSON.parse(await read('site-smgen/constraints/bundle/lean-yaml-pilot/runtime/package-info.json'));\n\tfor(const name of ['Output/Dump', 'Parser/AnchorIndex'])\n\t{\n\t\tconst path = '/L4YAML/' + name + '.lean';\n\t\tassert.match(record.digests[slug + path], /^[0-9a-f]{64}$/u);\n\t\tassert.equal(record.digests[slug + path], pilot.digests['lean-yaml-pilot' + path]);\n\t}\n\tfor(const [path, file] of [['demos/' + slug, '../../integrations/l4yaml/'], ['integrations/l4yaml', './']])\n\t\tassert.ok(String(await read(path + '/stage.mjs')).includes('from \"' + file + 'stage-source.mjs\"'));\n",
@@ -14882,7 +14887,7 @@
           "start": 9706
         },
         {
-          "current": "\ntest('the YAML View companion shares upstream sources and runtime with the typed package', async () => {\n\tconst prefix = slug + '-views/';\n\tconst demo = 'demos/' + slug + '/views/';\n\tconst bundle = 'site-smgen/constraints/bundle/' + slug + '/views/';\n\tconst views = JSON.parse(await read(demo + 'package-info.json'));\n\tassert.equal(views.name, '@lean-bridge/yaml-views');\n\tassert.deepEqual(views, JSON.parse(await read(bundle + 'package-info.json')));\n\tassert.match(views.receipt, /^[0-9a-f]{64}$/u);\n\tfor(const [file, expected] of Object.entries(record.digests))\n\t{\n\t\tif(file.startsWith('shared/')) assert.equal(views.digests[file], expected, file);\n\t\tif(file.startsWith(slug + '/L4YAML/') || file === slug + '/Yaml.lean')\n\t\t\tassert.equal(views.digests[prefix + file.slice(slug.length + 1)], expected, file);\n\t}\n\tfor(const file of ['YamlViews.lean', 'lean-bridge.exports.json', 'api.mjs'])\n\t\tassert.equal(sha256(await read(demo + file)), views.digests[prefix + file], file);\n\tfor(const file of ['lean-yaml-views.mjs', 'lean-yaml-views.wasm'])\n\t\tassert.equal(sha256(await read(bundle + file)), views.digests[slug + '/views/' + file], file);\n});\n",
+          "current": "\ntest('the YAML View companion shares upstream sources and runtime with the typed package', async () => {\n\tconst prefix = slug + '-views/';\n\tconst demo = 'demos/' + slug + '/views/';\n\tconst bundle = 'site-smgen/constraints/bundle/' + slug + '/views/';\n\tconst views = JSON.parse(await read(demo + 'package-info.json'));\n\tassert.equal(views.name, '@lean-bridge/yaml-views');\n\tassert.deepEqual(views, JSON.parse(await read(bundle + 'package-info.json')));\n\tassert.match(views.receipt, /^[0-9a-f]{64}$/u);\n\tfor(const [file, expected] of Object.entries(record.digests))\n\t{\n\t\tif(file.startsWith('shared/')) assert.equal(views.digests[file], expected, file);\n\t\tif(file.startsWith(slug + '/L4YAML/') || file === slug + '/Yaml.lean')\n\t\t\tassert.equal(views.digests[prefix + file.slice(slug.length + 1)], expected, file);\n\t}\n\tassert.equal(sha256(await read('demos/shared/view-scope.mjs')), views.digests[prefix + 'view-scope.mjs']);\n\tfor(const file of ['YamlViews.lean', 'lean-bridge.exports.json', 'api.mjs', 'read-cache.mjs'])\n\t\tassert.equal(sha256(await read(demo + file)), views.digests[prefix + file], file);\n\tfor(const file of ['lean-yaml-views.mjs', 'lean-yaml-views.wasm'])\n\t\tassert.equal(sha256(await read(bundle + file)), views.digests[slug + '/views/' + file], file);\n});\n",
           "previous": "",
           "start": 11904
         }
