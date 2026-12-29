@@ -1,4 +1,4 @@
-import Portable
+import Verify
 
 open LeanBridge.Dictionary
 
@@ -26,3 +26,37 @@ def check : Except String Bool := do
   return (← toPairs a) == expected && (← hashToPairs b) == expected && n == 42
 
 #guard (check.toOption == some true)
+
+namespace CompilerChecks
+open Lean Meta
+
+structure Lookalike (α : Type) where
+  pairs : Array (String × α)
+
+def realMap (a : Std.HashMap String Nat) := a
+def recursiveEntries (a : Entries Tree) := a
+def rawPairs (a : Array (String × Tree)) := a
+def counterfeit (a : Lookalike Tree) := a
+def wrongKey (a : Std.HashMap Nat Nat) := a
+@[instance_reducible] def constantHash : Hashable String := ⟨fun _ => 0⟩
+@[instance_reducible] def falseEq : BEq String := ⟨fun _ _ => false⟩
+def wrongHash (a : @Std.HashMap String Nat inferInstance constantHash) := a
+def wrongEq (a : @Std.HashMap String Nat falseEq inferInstance) := a
+
+private def inspect (name : Name) (request : Representation) : MetaM (Option Name) := do
+  let .forallE _ arg result _ := (← getConstInfo name).type | throwError "expected a function"
+  unless arg == result do throwError "expected an identity function"
+  let some projection ← observing? (verifyProjection request arg) | return none
+  unless projection.representation == request do throwError "representation changed"
+  return some projection.valueType.constName!
+
+run_meta do
+  unless (← inspect ``realMap .hashMap) == some ``Nat do throwError "expected a String map"
+  unless (← inspect ``recursiveEntries .entries) == some ``Tree do throwError "expected a recursive dictionary"
+  for name in [``wrongKey, ``wrongHash, ``wrongEq, ``counterfeit, ``rawPairs] do
+    for request in [Representation.hashMap, .entries] do
+      unless (← inspect name request).isNone do throwError "unexpected authorization {name}"
+  unless (← inspect ``realMap .entries).isNone && (← inspect ``recursiveEntries .hashMap).isNone do
+    throwError "the author must select the correct representation"
+
+end CompilerChecks

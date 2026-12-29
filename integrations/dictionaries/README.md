@@ -18,17 +18,20 @@ Keys retain their exact spelling. Canonical entries use Unicode scalar order.
 Use the sorted entries when serializing because JavaScript enumerates
 integer-like property names in numeric order.
 
-For a local check with the repository's Lean toolchain and Node version, run
-these commands here.
+Run `bash integrations/dictionaries/check.sh` from the repository root with
+the pinned Lean toolchain and Node. This recompiles the adapters and the
+metadata checks in a temporary directory before testing the host boundary.
 
-```sh
-work=$(mktemp -d)
-lean -o "$work/Portable.olean" Portable.lean
-LEAN_PATH="$work" lean Check.lean
-node --test check.mjs
-```
+## Compiler checks
 
-Generated bindings still need a dictionary constructor in Binding IR, fresh
-compiler evidence for the authorized representation, and matching support
-in each selected runtime. A type name or a similar field layout alone must
-never authorize a projection.
+`Verify.lean` takes the requested representation and an elaborated Lean type.
+For a hash map it compares the complete applied type, including equality and
+hash instances, with the trusted adapter's input. For the recursive wrapper
+it checks the defining module, constructor, parameters and single pairs field.
+`Check.lean` exercises both paths and rejects a lookalike structure, ordinary
+pair arrays, wrong keys, custom instances and mismatched requests.
+
+This check runs independently of package generation. Generated bindings
+still need a dictionary constructor in Binding IR, fresh verification in
+the ordinary and reviewed compiler paths, and matching runtime support in
+each profile. Never infer authorization from a type name or field layout.
