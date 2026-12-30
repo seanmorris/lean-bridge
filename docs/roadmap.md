@@ -231,9 +231,11 @@ Node.js. Each route passed 2,402 checks, including 369 expected refusals.
 The tests covered loading at startup and through `dl()`. Load the
 extensions before a visit. Loading one inside a visit stopped the Wasm
 instance. A request refresh can keep native state alive. Headless
-Chromium 151 reproduced the Node.js results on both routes, including
-eight loading arrangements and twelve abrupt exits. The browser client
-needed a secure context. After a fatal error, replace the instance.
+Chromium 151 matched all 2,402 checks per route in a secure browser
+context. A separate recovery test produced two outcomes after unbounded
+recursion. In one run, a refresh returned the same exit error. In another,
+the browser harness marked the instance lost and skipped the refresh.
+Replace the instance after a fatal error.
 
 ### PHP extension diagnostics
 
