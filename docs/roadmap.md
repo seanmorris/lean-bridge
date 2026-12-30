@@ -19,13 +19,13 @@ The project has tested the release archives in clean applications across 17 lang
 The [type identity design](architecture/cross-language-authoring.md#portable-type-identity)
 and implementation plan are approved. As of 30 December 2026, local builds
 on Linux x86-64 have passed the copy, dictionary and live View checks in
-Node.js, strict TypeScript and C11. The packages are experimental. Existing
-release APIs and installation instructions are unchanged.
+Node.js, strict TypeScript, C11, C++20 and Rust. These packages are
+experimental. Existing release APIs and installation instructions are unchanged.
 
 Generated Ticket and YAML companions also passed browser, React and
-dedicated worker checks in Chromium, Firefox and WebKit. The next step is
-to verify installed packages across all 17 consumer profiles, recording
-copies, dictionaries and live Views separately.
+dedicated worker checks in Chromium, Firefox and WebKit. The installation
+review tracks copies, dictionaries and live Views separately for each of
+17 profiles on two authoring routes.
 
 ### Scoped Views in JavaScript and TypeScript
 
@@ -58,6 +58,19 @@ worker and its handles. A replacement worker returned the expected value.
 The [ownership guide](concepts/ownership.md#keep-a-view-in-its-worker)
 explains how cancellation and cleanup work.
 
+### Native installation checks
+
+The C, C++ and Rust callers exercised 26 copy operations, the selected
+dictionary conversions and seven live View operations. Each program
+loaded the copy and View libraries in both orders. In each run the two
+libraries shared one Lean runtime. Both ordinary exports and reviewed
+interfaces passed these checks on Linux x86-64.
+
+The [ownership guide](concepts/ownership.md#native-view-lifetimes)
+shows when a child needs its own owner. The remaining profiles need their
+own installation evidence. The review also tracks recovery from faults,
+cleanup and performance for each host.
+
 ### Implementation milestones
 
 A tree can contain an `Entries Tree` field. The compiler has to recognize
@@ -73,13 +86,11 @@ entries by key depends on a separate choice by the author.
 | M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
 | M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React and worker tests in three browser engines. |
 | M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. Keep the wrappers and the limit of 128 value levels. |
-| M8. Check all 17 consumer profiles | Pending | Install both ordinary and independently reviewed packages for each profile. Record separate results for copies, dictionaries and live Views. |
+| M8. Check all 17 consumer profiles | In progress | C, C++ and Rust passed the first installation checks on both routes. The full review covers 34 combinations of profile and route. |
 
-Each Linux build started from ordinary Lean exports or an independently
-reviewed interface. Each route reproduced its own archives byte for byte
-on the same toolchain. Source checks for other profiles establish how
-names are generated. Each profile still needs its own installation tests
-for these capabilities.
+The native builds reproduced each route’s archives byte for byte on the
+same toolchain. The tests ran offline after the build directories were
+removed.
 
 ## In progress
 

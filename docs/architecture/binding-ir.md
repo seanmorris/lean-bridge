@@ -42,6 +42,13 @@ component, shared runtime and generated files. The Linux v5 experiment
 uses a separate set of seven selections. Neither receipt authorizes the
 other set of operations.
 
+The [native installation experiment](../roadmap.md#native-installation-checks)
+uses a separate public spelling for the Rust operation `Probe.box`.
+Rust reserves `box`, so the reviewed spelling generates `echo_box`.
+The C and C++ callers retain their original spelling. The installer
+checks the host’s source plan, the concrete types and the component
+identities before compiling the caller.
+
 ## What the IR records
 
 | Concern | Version 3 representation | Required backend behavior |

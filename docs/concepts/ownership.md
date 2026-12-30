@@ -64,6 +64,25 @@ An edit returned a new owner. A rejected edit left the original usable.
 The [roadmap](../roadmap.md#implementation-milestones) tracks which
 packages have passed these checks.
 
+## Native View lifetimes
+
+In the experimental Linux packages, reading a child borrows it from the
+root. If you need the child after closing the root, call `retain()` while
+the root is still open. The retained child has its own owner.
+
+- In C, close a handle by address and clear a detached snapshot with its
+  matching typed helper. A read through an expired handle returns `VO_STALE`.
+- In C++, move the View to transfer responsibility for cleanup. The wrapper
+  prevents copying a live handle. Destruction releases it during exception
+  unwinding. An expired borrow raises an error on use.
+- In Rust, a borrowed child keeps the root borrowed until the child drops.
+  The compiler rejects a caller that drops the root first. A retained
+  child can outlive the root within the same session.
+
+The installed clients tested these lifetimes with both authoring routes.
+See the [native installation results](../roadmap.md#native-installation-checks)
+for the scope of the experiment.
+
 ## Keep a View in its worker
 
 In the generated browser experiment, a dedicated worker owns the live
