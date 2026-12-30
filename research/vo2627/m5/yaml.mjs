@@ -33,7 +33,8 @@ const bundle = "../../../site-smgen/constraints/bundle/";
 const files = ["../../../demos/lean-yaml/plain.mjs"
 	, bundle + "lean-yaml/runtime/lean-yaml.mjs"
 	, bundle + "lean-yaml/runtime/lean-yaml.wasm"
-	, bundle + "shared/gallery-Cq8HB0IE.mjs"];
+	, bundle + "shared/gallery-Cq8HB0IE.mjs"
+	, bundle + "shared/gallery-DdUzuGdk.wasm"];
 const sources = Object.fromEntries(files.map(p => [p, digest(readFileSync(new URL(p, import.meta.url)))]));
 writeFileSync(process.argv[2], canonical({
 	sources, text, documents: stream.ok.length, unchanged: true
