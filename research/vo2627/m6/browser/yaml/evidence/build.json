@@ -1,0 +1,55 @@
+{
+  "route": "reviewed",
+  "backend": "pinned-author-sdk",
+  "component": {
+    "id": "yamlviews@0.1.0",
+    "name": "yamlviews",
+    "version": "0.1.0"
+  },
+  "profiles": [
+    {
+      "bindingIrSha256": "8ee07c42661417005f99745dc22b93ebfcff47253007b4cc576ddbf1c9a5fd63",
+      "id": "javascript-wasm-owned-v1",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    }
+  ],
+  "sourceTreeSha256": "6073e277126f98b5a9a69b7e6b58a9297f5b6d6060cebd7df399881f3af8760c",
+  "reviewedContractSha256": "b9d418568339aa1f396fab47e957b5e430c11451131fb530134f72256b8ef1ea",
+  "configurationSha256": "473ce08ceded13cedd3bdb01e903c7495a5d328b4bda603f0170225076995e72",
+  "elaborationSha256": "7f64c059c8611db356ae58beb6fee0e5a1a6270495d5e2388d782f05562fce9d",
+  "componentIdentitySha256": "519703c76fe9b9c824842debf2bbc278d2c3ff77f6c0d803c957d7cd58956a84",
+  "packagedContractSha256": "a9f088f619f384f20118d917a0a669dd7c446452c42cb9898e8c5ba4e98221a5",
+  "componentWasmSha256": "77b7f3708aecde915ce105410ec630c31de4b11d097284a16cdeed788f034797",
+  "receiptSha256": "4adafc444169a4f17988681a970ff1d9999a5b549cc17b48f8b40b6e8199bfc8",
+  "archives": {
+    "@lean-bridge/runtime": {
+      "path": "packages/npm/lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+      "bytes": 1762594,
+      "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7",
+      "role": "runtime"
+    },
+    "@lean-bridge/yaml-views": {
+      "path": "packages/npm/@lean-bridge-yaml-views-0.1.0.tgz",
+      "bytes": 337220,
+      "sha256": "151458bfc85707f214523baabf37815c0c64026a6f93bb8f5b98f88600e159ec",
+      "role": "component"
+    }
+  },
+  "ordinary": {
+    "archiveSha256": "b88598727971d2eea83c1e6457a294bcbaf64128a9c38f8518086f2fc2ece58b",
+    "packagedContractSha256": "3128c371a58588f6fcb3966c6936980fb20518d814cb8648b442d196b8a8c20b",
+    "componentWasmSha256": "2b8dc7516468f047baf22ed583e217324feee80ef9e36d78b038db29c6bad3b9",
+    "componentIdentitySha256": "607b518c0f8a4864f370dca9f6f1084cd811a3c2deb2d065b5f585d1cbfbcb01",
+    "generatedSources": {
+      "compared": 8,
+      "linesLeftAfterMaskingDigests": {
+        "metadata/compiler/owned/component.c": 1
+      }
+    },
+    "componentWasm": {
+      "bytes": 564912,
+      "differingBytes": 206,
+      "ofWhichHexDigits": 174
+    }
+  }
+}
