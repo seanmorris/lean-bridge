@@ -19,7 +19,7 @@ The project has tested the release archives in clean applications across 17 lang
 On 30 December 2026, Sean approved the [type identity design](architecture/cross-language-authoring.md#portable-type-identity)
 and implementation plan. On Linux x86-64, local builds passed copy,
 dictionary, and live View checks in Node.js, strict TypeScript, C11,
-C++20, Rust, and WIT/WASI through Wasmtime. These experiments leave
+C++20, Rust, Python, and WIT/WASI through Wasmtime. These experiments leave
 existing release APIs and installation instructions unchanged.
 
 Generated Ticket and YAML companions passed browser, React, and
@@ -70,6 +70,22 @@ shows when a child needs its own owner. The remaining profiles need their
 own installation evidence. The review also tracks recovery from faults,
 cleanup, and performance for each host.
 
+### Installed Python wheels
+
+Two clean builds of each authoring route produced identical wheels for
+that route. After removing the build directories, the installer placed
+the wheels in isolated environments and moved each environment before
+running the client. CPython 3.11.16 and 3.12.14 each passed 895 checks
+per route and library order on Linux x86-64. The client used glibc 2.39.
+A separate run on glibc 2.36 was diagnostic. The [Python release guide](consume/python.md)
+still requires glibc 2.38 or newer.
+
+The client exercised 26 copies, 5 dictionary operations, and 7 live View
+sites. Closing a root invalidated its borrowed children. Retained children
+survived, and a callback could raise an exception without leaving a View
+pinned. The [ownership guide](concepts/ownership.md#python-view-sessions)
+covers cleanup and thread restrictions in these experimental wheels.
+
 ### WIT and Wasmtime
 
 The installed WIT/WASI component uses native Lean imports on Linux x86-64.
@@ -99,7 +115,7 @@ entries by key depends on a separate choice by the author.
 | M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
 | M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React, and worker tests in three browser engines. |
 | M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. The packages retain the wrappers and the limit of 128 value levels. |
-| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, and WIT/WASI passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
+| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, Python, and WIT/WASI passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
 
 Two native builds of each route produced identical archives with the
 same toolchain. The tests ran offline after the build directories were
