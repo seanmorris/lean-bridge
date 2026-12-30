@@ -2,7 +2,7 @@
 
 **VO #2627 · 30 December 2026 · Revised implementation plan**
 
-**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M7 passed for their stated scopes. Both authoring routes passed installed copy, dictionary and live View checks in Node JavaScript, strict TypeScript and C11 on Linux x86-64. Both Ticket and YAML routes passed generated page, React and worker tests in Chromium, Firefox and WebKit. M8 is in progress. The first native installations cover C11, C++20, Rust, CPython, Ruby, Perl, WIT/WASI through Wasmtime and PHP through FFI on both routes. Calling `exit` or exhausting memory inside a PHP FFI visit callback can leave a View pinned until the process ends.
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M7 passed for their stated scopes. Both authoring routes passed installed copy, dictionary and live View checks in Node JavaScript, strict TypeScript and C11 on Linux x86-64. Both Ticket and YAML routes passed generated page, React and worker tests in Chromium, Firefox and WebKit. M8 is in progress. The first native installations cover C11, C++20, Rust, CPython, Ruby, Perl, .NET, Java, Kotlin, WIT/WASI through Wasmtime and PHP through FFI on both routes. Calling `exit` or exhausting memory inside a PHP FFI visit callback can leave a View pinned until the process ends.
 
 ## What changed
 
@@ -217,7 +217,7 @@ Record a keep-or-propose decision with raw paired evidence. Reject a projection 
 
 Require each host and authoring route to establish its own evidence for copied generics, dictionary operations and live Views. Carry forward the installation, fault and performance requirements in project notes #208 and #210. Preserve the exact historical scope of #2640, #2646, #2652, #2661 and #2662.
 
-The local matrix in `research/vo2627/m8/matrix.html` tracks 34 profile and route combinations, with a separate result for copies, dictionaries and live Views. Of the 102 entries, 40 have initial native evidence, 6 passed with Wasmtime, 2 have a PHP callback cleanup limit, 18 have earlier scoped evidence and 36 still need installed tests. No profile has completed the full M8 review.
+The local matrix in `research/vo2627/m8/matrix.html` tracks 34 profile and route combinations, with a separate result for copies, dictionaries and live Views. Of the 102 entries, 58 have initial native evidence, 6 passed with Wasmtime, 2 have a PHP callback cleanup limit, 18 have earlier scoped evidence and 18 still need installed tests. PHP-Wasm needs all three capabilities on both routes. Browser JavaScript, React and the dedicated worker still need copies and dictionaries on both routes. No profile has completed the full M8 review.
 
 ### #2641 · Implement and verify the remaining host bindings
 
@@ -228,6 +228,10 @@ The local matrix in `research/vo2627/m8/matrix.html` tracks 34 profile and route
 **Installed Ruby gem.** Ruby 3.3.12 and 3.1.2 passed 2,323 checks per route and library order using Fiddle. Passing a View token depends on the Linux x86-64 calling convention. Use one route per process. Keep the libraries loaded until shutdown. All 600 runs of the gem exited normally. In the control that unloaded the libraries, 112 of 600 runs ended with a signal. See `research/vo2627/m8/ruby/README.md`.
 
 **Installed Perl distributions.** Threaded and unthreaded builds of Perl 5.36.3 and 5.38.2 passed 493 checks per route and library order with glibc 2.39. These versions serve as compatibility targets. Two clean builds of each CPAN source archive matched. Each of the 16 installations compiled its XS adapter, removed the build tree and moved the installation before the calls. A separate shutdown test closed the session after an exit inside a callback. See `research/vo2627/m8/perl/README.md`.
+
+**Installed .NET package.** A C# caller restored the local NuGet package with the .NET 8.0.424 SDK. It passed 2,247 checks per route and library order on runtime 8.0.30. A continuation after an await could run on another thread. The dedicated thread test kept the package usable, including disposal. Both feed archives contained the same assembly. See `research/vo2627/m8/dotnet/README.md`.
+
+**Installed Java and Kotlin packages.** Two clean builds per route produced identical JARs and POMs. Separate callers with separate Maven repositories exercised all 26 copies, 5 dictionary operations and 7 live View sites. On JDK 22.0.2 with glibc 2.39, Java passed 116 checks and Kotlin 2.2.0 passed 124 per route and load order before warmup. Each refused the other SDK before loading. Both kept the View usable after a callback threw. The warmup samples cover a single tree on each managed host. See `research/vo2627/m8/jvm/README.md`.
 
 **PHP extension diagnostic.** On PHP 8.5.10, a Zend extension covered 6 operations and 2 View sites. Both routes passed 262 checks per typing mode. The extension let the library unpin a View before propagating a memory error in a callback. In an archive replay, 81 of 400 processes ended with a signal when PHP unloaded the extension. Keeping the extension loaded with `-z nodelete` let all 400 finish normally. See `research/vo2627/m8/php-replay/README.md` for the controls and counts. The matrix still tracks FFI.
 

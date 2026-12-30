@@ -170,3 +170,11 @@ DOTNET=/app/.toolchains/dotnet/dotnet UNLOAD_RUNS=300 bash run.sh replay
 ```
 
 Child processes run with core dumps disabled. No binary is stored here.
+
+## Warmup
+
+[Warm.cs](Warm.cs) checks a single leaf carrying a 4,097-bit natural number. Each run checks equality and zero outstanding native copies. Across four fresh processes the first call including package setup took 50 to 66 ms. After 256 warmup calls, the next 512 averaged 101 to 145 µs per call. These samples measure this fixture on a shared machine. [The recorded rows](evidence/timing.json) list route, caller, first library, nanoseconds for the first call and total nanoseconds for the 512 measured calls.
+
+To repeat, export `WORK` as a new absolute directory and set `DOTNET` and `ARCHIVES` as above. Run `bash run.sh replay` then `python3 warm.py` with those variables still set. The separate warmup project restores the same assembly from each route's local NuGet feed. The [managed View examples](../../../../docs/concepts/ownership.md#managed-view-sessions) show a scoped C# caller alongside Java and Kotlin.
+
+From the extracted ZIP, run `bash run.sh install` to verify and restore the archived feeds without packing the client again. To use other paths, set `NUGET_FEEDS` and `ARCHIVES`. The ZIP contains the two local feeds under `packages/ordinary` and `packages/reviewed`. NuGet gave the archives different digests. Both contained the same verified `VoGraph.dll`. The recorded archive hashes identify the included files. Rebuild checks compare the installed assembly.

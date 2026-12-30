@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Replay the M8 .NET evidence.
 #   bash run.sh check    check the recorded evidence. Needs Node only.
+#   bash run.sh install  use the archived feeds and verified SDKs from the ZIP.
 #   bash run.sh replay   install both verified SDKs, pack the client, restore
 #                        it offline from a local feed, and run every caller again.
 # A replay reads these from the environment:
@@ -19,12 +20,18 @@ if [[ ${2:-} != --limited ]]; then
 fi
 python3 -c 'import os; assert len(os.sched_getaffinity(0))<=2 and os.nice(0)>0'
 cd "$(dirname "$0")"
-case "$mode" in check|replay) ;; *) echo 'Use check or replay' >&2; exit 2;; esac
+case "$mode" in check|install|replay) ;; *) echo 'Use check, install or replay' >&2; exit 2;; esac
 node=${NODE:-node}
 sha256sum --quiet -c SHA256SUMS
 "$node" verify.mjs
 if [[ $mode == check ]]; then exit 0; fi
-archives=${ARCHIVES:-/app/build/vo2645/archives}
+if [[ $mode == install ]]; then
+  export VO_NUGET_ARCHIVES=${NUGET_FEEDS:-"$PWD/packages"}
+  archives=${ARCHIVES:-"$PWD/../native/packages"}
+else
+  unset VO_NUGET_ARCHIVES
+  archives=${ARCHIVES:-/app/build/vo2645/archives}
+fi
 export DOTNET=${DOTNET:-dotnet}
 if [[ -n ${WORK:-} ]]; then
   work=$WORK

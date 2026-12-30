@@ -6,13 +6,13 @@
 
 | Evidence | Entries | What the entry establishes |
 | --- | ---: | --- |
-| Native | 40 | Linux x86-64 installations passed all three suites in C11, C++20, Rust, CPython, Ruby and Perl. PHP FFI passed copies and dictionaries. |
+| Native | 58 | Linux x86-64 installations passed all three suites in C11, C++20, Rust, CPython, Ruby, Perl, .NET, Java and Kotlin. PHP FFI passed copies and dictionaries. |
 | Wasmtime | 6 | Both WIT/WASI routes passed with an installed component and native Lean imports. |
 | Limited | 2 | PHP FFI can leave a View pinned if a callback exits, exhausts memory or lets an exception escape. |
 | Earlier | 18 | Node.js and strict TypeScript have M4–M6 evidence. The browser, React and worker View tests cover the Ticket and YAML examples. |
-| Open | 36 | This fixture still needs an installed caller and direct evidence for the route and capability. |
+| Open | 18 | PHP-Wasm needs all three suites. Browser JavaScript, React and the dedicated worker each need copies and dictionaries on both routes. |
 
-Select an entry for the results file, release record, package digests and replay command. The CSV includes the SHA-256 of both records. Python lists the route wheel, runtime wheel and typing dependency. Perl lists the CPAN source archive first. Ruby lists the gems built with 3.3.12 and 3.1.2 first. The SDK and shared runtime digests follow those archives and appear alone for C, C++, Rust and PHP. Wasmtime lists the WIT package, engine, SDK and runtime in that order. Counts for a combined suite apply once per run. The matrix tracks experiments. Full M8 review still requires the [acceptance checks](../implementation-plan.md#m8), including the outstanding lifecycle and performance work.
+Select an entry for the results file, release record, package digests and replay command. The CSV includes the SHA-256 of both records. Python lists the route wheel, runtime wheel and typing dependency. Perl lists the CPAN source archive first. Ruby lists the gems built with 3.3.12 and 3.1.2 first. .NET lists the NuGet archive and assembly. Java and Kotlin list the JAR, POM and standard library. The SDK and shared runtime digests follow those archives and appear alone for C, C++, Rust and PHP. Wasmtime lists the WIT package, engine, SDK and runtime in that order. Counts for a combined suite apply once per run. The matrix tracks experiments. Full M8 review still requires the [acceptance checks](../implementation-plan.md#m8), including the outstanding lifecycle and performance work.
 
 ## What the first installations showed
 
@@ -26,6 +26,10 @@ The [Ruby gem](ruby/README.md) passed 2,323 checks per route and load order on R
 
 The [Perl distribution](perl/README.md) passed 493 checks per route and load order on Perl 5.36.3 and 5.38.2 with and without threads. Each installation compiled the XS adapter for the chosen interpreter. A callback that exited with code 9 left the View session free to close.
 
+The [.NET caller](dotnet/README.md) restored a local NuGet package and passed 2,247 checks per route and library order on .NET 8.0.30. A thread pool continuation after an await could lose access. The successful caller kept operations and disposal on one dedicated thread.
+
+The [Java and Kotlin callers](jvm/README.md) used independent Maven repositories and separate public types. Before warmup, Java passed 116 checks and Kotlin passed 124 per route and library order. Each refused the other route's SDK. All three managed callers recovered from exceptions raised inside visits.
+
 The [PHP CLI guide](php/README.md) covers strict and weak callers, layout, shutdown and stack controls. Each route and typing mode recorded 1,829 checks, including 351 expected refusals. PHP 8.5.10 and 8.2.35 agreed. A separate replay on 8.5.10 and 8.2.36 reproduced the same behavior. The FFI client catches exceptions in the callback so the library can unpin the View before the client rethrows the exception. Calling `exit` or exhausting memory inside the callback bypasses native cleanup. The PHP-only deep-array control can also crash a disposable process with a small Fiber stack.
 
 The [Zend comparison](php-replay/README.md) covered 6 operations and 2 View sites on PHP 8.5.10. Unloading the extension at shutdown ended 81 of 400 processes with a signal in the archive replay. Keeping it loaded with `-z nodelete` let all 400 finish normally. The FFI entries in the matrix retain their original scope.
@@ -34,7 +38,7 @@ PHP-Wasm needs a 32-bit producer for the same fixture, followed by startup and l
 
 ## Replay from this directory
 
-Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first eight commands verify saved results without installing the packages. The last six extract and test private installations offline.
+Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first ten commands verify saved results without installing the packages. The last eight extract and test private installations offline.
 
 ```bash
 python3 matrix.py
@@ -45,15 +49,19 @@ bash wit/run.sh check
 bash python/run.sh check
 bash ruby/run.sh check
 bash perl/run.sh check
+bash dotnet/run.sh check
+bash jvm/run.sh check
 bash native/run.sh install
 bash wit/run.sh install
 bash python/run.sh install
 RUBY=/app/.toolchains/ruby33/bin/ruby RUBY_OTHER=/usr/bin/ruby bash ruby/run.sh replay
 bash perl/run.sh install
+bash dotnet/run.sh install
+bash jvm/run.sh install
 PHP=/app/.toolchains/php-8.5.10-ffi/bin/php PHP_OTHER=/usr/bin/php bash php-install.sh
 ```
 
-For the glibc 2.39 runs set `PERL_GLIBC`, `RUBY_GLIBC` and `PYTHON_GLIBC` to the directory matching [these digests](python/glibc239.json). The ZIP omits the interpreters and glibc.
+Set `DOTNET` to the .NET 8 SDK executable. The [JVM instructions](jvm/README.md#replay) list the JDK, Maven, Kotlin and `JVM_GLIBC` paths. For the glibc 2.39 runs set `PERL_GLIBC`, `RUBY_GLIBC` and `PYTHON_GLIBC` to the directory matching [these digests](python/glibc239.json). The ZIP omits the interpreters and glibc.
 
 Set `PHP` to the primary 64-bit CLI with FFI and `PHP_OTHER` to an optional second CLI. The [PHP installer](php-install.sh) checks both release records and the archives, verifies the 14 files used by PHP and runs the shutdown probes in child processes with core dumps disabled. The original build used a symlink to the runtime. The archive installs a private copy with identical bytes.
 

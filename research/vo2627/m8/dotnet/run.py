@@ -58,7 +58,6 @@ def main(route, package, other_route, work):
         "DOTNET_CLI_HOME": str(root / "home"), "NUGET_PACKAGES": str(root / "packages"), "MSBUILDDISABLENODEREUSE": "1",
     }
     env.pop("VO_ORDER", None)
-    shutil.copytree(HERE / "package", root / "package")
     shutil.copytree(HERE / "caller", root / "caller")
     (root / "caller/nuget.config").write_text(FEED)
 
@@ -68,11 +67,22 @@ def main(route, package, other_route, work):
         if done.returncode or "warning" in done.stdout:
             raise SystemExit(f"dotnet {arguments[0]} failed:\n{done.stdout[-2000:]}{done.stderr[-500:]}")
 
-    build("pack", str(root / "package/VoGraph.csproj"), "-o", str(root / "feed"))
+    expected = json.loads((HERE/"evidence/feeds.json").read_text())[route]
+    if os.environ.get("VO_NUGET_ARCHIVES"):
+        source = Path(os.environ["VO_NUGET_ARCHIVES"])/route/"VoGraph.0.1.0.nupkg"
+        if digest(source) != expected["nupkg"]:
+            raise SystemExit("NuGet archive digest mismatch")
+        (root/"feed").mkdir()
+        shutil.copy(source, root/"feed")
+    else:
+        shutil.copytree(HERE / "package", root / "package")
+        build("pack", str(root / "package/VoGraph.csproj"), "-o", str(root / "feed"))
     build("build", str(root / "caller/Caller.csproj"))
     caller = root / "caller/bin/Release/net8.0/Caller.dll"
     # The assembly the caller runs is the one the restore took out of the package.
     restored = root / "packages/vograph/0.1.0/lib/net8.0/VoGraph.dll"
+    if digest(restored) != expected["assembly"]:
+        raise SystemExit("unexpected VoGraph assembly")
     if digest(restored) != digest(caller.parent / "VoGraph.dll"):
         raise SystemExit("the caller does not run the restored assembly")
     if sorted(path.name for path in (root / "packages").iterdir()) != ["vograph"]:

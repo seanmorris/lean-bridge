@@ -30,9 +30,11 @@ bash m8/wit/run.sh check
 bash m8/python/run.sh check
 bash m8/ruby/run.sh check
 bash m8/perl/run.sh check
+bash m8/dotnet/run.sh check
+bash m8/jvm/run.sh check
 ```
 
-For the [first native installations](m8/README.md#replay), the ZIP includes both M8 SDKs, the shared Lean runtime, the Ruby gems, Perl source distributions, [Python wheels](m8/python/README.md#replay) and the [WIT components and Wasmtime engine](m8/wit/README.md).
+For the [first native installations](m8/README.md#replay), the ZIP includes both M8 SDKs, the shared Lean runtime, [NuGet feeds](m8/dotnet/README.md), [JARs and POMs](m8/jvm/README.md), the Ruby gems, Perl source distributions, [Python wheels](m8/python/README.md#replay) and the [WIT components and Wasmtime engine](m8/wit/README.md).
 
 The combined ZIP also includes the M4, M5 and M6 archives, their external release records and the existing YAML parser. Installations run offline in disposable directories. Use the pinned Node executable, npm 10.9.9, GNU tar, GCC 12.2 and TypeScript 5.9.3. Set `TSC_JS` to the absolute path of `typescript/lib/tsc.js` if it is outside the checkout.
 

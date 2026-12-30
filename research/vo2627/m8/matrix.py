@@ -11,6 +11,7 @@ import php_package
 from wit.verify import validate_results
 from python.verify import validate_result as python_result
 from perl.verify import validate as perl_result
+from jvm.verify import validate as jvm_result
 
 ROOT = Path(__file__).resolve().parent
 LABEL = {"node-javascript":"Node.js", "node-typescript":"TypeScript", "browser-javascript":"Browser JavaScript",
@@ -67,6 +68,41 @@ def observe(profile, route, capability):
         detail = "The Ticket and YAML browser tests do not qualify this capability on the recursive generic fixture."
     elif profile == "php-wasm":
         detail = "Needs a 32-bit build and independent startup and lazy loading tests."
+    elif profile in ("dotnet", "java", "kotlin"):
+        native = f"native/evidence/{route}/release.json"
+        sdk = read(native)
+        kind = ("copies", "dictionaries", "views")[CAPS.index(capability)]
+        status = "Native"
+        if profile == "dotnet":
+            source = f"dotnet/evidence/{route}.json"
+            record = "dotnet/evidence/feeds.json"
+            result = read(source)
+            build = read(f"dotnet/evidence/{route}-dotnet.json")
+            feed = read(record)[route]
+            suite = result["suites"][kind]
+            checks, refused = suite["checks"], suite["rejected"]
+            if (result["route"] != route or build["route"] != route or
+                    build["assembly"] != feed["assembly"] or
+                    result["identities"] != {"PROBE_ID":sdk["anchors"]["base"],"VO_COMPONENT":sdk["anchors"]["views"]} or
+                    result["package"]["lib/libleanshared.so"] != sdk["anchors"]["runtime"] or
+                    suite["orders"] != ["copies,views","views,copies"] or
+                    (checks,refused) != {"copies":(645,93),"dictionaries":(166,31),"views":(1003,225)}[kind]):
+                raise ValueError(".NET results")
+            packages = [feed["nupkg"], feed["assembly"]]
+            replay = "bash dotnet/run.sh install"
+            scope = "NuGet, .NET 8.0.30. Dispose on the opening thread before process exit."
+        else:
+            source = f"jvm/evidence/{route}.json"
+            record = native
+            result = jvm_result(route, read(source))
+            checks, refused = result[profile]["runs"][0]["suites"][kind]
+            packages = [result["artifacts"][f"probe-{route}-0.1.0.{suffix}"] for suffix in ("jar","pom")]
+            packages.append(result["stdlib"])
+            replay = "bash jvm/run.sh install"
+            language = "Kotlin 2.2.0" if profile == "kotlin" else "Java"
+            scope = f"{language} on JDK 22.0.2, glibc 2.39. Keep Views on the opening thread."
+        package = " ".join([*packages, sdk["archive"], sdk["runtimeArchive"]])
+        detail = (f"{checks:,} checks per library order, including {refused} refusals. " + scope)
     elif profile in ("perl", "ruby"):
         native = f"native/evidence/{route}/release.json"
         sdk = read(native)
