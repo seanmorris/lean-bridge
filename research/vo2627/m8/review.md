@@ -10,7 +10,7 @@ For each client, select the capability in the matrix to find the exact caller re
 
 **Keep all 34 profile and route combinations in research.** The [release table](release.csv) connects each installation to its own records, timing samples, measured memory, recovery scope and remaining application decision. Run `python3 release.py` to compare the table with the checked matrix and recompute the evidence hashes. A hold reflects missing qualification evidence. All 102 installation checks still pass. Existing public APIs, packages and CI budgets stay unchanged.
 
-For YAML, **retain 0.7.0 and both writer backports**. The [integration rehearsal](yaml-next/README.md) corrected 24 reads on 132 block scalars. The raw writer changed 32 values, including the [one-blank-line example](yaml-next/upstream.md). Both normalization guards refused these writes. Require a successful read-back before changing the pin. The 27 [YAML browser sessions](yaml-next/times.md) exercise a separate application and are outside the recursive fixture matrix.
+For YAML, **retain 0.7.0 and both writer backports**. The [integration rehearsal](yaml-next/README.md) corrected 24 reads on 132 block scalars. The raw writer changed 32 values, including the [one-blank-line example](yaml-next/upstream.md). Both normalization guards refused these writes. Require a successful read-back before changing the pin. A separate [native writer trial](yaml-next/followup/README.md) reduced changed values from 495 to zero on 1,566 cases. Its 306 focused tests passed. The proposal remains outside the installed packages. The 27 [YAML browser sessions](yaml-next/times.md) exercise a separate application and are outside the recursive fixture matrix.
 
 ## Reading a tree
 

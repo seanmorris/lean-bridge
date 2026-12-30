@@ -229,7 +229,7 @@ The local matrix in `research/vo2627/m8/matrix.html` tracks 34 profile and route
 
 **PHP memory and recovery.** Both routes refused inherited Views after a fork on PHP 8.2 and recovered in the parent. Repeating 128-leaf trees exposed 65,280 excess PHP heap bytes between sessions 32 and 512 in 24 paired measurements. A staged caller using named struct arrays showed zero excess. See `research/vo2627/m8/php-recovery`. The installed matrix retains its original caller.
 
-**L4YAML upgrade on hold.** On 9415063, all 14 complex-key cases passed without the two local backports. Of 132 block scalars, 24 improved on the pin and 32 lost line feeds on output. Both guards refused those writes. The ordinary and reviewed Wasm Views matched native results across 185 inputs. Keep 0.7.0 and the current backports. See `research/vo2627/m8/yaml-next`.
+**L4YAML upgrade on hold.** On 9415063, all 14 complex-key cases passed without the two local backports. Of 132 block scalars, 24 improved on the pin and 32 lost line feeds on output. Both guards refused those writes. The ordinary and reviewed Wasm Views matched native results across 185 inputs. In a separate native trial, a proposed writer patch reduced changes from 495 to zero on 1,566 block scalar cases. All 306 focused tests passed. The patch still needs installed package tests. Keep 0.7.0 and the current backports. See `research/vo2627/m8/yaml-next`.
 
 **Release review.** Use `research/vo2627/m8/release.csv` for the 34 profile and route decisions. Application budgets, retained memory and host-specific recovery remain open under #2651.
 

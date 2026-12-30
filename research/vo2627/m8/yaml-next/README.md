@@ -2,6 +2,8 @@
 
 **30 December 2026 · Hold the upgrade.** Keep the demo on [0.7.0](https://github.com/nasa-jpl/L4YAML/commit/d5cf364dd623863b4c4ccae06bb6753e2c12df72) and retain the local backports for that pin. The [integration revision](https://github.com/nasa-jpl/L4YAML/commit/94150639e46ae891ca609d8e195138548af0dc36) passes the [#750](https://github.com/nasa-jpl/L4YAML/pull/750) and [#753](https://github.com/nasa-jpl/L4YAML/pull/753) cases without applying either patch. It still emits text that loses line feeds. The [two-line reproducer](upstream.md) needs no bridge code. No upstream issue, release or package change was made.
 
+A [separate native writer trial](followup/README.md) reduced the number of changed values from 495 to zero on the larger 1,566-input corpus. It passed 306 focused tests. The proposed patch is excluded from the installed measurements below.
+
 ## What changed
 
 | Test | Installed 0.7.0 with backports | Integration revision |

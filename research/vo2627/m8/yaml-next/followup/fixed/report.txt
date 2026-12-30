@@ -1,0 +1,323 @@
+=== Dump Round-Trip Tests ===
+
+--- Structural properties ---
+  ✓ plain scalar → content itself
+  ✓ empty string → double-quoted ""
+  ✓ reserved 'true' → auto-quoted
+  ✓ reserved 'null' → auto-quoted
+  ✓ reserved 'yes' → auto-quoted
+  ✓ empty flow sequence → []
+  ✓ empty flow mapping → {}
+  ✓ empty block sequence → [] (degenerate)
+  ✓ empty block mapping → {} (degenerate)
+  ✓ alias → *name
+  ✓ alias key → *name : value
+  ✓ alias key in a flow mapping → {*name : value}
+  ✓ alias key survives raw parse → dump → raw parse
+  ✓ plain scalar output non-empty
+  ✓ empty scalar output non-empty (quotes)
+  ✓ flow sequence output non-empty
+  ✓ flow mapping output non-empty
+
+--- Content analysis (isPlainSafe) ---
+  ✓ simple word is plain-safe
+  ✓ number is plain-safe
+  ✓ mixed alphanum is plain-safe
+  ✓ interior space is plain-safe
+  ✓ empty string not plain-safe
+  ✓ leading space not plain-safe
+  ✓ trailing space not plain-safe
+  ✓ newline not plain-safe
+  ✓ ': ' (colon-space) not plain-safe
+  ✓ ' #' (space-hash) not plain-safe
+  ✓ '{' not plain-safe
+  ✓ '[' not plain-safe
+  ✓ 'true' not plain-safe
+  ✓ 'false' not plain-safe
+  ✓ 'null' not plain-safe
+  ✓ '~' not plain-safe
+  ✓ 'Yes' not plain-safe
+  ✓ 'NO' not plain-safe
+  ✓ '-item' not plain-safe
+  ✓ '?key' not plain-safe
+  ✓ ':val' not plain-safe
+  ✓ '&anchor' not plain-safe
+  ✓ '*alias' not plain-safe
+  ✓ '!tag' not plain-safe
+  ✓ '|literal' not plain-safe
+  ✓ '>folded' not plain-safe
+  ✓ single-quote leader not plain-safe
+  ✓ double-quote leader not plain-safe
+  ✓ '%directive' not plain-safe
+  ✓ '@reserved' not plain-safe
+  ✓ '`reserved' not plain-safe
+
+--- Style preservation ---
+  ✓ config doubleQuoted forces quoting
+  ✓ config singleQuoted forces quoting
+  ✓ singleQuoted falls back to double for newlines
+  ✓ literal block scalar honored
+  ✓ folded block scalar honored
+  ✓ literal strip chomp (|-)
+  ✓ literal keep chomp (|+)
+  ✓ config flow overrides block sequence
+  ✓ config flow overrides block mapping
+  ✓ flow annotation preserved with block config
+  ✓ anchor emitted
+  ✓ redundant core tag elided (plain 42 is already an int)
+  ✓ redundant core tag kept with plainCoreScalars := false
+  ✓ non-redundant core tag emitted (!!str on 42)
+  ✓ core tag that content does not satisfy is emitted (!!int abc)
+  ✓ tag + anchor both emitted
+
+--- Dump→Parse round-trip ---
+  ✓ L4YAML.ScalarStyle.literal block "\n"
+  ✓ L4YAML.ScalarStyle.literal entry "\n"
+  ✓ L4YAML.ScalarStyle.literal value "\n"
+  ✓ L4YAML.ScalarStyle.literal block "\n\n"
+  ✓ L4YAML.ScalarStyle.literal entry "\n\n"
+  ✓ L4YAML.ScalarStyle.literal value "\n\n"
+  ✓ L4YAML.ScalarStyle.literal block "x\n"
+  ✓ L4YAML.ScalarStyle.literal entry "x\n"
+  ✓ L4YAML.ScalarStyle.literal value "x\n"
+  ✓ L4YAML.ScalarStyle.literal block "x\n\n"
+  ✓ L4YAML.ScalarStyle.literal entry "x\n\n"
+  ✓ L4YAML.ScalarStyle.literal value "x\n\n"
+  ✓ L4YAML.ScalarStyle.literal block "x\ny"
+  ✓ L4YAML.ScalarStyle.literal entry "x\ny"
+  ✓ L4YAML.ScalarStyle.literal value "x\ny"
+  ✓ L4YAML.ScalarStyle.literal block "x\n\ny\n"
+  ✓ L4YAML.ScalarStyle.literal entry "x\n\ny\n"
+  ✓ L4YAML.ScalarStyle.literal value "x\n\ny\n"
+  ✓ L4YAML.ScalarStyle.literal block "x\n  y\nz"
+  ✓ L4YAML.ScalarStyle.literal entry "x\n  y\nz"
+  ✓ L4YAML.ScalarStyle.literal value "x\n  y\nz"
+  ✓ L4YAML.ScalarStyle.literal block " x\n"
+  ✓ L4YAML.ScalarStyle.literal entry " x\n"
+  ✓ L4YAML.ScalarStyle.literal value " x\n"
+  ✓ L4YAML.ScalarStyle.folded block "\n"
+  ✓ L4YAML.ScalarStyle.folded entry "\n"
+  ✓ L4YAML.ScalarStyle.folded value "\n"
+  ✓ L4YAML.ScalarStyle.folded block "\n\n"
+  ✓ L4YAML.ScalarStyle.folded entry "\n\n"
+  ✓ L4YAML.ScalarStyle.folded value "\n\n"
+  ✓ L4YAML.ScalarStyle.folded block "x\n"
+  ✓ L4YAML.ScalarStyle.folded entry "x\n"
+  ✓ L4YAML.ScalarStyle.folded value "x\n"
+  ✓ L4YAML.ScalarStyle.folded block "x\n\n"
+  ✓ L4YAML.ScalarStyle.folded entry "x\n\n"
+  ✓ L4YAML.ScalarStyle.folded value "x\n\n"
+  ✓ L4YAML.ScalarStyle.folded block "x\ny"
+  ✓ L4YAML.ScalarStyle.folded entry "x\ny"
+  ✓ L4YAML.ScalarStyle.folded value "x\ny"
+  ✓ L4YAML.ScalarStyle.folded block "x\n\ny\n"
+  ✓ L4YAML.ScalarStyle.folded entry "x\n\ny\n"
+  ✓ L4YAML.ScalarStyle.folded value "x\n\ny\n"
+  ✓ L4YAML.ScalarStyle.folded block "x\n  y\nz"
+  ✓ L4YAML.ScalarStyle.folded entry "x\n  y\nz"
+  ✓ L4YAML.ScalarStyle.folded value "x\n  y\nz"
+  ✓ L4YAML.ScalarStyle.folded block " x\n"
+  ✓ L4YAML.ScalarStyle.folded entry " x\n"
+  ✓ L4YAML.ScalarStyle.folded value " x\n"
+  ✓ plain 'hello' round-trips
+  ✓ plain 'two words' round-trips
+  ✓ plain '123' round-trips
+  ✓ reserved 'true' round-trips
+  ✓ reserved 'false' round-trips
+  ✓ reserved 'null' round-trips
+  ✓ reserved 'yes' round-trips
+  ✓ reserved '~' round-trips
+  ✓ empty string round-trips
+  ✓ 'key: value' round-trips
+  ✓ 'has #comment' round-trips
+  ✓ '{flow}' round-trips
+  ✓ '[array]' round-trips
+  ✓ double-quoted config round-trips
+  ✓ single-quoted config round-trips
+  ✓ empty flow seq round-trips
+  ✓ flow seq [a] round-trips
+  ✓ flow seq [a, b] round-trips
+  ✓ empty flow map round-trips
+  ✓ flow map {k: v} round-trips
+  ✓ flow map 2 pairs round-trips
+  ✓ block seq [a] round-trips
+  ✓ block seq [a, b] round-trips
+  ✓ block map {key: val} round-trips
+  ✓ block map 2 pairs round-trips
+  ✓ mapping with seq value round-trips
+  ✓ nested mapping round-trips
+  ✓ mixed block/flow round-trips
+  ✓ block mapping as a mapping key round-trips
+  ✓ block sequence as a mapping key round-trips
+  ✓ multi-line scalar as a mapping key round-trips
+  ✓ nested flow round-trips
+  ✓ tab escape round-trips
+  ✓ backslash round-trips
+  ✓ embedded quotes round-trips
+  ✓ flow config on block seq round-trips
+  ✓ flow config on block map round-trips
+  ✓ custom indent round-trips
+
+--- Document dump ---
+  ✓ dumpDirective YAML
+  ✓ dumpDirective TAG
+  ✓ document no directives
+  ✓ document with YAML directive
+  ✓ document multiple directives
+  ✓ dumpDocuments empty
+  ✓ dumpDocuments single
+  ✓ dumpDocuments two → ---/...
+  ✓ dumpDocuments three
+
+--- Flow-context edge cases (v0.2.13.4) ---
+  ✓ flow seq: colon in value quotes
+  ✓ flow seq: trailing colon quotes
+  ✓ flow map: colon in value quotes
+  ✓ flow seq: key:value pattern quotes
+  ✓ flow map: colon-only value quotes
+  ✓ block seq in flow map → flow
+  ✓ block map in flow seq → flow
+  ✓ block-in-flow-in-block round-trip
+  ✓ block seq in flow renders as flow brackets
+  ✓ flow seq: multiline scalar double-quoted
+  ✓ flow seq: trailing dash quotes
+  ✓ flow config forces all to flow
+  ✓ flow seq: hash in value quotes
+  ✓ block seq: trailing colon quotes
+  ✓ block map key: trailing colon quotes
+
+--- Expanded tags: content, stored tags and resolved value ---
+  ✓ default: verbatim string
+  ✓ default: custom URI
+  ✓ default: HTTP URI
+  ✓ default: relative URI
+  ✓ default: declared handle
+  ✓ default: declared primary
+  ✓ default: declared secondary
+  ✓ default: flow sequence
+  ✓ default: block sequence
+  ✓ default: flow mapping
+  ✓ default: block mapping
+  ✓ default: empty sequence
+  ✓ default: empty mapping
+  ✓ default: nested scalar
+  ✓ default: sequence element
+  ✓ default: mapping key
+  ✓ default: nested collection
+  ✓ default: local URI with bang
+  ✓ default: local URI with comma
+  ✓ default: URI with flow punctuation
+  ✓ default: literal percent escape
+  ✓ default: shorthand control
+  ✓ default: local control
+  ✓ default: verbatim local control
+  ✓ default: non-specific control
+  ✓ default: untagged control
+  ✓ keep core tags: verbatim string
+  ✓ keep core tags: custom URI
+  ✓ keep core tags: HTTP URI
+  ✓ keep core tags: relative URI
+  ✓ keep core tags: declared handle
+  ✓ keep core tags: declared primary
+  ✓ keep core tags: declared secondary
+  ✓ keep core tags: flow sequence
+  ✓ keep core tags: block sequence
+  ✓ keep core tags: flow mapping
+  ✓ keep core tags: block mapping
+  ✓ keep core tags: empty sequence
+  ✓ keep core tags: empty mapping
+  ✓ keep core tags: nested scalar
+  ✓ keep core tags: sequence element
+  ✓ keep core tags: mapping key
+  ✓ keep core tags: nested collection
+  ✓ keep core tags: local URI with bang
+  ✓ keep core tags: local URI with comma
+  ✓ keep core tags: URI with flow punctuation
+  ✓ keep core tags: literal percent escape
+  ✓ keep core tags: shorthand control
+  ✓ keep core tags: local control
+  ✓ keep core tags: verbatim local control
+  ✓ keep core tags: non-specific control
+  ✓ keep core tags: untagged control
+  ✓ flow: verbatim string
+  ✓ flow: custom URI
+  ✓ flow: HTTP URI
+  ✓ flow: relative URI
+  ✓ flow: declared handle
+  ✓ flow: declared primary
+  ✓ flow: declared secondary
+  ✓ flow: flow sequence
+  ✓ flow: block sequence
+  ✓ flow: flow mapping
+  ✓ flow: block mapping
+  ✓ flow: empty sequence
+  ✓ flow: empty mapping
+  ✓ flow: nested scalar
+  ✓ flow: sequence element
+  ✓ flow: mapping key
+  ✓ flow: nested collection
+  ✓ flow: local URI with bang
+  ✓ flow: local URI with comma
+  ✓ flow: URI with flow punctuation
+  ✓ flow: literal percent escape
+  ✓ flow: shorthand control
+  ✓ flow: local control
+  ✓ flow: verbatim local control
+  ✓ flow: non-specific control
+  ✓ flow: untagged control
+  ✓ double quoted: verbatim string
+  ✓ double quoted: custom URI
+  ✓ double quoted: HTTP URI
+  ✓ double quoted: relative URI
+  ✓ double quoted: declared handle
+  ✓ double quoted: declared primary
+  ✓ double quoted: declared secondary
+  ✓ double quoted: flow sequence
+  ✓ double quoted: block sequence
+  ✓ double quoted: flow mapping
+  ✓ double quoted: block mapping
+  ✓ double quoted: empty sequence
+  ✓ double quoted: empty mapping
+  ✓ double quoted: nested scalar
+  ✓ double quoted: sequence element
+  ✓ double quoted: mapping key
+  ✓ double quoted: nested collection
+  ✓ double quoted: local URI with bang
+  ✓ double quoted: local URI with comma
+  ✓ double quoted: URI with flow punctuation
+  ✓ double quoted: literal percent escape
+  ✓ double quoted: shorthand control
+  ✓ double quoted: local control
+  ✓ double quoted: verbatim local control
+  ✓ double quoted: non-specific control
+  ✓ double quoted: untagged control
+  ✓ preserve style: verbatim string
+  ✓ preserve style: custom URI
+  ✓ preserve style: HTTP URI
+  ✓ preserve style: relative URI
+  ✓ preserve style: declared handle
+  ✓ preserve style: declared primary
+  ✓ preserve style: declared secondary
+  ✓ preserve style: flow sequence
+  ✓ preserve style: block sequence
+  ✓ preserve style: flow mapping
+  ✓ preserve style: block mapping
+  ✓ preserve style: empty sequence
+  ✓ preserve style: empty mapping
+  ✓ preserve style: nested scalar
+  ✓ preserve style: sequence element
+  ✓ preserve style: mapping key
+  ✓ preserve style: nested collection
+  ✓ preserve style: local URI with bang
+  ✓ preserve style: local URI with comma
+  ✓ preserve style: URI with flow punctuation
+  ✓ preserve style: literal percent escape
+  ✓ preserve style: shorthand control
+  ✓ preserve style: local control
+  ✓ preserve style: verbatim local control
+  ✓ preserve style: non-specific control
+  ✓ preserve style: untagged control
+  ✓ expanded int: explicit tag retained when requested
+  ✓ expanded int: default policy retains explicit tag and resolved value
+
+=== Results: 306/306 passed ===

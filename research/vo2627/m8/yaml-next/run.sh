@@ -13,9 +13,10 @@ mode=${1:-check}
 packages=${PACKAGES:-$here/packages}
 sha256sum -c --quiet SHA256SUMS
 node verify.mjs evidence evidence/{pinned,ordinary,reviewed}-node.json
+node followup/check.mjs
 python3 report.py "$packages" | cmp - times.md
 if [[ $mode == check ]]; then echo 'Saved YAML evidence matches. Upgrade on hold.'; exit; fi
-case "$mode" in install|browser|native|build) ;; *) echo "Unknown operation" >&2; exit 2;; esac
+case "$mode" in install|browser|native|writer|build) ;; *) echo "Unknown operation" >&2; exit 2;; esac
 if [[ $mode == build ]]; then
     out=${OUT:?use an unused absolute path for the new builds}
     [[ $out = /* ]]
@@ -24,7 +25,7 @@ else
     out=$(mktemp -d "${TMPDIR:-/var/tmp}/l4yaml-review.XXXXXXXX")
     trap 'rm -rf -- "$out"' EXIT
 fi
-if [[ $mode == native || $mode == build ]]; then
+if [[ $mode == native || $mode == writer || $mode == build ]]; then
     checkout=$(realpath "${UPSTREAM:?local NASA JPL L4YAML Git checkout containing 9415063}")
     node stage.mjs "$checkout" "$out/native"
     cmp evidence/staging/native.json "$out/native.json"
@@ -38,6 +39,7 @@ if [[ $mode == native || $mode == build ]]; then
     fi
     for reader in ordinary indexed; do grep -Fx "$reader lost a line feed" "$out/repro"; done
     if [[ $mode == native ]]; then exit; fi
+    if [[ $mode == writer ]]; then bash followup/replay.sh "$out/native" "$checkout" "$out"; exit; fi
     # Requires the full repository and local build prerequisites from host.sh.
     (
         cd "$repo"
