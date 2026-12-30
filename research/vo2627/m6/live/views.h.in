@@ -1,0 +1,43 @@
+#pragma once
+#include "probe-graph-types.h"
+#include <stdint.h>
+#include <stddef.h>
+#define VO_ABI 1u
+#define VO_COMPONENT "@COMPONENT@"
+
+enum { VO_OK, VO_INVALID, VO_LIMIT, VO_ALLOC, VO_REJECTED, VO_STALE, VO_MISSING, VO_BUSY };
+enum { VO_CHECKED=1, VO_TREE, VO_ENTRIES, VO_NESTED, VO_ENTRY_TREES, VO_HASH_TREES, VO_NESTED_TREES };
+typedef struct vo_runtime vo_runtime;
+typedef struct { uint64_t runtime, slot, generation, seal; } vo_view;
+
+/* Set every output to zero first. Inputs are borrowed. Only a successful
+ * operation writes its output. The context belongs to its opening thread. */
+int vo_open(uint32_t abi, const char *component, vo_runtime **out);
+int vo_destroy(vo_runtime **context);
+int vo_close(vo_runtime *r, vo_view *v);
+int vo_retain(vo_runtime *r, vo_view v, vo_view *out);
+int vo_pass(vo_runtime *r, unsigned site, vo_view v, vo_view *out);
+int vo_child(vo_runtime *r, vo_view v, uint32_t index, vo_view *out);
+int vo_lookup(vo_runtime *r, vo_view v, const probe_scalar_string_t *key, vo_view *out);
+int vo_visit(vo_runtime *r, vo_view v, void (*callback)(void *), void *user);
+int vo_checked(vo_runtime *r, const probe_checked_nat_t *input, vo_view *out);
+int vo_tree(vo_runtime *r, const probe_tree_t *input, vo_view *out);
+int vo_entries(vo_runtime *r, unsigned site, const probe_tree_entries_t *input, vo_view *out);
+int vo_nested(vo_runtime *r, unsigned site, const probe_nested_tree_t *input, vo_view *out);
+int vo_snapshot_checked(vo_runtime *r, vo_view v, probe_checked_nat_t *out);
+int vo_snapshot_tree(vo_runtime *r, vo_view v, probe_tree_t *out);
+int vo_snapshot_entries(vo_runtime *r, vo_view v, probe_tree_entries_t *out);
+int vo_snapshot_nested(vo_runtime *r, vo_view v, probe_nested_tree_t *out);
+int vo_replace_fields(vo_runtime *r, vo_view v, const probe_checked_nat_t *input, vo_view *out);
+int vo_replace_element(vo_runtime *r, vo_view v, uint32_t index, vo_view next, vo_view *out);
+int vo_replace_variant(vo_runtime *r, vo_view v, vo_view next, vo_view *out);
+int vo_insert(vo_runtime *r, vo_view v, const probe_scalar_string_t *key, vo_view next, vo_view *out);
+int vo_remove(vo_runtime *r, vo_view v, const probe_scalar_string_t *key, vo_view *out);
+
+/* Test probes. Fail after N successful owner or snapshot allocations.
+ * SIZE_MAX disables injection. Counters exclude Lean heap internals. */
+void vo_fail_after(vo_runtime *r, size_t n);
+size_t vo_owners(vo_runtime *r);
+size_t vo_live(vo_runtime *r);
+size_t vo_snapshots(vo_runtime *r);
+size_t vo_passes(vo_runtime *r);
