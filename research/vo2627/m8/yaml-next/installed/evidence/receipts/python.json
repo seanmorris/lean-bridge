@@ -1,0 +1,39 @@
+{
+  "component": {
+    "id": "yaml-pilot@0.1.0",
+    "name": "yaml-pilot",
+    "version": "0.1.0"
+  },
+  "kind": "lean-bridge-package-set-receipt",
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "bytes": 66144000,
+          "path": "archives/yaml_pilot-0.1.0-py3-none-manylinux_2_38_x86_64.whl",
+          "sha256": "9cd27888d98518ca1b383e144516f0a0bb0d2517c6ea936741c775c8458d4263"
+        }
+      ],
+      "ecosystem": "pypi",
+      "name": "yaml-pilot",
+      "profile": "native-library-v1",
+      "requires": [],
+      "role": "component",
+      "runtimeDelivery": "embedded",
+      "runtimeIdentity": "502a40fff76f3e282a1f55142a51dcfa56e33fd0850d1027b75857c309d6683e",
+      "target": "pypi",
+      "version": "0.1.0"
+    }
+  ],
+  "profiles": [
+    {
+      "bindingIrSha256": "67dcaff95c03b0cb9e6451d2492c0b319192aa65eeb352ffd98185c663ad9812",
+      "id": "native-library-v1",
+      "runtimeIdentity": "502a40fff76f3e282a1f55142a51dcfa56e33fd0850d1027b75857c309d6683e"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": {
+    "treeSha256": "5886ad193ce0b803b54ed047d5ae33269cb07c4a508681d4931d4d5381514029"
+  }
+}

@@ -13,6 +13,6 @@ ordinary "|+\n\n" → some "\n" → "|\n\n" → some ""
 indexed "|+\n\n" → some "\n" → "|\n\n" → some ""
 ```
 
-The local [native comparison](followup/README.md) includes a proposed writer change and the larger corpus. The unmodified readers lose line feeds even when the bridge is absent.
+The local [native comparison](followup/README.md) includes a proposed writer change and the larger corpus. The unmodified writer loses line feeds even when the bridge is absent. The [follow-up draft](installed/upstream-review.md) includes test results for both readers.
 
 The larger [case generator](cases.mjs) also covers `>+`, a sibling key, explicit indentation and nonempty text followed by multiple line feeds. The [raw results](evidence/scanners.json) record the initial content, the emitted text and the content after reading the output. Both raw paths changed 32 of the 132 test cases.

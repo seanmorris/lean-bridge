@@ -2,7 +2,7 @@
 
 **30 December 2026 · Hold the upgrade.** Keep the demo on [0.7.0](https://github.com/nasa-jpl/L4YAML/commit/d5cf364dd623863b4c4ccae06bb6753e2c12df72) and retain the local backports for that pin. The [integration revision](https://github.com/nasa-jpl/L4YAML/commit/94150639e46ae891ca609d8e195138548af0dc36) passes the [#750](https://github.com/nasa-jpl/L4YAML/pull/750) and [#753](https://github.com/nasa-jpl/L4YAML/pull/753) cases without applying either patch. It still emits text that loses line feeds. The [two-line reproducer](upstream.md) needs no bridge code. No upstream issue, release or package change was made.
 
-A [separate native writer trial](followup/README.md) reduced the number of changed values from 495 to zero on the larger 1,566-input corpus. It passed 306 focused tests. The proposed patch is excluded from the installed measurements below.
+A [separate native writer trial](followup/README.md) reduced the number of changed values from 495 to zero on the larger 1,566-input corpus. It passed 306 focused tests. The [installed comparison](installed/README.md) tests the proposed change separately from the original measurements below. It includes a second change to the bridge for multi-document streams.
 
 ## What changed
 
@@ -42,4 +42,4 @@ UPSTREAM=/path/to/L4YAML OUT=/absolute/new/directory bash run.sh build
 
 `PACKAGES` overrides the directory containing `typed`, `views`, `web`, `ordinary` and `reviewed`. The research-only workspace mirror uses `inputs/` for the demo sources when the surrounding checkout lacks them. The install step is offline with lifecycle scripts disabled. Set `WEBKIT_BIN` if the host requires a launcher and `RESULTS` to save new browser timings. For a build, supply the local paths in [host.sh](host.sh), including the prepared shared runtime and task inputs. A changed digest stops the comparison. Check the source, build and installation inputs before accepting new evidence.
 
-A passing check reproduces the **known failure** as well as successful behavior. On a revision that fixes output, re-run the reproducer, review all changed read and write expectations, restore the scanner performance comparison, and rebuild the installed npm and Python pilots before proposing a pin change. Remove the two backports only in a reviewed dependency update. The installed indexed Python wheel and indexed npm pilot were outside this rehearsal.
+A passing check reproduces the **known failure** as well as successful behavior. On a revision that fixes output, re-run the reproducer, review all changed read and write expectations, restore the scanner performance comparison, and rebuild the installed npm and Python pilots before proposing a pin change. Remove the two backports only in a reviewed dependency update. The separate [writer report](installed/report.html) includes the installed Python wheel and indexed npm pilot.

@@ -1,6 +1,6 @@
 # Native writer proposal for L4YAML 9415063
 
-**Local review only.** [writer.patch](writer.patch) adapts the earlier local writer change `008bf74` to [the integration revision](https://github.com/nasa-jpl/L4YAML/commit/94150639e46ae891ca609d8e195138548af0dc36). It preserves the newer key handling and alias guards. Apply it only in a disposable comparison tree. No scanner patch or local complex-key backport is needed. It has not been submitted, included in the installed packages or applied to the release pin.
+**Local review only.** [writer.patch](writer.patch) adapts the earlier local writer change `008bf74` to [the integration revision](https://github.com/nasa-jpl/L4YAML/commit/94150639e46ae891ca609d8e195138548af0dc36). It preserves the newer key handling and alias guards. Apply it only in a disposable comparison tree. No scanner patch or local complex-key backport is needed. The [installed comparison](../installed/README.md) uses separate local packages. The release pin is unchanged. The [upstream draft](../installed/upstream-review.md) includes three more stream guards.
 
 ## Results
 
@@ -21,4 +21,4 @@ The [306 focused upstream tests](fixed/report.txt) passed with the patch, as did
 
 On the 24 demo examples, zero-based entries 1 and 2 each lost one redundant blank line before the next sibling. Both still parsed to the original typed values. The [second pass](second.json) checks all successful normalizations. Entries 3, 6 and 23 change typed values even without the patch. For example, the string `"true"` can replace a Boolean. Entries 21 and 23 change spelling on a second write. The existing guards compare scalar text and structure. They do not promise preservation of every type or byte-for-byte output.
 
-Run `UPSTREAM=/path/to/L4YAML bash run.sh writer` from the parent directory. This verifies the unmodified stage first and [applies the proposal](replay.sh) to a fresh copy. The unmodified integration branch remains the source for every Wasm, npm and browser measurement in the parent directory. Review the two formatting changes, regenerate the affected expectations only after review, and repeat installed package tests with a corrected upstream writer before a release.
+Run `UPSTREAM=/path/to/L4YAML bash run.sh writer` from the parent directory. This verifies the unmodified stage first and [applies the proposal](replay.sh) to a fresh copy. The original measurements in the parent directory still use the unmodified integration branch. Review the two formatting changes, regenerate the affected expectations only after review, and repeat installed package tests with a corrected upstream writer before a release.

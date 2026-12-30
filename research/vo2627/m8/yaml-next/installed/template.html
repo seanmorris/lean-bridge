@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4YAML · Writer review</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f0;color:#173146;margin:0;font:16px/1.55 system-ui,sans-serif}
+header{background:#0f303c;color:#efffe8}header div,main{margin:auto;max-width:1090px;padding:36px 5%}main{background:#fff}
+h1,h2{font:normal 2rem/1.14 Georgia,serif;letter-spacing:-.02em;margin:0 0 .55em}h1{font-size:clamp(2.2em,6vw,3.6em);margin:.32em 0}
+h3{font-size:1rem;margin:0 0 .5rem}header p{max-width:53em;margin-bottom:0}small{font-weight:bold;letter-spacing:.09em;color:#8be3ce}a{color:#116455}
+nav,.row,.stats{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{margin:1rem 0 .7rem}select,button{border:1px solid #8fa3ac;background:white;border-radius:5px;font:inherit;color:inherit;padding:.44rem .62rem;max-width:100%}
+button{cursor:pointer}button:hover,button:focus-visible{background:#e6f3ef}label{display:inline-flex;align-items:center;gap:6px}
+.stats{gap:28px;margin:0 0 1.6rem}.stats div{min-width:8rem}strong{font-size:1.55em;font-weight:650;color:#16604d;display:block}
+pre{font:15px/1.55 ui-monospace,monospace;min-height:2.6rem;margin:0 0 .6rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:.65rem .88rem;background:#fff;border:1px solid #d5e0dd;border-radius:5px}
+section{margin-bottom:1.75rem}.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.box{background:#edf3f5;padding:1.1rem;border-radius:8px;min-width:0}.before{background:#fcf1df}.after{background:#e6f5ea}
+.box span{font-size:.88rem}.box p{margin:0;font-weight:600}.input{margin-top:1rem}.input pre{margin:0}
+.row{justify-content:space-between;margin-bottom:10px}button:disabled{opacity:.5;cursor:default}.hint{font-size:.94rem;color:#485b63}
+table{font-size:.92rem;width:100%;border-collapse:collapse}td,th{padding:.64em;text-align:left;border-bottom:1px solid #d5e1df}th{background:#eff4f5}
+.scroll{overflow:auto}footer{border-top:1px solid #d4dcda;padding-top:1em;margin-top:1em}
+@media(max-width:620px){.compare{grid-template-columns:1fr}header div,main{padding:24px 5%}.stats{gap:10px}.stats div{min-width:44%}select{width:100%}}
+</style>
+</head>
+<body>
+<header><div><small>LOCAL REVIEW &nbsp; / &nbsp; L4YAML 9415063 &nbsp; / &nbsp; 30 DEC 2026</small>
+<h1>Keeping the last line feed</h1>
+<p>Both readers see one line feed in a literal block with a keep indicator and one blank line. When the original writer omits the indicator, the next read returns an empty string. Explore the exact inputs and emitted text below.</p></div></header>
+<main>
+<div class="stats"><div><strong>495 → 0</strong>Changed scalars</div><div><strong>1,566</strong>Scalar cases</div><div><strong>36 → 0</strong>Changed streams</div><div><strong>306 / 306</strong>Focused tests</div></div>
+<section>
+<h2>Compare the two writers</h2>
+<nav aria-label="Filter examples">
+<select aria-label="Set" id="set"><option value="examples">Block scalars</option><option value="streams">Three-document streams</option></select>
+<select aria-label="Original result" id="scope"><option value="changed">Changed on reread</option><option value="all">All cases</option><option value="matched">Already matched</option></select>
+<label><input id="literal" type="checkbox" checked>Show escapes</label>
+</nav>
+<div class="row"><button id="prev">← Previous</button><output id="position" aria-live="polite"></output><button id="next">Next →</button></div>
+<div class="input box"><h3>YAML input</h3><pre id="source"></pre><p class="hint">Expected scalar text</p><pre id="wanted"></pre></div>
+<div class="compare" style="margin-top:1rem">
+<div class="box before"><h3>Original writer</h3><span>Emitted YAML</span><pre id="old"></pre><span>Read back</span><pre id="was"></pre><p id="wasLabel"></p></div>
+<div class="box after"><h3>Proposed writer</h3><span>Emitted YAML</span><pre id="new"></pre><span>Read back</span><pre id="now"></pre><p id="nowLabel"></p></div>
+</div>
+<p class="hint">These are recorded native results. Each <code>\n</code> represents a line feed. The stream view shows all three selected scalar values in order. The two readers agreed.</p>
+</section>
+<section>
+<h2>Installed package checks</h2>
+<p>The bridge refuses to return YAML when rereading it changes scalar text or structure. The writer change resolved all 495 refusals in the larger corpus. The bridge’s own stream joiner still appended an extra line feed. Reusing the one already present resolved the remaining 36 stream refusals.</p>
+<div class="scroll"><table><thead><tr><th>Installation</th><th>Inputs</th><th>Refused out of 1,566</th><th>Refused out of 48 streams</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="hint">The typed clients ran 185 existing inputs alongside both sets above. Indexed clients ran 161 existing inputs and the scalar set. They accept one document. The first 185 inputs include 132 scalar cases that overlap the larger set.</p>
+</section>
+<section><h2>Review limits</h2>
+<p>Both Wasm View routes matched native expectations in Node, Chromium, Firefox and WebKit. The installed Python pilot ran on Linux x86-64 with glibc 2.41. The browser and native builds used local tools. The release pin remains 0.7.0.</p>
+<p>Three existing demo examples changed scalar types on reread with both versions. Two examples changed spelling on the next write. The proposal preserves scalar content within the tested scope. Full project CI and the comment-aware writer remain outside this review.</p>
+</section>
+<footer><a href="https://github.com/nasa-jpl/L4YAML/commit/94150639e46ae891ca609d8e195138548af0dc36">Upstream base revision</a></footer>
+</main>
+<script>
+const data=/*SAMPLES*/;
+const q=id=>document.getElementById(id);
+let index=0, selected=[];
+function render(){
+ const r=selected[index],fmt=s=>q("literal").checked||typeof s!=="string"?JSON.stringify(s):s||"(empty string)";
+ ["source","wanted","old","was","new","now"].forEach((key,i)=>q(key).textContent=fmt(r[i]));
+ q("position").textContent=(index+1)+" of "+selected.length;
+ q("wasLabel").textContent=JSON.stringify(r[1])===JSON.stringify(r[3])?"Preserved":"Changed";
+ q("nowLabel").textContent=JSON.stringify(r[1])===JSON.stringify(r[5])?"Preserved":"Changed";
+}
+function update(){
+ const scope=q("scope").value;
+ selected=data[q("set").value].filter(r=>scope==="all"||((JSON.stringify(r[1])!==JSON.stringify(r[3]))===(scope==="changed")));
+ index=0;render();
+}
+q("prev").onclick=()=>{index=(index+selected.length-1)%selected.length;render()};
+q("next").onclick=()=>{index=(index+1)%selected.length;render()};
+q("set").onchange=q("scope").onchange=update;q("literal").onchange=render;
+const titles={control:"Original Wasm",writeronly:"Writer change only",ordinary:"Both changes · ordinary Views",reviewed:"Both changes · reviewed Views",python:"Python · proposed","base-python":"Python · original",indexed:"Indexed npm · proposed","base-indexed":"Indexed npm · original"};
+for(const r of data.rows){const tr=q("results").insertRow();for(const text of [titles[r.name],r.inputs,r.corpusRefusals,r.streamRefusals??"Single document"])tr.insertCell().textContent=text}
+update();
+const first=selected.findIndex(r=>r[0]==="|+\n\n");
+if(first>=0){index=first;render()}
+</script>
+</body>
+</html>

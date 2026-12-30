@@ -1,0 +1,41 @@
+Tests/Guards/Dump.lean:38:0: error: Expression
+  dump (YamlValue.plainScalar "a\nb") == "|-\n  a\n  b"
+did not evaluate to `true`
+Tests/Guards/Dump.lean:55:0: error: Expression
+  dump (YamlValue.quotedScalar "line\nnewline") == "|-\n  line\n  newline"
+did not evaluate to `true`
+Tests/Guards/Dump.lean:58:0: error: Expression
+  dump (YamlValue.scalar { content := "line1\nline2", style := ScalarStyle.literal }) == "|-\n  line1\n  line2"
+did not evaluate to `true`
+Tests/Guards/Dump.lean:66:0: error: Expression
+  dump (YamlValue.scalar { content := "line1\nline2", style := ScalarStyle.folded }) == ">-\n  line1\n\n  line2"
+did not evaluate to `true`
+Tests/Guards/Dump.lean:68:0: error: Expression
+  dump (YamlValue.plainScalar "multi\nline") == "|-\n  multi\n  line"
+did not evaluate to `true`
+Tests/Guards/Dump.lean:71:0: error: Expression
+  dump (YamlValue.plainScalar "x\n\n") == "|+\n  x\n\n"
+did not evaluate to `true`
+Tests/Guards/Dump.lean:72:0: error: Expression
+  dump (YamlValue.plainScalar "\n") == "|+\n\n"
+did not evaluate to `true`
+Tests/Guards/Dump.lean:73:0: error: Expression
+  dump (YamlValue.sequence CollectionStyle.block #[YamlValue.plainScalar "x\n\n", YamlValue.plainScalar "y"]) ==
+    "- |+\n  x\n\n- y"
+did not evaluate to `true`
+Tests/Guards/Dump.lean:75:0: error: Expression
+  dump
+      (YamlValue.mapping CollectionStyle.block
+        #[(YamlValue.plainScalar "x", YamlValue.plainScalar "a\nb"),
+          (YamlValue.plainScalar "y", YamlValue.plainScalar "c")]) ==
+    "x: |-\n  a\n  b\ny: c"
+did not evaluate to `true`
+Tests/Guards/Dump.lean:236:0: error: Expression
+  dumpDocuments #[{ value := YamlValue.plainScalar "\n" }, docB] == "|+\n\n---\nb\n..."
+did not evaluate to `true`
+Tests/Guards/Dump.lean:237:0: error: Expression
+  dumpDocuments #[docA, { value := YamlValue.plainScalar "x\n\n" }, docC] == "a\n---\n|+\n  x\n\n---\nc\n..."
+did not evaluate to `true`
+Tests/Guards/Dump.lean:239:0: error: Expression
+  dumpDocuments #[docA, { value := YamlValue.plainScalar "\n" }] == "a\n---\n|+\n\n..."
+did not evaluate to `true`

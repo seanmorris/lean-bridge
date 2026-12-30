@@ -15,7 +15,7 @@
 | [M7](m7/README.md) | Physical conversion and depth boundaries | Retain wrappers and depth 128 |
 | [M8](m8/README.md) | Qualification across 17 installed profiles and two authoring routes | In progress |
 
-The [release review](m8/review.md) covers 34 route decisions and the [dependency rehearsal](m8/yaml-next/README.md). All 102 installation entries pass. Keep M8 open for application budgets, memory attribution and recovery. Keep the L4YAML pin while trailing line feeds can change during normalization.
+The [release review](m8/review.md) covers 34 route decisions and the [dependency rehearsal](m8/yaml-next/README.md). All 102 installation entries pass. Keep M8 open for application budgets, memory attribution and recovery. Keep the L4YAML pin pending upstream review. The [installed writer study](m8/yaml-next/installed/README.md) tests the proposed fix in Node, three browser engines and CPython.
 
 ## Run the checks
 
@@ -45,6 +45,7 @@ bash m8/script-baseline/run.sh check
 bash m8/script-costs/run.sh check
 bash m8/php-recovery/run.sh check
 bash m8/yaml-next/run.sh check
+bash m8/yaml-next/installed/run.sh check
 python3 m8/release.py
 ```
 

@@ -1,0 +1,20 @@
+{
+  "packages": [
+    "731c87a4719a241847a082f4f62b4f8089f9d21d385da0b50b83e0189bda0405",
+    "db35442eabda71eaa0de8f28ade10034428011e3316bf4ab0f6acdcf5762d334",
+    "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+  ],
+  "callers": {
+    "demos/shared/view-scope.mjs": "93a2d809c8d90f901b163d181f7415ddbe84597edc11ce55773eb37412cab8fd",
+    "demos/lean-yaml/oracle-results.mjs": "003fce844b2a1f64f375c92064fb7248f6b81cc4a9b0bee2fe15fca6c9052269",
+    "demos/lean-yaml/views/api.mjs": "a925d2d8da044c056a44368962cccc25a512ce9e21ed67bccccf0ef36a2cf49e",
+    "demos/lean-yaml/views/read-cache.mjs": "bde7194f1a1542320199a7c7f12f3fbea1c51a8f72a8ebdbba54fc72e0bfad52",
+    "demos/lean-yaml/views/async.mjs": "da05d540010516f006dbf008ee2e460586d33ce4917a25131e4c52502f4e5145",
+    "demos/lean-yaml/views/installed.mjs": "d1754b550d6b1706acca0f81d92df4915417a7984f4a2d6c7f54151ac690c8e7",
+    "demos/lean-yaml/views/async-installed.mjs": "525c89f6489abc64c3983804af155e92b4058e17267b6de997604a296ca77af4",
+    "demos/lean-yaml/views/worker.mjs": "f6e329fc264f59352fb07947c19b139e5d1974272fc3cd9bf184b9331de0f33a",
+    "demos/lean-yaml/views/worker-node.mjs": "552d363420567564829c5cbe18035c5987d0d42eb11f3df8724ca94317688893",
+    "demos/lean-yaml/views/worker-service.mjs": "19d80c5d3360f9fffaef52aa4573db2a10bae1eb0aaeb80d53db13befc54ef5c",
+    "client.mjs": "ce60d3e7cc53392fb256af0427ad76b7f9facc9d18c771879df50cc7168c46e4"
+  }
+}

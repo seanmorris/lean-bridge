@@ -16,7 +16,7 @@ All 102 entries now have installed evidence. The matrix covers these fixtures an
 
 Select an entry for the results file, release record, package digests and replay command. The CSV includes the SHA-256 of both records. Browser entries list the npm archive and Wasm module. Python lists the route wheel, runtime wheel and typing dependency. Perl lists the CPAN source archive first. Ruby lists the gems built with 3.3.12 and 3.1.2 first. .NET lists the NuGet archive and assembly. Java and Kotlin list the JAR, POM and standard library. The SDK and shared runtime digests follow those archives and appear alone for C, C++, Rust and PHP FFI. PHP-Wasm lists its SDK and runtime. Node and TypeScript list the copy and live npm archives followed by the runtime. Wasmtime lists the WIT package, engine, SDK and runtime in that order. Counts for a combined suite apply once per run. The matrix tracks experiments. Full M8 review still requires the [acceptance checks](../implementation-plan.md#m8), including the outstanding lifecycle and performance work.
 
-The [release table](release.csv) links 34 decisions to the original records and measurement files. The [PHP isolation study](php-recovery/README.md) and [extended Ruby and Perl study](script-costs/README.md) add memory and recovery evidence. The [L4YAML integration rehearsal](yaml-next/README.md) independently tests a possible dependency update. The upgrade is on hold because raw output lost line feeds in 32 cases.
+The [release table](release.csv) links 34 decisions to the original records and measurement files. The [PHP isolation study](php-recovery/README.md) and [extended Ruby and Perl study](script-costs/README.md) add memory and recovery evidence. The [L4YAML integration rehearsal](yaml-next/README.md) independently tests a possible dependency update. The upgrade is on hold because raw output lost line feeds in 32 cases. A [separate package comparison](yaml-next/installed/README.md) tests a proposed writer fix and the bridge’s handling of document separators.
 
 ## What the installations showed
 
@@ -73,6 +73,7 @@ bash script-baseline/run.sh check
 bash script-costs/run.sh check
 bash php-recovery/run.sh check
 bash yaml-next/run.sh check
+bash yaml-next/installed/run.sh check
 python3 release.py
 bash yaml-next/run.sh install
 bash native/run.sh install

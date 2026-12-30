@@ -1,0 +1,6 @@
+-- One kept break also separates the following marker. Extra breaks would
+-- become content of the first, intermediate or last scalar.
+#guard dumpDocuments #[{value := .plainScalar "\n"}, docB] == "|+\n\n---\nb\n..."
+#guard dumpDocuments #[docA, {value := .plainScalar "x\n\n"}, docC] ==
+  "a\n---\n|+\n  x\n\n---\nc\n..."
+#guard dumpDocuments #[docA, {value := .plainScalar "\n"}] == "a\n---\n|+\n\n..."
