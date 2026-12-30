@@ -18,9 +18,9 @@ const server=createServer((req,res)=>{
             '<script type="module">'+code+'\nglobalThis.observed=result;</script>');
         return;
     }
-    if (req.url==="/measure.mjs") {
+    if (req.url==="/measure.mjs" || req.url==="/messages.mjs") {
         res.setHeader("Content-Type","text/javascript");
-        res.end(readFileSync(join(here,"measure.mjs")));
+        res.end(readFileSync(join(here,req.url.slice(1))));
         return;
     }
     const name=req.url.slice(1);
@@ -29,7 +29,7 @@ const server=createServer((req,res)=>{
     res.end(readFileSync(join(root,name)));
 });
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
-const samples=[];
+const samples=[], messages=[];
 try {
     for(const engine of ["chromium","firefox","webkit"]) {
         const browser=await playwright[engine].launch(engine==="webkit" && process.env.WEBKIT_BIN?
@@ -45,8 +45,17 @@ try {
                 assert.equal(sample.route,process.argv[3]);
                 samples.push({engine,...sample});
             }
+            if(process.argv[5]) {
+                const sample=await page.evaluate(async()=>Promise.race([
+                    (await import("/messages.mjs")).measureMessages(),
+                    new Promise((_,reject)=>setTimeout(()=>reject(new Error("worker deadline")),90000))
+                ]));
+                assert.equal(sample.route,process.argv[3]);
+                messages.push({engine,...sample});
+            }
             console.log(process.argv[3],engine,"copied 17n after closing the root and session");
         } finally { await browser.close(); }
     }
 } finally { server.close(); }
+if(process.argv[5]) writeFileSync(process.argv[5],JSON.stringify(messages,null,2)+"\n");
 if(process.argv[4]) writeFileSync(process.argv[4],JSON.stringify(samples,null,2)+"\n");

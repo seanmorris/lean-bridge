@@ -52,6 +52,6 @@ for route in ordinary reviewed;do
     cmp "evidence/$route/installed.json" "$dir-installed.json"
     node browser.mjs "$route" "$dir" "$dir-results"
     cmp "evidence/$route/results.json" "$dir-results.json"
-    node guide.mjs "$dir" "$route" "$dir-page.json"
+    node guide.mjs "$dir" "$route" "$dir-page.json" "$dir-messages.json"
 done
 echo "Both routes matched the recorded page, React and worker results in all three engines"

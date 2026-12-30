@@ -23,7 +23,24 @@ The [ordinary](evidence/ordinary/page.json) and [reviewed](evidence/reviewed/pag
 
 The records also separate opening the Wasm instance, creating the root, passing it back, editing one element, missing an index, releasing the root and closing the session. The page verified both the changed tree and the unchanged original. All six sessions ended with 7,486 snapshots, 388 passes, zero owners, zero live handles and zero outstanding copy allocations. The separate [ordinary](evidence/ordinary/results-times.json) and [reviewed](evidence/reviewed/results-times.json) samples include a first copy and one batch of 64 single-leaf reads per method in each of the three callers.
 
-The tests ran alongside other work on a shared Linux machine. Browser timer resolution can hide short operations. Use the relative results as a local observation. Worker message costs, retained heap, wider fault coverage and application performance remain open.
+The tests ran alongside other work on a shared Linux machine. Browser timer resolution can hide short operations. Use the relative results as a local observation. Retained heap, wider fault coverage and application performance remain open.
+
+## Reading across a worker boundary
+
+The [worker experiment](messages.mjs) kept the same tree in one dedicated worker. For the last leaf, a control message returned the index as a BigInt. A second request read the leaf in Lean. Both returned 127. For the full scan, every method returned 8,128. The page timed the whole request through checking the result. Opening and closing were recorded separately.
+
+| Route | Browser | 128 requests | One worker loop | Worker sums a snapshot | Page sums a snapshot |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Ordinary | Chromium | 31.35 | 11.075 | 1.125 | 1.525 |
+| Ordinary | Firefox | 86.25 | 40.75 | 2.50 | 3.00 |
+| Ordinary | WebKit | 34.25 | 9.00 | 2.50 | 2.50 |
+| Reviewed | Chromium | 32.35 | 11.30 | 2.45 | 1.825 |
+| Reviewed | Firefox | 90.75 | 47.75 | 4.50 | 4.00 |
+| Reviewed | WebKit | 53.25 | 12.75 | 4.75 | 4.25 |
+
+Each value is the median in milliseconds per scan over six batches of two scans. The first two methods each borrow, read and release 128 children. Moving those reads into one request reduced the median in every comparison. Taking a single snapshot reduced it further. Where to sum that snapshot depended on the run. Only detached values crossed the boundary.
+
+The [ordinary](evidence/ordinary/messages.json) and [reviewed](evidence/reviewed/messages.json) records include six batches of 32 single reads, each with a separate control batch. The worker processed 2,225 requests including warmup and lifecycle calls. All six sessions ended with 3,806 snapshots and no live handles, owners or outstanding copy allocations. The [interactive report](report.html) shows each batch separately.
 
 ## Package and lifetime checks
 
