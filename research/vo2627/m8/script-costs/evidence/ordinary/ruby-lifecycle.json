@@ -1,0 +1,1340 @@
+{
+ "installs": [
+  {
+   "ruby": "3.3.12",
+   "client": "8e5afb22bca8c4d4cad1b91c230f4572e0fa2be02191324617e82156eef4d0dd"
+  },
+  {
+   "ruby": "3.1.2",
+   "client": "8e5afb22bca8c4d4cad1b91c230f4572e0fa2be02191324617e82156eef4d0dd"
+  }
+ ],
+ "runs": [
+  {
+   "route": "ordinary",
+   "first": "copies",
+   "ruby": "3.3.12",
+   "stages": [
+    {
+     "stage": "start",
+     "rssKb": 11336,
+     "peakKb": 11336,
+     "anonKb": 5276,
+     "fileKb": 6060,
+     "owners": null,
+     "slots": null,
+     "live": null
+    },
+    {
+     "stage": "loaded",
+     "rssKb": 32460,
+     "peakKb": 32460,
+     "anonKb": 10520,
+     "fileKb": 21940,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    },
+    {
+     "stage": "opened",
+     "rssKb": 32600,
+     "peakKb": 32600,
+     "anonKb": 10652,
+     "fileKb": 21948,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "first",
+     "rssKb": 32680,
+     "peakKb": 32680,
+     "anonKb": 10668,
+     "fileKb": 22012,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "worked",
+     "rssKb": 32604,
+     "peakKb": 32892,
+     "anonKb": 10912,
+     "fileKb": 21692,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide1",
+     "rssKb": 87692,
+     "peakKb": 100360,
+     "anonKb": 66720,
+     "fileKb": 20972,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide1Closed",
+     "rssKb": 79420,
+     "peakKb": 100360,
+     "anonKb": 58448,
+     "fileKb": 20972,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide2",
+     "rssKb": 97500,
+     "peakKb": 108244,
+     "anonKb": 76528,
+     "fileKb": 20972,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide2Closed",
+     "rssKb": 92252,
+     "peakKb": 108244,
+     "anonKb": 71280,
+     "fileKb": 20972,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "closed",
+     "rssKb": 88204,
+     "peakKb": 108244,
+     "anonKb": 67232,
+     "fileKb": 20972,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "destroyed",
+     "rssKb": 88204,
+     "peakKb": 108244,
+     "anonKb": 67232,
+     "fileKb": 20972,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    }
+   ],
+   "growth": {
+    "rounds": 1000,
+    "anonKb": [
+     10912,
+     11092,
+     11092,
+     11092,
+     11092
+    ]
+   },
+   "widest": {
+    "leaves": 65535,
+    "refusedAt": 65536,
+    "refusal": "status 2"
+   },
+   "large": [
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 744939860,
+     "rootNs": 505422659,
+     "snapshotNs": 233621710
+    },
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 747145838,
+     "rootNs": 519223876,
+     "snapshotNs": 240935110
+    }
+   ],
+   "recovery": [
+    {
+     "case": "a value the package refuses",
+     "status": 4,
+     "failureNs": 72662,
+     "nextReadNs": 35531
+    },
+    {
+     "case": "a tree one step too deep",
+     "status": 2,
+     "failureNs": 506869,
+     "nextReadNs": 40396
+    },
+    {
+     "case": "allocations that fail during a copy",
+     "status": 3,
+     "failures": 129,
+     "failureNs": 102263371,
+     "nextReadNs": 50952
+    },
+    {
+     "case": "an allocation that fails for a new root",
+     "status": 3,
+     "failureNs": 569799,
+     "nextReadNs": 44339
+    },
+    {
+     "case": "a borrow used after its owner closed",
+     "status": 5,
+     "failureNs": 872793,
+     "nextReadNs": 39978
+    },
+    {
+     "case": "an error raised inside a visit block",
+     "raised": "raised inside",
+     "failureNs": 246961,
+     "nextReadNs": 39042
+    }
+   ],
+   "before": {
+    "one_copy": 1047018,
+    "one_fresh": 765525,
+    "one_existing": 31565,
+    "scan_copy": 963948,
+    "scan_snapshot": 303194,
+    "scan_children": 4652933
+   },
+   "after": {
+    "one_copy": 1035759,
+    "one_fresh": 750311,
+    "one_existing": 32480,
+    "scan_copy": 1296151,
+    "scan_snapshot": 343231,
+    "scan_children": 3862937
+   },
+   "final": {
+    "live": 0,
+    "destroy": 0
+   }
+  },
+  {
+   "route": "ordinary",
+   "first": "copies",
+   "ruby": "3.3.12",
+   "stages": [
+    {
+     "stage": "start",
+     "rssKb": 11372,
+     "peakKb": 11372,
+     "anonKb": 5284,
+     "fileKb": 6088,
+     "owners": null,
+     "slots": null,
+     "live": null
+    },
+    {
+     "stage": "loaded",
+     "rssKb": 32524,
+     "peakKb": 32524,
+     "anonKb": 10532,
+     "fileKb": 21992,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    },
+    {
+     "stage": "opened",
+     "rssKb": 32632,
+     "peakKb": 32632,
+     "anonKb": 10632,
+     "fileKb": 22000,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "first",
+     "rssKb": 32712,
+     "peakKb": 32712,
+     "anonKb": 10648,
+     "fileKb": 22064,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "worked",
+     "rssKb": 32960,
+     "peakKb": 32960,
+     "anonKb": 10896,
+     "fileKb": 22064,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide1",
+     "rssKb": 88828,
+     "peakKb": 101384,
+     "anonKb": 66716,
+     "fileKb": 22112,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide1Closed",
+     "rssKb": 80556,
+     "peakKb": 101384,
+     "anonKb": 58444,
+     "fileKb": 22112,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide2",
+     "rssKb": 98636,
+     "peakKb": 109284,
+     "anonKb": 76524,
+     "fileKb": 22112,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide2Closed",
+     "rssKb": 93388,
+     "peakKb": 109284,
+     "anonKb": 71276,
+     "fileKb": 22112,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "closed",
+     "rssKb": 88908,
+     "peakKb": 109284,
+     "anonKb": 66796,
+     "fileKb": 22112,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "destroyed",
+     "rssKb": 88908,
+     "peakKb": 109284,
+     "anonKb": 66796,
+     "fileKb": 22112,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    }
+   ],
+   "growth": {
+    "rounds": 1000,
+    "anonKb": [
+     10896,
+     11076
+    ]
+   },
+   "widest": {
+    "leaves": 65535,
+    "refusedAt": 65536,
+    "refusal": "status 2"
+   },
+   "large": [
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 951706980,
+     "rootNs": 601370989,
+     "snapshotNs": 315581762
+    },
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 1510249294,
+     "rootNs": 700215266,
+     "snapshotNs": 309439286
+    }
+   ],
+   "recovery": [
+    {
+     "case": "a value the package refuses",
+     "status": 4,
+     "failureNs": 81610,
+     "nextReadNs": 39416
+    },
+    {
+     "case": "a tree one step too deep",
+     "status": 2,
+     "failureNs": 1128804,
+     "nextReadNs": 49840
+    },
+    {
+     "case": "allocations that fail during a copy",
+     "status": 3,
+     "failures": 129,
+     "failureNs": 151333079,
+     "nextReadNs": 71741
+    },
+    {
+     "case": "an allocation that fails for a new root",
+     "status": 3,
+     "failureNs": 1326156,
+     "nextReadNs": 49608
+    },
+    {
+     "case": "a borrow used after its owner closed",
+     "status": 5,
+     "failureNs": 917256,
+     "nextReadNs": 39409
+    },
+    {
+     "case": "an error raised inside a visit block",
+     "raised": "raised inside",
+     "failureNs": 296303,
+     "nextReadNs": 64871
+    }
+   ],
+   "before": {
+    "one_copy": 1841918,
+    "one_fresh": 1321309,
+    "one_existing": 46016,
+    "scan_copy": 1509138,
+    "scan_snapshot": 367599,
+    "scan_children": 5743441
+   },
+   "after": {
+    "one_copy": 1965185,
+    "one_fresh": 1645314,
+    "one_existing": 51613,
+    "scan_copy": 2138243,
+    "scan_snapshot": 710848,
+    "scan_children": 6465264
+   },
+   "final": {
+    "live": 0,
+    "destroy": 0
+   }
+  },
+  {
+   "route": "ordinary",
+   "first": "copies",
+   "ruby": "3.3.12",
+   "stages": [
+    {
+     "stage": "start",
+     "rssKb": 11364,
+     "peakKb": 11364,
+     "anonKb": 5276,
+     "fileKb": 6088,
+     "owners": null,
+     "slots": null,
+     "live": null
+    },
+    {
+     "stage": "loaded",
+     "rssKb": 32512,
+     "peakKb": 32512,
+     "anonKb": 10520,
+     "fileKb": 21992,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    },
+    {
+     "stage": "opened",
+     "rssKb": 32652,
+     "peakKb": 32652,
+     "anonKb": 10652,
+     "fileKb": 22000,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "first",
+     "rssKb": 32732,
+     "peakKb": 32732,
+     "anonKb": 10668,
+     "fileKb": 22064,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "worked",
+     "rssKb": 32976,
+     "peakKb": 32976,
+     "anonKb": 10912,
+     "fileKb": 22064,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide1",
+     "rssKb": 88880,
+     "peakKb": 101496,
+     "anonKb": 66768,
+     "fileKb": 22112,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide1Closed",
+     "rssKb": 80544,
+     "peakKb": 101496,
+     "anonKb": 58432,
+     "fileKb": 22112,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide2",
+     "rssKb": 98752,
+     "peakKb": 109524,
+     "anonKb": 76640,
+     "fileKb": 22112,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide2Closed",
+     "rssKb": 93440,
+     "peakKb": 109524,
+     "anonKb": 71328,
+     "fileKb": 22112,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "closed",
+     "rssKb": 88704,
+     "peakKb": 109524,
+     "anonKb": 66592,
+     "fileKb": 22112,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "destroyed",
+     "rssKb": 88704,
+     "peakKb": 109524,
+     "anonKb": 66592,
+     "fileKb": 22112,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    }
+   ],
+   "growth": {
+    "rounds": 1000,
+    "anonKb": [
+     10912,
+     11092
+    ]
+   },
+   "widest": {
+    "leaves": 65535,
+    "refusedAt": 65536,
+    "refusal": "status 2"
+   },
+   "large": [
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 955257747,
+     "rootNs": 525335905,
+     "snapshotNs": 300655856
+    },
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 824275915,
+     "rootNs": 550594777,
+     "snapshotNs": 236275060
+    }
+   ],
+   "recovery": [
+    {
+     "case": "a value the package refuses",
+     "status": 4,
+     "failureNs": 172787,
+     "nextReadNs": 41922
+    },
+    {
+     "case": "a tree one step too deep",
+     "status": 2,
+     "failureNs": 800284,
+     "nextReadNs": 62909
+    },
+    {
+     "case": "allocations that fail during a copy",
+     "status": 3,
+     "failures": 129,
+     "failureNs": 111632467,
+     "nextReadNs": 50607
+    },
+    {
+     "case": "an allocation that fails for a new root",
+     "status": 3,
+     "failureNs": 1286541,
+     "nextReadNs": 57810
+    },
+    {
+     "case": "a borrow used after its owner closed",
+     "status": 5,
+     "failureNs": 775217,
+     "nextReadNs": 44740
+    },
+    {
+     "case": "an error raised inside a visit block",
+     "raised": "raised inside",
+     "failureNs": 264087,
+     "nextReadNs": 44642
+    }
+   ],
+   "before": {
+    "one_copy": 1191957,
+    "one_fresh": 982501,
+    "one_existing": 36788,
+    "scan_copy": 1545330,
+    "scan_snapshot": 360070,
+    "scan_children": 5631529
+   },
+   "after": {
+    "one_copy": 1192874,
+    "one_fresh": 943457,
+    "one_existing": 33324,
+    "scan_copy": 1144377,
+    "scan_snapshot": 351139,
+    "scan_children": 4649227
+   },
+   "final": {
+    "live": 0,
+    "destroy": 0
+   }
+  },
+  {
+   "control": true,
+   "ruby": "3.3.12",
+   "leaves": 65535,
+   "stages": [
+    {
+     "stage": "start",
+     "rssKb": 11328,
+     "peakKb": 11328,
+     "anonKb": 5256,
+     "fileKb": 6072
+    },
+    {
+     "stage": "wide1",
+     "rssKb": 46564,
+     "peakKb": 51524,
+     "anonKb": 40492,
+     "fileKb": 6072
+    },
+    {
+     "stage": "wide1Closed",
+     "rssKb": 43684,
+     "peakKb": 51524,
+     "anonKb": 37612,
+     "fileKb": 6072
+    },
+    {
+     "stage": "wide2",
+     "rssKb": 45924,
+     "peakKb": 51732,
+     "anonKb": 39852,
+     "fileKb": 6072
+    },
+    {
+     "stage": "wide2Closed",
+     "rssKb": 43300,
+     "peakKb": 51732,
+     "anonKb": 37228,
+     "fileKb": 6072
+    }
+   ]
+  },
+  {
+   "route": "ordinary",
+   "first": "copies",
+   "ruby": "3.1.2",
+   "stages": [
+    {
+     "stage": "start",
+     "rssKb": 13816,
+     "peakKb": 13816,
+     "anonKb": 8708,
+     "fileKb": 5108,
+     "owners": null,
+     "slots": null,
+     "live": null
+    },
+    {
+     "stage": "loaded",
+     "rssKb": 34828,
+     "peakKb": 34828,
+     "anonKb": 13844,
+     "fileKb": 20984,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    },
+    {
+     "stage": "opened",
+     "rssKb": 35028,
+     "peakKb": 35028,
+     "anonKb": 14036,
+     "fileKb": 20992,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "first",
+     "rssKb": 35120,
+     "peakKb": 35120,
+     "anonKb": 14064,
+     "fileKb": 21056,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "worked",
+     "rssKb": 35320,
+     "peakKb": 35320,
+     "anonKb": 14264,
+     "fileKb": 21056,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide1",
+     "rssKb": 108848,
+     "peakKb": 108848,
+     "anonKb": 87744,
+     "fileKb": 21104,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide1Closed",
+     "rssKb": 104508,
+     "peakKb": 108728,
+     "anonKb": 83404,
+     "fileKb": 21104,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide2",
+     "rssKb": 119860,
+     "peakKb": 119860,
+     "anonKb": 98756,
+     "fileKb": 21104,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide2Closed",
+     "rssKb": 114372,
+     "peakKb": 119708,
+     "anonKb": 93268,
+     "fileKb": 21104,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "closed",
+     "rssKb": 113556,
+     "peakKb": 119708,
+     "anonKb": 92452,
+     "fileKb": 21104,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "destroyed",
+     "rssKb": 113556,
+     "peakKb": 119708,
+     "anonKb": 92452,
+     "fileKb": 21104,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    }
+   ],
+   "growth": {
+    "rounds": 1000,
+    "anonKb": [
+     14264,
+     14284,
+     14284,
+     14288,
+     14288
+    ]
+   },
+   "widest": {
+    "leaves": 65535,
+    "refusedAt": 65536,
+    "refusal": "status 2"
+   },
+   "large": [
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 1011599251,
+     "rootNs": 728061774,
+     "snapshotNs": 314068295
+    },
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 1029441044,
+     "rootNs": 750921556,
+     "snapshotNs": 336994931
+    }
+   ],
+   "recovery": [
+    {
+     "case": "a value the package refuses",
+     "status": 4,
+     "failureNs": 107410,
+     "nextReadNs": 78463
+    },
+    {
+     "case": "a tree one step too deep",
+     "status": 2,
+     "failureNs": 1165742,
+     "nextReadNs": 96424
+    },
+    {
+     "case": "allocations that fail during a copy",
+     "status": 3,
+     "failures": 129,
+     "failureNs": 169387987,
+     "nextReadNs": 65364
+    },
+    {
+     "case": "an allocation that fails for a new root",
+     "status": 3,
+     "failureNs": 833810,
+     "nextReadNs": 45782
+    },
+    {
+     "case": "a borrow used after its owner closed",
+     "status": 5,
+     "failureNs": 884724,
+     "nextReadNs": 40456
+    },
+    {
+     "case": "an error raised inside a visit block",
+     "raised": "raised inside",
+     "failureNs": 275216,
+     "nextReadNs": 73416
+    }
+   ],
+   "before": {
+    "one_copy": 1273798,
+    "one_fresh": 834093,
+    "one_existing": 39466,
+    "scan_copy": 1244171,
+    "scan_snapshot": 424287,
+    "scan_children": 5858886
+   },
+   "after": {
+    "one_copy": 1753868,
+    "one_fresh": 1079228,
+    "one_existing": 41482,
+    "scan_copy": 1855694,
+    "scan_snapshot": 417681,
+    "scan_children": 5664560
+   },
+   "final": {
+    "live": 0,
+    "destroy": 0
+   }
+  },
+  {
+   "route": "ordinary",
+   "first": "copies",
+   "ruby": "3.1.2",
+   "stages": [
+    {
+     "stage": "start",
+     "rssKb": 13884,
+     "peakKb": 13884,
+     "anonKb": 8704,
+     "fileKb": 5180,
+     "owners": null,
+     "slots": null,
+     "live": null
+    },
+    {
+     "stage": "loaded",
+     "rssKb": 34952,
+     "peakKb": 34952,
+     "anonKb": 13840,
+     "fileKb": 21112,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    },
+    {
+     "stage": "opened",
+     "rssKb": 35144,
+     "peakKb": 35144,
+     "anonKb": 14024,
+     "fileKb": 21120,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "first",
+     "rssKb": 35236,
+     "peakKb": 35236,
+     "anonKb": 14052,
+     "fileKb": 21184,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "worked",
+     "rssKb": 35436,
+     "peakKb": 35436,
+     "anonKb": 14252,
+     "fileKb": 21184,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide1",
+     "rssKb": 108944,
+     "peakKb": 108944,
+     "anonKb": 87744,
+     "fileKb": 21200,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide1Closed",
+     "rssKb": 104604,
+     "peakKb": 108876,
+     "anonKb": 83404,
+     "fileKb": 21200,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide2",
+     "rssKb": 119912,
+     "peakKb": 119912,
+     "anonKb": 98712,
+     "fileKb": 21200,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide2Closed",
+     "rssKb": 114424,
+     "peakKb": 119836,
+     "anonKb": 93224,
+     "fileKb": 21200,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "closed",
+     "rssKb": 113628,
+     "peakKb": 119836,
+     "anonKb": 92428,
+     "fileKb": 21200,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "destroyed",
+     "rssKb": 113628,
+     "peakKb": 119836,
+     "anonKb": 92428,
+     "fileKb": 21200,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    }
+   ],
+   "growth": {
+    "rounds": 1000,
+    "anonKb": [
+     14252,
+     14280
+    ]
+   },
+   "widest": {
+    "leaves": 65535,
+    "refusedAt": 65536,
+    "refusal": "status 2"
+   },
+   "large": [
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 1012138708,
+     "rootNs": 763753672,
+     "snapshotNs": 381352988
+    },
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 1021600889,
+     "rootNs": 722100765,
+     "snapshotNs": 325446698
+    }
+   ],
+   "recovery": [
+    {
+     "case": "a value the package refuses",
+     "status": 4,
+     "failureNs": 72167,
+     "nextReadNs": 43806
+    },
+    {
+     "case": "a tree one step too deep",
+     "status": 2,
+     "failureNs": 579503,
+     "nextReadNs": 66436
+    },
+    {
+     "case": "allocations that fail during a copy",
+     "status": 3,
+     "failures": 129,
+     "failureNs": 179079660,
+     "nextReadNs": 114338
+    },
+    {
+     "case": "an allocation that fails for a new root",
+     "status": 3,
+     "failureNs": 1337474,
+     "nextReadNs": 60525
+    },
+    {
+     "case": "a borrow used after its owner closed",
+     "status": 5,
+     "failureNs": 1096889,
+     "nextReadNs": 47333
+    },
+    {
+     "case": "an error raised inside a visit block",
+     "raised": "raised inside",
+     "failureNs": 251711,
+     "nextReadNs": 48330
+    }
+   ],
+   "before": {
+    "one_copy": 1365507,
+    "one_fresh": 1108444,
+    "one_existing": 45468,
+    "scan_copy": 2106082,
+    "scan_snapshot": 532096,
+    "scan_children": 6437100
+   },
+   "after": {
+    "one_copy": 1937522,
+    "one_fresh": 1184753,
+    "one_existing": 40872,
+    "scan_copy": 1250758,
+    "scan_snapshot": 441290,
+    "scan_children": 5665397
+   },
+   "final": {
+    "live": 0,
+    "destroy": 0
+   }
+  },
+  {
+   "route": "ordinary",
+   "first": "copies",
+   "ruby": "3.1.2",
+   "stages": [
+    {
+     "stage": "start",
+     "rssKb": 13816,
+     "peakKb": 13816,
+     "anonKb": 8708,
+     "fileKb": 5108,
+     "owners": null,
+     "slots": null,
+     "live": null
+    },
+    {
+     "stage": "loaded",
+     "rssKb": 34848,
+     "peakKb": 34848,
+     "anonKb": 13840,
+     "fileKb": 21008,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    },
+    {
+     "stage": "opened",
+     "rssKb": 35048,
+     "peakKb": 35048,
+     "anonKb": 14032,
+     "fileKb": 21016,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "first",
+     "rssKb": 35140,
+     "peakKb": 35140,
+     "anonKb": 14060,
+     "fileKb": 21080,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "worked",
+     "rssKb": 35340,
+     "peakKb": 35340,
+     "anonKb": 14260,
+     "fileKb": 21080,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide1",
+     "rssKb": 108224,
+     "peakKb": 108224,
+     "anonKb": 87096,
+     "fileKb": 21128,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide1Closed",
+     "rssKb": 103804,
+     "peakKb": 108008,
+     "anonKb": 82676,
+     "fileKb": 21128,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "wide2",
+     "rssKb": 119364,
+     "peakKb": 119364,
+     "anonKb": 98236,
+     "fileKb": 21128,
+     "owners": 2,
+     "slots": 2,
+     "live": 0
+    },
+    {
+     "stage": "wide2Closed",
+     "rssKb": 113780,
+     "peakKb": 119192,
+     "anonKb": 92652,
+     "fileKb": 21128,
+     "owners": 1,
+     "slots": 1,
+     "live": 0
+    },
+    {
+     "stage": "closed",
+     "rssKb": 112984,
+     "peakKb": 119192,
+     "anonKb": 91856,
+     "fileKb": 21128,
+     "owners": 0,
+     "slots": 0,
+     "live": 0
+    },
+    {
+     "stage": "destroyed",
+     "rssKb": 112984,
+     "peakKb": 119192,
+     "anonKb": 91856,
+     "fileKb": 21128,
+     "owners": null,
+     "slots": null,
+     "live": 0
+    }
+   ],
+   "growth": {
+    "rounds": 1000,
+    "anonKb": [
+     14260,
+     14280
+    ]
+   },
+   "widest": {
+    "leaves": 65535,
+    "refusedAt": 65536,
+    "refusal": "status 2"
+   },
+   "large": [
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 930621636,
+     "rootNs": 662787336,
+     "snapshotNs": 295374832
+    },
+    {
+     "leaves": 65535,
+     "copySum": 2147450880,
+     "snapshotSum": 2147450880,
+     "copyNs": 1081696466,
+     "rootNs": 772928422,
+     "snapshotNs": 348774438
+    }
+   ],
+   "recovery": [
+    {
+     "case": "a value the package refuses",
+     "status": 4,
+     "failureNs": 71017,
+     "nextReadNs": 42944
+    },
+    {
+     "case": "a tree one step too deep",
+     "status": 2,
+     "failureNs": 594776,
+     "nextReadNs": 48229
+    },
+    {
+     "case": "allocations that fail during a copy",
+     "status": 3,
+     "failures": 129,
+     "failureNs": 138235653,
+     "nextReadNs": 89689
+    },
+    {
+     "case": "an allocation that fails for a new root",
+     "status": 3,
+     "failureNs": 972783,
+     "nextReadNs": 46938
+    },
+    {
+     "case": "a borrow used after its owner closed",
+     "status": 5,
+     "failureNs": 765634,
+     "nextReadNs": 39685
+    },
+    {
+     "case": "an error raised inside a visit block",
+     "raised": "raised inside",
+     "failureNs": 260808,
+     "nextReadNs": 46752
+    }
+   ],
+   "before": {
+    "one_copy": 1314076,
+    "one_fresh": 1111803,
+    "one_existing": 40938,
+    "scan_copy": 1657920,
+    "scan_snapshot": 492579,
+    "scan_children": 6249309
+   },
+   "after": {
+    "one_copy": 1230113,
+    "one_fresh": 984064,
+    "one_existing": 40364,
+    "scan_copy": 1364894,
+    "scan_snapshot": 552335,
+    "scan_children": 5991242
+   },
+   "final": {
+    "live": 0,
+    "destroy": 0
+   }
+  },
+  {
+   "control": true,
+   "ruby": "3.1.2",
+   "leaves": 65535,
+   "stages": [
+    {
+     "stage": "start",
+     "rssKb": 13784,
+     "peakKb": 13784,
+     "anonKb": 8648,
+     "fileKb": 5136
+    },
+    {
+     "stage": "wide1",
+     "rssKb": 51816,
+     "peakKb": 56372,
+     "anonKb": 46680,
+     "fileKb": 5136
+    },
+    {
+     "stage": "wide1Closed",
+     "rssKb": 48916,
+     "peakKb": 56372,
+     "anonKb": 43780,
+     "fileKb": 5136
+    },
+    {
+     "stage": "wide2",
+     "rssKb": 63816,
+     "peakKb": 63816,
+     "anonKb": 58680,
+     "fileKb": 5136
+    },
+    {
+     "stage": "wide2Closed",
+     "rssKb": 62280,
+     "peakKb": 63560,
+     "anonKb": 57144,
+     "fileKb": 5136
+    }
+   ]
+  }
+ ]
+}
