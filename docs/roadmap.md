@@ -277,13 +277,19 @@ changed values. The installed Wasm clients matched native results on
 185 inputs in Chromium, Firefox, and WebKit. Repeat the round trips
 before dropping the patches or changing the pin.
 
-In a separate native trial, a local writer patch reduced changed
-values from 495 to zero across 1,566 block scalars. All 306 focused
-tests passed. Two demo outputs each lost a redundant separator line.
-Three other examples changed scalar types during normalization both
-with and without this patch. The writer trial still needs installed
-package checks before a dependency update. It is separate from the
-unmodified integration results above.
+The proposed writer change preserved all 1,566 selected scalar values
+in a separate trial. The original writer changed 495. All 306 focused
+tests passed. Two demo outputs lost a redundant blank line. Three other
+examples changed scalar types with either writer.
+
+The bridge also added a second line feed between documents. Its
+read-back check refused 36 of 48 streams even with the proposed
+writer. Reusing the final line feed let all 48 streams round-trip.
+Both installed Wasm View routes matched the expected results on
+1,799 inputs in Node.js, Chromium, Firefox, and WebKit. The Python
+wheel matched all 1,727 indexed results on CPython 3.11 and 3.12
+with glibc 2.41. The local packages are for review. Keep the current
+pin until a reviewed upstream revision passes the same checks.
 
 Testing more YAML inputs exposed two problems in the shared Wasm runtime. Converting a string to a list could add an extra character, and packages using `Float.pow` could fail to load. With both fixes, the installed npm package matched native Lean on 24 documents across three operations. Before changing Lean versions, repeat those checks without the [temporary string patch](architecture/patches.md).
 
