@@ -14,6 +14,32 @@ Use the release's public API to decide who owns a result. Do not add a runtime l
 
 Reviewed native and managed packages can expose other resource wrappers. Use the cleanup operation in that language's generated API, such as an explicit close operation or a scoped wrapper. The [consumer guides](../consume.md) show the appropriate pattern for each release profile.
 
+## View objects
+
+A **View** is a handle to a Lean value. For example, if you only need
+one leaf of a tree, you can ask Lean for that child and copy just the
+leaf. The rest of the tree stays in Lean.
+
+An **owned View** keeps its value alive. A **borrowed View** lets you
+read a child while its owner is open. If you close the owner first,
+the next read through that child fails.
+
+| Operation | Result | When to use it |
+| --- | --- | --- |
+| Read a child or look up a key | A borrowed View | You can finish the read before the owner closes. |
+| Retain a child | A new owned View | You need the child after the original owner closes. |
+| Take a snapshot | A detached value in your language | You need to store the data or send it to a worker. |
+| Edit a supported field or element | A new owned View | You want the original and updated values to coexist. |
+
+Close each owner when you finish. A retained View still belongs to its
+session or runtime. A snapshot survives the end of the session.
+These experimental APIs vary by language. Use the guide for your caller.
+
+- [JavaScript and TypeScript](#borrow-a-child-view) and [workers](#keep-a-view-in-its-worker)
+- [C, C++, and Rust](#native-view-lifetimes)
+- [Python](#python-view-sessions), [Ruby](#ruby-view-sessions), and [Perl](#perl-view-sessions)
+- [WIT/WASI through Wasmtime](#wasmtime-sessions)
+
 ## Borrow a child View
 
 The experimental [Ticket](../../demos/ticket-views/README.md) and
@@ -112,6 +138,63 @@ returns to the caller after the native visit releases its pin.
 
 The client rejects calls in a subinterpreter or a forked child. To send
 the value to another process, take a snapshot and start a fresh interpreter.
+
+## Ruby View sessions
+
+In the [experimental Ruby gem](../roadmap.md#installed-ruby-and-perl-packages),
+`VoGraph::Views` manages a session. Pass the path to the installed SDK
+as the first argument to this script.
+
+```ruby
+require "vo_graph"
+
+package = VoGraph::Package.new(ARGV.fetch(0), order: [:copies, :views])
+views = VoGraph::Views.new(package)
+begin
+  tree = { kind: :children, xs: [{ kind: :leaf, n: 17 }] }
+  root = views.root(VoGraph::Views::TREE, tree)
+  child = views.child(root, 0)
+  kept = views.retain(child)
+  root.close
+  result = views.snapshot(kept, :tree)
+  kept.close
+ensure
+  views.destroy
+end
+raise "unexpected leaf" unless result == { kind: :leaf, n: 17 }
+```
+
+Use one authoring route per process. Keep the libraries loaded until
+the process exits. A collected View queues a release for the owning
+thread. Call `close` explicitly when other code depends on its timing.
+
+## Perl View sessions
+
+The [experimental Perl archive](../roadmap.md#installed-ruby-and-perl-packages)
+uses `Math::BigInt` for Lean natural numbers. Keep a reference to the root
+while reading a borrowed child. Dropping the last reference can close the
+root before you read the child.
+
+```perl
+use strict;
+use warnings;
+use LeanBridge::Probe;
+
+my $session = LeanBridge::Probe::Session->new;
+my $leaf = LeanBridge::Probe::Tree::Leaf->new(n => Math::BigInt->new(17));
+my $tree = LeanBridge::Probe::Tree::Children->new(xs => [$leaf]);
+my $root = $session->tree($tree);
+my $kept = $root->child(0)->retain;
+$root->close;
+my $result = $kept->snapshot;
+$kept->close;
+$session->close;
+die "unexpected leaf" unless $result->n == 17;
+```
+
+Use the interpreter that opened the session. A forked child or a cloned
+Perl interpreter cannot reuse the session. Take a snapshot before moving
+the data elsewhere.
 
 ## Wasmtime sessions
 
