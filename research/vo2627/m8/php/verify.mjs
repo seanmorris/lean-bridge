@@ -161,17 +161,21 @@ if(replay !== null)
 	// record is compared only when it used the same PHP version.
 	for(const { route, builds } of routes)
 	{
-		const recorded = text(join(root, "ffi"), `${route}.json`);
+		const kept = text(join(root, "ffi"), `${route}.json`);
 		const again = text(replay, `${route}.json`);
-		if(again !== recorded)
+		if(again !== kept)
 		{
-			const [before, after] = [JSON.parse(recorded), JSON.parse(again)];
+			const [before, after] = [JSON.parse(kept), JSON.parse(again)];
 			const parts = Object.keys(before).filter(key => JSON.stringify(before[key]) !== JSON.stringify(after[key]));
 			assert.fail(`The ${route} replay differs in: ${parts.join(", ")}`);
 		}
-		const replayed = JSON.parse(text(replay, `${route}-php.json`));
-		if(replayed.php === builds.php) assert.deepEqual(replayed, builds);
-		else report += `; ${route} replayed on PHP ${replayed.php}, recorded on ${builds.php}`;
+		// The second PHP is optional and may be another patch release. It already
+		// had to observe what the first one did, so only its version is reported.
+		const { sameOn: second, ...replayed } = JSON.parse(text(replay, `${route}-php.json`));
+		const { sameOn: recordedSecond, ...recorded } = builds;
+		if(replayed.php === recorded.php) assert.deepEqual(replayed, recorded);
+		else report += `; ${route} replayed on PHP ${replayed.php}, recorded on ${recorded.php}`;
+		if(second !== recordedSecond) report += `; ${route} second PHP ${second ?? "none"}, recorded ${recordedSecond ?? "none"}`;
 	}
 	report += "; replay matches";
 }
