@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "types": [
+    {
+      "id": "lean:Closed.T0ae97b0d616a621a3edb25bfe9d2e0729d25ee45c0d75b5d96048093480b8f15",
+      "name": "EntriesTreeXa5cab6a4da16",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "0ae97b0d616a621a3edb25bfe9d2e0729d25ee45c0d75b5d96048093480b8f15",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Closed.T2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68",
+      "name": "Width4NatXbd3b5ba6c46a",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Closed.T4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "name": "BoxNatX147a015d954d",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Closed.T55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49",
+      "name": "LeftNatX6e43cc965486",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Closed.T691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2",
+      "name": "Width3NatX10ea96993390",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Closed.T731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f",
+      "name": "EqBoxStringtoBEqX69293ace6600",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Closed.T94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3",
+      "name": "RightNatXacdd2451aa4a",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Closed.T95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+      "name": "ChainNatX4714c02ae5a1",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Closed.Tdd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee",
+      "name": "BoxBoxNatXa3d2fa259440",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "dd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Closed.Tec91617d002feba83d1745785e1ebe721c9e4f64e8cee05b9c9b4957557bacf1",
+      "name": "ChildrenOutlineXe1ad25684518",
+      "role": "generated",
+      "source": null,
+      "type": {
+        "id": "ec91617d002feba83d1745785e1ebe721c9e4f64e8cee05b9c9b4957557bacf1",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.A",
+      "name": "A",
+      "role": "alias",
+      "source": "Probe.A",
+      "type": {
+        "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.B",
+      "name": "B",
+      "role": "alias",
+      "source": "Probe.B",
+      "type": {
+        "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.CheckedNat",
+      "name": "CheckedNat",
+      "role": "alias",
+      "source": "Probe.CheckedNat",
+      "type": {
+        "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.Even",
+      "name": "Even",
+      "role": "declaration",
+      "source": "Probe.Even",
+      "type": {
+        "id": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.LeftNat",
+      "name": "LeftNat",
+      "role": "alias",
+      "source": "Probe.LeftNat",
+      "type": {
+        "id": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.NatChain",
+      "name": "NatChain",
+      "role": "alias",
+      "source": "Probe.NatChain",
+      "type": {
+        "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.NatChild",
+      "name": "NatChild",
+      "role": "alias",
+      "source": "Probe.NatChild",
+      "type": {
+        "id": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.NatParent",
+      "name": "NatParent",
+      "role": "alias",
+      "source": "Probe.NatParent",
+      "type": {
+        "id": "be041e11cfa9ae88da2ba2d3dc9618e7cd3646c41d4cd905139df76e2942d1dd",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.Nested.Tree",
+      "name": "NestedTree",
+      "role": "declaration",
+      "source": "Probe.Nested.Tree",
+      "type": {
+        "id": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.Odd",
+      "name": "Odd",
+      "role": "declaration",
+      "source": "Probe.Odd",
+      "type": {
+        "id": "acfe218a5636ffdabe83950bdb5a3649f8177c0440ca7428a67522cc8f5c535e",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.Outline",
+      "name": "Outline",
+      "role": "declaration",
+      "source": "Probe.Outline",
+      "type": {
+        "id": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.RightNat",
+      "name": "RightNat",
+      "role": "alias",
+      "source": "Probe.RightNat",
+      "type": {
+        "id": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.TextChain",
+      "name": "TextChain",
+      "role": "alias",
+      "source": "Probe.TextChain",
+      "type": {
+        "id": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.Tree",
+      "name": "Tree",
+      "role": "declaration",
+      "source": "Probe.Tree",
+      "type": {
+        "id": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.TreeBox",
+      "name": "TreeBox",
+      "role": "alias",
+      "source": "Probe.TreeBox",
+      "type": {
+        "id": "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.TreeEntries",
+      "name": "TreeEntries",
+      "role": "alias",
+      "source": "Probe.TreeEntries",
+      "type": {
+        "id": "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568",
+        "kind": "application"
+      }
+    },
+    {
+      "id": "lean:Probe.TreeTag",
+      "name": "TreeTag",
+      "role": "alias",
+      "source": "Probe.TreeTag",
+      "type": {
+        "id": "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a",
+        "kind": "application"
+      }
+    }
+  ],
+  "functions": [
+    {
+      "id": "lean:Cases.nestedBox",
+      "name": "nestedBox",
+      "signature": "86b45271aabedf49f78b689f991d0d363a91c4c9359bdebce9a81c905c418d64",
+      "site": "Cases.nestedBox"
+    },
+    {
+      "id": "lean:Cases.ordered",
+      "name": "ordered",
+      "signature": "b872046592f3ea5d446febf119d2bddcc66ba04d318cc2ad0c661aa3d60f3550",
+      "site": "Cases.ordered"
+    },
+    {
+      "id": "lean:Cases.resultOnly",
+      "name": "resultOnly",
+      "signature": "35397c865e406d2abd85b5e7e25408177f8043edc2abf18ce57dfb35089b6751",
+      "site": "Cases.resultOnly"
+    },
+    {
+      "id": "lean:Cases.standard",
+      "name": "standard",
+      "signature": "903e1666594c03d50e8c6a9a695dd04c70ef737d94cbc4d9fc4aea3e383c6760",
+      "site": "Cases.standard"
+    },
+    {
+      "id": "lean:Cases.swapAliases",
+      "name": "swapAliases",
+      "signature": "ea3eb01b7f03bc1dee8417c51270988410ff251fa6b9bc8a3fa7d0abd23d3df6",
+      "site": "Cases.swapAliases"
+    },
+    {
+      "id": "lean:Cases.twice",
+      "name": "twice",
+      "signature": "ddaf14bf10386c4120798f2af0be8d64b27ec8ac6c8485ed53026e845e3a2875",
+      "site": "Cases.twice"
+    },
+    {
+      "id": "lean:Cases.width3",
+      "name": "width3",
+      "signature": "ab628b869080dcd460c9fff62975b666b01a539455b3f7867fbeca2b0e9c2a44",
+      "site": "Cases.width3"
+    },
+    {
+      "id": "lean:Cases.width4",
+      "name": "width4",
+      "signature": "9e26d79f463d476cda71ab6573924ef26d574df6ea1c239aa3c5b1556dea9fa4",
+      "site": "Cases.width4"
+    },
+    {
+      "id": "lean:Probe.Nested.nested",
+      "name": "nested",
+      "signature": "2dbc59a6211a1389d59406e2d0a9d23e5bf252004881f26f7d81def835027489",
+      "site": "Probe.Nested.nested"
+    },
+    {
+      "id": "lean:Probe.bare",
+      "name": "bare",
+      "signature": "cd0144edaf488d8f16b21e824f5bc29050ef72e5ddac680d14e0ef806102eca6",
+      "site": "Probe.bare"
+    },
+    {
+      "id": "lean:Probe.both",
+      "name": "both",
+      "signature": "40c3bea8a1c4281f7ed91a5f77cd355e02ae7c723878cd9ee1c2050450f1f4bd",
+      "site": "Probe.both"
+    },
+    {
+      "id": "lean:Probe.box",
+      "name": "box",
+      "signature": "6303e42f81a72609158893221233bd0c4dfd977ccb516fe26c491f61baa2eb5a",
+      "site": "Probe.box"
+    },
+    {
+      "id": "lean:Probe.checked",
+      "name": "checked",
+      "signature": "c7ad259a4cb734b76b1729f776106b92663cb41ac256d2bea494f64b1b8ebb98",
+      "site": "Probe.checked"
+    },
+    {
+      "id": "lean:Probe.directChain",
+      "name": "directChain",
+      "signature": "b3d7be3c9b27627d82175d3e5c093b02afacb882576b595d0f15cfebfc1f8ad5",
+      "site": "Probe.directChain"
+    },
+    {
+      "id": "lean:Probe.entries",
+      "name": "entries",
+      "signature": "4f0438d840924b0efbf3664722d716c4264820d24f32ca92b2a1223796103e3a",
+      "site": "Probe.entries"
+    },
+    {
+      "id": "lean:Probe.first",
+      "name": "first",
+      "signature": "4cd7ec580632b524009408b93f2d3d163fb0d92192b0430e5859e7684b66994f",
+      "site": "Probe.first"
+    },
+    {
+      "id": "lean:Probe.inherited",
+      "name": "inherited",
+      "signature": "90ec04cb2e5d0daa9afe6eae5475e1bff6ac64609a4cb957a8eb5c29b0a2414d",
+      "site": "Probe.inherited"
+    },
+    {
+      "id": "lean:Probe.left",
+      "name": "left",
+      "signature": "85f64fa3d7067832f57770f8eae4580760527bd8b6647c10940321b0f0307da0",
+      "site": "Probe.left"
+    },
+    {
+      "id": "lean:Probe.natChain",
+      "name": "natChain",
+      "signature": "7a704b7f8cdcefeb16617540aa9688dbc3a2c5030241e6cac7b6eaac34b48794",
+      "site": "Probe.natChain"
+    },
+    {
+      "id": "lean:Probe.outline",
+      "name": "outline",
+      "signature": "2d6ebe4794979db30204c0f4f9c825893b4e285f4e9c7de9ebce55e7797cd2ad",
+      "site": "Probe.outline"
+    },
+    {
+      "id": "lean:Probe.phantom",
+      "name": "phantom",
+      "signature": "3067c7d6154fc44f5bc1adc21fd72bfb1013f4d219e5c4e59f65f77bcbf47c70",
+      "site": "Probe.phantom"
+    },
+    {
+      "id": "lean:Probe.repeated",
+      "name": "repeated",
+      "signature": "1d37b2d9e9f9ccf33e86ff9b1ace8745bf4b426ddfb31f94eebfc45912e41ce5",
+      "site": "Probe.repeated"
+    },
+    {
+      "id": "lean:Probe.right",
+      "name": "right",
+      "signature": "8665fc3f07fcbbaca27e88c2d75012c52ecc66ed4b403b8b114808c365d3599d",
+      "site": "Probe.right"
+    },
+    {
+      "id": "lean:Probe.second",
+      "name": "second",
+      "signature": "74b7d3e7d11a14c2b466b3f56117418e32f8e051d117e8df8783e6b3465bf4a0",
+      "site": "Probe.second"
+    },
+    {
+      "id": "lean:Probe.textChain",
+      "name": "textChain",
+      "signature": "f0143172562699a9a3df069af2db1666d60cd5cc04ca5f4e23db93824372aa31",
+      "site": "Probe.textChain"
+    },
+    {
+      "id": "lean:Probe.tree",
+      "name": "tree",
+      "signature": "c6e283e03fede3d1b2760d16ef76da7734eb05e01fc39bada8a2f0508c7c115e",
+      "site": "Probe.tree"
+    }
+  ]
+}

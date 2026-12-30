@@ -2,7 +2,7 @@
 
 **VO #2627 · 30 December 2026 · Revised implementation plan**
 
-**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 and M2 passed under #2628 and #2631. M3 covers stable public names and reviewed Binding IR under #2664.
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M3 passed under #2628, #2631 and #2664. Next is M4 under #2665 for installed copies in JavaScript, strict TypeScript and C11.
 
 ## What changed
 
@@ -77,7 +77,7 @@ Close identical applications by reference and analyze strongly connected compone
 
 ## M3 · Stabilize public names and reviewed Binding IR
 
-**VO #2664** · Next after the completed diagnostic graph in M2.
+**VO #2664** · Completed under #2672 and #2673. Both routes agree on 26 declarations and 43 closed keys. All 17 source contexts passed using the verified echoBox spelling for Rust and defaults elsewhere. Perl keeps the original Lean function name. All 24 legacy documents retained their canonical bytes. See `research/vo2627/m3/README.md` for the replay and limits.
 
 Map each public site to its verified closed key. Keep old explicit aliases, public IDs, constructor selections and parent choices. Pin a deterministic naming algorithm for unnamed applications, allow verified author overrides, and compare independently authored reviews with fresh Lean facts.
 
@@ -95,7 +95,7 @@ Preserve existing copied v3 and owned v4 validators and bytes. For signatures ex
 
 ## M4 · Qualify installed copies with intact wrappers
 
-**VO #2665** · Requires M3.
+**VO #2665** · Next after M3. Installed behavior remains unqualified.
 
 Prove the first end-to-end path in Node JavaScript, strict TypeScript and C. Preserve record fields, copy semantics and all old entry points. Use acyclic or graph codecs only where validation, word width, layout, limits and cleanup agree.
 

@@ -1,0 +1,281 @@
+{
+  "scope": "source-only",
+  "profiles": [
+    {
+      "selection": "default",
+      "profile": "perl",
+      "status": "matched",
+      "box": "box",
+      "strings": 2,
+      "outputDigest": "87607ed5142761c4f7e2333c948f9e6d9eed6640e8b630719e1df989ba4e304b"
+    },
+    {
+      "selection": "default",
+      "profile": "node-javascript",
+      "status": "matched",
+      "box": "box",
+      "strings": 8,
+      "outputDigest": "e2ace2f2d10e1c8a91acfe2e83dba249773db430df9dcfa5e6db04479d459685"
+    },
+    {
+      "selection": "default",
+      "profile": "node-typescript",
+      "status": "matched",
+      "box": "box",
+      "strings": 8,
+      "outputDigest": "e2ace2f2d10e1c8a91acfe2e83dba249773db430df9dcfa5e6db04479d459685"
+    },
+    {
+      "selection": "default",
+      "profile": "browser-javascript",
+      "status": "matched",
+      "box": "box",
+      "strings": 8,
+      "outputDigest": "e2ace2f2d10e1c8a91acfe2e83dba249773db430df9dcfa5e6db04479d459685"
+    },
+    {
+      "selection": "default",
+      "profile": "browser-react",
+      "status": "matched",
+      "box": "box",
+      "strings": 8,
+      "outputDigest": "e2ace2f2d10e1c8a91acfe2e83dba249773db430df9dcfa5e6db04479d459685"
+    },
+    {
+      "selection": "default",
+      "profile": "browser-worker",
+      "status": "matched",
+      "box": "box",
+      "strings": 8,
+      "outputDigest": "e2ace2f2d10e1c8a91acfe2e83dba249773db430df9dcfa5e6db04479d459685"
+    },
+    {
+      "selection": "default",
+      "profile": "php-native",
+      "status": "matched",
+      "box": "box",
+      "strings": 3,
+      "outputDigest": "4c8491baf13fca5aa38a34dcbad9dea9dca443111422daa2decaf05f1130ed47"
+    },
+    {
+      "selection": "default",
+      "profile": "php-wasm",
+      "status": "matched",
+      "box": "box",
+      "strings": 3,
+      "outputDigest": "4c8491baf13fca5aa38a34dcbad9dea9dca443111422daa2decaf05f1130ed47"
+    },
+    {
+      "selection": "default",
+      "profile": "dotnet",
+      "status": "matched",
+      "box": "Box",
+      "strings": 3,
+      "outputDigest": "9041b83f5c3f87c03b57e7d37ee8dc13feba0bdf85e8e98b090aafe31bbed6e8"
+    },
+    {
+      "selection": "default",
+      "profile": "java",
+      "status": "matched",
+      "box": "box",
+      "strings": 38,
+      "outputDigest": "0a7c4161407ff752a0a65e35f6c5ac6eb1f6671ac88482390e0ac2f0f84c46c5"
+    },
+    {
+      "selection": "default",
+      "profile": "kotlin",
+      "status": "matched",
+      "box": "box",
+      "strings": 41,
+      "outputDigest": "e256f80067e0c8570d1a431df1a54e96954ee2841e59f0c4894a8aff080b533d"
+    },
+    {
+      "selection": "default",
+      "profile": "ruby",
+      "status": "matched",
+      "box": "box",
+      "strings": 4,
+      "outputDigest": "a0e41697e82fc9d5ecbdf2646c1a985a96da065258fca045eb51e54bb1aa8541"
+    },
+    {
+      "selection": "default",
+      "profile": "python",
+      "status": "matched",
+      "box": "box",
+      "strings": 3,
+      "outputDigest": "78c2ce95c2ffafed3bd2e94775894c76d6eb41d592a3ef0cbb6dad23718d0996"
+    },
+    {
+      "selection": "default",
+      "profile": "rust",
+      "status": "refused",
+      "error": {
+        "code": "keyword",
+        "path": "Probe.box",
+        "otherPath": "keyword:rust:box"
+      }
+    },
+    {
+      "selection": "default",
+      "profile": "c",
+      "status": "matched",
+      "box": "box",
+      "strings": 7,
+      "outputDigest": "094b77b4602638f02c14935e6f3c8a5729f5685b5fe3623480aaf5ed4160296e"
+    },
+    {
+      "selection": "default",
+      "profile": "cpp",
+      "status": "matched",
+      "box": "box",
+      "strings": 1,
+      "outputDigest": "ca85103550557c36d203808a8993290b1a788cb08b9a8593641dff13b38d4974"
+    },
+    {
+      "selection": "default",
+      "profile": "wit-wasi",
+      "status": "matched",
+      "box": "box",
+      "strings": 4,
+      "outputDigest": "63f6d569beb4890f6fd8eb785153065a1c16b5fc843f8cc9beb21358440e31c1"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "perl",
+      "status": "refused",
+      "error": {
+        "code": "unsupported-override",
+        "path": "Probe.box",
+        "otherPath": "rule:perl:declaration"
+      }
+    },
+    {
+      "selection": "echoBox",
+      "profile": "node-javascript",
+      "status": "matched",
+      "box": "echoBox",
+      "strings": 8,
+      "outputDigest": "1c7264f7fa6649de745eef8bb1251ba51896d3edd2dfdb5ffa63b8eaab62e598"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "node-typescript",
+      "status": "matched",
+      "box": "echoBox",
+      "strings": 8,
+      "outputDigest": "1c7264f7fa6649de745eef8bb1251ba51896d3edd2dfdb5ffa63b8eaab62e598"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "browser-javascript",
+      "status": "matched",
+      "box": "echoBox",
+      "strings": 8,
+      "outputDigest": "1c7264f7fa6649de745eef8bb1251ba51896d3edd2dfdb5ffa63b8eaab62e598"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "browser-react",
+      "status": "matched",
+      "box": "echoBox",
+      "strings": 8,
+      "outputDigest": "1c7264f7fa6649de745eef8bb1251ba51896d3edd2dfdb5ffa63b8eaab62e598"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "browser-worker",
+      "status": "matched",
+      "box": "echoBox",
+      "strings": 8,
+      "outputDigest": "1c7264f7fa6649de745eef8bb1251ba51896d3edd2dfdb5ffa63b8eaab62e598"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "php-native",
+      "status": "matched",
+      "box": "echo_box",
+      "strings": 3,
+      "outputDigest": "4c8491baf13fca5aa38a34dcbad9dea9dca443111422daa2decaf05f1130ed47"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "php-wasm",
+      "status": "matched",
+      "box": "echo_box",
+      "strings": 3,
+      "outputDigest": "4c8491baf13fca5aa38a34dcbad9dea9dca443111422daa2decaf05f1130ed47"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "dotnet",
+      "status": "matched",
+      "box": "EchoBox",
+      "strings": 3,
+      "outputDigest": "9041b83f5c3f87c03b57e7d37ee8dc13feba0bdf85e8e98b090aafe31bbed6e8"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "java",
+      "status": "matched",
+      "box": "echoBox",
+      "strings": 38,
+      "outputDigest": "0a7c4161407ff752a0a65e35f6c5ac6eb1f6671ac88482390e0ac2f0f84c46c5"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "kotlin",
+      "status": "matched",
+      "box": "echoBox",
+      "strings": 41,
+      "outputDigest": "e256f80067e0c8570d1a431df1a54e96954ee2841e59f0c4894a8aff080b533d"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "ruby",
+      "status": "matched",
+      "box": "echo_box",
+      "strings": 4,
+      "outputDigest": "a0e41697e82fc9d5ecbdf2646c1a985a96da065258fca045eb51e54bb1aa8541"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "python",
+      "status": "matched",
+      "box": "echo_box",
+      "strings": 3,
+      "outputDigest": "78c2ce95c2ffafed3bd2e94775894c76d6eb41d592a3ef0cbb6dad23718d0996"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "rust",
+      "status": "matched",
+      "box": "echo_box",
+      "strings": 1,
+      "outputDigest": "482702124f6945bbbd544407aed369e993dc34774418e2d309aef466dbcad277"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "c",
+      "status": "matched",
+      "box": "echo_box",
+      "strings": 7,
+      "outputDigest": "fb44c6829c4920ef8640127fc3afcc58688dccd030c3d9ec7f786ac1cdc5fc4f"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "cpp",
+      "status": "matched",
+      "box": "echo_box",
+      "strings": 1,
+      "outputDigest": "ca85103550557c36d203808a8993290b1a788cb08b9a8593641dff13b38d4974"
+    },
+    {
+      "selection": "echoBox",
+      "profile": "wit-wasi",
+      "status": "matched",
+      "box": "echo-box",
+      "strings": 4,
+      "outputDigest": "40cf35f306a22f06f600a2bdb0a098bfe192a8506e22cb56c46b4925490ed756"
+    }
+  ]
+}
