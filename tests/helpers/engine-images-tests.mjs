@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { qualify, browserEngines, engineOutputs, expectedClients, scenarios, stages } from "../../scripts/lib/engine-acceptance.mjs";
 import { prepareEngineProject } from "../../scripts/lib/engine-consumers.mjs";
 import { approvedQualification, importPins } from "../../scripts/lib/engine-promotion.mjs";
+import { createDiagnostic, describeFailure, failedCommandLog } from "../../scripts/lib/engine-failure.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -17,6 +18,7 @@ import test from "node:test";
 import { readExportConfiguration } from "../../src/analyze/export-configuration.mjs";
 import { runDockerComponentEngine } from "../../src/build/canonical-build.mjs";
 import { imageEngines, engineDefinitionFiles, engineDefinitionSha256, engineImagePinsPath, selectEngineImage } from "../../src/build/engine-images.mjs";
+import { processBuildRunner } from "../../src/build/process-runner.mjs";
 
 const read = path => readFile(path, "utf8");
 
@@ -395,4 +397,57 @@ test("native engines isolate Cargo state on both clean builds and resolve the MS
 	assert.ok(images.includes('[ "native-build-engine-managed" "native-build-engine-full" ]'));
 	assert.ok(images.includes("'root:x:0:0:root:/root:/bin/sh' > etc/passwd"));
 	assert.ok(images.includes("'root:x:0:' > etc/group"));
+});
+
+test("a failed installed client reports its exit status and its own bounded, sanitized output", async t => {
+	const work = await mkdtemp(join(tmpdir(), "engine-failure-"));
+	t.after(() => rm(work, { recursive: true, force: true }));
+	const home = "/private/runner-home";
+	const diagnostic = createDiagnostic([[work, "<work>"], [home, "<home>"]], 600);
+	// What Cargo prints when an offline build cannot resolve a registry crate,
+	// after enough earlier output to overflow the limit, with terminal colors.
+	const script = [
+		'process.stdout.write("Compiling\\n");'
+		, 'process.stderr.write("x".repeat(9000) + "\\n");'
+		, 'process.stderr.write("\\u001b[1m\\u001b[31merror\\u001b[0m: no matching package named `num-bigint` found\\r\\n");'
+		, `process.stderr.write("required by ${work}/rust/vendor and ${home}/.cargo\\n");`
+		, "process.exit(101);"
+	].join("");
+	// Run it from a file, so the arguments in the report name paths only.
+	await writeFile(join(work, "fail.mjs"), script);
+	const thrown = await processBuildRunner.capture({
+		command: process.execPath
+		, args: [join(work, "fail.mjs"), join(work, "argument")]
+		, cwd: work
+		, env: { PATH: process.env.PATH, LEAN_BRIDGE_PRIVATE_SETTING: "never-print-this" }
+	}).then(() => null, error => error);
+	assert.equal(thrown?.code, "build-command-failed");
+	// The runner's message alone names no cause, which is all the report used to keep.
+	assert.doesNotMatch(thrown.message, /num-bigint/u);
+	for(const error of [thrown, new Error("Installed client failed", { cause: thrown })])
+	{
+		const failure = describeFailure(error, diagnostic);
+		assert.equal(failure.process.exitCode, 101);
+		assert.equal(failure.process.signal, null);
+		assert.equal(failure.process.stdout, "Compiling\n");
+		assert.match(failure.process.stderr, /error: no matching package named `num-bigint` found\nrequired by <work>\/rust\/vendor and <home>\/\.cargo\n$/u);
+		assert.equal(failure.process.args, "<work>/fail.mjs <work>/argument");
+		assert.ok(failure.process.stderr.length <= 600);
+		const text = JSON.stringify(failure);
+		for(const hidden of [work, home, "never-print-this", "LEAN_BRIDGE_PRIVATE_SETTING", "\\u001b", "\\r"])
+			assert.ok(!text.includes(hidden), hidden);
+		const log = failedCommandLog("rust", failure);
+		assert.match(log, /^rust: .* ended with exit status 101\n--- stderr\n/u);
+		assert.match(log, /no matching package named `num-bigint` found/u);
+	}
+	// An error that names no command adds nothing and prints no command block.
+	const plain = describeFailure(new Error("differs"), diagnostic);
+	assert.deepEqual(plain, { message: "differs", output: "", stderr: "" });
+	assert.equal(failedCommandLog("rust", plain), null);
+	const killed = describeFailure({ message: "stopped", details: { command: "cargo", args: ["build"], exitCode: null, signal: "SIGKILL", stderr: "", stdout: "", stderrTruncated: true } }, diagnostic);
+	assert.match(failedCommandLog("rust", killed), /ended with signal SIGKILL\n--- stderr \(earlier output dropped\)\n\(empty\)/u);
+	// The hosted check must use this description for every failed row.
+	const check = await read("scripts/check-engine-image.mjs");
+	assert.ok(check.includes("const failure={...describeFailure(error,diagnostic)"));
+	assert.ok(check.includes("const command=failedCommandLog(scenario,failure);"));
 });

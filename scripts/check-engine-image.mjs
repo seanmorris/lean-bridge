@@ -10,6 +10,7 @@ import {promisify} from "node:util";
 import {engineDefinitionSha256,readEngineImagePins} from "../src/build/engine-images.mjs";
 import {engineOutputs,scenarios} from "./lib/engine-acceptance.mjs";
 import {prepareEngineProject,runConsumers} from "./lib/engine-consumers.mjs";
+import {createDiagnostic,describeFailure,failedCommandLog} from "./lib/engine-failure.mjs";
 
 const execute=promisify(execFile);
 const json=async path=>JSON.parse(await readFile(path,"utf8"));
@@ -64,7 +65,7 @@ const inspect=async (root,transport)=>{
 
 // Read the gate before the per-scenario finally removes it. Only retain the
 // failure and completed build names, never the invocation environment.
-const diagnostic=value=>String(value??"").replaceAll(work,"<work>").replaceAll(process.env.HOME,"<home>").slice(-3000);
+const diagnostic=createDiagnostic([[work,"<work>"],[process.env.HOME,"<home>"]]);
 const failedGates=async directory=>{
 	const failed=[];
 	for(const transport of ["docker","nix"])
@@ -198,13 +199,15 @@ exec ${docker} "$@"
 		{
 			// The CLI puts diagnostics before progress events and may summarize process
 			// failures. Preserve the engine's last diagnostic before removing the scratch tree.
-			const failure={message: diagnostic(error.message.slice(0,1500))
-				, output: diagnostic(error.stdout?.slice(0,2500))
-				, stderr: diagnostic(error.stderr)
+			// An installed client's compiler reports through the build runner, which keeps
+			// the exit status and output in the error's details, not on the error itself.
+			const failure={...describeFailure(error,diagnostic)
 				, engine: diagnostic(await readFile(join(audit,"engine.stderr"),"utf8"))
 				, nix: diagnostic(await readFile(join(audit,"nix.stderr"),"utf8"))
 				, gates: await failedGates(directory)};
 			console.error(scenario,JSON.stringify(failure));
+			const command=failedCommandLog(scenario,failure);
+			if(command!==null)console.error(command);
 			report.rows.push({scenario,targets,status: "failed",failure});
 		}
 		finally
