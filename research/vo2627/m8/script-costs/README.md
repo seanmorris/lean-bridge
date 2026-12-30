@@ -107,7 +107,7 @@ The read after a failure took 40 to 65 microseconds in Ruby and 26 to 83 in Perl
 
 `bash run.sh check` verifies the recorded samples, the counters, and the tables with Python alone.
 
-`bash run.sh measure` installs each verified SDK in turn from the shared archives, installs the gem offline for each Ruby, builds the recorded Perl distribution for each Perl and link order, measures again, checks the new records, and prints their tables. Times differ from run to run, so the check is for the same workloads, answers, counters, and refusals. The recorded measurements took about 16 minutes. They used:
+`bash run.sh measure` installs each verified SDK in turn from the shared archives, installs the gem offline for each Ruby, builds the recorded Perl distribution for each Perl and link order, measures again, checks the new records, and prints their tables. Times differ from run to run, so the check is for the same workloads, answers, counters, and refusals. The recorded measurements took about 16 minutes. One full replay through this command took 1,033 seconds and passed that check. In it a child of an open root again read one leaf fastest in all 108 processes, and one snapshot read all 128 fastest in all 36 Ruby processes and in 68 of 72 Perl processes. Both used:
 
 ```
 RUBIES="/app/.toolchains/ruby33/bin/ruby /usr/bin/ruby" bash run.sh measure
