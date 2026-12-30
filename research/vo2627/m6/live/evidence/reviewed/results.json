@@ -1,0 +1,60 @@
+{
+  "route": "reviewed",
+  "component": "4c188587d581466a5b86b9792603fa01dea3a7a2567aee7f970c5ca36e180fa8",
+  "request": "1301820a1839c42c4afe9ea1f56ae12e19bb61c07c25412fb58e72f73832dfef",
+  "copyBeforeAndAfter": true,
+  "refused": [
+    "c/component.json",
+    "c/include/probe-graph-types.h",
+    "c/include/views.h",
+    "c/lib/views.o",
+    "c/receipt.json",
+    "c/request.json",
+    "node/component.json",
+    "node/index.d.mts",
+    "node/index.mjs",
+    "node/package.json",
+    "node/receipt.json",
+    "node/request.json",
+    "node/session",
+    "node/validators.mjs",
+    "runtime/package.json",
+    "runtime/runtime.mjs",
+    "copy/node.tgz",
+    "copy/c.tgz",
+    "copy/runtime.tgz",
+    "foreign release"
+  ],
+  "results": [
+    {
+      "host": "c",
+      "checks": 2896,
+      "rejected": 332
+    },
+    {
+      "host": "js",
+      "checks": 58,
+      "rejected": 46,
+      "stats": {
+        "owners": 0,
+        "live": 0,
+        "snapshots": 26,
+        "passes": 7,
+        "allocations": 0
+      },
+      "worker": "closed"
+    },
+    {
+      "host": "ts",
+      "checks": 11,
+      "expectedErrors": 8,
+      "stats": {
+        "owners": 0,
+        "live": 0,
+        "snapshots": 7,
+        "passes": 1,
+        "allocations": 0
+      }
+    }
+  ]
+}

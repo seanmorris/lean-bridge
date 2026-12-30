@@ -2,13 +2,13 @@
 
 **VO #2627 · 30 December 2026 · Revised implementation plan**
 
-**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M5 and the independent M7 evaluation passed. Installed evidence covers ordinary and reviewed copies and selected dictionaries in Node JavaScript, strict TypeScript and C11 on Linux x86-64. M6 is in progress. M8 still needs live View evidence.
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M5 and the independent M7 evaluation passed. Both authoring routes passed installed copy, dictionary and live View checks in Node JavaScript, strict TypeScript and C11 on Linux x86-64. M6 still needs generated browser, React and browser worker results for Ticket and YAML. M8 remains open.
 
 ## What changed
 
 Recursive applications need a stable identity before the compiler can authorize a nested dictionary. The research in #2662 found that nine of 23 signatures passed ordinary extraction, but only six passed review. Even Phantom Tree failed on the recursive argument, despite storing only a count. This changes the order proposed in note #210. Its acceptance criteria still apply.
 
-The package preview at `81450fe` demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at `407abaf` put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated live View API and the full profile matrix still need installed verification.
+The package preview at `81450fe` demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at `407abaf` put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated Linux companion now covers seven selected sites. The three browser engines and the full profile matrix still need verification.
 
 ## Approved architecture
 
@@ -33,7 +33,7 @@ The package preview at `81450fe` demonstrates the earlier Ticket and YAML protot
 | [M7 · #2667](#m7) | Evaluate transparent transport separately from depth | M4 only |
 | [M8 · #2649](#m8) | Qualify all 17 installed consumer profiles | M5 and M6 |
 
-M5 passed for selected copies. Live dictionary edits still require M6. M7 retained the preserved transport for M8. The depth proposal stays with #2600.
+M5 passed for selected copies. M6 passed Linux checks for live edits at three selected dictionary sites. M7 retained the preserved transport for M8. The depth proposal stays with #2600.
 
 The VO parent shows cumulative progress from earlier work. Decision #2663 controls whether engineering starts. Each milestone below names the evidence required for acceptance. Prior prototypes count only for the operations and versions they tested.
 
@@ -135,7 +135,7 @@ Bind the projection and capabilities to the measured component and package recei
 
 ## M6 · Qualify live Views, borrowing and immutable edits
 
-**VO #2634** · In progress under #2630. A seven-site negotiation draft refused 50 altered messages and eight installed copy packages. The positive handshake uses test bytes. Generated live operations, lifecycle and browser tests remain open. See `research/vo2627/m6/README.md`. M5 also applies to dictionary operations.
+**VO #2634** · The Linux controls passed under #2630, #2633, #2635, #2636, #2637, #2639 and #2680. Four clean installations exercised all seven selected sites. Each passed 2,896 C assertions, 58 JS checks plus 46 expected rejections, eight TypeScript compile-time refusals and 11 checks on the emitted JS. All 20 package substitutions were refused per installation. The 80 paired comparisons favored a child read for one leaf and a snapshot for all 128. See `research/vo2627/m6/live/README.md`. Browser, React and browser worker results remain open under #2679. M5 also applies to dictionary operations.
 
 Add an explicit companion capability. Keep copies as the default. Reuse only semantics demonstrated by both Ticket and YAML. Root results before exposure, preserve stable live identities on pass-back, and authenticate every read, edit and release. Existing prototypes are controls for the generated implementations.
 

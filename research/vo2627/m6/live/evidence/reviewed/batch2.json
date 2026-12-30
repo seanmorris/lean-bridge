@@ -1,0 +1,508 @@
+{
+  "batch": 2,
+  "setupMs": 17.170894999999994,
+  "residentBefore": 71757824,
+  "residentAfter": 90415104,
+  "warmup": [
+    {
+      "mode": "copy",
+      "ms": 6.954597000000007,
+      "snapshots": 0,
+      "live": 0
+    },
+    {
+      "mode": "snapshot",
+      "ms": 4.356166999999999,
+      "snapshots": 1,
+      "live": 0
+    },
+    {
+      "mode": "children",
+      "ms": 37.274263000000005,
+      "snapshots": 128,
+      "live": 0
+    }
+  ],
+  "samples": [
+    {
+      "round": 0,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 7.083767000000009,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 6.2235119999999995,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 4.896343000000002,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 8.847158000000007,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 7.835318999999998,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 23.470046999999994,
+          "snapshots": 128,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 1.8112150000000042,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 6.602685999999977,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 2.0095300000000123,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 1.4792500000000075,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 5.841526999999985,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 19.052031999999997,
+          "snapshots": 128,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 1.234614999999991,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 6.577179000000001,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 8.771107999999998,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 25.573951000000022,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 5.41301500000003,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.028209000000004,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 0.783239999999978,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 0.8978480000000104,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 6.795877000000019,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 16.066603999999984,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.3183589999999867,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 4.444368999999995,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 1.9170520000000124,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 0.5820469999999887,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 4.241447999999991,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 1.0762690000000248,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 14.295298000000003,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 4.884926000000007,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 10.824274000000003,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 1.0351830000000177,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.4920189999999707,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 72.42418799999996,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 15.017620999999963,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 0.8801689999999667,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 128.07824900000003,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.4614789999999402,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 0.8083269999999629,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 8.006934000000001,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.2010960000000068,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 17.007139000000052,
+          "snapshots": 128,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 2.071277000000009,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 5.02834299999995,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 0.6967440000000806,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 0.908046000000013,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 4.3110450000000355,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 16.38328200000001,
+          "snapshots": 128,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 0.6595580000000609,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 5.969712999999956,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.121801000000005,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 17.40921400000002,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 4.489327000000003,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 0.8932290000000194,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 0.5548380000000179,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 0.62361599999997,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 5.1863349999999855,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 13.720622000000049,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.8080090000000837,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 8.265088999999989,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,14 +1,14 @@
-# M6 · View negotiation in progress
+# M6 · Live Views and negotiated capabilities
 
-**VO #2630 · 30 December 2026**
+**VO #2634 · Linux controls passed · 30 December 2026**
 
-This is an executable proposal for the loader contract. The positive protocol example uses two explicit test byte strings. There is no live runtime, owner or handle in this milestone directory yet. The loader must still verify generated packages against independently approved measurements and actual runtime operations before enabling any View.
+[The Linux implementation](live/README.md) now generates and installs seven View operations on both authoring routes. The separate [protocol tests](check.mjs) still use two test byte strings to exercise negotiation in isolation. Installed clients verify measured runtime and component bytes against independent release records before use. Browser, React and browser worker verification remains open under #2679.
 
 ## Selection
 
-[The descriptor](contract.mjs) selects seven unary result sites from the authenticated M5 fixture. Each selection includes its exact parameter for pass-back. The proposed identity covers the binding, closed carrier, public alias and any site-specific dictionary projection. Ordinary pairs have no dictionary operations. The two Entries projections and HashMap retain distinct identities even when they share a carrier with an ordinary copy.
+[The descriptor](contract.mjs) selects seven unary result sites from the authenticated M5 fixture. Each selection includes its exact parameter for pass-back. The identity covers the binding, closed carrier, public alias and any site-specific dictionary projection. Ordinary pairs have no dictionary operations. The two Entries projections and HashMap retain distinct identities even when they share a carrier with an ordinary copy.
 
-| Result site | Proposed changes on a fresh root |
+| Result site | Supported changes on a fresh root |
 | --- | --- |
 | `Probe.checked` | Replace fields through `Probe.accept`. Reject a zero count. |
 | `Probe.tree` | Replace the variant or an array element. |
@@ -28,6 +28,8 @@ This is an executable proposal for the loader contract. The positive protocol ex
 
 A null request stays on the copy path. An explicit request must match the recomputed canonical descriptor, including its route, v5 IR, M5 projection, measured layout, lifetime and ordered operations. The independent approval pins the offered receipt, runtime and component. The offer must agree on every field even when its own digest is valid.
 
-The [protocol tests](evidence/protocol.json) reject 50 alterations across both routes. [Installed checks](evidence/install.json) additionally refuse all eight M4 and M5 C and Node copy archives as View releases. Node still copies after rejection. These controls test the selection and receipt boundary only. The generated positive installation, lifecycle, browser, C, worker and performance checks remain open.
+The [protocol tests](evidence/protocol.json) reject 50 alterations across both routes. [Installed checks](evidence/install.json) additionally refuse all eight M4 and M5 C and Node copy archives as View releases. Node still copies after rejection. The separate installed fixture covers positive admission, C11, JS, strict TypeScript, a Node worker and [paired timings](live/times.md). Each of four clean installations refused 20 further substitutions.
 
 Run `bash run.sh check` in this directory for the protocol comparison. For the eight real archive refusals, use `bash run.sh install` on the pinned Linux x86-64 Node executable. The combined replay ZIP supplies both sets. Set `COPIES` and `DICTIONARIES` to alternate M4 and M5 roots containing `ordinary1` and `reviewed1` if needed.
+
+Run `bash live/run.sh check` for the saved Linux evidence and `bash live/run.sh install` for both generated installations in the combined ZIP. See [the replay instructions](live/README.md#replay) for the toolchain and build mode.

@@ -2,7 +2,7 @@
 
 **VO #2627 · Local implementation evidence · 30 December 2026**
 
-[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). The first five milestones and the transport evaluation passed. The generated live View implementation and the final profile matrix are still open.
+[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). The first five milestones and the transport evaluation passed. The generated Linux View companion passed four installations. The browser checks and final profile matrix are still open.
 
 | Milestone | Evidence | Status |
 | --- | --- | --- |
@@ -11,7 +11,7 @@
 | [M3](m3/README.md) | Stable names and review across 17 source profiles | Passed |
 | [M4](m4/README.md) | Installed Node JavaScript, strict TypeScript and C11 copies | Passed on Linux x86-64 |
 | [M5](m5/README.md) | Installed, explicitly selected dictionary copies | Passed on Linux x86-64 |
-| [M6](m6/README.md) | Versioned negotiation draft and copy-only refusals | In progress |
+| [M6](m6/README.md) | [Seven installed live operations](m6/live/README.md), immutable edits, borrowing and [timings](m6/live/times.md) | Linux passed, browser verification open |
 | [M7](m7/README.md) | Physical conversion and depth boundaries | Retain wrappers and depth 128 |
 | [M8](implementation-plan.md#m8) | Qualification across 17 installed profiles | Awaiting M6 |
 
@@ -20,16 +20,18 @@
 Use Bash in this directory on Linux x86-64 with the recorded Node 22.24.0. The two commands below check saved evidence through M7. They need Python 3, GNU coreutils and util-linux.
 
 ```bash
-bash m6/run.sh check
+bash m6/live/run.sh check
 bash m7/run.sh check
 ```
 
-The combined ZIP also includes the M4 and M5 archive pairs, their external release records and the existing YAML parser. Installations run offline in disposable directories. Use the pinned Node executable, npm 10.9.9, GNU tar, GCC 12.2 and TypeScript 5.9.3. Set `TSC_JS` to the absolute path of `typescript/lib/tsc.js` if it is outside the checkout.
+The combined ZIP also includes the M4, M5 and M6 archives, their external release records and the existing YAML parser. Installations run offline in disposable directories. Use the pinned Node executable, npm 10.9.9, GNU tar, GCC 12.2 and TypeScript 5.9.3. Set `TSC_JS` to the absolute path of `typescript/lib/tsc.js` if it is outside the checkout.
 
 ```bash
 bash m4/run.sh install
 bash m5/run.sh install
 bash m6/run.sh install
+bash m6/live/run.sh install
+bash m6/live/run.sh measure
 bash m7/run.sh measure
 ```
 

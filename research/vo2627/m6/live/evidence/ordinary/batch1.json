@@ -1,0 +1,508 @@
+{
+  "batch": 1,
+  "setupMs": 19.043763,
+  "residentBefore": 71806976,
+  "residentAfter": 91246592,
+  "warmup": [
+    {
+      "mode": "copy",
+      "ms": 101.03574599999999,
+      "snapshots": 0,
+      "live": 0
+    },
+    {
+      "mode": "snapshot",
+      "ms": 8.480813000000012,
+      "snapshots": 1,
+      "live": 0
+    },
+    {
+      "mode": "children",
+      "ms": 29.408590999999973,
+      "snapshots": 128,
+      "live": 0
+    }
+  ],
+  "samples": [
+    {
+      "round": 0,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 1.1826979999999878,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 3.351980999999995,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 21.740605000000016,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 19.798016999999987,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 2.656678999999997,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 4.746792999999968,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 2.7625899999999888,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 2.931511999999998,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 6.031485999999973,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 1.5673809999999548,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 18.793784999999957,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 5.83595200000002,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 4.330374000000006,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 1.1112080000000333,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 4.470195999999987,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 12.153971000000013,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 20.425606999999957,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.4590630000000147,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 6.5530259999999885,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 2.2526550000000043,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 0.8929249999999911,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 6.476022,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.5873359999999934,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 14.245914999999968,
+          "snapshots": 128,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 1.6225869999999532,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 5.55429799999996,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 0.8015200000000391,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 0.794398000000001,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 6.990668000000028,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 21.74241999999998,
+          "snapshots": 128,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 0.9780900000000088,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 13.186125000000004,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 3.275199999999984,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 16.73751199999998,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 8.115705999999989,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.7053869999999733,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 0.9522450000000049,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.71578999999997,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 10.183298999999977,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "children",
+          "ms": 29.69828100000001,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.0092849999999771,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 10.611530000000016,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 1.254684999999995,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 1.0898079999999482,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 5.898428999999965,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "snapshot",
+          "ms": 1.4973949999999832,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 20.663066999999955,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "copy",
+          "ms": 4.971619000000032,
+          "snapshots": 0,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 11.017536999999948,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 1.1032719999999472,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 0.9949930000000222,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 51.63232100000005,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 22.213835000000017,
+          "snapshots": 128,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 0.9157750000000533,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "reads": 1,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 43.719559000000004,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 1.4083109999999124,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 0.7012349999999969,
+          "snapshots": 1,
+          "live": 0
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "reads": 128,
+      "times": [
+        {
+          "mode": "copy",
+          "ms": 10.963465000000042,
+          "snapshots": 0,
+          "live": 0
+        },
+        {
+          "mode": "snapshot",
+          "ms": 0.9247420000000375,
+          "snapshots": 1,
+          "live": 0
+        },
+        {
+          "mode": "children",
+          "ms": 17.43493000000001,
+          "snapshots": 128,
+          "live": 0
+        }
+      ]
+    }
+  ]
+}
