@@ -184,7 +184,7 @@ The six cases were timed nine times before the failures and nine times after. Th
 
 `bash run.sh check` verifies the recorded samples, the counters, the relations between the memory readings, and the tables with Python alone.
 
-`bash run.sh measure` installs both routes from their archives with `../php-wasm/install.py`, which checks each archive against its recorded release, measures again, checks the new records, and prints their tables. Times and Node's figures differ from run to run, so the check is for the same workloads, answers, counters, and refusals, and for the same relations between the memory readings. The recorded measurement took 618 seconds.
+`bash run.sh measure` installs both routes from their archives with `../php-wasm/install.py`, which checks each archive against its recorded release, measures again, checks the new records, and prints their tables. Times and Node's figures differ from run to run, so the check is for the same workloads, answers, counters, and refusals, and for the same relations between the memory readings. The recorded measurement took 618 seconds. One full replay through this command took 615 seconds and passed that check. In it a child of an open root again read one leaf fastest in all 36 processes, and one snapshot again read all 128 fastest in all 36. Its tables of the heap inside the Wasm memory equal the recorded ones digit for digit. The `php.ini` rows were again slower than the `dl()` rows in all 12 pairs, by 2% to 10%. Both runs used:
 
 ```
 PHP_WASM=/app/build/vo1224-gauge-replay.E03HUMTF/node_modules/php-wasm \
