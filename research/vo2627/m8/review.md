@@ -53,7 +53,7 @@ The [PHP FFI comparison](php-recovery/README.md) traced an excess of 65,280 byte
 | [React](browser/README.md) | Superseded effect retired, one current commit and verified unmount | JS heap shared with the page. The scan runs inside the active effect |
 | [Dedicated worker](browser/README.md) | Stop with a live root, restart in a fresh worker and verify the detached result | No worker heap counter. Termination discards the worker |
 | [WIT/WASI](wit/README.md) | Post-return, stale handles, fault recovery, fork refusal and store disposal | Process samples include Wasmtime and native Lean imports |
-| [PHP-Wasm](php-wasm/README.md) | Node.js and [headless Chromium](php-wasm-browser/README.md) agree on startup, dynamic loading, integer limits and abrupt ends | The PHP heap counters returned zero. Use a secure context in Chromium. Load both extensions before a visit and retire the instance on a fatal error |
+| [PHP-Wasm](php-wasm/README.md) | Node.js and [headless Chromium](php-wasm-browser/README.md) agreed on the 2,402 checks. A separate recursion probe differed on whether the harness attempted a refresh | The PHP heap counters returned zero. Use a secure context in Chromium. Load both extensions before a visit and retire the instance on a fatal error |
 
 ## Remaining acceptance checks
 

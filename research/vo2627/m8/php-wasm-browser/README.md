@@ -2,9 +2,17 @@
 
 **VO #2651 · 30 December 2026 · headless Chromium 151.0.7922.34, PHP-Wasm 0.1.0, Linux x86-64**
 
-The wasm32 packages of both authoring routes ran inside PHP 8.4.1 in headless Chromium, through `PhpWeb`. The package archives, the PHP client, and the callers are those of [`../php-wasm`](../php-wasm/README.md), unchanged. For each route the record Chromium wrote is, byte for byte, the record the same callers wrote on Node: 2,402 checks and 369 expected refusals, with each extension loaded at startup and loaded by `dl()`, as a strict caller and as a weak one.
+Both routes passed 2,402 checks including 369 expected refusals per route in Chromium. The test used the [Node.js packages and PHP callers](../php-wasm/README.md) without modification. The two original browser records matched the Node.js records byte for byte.
 
-So everything `../php-wasm/README.md` reports for Node holds in this browser: the 26 copied operations, the 5 dictionary operations, live Views at all 7 sites, the integer rules of 32-bit PHP, the size line at 8,388,568 bytes, and what the package holds after each abrupt end.
+**Retire the instance after runaway recursion.** The [independent ordinary replay](replay/ordinary.json) matched the suite results and every diagnostic except `recursion-in-block.afterRefresh`. Both runs reported `ExitStatus: Program terminated with exit(1)` on the next call. In the original run the harness tried to refresh and received the same error. In the replay it had already marked the session lost and skipped the refresh. The record does not establish which browser event caused that difference. Neither run recovered.
+
+The [reviewed replay](replay/reviewed.json) matched every original diagnostic, including the failed refresh. [The independent replay](replay/) used Node 22.24.0 to drive Chromium. See [the saved comparison](audit-replay.mjs) for the recorded differences and [the strict comparator](verify.mjs) for the original expectation. The recovery probe is separate from the 2,402 checks.
+
+## Why a refresh can be skipped
+
+The [page harness](page.mjs) races the result of `php.run` against a window error. [The driver](run.mjs) skips refresh if the window handler flagged the session as lost. The [event order control](event-order.mjs) ran the same page in Chromium with a stand-in for PHP. It delivered the same exit error in different orders. [When the window reported the error first](replay/event-order.txt), the harness marked the session lost. When the promise rejected first, the harness tried to continue. This shows that delivery order can explain the observation. The two original PHP records contain no event timestamps.
+
+To reproduce this harness check, use `TOOLS_ROOT=/path/to/tools node event-order.mjs` with Playwright and its Chromium browser. The result covers the test harness only.
 
 ## What ran
 
@@ -37,9 +45,9 @@ Each run is a new browser context, a new page, and a new PHP-Wasm instance: 45 f
 | PHP | 8.4.1, `PHP_INT_SIZE` 4 |
 | PHP binary | `e31ec3faf3e2323a2b4a448342b50307765b8217.wasm`, SHA-256 `66b6a6f1…`, the same file the Node loader uses |
 
-## A fresh request, and after a failure
+## A fresh request and failure recovery
 
-A page keeps its PHP-Wasm instance until it is closed, and the package's memory with it. `facts.php` and the fault cases give the same answers as on Node:
+A page retains its PHP-Wasm instance and package memory until the page closes. The first Chromium run gave the following results.
 
 - **A refresh** keeps the extension named in `php.ini` and the C state of both extensions. The PHP functions of an extension that `dl()` loaded are gone until `dl()` runs again. Memory the package allocated is still allocated.
 - **A script that ends with a View open:** in the next run the context is still there, with one owner. After a refresh, the client's destructor had destroyed it with status 0.
@@ -52,7 +60,7 @@ A page keeps its PHP-Wasm instance until it is closed, and the package's memory 
 | hits a fatal error | printed the error, `run` returned 1, went on | destroyed with status 0. PHP ran no destructor. |
 | hits a fatal error, guard off | the same | status 7 for good, also after a refresh |
 | calls `dl()` | `RuntimeError: unreachable`, as an error event of the window | instance lost |
-| recurses without end | `Program terminated with exit(1)` | instance lost, and the refresh throws the same |
+| recurses without end | `Program terminated with exit(1)` | The refresh failed in the original run. The ordinary replay skipped it after losing the instance. |
 
 A new context worked in every case that left PHP running.
 
@@ -72,19 +80,17 @@ A new context worked in every case that left PHP running.
 - The files come from request interception, not from an HTTP server. Nothing here speaks for a server's caching, compression, content types, or content security policy. The modules were answered as `application/wasm`.
 - Every case starts in a new browser context. What `PhpWeb` keeps in IndexedDB from one page load to the next was not exercised.
 - Chromium's own sandbox was off, as Playwright starts it by default.
-- One machine, and one version of each part.
-- The record is equal to Node's because the callers print no time and no address. Times are in the [host records](evidence/ordinary-host.json) only.
+- One machine and one Chromium version. The two runs used different Node patch versions to drive Playwright.
+- Elapsed times are in the [host records](evidence/ordinary-host.json). The callers omit time and address information.
 
 ## Replay
 
-`bash run.sh check` verifies the recorded evidence with Node alone. It first verifies the Node record in `../php-wasm`, which is the reference.
+`bash run.sh check` verifies the saved browser records and separately audits the independent replay. It first verifies the Node record in `../php-wasm`, which is the reference.
 
-`bash run.sh replay` installs both routes from their archives with `../php-wasm/install.py`, runs every caller again in headless Chromium, and requires the same records:
+`bash run.sh replay` installs both routes from their archives with `../php-wasm/install.py`, runs every caller again in headless Chromium, and compares every result byte with the original. The independent run returned a nonzero status because of the recovery difference above. Set `WORK` to a new directory to retain the new records for inspection.
 
 ```
 PHP_WASM=/app/build/vo1224-gauge-replay.E03HUMTF/node_modules/php-wasm bash run.sh replay
 ```
 
 It reads `ARCHIVES` (default `/app/build/vo2642-php-wasm/archives`), `TOOLS_ROOT` (the directory whose `node_modules` holds Playwright, default `/app`), `PLAYWRIGHT_BROWSERS_PATH` (default `TOOLS_ROOT/.toolchains/playwright`), `NODE`, and `WORK`. The two installed packages need 25 MB. Chromium's profile goes to a new directory under `/tmp`, which the replay removes. Core dumps are off.
-
-No binary is stored here.

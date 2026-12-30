@@ -69,7 +69,9 @@ for profile in profiles:
             if folder=="php":
                 paths += ["php-recovery/SHA256SUMS",f"php-recovery/validate/{route}.json"]
             else:
-                paths += [f"php-wasm-browser/evidence/{route}.json", f"php-wasm-browser/evidence/{route}-host.json"]
+                for folder in ("evidence", "replay"):
+                    paths += [f"php-wasm-browser/{folder}/{route}.json", f"php-wasm-browser/{folder}/{route}-host.json"]
+                paths.append("php-wasm-browser/SHA256SUMS")
         for path in paths:
             if path.endswith(".json"):
                 assert read(path)

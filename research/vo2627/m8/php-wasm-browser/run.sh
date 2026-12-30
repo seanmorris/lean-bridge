@@ -31,6 +31,7 @@ sha256sum --quiet -c SHA256SUMS
 # The Node record is the reference. It must verify before this one can.
 (cd ../php-wasm && sha256sum --quiet -c SHA256SUMS && "$node" verify.mjs > /dev/null)
 "$node" verify.mjs
+"$node" audit-replay.mjs
 if [[ $mode == check ]]; then exit 0; fi
 archives=${ARCHIVES:-/app/build/vo2642-php-wasm/archives}
 : "${PHP_WASM:?Set PHP_WASM to the directory of the php-wasm 0.1.0 npm package}"

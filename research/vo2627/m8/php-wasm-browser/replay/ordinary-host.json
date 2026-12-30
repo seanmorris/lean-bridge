@@ -1,0 +1,42 @@
+{
+  "route": "ordinary",
+  "browser": {
+    "name": "chromium",
+    "version": "151.0.7922.34",
+    "headless": true,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+    "secureContext": true,
+    "crossOriginIsolated": false
+  },
+  "playwright": "1.62.1",
+  "node": "v22.24.0",
+  "phpWasm": "php-wasm 0.1.0",
+  "phpBinary": {
+    "name": "e31ec3faf3e2323a2b4a448342b50307765b8217.wasm",
+    "sha256": "66b6a6f127e984215d792b676d12bcbb6dd5c3bd09409ca2599a929f77634df0"
+  },
+  "page": "3ec8067316f7dacbe9b253f762a37191f25e840954259488cd730110a6aeff18",
+  "php": "8.4.1",
+  "instances": 45,
+  "unanswered": [
+    "/php-wasm/php8.4-vo_copies.so",
+    "/php-wasm/php8.4-vo_copies.so.so",
+    "/php-wasm/php8.4-vo_views.so",
+    "/php-wasm/php8.4-vo_views.so.so"
+  ],
+  "insecureOrigin": {
+    "secureContext": false,
+    "outcome": "TypeError: Cannot read properties of undefined (reading 'request')"
+  },
+  "seconds": 494,
+  "suiteMilliseconds": {
+    "copies": 64299,
+    "dictionaries": 29058,
+    "integers": 21628,
+    "views": 22589
+  },
+  "freeingNestedArrays": {
+    "2000": "freed",
+    "20000": "RangeError: Maximum call stack size exceeded"
+  }
+}

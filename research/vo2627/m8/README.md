@@ -44,7 +44,7 @@ The [PHP FFI client](php/README.md) retains a temporary owner, then calls user c
 
 The [Zend comparison](php-replay/README.md) covered 6 operations and 2 View sites on PHP 8.5.10. Unloading the extension at shutdown ended 81 of 400 processes with a signal in the archive replay. Keeping it loaded with `-z nodelete` let all 400 finish normally. The FFI entries in the matrix retain their original scope.
 
-The [PHP-Wasm installation](php-wasm/README.md) uses the eight real [Std initializers](wasm-std/README.md). In [headless Chromium](php-wasm-browser/README.md), both routes produced the same results as Node.js. Each route passed 2,402 checks with startup and lazy loading, including 369 expected refusals. Use a secure context for the browser client. A number above 2,147,483,647 travels as decimal text. Load extensions before a visit. A fatal error may require replacing the instance.
+The [PHP-Wasm installation](php-wasm/README.md) uses the eight real [Std initializers](wasm-std/README.md). In [headless Chromium](php-wasm-browser/README.md), both routes matched the Node.js suite results. The independent replay recorded a different outcome after unbounded recursion. One refresh failed and another was skipped after the harness marked the instance lost. Each route passed 2,402 checks with startup and lazy loading, including 369 expected refusals. Use a secure context for the browser client. A number above 2,147,483,647 travels as decimal text. Load extensions before a visit. A fatal error may require replacing the instance.
 
 ## Replay from this directory
 

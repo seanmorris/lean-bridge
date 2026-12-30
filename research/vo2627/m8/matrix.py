@@ -108,6 +108,9 @@ def observe(profile, route, capability):
             raise ValueError("PHP-Wasm installation")
         browser = f"php-wasm-browser/evidence/{route}"
         host = read(browser+"-host.json")
+        independent = read(f"php-wasm-browser/replay/{route}.json")
+        if independent["suites"] != tests["suites"] or independent["package"] != tests["package"]:
+            raise ValueError("independent Chromium result or package mismatch")
         if (digest(source) != digest(browser+".json") or host["route"] != route or
                 host["browser"]["name"] != "chromium" or not host["browser"]["headless"] or
                 not host["browser"]["secureContext"] or host["insecureOrigin"]["secureContext"] or
@@ -118,7 +121,7 @@ def observe(profile, route, capability):
         replay = "bash php-wasm/run.sh replay && bash php-wasm-browser/run.sh replay"
         detail = (f'{suite["checks"]:,} checks including {suite["rejected"]} refusals. PHP 8.4.1 on wasm32 in Node.js and headless Chromium, '
                   'strict and weak callers, startup and lazy loading. Use a secure browser context. ')
-        detail += ("Load extensions before a visit and retire the instance after a fatal error."
+        detail += ("Load extensions before a visit. After runaway recursion, refresh failed or the harness skipped it. Retire the instance."
                    if kind == "views" else "Use decimal strings above 2,147,483,647.")
 
     elif profile in ("dotnet", "java", "kotlin"):
