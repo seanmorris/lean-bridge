@@ -1,0 +1,83 @@
+{
+    "route": "ordinary",
+    "php": "8.5.10",
+    "intSize": 8,
+    "threadSafe": false,
+    "stack": {
+        "main": {
+            "exit": 0,
+            "mode": "main",
+            "copied": true,
+            "excessStatus": 2,
+            "snapshot": true,
+            "visited": 1,
+            "live": 0,
+            "owners": 0
+        },
+        "far": {
+            "exit": 0,
+            "mode": "far",
+            "result": "ValueError",
+            "nativeCalls": 0,
+            "live": 0
+        },
+        "fiber": {
+            "2M": {
+                "exit": 0,
+                "mode": "fiber",
+                "copied": true,
+                "excessStatus": 2,
+                "snapshot": true,
+                "visited": 1,
+                "live": 0,
+                "owners": 0
+            },
+            "512K": {
+                "exit": 0,
+                "mode": "fiber",
+                "copied": true,
+                "excessStatus": 2,
+                "snapshot": true,
+                "visited": 1,
+                "live": 0,
+                "owners": 0
+            },
+            "256K": {
+                "exit": 0,
+                "mode": "fiber",
+                "copied": true,
+                "excessStatus": 2,
+                "snapshot": true,
+                "visited": 1,
+                "live": 0,
+                "owners": 0
+            },
+            "128K": {
+                "exit": 0,
+                "mode": "fiber",
+                "copied": true,
+                "excessStatus": 2,
+                "snapshot": true,
+                "visited": 1,
+                "live": 0,
+                "owners": 0
+            },
+            "64K": {
+                "exit": 255,
+                "ended": "PHP stack check"
+            }
+        },
+        "plainPhpDeepArray": {
+            "512K": {
+                "exit": 0,
+                "mode": "plain",
+                "result": "freed"
+            },
+            "256K": {
+                "exit": null,
+                "ended": "signal 11"
+            }
+        }
+    },
+    "sameOn": "8.2.35"
+}
