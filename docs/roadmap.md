@@ -230,7 +230,10 @@ The separate 32-bit package ran on PHP 8.4.1 in PHP-Wasm 0.1.0 under
 Node.js. Each route passed 2,402 checks, including 369 expected refusals.
 The tests covered loading at startup and through `dl()`. Load the
 extensions before a visit. Loading one inside a visit stopped the Wasm
-instance. A request refresh can keep native state alive.
+instance. A request refresh can keep native state alive. Headless
+Chromium 151 reproduced the Node.js results on both routes, including
+eight loading arrangements and twelve abrupt exits. The browser client
+needed a secure context. After a fatal error, replace the instance.
 
 ### PHP extension diagnostics
 
@@ -288,8 +291,14 @@ writer. Reusing the final line feed let all 48 streams round-trip.
 Both installed Wasm View routes matched the expected results on
 1,799 inputs in Node.js, Chromium, Firefox, and WebKit. The Python
 wheel matched all 1,727 indexed results on CPython 3.11 and 3.12
-with glibc 2.41. The local packages are for review. Keep the current
-pin until a reviewed upstream revision passes the same checks.
+with glibc 2.41.
+
+The writer fix remains a local draft. The
+[upstream contribution guide](https://github.com/nasa-jpl/L4YAML/blob/94150639e46ae891ca609d8e195138548af0dc36/AGENTS.md)
+calls for a full suite build and a check that names in the documentation
+resolve to Lean declarations. That check failed after the focused build.
+Complete both checks before submitting the patch. Keep the current pin
+until a reviewed upstream revision passes the same installed tests.
 
 Testing more YAML inputs exposed two problems in the shared Wasm runtime. Converting a string to a list could add an extra character, and packages using `Float.pow` could fail to load. With both fixes, the installed npm package matched native Lean on 24 documents across three operations. Before changing Lean versions, repeat those checks without the [temporary string patch](architecture/patches.md).
 
