@@ -15,6 +15,8 @@
 | [M7](m7/README.md) | Physical conversion and depth boundaries | Retain wrappers and depth 128 |
 | [M8](m8/README.md) | Qualification across 17 installed profiles and two authoring routes | In progress |
 
+The [release review](m8/review.md) covers 34 route decisions and the [dependency rehearsal](m8/yaml-next/README.md). All 102 installation entries pass. Keep M8 open for application budgets, memory attribution and recovery. Keep the L4YAML pin while trailing line feeds can change during normalization.
+
 ## Run the checks
 
 Use Bash in this directory on Linux x86-64 with the recorded Node 22.24.0. The commands below check saved evidence through the M8 installation review. They need Python 3, GNU coreutils and util-linux.
@@ -40,6 +42,10 @@ python3 m8/managed-costs/run.py
 python3 m8/footprint/check.py
 python3 m8/interaction/check.py
 bash m8/script-baseline/run.sh check
+bash m8/script-costs/run.sh check
+bash m8/php-recovery/run.sh check
+bash m8/yaml-next/run.sh check
+python3 m8/release.py
 ```
 
 For the [installed clients](m8/README.md#replay-from-this-directory), the ZIP includes both M8 SDKs, the shared Lean runtime, PHP-Wasm packages with their runtime, [browser npm archives](m8/browser/README.md), [NuGet feeds](m8/dotnet/README.md), [JARs and POMs](m8/jvm/README.md), the Ruby gems, Perl source distributions, [Python wheels](m8/python/README.md#replay) and the [WIT components and Wasmtime engine](m8/wit/README.md).

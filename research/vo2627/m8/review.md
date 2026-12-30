@@ -6,6 +6,12 @@ All [102 entries](matrix.html) have installed evidence. For each of 17 clients, 
 
 For each client, select the capability in the matrix to find the exact caller record, release record, package digests and replay command. The [CSV](matrix.csv) also gives the SHA-256 of the records. Follow the client links below for the compiler, loader, runtime closure, tested environment and fault cases. The common inputs are the [type graph](../m2/README.md), [public names](../m3/README.md), [copies](../m4/README.md), [dictionaries](../m5/README.md) and [live operations](../m6/live/README.md). The installation evidence is scoped to these archives. A new revision or a different interpreter needs a new run.
 
+## Release decision
+
+**Keep all 34 profile and route combinations in research.** The [release table](release.csv) connects each installation to its own records, timing samples, measured memory, recovery scope and remaining application decision. Run `python3 release.py` to compare the table with the checked matrix and recompute the evidence hashes. A hold reflects missing qualification evidence. All 102 installation checks still pass. Existing public APIs, packages and CI budgets stay unchanged.
+
+For YAML, **retain 0.7.0 and both writer backports**. The [integration rehearsal](yaml-next/README.md) corrected 24 reads on 132 block scalars. The raw writer changed 32 values, including the [one-blank-line example](yaml-next/upstream.md). Both normalization guards refused these writes. Require a successful read-back before changing the pin. The 27 [YAML browser sessions](yaml-next/times.md) exercise a separate application and are outside the recursive fixture matrix.
+
 ## Reading a tree
 
 For a single leaf on a live root, measure borrowing one child, taking a detached snapshot of it and closing the child. For a full traversal, measure taking a single snapshot and reading locally. Include a separate comparison that passes the original input through the copy API. Creating a root and opening a session have costs of their own. Check the answers before comparing timings. The zero-based browser, Node, PHP and managed clients expect 127 and 8,128. The one-based Python, Ruby and Perl callers expect 64 and 8,256.
@@ -13,7 +19,7 @@ For a single leaf on a live root, measure borrowing one child, taking a detached
 - In all 20 [Node and PHP sessions](access.md), all 12 [managed sessions](managed-costs/times.md) and all 18 [browser sessions](footprint/samples.md), borrowing had the lowest median for one leaf. A single snapshot had the lowest median for all 128 leaves.
 - The [native measurements](native/times.md) differ. In 54 processes the cost of a full copy was lowest in 45 full scans. The single snapshot won the other nine. For one leaf the borrow won 52 times.
 - The [worker study](browser/report.html) separates request overhead from local reads. Across all six engine and route pairs, sending one request for all 128 leaves beat sending 128 requests in sequence. One snapshot was faster still. These timings exclude rendering a complete application.
-- The [Python](python/times.md), [Ruby and Perl](script-baseline/times.md) and [Wasmtime](wit/times.md) studies report their own process distributions. The [second Wasmtime run](wit/replay-times.md) includes two full scans where copying won.
+- The [Python](python/times.md), [Ruby and Perl](script-costs/times.md) and [Wasmtime](wit/times.md) studies report their own process distributions. The [second Wasmtime run](wit/replay-times.md) includes two full scans where copying won.
 
 Use the raw timings within each client. Starting a process per copy in Node, crossing a JS worker boundary, reading a WIT resource and calling a shared library have different fixed costs. These experiments ran on a shared Linux x86-64 host and exclude GPU measurements.
 
@@ -23,6 +29,10 @@ The [interactive chart](interaction/report.html) compares 16,200 verified list u
 
 The [initial Ruby and Perl study](script-baseline/README.md) checked 108 timing and 36 lifecycle processes. It measured a 1,000-round interval after warmup. Wide-tree memory remained above the original baseline even after live counts reached zero. The interpreter-only controls retained memory too.
 
+The [longer Ruby and Perl study](script-costs/README.md) kept the first series separate. Its 108 timing and 36 lifecycle processes passed. The independent replay also passed. Borrowing a child won all 108 one-leaf comparisons in both runs. A snapshot won all 36 Ruby scans, 65 of 72 recorded Perl scans and 68 of 72 replayed Perl scans. Anonymous growth was at most 4 KiB in the fourth interval of 1,000 operations. Wider trees left much larger resident allocations after disposal.
+
+The [PHP FFI comparison](php-recovery/README.md) traced an excess of 65,280 bytes to encoding repeated input arrays in PHP. The 24 paired runs covered two PHP versions, both load orders and both routes. A staged caller using named struct arrays had zero excess over the sampler and reproduced the full client results. Test it with varied layouts and application workloads before adopting it. Retain the original caller in the matrix.
+
 ## Client evidence and boundaries
 
 | Installed client | Recovery and isolation exercised | Memory or remaining boundary |
@@ -31,12 +41,12 @@ The [initial Ruby and Perl study](script-baseline/README.md) checked 108 timing 
 | [C++20](native/README.md) | Exception unwinding, lifetime checks and fork refusal | RSS and glibc, no general asynchronous cancellation result |
 | [Rust](native/README.md) | Invalid lifetimes at compile time, transfer, release and thread refusal | RSS and glibc, no independent fork claim for this binding |
 | [CPython](python/README.md) | Two interpreter versions, failed allocation, deferred release, fork and interpreter isolation | [Traced Python allocations and RSS](footprint/README.md) cover different memory |
-| [Ruby](ruby/README.md) | Two interpreters, exceptions and nonlocal returns, thread and fork refusal | [Wide trees and repeated operations](script-baseline/times.md), Linux x86-64 Fiddle convention |
-| [Perl](perl/README.md) | Threaded and unthreaded builds, fork refusal, callback exit and shutdown | [Interpreter controls](script-baseline/times.md), XS built per interpreter |
+| [Ruby](ruby/README.md) | Two interpreters, exceptions and nonlocal returns, thread and fork refusal | [Wide trees and repeated operations](script-costs/times.md), Linux x86-64 Fiddle convention |
+| [Perl](perl/README.md) | Threaded and unthreaded builds, fork refusal, callback exit and shutdown | [Interpreter controls](script-costs/times.md), XS built per interpreter |
 | [.NET](dotnet/README.md) | Allocation failure, exceptions and thread affinity | Keep release on the owning thread. A continuation can switch threads |
 | [Java](jvm/README.md) | Wrong route, visit exception, failed snapshot and recovery | [Managed and process samples](managed-costs/times.md) include JVM warmup |
 | [Kotlin](jvm/README.md) | Separate public types, wrong route, exception and failed snapshot | Same JVM limits, separate caller and timings |
-| [PHP FFI](php/README.md) | Both 64-bit CLIs and library orders, nested exits, memory limit, uncaught exception, Fiber suspension and abandonment | Temporary owners release at shutdown. A raw native callback can still pin a View |
+| [PHP FFI](php/README.md) | Both 64-bit CLIs and library orders, nested exits, memory limit, uncaught exception, Fiber suspension and abandonment. PHP 8.2 also refused inherited Views after fork and the parent recovered | [Measured PHP heap and glibc](php-recovery/README.md). PHP 8.5 lacked pcntl. A raw native callback can still pin a View |
 | [Node.js](node/README.md) | Both import orders, relocation, altered inputs, worker clone refusal, failed allocation, retired session | One private process per live session. The copy path launches separate processes |
 | [Strict TypeScript](node/README.md) | Separate compiled clients with 35 invalid uses, both import orders and the live failure probes | [RSS includes a separate child reading](access.md). The client shares Node's runtime model |
 | [Browser JavaScript](browser/README.md) | Changed Wasm rejection, stale and foreign Views, failed cloning and retirement | One linked module. Proxy traps may execute during validation |

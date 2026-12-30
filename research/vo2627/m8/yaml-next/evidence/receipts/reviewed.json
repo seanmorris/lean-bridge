@@ -1,0 +1,63 @@
+{
+  "component": {
+    "id": "yamlviews@0.1.0",
+    "name": "yamlviews",
+    "version": "0.1.0"
+  },
+  "kind": "lean-bridge-package-set-receipt",
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "bytes": 1762594,
+          "path": "packages/npm/lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+          "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/runtime",
+      "profile": "javascript-wasm-owned-v1",
+      "requires": [],
+      "role": "runtime",
+      "runtimeDelivery": "provided",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 341729,
+          "path": "packages/npm/@lean-bridge-yaml-views-0.1.0.tgz",
+          "sha256": "f9c65882abdd20369036497f1de43c5fe24c9db0d90f2552a14533eb52462dcf"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/yaml-views",
+      "profile": "javascript-wasm-owned-v1",
+      "requires": [
+        {
+          "ecosystem": "npm",
+          "name": "@lean-bridge/runtime",
+          "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+        }
+      ],
+      "role": "component",
+      "runtimeDelivery": "dependency",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.1.0"
+    }
+  ],
+  "profiles": [
+    {
+      "bindingIrSha256": "24ff95d126930fff2720a82ebacdc7c088ff4f003ae544caa1892338842808c0",
+      "id": "javascript-wasm-owned-v1",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": {
+    "treeSha256": "abd90e8f61a2c653d6a3d3bc39edfe3c42dc2ba6a8eba0c8337527fea915a9d8"
+  }
+}

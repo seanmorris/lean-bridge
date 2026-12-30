@@ -1,0 +1,63 @@
+{
+  "component": {
+    "id": "yaml@0.1.0",
+    "name": "yaml",
+    "version": "0.1.0"
+  },
+  "kind": "lean-bridge-package-set-receipt",
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "bytes": 1762594,
+          "path": "lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+          "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/runtime",
+      "profile": "component-scalars-v1",
+      "requires": [],
+      "role": "runtime",
+      "runtimeDelivery": "provided",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 184021,
+          "path": "@lean-bridge-yaml-0.1.0.tgz",
+          "sha256": "98f6df6420e1155a6bd41ebf08edd0b1fc96320005cf85295794a1ff12597c08"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/yaml",
+      "profile": "component-scalars-v1",
+      "requires": [
+        {
+          "ecosystem": "npm",
+          "name": "@lean-bridge/runtime",
+          "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+        }
+      ],
+      "role": "component",
+      "runtimeDelivery": "dependency",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.1.0"
+    }
+  ],
+  "profiles": [
+    {
+      "bindingIrSha256": "1c7b5b747a42c7f6c7837ac9b59a9294c66d09314e96ac2a86a8656f34bdcb42",
+      "id": "component-scalars-v1",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": {
+    "treeSha256": "46c276847510a2486db6b4190591024fd4f91d6f6276e458b3b96ce6d3b3e6a9"
+  }
+}

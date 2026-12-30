@@ -31,6 +31,10 @@ unset PERL5LIB PERL5OPT RUBYLIB RUBYOPT LD_PRELOAD LD_LIBRARY_PATH
 sha256sum --quiet -c SHA256SUMS
 python3 verify.py
 if [[ $mode == check ]]; then exit 0; fi
+if [[ -d ../native/packages && -d ../perl/packages ]]; then
+  ARCHIVES=${ARCHIVES:-"$PWD/../native/packages"}
+  PERL_PACKAGES=${PERL_PACKAGES:-"$PWD/../perl/packages"}
+fi
 archives=${ARCHIVES:-/app/build/vo2645/archives}
 export PERL_PACKAGES=${PERL_PACKAGES:-/app/build/vo2644-perl/pack5}
 if [[ -n ${WORK:-} ]]; then

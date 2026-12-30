@@ -8,7 +8,7 @@ The tables are in [`times.md`](times.md). What they show:
 
 - **To read one leaf, read a child of an open root.** It was fastest in all 108 processes: 34 to 41 microseconds in Ruby and 25 to 38 in Perl. A copy of the tree took 0.8 to 1.6 milliseconds.
 - **To read all 128 leaves, take one snapshot.** It was fastest in all 36 Ruby processes, at 0.36 to 0.46 milliseconds. In Perl it won 65 of 72 and a copy won 7, because turning 128 numbers into `Math::BigInt` objects dominates both: 0.79 to 1.16 milliseconds against 0.90 to 1.38. Reading the children one by one was slowest everywhere.
-- **Use does not grow memory.** After 100 rounds, the next 1,000 added at most 180 kB, and the fourth thousand added at most 4 kB.
+- **Anonymous memory growth slowed over four measured intervals.** After 100 rounds, the next 1,000 added at most 180 kB, and the fourth thousand added at most 4 kB.
 - **A wide tree leaves memory with the process.** After everything was closed, a Ruby process that had held 65,535 leaves kept 86 to 112 MiB, and a Perl process that had held 17,335 kept 81 to 87. The interpreters alone keep 40 to 61 MiB after the same tree. The package's own counters were zero, and a second pass used the same memory again.
 - **Perl stops at 17,335 leaves.** The package copies a tree of 65,535, and so does the gem. The Perl adapter refuses the 17,336th leaf.
 - **All six failures recover.** After each one the package held what it held before, the next read worked, and the six cases cost what they cost before.
