@@ -1,8 +1,8 @@
 # M6 · Live Views and negotiated capabilities
 
-**VO #2634 · Linux controls passed · 30 December 2026**
+**VO #2634 · Linux and browser controls passed · 30 December 2026**
 
-[The Linux implementation](live/README.md) now generates and installs seven View operations on both authoring routes. The separate [protocol tests](check.mjs) still use two test byte strings to exercise negotiation in isolation. Installed clients verify measured runtime and component bytes against independent release records before use. Browser, React and browser worker verification remains open under #2679.
+[The Linux implementation](live/README.md) now generates and installs seven View operations on both authoring routes. The separate [protocol tests](check.mjs) still use two test byte strings to exercise negotiation in isolation. Installed clients verify measured runtime and component bytes against independent release records before use. The [generated browser clients](browser/README.md) passed both Ticket and YAML routes in Chromium, Firefox and WebKit under #2679. Those selections use separate owned Wasm receipts.
 
 ## Selection
 
@@ -33,3 +33,5 @@ The [protocol tests](evidence/protocol.json) reject 50 alterations across both r
 Run `bash run.sh check` in this directory for the protocol comparison. For the eight real archive refusals, use `bash run.sh install` on the pinned Linux x86-64 Node executable. The combined replay ZIP supplies both sets. Set `COPIES` and `DICTIONARIES` to alternate M4 and M5 roots containing `ordinary1` and `reviewed1` if needed.
 
 Run `bash live/run.sh check` for the saved Linux evidence and `bash live/run.sh install` for both generated installations in the combined ZIP. See [the replay instructions](live/README.md#replay) for the toolchain and build mode.
+
+Run `bash browser/run.sh browser` for a fresh two-route, three-engine replay. The [browser instructions](browser/README.md#replay) cover dependencies and the reviewed YAML producer.

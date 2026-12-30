@@ -2,13 +2,13 @@
 
 **VO #2627 · 30 December 2026 · Revised implementation plan**
 
-**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M5 and the independent M7 evaluation passed. Both authoring routes passed installed copy, dictionary and live View checks in Node JavaScript, strict TypeScript and C11 on Linux x86-64. M6 still needs generated browser, React and browser worker results for Ticket and YAML. M8 remains open.
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M7 passed for their stated scopes. Both authoring routes passed installed copy, dictionary and live View checks in Node JavaScript, strict TypeScript and C11 on Linux x86-64. Both Ticket and YAML routes passed generated page, React and worker tests in Chromium, Firefox and WebKit. M8 remains open for the 17 installed profiles.
 
 ## What changed
 
 Recursive applications need a stable identity before the compiler can authorize a nested dictionary. The research in #2662 found that nine of 23 signatures passed ordinary extraction, but only six passed review. Even Phantom Tree failed on the recursive argument, despite storing only a count. This changes the order proposed in note #210. Its acceptance criteria still apply.
 
-The package preview at `81450fe` demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at `407abaf` put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated Linux companion now covers seven selected sites. The three browser engines and the full profile matrix still need verification.
+The package preview at `81450fe` demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at `407abaf` put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated Linux companion now covers seven selected sites. The browser companions use the existing owned Wasm interfaces. The full profile matrix still needs verification.
 
 ## Approved architecture
 
@@ -135,7 +135,7 @@ Bind the projection and capabilities to the measured component and package recei
 
 ## M6 · Qualify live Views, borrowing and immutable edits
 
-**VO #2634** · The Linux controls passed under #2630, #2633, #2635, #2636, #2637, #2639 and #2680. Four clean installations exercised all seven selected sites. Each passed 2,896 C assertions, 58 JS checks plus 46 expected rejections, eight TypeScript compile-time refusals and 11 checks on the emitted JS. All 20 package substitutions were refused per installation. The 80 paired comparisons favored a child read for one leaf and a snapshot for all 128. See `research/vo2627/m6/live/README.md`. Browser, React and browser worker results remain open under #2679. M5 also applies to dictionary operations.
+**VO #2634** · The Linux controls passed under #2630, #2633, #2635, #2636, #2637, #2639 and #2680. Four clean installations exercised all seven selected sites. Each passed 2,896 C assertions, 58 JS checks plus 46 expected rejections, eight TypeScript compile-time refusals and 11 checks on the emitted JS. All 20 package substitutions were refused per installation. The 80 paired comparisons favored a child read for one leaf and a snapshot for all 128. See `research/vo2627/m6/live/README.md`. The separate browser work under #2638 and #2679 passed both authoring routes in all three engines. Each of the six runs passed 63 checks and 79 expected rejections, including stale replies, cancellation and worker replacement. The browser selections use the owned v4 Wasm inputs. See `research/vo2627/m6/browser/README.md`. M5 also applies to dictionary operations.
 
 Add an explicit companion capability. Keep copies as the default. Reuse only semantics demonstrated by both Ticket and YAML. Root results before exposure, preserve stable live identities on pass-back, and authenticate every read, edit and release. Existing prototypes are controls for the generated implementations.
 
@@ -195,7 +195,7 @@ Recheck the existing 128-level boundary, first excess, output growth, width, sta
 
 ## M8 · Qualify all 17 installed consumer profiles
 
-**VO #2649** · Requires M5 and M6. Use the preserved M4 path unless a separate transport decision is approved.
+**VO #2649** · Next. M5 and M6 have passed their scoped checks. Use the preserved M4 path unless a separate transport decision is approved.
 
 Require each host and authoring route to establish its own evidence for copied generics, dictionary operations and live Views. Carry forward the installation, fault and performance requirements in project notes #208 and #210. Preserve the exact historical scope of #2640, #2646, #2652, #2661 and #2662.
 

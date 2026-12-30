@@ -2,7 +2,7 @@
 
 **VO #2634 · #2630, #2633, #2635, #2636, #2637, #2639 and #2680 · 30 December 2026**
 
-The [ordinary](evidence/ordinary/results.json) and [reviewed](evidence/reviewed/results.json) installations ran the same independent callers on Linux x86-64. Two clean builds of each route produced byte-identical archives within the route. Both producer trees were removed before installation. This is a local experiment. The generated browser, React and browser worker clients for Ticket and YAML remain open under #2679.
+The [ordinary](evidence/ordinary/results.json) and [reviewed](evidence/reviewed/results.json) installations ran the same independent callers on Linux x86-64. Two clean builds of each route produced byte-identical archives within the route. Both producer trees were removed before installation. This is a local experiment. The [separate browser clients](../browser/README.md) for Ticket and YAML passed both routes under #2679.
 
 | Installed caller | Results per installation |
 | --- | --- |

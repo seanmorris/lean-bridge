@@ -1,0 +1,198 @@
+{
+  "offer": {
+    "dispatch": [
+      [
+        "78e18aa040f90b9f2a98274e9595ebcf5b608e7ce2304ed8b454690be7aa38fe",
+        "make",
+        "construct"
+      ],
+      [
+        "748d5af78db379788a38351bf4d6de2bd083a070e1a0047120ee30d574551a1d",
+        "open",
+        "bundle"
+      ],
+      [
+        "1301442f4a02d7b3c5a0be3e21f96057017b99c8d717676257da8ba643d5bec3",
+        "primary",
+        "anchor"
+      ],
+      [
+        "d2eec387eb4eb63e7a36a977822e3c1ca9443ecfd3c5d82beded273a52d74703",
+        "serial",
+        "field"
+      ],
+      [
+        "0266b4f948686ba55a967f5fab632f619e4b7dfbab3804e779c149df30971270",
+        "label",
+        "field"
+      ]
+    ],
+    "files": {
+      "client.d.mts": "64e4c056ef0da3cb89a9cb0c6b7b3dbd916d53504945d7739e12d3e402bf018d",
+      "client.mjs": "f246c2bae3eeffd379a8780e3218721bb30d880dc5660cd1a79b742baef71f3e",
+      "index.d.mts": "ce1ed7a65bacbeb84a5f3b4c627372c5a12cc8d8cb606788958934ed0472a51f",
+      "index.mjs": "71f7d5ace032c4207b252bab77751c2fcc095d0c4bb786a55618915916dd4acc",
+      "worker.mjs": "e388d8bc4658ca486da4aa9970cca08d21426aab5bf65b8b0fab43c481331447"
+    },
+    "generator": "37da55f96f47cc61293a113a4878cc9a4fe8ab3ac9537a6d6ae56d23578e93f4",
+    "identity": "e4a5f804c640bf05a72e526b612f178bf06dd0ad50d6a1b8b85c454cfc8e2d22",
+    "kind": "vo-browser-offer",
+    "request": "f9554d192811a13abfa15a30ba10085e774ce8f1eb5628c1b7f12a8e36a42cd8",
+    "route": "ordinary",
+    "runtime": "40ac98850282fad66d7e44ab1dd70fc7a62990f54b7b6d2b11994c724efdd0ee",
+    "version": 1
+  },
+  "request": {
+    "base": {
+      "name": "@owned/borrows",
+      "runtime": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "sha256": "5e5231cb3a3e68b1919eb885064a317af9365426ea2ff0ae00b1e22a14e223e4",
+      "version": "1.2.3"
+    },
+    "host": "dedicated-worker-or-document",
+    "kind": "vo-browser-request",
+    "layout": "c9e2796ba0393506f555dda971419e4bc6a8465811e5f68a004647914ebaa0a4",
+    "receipt": "e2dd27d4a27ecc1c7d98414d1af62ce097273e010bd50260a7b54c3b65cf4e85",
+    "route": "ordinary",
+    "runtime": {
+      "name": "@lean-bridge/runtime",
+      "runtime": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7",
+      "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    },
+    "selection": {
+      "checks": [
+        "session",
+        "worker",
+        "site",
+        "owner",
+        "anchor",
+        "generation",
+        "liveness",
+        "abort"
+      ],
+      "component": "owned-aggregates@1.0.0",
+      "ir": "fe550c512863957fc41da58ede6b4cfe22a02167812328c131e7ebefc1bb41f3",
+      "irVersion": 4,
+      "kind": "vo-browser-selection",
+      "lifetime": [
+        "borrow",
+        "retain",
+        "snapshot",
+        "dispose",
+        "retire"
+      ],
+      "resource": "lean:Owned.Ticket",
+      "role": "ticket",
+      "sites": [
+        {
+          "action": "construct",
+          "binding": "lean:Owned.newTicket",
+          "declaration": "8668c4fd3a807267c806ee7a3a447ac070a2c8265e7a0ff1590189907bd8e5f8",
+          "identity": "78e18aa040f90b9f2a98274e9595ebcf5b608e7ce2304ed8b454690be7aa38fe",
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "method": "make",
+          "op": "newTicket",
+          "ownership": "lease",
+          "parameterSites": [
+            "Owned.newTicket.parameters[0]",
+            "Owned.newTicket.parameters[1]"
+          ],
+          "parameters": [
+            "nat",
+            "string"
+          ],
+          "result": "lean:Owned.Ticket",
+          "resultSite": "Owned.newTicket.result"
+        },
+        {
+          "action": "bundle",
+          "binding": "lean:Owned.echoRecord",
+          "declaration": "d14c8963761686710dae57b84f6c11c778144a77451bcdb263a4aa2646ea44a5",
+          "identity": "748d5af78db379788a38351bf4d6de2bd083a070e1a0047120ee30d574551a1d",
+          "lifetime": {
+            "anchor": "arg0",
+            "scope": "parameter"
+          },
+          "method": "open",
+          "op": "echoRecord",
+          "ownership": "borrow",
+          "parameterSites": [
+            "Owned.echoRecord.parameters[0]"
+          ],
+          "parameters": [
+            "lean:Owned.Bundle"
+          ],
+          "result": "lean:Owned.Bundle",
+          "resultSite": "Owned.echoRecord.result"
+        },
+        {
+          "action": "anchor",
+          "binding": "lean:Owned.primary",
+          "declaration": "2ac33c530a6ebd378204c72938b9cb959a4f46592653b717c7951d70077d1892",
+          "identity": "1301442f4a02d7b3c5a0be3e21f96057017b99c8d717676257da8ba643d5bec3",
+          "lifetime": {
+            "anchor": "arg0",
+            "scope": "parameter"
+          },
+          "method": "primary",
+          "op": "primary",
+          "ownership": "borrow",
+          "parameterSites": [
+            "Owned.primary.parameters[0]"
+          ],
+          "parameters": [
+            "lean:Owned.Bundle"
+          ],
+          "result": "lean:Owned.Ticket",
+          "resultSite": "Owned.primary.result"
+        },
+        {
+          "action": "field",
+          "binding": "lean:Owned.serial",
+          "declaration": "5d6d029d030bbd3bf0565a6b4d6603ad5f0074680ea7a030b13bf68c07150350",
+          "identity": "d2eec387eb4eb63e7a36a977822e3c1ca9443ecfd3c5d82beded273a52d74703",
+          "lifetime": null,
+          "method": "serial",
+          "op": "serial",
+          "ownership": "copy",
+          "parameterSites": [
+            "Owned.serial.parameters[0]"
+          ],
+          "parameters": [
+            "lean:Owned.Ticket"
+          ],
+          "result": "nat",
+          "resultSite": "Owned.serial.result"
+        },
+        {
+          "action": "field",
+          "binding": "lean:Owned.label",
+          "declaration": "9999ba3b8854e63fab441c46d3599b4ac308abf87731a370426faed2d5d30730",
+          "identity": "0266b4f948686ba55a967f5fab632f619e4b7dfbab3804e779c149df30971270",
+          "lifetime": null,
+          "method": "label",
+          "op": "label",
+          "ownership": "copy",
+          "parameterSites": [
+            "Owned.label.parameters[0]"
+          ],
+          "parameters": [
+            "lean:Owned.Ticket"
+          ],
+          "result": "string",
+          "resultSite": "Owned.label.result"
+        }
+      ],
+      "types": "32dc5d196edafb7a61e550e71db6a54c87459c8ccb9292ad1525840ed9ec5b12",
+      "version": 1
+    },
+    "source": "8d7619c5673a8cf660ce9f3b52e66c4db3b8bb81c389bb12c61bdfaf659f9d15",
+    "transport": "owned-wasm-v1",
+    "version": 1,
+    "wasm": "7736628c26a50f2685d26289aa183c7cea1434300708aa975b6557215bec451b"
+  }
+}

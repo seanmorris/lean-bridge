@@ -1,0 +1,311 @@
+{
+  "offer": {
+    "dispatch": [
+      [
+        "236ce03928850e41fc91fb7dd8b4f8be761f4f1a75a3542498736c9f94dcc1fa",
+        "parse",
+        "construct"
+      ],
+      [
+        "b5e54643c6aceb4183a23f12b60e7ab21b91a92e2b796fbd21bb77b7b1ab648d",
+        "kind",
+        "field"
+      ],
+      [
+        "0678d5c3d4363b9e2ccca5a5ac0b1a11a220183c9583edb473c42f9e92a647c3",
+        "size",
+        "field"
+      ],
+      [
+        "eccba188c4424c251b1a724aeaf2f79a3f2fa8c0ba747f0b088f8ed86c0978dc",
+        "snapshot",
+        "snapshot"
+      ],
+      [
+        "409c9ab665eaee3a06239d757566c29e881fe5b91ba93201cd156cadfc4d9836",
+        "at",
+        "child"
+      ],
+      [
+        "cd17a82fedd713a1e2c04729f8965c3be5646b238b4c26f89956b8ad55132a7d",
+        "keyAt",
+        "child"
+      ],
+      [
+        "96f1d1e9d39ed6ad9a7f7fdbb0938fe9caab46b4986143bcacfec9e618cba82e",
+        "get",
+        "child"
+      ],
+      [
+        "56fc77bede9b023f978e3096cbda901d10b47d7fed4c3c6ca529cb5893801c7a",
+        "withKey",
+        "edit"
+      ],
+      [
+        "94a2b6d0e794b62eebb23152b2cf60410ecb3aec1ec094c806cb4e7dfe2cc373",
+        "withIndex",
+        "edit"
+      ]
+    ],
+    "files": {
+      "client.d.mts": "8c8ba9b74df78fe33004952f71512ede2941b0f3f28bc68084819fca35b04ad2",
+      "client.mjs": "89f4c8e8caa1f05219c2e3052b0ed7fbadc5d3bb7228c410f2365e96ee905452",
+      "index.d.mts": "67ece63c47808eebf5759b13b6face71355d8dca92c25bc3390ddd34df1596fc",
+      "index.mjs": "044eb2d27da76aae04fdc1a818f2573bf272a01af88bc5d0fe70f36cdd9f3b36",
+      "worker.mjs": "b0946f644593ac61f7e6ec188a590acb79899df69c0bf5132d478f223faf665e"
+    },
+    "generator": "37da55f96f47cc61293a113a4878cc9a4fe8ab3ac9537a6d6ae56d23578e93f4",
+    "identity": "3e11fc7fb2a2732728cdc3ac5d973ddaae9c722ba9c1e91a735dbde5367d9901",
+    "kind": "vo-browser-offer",
+    "request": "899636183f7466ef61787ead3c69fc6f1cb12e2e065e5025eb5a8bac8c2ebd1d",
+    "route": "reviewed",
+    "runtime": "40ac98850282fad66d7e44ab1dd70fc7a62990f54b7b6d2b11994c724efdd0ee",
+    "version": 1
+  },
+  "request": {
+    "base": {
+      "name": "@lean-bridge/yaml-views",
+      "runtime": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "sha256": "151458bfc85707f214523baabf37815c0c64026a6f93bb8f5b98f88600e159ec",
+      "version": "0.1.0"
+    },
+    "host": "dedicated-worker-or-document",
+    "kind": "vo-browser-request",
+    "layout": "7fdbeb0a4d0cd54cd64e9217fb4264f143f92feb2832d78bb8c6e33fdedcde57",
+    "receipt": "2073aaf77b43281ad69e92ab20218f64737ffb19a0b503d173b4e0774889d3ef",
+    "route": "reviewed",
+    "runtime": {
+      "name": "@lean-bridge/runtime",
+      "runtime": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7",
+      "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    },
+    "selection": {
+      "checks": [
+        "session",
+        "worker",
+        "site",
+        "owner",
+        "anchor",
+        "generation",
+        "liveness",
+        "abort"
+      ],
+      "component": "yamlviews@0.1.0",
+      "ir": "8ee07c42661417005f99745dc22b93ebfcff47253007b4cc576ddbf1c9a5fd63",
+      "irVersion": 4,
+      "kind": "vo-browser-selection",
+      "lifetime": [
+        "borrow",
+        "retain",
+        "snapshot",
+        "dispose",
+        "retire"
+      ],
+      "resource": "lean:YamlViews.Root",
+      "role": "yaml",
+      "sites": [
+        {
+          "action": "construct",
+          "binding": "lean:YamlViews.openStream",
+          "declaration": "728d0bfbdc5c665ef075df0221e76b908494e41578de2026caa170c93e20f3a6",
+          "identity": "236ce03928850e41fc91fb7dd8b4f8be761f4f1a75a3542498736c9f94dcc1fa",
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "method": "parse",
+          "op": "openStream",
+          "ownership": "lease",
+          "parameterSites": [
+            "YamlViews.openStream.parameters[0]"
+          ],
+          "parameters": [
+            "string"
+          ],
+          "result": "result:lean:YamlViews.Root",
+          "resultSite": "YamlViews.openStream.result"
+        },
+        {
+          "action": "field",
+          "binding": "lean:YamlViews.kind",
+          "declaration": "4c87ad338c4d724f00c575ec3c7da052919b7003c828522290f8cff749d3458c",
+          "identity": "b5e54643c6aceb4183a23f12b60e7ab21b91a92e2b796fbd21bb77b7b1ab648d",
+          "lifetime": null,
+          "method": "kind",
+          "op": "kind",
+          "ownership": "copy",
+          "parameterSites": [
+            "YamlViews.kind.parameters[0]"
+          ],
+          "parameters": [
+            "lean:YamlViews.Root"
+          ],
+          "result": "string",
+          "resultSite": "YamlViews.kind.result"
+        },
+        {
+          "action": "field",
+          "binding": "lean:YamlViews.size",
+          "declaration": "0f7868a298c278e1cf682609ac4ec17b64465f2958b73f7181544dc3fea27484",
+          "identity": "0678d5c3d4363b9e2ccca5a5ac0b1a11a220183c9583edb473c42f9e92a647c3",
+          "lifetime": null,
+          "method": "size",
+          "op": "size",
+          "ownership": "copy",
+          "parameterSites": [
+            "YamlViews.size.parameters[0]"
+          ],
+          "parameters": [
+            "lean:YamlViews.Root"
+          ],
+          "result": "nat",
+          "resultSite": "YamlViews.size.result"
+        },
+        {
+          "action": "snapshot",
+          "binding": "lean:YamlViews.snapshot",
+          "declaration": "42b1fcbd263bfefc4b979d6cf95481f6e19bfb8f6f041c7a40521402c3ad284c",
+          "identity": "eccba188c4424c251b1a724aeaf2f79a3f2fa8c0ba747f0b088f8ed86c0978dc",
+          "lifetime": null,
+          "method": "snapshot",
+          "op": "snapshot",
+          "ownership": "copy",
+          "parameterSites": [
+            "YamlViews.snapshot.parameters[0]"
+          ],
+          "parameters": [
+            "lean:YamlViews.Root"
+          ],
+          "result": "lean:L4YAML.Schema.YamlType",
+          "resultSite": "YamlViews.snapshot.result"
+        },
+        {
+          "action": "child",
+          "binding": "lean:YamlViews.child",
+          "declaration": "39a6662143b9874f5e19635a3bf6631e2a1d93a6d0aa3ac3916f3cbc8c9d46c1",
+          "identity": "409c9ab665eaee3a06239d757566c29e881fe5b91ba93201cd156cadfc4d9836",
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "method": "at",
+          "op": "child",
+          "ownership": "lease",
+          "parameterSites": [
+            "YamlViews.child.parameters[0]",
+            "YamlViews.child.parameters[1]"
+          ],
+          "parameters": [
+            "lean:YamlViews.Root",
+            "nat"
+          ],
+          "result": "option:lean:YamlViews.Root",
+          "resultSite": "YamlViews.child.result"
+        },
+        {
+          "action": "child",
+          "binding": "lean:YamlViews.keyAt",
+          "declaration": "59d670dff2a64a646a3b63a1ec554fa7167435db85b1641b3943d252716606dd",
+          "identity": "cd17a82fedd713a1e2c04729f8965c3be5646b238b4c26f89956b8ad55132a7d",
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "method": "keyAt",
+          "op": "keyAt",
+          "ownership": "lease",
+          "parameterSites": [
+            "YamlViews.keyAt.parameters[0]",
+            "YamlViews.keyAt.parameters[1]"
+          ],
+          "parameters": [
+            "lean:YamlViews.Root",
+            "nat"
+          ],
+          "result": "option:lean:YamlViews.Root",
+          "resultSite": "YamlViews.keyAt.result"
+        },
+        {
+          "action": "child",
+          "binding": "lean:YamlViews.lookup",
+          "declaration": "061a43e3e48a30c904c29c3929e52f18deca72b98aeae0ec1cf6bf247b2aff66",
+          "identity": "96f1d1e9d39ed6ad9a7f7fdbb0938fe9caab46b4986143bcacfec9e618cba82e",
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "method": "get",
+          "op": "lookup",
+          "ownership": "lease",
+          "parameterSites": [
+            "YamlViews.lookup.parameters[0]",
+            "YamlViews.lookup.parameters[1]"
+          ],
+          "parameters": [
+            "lean:YamlViews.Root",
+            "string"
+          ],
+          "result": "result:option:lean:YamlViews.Root",
+          "resultSite": "YamlViews.lookup.result"
+        },
+        {
+          "action": "edit",
+          "binding": "lean:YamlViews.withKey",
+          "declaration": "5d4c67648f9180d17ca78b67b454c630266238f6d691c5892f9aec9f1b63c491",
+          "identity": "56fc77bede9b023f978e3096cbda901d10b47d7fed4c3c6ca529cb5893801c7a",
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "method": "withKey",
+          "op": "withKey",
+          "ownership": "lease",
+          "parameterSites": [
+            "YamlViews.withKey.parameters[0]",
+            "YamlViews.withKey.parameters[1]",
+            "YamlViews.withKey.parameters[2]"
+          ],
+          "parameters": [
+            "lean:YamlViews.Root",
+            "string",
+            "lean:YamlViews.Root"
+          ],
+          "result": "result:lean:YamlViews.Root",
+          "resultSite": "YamlViews.withKey.result"
+        },
+        {
+          "action": "edit",
+          "binding": "lean:YamlViews.withIndex",
+          "declaration": "0548a1ebaf064dbd879c9e661e86f6f475ba42fc0d34928aed0823b8cde9d00d",
+          "identity": "94a2b6d0e794b62eebb23152b2cf60410ecb3aec1ec094c806cb4e7dfe2cc373",
+          "lifetime": {
+            "anchor": null,
+            "scope": "explicit"
+          },
+          "method": "withIndex",
+          "op": "withIndex",
+          "ownership": "lease",
+          "parameterSites": [
+            "YamlViews.withIndex.parameters[0]",
+            "YamlViews.withIndex.parameters[1]",
+            "YamlViews.withIndex.parameters[2]"
+          ],
+          "parameters": [
+            "lean:YamlViews.Root",
+            "nat",
+            "lean:YamlViews.Root"
+          ],
+          "result": "result:lean:YamlViews.Root",
+          "resultSite": "YamlViews.withIndex.result"
+        }
+      ],
+      "types": "fa92cf1cab9ab071914d52a7f9f4223ad996903a741506fadfcf6dd99ce681e1",
+      "version": 1
+    },
+    "source": "6073e277126f98b5a9a69b7e6b58a9297f5b6d6060cebd7df399881f3af8760c",
+    "transport": "owned-wasm-v1",
+    "version": 1,
+    "wasm": "77b7f3708aecde915ce105410ec630c31de4b11d097284a16cdeed788f034797"
+  }
+}

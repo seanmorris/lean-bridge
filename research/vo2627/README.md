@@ -2,7 +2,7 @@
 
 **VO #2627 · Local implementation evidence · 30 December 2026**
 
-[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). The first five milestones and the transport evaluation passed. The generated Linux View companion passed four installations. The browser checks and final profile matrix are still open.
+[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). Milestones M1 through M7 passed for their stated scopes. Both authoring routes passed the Linux and browser View experiments. The 17-profile installation matrix remains open.
 
 | Milestone | Evidence | Status |
 | --- | --- | --- |
@@ -11,16 +11,16 @@
 | [M3](m3/README.md) | Stable names and review across 17 source profiles | Passed |
 | [M4](m4/README.md) | Installed Node JavaScript, strict TypeScript and C11 copies | Passed on Linux x86-64 |
 | [M5](m5/README.md) | Installed, explicitly selected dictionary copies | Passed on Linux x86-64 |
-| [M6](m6/README.md) | [Seven installed live operations](m6/live/README.md), immutable edits, borrowing and [timings](m6/live/times.md) | Linux passed, browser verification open |
+| [M6](m6/README.md) | [Seven installed live operations](m6/live/README.md), immutable edits, borrowing and [timings](m6/live/times.md) | Linux and [three browser engines](m6/browser/README.md) passed |
 | [M7](m7/README.md) | Physical conversion and depth boundaries | Retain wrappers and depth 128 |
-| [M8](implementation-plan.md#m8) | Qualification across 17 installed profiles | Awaiting M6 |
+| [M8](implementation-plan.md#m8) | Qualification across 17 installed profiles | Next |
 
 ## Run the checks
 
 Use Bash in this directory on Linux x86-64 with the recorded Node 22.24.0. The two commands below check saved evidence through M7. They need Python 3, GNU coreutils and util-linux.
 
 ```bash
-bash m6/live/run.sh check
+bash m6/browser/run.sh check
 bash m7/run.sh check
 ```
 
@@ -32,8 +32,11 @@ bash m5/run.sh install
 bash m6/run.sh install
 bash m6/live/run.sh install
 bash m6/live/run.sh measure
+bash m6/browser/run.sh browser
 bash m7/run.sh measure
 ```
+
+The [browser guide](m6/browser/README.md) lists the local Vite, React, Playwright and browser prerequisites. Its installers verify both the Wasm packages and the generated browser companions before import.
 
 M7 measures both accepted and rejected requests, including disposable native runners under small stack limits. It can take several minutes. The typed Lean rebuilds require the full checkout with the M4 toolchain. The companion Git bundle contains the local commits after `407abaf19be0058932e3e95365ab5f16056d6757`. The package archives are in the ZIP only.
 
