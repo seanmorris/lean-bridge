@@ -2,7 +2,7 @@
 
 **VO #2627 · Local implementation evidence · 30 December 2026**
 
-[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). Milestones M1 through M7 passed for their stated scopes. Both authoring routes passed the Linux and browser View experiments. The [17-profile installation matrix](m8/matrix.html) includes C, C++, Rust, WIT/WASI, and PHP FFI on both routes. Calling `exit` or exhausting memory inside a PHP FFI visit callback can leave a View pinned until the process ends.
+[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). Milestones M1 through M7 passed for their stated scopes. Both authoring routes passed the Linux and browser View experiments. The [17-profile installation matrix](m8/matrix.html) includes C, C++, Rust, WIT/WASI, and PHP FFI on both routes. Calling `exit` or exhausting memory inside a PHP FFI visit callback can leave a View pinned until the process ends. The [Zend diagnostic](m8/php-replay/README.md) separates callback cleanup from a shutdown crash when PHP unloads the extension.
 
 | Milestone | Evidence | Status |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ bash m7/run.sh check
 python3 m8/matrix.py
 bash m8/native/run.sh check
 bash m8/php/run.sh check
+python3 m8/php-replay/check.py
 bash m8/wit/run.sh check
 ```
 

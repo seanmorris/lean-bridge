@@ -22,16 +22,19 @@ The [WIT/WASI guide](wit/README.md) covers typed node tables, resource lifetimes
 
 The [PHP CLI guide](php/README.md) covers strict and weak callers, layout, shutdown and stack controls. Each route and typing mode recorded 1,829 checks, including 351 expected refusals. PHP 8.5.10 and 8.2.35 agreed. A separate replay on 8.5.10 and 8.2.36 reproduced the same behavior. The FFI client catches exceptions in the callback so the library can unpin the View before the client rethrows the exception. Calling `exit` or exhausting memory inside the callback bypasses native cleanup. The PHP-only deep-array control can also crash a disposable process with a small Fiber stack.
 
-Zend needs independent diagnostics. PHP-Wasm needs a 32-bit producer for the same fixture, followed by startup and lazy-loading tests. The remaining host packages stay open under #2641.
+The [Zend comparison](php-replay/README.md) covered 6 operations and 2 View sites on PHP 8.5.10. Unloading the extension at shutdown ended 81 of 400 processes with a signal in the archive replay. Keeping it loaded with `-z nodelete` let all 400 finish normally. The FFI entries in the matrix retain their original scope.
+
+PHP-Wasm needs a 32-bit producer for the same fixture, followed by startup and lazy-loading tests. The remaining host packages stay open under #2641.
 
 ## Replay from this directory
 
-Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first four commands verify saved results without installing the packages. The last three extract and test private installations offline.
+Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first five commands verify saved results without installing the packages. The last three extract and test private installations offline.
 
 ```bash
 python3 matrix.py
 bash native/run.sh check
 bash php/run.sh check
+python3 php-replay/check.py
 bash wit/run.sh check
 bash native/run.sh install
 bash wit/run.sh install

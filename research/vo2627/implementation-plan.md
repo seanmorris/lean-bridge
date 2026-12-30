@@ -221,7 +221,9 @@ The local matrix in `research/vo2627/m8/matrix.html` tracks 34 profile and route
 
 ### #2641 · Implement and verify the remaining host bindings
 
-**First installations, 30 December 2026.** C11, C++20 and Rust 1.90 passed both library orders on Linux x86-64 with one shared Lean runtime. Each route reproduced its archives in two builds. PHP FFI agreed across strict and weak callers. Exiting or exhausting memory inside a live callback can leave the View pinned until process exit. Zend and PHP-Wasm need separate evidence.
+**First installations, 30 December 2026.** C11, C++20 and Rust 1.90 passed both library orders on Linux x86-64 with one shared Lean runtime. Each route reproduced its archives in two builds. PHP FFI agreed across strict and weak callers. Exiting or exhausting memory inside a live callback can leave the View pinned until process exit. PHP-Wasm still needs a 32-bit build and separate startup and lazy-loading tests.
+
+**PHP extension diagnostic.** On PHP 8.5.10, a Zend extension covered 6 operations and 2 View sites. Both routes passed 262 checks per typing mode. The extension let the library unpin a View before propagating a memory error in a callback. In an archive replay, 81 of 400 processes ended with a signal when PHP unloaded the extension. Keeping the extension loaded with `-z nodelete` let all 400 finish normally. See `research/vo2627/m8/php-replay/README.md` for the controls and counts. The matrix still tracks FFI.
 
 **WIT/WASI.** Both routes passed through the installed Wasmtime 42.0.1 component with native Lean imports. Each route reproduced its packages in two builds and passed 3,905 checks per library order across four callers. The session retained the compiled component and created a fresh store for each call. The host verified canonical post-return, rejected cycles and invalid indices and recovered after traps. See the native, WIT and PHP guides under `research/vo2627/m8`.
 
