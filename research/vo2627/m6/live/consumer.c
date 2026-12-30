@@ -10,9 +10,6 @@
  * required: a stale token, a busy context, a rejected constructor, a missing
  * key, a failed allocation, an invalid value and a value over the limits.
  * Everywhere else any refusal is accepted, marked ANY below.
- *
- * A comment that starts with "Assumed" marks a reading the rules do not
- * state outright.
  */
 #include <views.h>
 #include <pthread.h>
@@ -377,7 +374,7 @@ static void borrows(void)
 	REFUSED(vo_retain(rt, inner, &out), VO_STALE);
 	CHECK(vo_owners(rt) == start.owners + 1 && vo_live(rt) == start.live + 1);
 	tree_is(kept, &f_items[2]);
-	/* Assumed: a borrow can be closed on its own, and its anchor stays. */
+	/* A borrow can be closed on its own, and its anchor stays. */
 	CHECK(vo_child(rt, kept, 0, &under) == VO_OK);
 	CHECK(vo_owners(rt) == start.owners + 1 && vo_live(rt) == start.live + 2);
 	const vo_view old = under;
@@ -513,7 +510,7 @@ static void tree_edits(void)
 	tree_is(edited, &replaced);
 	tree_is(root, &f_tree);
 	tree_is(other, &f_other);
-	/* Assumed: replacing the variant gives a root with the value of the view that was passed in. */
+	/* Replacing the variant gives a root with the value of the view that was passed in. */
 	CHECK(vo_replace_variant(rt, root, other, &swapped) == VO_OK);
 	tree_is(swapped, &f_other);
 	tree_is(root, &f_tree);
@@ -551,7 +548,7 @@ static void pair_edits(void)
 	entries_is(root, &f_flat);
 	CHECK(vo_child(rt, root, 2, &child) == VO_OK);
 	tree_is(child, &f_items[1]);
-	/* Assumed: replacing a pair by index replaces its value and keeps its key. */
+	/* Replacing a pair by index replaces its value and keeps its key. */
 	CHECK(vo_replace_element(rt, root, 2, other, &edited) == VO_OK);
 	entries_is(edited, &replaced);
 	entries_is(root, &f_flat);
@@ -873,7 +870,7 @@ static void transfers(void)
 	CHECK(vo_transfer(rt, &taken, &ticket) == VO_OK && blank(taken));
 	CHECK(vo_take(rt, &ticket, &again) == VO_OK && blank(ticket) && !blank(again));
 	tree_is(again, &f_tree);
-	/* Assumed: a ticket nobody takes can be closed, and its value goes with it. */
+	/* A ticket nobody takes can be closed, and its value goes with it. */
 	CHECK(vo_transfer(rt, &again, &ticket) == VO_OK);
 	vo_view unclaimed = ticket;
 	CHECK(vo_owners(rt) == start.owners + 2);
@@ -886,9 +883,9 @@ static void transfers(void)
 }
 
 /*
- * vo_info reports on a live view and changes nothing. The header gives it no
- * rule beyond its signature. Assumed: equal views report alike, and the size
- * of an array of trees or of pairs is its number of items.
+ * vo_info reports on a live view and changes nothing. Equal views report
+ * alike, and the size of an array of trees or of pairs is its number of
+ * items. The values of `kind` are not pinned here.
  */
 static void reports(void)
 {
@@ -948,7 +945,7 @@ static void contexts(void)
 	vo_view foreign = mine;
 	CHECK(vo_close(second, &foreign) != VO_OK && same_token(foreign, mine));
 	++rejected;
-	/* Assumed: a ticket is bound to its context as well. Refused elsewhere, it can still be taken at home. */
+	/* A ticket is bound to its context as well. Refused elsewhere, it can still be taken at home. */
 	vo_view ticket = none, landed = none;
 	CHECK(vo_transfer(rt, &mine, &ticket) == VO_OK && blank(mine));
 	const vo_view issued = ticket;
@@ -971,18 +968,22 @@ static void contexts(void)
 	CHECK(steady(start));
 }
 
-/* A context belongs to the thread that opened it. */
+/*
+ * A context belongs to the thread that opened it, and the first thread owns
+ * every context of the process. Another thread can neither use one nor open
+ * one of its own.
+ */
 struct worker
 {
-	vo_view view, made;
+	vo_view view;
 	int retain, snapshot, close, destroy, alias_kept, untouched;
-	int open, refused_cleanly, root, foreign, own, closed, counted, destroyed;
+	int open, none_opened;
 };
 static void *work(void *argument)
 {
 	struct worker *w = argument;
 	vo_runtime *alias = rt, *own = NULL;
-	vo_view out = none, copy = w->view, mine = none;
+	vo_view out = none, copy = w->view;
 	probe_tree_t snapshot, zero;
 	memset(&snapshot, 0, sizeof snapshot);
 	memset(&zero, 0, sizeof zero);
@@ -992,29 +993,8 @@ static void *work(void *argument)
 	w->destroy = vo_destroy(&alias);
 	w->alias_kept = alias == rt;
 	w->untouched = blank(out) && same_token(copy, w->view) && !memcmp(&snapshot, &zero, sizeof snapshot);
-	/*
-	 * The interface does not say whether a second thread may open a context of
-	 * its own while the first thread holds one. Either answer is accepted, and
-	 * each has to be consistent: a refusal writes nothing, and a context that
-	 * does open must work here and nowhere else.
-	 */
 	w->open = vo_open(VO_ABI, VO_COMPONENT, &own);
-	w->refused_cleanly = w->open != VO_OK && own == NULL;
-	if(w->open != VO_OK || !own) return NULL;
-	w->root = vo_tree(own, &f_other, &mine);
-	w->made = mine;
-	w->foreign = vo_retain(own, w->view, &out);
-	w->untouched = w->untouched && blank(out);
-	w->own = vo_snapshot_tree(own, mine, &snapshot);
-	if(w->own == VO_OK)
-	{
-		w->own = tree_same(&snapshot, &f_other) ? VO_OK : VO_INVALID;
-		probe_tree_t_clear(&snapshot);
-	}
-	w->closed = vo_close(own, &mine);
-	w->counted = vo_owners(own) == 0 && vo_live(own) == 0;
-	w->destroyed = vo_destroy(&own);
-	w->counted = w->counted && own == NULL;
+	w->none_opened = own == NULL;
 	return NULL;
 }
 static void threads(void)
@@ -1032,14 +1012,7 @@ static void threads(void)
 	CHECK(w.alias_kept && w.untouched);
 	CHECK(steady(held));
 	tree_is(w.view, &f_tree);
-	if(w.open == VO_OK)
-	{
-		CHECK(w.root == VO_OK && !blank(w.made));
-		CHECK(w.foreign != VO_OK);
-		CHECK(w.own == VO_OK && w.closed == VO_OK && w.counted && w.destroyed == VO_OK);
-		REFUSED(vo_retain(rt, w.made, &out), ANY);
-	}
-	else CHECK(w.refused_cleanly);
+	CHECK(w.open == VO_STALE && w.none_opened);
 	++rejected;
 	CHECK(vo_close(rt, &w.view) == VO_OK);
 	CHECK(steady(start));
