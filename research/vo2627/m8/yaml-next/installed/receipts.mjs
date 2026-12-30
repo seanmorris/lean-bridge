@@ -80,6 +80,18 @@ if(controls)for(const [i,kind] of ["web","ordinary"].entries()){
     const files=readdirSync(dir).filter(n=>n.endsWith(".tgz")).sort();
     assert.deepEqual(files.map(n=>sha(join(dir,n))),[data("control").packages[i],runtime]);
 }
+const record=name=>readFileSync(join(evidence,"upstream",name+".txt"),"utf8");
+const draft=readFileSync(join(import.meta.dirname,"upstream-review.md"),"utf8");
+assert.ok(draft.startsWith(record("final-diff")+"\n"));
+assert.ok(record("final-diff").includes(native.revision));
+const codes=new Map(record("exits").trim().split("\n").map(line=>line.split(" ").slice(1)));
+for(const step of ["check-theorem-keyword","check-reflection-index","check-doc-graphs","check-closure-log",
+    "check-scripts-lean","focused-build","dashboard","dumper","axioms","final-diff"])
+    assert.equal(codes.get(step),"0",step);
+assert.equal(codes.get("final-vocab"),"1");
+assert.match(record("final-vocab"),/GATE-PIN DISAGREES/);
+assert.equal(record("final-vocab").match(/^  UNRESOLVED /gm)?.length,112);
+assert.ok(record("dumper").endsWith(readFileSync(join(import.meta.dirname,"../followup/fixed/report.txt"),"utf8")));
 const failures=readFileSync(join(evidence,"negative.txt"),"utf8");
 assert.equal(failures.match(/^Tests\/Guards\/Dump\.lean:\d+:\d+: error:/gm)?.length,12);
 for(const [file,expected] of Object.entries(data("control").callers))

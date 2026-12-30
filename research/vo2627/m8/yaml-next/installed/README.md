@@ -1,6 +1,6 @@
 # Installed L4YAML writer comparison
 
-**30 December 2026 · Local review for VO #2651.** The [upstream patch](l4yaml-keep-breaks.patch) is based on [9415063](https://github.com/nasa-jpl/L4YAML/commit/94150639e46ae891ca609d8e195138548af0dc36). See the [PR draft](upstream-review.md) and [interactive examples](report.html). No PR has been filed for this writer change. Keep the 0.7.0 pin and its existing backports until a reviewed revision passes the same tests.
+**30 December 2026 · Local review for VO #2651.** The [upstream patch](l4yaml-keep-breaks.patch) is based on [9415063](https://github.com/nasa-jpl/L4YAML/commit/94150639e46ae891ca609d8e195138548af0dc36). See the [PR draft](upstream-review.md) and [interactive examples](report.html). Start with the [issue draft](upstream-issue.md) and [submission checklist](review/README.md). The upstream vocabulary check failed on the partial build, so the change remains local. Keep the 0.7.0 pin and its existing backports until a reviewed revision passes the same tests.
 
 The input `"|+\n\n"` reads as one line feed. The original writer loses the keep indicator, so the next read returns an empty string. The proposal derives a suitable indicator when metadata is missing. It also protects leading whitespace and folded breaks. A final line feed in a kept block already separates the next entry or document.
 
@@ -26,6 +26,21 @@ All six npm installations matched in Node, Chromium, Firefox and WebKit. The typ
 All 306 focused dumper checks passed. The revised guards [failed 12 assertions](evidence/negative.txt) against the unchanged writer. The original guards passed there. See the [axiom report](evidence/axioms.txt) for the seven definitions and two existing `native_decide` proofs. Full upstream CI, project-wide censuses and the comment-aware writer remain outside this test.
 
 [The second pass](../followup/second.json) records existing type changes at zero-based demo indices 3, 6 and 23, and different spelling on a second write at 21 and 23. The patch also removes a redundant blank line in demo cases 1 and 2. Review any fixture updates separately. The tests concern selected content and do not guarantee byte preservation.
+
+## Bridge architecture review
+
+The [permanent review lenses](../../../../../docs/architecture/README.md#permanent-review-lenses) apply to this local comparison.
+
+| Lens | Effect |
+| --- | --- |
+| Shared runtime | All npm installations used the same runtime archive. [Receipts](receipts.mjs) verify its digest. |
+| TypeScript and npm | Installation exercised the existing generated API. No binding or declaration changes. |
+| Proof, trust and identity | [Axiom output](evidence/axioms.txt) covers the touched library declarations. Receipts and [source records](evidence/source/) identify the tested bytes. |
+| Reproducible composition | The comparison used a local host build. Nix isolation remains untested. |
+| Host neutrality | JavaScript and Python clients agree on the indexed cases. WIT and WASI status is unchanged. |
+| Discovery metadata | Existing exports and binding metadata remain in effect. No registry or catalog changes. |
+| Adoption | Callers use the same APIs. Some emitted YAML loses a redundant separator. |
+| Independent composition | [Results](summary.json) distinguish authoring routes, clients, control packages and bridge behavior. The release matrix keeps its original scope. |
 
 ## Replay
 

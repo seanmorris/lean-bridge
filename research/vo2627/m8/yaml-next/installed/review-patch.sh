@@ -7,16 +7,11 @@ out=$(realpath "$2")
 cd "$out/check/port"
 revision=94150639e46ae891ca609d8e195138548af0dc36
 files=(L4YAML/Output/Dump.lean L4YAML/Proofs/Output/DumpRoundTrip.lean Tests/DumpRoundTrip.lean Tests/Guards/Dump.lean)
-python3 - "$here/streams.guard" <<'PY'
-from pathlib import Path
-import sys
-guard=Path(sys.argv[1]).read_text()
-path=Path("Tests/Guards/Dump.lean")
-s=path.read_text()
-marker="#guard dumpDocuments #[docMap, docSeq]"
-assert s.count(marker)==1 and guard not in s
-path.write_text(s.replace(marker,guard+marker))
-PY
+# Use the final guard file from the review patch. Compare the entire
+# reconstructed patch with that file in run.sh, including the writer bytes.
+guard=Tests/Guards/Dump.lean
+git -C "$upstream" show "$revision:$guard" > "$guard"
+git apply --include="$guard" "$here/l4yaml-keep-breaks.patch"
 lake build Tests.Guards.Dump Tests.DumpRoundTrip
 git -C "$upstream" show "$revision:Tests/Guards/Proofs/DumpRoundTrip.lean" > "$out/DumpRoundTrip.lean"
 lake env lean "$out/DumpRoundTrip.lean"

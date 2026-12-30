@@ -1,0 +1,404 @@
+environment: 48505 distinct final name components (2514 modules read)
+GATEVOCAB names=129 mentions=578 families=14 refuted=9 wrapped=4 self=2 unresolved=112
+  UNRESOLVED checkAdjacentValue_refutes_stale
+      L4YAML/Proofs/Production/StreamAccum.lean:40471
+  UNRESOLVED checkFlowAdjacencyIx_ok_of_notCompletes
+      L4YAML/Proofs/Scanner/FlowAdjacencyIx.lean:107
+  UNRESOLVED checkFlowAdjacencyIx_ok_of_valueIndicator
+      L4YAML/Proofs/Scanner/FlowAdjacencyIx.lean:58
+  UNRESOLVED checkFlowAdjacency_ok_of_notCompletes
+      L4YAML/Proofs/Scanner/FlowAdjacency.lean:157
+  UNRESOLVED checkFlowAdjacency_ok_of_notInFlow
+      L4YAML/Proofs/Scanner/FlowAdjacency.lean:25
+  UNRESOLVED checkFlowAdjacency_ok_of_scanNextToken_ok
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Invariant.lean:683
+  UNRESOLVED checkFlowAdjacency_ok_of_valueIndicator
+      L4YAML/Proofs/Scanner/FlowAdjacency.lean:130
+      L4YAML/Proofs/Scanner/FlowAdjacencyIx.lean:71
+      Tests/Guards/Proofs/ScannerFlowColonAdjacency.lean:154
+  UNRESOLVED checkTokenGrammar
+      L4YAML/Proofs/Parser/TokenGrammar.lean:908
+      Tests/AdversarialInstantiation.lean:7580
+      Tests/AdversarialInstantiation.lean:7588
+      Tests/AdversarialInstantiation.lean:7742
+      Tests/AdversarialInstantiation.lean:14606
+      Tests/AdversarialInstantiation.lean:14719
+      Tests/AdversarialInstantiation.lean:15304
+      Tests/AdversarialInstantiation.lean:35299
+      Tests/AdversarialInstantiation.lean:53047
+  UNRESOLVED checkTokenGrammar_sound
+      Tests/AdversarialInstantiation.lean:35299
+      Tests/AdversarialInstantiation.lean:53048
+  UNRESOLVED compact_deferral_refuted
+      L4YAML/Proofs/Production/StreamAccum.lean:27769
+      L4YAML/Proofs/Production/StreamAccum.lean:27905
+      L4YAML/Proofs/Production/StreamAccum.lean:31261
+      Tests/Guards/Proofs/BlockDeferralClasses.lean:4102
+      Tests/Guards/Proofs/BlockDeferralClasses.lean:4160
+  UNRESOLVED flowInterior_underRunTab_refuted
+      L4YAML/Proofs/Serialization/TraceOf/StreamBridge.lean:13485
+  UNRESOLVED flowOpen_underRunTab_refuted
+      L4YAML/Proofs/Production/StreamAccum.lean:13387
+  UNRESOLVED provider_ungated_refuted
+      Tests/Reflections/ProviderCloseGate.lean:181
+  UNRESOLVED scanLoopIx_eq_impl
+      Tests/Guards/Proofs/DeadDeclarationCensus.lean:609
+      Tests/Guards/Proofs/NarrowingWorthCensus.lean:959
+  UNRESOLVED scanLoopIx_fuel_mono
+      L4YAML/Proofs/Output/IndexedEmitterScannability/ScanChain.lean:34
+  UNRESOLVED scanLoopIx_increases_tokens
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:517
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:581
+  UNRESOLVED scanLoopIx_ordered
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:441
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:663
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/OrderedDefs.lean:58
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/OrderedDefs.lean:88
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/OrderedLoop.lean:15
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/OrderedLoop.lean:297
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/OrderedLoop.lean:360
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness.lean:36
+  UNRESOLVED scanLoopIx_preserves_FlowContextPSVIx
+      L4YAML/Proofs/Production/IndexedScannerPlainScalarValid.lean:4456
+  UNRESOLVED scanLoopIx_preserves_FlowNestingInvIx
+      L4YAML/Proofs/Production/IndexedScannerPlainScalarValid.lean:4402
+  UNRESOLVED scanLoopIx_preserves_tokens
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:440
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:656
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/StreamStart.lean:1000
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/StreamStart.lean:1085
+  UNRESOLVED scanLoopIx_step_eq
+      L4YAML/Proofs/Output/IndexedEmitterScannability/ScanChain.lean:173
+  UNRESOLVED scanLoopIx_success_emits_streamEnd
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:434
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:467
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:608
+  UNRESOLVED scanLoopIx_tokens_size_le
+      L4YAML/Proofs/Scanner/IndexedDispatch.lean:684
+      L4YAML/Proofs/Scanner/IndexedDispatch.lean:1112
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:435
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:519
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/OrderedLoop.lean:300
+  UNRESOLVED scanLoopIx_two_iter
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:1722
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:1989
+      L4YAML/Proofs/Output/IndexedEmitterScannability/ScanChain.lean:233
+  UNRESOLVED scanLoop_checkDanglingNode_ok_of_sentinel
+      L4YAML/Proofs/Output/EmitterScannability/ScanSteps.lean:508
+  UNRESOLVED scanLoop_eof
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:332
+  UNRESOLVED scanLoop_fuel_mono
+      L4YAML/Proofs/Output/IndexedEmitterScannability/ScanChain.lean:183
+  UNRESOLVED scanLoop_full_consumption
+      L4YAML/Proofs/Scanner/ScanStrictCoupling.lean:29
+  UNRESOLVED scanLoop_grammar_prod
+      L4YAML/Proofs/Production/StreamAccum.lean:44361
+      Tests/AdversarialInstantiation.lean:2856
+      Tests/Guards/Proofs/AccumIndentBaseCarried.lean:27
+      Tests/Guards/Proofs/AccumIndentBaseCarried.lean:206
+      Tests/Guards/Proofs/DropFalsity.lean:67
+      Tests/Guards/Proofs/KeysBehindCursorFloor.lean:26
+      Tests/Guards/Proofs/LandingFloorCarried.lean:251
+      Tests/Guards/Proofs/ScannerFlowOpenUnderRun.lean:2193
+      Tests/Guards/Proofs/ScannerFlowOpenUnderRun.lean:2207
+      Tests/Reflections.lean:673
+  UNRESOLVED scanLoop_increases_tokens
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:524
+      L4YAML/Proofs/Scanner/ScannerCorrectness.lean:56
+  UNRESOLVED scanLoop_of_prefix
+      Tests/AdversarialInstantiation/KeyRestateScan.lean:11
+  UNRESOLVED scanLoop_ordered
+      L4YAML/Proofs/EndToEndCorrectness.lean:94
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/OrderedDefs.lean:40
+      L4YAML/Proofs/Scanner/ScannerCorrectness.lean:74
+  UNRESOLVED scanLoop_preserves_tokens
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/StreamStart.lean:43
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/StreamStart.lean:1002
+  UNRESOLVED scanLoop_scanBase
+      Tests/Guards/Proofs/DispatchPrice.lean:463
+      Tests/Guards/Proofs/ProducerDerivation.lean:353
+  UNRESOLVED scanLoop_step_eq
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:333
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:341
+  UNRESOLVED scanLoop_success_emits_streamEnd
+      L4YAML/Proofs/Scanner/IndexedScannerCorrectness/Basic.lean:469
+  UNRESOLVED scanLoop_trace_of_gap
+      Tests/AdversarialInstantiation/FoldStep.lean:23
+      Tests/AdversarialInstantiation/FoldStep.lean:80
+      Tests/AdversarialInstantiation.lean:58321
+      Tests/Guards/Proofs/DeadDeclarationCensus.lean:109
+      Tests/Guards/Proofs/DeadDeclarationCensus.lean:133
+      Tests/Guards/Proofs/DispatchPrice.lean:436
+      Tests/Guards/Proofs/DropDependents.lean:374
+      Tests/Guards/Proofs/DropFalsity.lean:413
+      Tests/Guards/Proofs/ParkBill.lean:172
+      Tests/Guards/Proofs/ParkGapCensus.lean:276
+      Tests/Guards/Proofs/ProducerDerivation.lean:382
+      Tests/Guards/Proofs/RepairChoice.lean:245
+  UNRESOLVED scanLoop_two_iter
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:332
+  UNRESOLVED scanLoop_two_iter_eq
+      Tests/Reflections/ScalarComposeValue.lean:42
+  UNRESOLVED scanNextToken_accum_step
+      L4YAML/Proofs/Production/StreamAccum.lean:14431
+      L4YAML/Proofs/Production/StreamAccum.lean:14446
+      L4YAML/Proofs/Production/StreamAccum.lean:32818
+      L4YAML/Proofs/Production/StreamAccum.lean:43914
+      L4YAML/Proofs/Production/StreamAccum.lean:44080
+      L4YAML/Proofs/Production/StreamAccum.lean:44359
+      L4YAML/Proofs/Scanner/RegisterWitness.lean:735
+      L4YAML/Proofs/Scanner/RegisterWitness.lean:833
+      L4YAML/Proofs/Serialization/TraceOf/StreamBridge.lean:2563
+      Tests/AdversarialInstantiation.lean:2855
+      Tests/Guards/Proofs/DropDependents.lean:378
+      Tests/Guards/Proofs/DropFalsity.lean:418
+      Tests/Guards/Proofs/LandingFloorCarried.lean:251
+      Tests/Guards/Proofs/ParkBill.lean:176
+      Tests/Guards/Proofs/RepairChoice.lean:247
+      Tests/Guards/Proofs/ScannerFlowOpenUnderRun.lean:921
+      Tests/Guards/Proofs/ScannerFlowOpenUnderRun.lean:1150
+      Tests/Guards/Proofs/ScannerFlowOpenUnderRun.lean:1184
+      Tests/Guards/Proofs/ScannerFlowOpenUnderRun.lean:2206
+      Tests/Guards/Proofs/StreamBlockLandingRefusal.lean:31
+      Tests/Reflections.lean:673
+  UNRESOLVED scanNextToken_adds_tokens
+      L4YAML/Proofs/Output/IndexedEmitterScannability/RoundTrip.lean:155
+  UNRESOLVED scanNextToken_at_non_colon_preserves_positions
+      L4YAML/Proofs/Output/EmitterScannability/ScanChainGrowth.lean:2438
+      L4YAML/Proofs/Output/EmitterScannability/ScanSteps.lean:49
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:2909
+  UNRESOLVED scanNextToken_checkAdjacentValue_ok_of_ne_colon
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Maintenance/Pipeline.lean:299
+  UNRESOLVED scanNextToken_checkBareDocument_ok_of_inFlow
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Basic.lean:953
+  UNRESOLVED scanNextToken_checkNoPendingDirectives_ok
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Basic.lean:942
+  UNRESOLVED scanNextToken_colfloor
+      L4YAML/Proofs/Scanner/ColFloor.lean:42
+      L4YAML/Proofs/Scanner/ColFloor.lean:3290
+  UNRESOLVED scanNextToken_corr
+      L4YAML/Proofs/Scanner/ScanStrictCoupling.lean:27
+  UNRESOLVED scanNextToken_emitScalar_init
+      L4YAML/Proofs/Output/EmitterScannability/ScanSteps.lean:2945
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:1658
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:1716
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:1731
+  UNRESOLVED scanNextToken_eq_of_preprocess
+      L4YAML/Proofs/Output/EmitterScannability/ScanChainGrowth.lean:111
+      L4YAML/Proofs/Output/EmitterScannability/ScanSteps.lean:457
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Invariant.lean:584
+  UNRESOLVED scanNextToken_flowStack_step
+      L4YAML/Proofs/Output/EmitterScannability/FlowStackChain.lean:33
+  UNRESOLVED scanNextToken_flow_close_mapping_nested
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/FlowClose.lean:298
+  UNRESOLVED scanNextToken_flow_close_mapping_outermost_ext
+      L4YAML/Proofs/Output/EmitterScannability/ScannerSpanLocality.lean:1178
+      L4YAML/Proofs/Output/IndexedEmitterScannability/RoundTrip.lean:485
+  UNRESOLVED scanNextToken_flow_close_mapping_outermost_extIx
+      L4YAML/Proofs/Output/IndexedEmitterScannability/RoundTrip.lean:53
+  UNRESOLVED scanNextToken_flow_close_seq_nested
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/FlowClose.lean:92
+  UNRESOLVED scanNextToken_flow_close_seq_outermost
+      Tests/Guards/Proofs/FlowRunDanglingClosed.lean:161
+  UNRESOLVED scanNextToken_flow_close_seq_outermost_ext
+      L4YAML/Proofs/Output/EmitterScannability/ScannerSpanLocality.lean:308
+      L4YAML/Proofs/Output/IndexedEmitterScannability/RoundTrip.lean:373
+  UNRESOLVED scanNextToken_flow_close_seq_outermost_extIx
+      L4YAML/Proofs/Output/IndexedEmitterScannability/RoundTrip.lean:52
+  UNRESOLVED scanNextToken_flow_comma
+      L4YAML/Proofs/Output/EmitterScannability/Block.lean:608
+      L4YAML/Proofs/Output/EmitterScannability/WellBracketed.lean:3208
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/Preflow.lean:40
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/Preflow.lean:299
+  UNRESOLVED scanNextToken_flow_comma_filtered_push
+      L4YAML/Proofs/Output/EmitterScannability/ScanSteps.lean:3790
+      L4YAML/Proofs/Output/EmitterScannability/ScannerSpanLocality.lean:46
+      Tests/Reflections.lean:382
+  UNRESOLVED scanNextToken_flow_comma_simpleKey
+      L4YAML/Proofs/Output/EmitterScannability/Block.lean:680
+      L4YAML/Proofs/Output/EmitterScannability/ScannerSpanLocality.lean:499
+  UNRESOLVED scanNextToken_flow_open_init
+      L4YAML/Proofs/Output/EmitterScannability/ScanSteps.lean:3345
+      L4YAML/Proofs/Output/EmitterScannability/ScannerSpanLocality.lean:305
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/Endpoint.lean:770
+      Tests/AdversarialInstantiation.lean:1412
+  UNRESOLVED scanNextToken_flow_open_mapping_init
+      L4YAML/Proofs/Output/EmitterScannability/ScannerSpanLocality.lean:1176
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/Endpoint.lean:525
+  UNRESOLVED scanNextToken_flow_open_mapping_nested
+      L4YAML/Proofs/Output/EmitterScannability/BlockProducers.lean:89
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/FlowClose.lean:488
+  UNRESOLVED scanNextToken_flow_open_nested
+      L4YAML/Proofs/Output/EmitterScannability/WellBracketed.lean:2812
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/FlowSeqOpen.lean:25
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/FlowSeqOpen.lean:62
+  UNRESOLVED scanNextToken_flow_scalar_filtered_push
+      L4YAML/Proofs/Output/EmitterScannability/TokValsPin.lean:27
+      L4YAML/Proofs/Output/EmitterScannability/WellBracketed.lean:3064
+  UNRESOLVED scanNextToken_flow_scalar_filtered_push_content
+      L4YAML/Proofs/Output/EmitterScannability/ScannerSpanLocality.lean:45
+      L4YAML/Proofs/Output/EmitterScannability/TokValsPin.lean:25
+      L4YAML/Proofs/Output/EmitterScannability/TokValsPin.lean:823
+      Tests/Reflections/ScalarTokenPinned.lean:17
+      Tests/Reflections/ScalarTokenPinned.lean:160
+      Tests/Reflections.lean:381
+      Tests/Reflections.lean:382
+  UNRESOLVED scanNextToken_flow_scanDoubleQuoted
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/FlowScalar.lean:43
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/FlowScalar.lean:193
+  UNRESOLVED scanNextToken_flow_value
+      L4YAML/Proofs/Output/EmitterScannability/ScanChainGrowth.lean:938
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:70
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:507
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:593
+      L4YAML/Proofs/Scanner/FlowAdjacency.lean:209
+  UNRESOLVED scanNextToken_flow_valueIx
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:30
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:43
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:212
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:504
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:871
+      L4YAML/Proofs/Output/IndexedEmitterScannability/EmitScans.lean:879
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Preserve/Helpers.lean:235
+      Tests/Reflections/ConditionalLayoutConjunct.lean:106
+  UNRESOLVED scanNextToken_flow_value_block
+      L4YAML/Proofs/Output/EmitterScannability/Block.lean:541
+      L4YAML/Proofs/Output/EmitterScannability/FilteredGrowth.lean:763
+      L4YAML/Proofs/Output/EmitterScannability/ScannerSpanLocality.lean:497
+  UNRESOLVED scanNextToken_forbiddenFree
+      Tests/AdversarialInstantiation.lean:33141
+      Tests/Guards/Proofs/DispatchPrice.lean:462
+      Tests/Guards/Proofs/ProducerDerivation.lean:349
+  UNRESOLVED scanNextToken_indents_of_inFlow
+      L4YAML/Proofs/Scanner/FlowSync.lean:28
+      L4YAML/Proofs/Serialization/TraceOf/StreamBridge.lean:11642
+      Tests/Guards/Proofs/DeadDeclarationCensus.lean:129
+      Tests/Guards/Proofs/DispatchPrice.lean:647
+  UNRESOLVED scanNextToken_input
+      Tests/Guards/Proofs/DeadDeclarationCensus.lean:253
+      Tests/Guards/Proofs/ProducerDerivation.lean:274
+  UNRESOLVED scanNextToken_keyStack
+      Tests/Guards/Proofs/DeadDeclarationCensus.lean:253
+  UNRESOLVED scanNextToken_maintains_NoOverwriteAt
+      L4YAML/Proofs/Output/EmitterScannability/ScanChainGrowth.lean:2448
+      L4YAML/Proofs/Output/EmitterScannability/ScanChainGrowth.lean:3093
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:2364
+  UNRESOLVED scanNextToken_maintains_SimpleKeyAboveFloor
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:1266
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:1690
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Basic.lean:821
+  UNRESOLVED scanNextToken_none_consumed
+      L4YAML/Proofs/Scanner/ScanStrictCoupling.lean:28
+  UNRESOLVED scanNextToken_none_stream
+      L4YAML/Proofs/Production/StreamAccum.lean:44360
+      Tests/Guards/Proofs/DropFalsity.lean:70
+      Tests/Guards/Proofs/ScannerFlowOpenUnderRun.lean:1075
+  UNRESOLVED scanNextToken_ok_checkBareDocument
+      Tests/AdversarialInstantiation/SavedOnLineRows.lean:1705
+  UNRESOLVED scanNextToken_ok_checkDanglingNode
+      Tests/AdversarialInstantiation/SavedOnLineRows.lean:1705
+  UNRESOLVED scanNextToken_ok_directivesPresent_false
+      L4YAML/Proofs/Output/EmitterScannability/ScanSteps.lean:808
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Basic.lean:942
+  UNRESOLVED scanNextToken_prefix_and_skFloor_inv
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Invariant.lean:431
+  UNRESOLVED scanNextToken_prefix_and_sk_inv
+      L4YAML/Proofs/Output/EmitterScannability/FilteredTracking.lean:110
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:1098
+      Tests/AdversarialInstantiation.lean:745
+  UNRESOLVED scanNextToken_preprocess_flow
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/Preflow.lean:108
+  UNRESOLVED scanNextToken_preprocess_flow_ws1
+      L4YAML/Proofs/Output/EmitterScannability/ScanChainGrowth.lean:3487
+      L4YAML/Proofs/Output/EmitterScannability/ScannerSpanLocality.lean:46
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/Preflow.lean:153
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/Preflow.lean:219
+      Tests/Reflections.lean:382
+  UNRESOLVED scanNextToken_preprocess_forbiddenFree
+      Tests/Guards/Proofs/DispatchPrice.lean:462
+      Tests/Guards/Proofs/ProducerDerivation.lean:349
+  UNRESOLVED scanNextToken_preprocess_init_state
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Preserve/Helpers.lean:66
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Scenarios/Endpoint.lean:134
+  UNRESOLVED scanNextToken_preserves_AllKeysValid
+      L4YAML/Proofs/Scanner/ScannerCorrectness.lean:59
+  UNRESOLVED scanNextToken_preserves_KeysBehindCursor
+      L4YAML/Proofs/Production/StreamAccum.lean:43892
+      L4YAML/Proofs/Scanner/StaleCursorFloor.lean:1123
+      L4YAML/Proofs/Scanner/StaleCursorFloor.lean:1511
+      Tests/Guards/Proofs/KeysBehindCursorFloor.lean:23
+      Tests/Guards/Proofs/ScalarWalkCrossLineFloor.lean:46
+  UNRESOLVED scanNextToken_preserves_LiveKeyTop
+      Tests/AdversarialInstantiation.lean:9304
+  UNRESOLVED scanNextToken_preserves_PlainScalarsValid
+      L4YAML/Proofs/Production/ScannerPlainScalarValid.lean:5134
+  UNRESOLVED scanNextToken_preserves_ScanInv
+      L4YAML/Proofs/Scanner/ScannerCorrectness.lean:58
+      L4YAML/Proofs/Scanner/ScannerCorrectness.lean:8462
+  UNRESOLVED scanNextToken_preserves_StaleKeyCursorFloor
+      Tests/Guards/Proofs/UnderIndentInvariantMap.lean:39
+  UNRESOLVED scanNextToken_preserves_bound
+      L4YAML/Proofs/Output/IndexedEmitterScannability/ScanChain.lean:59
+      L4YAML/Proofs/Output/IndexedEmitterScannability/ScanChain.lean:413
+      L4YAML/Proofs/Output/IndexedEmitterScannability/ScanChain.lean:483
+      L4YAML/Proofs/Scanner/ScannerBound.lean:33
+  UNRESOLVED scanNextToken_preserves_position_specific
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:2576
+  UNRESOLVED scanNextToken_preserves_position_specific_flow
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:2810
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:2910
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:2967
+  UNRESOLVED scanNextToken_preserves_prefix
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:1042
+  UNRESOLVED scanNextToken_preserves_prefix_of_skFloor
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:1893
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Invariant.lean:253
+  UNRESOLVED scanNextToken_progress
+      L4YAML/Proofs/Output/EmitterScannability/ScannerAcceptance.lean:461
+      L4YAML/Proofs/Scanner/IndexedScannerProgress.lean:73
+      L4YAML/Proofs/Scanner/ScannerBound.lean:1778
+      L4YAML/Proofs/Scanner/ScannerCorrectness.lean:11573
+      L4YAML/Proofs/Scanner/ScannerCorrectness.lean:12356
+      L4YAML/Proofs/Scanner/ScannerCorrectness.lean:12911
+      L4YAML/Proofs/Scanner/ScannerProgress.lean:28
+      Tests/Guards/Proofs/KeysBehindCursorFloor.lean:23
+  UNRESOLVED scanNextToken_scanBase
+      Tests/Guards/Proofs/DispatchPrice.lean:463
+      Tests/Guards/Proofs/ProducerDerivation.lean:353
+  UNRESOLVED scanNextToken_sound
+      L4YAML/Proofs/Scanner/ColFloor.lean:1517
+      L4YAML/Proofs/Scanner/RegisterWitness.lean:1161
+      Tests/AdversarialInstantiation.lean:2767
+      Tests/AdversarialInstantiation.lean:2794
+  UNRESOLVED scanNextToken_sound_colfloor
+      Tests/AdversarialInstantiation.lean:2854
+      Tests/AdversarialInstantiation.lean:2866
+      Tests/AdversarialInstantiation.lean:2882
+  UNRESOLVED scanNextToken_via_block_dispatch
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Maintenance/Pipeline.lean:375
+  UNRESOLVED scanNextToken_via_content_dispatch
+      L4YAML/Proofs/Output/EmitterScannability/ScanSteps.lean:2894
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Maintenance/Pipeline.lean:310
+  UNRESOLVED scanNextToken_via_content_dispatch_error
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Maintenance/Pipeline.lean:342
+  UNRESOLVED scanNextToken_via_flow_dispatch
+      L4YAML/Proofs/Output/IndexedEmitterScannability/FlowMonoChain/Sync/Invariant.lean:649
+  UNRESOLVED scanNextToken_witness
+      Tests/AdversarialInstantiation.lean:3409
+  UNRESOLVED stream_colLaw_refuted
+      Tests/Guards/Proofs/DropFalsity.lean:382
+  UNRESOLVED stream_span_refuted
+      Tests/Guards/Proofs/DropFalsity.lean:89
+      Tests/Guards/Proofs/DropFalsity.lean:197
+      Tests/Guards/Proofs/DropFalsity.lean:332
+  UNRESOLVED stream_suffix_refuted
+      Tests/Guards/Proofs/DropFalsity.lean:89
+      Tests/Guards/Proofs/DropFalsity.lean:193
+      Tests/Guards/Proofs/DropFalsity.lean:328
+  UNRESOLVED strict_alone_refuted
+      Tests/Guards/Proofs/ColumnWalkPrice.lean:30
+  UNRESOLVED tailRide_refuted
+      Tests/AdversarialInstantiation.lean:29542
+GATE-PIN DISAGREES
+  Lean:   names=129 mentions=578 families=14 refuted=9 wrapped=4 self=2 unresolved=0
+  script: names=129 mentions=578 families=14 refuted=9 wrapped=4 self=2 unresolved=112

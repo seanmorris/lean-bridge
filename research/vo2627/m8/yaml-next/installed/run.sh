@@ -39,14 +39,15 @@ if [[ $mode == build || $mode == native ]];then
         cmp "$work/$2.jsonl" "evidence/$2.jsonl"
     }
     stream "$work/native" base-streams
-    (cd "$work/native";python3 "$here/check-upstream.py" original)
+    cp -r review "$work/review"
+    lake -d "$work/review" run verify "$work/native" "$here" original
     mkdir "$work/check"
     bash ../followup/replay.sh "$work/native" "$upstream" "$work/check"
     stream "$work/check/port" streams
     bash review-patch.sh "$upstream" "$work"
     cmp "$work/l4yaml-keep-breaks.patch" l4yaml-keep-breaks.patch
     cmp "$work/axioms.txt" evidence/axioms.txt
-    (cd "$work/check/port";python3 "$here/check-upstream.py" patched)
+    lake -d "$work/review" run verify "$work/check/port" "$here" patched
     node ../stage.mjs "$upstream" "$work/stream" web stream
     cp "$work/stream/Yaml.lean" "$work/check/port/Yaml.lean"
     (cd "$work/check/port"; lake build YamlViews)

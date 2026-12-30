@@ -1,40 +1,26 @@
-# fix(dump) Preserve trailing line feeds when writing block scalars
+## Pins moved against `94150639e46ae891ca609d8e195138548af0dc36`
 
-Proposed base is [fix-a-grammar-completeness at 9415063](https://github.com/nasa-jpl/L4YAML/commit/94150639e46ae891ca609d8e195138548af0dc36).
+| kind | moved | reading |
+|---|---:|---|
+| directed (roster fields with a goal) | 0 | toward 0, not toward 0 |
+| population (readings without a target) | 0 | consumer-set sizes, holder counts, thread lengths — no direction |
 
-After the scanner change in [#863](https://github.com/nasa-jpl/L4YAML/pull/863), both readers correctly preserve the one line feed in `"|+\n\n"`. When the parsed scalar has no block metadata, the writer defaults to clip and emits `"|\n\n"`. Reading that text produces an empty string.
+## Preserve line feeds when writing block scalars
 
-## Proposed change
+After [#863](https://github.com/nasa-jpl/L4YAML/pull/863), both parsers read `"|+\n\n"` as a scalar containing one line feed. [The writer on the integration branch](https://github.com/nasa-jpl/L4YAML/blob/94150639e46ae891ca609d8e195138548af0dc36/L4YAML/Output/Dump.lean#L446) emits `"|\n\n"`. Both parsers then read the empty string.
 
-- When block metadata is absent, choose strip for no terminal break, keep for newline-only text or multiple trailing line feeds, and clip for a single terminal break after content. Continue honoring explicit chomping metadata.
-- Preserve breaks between ordinary folded text lines. Quote a scalar when auto-detecting indentation would consume leading whitespace belonging to its content.
-- Reuse a final break before the next sequence item, mapping entry or document marker. Adding another break to a kept block would change the value.
+When block metadata is absent, the writer now chooses strip for content with no final break, keep for newline-only content or multiple final breaks, and clip for one break after text. It preserves folded breaks between ordinary lines and quotes text whose leading whitespace would otherwise become indentation. A final line feed in a kept block already separates the next entry or document. Reusing it prevents an extra break from becoming scalar content.
 
-This leaves the scanner and parser unchanged. Textual output can change. For example, a literal block with no final break now uses `|-`, and the separator after a kept block no longer inserts a redundant blank line.
+The change affects emitted text. A literal block with no final break now uses `|-`. Explicit chomping metadata still takes precedence when writing a block. The reader, type resolver and comment-aware writer are outside this change.
 
-## Checks on the proposed base
+## Tests and proof scope
 
-The focused dumper suite passed 306 of 306 checks. The updated dump guards and the existing proof round-trip guards compiled. Twelve guard assertions failed when run against the original writer, including the first, middle and final stream positions. The original guards passed on that writer.
+- `Tests/DumpRoundTrip.lean` checks scalar text on reread as a root, a sequence item and a mapping value. `Tests/Guards/Dump.lean` checks emitted text and document markers at the first, middle and last positions. The original writer failed 12 of the revised output guards.
+- `dump_literal_honored` and `dump_folded_honored` specify the new spelling of the same two examples. Both remain closed `native_decide` proofs. The [existing declaration roster](https://github.com/nasa-jpl/L4YAML/blob/94150639e46ae891ca609d8e195138548af0dc36/Tests/Guards/Proofs/DeadDeclarationRoster.lean) already lists both. This introduces no new theorem, lemma or capstone claim.
+- `#print axioms` for `endLine`, `pushBlockScalar`, `dump`, its three affected recursive helpers and `dumpDocuments` reported only `propext`, `Classical.choice` and `Quot.sound`. The two output lemmas also use their existing per-site native evaluation axioms.
 
-Both readers matched the expected scalar on the first read for all 1,566 cases in a separate corpus. On dump and reparse, 495 selected values differed before this change and zero differed after it. Cases include literal and folded styles, root scalars, mapping values, sequence items and LF, CRLF and CR line endings. An additional 48 three-document streams had 36 changed values before and zero after through `Dump.dumpDocuments`.
+## Local verification on Lean 4.37.1
 
-The inspected definitions use only `propext`, `Classical.choice` and `Quot.sound`. The two edited output lemmas retain their existing `native_decide` proofs. The local build covered the affected modules and focused tests. The full L4YAML suite and project-wide censuses still need to run.
+`lake -d suite build Tests.Guards.Dump Tests.Guards.Proofs.DumpRoundTrip Tests.DumpRoundTrip` passed. `lake -d suite exe dumproundtrip` passed 306 of 306 checks. The theorem keyword, reflection index, documentation graphs, closure log and script ledger checks passed. `lake run census-dashboard -- --check` passed. The opening table comes from `lake run census-dashboard -- --diff 94150639e46ae891ca609d8e195138548af0dc36`.
 
-## Reproducing in L4YAML
-
-From a clean checkout at the base revision, set `review` to the extracted review directory. Use Lean 4.37.1 and Python 3. The first run demonstrates the loss before applying the change.
-
-```sh
-review=/path/to/l4yaml-review
-lake build L4YAML.Parser.Composition L4YAML.Parser.IndexedComposition L4YAML.Output.Dump
-python3 "$review/installed/check-upstream.py" original
-git apply --check "$review/installed/l4yaml-keep-breaks.patch"
-git apply "$review/installed/l4yaml-keep-breaks.patch"
-lake -d suite build Tests.Guards.Dump Tests.Guards.Proofs.DumpRoundTrip
-lake -d suite exe dumproundtrip
-python3 "$review/installed/check-upstream.py" patched
-```
-
-The separate `Repro.lean` file checks the smallest example with both readers. From the repository root, run `lake env lean --run "$review/Repro.lean"` after building the relevant modules.
-
-The scope is preservation of scalar text. It does not cover comment-aware output, exact formatting, or schema-dependent type changes.
+**Submission is on hold.** `lake run check-gate-vocab` reported 112 unresolved names after the focused build. The pin expects zero. The full `lake -d suite build` and the remaining project checks have yet to run. The table compares recorded pins only. A full build must confirm their values.
