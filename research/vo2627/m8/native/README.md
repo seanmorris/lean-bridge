@@ -64,7 +64,7 @@ Across 54 fresh processes, reading one borrowed child was fastest in 52. For a s
 
 [Measurements](times.md) are microseconds per operation. Each cell is the median of nine process medians. The final column counts the processes won by copy, individual child reads and whole-root snapshot, in that order. The three callers use the same tree and rotate six cases. Each process runs three warm-up rounds and 13 scored rounds, with eight operations per case. All modes include input conversion and result cleanup. The View modes include creation and release of a fresh root. Session startup is measured separately. Each block checks the sum and verifies zero tracked owners, slots and output allocations.
 
-The [ordinary](evidence/ordinary/times.json) and [reviewed](evidence/reviewed/times.json) files preserve the nanoseconds, observation order and sums. [The summarizer](cost.py) rejects inconsistent workloads. These are descriptive results. Measurements of retained heap, every allocation failure, application-level cost and other platforms remain open. The WIT/WASI caller needs an independent test under #2645.
+The [ordinary](evidence/ordinary/times.json) and [reviewed](evidence/reviewed/times.json) files preserve the nanoseconds, observation order and sums. [The summarizer](cost.py) rejects inconsistent workloads. These are descriptive results. Measurements of retained heap, every allocation failure, application-level cost and other platforms remain open. The [WIT/WASI guide](../wit/README.md) records the separate Wasmtime component tests and timing results.
 
 ## Replay
 

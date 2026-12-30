@@ -2,7 +2,7 @@
 
 **VO #2627 · 30 December 2026 · Revised implementation plan**
 
-**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M7 passed for their stated scopes. Both authoring routes passed installed copy, dictionary and live View checks in Node JavaScript, strict TypeScript and C11 on Linux x86-64. Both Ticket and YAML routes passed generated page, React and worker tests in Chromium, Firefox and WebKit. M8 is in progress. The first native installations cover C11, C++20, Rust and PHP through FFI on both routes. PHP callback cleanup has a known limit.
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M7 passed for their stated scopes. Both authoring routes passed installed copy, dictionary and live View checks in Node JavaScript, strict TypeScript and C11 on Linux x86-64. Both Ticket and YAML routes passed generated page, React and worker tests in Chromium, Firefox and WebKit. M8 is in progress. The first native installations cover C11, C++20, Rust, WIT/WASI through Wasmtime and PHP through FFI on both routes. PHP callback cleanup has a known limit.
 
 ## What changed
 
@@ -199,11 +199,13 @@ Recheck the existing 128-level boundary, first excess, output growth, width, sta
 
 Require each host and authoring route to establish its own evidence for copied generics, dictionary operations and live Views. Carry forward the installation, fault and performance requirements in project notes #208 and #210. Preserve the exact historical scope of #2640, #2646, #2652, #2661 and #2662.
 
-The local matrix in `research/vo2627/m8/matrix.html` tracks 34 profile and route combinations, with a separate result for copies, dictionaries and live Views. Of the 102 entries, 22 have initial native evidence, two have a known PHP cleanup limit, 18 have earlier scoped evidence and 60 still need installed tests. No profile has completed the full M8 review.
+The local matrix in `research/vo2627/m8/matrix.html` tracks 34 profile and route combinations, with a separate result for copies, dictionaries and live Views. Of the 102 entries, 22 have initial native evidence, six passed with Wasmtime, two have a known PHP cleanup limit, 18 have earlier scoped evidence and 54 still need installed tests. No profile has completed the full M8 review.
 
 ### #2641 · Implement and verify the remaining host bindings
 
-**First installations, 30 December 2026.** C11, C++20 and Rust 1.90 passed both library orders on Linux x86-64 with one shared Lean runtime. Each route reproduced its archives in two builds. PHP FFI agreed across strict and weak callers. Exiting or exhausting memory inside a live callback can leave the View pinned until process exit. Zend, PHP-Wasm and WIT/WASI need separate evidence. See the native and PHP guides under `research/vo2627/m8`.
+**First installations, 30 December 2026.** C11, C++20 and Rust 1.90 passed both library orders on Linux x86-64 with one shared Lean runtime. Each route reproduced its archives in two builds. PHP FFI agreed across strict and weak callers. Exiting or exhausting memory inside a live callback can leave the View pinned until process exit. Zend and PHP-Wasm need separate evidence.
+
+**WIT/WASI.** Both routes passed through the installed Wasmtime 42.0.1 component with native Lean imports. Each route reproduced its packages in two builds and passed 3,905 checks per library order across four callers. The session retained the compiled component and created a fresh store for each call. The host verified canonical post-return, rejected cycles and invalid indices and recovered after traps. See the native, WIT and PHP guides under `research/vo2627/m8`.
 
 Use #2642–2645 to test each profile with its own installed public caller. Match the verified key, public name, constructor, semantic and lifetime contracts. Include both source routes, cross-component use, checked edits, cleanup and host-specific refusal paths. Keep unavailable cases explicit.
 

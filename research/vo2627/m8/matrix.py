@@ -8,6 +8,7 @@ import sys
 
 sys.dont_write_bytecode = True
 import php_package
+from wit.verify import validate_results
 
 ROOT = Path(__file__).resolve().parent
 LABEL = {"node-javascript":"Node.js", "node-typescript":"TypeScript", "browser-javascript":"Browser JavaScript",
@@ -65,7 +66,22 @@ def observe(profile, route, capability):
     elif profile == "php-wasm":
         detail = "Needs a 32-bit build and independent startup and lazy loading tests."
     elif profile == "wit-wasi":
-        detail = "Needs an installed component, arena validation and independent checks of post-return cleanup."
+        source = f"wit/evidence/{route}/results.json"
+        record = f"wit/evidence/{route}/release.json"
+        native = f"native/evidence/{route}/release.json"
+        tests, release, sdk = read(source), read(record), read(native)
+        if (tests["route"] != route or release["route"] != route or
+                tests["release"] != digest(record) or release["native"] != digest(native)):
+            raise ValueError("WIT route or release mismatch")
+        results = validate_results(tests)
+        suite = results[("copies","dictionaries","views")[CAPS.index(capability)]]
+        status = "Wasmtime"
+        package = " ".join((release["wit"],release["engine"],sdk["archive"],sdk["runtimeArchive"]))
+        replay = "bash wit/run.sh install"
+        detail = (f'Wasmtime {release["wasmtime"]} on Linux with native Lean imports. '
+                  f'{suite["checks"]:,} checks per library order, including {suite["rejected"]} refusals. '
+                  f'The main session recorded {suite["posts"]:,} post-return checks and {suite["traps"]} traps. '
+                  'Every call used a fresh store. The separate arena caller checked indices, cycles, sharing and shutdown.')
     elif profile == "php-native":
         record = f"native/evidence/{route}/release.json"
         source = f"php/evidence/ffi/{route}.json"
