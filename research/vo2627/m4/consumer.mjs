@@ -16,8 +16,10 @@ import bindings, {
 } from "@vo/probe";
 
 const operations = {
-	bare, both, box, checked, directChain, entries, first, inherited, left, natChain, nested, nestedBox, ordered, outline
-	, phantom, repeated, resultOnly, right, second, standard, swapAliases, textChain, tree, twice, width3, width4
+	bare, both, box, checked, directChain, entries, first, inherited, left
+	, natChain, nested, nestedBox, ordered, outline, phantom, repeated
+	, resultOnly, right, second, standard, swapAliases, textChain, tree, twice
+	, width3, width4
 };
 const names = Object.keys(operations).sort();
 const used = new Set();
@@ -245,10 +247,14 @@ entryInput.pairs.push(["new", leaf(2n)]);
 check(same(entryResult, { pairs: [["k", leaf(1n)]] }), "changing entry pairs afterwards leaves the result alone");
 
 // Malformed arguments are refused, and the package keeps working.
+/** A record built by a class, which is not a plain object. */
 class Boxed
 {
+	/** Set the one field a Box has. */
 	constructor()
-	{ this.item = 1n; }
+	{
+		this.item = 1n;
+	}
 }
 const inheritedItem = Object.create({ item: 1n });
 const computed = Object.defineProperty({}, "item", { enumerable: true, get: () => 1n });

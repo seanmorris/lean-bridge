@@ -22,15 +22,25 @@ import type {
 
 // The shapes the package names only with a generated suffix, taken from the
 // operations that use them.
+/** The unnamed Box of a Nat. */
 type BareBox = Parameters<typeof bare>[0];
+/** A Box holding a Box of a Nat. */
 type NestedBox = Parameters<typeof nestedBox>[0];
+/** The unnamed Chain of Nat. */
 type DirectChain = Parameters<typeof directChain>[0];
+/** The Box of text that needs a BEq instance. */
 type TextBox = Parameters<typeof standard>[0];
+/** The record indexed by the value 3. */
 type Width3 = Parameters<typeof width3>[0];
+/** The record indexed by the value 4. */
 type Width4 = Parameters<typeof width4>[0];
-type Inner<T> = T extends { readonly tag: "some"; readonly value: infer V } ? V : never;
+/** The value an option holds when it is present. */
+type Inner<T> = T extends Readonly<Record<"value", infer V>> ? V : never;
+/** The Right record reached from a named Left. */
 type RightOfLeft = Inner<LeftNat["next"]>;
+/** The Left record reached from a named Right. */
 type LeftOfRight = Inner<RightNat["next"]>;
+/** A published shape whose fields can be assigned, to close a loop. */
 type Mutable<T> = { -readonly [K in keyof T]: T[K] };
 
 let checks = 0, rejected = 0;
@@ -87,9 +97,15 @@ const detached = (result: unknown, input: unknown): boolean => {
 	return true;
 };
 
+// Only this function's type is used: it describes an operation that returns
+// its argument without a function type that would name an unused parameter.
+const returned = <T,>(value: T): T => value;
+/** An operation that returns a value of its argument's type. */
+type Echo<T> = typeof returned<T>;
+
 // Call an operation that returns its argument: the content comes back, in
 // objects of its own, and a second call gives another copy.
-const echo = <T,>(label: string, operation: (value: T) => T, value: T): T => {
+const echo = <T,>(label: string, operation: Echo<T>, value: T): T => {
 	const result = operation(value);
 	check(same(result, value), `${label} returns the value it was given`);
 	check(detached(result, value), `${label} returns objects of its own`);
@@ -173,8 +189,10 @@ const links = (value: NatChain): number => {
 
 // The default export offers the same 26 operations as the named imports.
 const named = {
-	bare, both, box, checked, directChain, entries, first, inherited, left, natChain, nested, nestedBox, ordered, outline
-	, phantom, repeated, resultOnly, right, second, standard, swapAliases, textChain, tree, twice, width3, width4
+	bare, both, box, checked, directChain, entries, first, inherited, left
+	, natChain, nested, nestedBox, ordered, outline, phantom, repeated
+	, resultOnly, right, second, standard, swapAliases, textChain, tree, twice
+	, width3, width4
 };
 check(Object.keys(named).length === 26, "26 operations are imported by name");
 check(same(Object.keys(bindings).sort(), Object.keys(named).sort()), "the default export lists the same 26 operations");
