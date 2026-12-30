@@ -126,7 +126,7 @@ final class Package
     private array $held = [];
     private int $depth = 0;
 
-    public function __construct(public readonly string $root)
+    public function __construct(public readonly string $root, bool $viewsFirst = false)
     {
         if (PHP_INT_SIZE !== 8 || PHP_OS_FAMILY !== 'Linux' || !\extension_loaded('ffi')) {
             throw new \RuntimeException('This client needs 64-bit PHP on Linux with FFI loaded');
@@ -135,7 +135,8 @@ final class Package
         // Load each library for the whole process, then bind every function at once
         // so that the copy and View functions share one set of C types.
         $dl = FFI::cdef('void *dlopen(const char *file, int mode); char *dlerror(void);', 'libdl.so.2');
-        foreach (['libvo_copies.so', 'libvo_views.so'] as $name) {
+        $libraries = ['libvo_copies.so', 'libvo_views.so'];
+        foreach ($viewsFirst ? \array_reverse($libraries) : $libraries as $name) {
             $path = \realpath("$root/lib/$name");
             if ($path === false || $dl->dlopen($path, 0x2 | 0x100) === null) {
                 throw new \RuntimeException("Cannot load $name: " . ($path === false ? 'missing' : FFI::string($dl->dlerror())));
@@ -564,6 +565,11 @@ final class Views
     public readonly FFI $ffi;
     public CData $runtime;
     private CData $holder;
+    /** @var array<int, View> One independent owner for each active visit. */
+    private array $visits = [];
+    /** @var array<int, self> Only contexts with callbacks in progress. */
+    private static array $active = [];
+    private static bool $registered = false;
 
     public function __construct(public readonly Package $package)
     {
@@ -578,6 +584,20 @@ final class Views
             throw new Refused($status, 'vo_open');
         }
         $this->runtime = $this->holder;
+        if (!self::$registered) {
+            // PHP skips finally on exit and some fatal errors. Release the extra
+            // owners before later shutdown handlers inspect the original roots.
+            \register_shutdown_function(static function (): void {
+                foreach (self::$active as $context) {
+                    foreach ($context->visits as $held) {
+                        $held->close();
+                    }
+                    $context->visits = [];
+                }
+                self::$active = [];
+            });
+            self::$registered = true;
+        }
     }
 
     public function isOpen(): bool
@@ -771,36 +791,30 @@ final class Views
     }
 
     /**
-     * Pin a view while a PHP callback runs.
-     *
-     * PHP stops the process if anything is thrown out of an FFI callback, and
-     * it does so by jumping over the package's own frame, which then never
-     * unpins the view. So whatever the callback throws is caught here, the
-     * package returns normally, and the error is thrown again afterwards.
-     * `exit` inside the callback cannot be caught this way.
+     * Never call PHP through a live C callback frame. Retain on entry, return
+     * from FFI, then invoke the user. A closing parent cannot free this owner.
      */
     public function visit(View $view, callable $callback): void
     {
-        $thrown = null;
-        $status = $this->ffi->vo_visit($this->runtime, $view->token, static function () use ($callback, &$thrown): void {
-            try {
-                $callback();
-            } catch (\Throwable $error) {
-                $thrown = $error;
-            }
-        }, null);
-        if ($thrown !== null) {
-            throw $thrown;
+        if (\count($this->visits) >= 128) {
+            throw new Refused(self::LIMIT, 'visit');
         }
-        $this->check($status, 'vo_visit');
-    }
-
-    /** The same call with nothing caught, to show what PHP does then. */
-    public function visitUnguarded(View $view, callable $callback): void
-    {
-        $this->check($this->ffi->vo_visit($this->runtime, $view->token, static function () use ($callback): void {
+        $held = $this->retain($view);
+        $key = \spl_object_id($held);
+        $this->visits[$key] = $held;
+        unset($held);
+        self::$active[\spl_object_id($this)] = $this;
+        try {
             $callback();
-        }, null), 'vo_visit');
+        } finally {
+            if (isset($this->visits[$key])) {
+                $this->visits[$key]->close();
+                unset($this->visits[$key]);
+            }
+            if (!$this->visits) {
+                unset(self::$active[\spl_object_id($this)]);
+            }
+        }
     }
 
     /** Move an owner into a ticket. The source view is zeroed. */
@@ -834,6 +848,16 @@ final class Views
     /** Destroy the context. Returns the package's status and never throws. */
     public function destroy(): int
     {
+        if ($this->visits) {
+            return self::BUSY;
+        }
         return $this->ffi->vo_destroy(FFI::addr($this->holder));
+    }
+
+    public function __destruct()
+    {
+        if (isset($this->holder) && $this->isOpen()) {
+            $this->destroy();
+        }
     }
 }

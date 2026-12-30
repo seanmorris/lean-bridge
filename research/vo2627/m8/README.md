@@ -6,16 +6,19 @@
 
 | Evidence | Entries | What the entry establishes |
 | --- | ---: | --- |
-| Native | 58 | Linux x86-64 installations passed all three suites in C11, C++20, Rust, CPython, Ruby, Perl, .NET, Java and Kotlin. PHP FFI passed copies and dictionaries. |
+| Native | 60 | Linux x86-64 installations passed all three suites in C11, C++20, Rust, CPython, Ruby, Perl, .NET, Java, Kotlin and PHP FFI. |
+| Node | 12 | Node.js and the independently compiled TypeScript caller ran the combined installation in both import orders. |
 | Browser | 18 | Browser JavaScript, React and a dedicated worker each ran all three suites in Chromium, Firefox and WebKit. |
 | Wasmtime | 6 | Both WIT/WASI routes passed with an installed component and native Lean imports. |
-| Limited | 2 | PHP FFI can leave a View pinned if a callback exits, exhausts memory or lets an exception escape. |
-| Earlier | 12 | Node.js and strict TypeScript have M4–M6 evidence. |
-| Open | 6 | PHP-Wasm needs all three installed suites on both routes. |
+| PHP-Wasm | 6 | PHP 8.4.1 ran the wasm32 package at startup and through `dl()`, with strict and weak callers. |
 
-Select an entry for the results file, release record, package digests and replay command. The CSV includes the SHA-256 of both records. Browser entries list the npm archive and Wasm module. Python lists the route wheel, runtime wheel and typing dependency. Perl lists the CPAN source archive first. Ruby lists the gems built with 3.3.12 and 3.1.2 first. .NET lists the NuGet archive and assembly. Java and Kotlin list the JAR, POM and standard library. The SDK and shared runtime digests follow those archives and appear alone for C, C++, Rust and PHP. Wasmtime lists the WIT package, engine, SDK and runtime in that order. Counts for a combined suite apply once per run. The matrix tracks experiments. Full M8 review still requires the [acceptance checks](../implementation-plan.md#m8), including the outstanding lifecycle and performance work.
+All 102 entries now have installed evidence. The matrix covers these fixtures and environments. The [qualification review](review.md) records what remains outside the measurements.
 
-## What the first installations showed
+Select an entry for the results file, release record, package digests and replay command. The CSV includes the SHA-256 of both records. Browser entries list the npm archive and Wasm module. Python lists the route wheel, runtime wheel and typing dependency. Perl lists the CPAN source archive first. Ruby lists the gems built with 3.3.12 and 3.1.2 first. .NET lists the NuGet archive and assembly. Java and Kotlin list the JAR, POM and standard library. The SDK and shared runtime digests follow those archives and appear alone for C, C++, Rust and PHP FFI. PHP-Wasm lists its SDK and runtime. Node and TypeScript list the copy and live npm archives followed by the runtime. Wasmtime lists the WIT package, engine, SDK and runtime in that order. Counts for a combined suite apply once per run. The matrix tracks experiments. Full M8 review still requires the [acceptance checks](../implementation-plan.md#m8), including the outstanding lifecycle and performance work.
+
+## What the installations showed
+
+The [Node.js and TypeScript installation](node/README.md) checked the legacy API before and after relocation and ran independent callers in the moved installation. The three suites exercised the original copies, the dictionary operations and live Views. The TypeScript compiler refused 35 invalid uses. The [Node and PHP study](access.md) reports 20 measured sessions. The [managed comparison](managed-costs/times.md) reports 12 more. The [memory study](footprint/README.md) records separate samples for native, Python, Wasmtime and browser clients.
 
 The [browser package](browser/README.md) ran in three engines on both routes. The page, React component and dedicated worker each exercised 26 copied operations, 5 dictionary operations and 7 View sites. Across all six [page measurements](browser/report.html), a borrowed child had the lowest median for one leaf and a single root snapshot had the lowest median for a full scan. All 18 runs closed with no live handles, owners or outstanding copy allocations. In every worker comparison, a single request for the 128 reads took less time at the median than 128 serial requests. One snapshot was faster still. Each engine also rejected a changed Wasm file. Browser reflection can invoke Proxy traps.
 
@@ -33,15 +36,15 @@ The [.NET caller](dotnet/README.md) restored a local NuGet package and passed 2,
 
 The [Java and Kotlin callers](jvm/README.md) used independent Maven repositories and separate public types. Before warmup, Java passed 116 checks and Kotlin passed 124 per route and library order. Each refused the other route's SDK. All three managed callers recovered from exceptions raised inside visits.
 
-The [PHP CLI guide](php/README.md) covers strict and weak callers, layout, shutdown and stack controls. Each route and typing mode recorded 1,829 checks, including 351 expected refusals. PHP 8.5.10 and 8.2.35 agreed. A separate replay on 8.5.10 and 8.2.36 reproduced the same behavior. The FFI client catches exceptions in the callback so the library can unpin the View before the client rethrows the exception. Calling `exit` or exhausting memory inside the callback bypasses native cleanup. The PHP-only deep-array control can also crash a disposable process with a small Fiber stack.
+The [PHP FFI client](php/README.md) retains a temporary owner, then calls user code in PHP. It passed 1,829 checks per mode, route and library order on PHP 8.5.10 and 8.2.36. Shutdown released the temporary owner after an uncaught exception, `exit` and a memory limit. Direct callbacks through `vo_visit` still left a native pin in the three negative controls.
 
 The [Zend comparison](php-replay/README.md) covered 6 operations and 2 View sites on PHP 8.5.10. Unloading the extension at shutdown ended 81 of 400 processes with a signal in the archive replay. Keeping it loaded with `-z nodelete` let all 400 finish normally. The FFI entries in the matrix retain their original scope.
 
-The [32-bit Lean standard library check](wasm-std/README.md) supplied eight initializers for the PHP-Wasm build. The PHP-Wasm caller still needs a linked runtime, installed extension and separate startup and lazy-loading tests on both routes. See #2642.
+The [PHP-Wasm installation](php-wasm/README.md) uses the eight real [Std initializers](wasm-std/README.md). Each route passed 2,402 checks with startup and lazy loading, including 369 expected refusals. A number above 2,147,483,647 travels as decimal text. Load extensions before a visit. A fatal error may require replacing the instance.
 
 ## Replay from this directory
 
-Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first twelve commands verify saved results without installing the packages. The last nine extract and test private installations offline.
+Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. Use the check commands for saved observations. The install and replay commands exercise local packages offline.
 
 ```bash
 python3 matrix.py
@@ -56,6 +59,11 @@ bash dotnet/run.sh check
 bash jvm/run.sh check
 python3 wasm-std/build.py check
 bash browser/run.sh check
+bash node/run.sh check
+bash php-wasm/run.sh check
+python3 access.py
+python3 managed-costs/run.py
+python3 footprint/check.py
 bash native/run.sh install
 bash wit/run.sh install
 bash python/run.sh install
@@ -64,11 +72,13 @@ bash perl/run.sh install
 bash dotnet/run.sh install
 bash jvm/run.sh install
 bash browser/run.sh install
+bash node/run.sh install
+bash php-wasm/run.sh replay
 PHP=/app/.toolchains/php-8.5.10-ffi/bin/php PHP_OTHER=/usr/bin/php bash php-install.sh
 ```
 
 The [browser replay](browser/README.md#replay) needs Node, TypeScript, Vite, React and Playwright with its three engines. Set `DOTNET` to the .NET 8 SDK executable. The [JVM instructions](jvm/README.md#replay) list the JDK, Maven, Kotlin and `JVM_GLIBC` paths. For the glibc 2.39 runs set `PERL_GLIBC`, `RUBY_GLIBC` and `PYTHON_GLIBC` to the directory matching [these digests](python/glibc239.json). The ZIP omits the interpreters and glibc.
 
-Set `PHP` to the primary 64-bit CLI with FFI and `PHP_OTHER` to an optional second CLI. The [PHP installer](php-install.sh) checks both release records and the archives, verifies the 14 files used by PHP and runs the shutdown probes in child processes with core dumps disabled. The original build used a symlink to the runtime. The archive installs a private copy with identical bytes.
+Set `PHP_WASM` to the installed php-wasm 0.1.0 package directory. Set `PHP` to the primary 64-bit CLI with FFI and `PHP_OTHER` to an optional second CLI. The [PHP installer](php-install.sh) checks both release records and the archives, verifies the 14 files used by PHP and runs the shutdown probes in child processes with core dumps disabled. The original build used a symlink to the runtime. The archive installs a private copy with identical bytes.
 
-For fresh timing samples use `bash native/run.sh measure`. For two new builds per route use `bash native/run.sh build` in a full checkout with the pinned toolchains. To update the matrix after reviewing new results run `python3 matrix.py --record`, inspect both generated files and rerun `python3 matrix.py`.
+Run `bash php-costs.sh` with the two pinned PHP CLIs and `PHP_WASM` to repeat the 12 PHP timings and eight documentation examples. For fresh native timing samples use `bash native/run.sh measure`. For two new builds per route use `bash native/run.sh build` in a full checkout with the pinned toolchains. To update the matrix after reviewing new results run `python3 matrix.py --record`, inspect both generated files and rerun `python3 matrix.py`.

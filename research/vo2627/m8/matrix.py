@@ -1,4 +1,5 @@
 """Render installed evidence independently by capability and route."""
+from collections import Counter
 import csv
 import hashlib
 import io
@@ -8,6 +9,7 @@ import sys
 
 sys.dont_write_bytecode = True
 import php_package
+from node.verify import validate as validate_node
 from wit.verify import validate_results
 from python.verify import validate_result as python_result
 from perl.verify import validate as perl_result
@@ -46,16 +48,28 @@ def observe(profile, route, capability):
         replay = "bash native/run.sh install"
         scope = "in this suite" if profile=="c" else "across all three capabilities"
         detail = (f'{value["checks"]} checks {scope} per library order, including {value["rejected"]} rejections. '
-                  'Both load orders shared one Lean runtime. Performance and broader fault testing remain open.')
+                  'Both load orders shared one Lean runtime. See the native timing and recovery evidence for this workload.')
     elif profile in ("node-javascript","node-typescript"):
-        stage = ("m4","m5","m6/live")[CAPS.index(capability)]
-        source = f"../{stage}/evidence/{route}/results.json"
-        record = f"../{stage}/evidence/{route}/release.json"
-        package = read(record)["archives"]["node"]["sha256"]
-        value = next(v for v in read(source)["results"] if v["host"]==("js" if profile=="node-javascript" else "ts"))
-        status = "Earlier"
-        detail = f'{stage.upper()} recorded {value["checks"]} checks for this caller. The complete M8 installation review is pending.'
-        replay = f"bash ../{stage}/run.sh install"
+        source = f"node/evidence/{route}/results.json"
+        record = f"../m6/live/evidence/{route}/release.json"
+        tests = read(source)
+        installed = validate_node(route, tests)
+        kind = ("copies", "dictionaries", "views")[CAPS.index(capability)]
+        js = profile == "node-javascript"
+        value = tests["observed"][0 if js else 2]["suites"][kind]
+        status = "Node"
+        package = " ".join(installed["archive"][name] for name in ("copy","views","runtime"))
+        replay = "bash node/run.sh install"
+        detail = (f'{value["checks"]} checks per import order in a relocated offline installation. '
+                  'Both import orders used the same copy and View packages. ')
+        if "rejected" in value:
+            detail += f'{value["rejected"]} expected refusals. '
+        if not js:
+            errors = installed["expectedErrors"][CAPS.index(capability)]
+            detail += f'Strict TypeScript also rejected {errors} invalid uses at compile time. '
+        if kind == "views":
+            detail += "The private View process exited after cleanup. Allocation and callback failures were recoverable."
+        detail = detail.strip()
     elif profile in ROLES:
         source = f"browser/evidence/{route}/results.json"
         record = f"browser/evidence/{route}/release.json"
@@ -80,7 +94,26 @@ def observe(profile, route, capability):
             detail += " A new worker started after termination with an open root."
         detail = detail.strip()
     elif profile == "php-wasm":
-        detail = "Needs a 32-bit build and independent startup and lazy loading tests."
+        source = f"php-wasm/evidence/{route}.json"
+        record = f"php-wasm/evidence/{route}/release.json"
+        release, tests = read(record), read(source)
+        files = {k:v for k,v in (release["files"] | release["runtimeFiles"]).items() if k.startswith(("lib/", "include/"))}
+        kind = ("copies", "dictionaries", "views")[CAPS.index(capability)]
+        suite = tests["suites"][kind]
+        if (release["route"] != route or tests["route"] != route or tests["wordBits"] != 32 or
+                files != tests["package"] or tests["identities"] != {k:v["to"] for k,v in release["identities"].items()} or
+                len(tests["loading"]) != 8 or len(tests["faults"]) != 12 or
+                suite["runs"] != ["startup strict","startup weak","lazy strict","lazy weak"] or suite["live"] != 0 or
+                (suite["checks"],suite["rejected"]) != {"copies":(624,90),"dictionaries":(180,29),"views":(1025,232)}[kind]):
+            raise ValueError("PHP-Wasm installation")
+        status = "PHP-Wasm"
+        package = " ".join(release["archives"][k] for k in ("sdk.tgz","runtime.tgz"))
+        replay = "bash php-wasm/run.sh replay"
+        detail = (f'{suite["checks"]:,} checks including {suite["rejected"]} refusals. PHP 8.4.1 on wasm32, '
+                  'strict and weak callers, startup and lazy loading. ')
+        detail += ("Load extensions before a visit and retire the instance after a fatal error."
+                   if kind == "views" else "Use decimal strings above 2,147,483,647.")
+
     elif profile in ("dotnet", "java", "kotlin"):
         native = f"native/evidence/{route}/release.json"
         sdk = read(native)
@@ -204,15 +237,19 @@ def observe(profile, route, capability):
             raise ValueError("PHP caller mismatch")
         status = "Native"
         replay = "bash php-install.sh"
-        detail = (f'PHP CLI with FFI ran {value["checks"]} checks per typing mode, including '
-                  f'{value["rejected"]} rejections. PHP 8.5.10 and 8.2.35 agreed. Zend and Wasm are separate.')
+        if tests["client"] != digest("php/ffi/Vo.php") or tests["orders"] != ["copies,views","views,copies"]:
+            raise ValueError("PHP client or library order")
+        detail = (f'PHP CLI with FFI ran {value["checks"]:,} checks per typing mode and order, including '
+                  f'{value["rejected"]} refusals. PHP 8.5.10 and 8.2.36 agreed.')
         if kind == "views":
-            if any(tests["faults"][key]["destroy"] != 7 for key in
-                   ("exit-in-callback","memory-in-callback","unguarded-throw")):
-                raise ValueError("review PHP callback cleanup status")
-            status = "Limited"
-            detail += (" Normal calls and guarded exceptions released the View. Exiting, exhausting memory "
-                       "or letting an exception escape inside a callback left a pin until process exit.")
+            faults = tests["faults"]
+            if (faults["exit-in-callback"]["exit"] != 9 or faults["nested-exit"]["exit"] != 11 or
+                    any(faults[key]["destroy"] != 0 for key in
+                        ("exit-in-callback","memory-in-callback","uncaught-in-callback","nested-exit")) or
+                    any(faults["direct-"+key]["destroy"] != 7 for key in ("exit","memory","throw"))):
+                raise ValueError("PHP cleanup status")
+            detail += (" The client releases each temporary owner, including after exit or memory exhaustion. "
+                       "Direct callbacks through the C API still leave a pin in the failure controls.")
     if profile in ("c", "cpp", "rust", "php-native"):
         package += " " + read(record)["runtimeArchive"]
     return dict(profile=profile, label=LABEL[profile], route=route, capability=capability,
@@ -222,6 +259,8 @@ def observe(profile, route, capability):
 rows = [observe(profile,route,cap) for profile in LABEL for route in ("ordinary","reviewed") for cap in CAPS]
 if len({(r["profile"],r["route"],r["capability"]) for r in rows})!=102:
     raise ValueError("incomplete matrix")
+if Counter(r["status"] for r in rows) != {"Native":60, "Node":12, "Browser":18, "PHP-Wasm":6, "Wasmtime":6}:
+    raise ValueError("unverified coverage")
 stream = io.StringIO()
 writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
 writer.writeheader()

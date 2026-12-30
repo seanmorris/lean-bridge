@@ -22,7 +22,7 @@ Six results shape how a program can use the package here:
 
 ## The producer
 
-Codex asked first whether a generic 32-bit producer exists. One does for the copied transport, and nothing ran it on this fixture.
+The generic producer for copied transport already supports 32-bit inputs.
 
 `src/backends/c/native-graph-adapters.mjs:472` exports `generateNativeCopiedGraphAdapters(ir, abi, { wordBits })`, and the product's own PHP-Wasm path calls it with 32. The research lowering in `m4/lower.mjs:96` calls it with no option and always gets 64. [`lower32.mjs`](lower32.mjs) builds the same inputs, regenerates the recorded 64-bit `native.c` and both headers byte for byte as its control, and then asks for 32 bits: 31 operations and 53 types. The two graph headers are identical at both widths and equal the native package's. Only `native.c` differs.
 
@@ -31,8 +31,8 @@ What stood in the way, each seen with PHP-Wasm's pinned Emscripten 3.1.68:
 1. **The recorded transport refuses a 32-bit target.** `native.c:7: error: static assertion failed due to requirement 'sizeof(unsigned long) == 8': native graph transport requires 64-bit Lean`. The 32-bit file from the same generator compiles.
 2. **The owner code pins x86-64 sizes.** `m6/live/owners.c:35: error: static assertion failed due to requirement 'sizeof(struct probe_checked_nat_t) == 80': wrong carrier sizes`, with the note `expression evaluates to '40 == 80'`. The eight sizes on wasm32 are 40, 28, 36, 24, 52, 60, 32, and 32. On x86-64 they are 80, 56, 72, 48, 104, 120, 48, and 32. [`build.sh`](build.sh) sets the wasm32 numbers in its copy, where `../native/link.sh` already patches the same file. With them the file compiles under `-Wall -Wextra -Werror`.
 3. **The research build scripts are native only.** `m4/build.mjs` and `m5/build.mjs` set `wordBits: 64, platform: "linux-x64"`, assert the host platform, and stamp `cc`, `ld`, `strip`, `leanc`, and eleven static archives. The three `compile.sh` files call `leanc`, `cc`, and `ld -r`.
-4. **There is no Std for Wasm.** `scripts/build-lean-runtime.sh:140` builds `Init` only, and `m2/Portable.lean:1` imports `Std.Data.HashMap.Basic`. The five compiled modules need exactly one Std symbol, `initialize_Std_Data_HashMap_Basic`. Codex compiled that module and the seven Std modules it imports for wasm32, in `/app/build/vo2642-wasm-std`. The release records name each of the eight objects by its digest.
-5. **No Lean 4.37.1 runtime side module existed.** The PHP-Wasm compiler-inputs archive found on this machine, `lean-bridge-php-wasm-inputs-30ca997151efdf111cef.tgz`, pins Lean `f3b06c7`. [`runtime.mjs`](runtime.mjs) calls the product's `buildPhpWasmCopiedRuntime` on Codex's Lean 4.37.1 target for PHP-Wasm, which took 231 seconds on two CPUs.
+4. **There is no Std for Wasm.** `scripts/build-lean-runtime.sh:140` builds `Init` only, and `m2/Portable.lean:1` imports `Std.Data.HashMap.Basic`. The five compiled modules need exactly one Std symbol, `initialize_Std_Data_HashMap_Basic`. The build compiled that module and the seven Std modules it imports for wasm32, in `/app/build/vo2642-wasm-std`. The release records name each of the eight objects by its digest.
+5. **No Lean 4.37.1 runtime side module existed.** The PHP-Wasm compiler-inputs archive found on this machine, `lean-bridge-php-wasm-inputs-30ca997151efdf111cef.tgz`, pins Lean `f3b06c7`. [`runtime.mjs`](runtime.mjs) calls the product's `buildPhpWasmCopiedRuntime` on the Lean 4.37.1 target for PHP-Wasm, which took 231 seconds on two CPUs.
 6. **PHP-Wasm's main module exports no `getrandom`.** `owners.c:45` calls it for its nonces, and the first `vo_open` ended in `TypeError: resolved is not a function`. The Views extension defines `getrandom` over `php_random_bytes`, which the main module does export.
 7. **This PHP has no FFI.** `extension_loaded('ffi')` is false. So the caller is a Zend extension, described under [The extension and the client](#the-extension-and-the-client).
 
@@ -74,11 +74,11 @@ Two builds of each route gave the same archives and the same [release record](ev
 
 The first four ran four times each: at startup and through `dl()`, as written and with the caller's `declare(strict_types=1)` removed. The harness requires one report from all four. Each ran with only the extension it needs registered. The records are [ordinary](evidence/ordinary.json) and [reviewed](evidence/reviewed.json), and they agree on everything except identities and the four files named above.
 
-The first three callers are the FFI suites themselves. [`suites.mjs`](suites.mjs) derives them from `../php/ffi` through a table of 15 differences, and stops if an entry no longer matches its file. The verifier compares each report with the FFI evidence in `../php/evidence/ffi`: every field is equal except the host name and the int size.
+The first three callers are the FFI suites themselves. [`suites.mjs`](suites.mjs) derives them from `../php/ffi` through a table of 16 differences, and stops if an entry no longer matches its file. The verifier compares each report with the FFI evidence in `../php/evidence/ffi`: the host name, integer width and layer attributed to two busy refusals differ. All totals agree.
 
 ## What differs from 64 bits
 
-The 15 differences, by cause:
+The 16 differences, by cause:
 
 - **A PHP int has 32 bits** (7). The suite's numbers past 2,147,483,647 are written as decimal strings and come back as strings. The dictionary keys at the edge of an int are `2147483647` and `2147483648`. `failAfter(-1)` disables failure injection, because `PHP_INT_MAX` is no longer `SIZE_MAX`.
 - **The size line moved** (3). The package charges carrier bytes against a budget of 16 MiB. The wasm32 carriers are smaller, so `standard` copies a text of 8,388,568 bytes and refuses 8,388,569 with status 2. On 64 bits the line is 8,388,536.
@@ -86,6 +86,7 @@ The 15 differences, by cause:
 - **A token is an address** (1). The forging test flips a bit in memory through `View::flip`.
 - **The embedded PHP has no `STDERR`** (1). A failed check prints one line of output.
 - **The host name in the report** (1).
+- **Visit protection** (1). Zend reports two busy refusals in the native library. The native PHP FFI client now refuses those two calls in PHP.
 
 Nothing else differs. The deepest accepted values are 63 steps for a tree, 62 for pairs, 42 for the outline, and 31 for the nested shape, as on every 64-bit host. A tree copies 65,535 leaves and is refused at 65,536.
 
@@ -155,7 +156,11 @@ After a fatal error PHP runs no destructors, so the client cannot clean up. The 
 - The Std objects, the Lean target, and the PHP headers are inputs from other directories on this machine. The release records name them by digest or by pin.
 - `getrandom` in the Views extension uses PHP's random source. That is a choice of this build.
 - The extension trusts the addresses PHP gives it, as a C library trusts its caller. `read` and `write` refuse ranges outside the memory. A wrong address passed to `call` can still end the instance.
-- Times were not measured beyond the run times in the host records.
+- The timing study below uses a fresh process for each route and loader.
+
+## Access and memory
+
+The [measurements](../access.md) cover the last leaf and a full 128-leaf scan at startup and with lazy loading on both routes. The [timing host](measure.mjs) also runs the ownership example. The interpreter returned zero for both PHP heap counters. The recorded host RSS includes the Node process and Wasm instance and cannot tell how much PHP heap remained. Retire a failed instance before handling another request.
 
 ## Replay
 

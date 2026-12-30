@@ -1,0 +1,209 @@
+{
+  "install": {
+    "route": "ordinary",
+    "node": "v22.24.0",
+    "nodeHash": "72e21d4997cdf1d1b4046a02d2d8556a5efae6d1d734d077674bc6b1e83a117e",
+    "tsc": "2cffde0b8c6760dfb0b5b0382bbb7e00ba6a8b2d981b9205b256a700a481d983",
+    "npm": "10.9.9",
+    "archive": {
+      "copy": "ea0a1279ddcf2d0292b9671dde213c1095d83a289485cd9ba5ff9f5bdcce7347",
+      "views": "05002ec70115b95c867d32d8fe3a83ec57707ad6e255eb74174876b33eff67b5",
+      "runtime": "236706f170e22f8fba561814bae8463c2804d8fe0fa5d3e89f28e3b52c189738",
+      "c": "5ececeadf9a7f3eec14e194639fb0fe5dca5875217dd96b641d41613e6317c48"
+    },
+    "copy": "ea0a1279ddcf2d0292b9671dde213c1095d83a289485cd9ba5ff9f5bdcce7347",
+    "views": "ab48cd0156aa503e215ebb3041634f2bf6896a3236ec054a1439dcf3c0a2ded7",
+    "checks": [
+      "node_modules/@vo/probe/index.mjs",
+      "node_modules/@vo/live-probe/session",
+      "node_modules/@vo/live-runtime/runtime.mjs",
+      "node_modules/@vo/live-probe/index.d.mts"
+    ],
+    "sources": {
+      "copies.mjs": "304e2d76ce4560d7bfc15503c7dee06d9e9ab176e6da98416ef1c0efe4171c88",
+      "copies.mts": "ef666094e288777300e88533fabd2ae56eb34f3eaca56d19eb2a6a9099fa957e",
+      "dictionaries.mjs": "38e19ff3fe1bc6b459995092ff83e9028cf1dada5eb318e6584202105396d67d",
+      "dictionaries.mts": "4cd4bbbfe0ae909cc6f6537f6f9078493b9233d6c994a85cb44d1fc4234052e2",
+      "views.mjs": "85d7a9f3ac555feaec641f64de13fa48ad906257290a7a87f832974d5cbe2dcb",
+      "views.mts": "0951eafb88c347079bd074102bbff11f14788d2b7df46533c9cb9e8bef59cd70",
+      "measure.mts": "130551613346ce7594cfef7fb23bec8df38793a1e1d5a80124040a64f9698585",
+      "client.mjs": "48044fe4ec70bae0b5f61ec73602b75c199a0ab4ab2e310f81b412c00664d28d"
+    },
+    "expectedErrors": [
+      22,
+      5,
+      8,
+      0
+    ]
+  },
+  "observed": [
+    {
+      "host": "js",
+      "order": "copy-first",
+      "suites": {
+        "copies": {
+          "host": "js",
+          "checks": 821,
+          "rejected": 89
+        },
+        "dictionaries": {
+          "host": "js",
+          "checks": 181,
+          "rejected": 44,
+          "traps": 0
+        },
+        "views": {
+          "host": "js",
+          "checks": 58,
+          "rejected": 46,
+          "stats": {
+            "owners": 0,
+            "live": 0,
+            "snapshots": 26,
+            "passes": 7,
+            "allocations": 0
+          },
+          "worker": "closed"
+        }
+      },
+      "final": {
+        "owners": 0,
+        "live": 0,
+        "snapshots": 1731,
+        "passes": 48,
+        "allocations": 0
+      },
+      "faults": [
+        "allocation",
+        "async callback",
+        "closed root",
+        "retired session"
+      ]
+    },
+    {
+      "host": "js",
+      "order": "view-first",
+      "suites": {
+        "copies": {
+          "host": "js",
+          "checks": 821,
+          "rejected": 89
+        },
+        "dictionaries": {
+          "host": "js",
+          "checks": 181,
+          "rejected": 44,
+          "traps": 0
+        },
+        "views": {
+          "host": "js",
+          "checks": 58,
+          "rejected": 46,
+          "stats": {
+            "owners": 0,
+            "live": 0,
+            "snapshots": 26,
+            "passes": 7,
+            "allocations": 0
+          },
+          "worker": "closed"
+        }
+      },
+      "final": {
+        "owners": 0,
+        "live": 0,
+        "snapshots": 1731,
+        "passes": 48,
+        "allocations": 0
+      },
+      "faults": [
+        "allocation",
+        "async callback",
+        "closed root",
+        "retired session"
+      ]
+    },
+    {
+      "host": "ts",
+      "order": "copy-first",
+      "suites": {
+        "copies": {
+          "host": "ts",
+          "checks": 485,
+          "rejected": 44
+        },
+        "dictionaries": {
+          "host": "ts",
+          "checks": 89,
+          "rejected": 8
+        },
+        "views": {
+          "host": "ts",
+          "checks": 11,
+          "expectedErrors": 8,
+          "stats": {
+            "owners": 0,
+            "live": 0,
+            "snapshots": 7,
+            "passes": 1,
+            "allocations": 0
+          }
+        }
+      },
+      "final": {
+        "owners": 0,
+        "live": 0,
+        "snapshots": 1731,
+        "passes": 48,
+        "allocations": 0
+      },
+      "faults": [
+        "allocation",
+        "async callback",
+        "closed root",
+        "retired session"
+      ]
+    },
+    {
+      "host": "ts",
+      "order": "view-first",
+      "suites": {
+        "copies": {
+          "host": "ts",
+          "checks": 485,
+          "rejected": 44
+        },
+        "dictionaries": {
+          "host": "ts",
+          "checks": 89,
+          "rejected": 8
+        },
+        "views": {
+          "host": "ts",
+          "checks": 11,
+          "expectedErrors": 8,
+          "stats": {
+            "owners": 0,
+            "live": 0,
+            "snapshots": 7,
+            "passes": 1,
+            "allocations": 0
+          }
+        }
+      },
+      "final": {
+        "owners": 0,
+        "live": 0,
+        "snapshots": 1731,
+        "passes": 48,
+        "allocations": 0
+      },
+      "faults": [
+        "allocation",
+        "async callback",
+        "closed root",
+        "retired session"
+      ]
+    }
+  ]
+}

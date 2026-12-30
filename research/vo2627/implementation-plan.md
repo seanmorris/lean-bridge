@@ -2,13 +2,13 @@
 
 **VO #2627 · 30 December 2026 · Revised implementation plan**
 
-**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M7 passed for their stated scopes. Both authoring routes passed installed copy, dictionary and live View checks in Node JavaScript, strict TypeScript and C11 on Linux x86-64. Both Ticket and YAML routes passed generated page, React and worker tests in Chromium, Firefox and WebKit. M8 is in progress. The installed browser package passed the recursive fixture on both routes in all three engines for the page, React and dedicated worker clients. The first native installations cover C11, C++20, Rust, CPython, Ruby, Perl, .NET, Java, Kotlin, WIT/WASI through Wasmtime and PHP through FFI on both routes. Calling `exit` or exhausting memory inside a PHP FFI visit callback can leave a View pinned until the process ends.
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M7 passed for their stated scopes. Both authoring routes passed installed copy, dictionary and live View checks in Node JavaScript, strict TypeScript and C11 on Linux x86-64. Both Ticket and YAML routes passed generated page, React and worker tests in Chromium, Firefox and WebKit. M8 has installed evidence for all 102 entries across 17 profiles. Qualification remains open for application budgets, memory attribution and host-specific recovery checks.
 
 ## What changed
 
 Recursive applications need a stable identity before the compiler can authorize a nested dictionary. The research in #2662 found that 9 of 23 signatures passed ordinary extraction and 6 passed review. Even Phantom Tree failed on the recursive argument, despite storing only a count. This changes the order proposed in note #210. Its acceptance criteria still apply.
 
-The package preview at `81450fe` demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at `407abaf` put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated Linux companion covers seven selected sites. The browser companions use the existing owned Wasm interfaces. The full profile matrix still needs verification.
+The package preview at `81450fe` demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at `407abaf` put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated Linux companion covers seven selected sites. The browser companions use the existing owned Wasm interfaces. The current installed results and remaining checks are under M8.
 
 ## Approved architecture
 
@@ -217,11 +217,15 @@ Record a keep-or-propose decision with raw paired evidence. Reject a projection 
 
 Require each host and authoring route to establish its own evidence for copied generics, dictionary operations and live Views. Carry forward the installation, fault and performance requirements in project notes #208 and #210. Preserve the exact historical scope of #2640, #2646, #2652, #2661 and #2662.
 
-The local matrix in `research/vo2627/m8/matrix.html` tracks 34 profile and route combinations, with a separate result for copies, dictionaries and live Views. Of the 102 entries, 58 have initial native evidence, 18 passed in browsers, 6 passed with Wasmtime, 2 have a PHP callback cleanup limit, 12 have earlier scoped evidence and 6 still need installed tests. PHP-Wasm needs the full suites for all three capabilities on both routes. No profile has completed the full M8 review.
+The local matrix in `research/vo2627/m8/matrix.html` tracks 34 profile and route combinations. All 102 entries have installed evidence for copies, dictionaries and live Views. These include 60 native entries, 18 browser entries, 12 for Node.js and TypeScript, 6 for Wasmtime and 6 for PHP-Wasm. No profile has completed the full M8 review.
 
 ### #2641 · Implement and verify the remaining host bindings
 
-**First installations, 30 December 2026.** C11, C++20 and Rust 1.90 passed both library orders on Linux x86-64 with one shared Lean runtime. Each route reproduced its archives in two builds. PHP FFI agreed across strict and weak callers. Exiting or exhausting memory inside a live callback can leave the View pinned until process exit. The 32-bit PHP-Wasm build now loads the extensions at startup and through lazy loading in an initial test. The installed suites on both routes remain open under #2642.
+**Installed clients, 30 December 2026.** C11, C++20 and Rust 1.90 passed both library orders on Linux x86-64 with one shared Lean runtime. Each route reproduced its archives in two builds. Node.js and strict TypeScript ran separate callers from a relocated installation in both import orders. The compiler rejected 35 invalid uses.
+
+**PHP.** The FFI client retains a temporary owner before calling user code in PHP. Both routes passed 1,829 checks per typing mode and library order on PHP 8.5.10 and 8.2.36. An uncaught exception, exit and a memory limit each left the session free to close. Direct native callbacks still pinned a View in the three negative controls. PHP-Wasm passed 2,402 checks per route, including 369 expected refusals, under PHP 8.4.1 on Node.js. Load the extensions before a visit. Replace the instance after a fatal error.
+
+**Measurements.** The review in `research/vo2627/m8/review.md` separates installation, access costs, memory and recovery. It compares one leaf with all 128 leaves, records the live counts after release and distinguishes process RSS from allocator totals and WebAssembly memory capacity. The application share and budgets still need a named workload. Host-specific gaps remain explicit under #2651.
 
 **Installed browser package.** The page, React component and dedicated worker each ran 26 copy operations, 5 dictionary operations and 7 live View sites on both routes in Chromium, Firefox and WebKit. Two clean builds of each route produced identical Wasm modules and npm archives for that route. Each run checked closure after callback errors, transfer, stale children and injected allocation failures. All ended with zero live handles, owners and outstanding copy allocations. Browser reflection can run Proxy traps. The dictionary tests recorded six such calls and zero ordinary getter calls. See `research/vo2627/m8/browser/README.md`.
 

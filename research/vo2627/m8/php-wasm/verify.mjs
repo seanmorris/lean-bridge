@@ -64,7 +64,7 @@ const sizes = {
 	, probe_tree_entries_t: 24
 };
 // How many places each derived file differs from its FFI original.
-const derivedFrom = { "Check.php": 2, "copies.php": 9, "dictionaries.php": 3, "views.php": 1 };
+const derivedFrom = { "Check.php": 2, "copies.php": 9, "dictionaries.php": 3, "views.php": 2 };
 
 // One half of the package, with the other half not registered.
 const alone = [["copies", "startup", 3], ["copies", "lazy", 3], ["views", "startup", 4], ["views", "lazy", 4]].map(([present, mode, checks]) => ({
@@ -257,6 +257,12 @@ for(const { route, record, host, release, native, ffi } of routes)
 			const theirs = ffi.suites[suite][typing], mine = record.suites[suite];
 			assert.deepEqual([theirs.host, theirs.intSize], ["php-ffi", 8]);
 			const apart = ["host", "intSize", "typedCallerWithInt"];
+			if(suite === "views")
+			{
+				assert.deepEqual(theirs.refusedBy, { php: 26, native: 206 });
+				assert.deepEqual(mine.refusedBy, { php: 24, native: 208 });
+				apart.push("refusedBy");
+			}
 			assert.deepEqual(without(mine, [...apart, "runs"]), without(theirs, apart), `${suite} ${typing}`);
 			assert.equal(mine.typedCallerWithInt[typing], theirs.typedCallerWithInt);
 		}

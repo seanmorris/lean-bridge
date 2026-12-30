@@ -2,19 +2,19 @@
 
 **VO #2642 · 30 December 2026**
 
-This directory covers PHP native in two ways. Through FFI, a PHP client loads the installed shared libraries of the M4 to M6 fixture and calls every copied operation, every dictionary operation, and the live View interface. It ran against the ordinary and the reviewed package, with strict and with weak callers, on PHP 8.5.10 and PHP 8.2.35. All four combinations per route recorded the same 1,829 checks and 351 expected refusals, and the two routes agree on everything except their identities.
+This directory covers PHP native in two ways. Through FFI, a PHP client loads the installed shared libraries of the M4 to M6 fixture and calls every copied operation, every dictionary operation, and the live View interface. It ran against the ordinary and the reviewed package, with strict and with weak callers, on PHP 8.5.10 and PHP 8.2.36. Both library orders on each version and typing mode recorded the same 1,829 checks and 351 expected refusals, and the two routes agree on everything except their identities.
 
 A hand-written Zend extension links against the same libraries. It wraps a few operations of each capability, enough to compare what PHP does at the boundary of an extension with what it does through FFI. It is no qualification of the whole interface. Two results from it apply to FFI as well: [a caller's typing mode changes what an extension receives](#declared-types-and-the-two-typing-modes), and [unloading the package at process exit can end the process with a signal](#unloading-at-process-exit).
 
-PHP-Wasm has no evidence here. It needs a 32-bit build of the fixture, which no producer emits yet.
+The [32-bit PHP-Wasm study](../php-wasm/README.md) has its own client, extension, release records and loading tests.
 
 | M8 cell | Copies | Dictionaries | Live Views |
 | --- | --- | --- | --- |
-| PHP native, FFI, ordinary | pass | pass | pass, with the [callback limit](#failure-and-cleanup) |
-| PHP native, FFI, reviewed | pass | pass | pass, with the same limit |
+| PHP native, FFI, ordinary | pass | pass | pass through the [scoped client](#failure-and-cleanup) |
+| PHP native, FFI, reviewed | pass | pass | pass through the scoped client |
 | PHP native, Zend extension, ordinary | 2 of 26 operations pass | 2 of 5 operations pass | 2 of 7 sites pass |
 | PHP native, Zend extension, reviewed | 2 of 26 operations pass | 2 of 5 operations pass | 2 of 7 sites pass |
-| PHP-Wasm, startup and lazy | no 32-bit package | no 32-bit package | no 32-bit package |
+| PHP-Wasm, startup and lazy | pass | pass | pass with both extensions loaded before visits |
 
 ## What ran through FFI
 
@@ -24,8 +24,8 @@ PHP-Wasm has no evidence here. It needs a 32-bit build of the fixture, which no 
 | --- | ---: | ---: | ---: | ---: |
 | [`copies.php`](ffi/copies.php), 26 operations | 624 | 90 | 73 | 17 |
 | [`dictionaries.php`](ffi/dictionaries.php), 5 operations | 180 | 29 | 13 | 16 |
-| [`views.php`](ffi/views.php), 7 sites | 1,025 | 232 | 24 | 208 |
-| Total | 1,829 | 351 | 110 | 241 |
+| [`views.php`](ffi/views.php), 7 sites | 1,025 | 232 | 26 | 206 |
+| Total | 1,829 | 351 | 112 | 239 |
 
 The counts include repeated checks and the recovery check after each refusal. Every caller ends with nothing live in the package.
 
@@ -45,7 +45,7 @@ The records are [ordinary](evidence/ffi/ordinary.json) and [reviewed](evidence/f
 
 ## Failure and cleanup
 
-[`faults.php`](ffi/faults.php) ends a process in ten ways while one owner and one borrow are open. A shutdown function then asks the package what it holds and destroys the context.
+[`faults.php`](ffi/faults.php) ends a process in fourteen ways while one owner and one borrow are open. A shutdown function then asks the package what it holds and destroys the context.
 
 | The script ends by | Exit status | `vo_destroy` at shutdown |
 | --- | ---: | ---: |
@@ -56,13 +56,19 @@ The records are [ordinary](evidence/ffi/ordinary.json) and [reviewed](evidence/f
 | exceeding the memory limit | 255 | 0 |
 | an exception thrown inside a visit callback and caught by the caller | 0 | 0 |
 | an uncaught error inside a visit callback | 255 | 0 |
-| `exit(9)` inside a visit callback | 255 | 7 |
-| exceeding the memory limit inside a visit callback | 255 | 7 |
-| an exception inside a callback without the client's guard | 255 | 7 |
+| `exit(9)` inside a visit callback | 9 | 0 |
+| exceeding the memory limit inside a visit callback | 255 | 0 |
+| an uncaught exception inside a visit callback | 255 | 0 |
+| `exit(11)` inside a nested visit | 11 | 0 |
+| direct FFI control with `exit(9)` | 255 | 7 |
+| direct FFI control with a memory limit | 255 | 7 |
+| direct FFI control with a thrown exception | 255 | 7 |
 
-No scenario ended with a signal. The shutdown function ran every time and the context still served a new root.
+The client calls `vo_retain` and returns from FFI before invoking user code. An extra owner keeps the value alive even if the callback closes its parent. Each visit consumes a slot and can fail before entry. The client refuses destruction during a visit, with a maximum of 128 active visits per session. It releases the owner in `finally` and registers a shutdown handler when the first session opens. The handler closes outstanding visit owners even when PHP skips `finally`. A later shutdown handler observed one original owner and one child, created a new root and destroyed the context. No process in these fourteen scenarios ended with a signal.
 
-Status 7 means a view was still pinned. PHP stops with "Throwing from FFI callbacks is not allowed" when anything leaves an FFI callback, and it does so by jumping over the package's frame, so `vo_visit` never returns and never unpins. The client avoids this for exceptions: it catches whatever the callback throws, lets the package return, and throws the same object again. It cannot do so for `exit` or for a memory limit, which PHP does not let a script catch. In those cases the context stays busy until the process ends, and `exit(9)` reports status 255.
+The three controls pass PHP directly into `vo_visit`. PHP can jump over its native frame. Status 7 records the surviving pin. Keep user callbacks on the scoped client. The shutdown tests cover PHP CLI behavior with handlers registered in that order. They give no guarantee for forced process termination or a server that reuses requests.
+
+The [timing client](ffi/measure.php) also checks failed retention, 128 nested visits, refusal at 129, two suspended Fibers, out-of-order completion and abandonment. The [access study](../access.md) records reads, edits, memory and cleanup.
 
 A View object closes its token when PHP destroys it. The View suite shows this for a scope that ends, for a dropped reference, for an exception that unwinds past an owner, and for a reference cycle, which stays open until the cycle collector runs.
 
@@ -99,13 +105,13 @@ PHP converts nothing inside an array, so a float leaf or an int key is a `TypeEr
 
 [`zend/faults.php`](zend/faults.php) ends a process in ten ways, nine of them the FFI caller's, and never destroys the context itself. The extension writes its own report when the module shuts down, after the last PHP code has run. In all ten scenarios that report shows one context opened, the same context destroyed by its free handler, none left busy, and nothing live in the package. PHP calls the free handler of every object when a request ends, after a fatal error too.
 
-Inside a visit callback the two bindings differ.
+The two bindings use different mechanisms to keep a visit safe.
 
 | Inside a visit callback | FFI | Zend extension |
 | --- | --- | --- |
-| an exception | released, because the client catches it | released |
-| `exit(9)` | exit status 255, view left pinned | exit status 9, context destroyed |
-| a memory limit | view left pinned | context destroyed |
+| an exception | released on unwind | released |
+| `exit(9)` | exit status 9, context destroyed | exit status 9, context destroyed |
+| a memory limit | context destroyed | context destroyed |
 
 An exception and `exit` both come back to the extension as a pending exception, and its callback returns to the package normally. A memory limit is a `longjmp`. The extension catches it, lets the package return and unpin the view, and then lets the jump continue. It does the same while it reads a result: when PHP ran out of memory during the conversion of 60,000 leaves, the extension released the result before the jump went on.
 
@@ -136,7 +142,7 @@ Marking the package's own libraries `nodelete` when they are linked would protec
 
 - Only the command line was run. PHP's default `ffi.enable=preload` allows `FFI::cdef` in the CLI and in preloaded files only, so a web server needs preloading or `ffi.enable=1`.
 - Both PHP builds are 64-bit and not thread-safe. A thread-safe build was not tried.
-- `lib/libleanshared.so` is a link to the local Lean 4.37.1 toolchain. Its digest is recorded with the other thirteen installed files.
+- The archive replay installs a private copy of `lib/libleanshared.so` from the verified Lean 4.37.1 runtime archive. Its digest is recorded with the other thirteen installed files.
 - The libraries are loaded with `RTLD_GLOBAL` and stay loaded for the life of the process.
 - The stack results are observations of these two PHP builds, not minimum safe sizes.
 - The extension covers 6 operations and 2 View sites, was built for PHP 8.5.10 only, and refuses to compile for a thread-safe PHP because it keeps process-wide counters.

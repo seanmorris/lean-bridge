@@ -124,7 +124,7 @@ $views->visit($root, static function () use ($views, $root, &$seen): void {
 Check::same([$seen['calls'], $seen['inner']], [1, 1], 'each callback ran once');
 Check::same($seen['busy'], [Views::BUSY, Views::BUSY], 'the context cannot be destroyed from inside a callback');
 Check::$rejected += 2;
-Check::$layers['native'] += 2;
+Check::$layers['php'] += 2;
 Check::same($seen['snapshot'], $tree, 'the pinned view can be read inside its callback');
 Check::that(!$root->isOpen() && $views->isOpen(), 'closing the visited view inside its callback is allowed');
 Check::same([$owners(), $live()], [0, 0], 'the visited view is gone after the callback');

@@ -28,7 +28,7 @@ const counted = (checks, php, native) => ({ checks, rejected: php + native, refu
 const expected = {
 	copies: counted(624, 73, 17)
 	, dictionaries: counted(180, 13, 16)
-	, views: counted(1025, 24, 208)
+	, views: counted(1025, 26, 206)
 };
 // The deepest accepted value of each shape, in steps. M7 measured the same
 // lines from C and JavaScript.
@@ -54,9 +54,13 @@ const faults = {
 	, "memory": [255, "Allowed memory size", 0]
 	, "throw-in-callback": [0, null, 0]
 	, "error-in-callback": [255, "Error", 0]
-	, "exit-in-callback": [255, jumped, 7]
-	, "memory-in-callback": [255, "Allowed memory size", 7]
-	, "unguarded-throw": [255, jumped, 7]
+	, "exit-in-callback": [9, null, 0]
+	, "memory-in-callback": [255, "Allowed memory size", 0]
+	, "uncaught-in-callback": [255, "DomainException", 0]
+	, "nested-exit": [11, null, 0]
+	, "direct-exit": [255, jumped, 7]
+	, "direct-memory": [255, "Allowed memory size", 7]
+	, "direct-throw": [255, jumped, 7]
 };
 // Installed files the two routes share, and files that carry a route's identity.
 const shared = [
@@ -82,7 +86,9 @@ for(const { route, record, builds } of routes)
 {
 	assert.equal(record.route, route);
 	assert.equal(builds.route, route);
-	assert.deepEqual(Object.keys(record), ["route", "identities", "package", "layout", "suites", "faults"]);
+	assert.deepEqual(Object.keys(record), ["route", "identities", "package", "orders", "client", "layout", "suites", "faults"]);
+	assert.deepEqual(record.orders, ["copies,views", "views,copies"]);
+	assert.equal(record.client, createHash("sha256").update(readFileSync(join(import.meta.dirname, "ffi/Vo.php"))).digest("hex"));
 
 	// The package: fourteen files, each with a digest. The View identity the
 	// header declares is the digest of the component record that ships with it.
@@ -242,10 +248,10 @@ for(const [index, { route, record, builds }] of zend.entries())
 		assert.equal(module.outputsDropped, scenario === "memory-in-result" ? 1 : 0, scenario);
 		assert.equal(module.calls, scenario === "memory-in-result" ? 1 : 0, scenario);
 	}
-	// Where FFI left the view pinned and lost the exit status, the extension did not.
+	// The direct FFI control loses the exit status and leaves a native pin.
 	const ffi = routes[index].record.faults;
-	assert.deepEqual([ffi["exit-in-callback"].exit, ffi["exit-in-callback"].destroy], [255, 7]);
-	assert.equal(ffi["memory-in-callback"].destroy, 7);
+	assert.deepEqual([ffi["direct-exit"].exit, ffi["direct-exit"].destroy], [255, 7]);
+	assert.equal(ffi["direct-memory"].destroy, 7);
 	// The control without the guards. An exception or exit needs no guard. A
 	// memory limit does: the context stays busy, or the result stays live.
 	for(const scenario of ["throw-in-callback", "exit-in-callback"]) assert.deepEqual(record.unguarded[scenario], record.faults[scenario]);

@@ -1,0 +1,49 @@
+# Qualification review for the 17 installed profiles
+
+**30 December 2026 · VO #2649, #2650 and #2651 · M8 in progress**
+
+All [102 entries](matrix.html) have installed evidence. For each of 17 clients, both ordinary and reviewed packages passed the separate copy, dictionary and live View suites. This is a result for the selected recursive fixture. The [plan](../implementation-plan.md#m8) requires more evidence before any wider support or performance claim.
+
+For each client, select the capability in the matrix to find the exact caller record, release record, package digests and replay command. The [CSV](matrix.csv) also gives the SHA-256 of the records. Follow the client links below for the compiler, loader, runtime closure, tested environment and fault cases. The common inputs are the [type graph](../m2/README.md), [public names](../m3/README.md), [copies](../m4/README.md), [dictionaries](../m5/README.md) and [live operations](../m6/live/README.md). The installation evidence is scoped to these archives. A new revision or a different interpreter needs a new run.
+
+## Reading a tree
+
+For a single leaf on a live root, measure borrowing one child, taking a detached snapshot of it and closing the child. For a full traversal, measure taking a single snapshot and reading locally. Include a separate comparison that passes the original input through the copy API. Creating a root and opening a session have costs of their own. Check the read results of 127 and 8,128 before comparing timings.
+
+- In all 20 [Node and PHP sessions](access.md), all 12 [managed sessions](managed-costs/times.md) and all 18 [browser sessions](footprint/samples.md), borrowing had the lowest median for one leaf. A single snapshot had the lowest median for all 128 leaves.
+- The [native measurements](native/times.md) differ. In 54 processes the cost of a full copy was lowest in 45 full scans. The single snapshot won the other nine. For one leaf the borrow won 52 times.
+- The [worker study](browser/report.html) separates request overhead from local reads. Across all six engine and route pairs, sending one request for all 128 leaves beat sending 128 requests in sequence. One snapshot was faster still. These timings exclude rendering a complete application.
+- The [Python](python/times.md), [Ruby and Perl](script-costs/times.md) and [Wasmtime](wit/times.md) studies report their own process distributions. The [second Wasmtime run](wit/replay-times.md) includes two full scans where copying won.
+
+Use the raw timings within each client. Starting a process per copy in Node, crossing a JS worker boundary, reading a WIT resource and calling a shared library have different fixed costs. These experiments ran on a shared Linux x86-64 host and exclude GPU measurements.
+
+## Client evidence and boundaries
+
+| Installed client | Recovery and isolation exercised | Memory or remaining boundary |
+| --- | --- | --- |
+| [C11](native/README.md) | Both library orders, ownership transfer, allocation faults, fork refusal and parent recovery | [RSS and glibc](footprint/README.md) omit an exact Lean byte count |
+| [C++20](native/README.md) | Exception unwinding, lifetime checks and fork refusal | RSS and glibc, no general asynchronous cancellation result |
+| [Rust](native/README.md) | Invalid lifetimes at compile time, transfer, release and thread refusal | RSS and glibc, no independent fork claim for this binding |
+| [CPython](python/README.md) | Two interpreter versions, failed allocation, deferred release, fork and interpreter isolation | [Traced Python allocations and RSS](footprint/README.md) cover different memory |
+| [Ruby](ruby/README.md) | Two interpreters, exceptions and nonlocal returns, thread and fork refusal | [Wide trees and repeated operations](script-costs/times.md), Linux x86-64 Fiddle convention |
+| [Perl](perl/README.md) | Threaded and unthreaded builds, fork refusal, callback exit and shutdown | [Interpreter controls](script-costs/times.md), XS built per interpreter |
+| [.NET](dotnet/README.md) | Allocation failure, exceptions and thread affinity | Keep release on the owning thread. A continuation can switch threads |
+| [Java](jvm/README.md) | Wrong route, visit exception, failed snapshot and recovery | [Managed and process samples](managed-costs/times.md) include JVM warmup |
+| [Kotlin](jvm/README.md) | Separate public types, wrong route, exception and failed snapshot | Same JVM limits, separate caller and timings |
+| [PHP FFI](php/README.md) | Both 64-bit CLIs and library orders, nested exits, memory limit, uncaught exception, Fiber suspension and abandonment | Temporary owners release at shutdown. A raw native callback can still pin a View |
+| [Node.js](node/README.md) | Both import orders, relocation, altered inputs, worker clone refusal, failed allocation, retired session | One private process per live session. The copy path launches separate processes |
+| [Strict TypeScript](node/README.md) | Separate compiled clients with 35 invalid uses, both import orders and the live failure probes | [RSS includes a separate child reading](access.md). The client shares Node's runtime model |
+| [Browser JavaScript](browser/README.md) | Changed Wasm rejection, stale and foreign Views, failed cloning and retirement | One linked module. Proxy traps may execute during validation |
+| [React](browser/README.md) | Superseded effect retired, one current commit and verified unmount | JS heap shared with the page. The scan runs inside the active effect |
+| [Dedicated worker](browser/README.md) | Stop with a live root, restart in a fresh worker and verify the detached result | No worker heap counter. Termination discards the worker |
+| [WIT/WASI](wit/README.md) | Post-return, stale handles, fault recovery, fork refusal and store disposal | Process samples include Wasmtime and native Lean imports |
+| [PHP-Wasm](php-wasm/README.md) | Startup and dynamic loading, strict and weak clients, integer boundaries and abrupt ends | The PHP heap counters returned zero. Load both extensions before a visit and retire the instance on a fatal error |
+
+## Remaining acceptance checks
+
+1. **Application budgets.** Select an application revision and a repeatable user action for each target. Measure the fraction spent in the affected calls, including transport, setup and teardown. The [earlier browser cases](../m6/browser/README.md) and workload probes do not establish this fraction across 17 profiles. There is no approved per-application threshold here.
+2. **Retained memory.** Pair independent process runs over repeated sessions with native allocation totals and retained host objects after collection. RSS includes shared code and allocator pools. The 32 MiB WebAssembly memory in the [browser measurements](footprint/samples.md) gives capacity. A final count of zero handles cannot rule out a leak elsewhere.
+3. **Fault coverage.** Require direct evidence for each applicable stale or foreign handle, malformed value, alias, duplicate transfer, failed conversion, allocation failure, interruption, shutdown and fork case. The table identifies the observed scope. A fork test in C does not qualify each binding. A browser worker restart establishes replacement in a fresh realm. Native fork and library-order tests have no direct equivalent in a single linked browser module.
+4. **Runtime limits.** Do not extend the two PHP FFI entries to a raw callback or a Zend deployment. The [extension comparison](php-replay/README.md) saw signals in 81 of 400 unloadable processes. Multi-request PHP, cross-thread use and fatal PHP-Wasm recovery need separate deployment checks. Keep the Node process model and browser module model explicit when checking runtime identity.
+
+Discard any comparison if the output, route, package, ownership counts or recovery checks differ from the expected result. The [replay guide](README.md#replay-from-this-directory) verifies each evidence family separately. No support tier, public package or CI budget changes here.

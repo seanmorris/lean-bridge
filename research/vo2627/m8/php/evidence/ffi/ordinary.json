@@ -20,6 +20,11 @@
         "lib/libvo_graph.so": "8a782b9d0d2563e75f794f72d72700b9a44aab6deaa793872c17e0964c7a76e1",
         "lib/libvo_views.so": "f369e8c6c239188156fd9b98b9454cc4fb6598c69b65bd93057aade40020acaa"
     },
+    "orders": [
+        "copies,views",
+        "views,copies"
+    ],
+    "client": "386ec1aa3bdd13e37f793ac8a49b988842181a29273752624aaecca19622028d",
     "layout": {
         "host": "php-ffi",
         "suite": "layout",
@@ -129,8 +134,8 @@
                 "checks": 1025,
                 "rejected": 232,
                 "refusedBy": {
-                    "php": 24,
-                    "native": 208
+                    "php": 26,
+                    "native": 206
                 },
                 "typedCallerWithInt": "refused",
                 "sites": 7,
@@ -145,8 +150,8 @@
                 "checks": 1025,
                 "rejected": 232,
                 "refusedBy": {
-                    "php": 24,
-                    "native": 208
+                    "php": 26,
+                    "native": 206
                 },
                 "typedCallerWithInt": "coerced",
                 "sites": 7,
@@ -223,13 +228,13 @@
             "destroy": 0
         },
         "exit-in-callback": {
-            "exit": 255,
-            "fatal": "Throwing from FFI callbacks is not allowed",
+            "exit": 9,
+            "fatal": null,
             "shutdown": true,
             "ownersHeld": 1,
             "slotsHeld": 2,
             "usable": true,
-            "destroy": 7
+            "destroy": 0
         },
         "memory-in-callback": {
             "exit": 255,
@@ -238,9 +243,45 @@
             "ownersHeld": 1,
             "slotsHeld": 2,
             "usable": true,
+            "destroy": 0
+        },
+        "uncaught-in-callback": {
+            "exit": 255,
+            "fatal": "DomainException",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "nested-exit": {
+            "exit": 11,
+            "fatal": null,
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "direct-exit": {
+            "exit": 255,
+            "fatal": "Throwing from FFI callbacks is not allowed",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
             "destroy": 7
         },
-        "unguarded-throw": {
+        "direct-memory": {
+            "exit": 255,
+            "fatal": "Allowed memory size",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 7
+        },
+        "direct-throw": {
             "exit": 255,
             "fatal": "Throwing from FFI callbacks is not allowed",
             "shutdown": true,

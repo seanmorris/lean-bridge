@@ -2,7 +2,7 @@
 
 **VO #2627 · Local implementation evidence · 30 December 2026**
 
-[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). Milestones M1 through M7 passed for their stated scopes. Both authoring routes passed the Linux and browser View experiments. The [17-profile installation matrix](m8/matrix.html) includes C, C++, Rust, [CPython](m8/python/README.md), [Ruby](m8/ruby/README.md), [Perl](m8/perl/README.md), [.NET](m8/dotnet/README.md), [Java and Kotlin](m8/jvm/README.md), [browser pages, React and workers](m8/browser/README.md), WIT/WASI, and PHP FFI on both routes. Calling `exit` or exhausting memory inside a PHP FFI visit callback can leave a View pinned until the process ends. The [Zend diagnostic](m8/php-replay/README.md) separates callback cleanup from a shutdown crash when PHP unloads the extension.
+[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). Milestones M1 through M7 passed for their stated scopes. Both authoring routes passed the Linux and browser View experiments. The [M8 matrix](m8/matrix.html) now has installed evidence for all 102 entries across 17 profiles and both routes. The [review](m8/review.md) separates the measured cases from unresolved host and deployment limits. The [PHP FFI client](m8/php/README.md) released its temporary owner after abrupt exits. Direct native callbacks still left a pin in the controls.
 
 | Milestone | Evidence | Status |
 | --- | --- | --- |
@@ -17,7 +17,7 @@
 
 ## Run the checks
 
-Use Bash in this directory on Linux x86-64 with the recorded Node 22.24.0. The commands below check saved evidence through the first M8 installations. They need Python 3, GNU coreutils and util-linux.
+Use Bash in this directory on Linux x86-64 with the recorded Node 22.24.0. The commands below check saved evidence through the M8 installation review. They need Python 3, GNU coreutils and util-linux.
 
 ```bash
 bash m6/browser/run.sh check
@@ -33,9 +33,14 @@ bash m8/perl/run.sh check
 bash m8/dotnet/run.sh check
 bash m8/jvm/run.sh check
 bash m8/browser/run.sh check
+bash m8/node/run.sh check
+bash m8/php-wasm/run.sh check
+python3 m8/access.py
+python3 m8/managed-costs/run.py
+python3 m8/footprint/check.py
 ```
 
-For the [first native installations](m8/README.md#replay), the ZIP includes both M8 SDKs, the shared Lean runtime, [browser npm archives](m8/browser/README.md), [NuGet feeds](m8/dotnet/README.md), [JARs and POMs](m8/jvm/README.md), the Ruby gems, Perl source distributions, [Python wheels](m8/python/README.md#replay) and the [WIT components and Wasmtime engine](m8/wit/README.md).
+For the [installed clients](m8/README.md#replay-from-this-directory), the ZIP includes both M8 SDKs, the shared Lean runtime, PHP-Wasm packages with their runtime, [browser npm archives](m8/browser/README.md), [NuGet feeds](m8/dotnet/README.md), [JARs and POMs](m8/jvm/README.md), the Ruby gems, Perl source distributions, [Python wheels](m8/python/README.md#replay) and the [WIT components and Wasmtime engine](m8/wit/README.md).
 
 The combined ZIP also includes the M4, M5 and M6 archives, their external release records and the existing YAML parser. Installations run offline in disposable directories. Use the pinned Node executable, npm 10.9.9, GNU tar, GCC 12.2 and TypeScript 5.9.3. Set `TSC_JS` to the absolute path of `typescript/lib/tsc.js` if it is outside the checkout.
 

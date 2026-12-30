@@ -13,7 +13,7 @@
  *
  * `destroy` 0 means the package let go of everything. `destroy` 7 means a
  * view was still pinned: PHP left a callback by jumping over the package's
- * frame, which FFI cannot prevent for `exit` and for a memory limit.
+ * frame, as the direct FFI controls demonstrate.
  */
 
 declare(strict_types=1);
@@ -81,7 +81,7 @@ switch ($argv[2]) {
         echo "after the visit\n";
         break;
     case 'exit-in-callback':
-        // `exit` cannot be caught. PHP jumps over the package's frame.
+        // `exit` cannot be caught. The shutdown handler must release the visit.
         $views->visit($root, static function (): void {
             exit(9);
         });
@@ -98,12 +98,37 @@ switch ($argv[2]) {
         });
         echo "after the visit\n";
         break;
-    case 'unguarded-throw':
-        // Without the client's catch, a thrown exception is fatal and the view stays pinned.
-        $views->visitUnguarded($root, static function (): void {
-            throw new \DomainException('thrown inside a visit');
+    case 'uncaught-in-callback':
+        $views->visit($root, static function (): void {
+            throw new \DomainException('uncaught in a visit');
         });
-        echo "after the visit\n";
+        break;
+    case 'nested-exit':
+        $views->visit($root, static function () use ($views, $child): void {
+            $views->visit($child, static function (): void {
+                exit(11);
+            });
+        });
+        break;
+    case 'direct-exit':
+    case 'direct-memory':
+    case 'direct-throw':
+        // Historical negative controls only. Bypassing the wrapper exposes
+        // PHP user code to the C callback and can strand a native pin.
+        $scenario = $argv[2];
+        $views->ffi->vo_visit($views->runtime, $root->token, static function () use ($scenario): void {
+            if ($scenario === 'direct-exit') {
+                exit(9);
+            }
+            if ($scenario === 'direct-memory') {
+                \ini_set('memory_limit', '32M');
+                $hog = [];
+                for (;;) {
+                    $hog[] = \str_repeat('x', 1 << 20);
+                }
+            }
+            throw new \DomainException('unguarded FFI callback');
+        }, null);
         break;
     default:
         \fwrite(STDERR, "Unknown scenario\n");

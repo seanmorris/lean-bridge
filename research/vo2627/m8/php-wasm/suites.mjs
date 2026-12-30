@@ -4,7 +4,7 @@
  * below, and an entry that no longer matches its file stops the run.
  *
  * Every entry exists because a PHP int has 32 bits here, or because a View
- * token is an address and not an FFI object.
+ * token is an address, or because Zend guards the visit in native code.
  *
  * @file
  */
@@ -76,6 +76,8 @@ export const differences = {
 	, "views.php": [
 		// The token is 32 bytes at an address. The client flips the bit there.
 		["$forged->token->{$field} ^= 1 << $bit;", "$forged->flip($field, $bit);", 1]
+		// Zend refuses these two nested destruction attempts in native code.
+		, ["Check::$layers['php'] += 2;", "Check::$layers['native'] += 2;", 1]
 	]
 };
 const strictLine = "declare(strict_types=1);\n";

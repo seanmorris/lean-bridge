@@ -92,7 +92,8 @@ $observe = static function (string $php) use ($run, $passed, $fail, $suites, $na
     }
     $scenarios = [
         'return', 'exit', 'uncaught', 'fatal', 'memory', 'throw-in-callback', 'error-in-callback',
-        'exit-in-callback', 'memory-in-callback', 'unguarded-throw',
+        'exit-in-callback', 'memory-in-callback', 'uncaught-in-callback', 'nested-exit',
+        'direct-exit', 'direct-memory', 'direct-throw',
     ];
     foreach ($scenarios as $scenario) {
         $result = $run($php, [], 'faults.php', $native, $scenario);
@@ -120,7 +121,28 @@ foreach (['include', 'metadata', 'lib'] as $directory) {
 }
 $php = PHP_BINARY;
 $seen = $observe($php);
-$record = ['route' => $route, 'identities' => $identities, 'package' => $files] + $seen;
+// Reverse the order in each caller. Change only the constructor argument.
+// Each invocation starts a new PHP process, including every shutdown control.
+foreach (\glob("$root/client/*.php") as $file) {
+    $name = \basename($file);
+    if (\in_array($name, ['Check.php', 'Vo.php', 'measure.php'], true)) {
+        continue;
+    }
+    $source = \str_replace('new Package($argv[1])', 'new Package($argv[1], true)', \file_get_contents($file), $changed);
+    $changed === 1 || $fail("No single package constructor in $name");
+    \file_put_contents("$file.forward", \file_get_contents($file));
+    \file_put_contents($file, $source);
+}
+$reverse = $observe($php);
+$reverse === $seen || $fail('Reversed library order changed the results');
+if ($other !== null) {
+    $observe($other) === $seen || $fail('Reversed library order changed the second interpreter');
+}
+foreach (\glob("$root/client/*.forward") as $file) {
+    \rename($file, \substr($file, 0, -8));
+}
+$record = ['route' => $route, 'identities' => $identities, 'package' => $files,
+    'orders' => ['copies,views', 'views,copies'], 'client' => \hash_file('sha256', "$root/client/Vo.php")] + $seen;
 \file_put_contents("$work/$route.json", \json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
 
 // The PHP builds, and their stack limits with the package underneath.

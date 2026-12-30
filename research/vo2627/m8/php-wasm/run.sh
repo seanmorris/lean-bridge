@@ -51,11 +51,14 @@ if [[ $mode == build ]]; then
   echo "Verified M8 PHP-Wasm build"
   exit 0
 fi
-archives=${ARCHIVES:-/app/build/vo2642-php-wasm/archives}
+default=/app/build/vo2642-php-wasm/archives
+if [[ -d "$PWD/packages" ]]; then default="$PWD/packages"; fi
+archives=${ARCHIVES:-$default}
 : "${PHP_WASM:?Set PHP_WASM to the directory of the php-wasm 0.1.0 npm package}"
 export PHP_WASM
 mkdir "$work/records"
 for route in ordinary reviewed; do
+  diff -qr "$archives/${route}1" "$archives/${route}2"
   python3 install.py "$route" "$archives/${route}1" "$archives/runtime.tgz" "$work/sdk-$route" > /dev/null
   "$node" run.mjs "$route" "$work/sdk-$route/package" "$archives/${route}1/release.json" "$work/records"
 done

@@ -1,0 +1,7 @@
+# Managed View measurements
+
+Compare the [twelve sessions](times.md). The [C#](NetRead.cs), [Java](JavaRead.java) and [Kotlin](KotlinRead.kt) programs use their own public client types. Java and Kotlin share only a [timer](Blocks.java). The source of each measured package is absent from the client directory. The SDK and runtime are unpacked from hash-checked archives. The installer checks the Maven artifacts, Kotlin standard library, NuGet archive and installed assembly against the independent .NET and JVM records.
+
+Run `python3 run.py` to check the recorded inputs, counts, sample coverage and generated table. To repeat the measurements with the combined ZIP, use `python3 run.py /absolute/path/to/results`. Use the [JVM](../jvm/README.md) and [.NET](../dotnet/README.md) toolchains. Set `JAVA_HOME` and `KOTLIN_HOME` to JDK 22 and Kotlin 2.2.0. Set `DOTNET` to the .NET 8 executable. The native SDK, JAR and NuGet inputs default to the adjacent `native/packages`, `jvm/packages` and `dotnet/packages` directories. Override them with `NATIVE_PACKAGES`, `JVM_PACKAGES` and `DOTNET_PACKAGES`. No public feed is needed.
+
+The measurements include startup of the installed library on the first call. They exclude starting the VM. The edit and failed lookup probes run in the same process as the reads. Allocation failure at the snapshot boundary must leave the original readable. An increase in process RSS can include shared runtime mappings, caches, allocator slack and code compiled during the run.
