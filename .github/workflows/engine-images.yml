@@ -250,6 +250,17 @@ jobs:
             --arg definition "$(jq -r .engineDefinitionSha256 "build/engine-images/$ENGINE.json")" \
             '{schemaVersion: 1, kind: "lean-bridge-engine-images", repository: "127.0.0.1:5000/lean-bridge-engine", images: [{engine: $engine, engineDefinitionSha256: $definition, enginePath: $enginePath, digest: $digest}]}' \
             > "$RUNNER_TEMP/local-pins.json"
+      - name: Install the pinned Rust and fetch the locked crates for the installed client
+        if: matrix.engine == 'native-build-engine-rust' || matrix.engine == 'native-build-engine-full'
+        run: |
+          set -euo pipefail
+          # The installed Rust client builds with `cargo build --offline`, so the crates its
+          # package names must already be in the Cargo home. A private home keeps the client
+          # from resolving against whatever the runner image happens to hold.
+          bash scripts/bootstrap-rust-ci.sh
+          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo" LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc" CARGO_HOME="$RUNNER_TEMP/engine-rust-registry"
+          node scripts/warm-rust-task-deps.mjs
+          printf '%s\n' "LEAN_BRIDGE_CARGO=$LEAN_BRIDGE_CARGO" "LEAN_BRIDGE_RUSTC=$LEAN_BRIDGE_RUSTC" "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"
       - name: Run installed clients and compare both clean builds on each transport
         run: node scripts/check-engine-image.mjs
       - name: Keep the observations, including failed rows

@@ -451,3 +451,88 @@ test("a failed installed client reports its exit status and its own bounded, san
 	assert.ok(check.includes("const failure={...describeFailure(error,diagnostic)"));
 	assert.ok(check.includes("const command=failedCommandLog(scenario,failure);"));
 });
+
+// The step that gives an installed Rust client its compiler and its crates. It throws unless
+// the workflow runs it for exactly the rows that install a Cargo package, in both stages,
+// before the installed clients, with the compiler and the Cargo home passed on to them.
+const rustClientStep = workflow => {
+	const name = "      - name: Install the pinned Rust and fetch the locked crates for the installed client\n";
+	const start = workflow.indexOf(name);
+	assert.ok(start > 0, "the Rust step exists");
+	assert.equal(workflow.indexOf(name, start + 1), -1, "the Rust step appears once");
+	const end = workflow.indexOf("\n      - ", start + name.length);
+	const step = workflow.slice(start, end + 1);
+	// Read the rows from the matrix, so a new Cargo row cannot arrive without the step.
+	const rows = [...imageEngines].filter(engine => scenarios(engine).some(([, targets]) => targets.includes("cargo")));
+	assert.ok(rows.length > 0);
+	assert.ok(step.includes("        if: " + rows.map(engine => `matrix.engine == '${engine}'`).join(" || ") + "\n"), "the step runs for exactly the Cargo rows");
+	const lines = [
+		"          set -euo pipefail\n"
+		, "          bash scripts/bootstrap-rust-ci.sh\n"
+		, '          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo" LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc" CARGO_HOME="$RUNNER_TEMP/engine-rust-registry"\n'
+		, "          node scripts/warm-rust-task-deps.mjs\n"
+		, '          printf \'%s\\n\' "LEAN_BRIDGE_CARGO=$LEAN_BRIDGE_CARGO" "LEAN_BRIDGE_RUSTC=$LEAN_BRIDGE_RUSTC" "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"\n'
+	];
+	// In this order: the compiler exists before the fetch uses it, and the fetch fills the
+	// home the later steps are told about.
+	let from = 0;
+	for(const line of lines)
+	{
+		const at = step.indexOf(line, from);
+		assert.ok(at >= from, line.trim());
+		from = at + line.length;
+	}
+	assert.ok(workflow.indexOf("    steps: &qualification\n") < start, "the first stage runs the step");
+	assert.ok(end < workflow.indexOf("        run: node scripts/check-engine-image.mjs\n"), "the step runs before the installed clients");
+	assert.ok(end < workflow.indexOf("    steps: *qualification\n"), "the second stage runs the same steps");
+	return step;
+};
+
+test("the Cargo rows install the pinned Rust and fetch the locked crates before the installed client", async () => {
+	const workflow = await read(".github/workflows/engine-images.yml");
+	const step = rustClientStep(workflow);
+	const check = "      - name: Run installed clients and compare both clean builds on each transport\n        run: node scripts/check-engine-image.mjs\n";
+	assert.ok(workflow.includes(step + check));
+	// Each of these changes would bring back an installed client without its compiler or crates.
+	const changes = [
+		workflow.replace(step, "")
+		, workflow.replace(step + check, check + step)
+		, workflow.replace(" || matrix.engine == 'native-build-engine-full'\n        run: |\n          set -euo pipefail\n          # The installed Rust", "\n        run: |\n          set -euo pipefail\n          # The installed Rust")
+		, workflow.replace("          bash scripts/bootstrap-rust-ci.sh\n", "")
+		, workflow.replace("          node scripts/warm-rust-task-deps.mjs\n", "")
+		, workflow.replace(' CARGO_HOME="$RUNNER_TEMP/engine-rust-registry"', "")
+		, workflow.replace(' "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"', ' >> "$GITHUB_ENV"')
+		, workflow.replace("          node scripts/warm-rust-task-deps.mjs\n", "").replace(check, "          node scripts/warm-rust-task-deps.mjs\n" + check)
+	];
+	for(const [index, changed] of changes.entries())
+	{
+		assert.notEqual(changed, workflow, `change ${index} applies`);
+		assert.throws(() => rustClientStep(changed), assert.AssertionError, `change ${index} is refused`);
+	}
+
+	// What the step relies on in the files it runs.
+	const bootstrap = await read("scripts/bootstrap-rust-ci.sh");
+	assert.ok(bootstrap.includes("LEAN_BRIDGE_RUST_VERSION=1.90.0\n"));
+	assert.ok(bootstrap.includes('LEAN_BRIDGE_RUST_PREFIX="${LEAN_BRIDGE_RUST_PREFIX:-$(pwd)/.toolchains/rust-1.90.0}"\n'));
+	assert.match(bootstrap, /\ntest "\$\(sha256sum "\$LEAN_BRIDGE_RUST_DOWNLOAD\/rust\.tar\.xz" \| cut -d ' ' -f 1\)" = [0-9a-f]{64}\n/u);
+	const warm = await read("scripts/warm-rust-task-deps.mjs");
+	assert.ok(warm.includes('(process.env.LEAN_BRIDGE_CARGO ?? "cargo", ["fetch", "--locked"]'));
+	assert.ok(warm.includes('new URL("../src/backends/rust/task-component.lock", import.meta.url)'));
+	const client = await read("tests/helpers/native-shop-clients.mjs");
+	assert.ok(client.includes('command: process.env.LEAN_BRIDGE_CARGO ?? "cargo", args: ["build", "--offline"]'));
+	assert.ok(client.includes('RUSTC: process.env.LEAN_BRIDGE_RUSTC ?? "rustc"'));
+
+	// The generated crate demands two exact versions. The fetch asks for the same two, and
+	// the lock it fetches names every crate the generated crate's own lock names.
+	const generated = await read("src/backends/rust/copied-values.mjs");
+	for(const [crate, version] of [["num-bigint", "0.4.6"], ["sha2", "0.10.9"]])
+	{
+		assert.ok(generated.includes(`${crate} = "=${version}"\\n`), crate);
+		assert.ok(warm.includes(`${crate}="=${version}"\\n`), crate);
+	}
+	const names = lock => new Set([...lock.matchAll(/^name = "([^"]+)"$/gmu)].map(match => match[1]));
+	const fetched = names(await read("src/backends/rust/task-component.lock"));
+	const needed = [...names(await read("src/backends/rust/dependencies.lock"))].filter(name => name !== "lean_bridge_generated");
+	assert.equal(needed.length, 14);
+	for(const name of needed) assert.ok(fetched.has(name), name);
+});
