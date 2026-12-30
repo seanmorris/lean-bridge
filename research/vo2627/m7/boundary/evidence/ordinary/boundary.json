@@ -1,0 +1,672 @@
+{
+  "route": "ordinary",
+  "signature": "9dff764ed5195ebee057230990b155c4407dd1ea7faa7e63df718bb7e9ebd5a3",
+  "c": {
+    "host": "c",
+    "depth": [
+      {
+        "operation": "tree",
+        "largest": 63,
+        "live": 64,
+        "requests": 64,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "box",
+        "largest": 63,
+        "live": 64,
+        "requests": 64,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "entries",
+        "largest": 62,
+        "live": 65,
+        "requests": 65,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "outline",
+        "largest": 42,
+        "live": 43,
+        "requests": 43,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "nested",
+        "largest": 31,
+        "live": 63,
+        "requests": 63,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "natChain",
+        "largest": 63,
+        "live": 191,
+        "requests": 191,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "directChain",
+        "largest": 63,
+        "live": 191,
+        "requests": 191,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "textChain",
+        "largest": 63,
+        "live": 191,
+        "requests": 191,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "inherited",
+        "largest": 63,
+        "live": 191,
+        "requests": 191,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "both",
+        "largest": 63,
+        "live": 127,
+        "requests": 127,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "left",
+        "largest": 63,
+        "live": 159,
+        "requests": 159,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      },
+      {
+        "operation": "right",
+        "largest": 63,
+        "live": 159,
+        "requests": 159,
+        "failedRequestStatus": 3,
+        "excessStatus": 2,
+        "farStatus": 2,
+        "cycleStatus": 1
+      }
+    ],
+    "width": [
+      {
+        "operation": "tree",
+        "largest": 65535,
+        "live": 65536,
+        "excessStatus": 2
+      },
+      {
+        "operation": "entries",
+        "largest": 32767,
+        "live": 65535,
+        "excessStatus": 2
+      },
+      {
+        "operation": "outline",
+        "largest": 65534,
+        "live": 65535,
+        "excessStatus": 2
+      },
+      {
+        "operation": "nested",
+        "largest": 32767,
+        "live": 65535,
+        "excessStatus": 2
+      }
+    ],
+    "bytes": [
+      {
+        "operation": "standard",
+        "unit": "UTF-8 bytes in one text",
+        "largest": 8388536,
+        "live": 1,
+        "excessStatus": 2
+      },
+      {
+        "operation": "bare",
+        "unit": "32-bit limbs in one natural number",
+        "accepted": 4096,
+        "live": 1,
+        "refused": 4194305,
+        "refusedStatus": 2
+      }
+    ],
+    "growth": [
+      {
+        "operation": "resultOnly",
+        "limbs": 4096,
+        "resultLimbs": 8192,
+        "live": 2
+      }
+    ],
+    "checks": 13622,
+    "rejected": 1550,
+    "live": 0
+  },
+  "js": {
+    "host": "js",
+    "declared": {
+      "depth": 128,
+      "nodes": 262144,
+      "bytes": 16777216
+    },
+    "depth": [
+      {
+        "operation": "tree",
+        "shape": "direct array",
+        "largest": 63,
+        "visits": 128,
+        "deepest": 127,
+        "frameBytes": {
+          "in": 588,
+          "out": 516
+        },
+        "excess": {
+          "visits": 130,
+          "deepest": 129,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "box",
+        "shape": "direct array in a record",
+        "largest": 63,
+        "visits": 129,
+        "deepest": 128,
+        "frameBytes": {
+          "in": 588,
+          "out": 516
+        },
+        "excess": {
+          "visits": 131,
+          "deepest": 130,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "entries",
+        "shape": "direct array in a record, an array and a pair",
+        "largest": 62,
+        "visits": 130,
+        "deepest": 128,
+        "frameBytes": {
+          "in": 589,
+          "out": 517
+        },
+        "excess": {
+          "visits": 132,
+          "deepest": 130,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "outline",
+        "shape": "wrapped array",
+        "largest": 42,
+        "visits": 128,
+        "deepest": 127,
+        "frameBytes": {
+          "in": 420,
+          "out": 348
+        },
+        "excess": {
+          "visits": 131,
+          "deepest": 130,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "nested",
+        "shape": "wrapped pairs",
+        "largest": 31,
+        "visits": 157,
+        "deepest": 125,
+        "frameBytes": {
+          "in": 487,
+          "out": 415
+        },
+        "excess": {
+          "visits": 162,
+          "deepest": 129,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "natChain",
+        "shape": "option link",
+        "largest": 63,
+        "visits": 192,
+        "deepest": 127,
+        "frameBytes": {
+          "in": 840,
+          "out": 768
+        },
+        "excess": {
+          "visits": 195,
+          "deepest": 129,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "directChain",
+        "shape": "option link",
+        "largest": 63,
+        "visits": 192,
+        "deepest": 127,
+        "frameBytes": {
+          "in": 840,
+          "out": 768
+        },
+        "excess": {
+          "visits": 195,
+          "deepest": 129,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "textChain",
+        "shape": "option link",
+        "largest": 63,
+        "visits": 192,
+        "deepest": 127,
+        "frameBytes": {
+          "in": 648,
+          "out": 576
+        },
+        "excess": {
+          "visits": 195,
+          "deepest": 129,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "inherited",
+        "shape": "option link beside a parent record",
+        "largest": 63,
+        "visits": 256,
+        "deepest": 128,
+        "frameBytes": {
+          "in": 840,
+          "out": 768
+        },
+        "excess": {
+          "visits": 260,
+          "deepest": 130,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "both",
+        "shape": "option links between two types",
+        "largest": 63,
+        "visits": 128,
+        "deepest": 127,
+        "frameBytes": {
+          "in": 328,
+          "out": 256
+        },
+        "excess": {
+          "visits": 130,
+          "deepest": 129,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "left",
+        "shape": "option links between two types",
+        "largest": 63,
+        "visits": 160,
+        "deepest": 127,
+        "frameBytes": {
+          "in": 584,
+          "out": 512
+        },
+        "excess": {
+          "visits": 163,
+          "deepest": 129,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      },
+      {
+        "operation": "right",
+        "shape": "option links between two types",
+        "largest": 63,
+        "visits": 160,
+        "deepest": 127,
+        "frameBytes": {
+          "in": 584,
+          "out": 512
+        },
+        "excess": {
+          "visits": 162,
+          "deepest": 129,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "far": {
+          "steps": 100000,
+          "runnerStarts": 0,
+          "runner": null
+        },
+        "cycle": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      }
+    ],
+    "width": [
+      {
+        "operation": "tree",
+        "largest": 65535,
+        "visits": 131072,
+        "deepest": 3,
+        "frameBytes": {
+          "in": 786500,
+          "out": 786428
+        },
+        "excess": {
+          "visits": 131074,
+          "deepest": 3,
+          "runnerStarts": 1,
+          "runner": {
+            "status": 2,
+            "signal": null
+          }
+        },
+        "refusedBeforeRunner": {
+          "from": 131072,
+          "visits": 262146,
+          "deepest": 3
+        }
+      },
+      {
+        "operation": "entries",
+        "largest": 32767,
+        "visits": 131070,
+        "deepest": 4,
+        "frameBytes": {
+          "in": 557115,
+          "out": 557043
+        },
+        "excess": {
+          "visits": 131074,
+          "deepest": 4,
+          "runnerStarts": 1,
+          "runner": {
+            "status": 2,
+            "signal": null
+          }
+        },
+        "refusedBeforeRunner": {
+          "from": 65536,
+          "visits": 262146,
+          "deepest": 4
+        }
+      },
+      {
+        "operation": "outline",
+        "largest": 65534,
+        "visits": 131071,
+        "deepest": 4,
+        "frameBytes": {
+          "in": 786488,
+          "out": 786416
+        },
+        "excess": {
+          "visits": 131073,
+          "deepest": 4,
+          "runnerStarts": 1,
+          "runner": {
+            "status": 2,
+            "signal": null
+          }
+        },
+        "refusedBeforeRunner": {
+          "from": 131071,
+          "visits": 262145,
+          "deepest": 4
+        }
+      },
+      {
+        "operation": "nested",
+        "largest": 32767,
+        "visits": 131071,
+        "deepest": 5,
+        "frameBytes": {
+          "in": 557119,
+          "out": 557047
+        },
+        "excess": {
+          "visits": 131075,
+          "deepest": 5,
+          "runnerStarts": 1,
+          "runner": {
+            "status": 2,
+            "signal": null
+          }
+        },
+        "refusedBeforeRunner": {
+          "from": 65536,
+          "visits": 262147,
+          "deepest": 5
+        }
+      }
+    ],
+    "bytes": [
+      {
+        "operation": "standard",
+        "unit": "one-byte letters",
+        "largest": 8388536,
+        "utf8Bytes": 8388536,
+        "frameBytes": {
+          "in": 8388612,
+          "out": 8388540
+        },
+        "excess": {
+          "runnerStarts": 1,
+          "runner": {
+            "status": 2,
+            "signal": null
+          }
+        },
+        "refusedBeforeRunner": {
+          "from": 16777141
+        }
+      },
+      {
+        "operation": "standard",
+        "unit": "two-byte letters",
+        "largest": 4194268,
+        "utf8Bytes": 8388536,
+        "frameBytes": {
+          "in": 8388612,
+          "out": 8388540
+        },
+        "excess": {
+          "runnerStarts": 1,
+          "runner": {
+            "status": 2,
+            "signal": null
+          }
+        },
+        "refusedBeforeRunner": {
+          "from": 8388571
+        }
+      },
+      {
+        "operation": "bare",
+        "unit": "32-bit limbs in one natural number",
+        "accepted": 4096,
+        "frameBytes": {
+          "in": 16460,
+          "out": 16388
+        },
+        "refused": 4194305,
+        "excess": {
+          "runnerStarts": 0,
+          "runner": null
+        }
+      }
+    ],
+    "growth": [
+      {
+        "operation": "resultOnly",
+        "limbs": 4096,
+        "resultLimbs": 8192,
+        "frameBytes": {
+          "in": 16460,
+          "out": 32780
+        }
+      }
+    ],
+    "checks": 1134,
+    "rejected": 43
+  }
+}
