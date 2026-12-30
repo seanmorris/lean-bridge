@@ -1,0 +1,144 @@
+// The installed release pins the C ABI and both component identities.
+@SIZES@
+type Runtime = *mut std::ffi::c_void;
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+struct Token { runtime: u64, slot: u64, generation: u64, seal: u64 }
+const _: () = assert!(std::mem::size_of::<Token>() == 32 && std::mem::align_of::<Token>() == 8);
+extern "C" {
+    fn copy_runtime_identity() -> *const std::ffi::c_void;
+    fn view_runtime_identity() -> *const std::ffi::c_void;
+    fn probe_open(version: u32, id: *const i8) -> i32;
+    fn probe_live() -> usize;
+    fn probe_fail_after(n: usize);
+    fn vo_open(version: u32, id: *const i8, out: *mut Runtime) -> i32;
+    fn vo_destroy(r: *mut Runtime) -> i32;
+    fn vo_owners(r: Runtime) -> usize;
+    fn vo_live(r: Runtime) -> usize;
+    fn vo_fail_after(r: Runtime, n: usize);
+    fn vo_close(r: Runtime, token: *mut Token) -> i32;
+    fn vo_transfer(r: Runtime, token: *mut Token, out: *mut Token) -> i32;
+    fn vo_take(r: Runtime, token: *mut Token, out: *mut Token) -> i32;
+    fn vo_retain(r: Runtime, token: Token, out: *mut Token) -> i32;
+    fn vo_pass(r: Runtime, site: u32, token: Token, out: *mut Token) -> i32;
+    fn vo_child(r: Runtime, token: Token, index: u32, out: *mut Token) -> i32;
+    fn vo_lookup(r: Runtime, token: Token, key: *const GraphRaw52, out: *mut Token) -> i32;
+    fn vo_insert(r: Runtime, token: Token, key: *const GraphRaw52, next: Token, out: *mut Token) -> i32;
+    fn vo_remove(r: Runtime, token: Token, key: *const GraphRaw52, out: *mut Token) -> i32;
+    fn vo_replace_fields(r: Runtime, token: Token, next: *const GraphRaw36, out: *mut Token) -> i32;
+    fn vo_replace_variant(r: Runtime, token: Token, next: Token, out: *mut Token) -> i32;
+    fn vo_replace_element(r: Runtime, token: Token, index: u32, next: Token, out: *mut Token) -> i32;
+@EXTERNS@
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Error(pub i32);
+impl From<GraphError> for Error {
+    fn from(e: GraphError) -> Error {
+        use GraphError::*;
+        Error(match e { InvalidInput => 1, Limit => 2, Allocation => 3, InvalidNative => 4, Unavailable => 5 })
+    }
+}
+type Answer<T> = Result<T, Error>;
+fn status(code: i32) -> Answer<()> { if code == 0 { Ok(()) } else { Err(Error(code)) } }
+
+// A raw runtime pointer makes this single-threaded session !Send and !Sync.
+pub struct Session { raw: Runtime }
+pub struct Handle<'session, 'anchor> {
+    session: &'session Session, token: Token, site: u32,
+    anchor: std::marker::PhantomData<&'anchor ()>
+}
+pub type Owner<'s> = Handle<'s, 's>;
+pub struct Ticket<'s>(Owner<'s>);
+impl Drop for Session {
+    fn drop(&mut self) { unsafe { vo_destroy(&mut self.raw); } }
+}
+impl Drop for Handle<'_, '_> {
+    fn drop(&mut self) {
+        if self.token.runtime != 0 { unsafe { vo_close(self.session.raw, &mut self.token); } }
+    }
+}
+impl Session {
+    pub fn open() -> Answer<Self> {
+        let mut raw = std::ptr::null_mut();
+        unsafe {
+            if copy_runtime_identity() != view_runtime_identity() { return Err(Error(1)); }
+            status(probe_open(1, c"@PROBE@".as_ptr()))?;
+            status(vo_open(1, c"@COMPONENT@".as_ptr(), &mut raw))?;
+        }
+        Ok(Self { raw })
+    }
+    pub fn counts(&self) -> (usize,usize,usize) {
+        unsafe { (vo_owners(self.raw), vo_live(self.raw), probe_live()) }
+    }
+    pub fn fail_after(&self, n: usize) { unsafe { vo_fail_after(self.raw, n); } }
+    pub fn copy_fail_after(&self, n: usize) { unsafe { probe_fail_after(n); } }
+    fn make<'s, 'a>(&'s self, site: u32, call: impl FnOnce(*mut Token) -> i32) -> Answer<Handle<'s, 'a>> {
+        let mut token = Token::default();
+        status(call(&mut token))?;
+        Ok(Handle { session: self, token, site, anchor: std::marker::PhantomData })
+    }
+@COPIES@
+@ROOTS@
+}
+impl<'s> Ticket<'s> {
+    pub fn take(mut self) -> Answer<Owner<'s>> {
+        let x = &mut self.0;
+        x.session.make(x.site, |o| unsafe { vo_take(x.session.raw, &mut x.token, o) })
+    }
+}
+impl<'s> Owner<'s> {
+    pub fn transfer(mut self) -> Answer<Ticket<'s>> {
+        self.session.make(self.site, |o| unsafe { vo_transfer(self.session.raw, &mut self.token, o) }).map(Ticket)
+    }
+}
+fn keyed(key: &str, call: impl FnOnce(*const GraphRaw52) -> Answer<()>) -> Answer<()> {
+    let mut b = GraphBudget::new();
+    graph_check52(key, 0, true, &mut b)?;
+    let mut scope = GraphScope::new(b);
+    let k = graph_to52(key, &mut scope)?;
+    call(&k)
+}
+impl<'s, 'a> Handle<'s, 'a> {
+    fn child_site(&self) -> u32 { match self.site { 3 | 5 | 6 => 2, s => s } }
+    pub fn child(&self, i: u32) -> Answer<Handle<'s, '_>> {
+        self.session.make(self.child_site(), |o| unsafe { vo_child(self.session.raw, self.token, i, o) })
+    }
+    pub fn retain(&self) -> Answer<Owner<'s>> {
+        self.session.make(self.site, |o| unsafe { vo_retain(self.session.raw, self.token, o) })
+    }
+    pub fn pass_back(&self) -> Answer<Owner<'s>> {
+        self.session.make(self.site, |o| unsafe { vo_pass(self.session.raw, self.site, self.token, o) })
+    }
+    pub fn lookup(&self, k: &str) -> Answer<Handle<'s, '_>> {
+        self.key_op(self.child_site(), k, |key, o| unsafe { vo_lookup(self.session.raw, self.token, key, o) })
+    }
+    fn key_op<'b>(&self, site: u32, k: &str,
+        call: impl FnOnce(*const GraphRaw52, *mut Token) -> i32) -> Answer<Handle<'s, 'b>> {
+        let mut result = None;
+        keyed(k, |key| {
+            result = Some(self.session.make(site, |out| call(key, out))?);
+            Ok(())
+        })?;
+        Ok(result.unwrap())
+    }
+    pub fn insert(&self, k: &str, next: &Handle<'_, '_>) -> Answer<Owner<'s>> {
+        self.key_op(self.site, k, |key, o| unsafe { vo_insert(self.session.raw, self.token, key, next.token, o) })
+    }
+    pub fn remove(&self, k: &str) -> Answer<Owner<'s>> {
+        self.key_op(self.site, k, |key, o| unsafe { vo_remove(self.session.raw, self.token, key, o) })
+    }
+    pub fn replace_fields(&self, v: &CheckedNat) -> Answer<Owner<'s>> {
+        let mut b = GraphBudget::new();
+        graph_check36(v, 0, true, &mut b)?;
+        let mut scope = GraphScope::new(b);
+        let x = graph_to36(v, &mut scope)?;
+        self.session.make(self.site, |o| unsafe { vo_replace_fields(self.session.raw, self.token, &x, o) })
+    }
+    pub fn replace_variant(&self, v: &Handle<'_, '_>) -> Answer<Owner<'s>> {
+        self.session.make(self.site, |o| unsafe { vo_replace_variant(self.session.raw, self.token, v.token, o) })
+    }
+    pub fn replace_element(&self, i: u32, v: &Handle<'_, '_>) -> Answer<Owner<'s>> {
+        self.session.make(self.site, |o| unsafe { vo_replace_element(self.session.raw, self.token, i, v.token, o) })
+    }
+@SNAPSHOTS@
+}

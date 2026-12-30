@@ -1,0 +1,140 @@
+use vo_graph::*;
+use std::panic::{catch_unwind, AssertUnwindSafe};
+fn main() {
+    let mut checks = 0;
+    let mut refused = 0;
+    macro_rules! eq {
+        ($v:expr,$want:expr) => {{ assert_eq!($v,$want); checks += 1; }};
+    }
+    macro_rules! deny {
+        ($v:expr,$code:expr) => {{ eq!($v.err(), Some(Error($code))); refused += 1; }};
+    }
+    let s = Session::open().unwrap();
+    let n = (BigUint::from(1u8) << 4096usize) + 91u32;
+    let key = "n\0💠".to_owned();
+    let good = CheckedNat { item: n.clone(), count: 2u32.into() };
+    let bad = CheckedNat { item: 1u32.into(), count: 0u32.into() };
+    let a = A { item: 33u32.into() };
+    let b = B { item: 57u32.into() };
+    let leaf = Tree::Leaf { n:n.clone() };
+    let next = Tree::Leaf { n:71u32.into() };
+    let parent = Tree::Children { xs:vec![leaf.clone(), next.clone()] };
+    let raw = TreeEntries { pairs:vec![("x".into(),leaf.clone()),("x".into(),next.clone())] };
+    let map = TreeEntries { pairs:vec![("2".into(),next.clone()),("10".into(),leaf.clone())] };
+    let mut sorted = map.clone();
+    sorted.pairs.reverse();
+    let nl = NestedTree::Leaf { n:n.clone() };
+    let nest = NestedTree::Branch { children:EntriesTreeXa5cab6a4da16 { pairs:vec![(key.clone(),nl.clone())] } };
+    macro_rules! round {
+        ($op:ident,$x:expr) => {{ let input = &$x; eq!(&s.$op(input).unwrap(),input); }};
+    }
+    round!(first,a);
+    round!(second,b);
+    let ab = (a.clone(),b.clone());
+    let ba = (b.clone(),a.clone());
+    eq!(s.swap_aliases(&ab,&ba).unwrap(),ba);
+    eq!(s.repeated(&a,&a).unwrap(),(a.clone(),a.clone()));
+    eq!(s.twice(&good,&good).unwrap(),(good.clone(),good.clone()));
+    round!(checked,good);
+    eq!(s.result_only(&0u32.into()).unwrap(),None);
+    eq!(s.result_only(&n).unwrap(),Some(CheckedNat{item:n.clone(),count:n.clone()}));
+    let x = (n.clone(),key.clone());
+    let y = (key.clone(),71u32.into());
+    eq!(s.ordered(&x,&y).unwrap(),(x,y));
+    round!(standard,EqBoxStringtoBEqX69293ace6600{item:key.clone()});
+    let bare = BoxNatX147a015d954d { item:n.clone() };
+    round!(bare,bare);
+    round!(nested_box,BoxBoxNatXa3d2fa259440 { item:bare });
+    round!(width3,Width3NatX10ea96993390 { item:n.clone() });
+    round!(width4,Width4NatXbd3b5ba6c46a { item:n.clone() });
+    round!(phantom,TreeTag { count:n.clone() });
+    round!(echo_box,TreeBox{ item:parent.clone() });
+    round!(tree,parent);
+    round!(nested,nest);
+    round!(entries,raw);
+    round!(nat_chain,NatChain { item:n.clone(), tail:Some(Box::new(NatChain{item:91u32.into(),tail:None})) });
+    round!(text_chain,TextChain { item:key.clone(), tail:Some(Box::new(TextChain{item:"tail".into(),tail:None})) });
+    round!(direct_chain,ChainNatX4714c02ae5a1 {item:n.clone(),tail:None});
+    let base = NatChild{to_parent:NatParent{payload:n.clone()},next:None};
+    round!(inherited,NatChild { to_parent:NatParent{payload:7u32.into()}, next:Some(Box::new(base)) });
+    round!(both,Even { next:Some(Box::new(Odd{next:Some(Box::new(Even{next:None}))})) });
+    round!(left,LeftNat { value:n.clone(), next:Some(Box::new(RightNatXacdd2451aa4a{next:None})) });
+    round!(right,RightNat { next:Some(Box::new(LeftNatX6e43cc965486{value:n.clone(), next:None})) });
+    round!(outline,Outline::Node{children:ChildrenOutlineXe1ad25684518{items:vec![Outline::Tip{n:n.clone()}]}});
+    eq!(s.entry_trees(&map).unwrap(),sorted);
+    eq!(s.hash_trees(&map).unwrap(),sorted);
+    eq!(s.nested_trees(&nest).unwrap(),nest);
+    deny!(s.entry_trees(&raw),4);
+    deny!(s.hash_trees(&raw),4);
+    deny!(s.bad_entries(&map),4);
+    deny!(s.bad_nested(&nest),4);
+    deny!(s.checked(&bad),4);
+    s.copy_fail_after(0);
+    deny!(s.tree(&parent),3);
+    s.copy_fail_after(usize::MAX);
+    eq!(s.tree(&parent).unwrap(),parent);
+    eq!(s.counts(),(0,0,0));
+    {
+        let root = s.view_tree(&s.tree(&parent).unwrap()).unwrap();
+        let child = root.child(0).unwrap();
+        let kept = child.retain().unwrap();
+        let replacement = s.view_tree(&next).unwrap();
+        eq!(s.tree(&child.pass_back().unwrap().snapshot_tree().unwrap()).unwrap(), leaf);
+        let changed = root.replace_element(0,&replacement).unwrap();
+        eq!(changed.child(0).unwrap().snapshot_tree().unwrap(),next);
+        eq!(child.snapshot_tree().unwrap(),leaf);
+        eq!(root.replace_variant(&replacement).unwrap().snapshot_tree().unwrap(),next);
+        deny!(root.replace_element(42,&replacement),4);
+        drop(child);
+        let taken = root.transfer().unwrap().take().unwrap();
+        eq!(taken.pass_back().unwrap().snapshot_tree().unwrap(),parent);
+        drop(taken);
+        eq!(kept.snapshot_tree().unwrap(),leaf);
+        let checked = s.view_checked(&good).unwrap();
+        deny!(checked.replace_fields(&bad),4);
+        let edit = CheckedNat{item:3u32.into(),count:4u32.into()};
+        eq!(checked.replace_fields(&edit).unwrap().snapshot_checked().unwrap(),edit);
+        eq!(checked.pass_back().unwrap().snapshot_checked().unwrap(),good);
+        let pairs = s.view_entries(&raw).unwrap();
+        deny!(pairs.lookup("x"),1);
+        eq!(pairs.pass_back().unwrap().snapshot_entries().unwrap(),raw);
+        eq!(s.view_nested(&nest).unwrap().pass_back().unwrap().snapshot_nested().unwrap(),nest);
+        let nested = s.view_nested_trees(&nest).unwrap();
+        eq!(nested.lookup(&key).unwrap().snapshot_nested().unwrap(),nl);
+        eq!(nested.pass_back().unwrap().snapshot_nested().unwrap(),nest);
+        let second = nested.insert("new",&nested.lookup(&key).unwrap()).unwrap();
+        eq!(second.remove("new").unwrap().snapshot_nested().unwrap(),nest);
+        for d in [s.view_hash_trees(&map).unwrap(),s.view_entry_trees(&map).unwrap()] {
+            eq!(d.pass_back().unwrap().snapshot_entries().unwrap(),sorted);
+            let added = d.insert(&key,&kept).unwrap();
+            eq!(added.lookup(&key).unwrap().snapshot_tree().unwrap(),leaf);
+            deny!(d.lookup(&key),6);
+            deny!(added.insert(&key,&kept),4);
+            eq!(added.remove(&key).unwrap().snapshot_entries().unwrap(),sorted);
+            eq!(d.lookup("2").unwrap().snapshot_tree().unwrap(),next);
+            let other = Session::open().unwrap();
+            deny!(d.insert("foreign",&other.view_tree(&next).unwrap()),5);
+        }
+        s.fail_after(0);
+        deny!(kept.snapshot_tree(),3);
+        s.fail_after(usize::MAX);
+        eq!(kept.snapshot_tree().unwrap(),leaf);
+    }
+    eq!(s.counts(),(0,0,0));
+    let hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(|_|{}));
+    let unwound = catch_unwind(AssertUnwindSafe(|| {
+        let root = s.view_tree(&parent).unwrap();
+        let _child = root.child(0).unwrap();
+        let _ticket = s.view_tree(&next).unwrap().transfer().unwrap();
+        panic!("expected cleanup");
+    }));
+    std::panic::set_hook(hook);
+    eq!(unwound.unwrap_err().downcast_ref::<&str>(),Some(&"expected cleanup"));
+    eq!(s.counts(),(0,0,0));
+    eq!(std::thread::spawn(||Session::open().err()).join().unwrap(),Some(Error(5)));
+    eq!(s.tree(&parent).unwrap(),parent);
+    eq!(s.counts(),(0,0,0));
+    drop(s);
+    println!("{{\"host\":\"rust\",\"checks\":{checks},\"rejected\":{refused}}}");
+}
