@@ -7,14 +7,17 @@
 | Evidence | Entries | What the entry establishes |
 | --- | ---: | --- |
 | Native | 58 | Linux x86-64 installations passed all three suites in C11, C++20, Rust, CPython, Ruby, Perl, .NET, Java and Kotlin. PHP FFI passed copies and dictionaries. |
+| Browser | 18 | Browser JavaScript, React and a dedicated worker each ran all three suites in Chromium, Firefox and WebKit. |
 | Wasmtime | 6 | Both WIT/WASI routes passed with an installed component and native Lean imports. |
 | Limited | 2 | PHP FFI can leave a View pinned if a callback exits, exhausts memory or lets an exception escape. |
-| Earlier | 18 | Node.js and strict TypeScript have M4–M6 evidence. The browser, React and worker View tests cover the Ticket and YAML examples. |
-| Open | 18 | PHP-Wasm needs all three suites. Browser JavaScript, React and the dedicated worker each need copies and dictionaries on both routes. |
+| Earlier | 12 | Node.js and strict TypeScript have M4–M6 evidence. |
+| Open | 6 | PHP-Wasm needs all three installed suites on both routes. |
 
-Select an entry for the results file, release record, package digests and replay command. The CSV includes the SHA-256 of both records. Python lists the route wheel, runtime wheel and typing dependency. Perl lists the CPAN source archive first. Ruby lists the gems built with 3.3.12 and 3.1.2 first. .NET lists the NuGet archive and assembly. Java and Kotlin list the JAR, POM and standard library. The SDK and shared runtime digests follow those archives and appear alone for C, C++, Rust and PHP. Wasmtime lists the WIT package, engine, SDK and runtime in that order. Counts for a combined suite apply once per run. The matrix tracks experiments. Full M8 review still requires the [acceptance checks](../implementation-plan.md#m8), including the outstanding lifecycle and performance work.
+Select an entry for the results file, release record, package digests and replay command. The CSV includes the SHA-256 of both records. Browser entries list the npm archive and Wasm module. Python lists the route wheel, runtime wheel and typing dependency. Perl lists the CPAN source archive first. Ruby lists the gems built with 3.3.12 and 3.1.2 first. .NET lists the NuGet archive and assembly. Java and Kotlin list the JAR, POM and standard library. The SDK and shared runtime digests follow those archives and appear alone for C, C++, Rust and PHP. Wasmtime lists the WIT package, engine, SDK and runtime in that order. Counts for a combined suite apply once per run. The matrix tracks experiments. Full M8 review still requires the [acceptance checks](../implementation-plan.md#m8), including the outstanding lifecycle and performance work.
 
 ## What the first installations showed
+
+The [browser package](browser/README.md) ran in three engines on both routes. The page, React component and dedicated worker each exercised 26 copied operations, 5 dictionary operations and 7 View sites. Across all six [page measurements](browser/report.html), a borrowed child had the lowest median for one leaf and a single root snapshot had the lowest median for a full scan. All 18 runs closed with no live handles, owners or outstanding copy allocations. Each engine also rejected a changed Wasm file. Browser reflection can invoke Proxy traps.
 
 The [C, C++ and Rust guide](native/README.md) covers both library orders, compiler refusals, failure recovery and the single shared Lean runtime. Across 54 processes, borrowing one child was fastest in 52 single-leaf tests. Copying was fastest in 45 full scans. A single snapshot won the other nine. [Raw observations and medians](native/times.md) describe this machine and fixture.
 
@@ -38,7 +41,7 @@ The [32-bit Lean standard library check](wasm-std/README.md) supplied eight init
 
 ## Replay from this directory
 
-Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first eleven commands verify saved results without installing the packages. The last eight extract and test private installations offline.
+Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first twelve commands verify saved results without installing the packages. The last nine extract and test private installations offline.
 
 ```bash
 python3 matrix.py
@@ -52,6 +55,7 @@ bash perl/run.sh check
 bash dotnet/run.sh check
 bash jvm/run.sh check
 python3 wasm-std/build.py check
+bash browser/run.sh check
 bash native/run.sh install
 bash wit/run.sh install
 bash python/run.sh install
@@ -59,10 +63,11 @@ RUBY=/app/.toolchains/ruby33/bin/ruby RUBY_OTHER=/usr/bin/ruby bash ruby/run.sh 
 bash perl/run.sh install
 bash dotnet/run.sh install
 bash jvm/run.sh install
+bash browser/run.sh install
 PHP=/app/.toolchains/php-8.5.10-ffi/bin/php PHP_OTHER=/usr/bin/php bash php-install.sh
 ```
 
-Set `DOTNET` to the .NET 8 SDK executable. The [JVM instructions](jvm/README.md#replay) list the JDK, Maven, Kotlin and `JVM_GLIBC` paths. For the glibc 2.39 runs set `PERL_GLIBC`, `RUBY_GLIBC` and `PYTHON_GLIBC` to the directory matching [these digests](python/glibc239.json). The ZIP omits the interpreters and glibc.
+The [browser replay](browser/README.md#replay) needs Node, TypeScript, Vite, React and Playwright with its three engines. Set `DOTNET` to the .NET 8 SDK executable. The [JVM instructions](jvm/README.md#replay) list the JDK, Maven, Kotlin and `JVM_GLIBC` paths. For the glibc 2.39 runs set `PERL_GLIBC`, `RUBY_GLIBC` and `PYTHON_GLIBC` to the directory matching [these digests](python/glibc239.json). The ZIP omits the interpreters and glibc.
 
 Set `PHP` to the primary 64-bit CLI with FFI and `PHP_OTHER` to an optional second CLI. The [PHP installer](php-install.sh) checks both release records and the archives, verifies the 14 files used by PHP and runs the shutdown probes in child processes with core dumps disabled. The original build used a symlink to the runtime. The archive installs a private copy with identical bytes.
 

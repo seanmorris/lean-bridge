@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading a tree in the browser · Lean Bridge</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f6f4;color:#142f3a;margin:0;font:17px/1.55 system-ui,sans-serif}
+main{width:min(940px,94%);margin:44px auto 70px}
+header{border-top:4px solid #0d6963;padding-top:20px}
+small{color:#136b65;font-weight:700;letter-spacing:.095em;font-size:13px}
+h1,h2{letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(32px,5vw,51px);margin:12px 0}
+h2{margin:0 0 15px;font-size:24px}
+p{margin:10px 0 18px;max-width:77ch}
+form{display:flex;gap:18px;flex-wrap:wrap;background:#183947;color:white;padding:16px;border-radius:9px}
+label{display:grid;gap:4px;flex:1;min-width:175px;font-size:14px}
+select{padding:10px;border-radius:5px;border:1px solid #aaa;background:#fff;color:#132f39;font:16px system-ui}
+section{padding:24px;background:white;margin:14px 0;border:1px solid #d2dedb;border-radius:9px}
+.row{display:grid;grid-template-columns:180px 1fr 110px;align-items:center;gap:10px;margin:12px 0}
+.rail{width:100%;background:#e9efee;border-radius:4px;overflow:hidden}
+.bar{height:23px;background:#496b95;border-radius:4px}
+.row[data-method="child"] .bar{background:#057365}
+.row[data-method="snapshot"] .bar{background:#855c91}
+b{text-align:right;font-variant-numeric:tabular-nums}
+#summary{font-weight:650;color:#075e56;margin:22px 0 6px}
+#scale,footer{color:#48616a;font-size:15px}
+details{margin:18px 0 0}
+summary{font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:7px;text-align:right;border-bottom:1px solid #dde5e5}
+th:first-child,td:first-child{text-align:left}
+@media(max-width:620px){main{margin-top:22px}section{padding:16px}form{gap:10px}.row{grid-template-columns:1fr auto;gap:4px}.rail{grid-column:1/-1;grid-row:2}.row b{grid-column:2;grid-row:1}th,td{padding:6px 2px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>LEAN BRIDGE · BROWSER TESTS · 30 DEC 2026</small>
+<h1>Reading a tree in the browser</h1>
+<p>How much of a 128-leaf tree does your application need? Compare three ways to read the same data through an installed Wasm package.</p>
+</header>
+<form>
+<label>Read<select id="read"><option value="one">Last leaf only</option><option value="all">All 128 leaves</option></select></label>
+<label>Browser<select id="engine"><option value="chromium">Chromium</option><option value="firefox">Firefox</option><option value="webkit">WebKit</option></select></label>
+<label>Authoring route<select id="route"><option value="ordinary">Ordinary</option><option value="reviewed">Reviewed</option></select></label>
+</form>
+<section aria-live="polite">
+<h2>Median time per read</h2>
+<div id="bars"></div>
+<p id="summary"></p>
+<p id="scale"></p>
+<details><summary>Inspect six batches</summary>
+<table><thead><tr><th>Batch</th><th>Copy</th><th>Snapshot</th><th>Children</th></tr></thead><tbody id="batches"></tbody></table>
+</details>
+</section>
+<section>
+<h2>What each read includes</h2>
+<p><strong>Copy the tree</strong> sends a JavaScript tree to Lean and copies the result back. <strong>Take a snapshot</strong> copies an existing Lean root into JavaScript. Both approaches read the requested leaves locally.</p>
+<p><strong>Borrow children</strong> starts from the same live root, borrows each requested child, takes a snapshot of that child and closes the borrow.</p>
+<p>Every method must return 127 for the last leaf or a sum of 8,128 for a full scan. Each batch rotates the method order. The comparison excludes opening the root, startup and worker messages.</p>
+</section>
+<footer>Local runs on a shared Linux machine. Timings depend on engine load and clock resolution. The bars rescale for each selection. These measurements set no release threshold.</footer>
+</main>
+<script>
+const runs=@ROWS@;
+const el=id=>document.getElementById(id);
+const labels={copy:"Copy the tree",snapshot:"Take a snapshot",child:"Borrow children"};
+const methods=Object.keys(labels);
+const cell=(parent,tag,text,style)=>{
+ const node=document.createElement(tag);
+ if(style)node.className=style;
+ node.textContent=text;
+ parent.append(node);
+ return node;
+};
+function draw(){
+ const current=runs.find(r=>r.route===el("route").value && r.engine===el("engine").value);
+ const mode=el("read").value, row=current.values[mode];
+ const times=methods.map(m=>row[m].median), high=Math.max(...times),low=Math.min(...times);
+ const winners=methods.filter(m=>row[m].median===low);
+ const fmt=v=>v.toFixed(3);
+ el("bars").replaceChildren();
+ for(const key of methods){
+  const value=row[key].median;
+  const line=cell(el("bars"),"div","","row");
+  line.dataset.method=key;
+  cell(line,"span",labels[key]);
+  const bar=cell(cell(line,"div","","rail"),"div","","bar");
+  bar.style.width=(high?100*value/high:0)+"%";
+  cell(line,"b",fmt(value)+" ms");
+ }
+ el("summary").textContent=winners.length===1?labels[winners[0]]+" had the lowest median in this run.":"The lowest medians were tied.";
+ el("scale").textContent="Each batch measured "+(mode==="one"?64:8)+" reads. All times are milliseconds per read.";
+ el("batches").replaceChildren();
+ for(let i=0;i<6;i++){
+  const tr=cell(el("batches"),"tr","");
+  cell(tr,"td",i+1);
+  for(const key of methods)cell(tr,"td",fmt(row[key].samples[i]));
+ }
+}
+document.querySelector("form").onchange=draw;
+draw();
+</script>
+</body></html>

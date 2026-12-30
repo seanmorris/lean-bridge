@@ -1,0 +1,233 @@
+[
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "profiles": {
+      "page": {
+        "route": "reviewed",
+        "copies": {
+          "checks": 821,
+          "rejected": 89,
+          "operations": 26
+        },
+        "dictionaries": {
+          "checks": 182,
+          "rejected": 44,
+          "getters": 0,
+          "proxyTraps": 6
+        },
+        "views": {
+          "checks": 55,
+          "rejected": 46,
+          "live": 0,
+          "owners": 0,
+          "allocations": 0
+        },
+        "refused": true
+      },
+      "react": {
+        "route": "reviewed",
+        "copies": {
+          "checks": 821,
+          "rejected": 89,
+          "operations": 26
+        },
+        "dictionaries": {
+          "checks": 182,
+          "rejected": 44,
+          "getters": 0,
+          "proxyTraps": 6
+        },
+        "views": {
+          "checks": 55,
+          "rejected": 46,
+          "live": 0,
+          "owners": 0,
+          "allocations": 0
+        },
+        "refused": true,
+        "commits": 1,
+        "oldSessionClosed": true
+      },
+      "worker": {
+        "route": "reviewed",
+        "copies": {
+          "checks": 821,
+          "rejected": 89,
+          "operations": 26
+        },
+        "dictionaries": {
+          "checks": 182,
+          "rejected": 44,
+          "getters": 0,
+          "proxyTraps": 6
+        },
+        "views": {
+          "checks": 55,
+          "rejected": 46,
+          "live": 0,
+          "owners": 0,
+          "allocations": 0
+        },
+        "refused": true,
+        "restarted": true
+      }
+    },
+    "workers": 2,
+    "changedWasmRejected": true
+  },
+  {
+    "engine": "firefox",
+    "version": "153.0",
+    "profiles": {
+      "page": {
+        "route": "reviewed",
+        "copies": {
+          "checks": 821,
+          "rejected": 89,
+          "operations": 26
+        },
+        "dictionaries": {
+          "checks": 182,
+          "rejected": 44,
+          "getters": 0,
+          "proxyTraps": 6
+        },
+        "views": {
+          "checks": 55,
+          "rejected": 46,
+          "live": 0,
+          "owners": 0,
+          "allocations": 0
+        },
+        "refused": true
+      },
+      "react": {
+        "route": "reviewed",
+        "copies": {
+          "checks": 821,
+          "rejected": 89,
+          "operations": 26
+        },
+        "dictionaries": {
+          "checks": 182,
+          "rejected": 44,
+          "getters": 0,
+          "proxyTraps": 6
+        },
+        "views": {
+          "checks": 55,
+          "rejected": 46,
+          "live": 0,
+          "owners": 0,
+          "allocations": 0
+        },
+        "refused": true,
+        "commits": 1,
+        "oldSessionClosed": true
+      },
+      "worker": {
+        "route": "reviewed",
+        "copies": {
+          "checks": 821,
+          "rejected": 89,
+          "operations": 26
+        },
+        "dictionaries": {
+          "checks": 182,
+          "rejected": 44,
+          "getters": 0,
+          "proxyTraps": 6
+        },
+        "views": {
+          "checks": 55,
+          "rejected": 46,
+          "live": 0,
+          "owners": 0,
+          "allocations": 0
+        },
+        "refused": true,
+        "restarted": true
+      }
+    },
+    "workers": 2,
+    "changedWasmRejected": true
+  },
+  {
+    "engine": "webkit",
+    "version": "26.5",
+    "profiles": {
+      "page": {
+        "route": "reviewed",
+        "copies": {
+          "checks": 821,
+          "rejected": 89,
+          "operations": 26
+        },
+        "dictionaries": {
+          "checks": 182,
+          "rejected": 44,
+          "getters": 0,
+          "proxyTraps": 6
+        },
+        "views": {
+          "checks": 55,
+          "rejected": 46,
+          "live": 0,
+          "owners": 0,
+          "allocations": 0
+        },
+        "refused": true
+      },
+      "react": {
+        "route": "reviewed",
+        "copies": {
+          "checks": 821,
+          "rejected": 89,
+          "operations": 26
+        },
+        "dictionaries": {
+          "checks": 182,
+          "rejected": 44,
+          "getters": 0,
+          "proxyTraps": 6
+        },
+        "views": {
+          "checks": 55,
+          "rejected": 46,
+          "live": 0,
+          "owners": 0,
+          "allocations": 0
+        },
+        "refused": true,
+        "commits": 1,
+        "oldSessionClosed": true
+      },
+      "worker": {
+        "route": "reviewed",
+        "copies": {
+          "checks": 821,
+          "rejected": 89,
+          "operations": 26
+        },
+        "dictionaries": {
+          "checks": 182,
+          "rejected": 44,
+          "getters": 0,
+          "proxyTraps": 6
+        },
+        "views": {
+          "checks": 55,
+          "rejected": 46,
+          "live": 0,
+          "owners": 0,
+          "allocations": 0
+        },
+        "refused": true,
+        "restarted": true
+      }
+    },
+    "workers": 2,
+    "changedWasmRejected": true
+  }
+]

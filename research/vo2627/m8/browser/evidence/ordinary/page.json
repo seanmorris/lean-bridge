@@ -1,0 +1,455 @@
+[
+  {
+    "engine": "chromium",
+    "route": "ordinary",
+    "open": 209,
+    "root": 24.5,
+    "release": 0,
+    "close": 0.10000038146972656,
+    "rows": [
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "copy": 281.5,
+          "snapshot": 111.5,
+          "child": 18
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "snapshot": 85,
+          "child": 9.399999618530273,
+          "copy": 252.69999980926514
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "child": 14.300000190734863,
+          "copy": 184.5,
+          "snapshot": 39.30000019073486
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "copy": 109.59999942779541,
+          "snapshot": 66,
+          "child": 7
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "snapshot": 66.40000057220459,
+          "child": 4.699999809265137,
+          "copy": 121.60000038146973
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "child": 4.799999237060547,
+          "copy": 200.70000076293945,
+          "snapshot": 135.5
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "copy": 41.19999980926514,
+          "snapshot": 11.800000190734863,
+          "child": 157.0999994277954
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "snapshot": 16.40000057220459,
+          "child": 112,
+          "copy": 14.399999618530273
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "child": 102.5,
+          "copy": 22.899999618530273,
+          "snapshot": 9.300000190734863
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "copy": 23.199999809265137,
+          "snapshot": 13.100000381469727,
+          "child": 116.30000019073486
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "snapshot": 2.3000001907348633,
+          "child": 156.39999961853027,
+          "copy": 41.69999980926514
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "child": 203.80000019073486,
+          "copy": 42.89999961853027,
+          "snapshot": 12.40000057220459
+        }
+      }
+    ],
+    "extra": {
+      "pass": [
+        16.100000381469727,
+        13.899999618530273,
+        1.3000001907348633,
+        17.300000190734863,
+        1.3999996185302734,
+        17.600000381469727
+      ],
+      "edit": [
+        7.90000057220459,
+        24.59999942779541,
+        29.100000381469727,
+        9.199999809265137,
+        16.40000057220459,
+        2.1999998092651367
+      ],
+      "missing": [
+        0.3000001907348633,
+        0.19999980926513672,
+        0.19999980926513672,
+        0.20000076293945312,
+        0.39999961853027344,
+        0.3000001907348633
+      ]
+    },
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 7486,
+      "passes": 388,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "firefox",
+    "route": "ordinary",
+    "open": 418,
+    "root": 12,
+    "release": 0,
+    "close": 0,
+    "rows": [
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "copy": 508,
+          "snapshot": 223,
+          "child": 39
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "snapshot": 271,
+          "child": 62,
+          "copy": 444
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "child": 45,
+          "copy": 411,
+          "snapshot": 164
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "copy": 351,
+          "snapshot": 251,
+          "child": 25
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "snapshot": 165,
+          "child": 21,
+          "copy": 460
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "child": 36,
+          "copy": 208,
+          "snapshot": 99
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "copy": 46,
+          "snapshot": 14,
+          "child": 399
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "snapshot": 25,
+          "child": 462,
+          "copy": 42
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "child": 675,
+          "copy": 98,
+          "snapshot": 64
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "copy": 129,
+          "snapshot": 53,
+          "child": 1017
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "snapshot": 90,
+          "child": 618,
+          "copy": 263
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "child": 631,
+          "copy": 31,
+          "snapshot": 16
+        }
+      }
+    ],
+    "extra": {
+      "pass": [
+        19,
+        27,
+        26,
+        14,
+        20,
+        49
+      ],
+      "edit": [
+        48,
+        38,
+        28,
+        43,
+        43,
+        45
+      ],
+      "missing": [
+        8,
+        8,
+        12,
+        10,
+        8,
+        2
+      ]
+    },
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 7486,
+      "passes": 388,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "webkit",
+    "route": "ordinary",
+    "open": 207,
+    "root": 12,
+    "release": 0,
+    "close": 0,
+    "rows": [
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "copy": 491,
+          "snapshot": 81,
+          "child": 6
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "snapshot": 87,
+          "child": 5,
+          "copy": 158
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "child": 8,
+          "copy": 181,
+          "snapshot": 104
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "copy": 134,
+          "snapshot": 24,
+          "child": 4
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "snapshot": 82,
+          "child": 7,
+          "copy": 118
+        }
+      },
+      {
+        "name": "one",
+        "count": 64,
+        "ms": {
+          "child": 1,
+          "copy": 131,
+          "snapshot": 36
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "copy": 13,
+          "snapshot": 8,
+          "child": 83
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "snapshot": 14,
+          "child": 74,
+          "copy": 59
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "child": 51,
+          "copy": 16,
+          "snapshot": 10
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "copy": 11,
+          "snapshot": 2,
+          "child": 42
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "snapshot": 7,
+          "child": 38,
+          "copy": 19
+        }
+      },
+      {
+        "name": "all",
+        "count": 8,
+        "ms": {
+          "child": 40,
+          "copy": 12,
+          "snapshot": 3
+        }
+      }
+    ],
+    "extra": {
+      "pass": [
+        4,
+        1,
+        4,
+        2,
+        1,
+        1
+      ],
+      "edit": [
+        16,
+        14,
+        6,
+        5,
+        2,
+        5
+      ],
+      "missing": [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 7486,
+      "passes": 388,
+      "allocations": 0
+    }
+  }
+]

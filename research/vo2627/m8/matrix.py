@@ -12,6 +12,7 @@ from wit.verify import validate_results
 from python.verify import validate_result as python_result
 from perl.verify import validate as perl_result
 from jvm.verify import validate as jvm_result
+from browser.verify import validate as browser_results, ROLES
 
 ROOT = Path(__file__).resolve().parent
 LABEL = {"node-javascript":"Node.js", "node-typescript":"TypeScript", "browser-javascript":"Browser JavaScript",
@@ -55,17 +56,29 @@ def observe(profile, route, capability):
         status = "Earlier"
         detail = f'{stage.upper()} recorded {value["checks"]} checks for this caller. The complete M8 installation review is pending.'
         replay = f"bash ../{stage}/run.sh install"
-    elif profile.startswith("browser-") and capability == "Live Views":
-        source = f"../m6/browser/evidence/{route}/browsers.json"
-        record = f"../m6/browser/evidence/{route}/release.json"
-        package = " ".join(item["sha256"] for item in read(record)["archives"].values())
-        if [v["engine"] for v in read(source)["reports"]] != ["chromium","firefox","webkit"]:
-            raise ValueError(source)
-        status = "Earlier"
-        detail = "M6 tested Ticket and YAML with owned Wasm v4 in three engines. The seven Linux v5 sites require separate evidence."
-        replay = "bash ../m6/browser/run.sh browser"
-    elif profile.startswith("browser-"):
-        detail = "The Ticket and YAML browser tests do not qualify this capability on the recursive generic fixture."
+    elif profile in ROLES:
+        source = f"browser/evidence/{route}/results.json"
+        record = f"browser/evidence/{route}/release.json"
+        release, tests = read(record), read(source)
+        browser_results(route, release, tests)
+        role = ROLES[profile]
+        kind = ("copies","dictionaries","views")[CAPS.index(capability)]
+        value = tests[0]["profiles"][role][kind]
+        count = value["checks"] + (value["rejected"] if kind=="views" else 0)
+        status = "Browser"
+        package = " ".join((release["archive"], release["wasm"]))
+        replay = "bash browser/run.sh install"
+        detail = (f'{count} checks per engine, including {value["rejected"]} refusals. '
+                  'Chromium, Firefox and WebKit ran the installed wasm32 package. ')
+        if kind == "dictionaries":
+            detail += "Getters stayed idle. Browser reflection can invoke Proxy traps."
+        if kind == "views":
+            detail += "All seven View sites ran. Final live handle, owner and copy allocation counts were zero."
+        if role == "react":
+            detail += " React closed the previous session on remount."
+        if role == "worker":
+            detail += " A new worker started after termination with an open root."
+        detail = detail.strip()
     elif profile == "php-wasm":
         detail = "Needs a 32-bit build and independent startup and lazy loading tests."
     elif profile in ("dotnet", "java", "kotlin"):

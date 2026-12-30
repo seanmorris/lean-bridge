@@ -1,0 +1,110 @@
+[
+  {
+    "route": "ordinary",
+    "engine": "chromium",
+    "role": "page",
+    "ms": {
+      "open": 104.40000057220459,
+      "first": 6.09999942779541,
+      "copy": 72.39999961853027,
+      "snapshot": 30.699999809265137,
+      "borrow": 2
+    }
+  },
+  {
+    "route": "ordinary",
+    "engine": "chromium",
+    "role": "react",
+    "ms": {
+      "open": 35.30000019073486,
+      "first": 2.1999998092651367,
+      "copy": 88,
+      "snapshot": 24,
+      "borrow": 2.3999996185302734
+    }
+  },
+  {
+    "route": "ordinary",
+    "engine": "chromium",
+    "role": "worker",
+    "ms": {
+      "open": 41.79999923706055,
+      "first": 3.5,
+      "copy": 48.80000019073486,
+      "snapshot": 30.5,
+      "borrow": 2
+    }
+  },
+  {
+    "route": "ordinary",
+    "engine": "firefox",
+    "role": "page",
+    "ms": {
+      "open": 144,
+      "first": 6,
+      "copy": 82,
+      "snapshot": 42,
+      "borrow": 10
+    }
+  },
+  {
+    "route": "ordinary",
+    "engine": "firefox",
+    "role": "react",
+    "ms": {
+      "open": 106,
+      "first": 6,
+      "copy": 81,
+      "snapshot": 47,
+      "borrow": 10
+    }
+  },
+  {
+    "route": "ordinary",
+    "engine": "firefox",
+    "role": "worker",
+    "ms": {
+      "open": 112,
+      "first": 5,
+      "copy": 93,
+      "snapshot": 52,
+      "borrow": 8
+    }
+  },
+  {
+    "route": "ordinary",
+    "engine": "webkit",
+    "role": "page",
+    "ms": {
+      "open": 135,
+      "first": 20,
+      "copy": 93,
+      "snapshot": 42,
+      "borrow": 4
+    }
+  },
+  {
+    "route": "ordinary",
+    "engine": "webkit",
+    "role": "react",
+    "ms": {
+      "open": 134,
+      "first": 3,
+      "copy": 68,
+      "snapshot": 36,
+      "borrow": 2
+    }
+  },
+  {
+    "route": "ordinary",
+    "engine": "webkit",
+    "role": "worker",
+    "ms": {
+      "open": 89,
+      "first": 11,
+      "copy": 92,
+      "snapshot": 32,
+      "borrow": 2
+    }
+  }
+]

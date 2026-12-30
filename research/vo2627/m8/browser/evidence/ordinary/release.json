@@ -1,0 +1,182 @@
+{
+  "route": "ordinary",
+  "build": {
+    "Cases.c": "8eb1f8400fda922a052bd59522ada7ffc7e7301d9f2010a93bcb61d90e946bd9",
+    "Corpus.c": "14ed285af9e9da14bddb6e6a9e9f49b87a3805a57362e1812c60a7fdaf0fe897",
+    "Dictionaries.c": "ee6e1dc78caa571716054b8b28b98ee087bbe90ac88b735e244b652fe79eb3f3",
+    "Live.c": "625b1e289a6cdfcdc883ea9dcb27b9c3e72d6ad621359030dff66f84fc049f5a",
+    "Portable.c": "5098f37869e661dedf5d066e6378764aa8ef1be4d68995ed7833a2dcc0818af8",
+    "Std.Data.DHashMap.Basic.c": "3aa0fffebcd49358a64beab03b69e49108c2ef395f1472b97bb3e8e757503d45",
+    "Std.Data.DHashMap.Internal.AssocList.Basic.c": "3e8d8502177b5087c9a301c08f43bf8db07c52a220a1b35785b8c9d84492cb01",
+    "Std.Data.DHashMap.Internal.Defs.c": "282d5eee492b6eb4ea15dc28a4efd6276592de416979dc554bb75b07fd8d709e",
+    "Std.Data.DHashMap.Internal.Index.c": "d71be0d6ef25d535f528ba8e88b0cabeb19d8f3aee6478ee79f43a9ddd5936a7",
+    "Std.Data.DHashMap.Raw.c": "fb88d3085305e26a530a39e047d26e67f068f2a6241f4ecad1567effe1456b17",
+    "Std.Data.DHashMap.RawDef.c": "5cc93dd2f60728432472d353329a9cfcd2a97730e9183131d0b427d9cfe0f13d",
+    "Std.Data.HashMap.Basic.c": "07f1eee51926524b27dcf5275db9c094f8a86c73d67b53dfeb776e53ae87b702",
+    "Std.Data.Internal.List.Defs.c": "50c56834c46ed6776ed7faa31a4ee3592209a6784d30714cc6152f24aef08dd2",
+    "bin/clang": "ad0a9fe49e69c8613f07b23c53c444cdb0ca813157aebd8c264cb636863fc0c6",
+    "bin/wasm-ld": "83f83dd852cf9b66f8fa0a25355b4da41863ff737e8c43345bd45310a267be4e",
+    "bin/wasm-opt": "2dae21f8dbb1d5c08b16da2615bb28e9b618ea4a371772595bc6ba3db4fa17f2",
+    "cmake/include/lean/config.h": "22103872fe759ddfd3afc0d62e3744ec4668d1077c0e7f9b4a26fa4d0a69a93e",
+    "cmake/include/lean/lean.h": "f996ee1ef856c03e969ecf9563c4012c565e322df61f3636d3e58bdb1ae18cd5",
+    "cmake/lib/lean/libInit.a": "d8f9e8275f886745ec5a3e05b3f0cdd7ae55349725526bc4fdb626952836ad5c",
+    "cmake/lib/lean/libleanrt.a": "6c84b75b2b2e32080962eda4d85422485572b5aa9c89d8a66262a14e250a7e47",
+    "cmake/libuv/src/libuv/libuv.a": "2b1a31033a6bdb98bf75baea1dbeb8f3e42198d4bd3840d041f312aebcc819c7",
+    "emscripten/em++.py": "cc8a07455816f0091661051e74164718aa62eec98645af7dfae358af0e289921",
+    "emscripten/emcc": "498eba9b6aacffca1c358ba340fc7b37015d7867cb211c7f2d45784ee9310f03",
+    "emscripten/tools/link.py": "ee60af3406aab3911fbf3666933d9a11ac3332bec57d36203133874794a66b7a",
+    "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+    "node": "72e21d4997cdf1d1b4046a02d2d8556a5efae6d1d734d077674bc6b1e83a117e"
+  },
+  "id": "172abec01ee7bbc58d3a22b59976918c276eae32d53136e716e6432fc9e5cfc6",
+  "metadata": {
+    "adapter": "816e8772279a98a3bbd00bb948beec466876bb67416719957dd2e36aaa5ff245",
+    "base": "b27408fab4e23fef6bb427961ac616348237527ee2d88dd9573ee45d6860690b",
+    "bridge": "3ba291bfc74fbf109ffe5deb862990d000cc9bc48e681b2b530ea092ade4d400",
+    "methods": [
+      {
+        "identity": "8678c6269516bd7d75a16999ce82e6666f152be7ee780b517be13e7808fd6d35",
+        "name": "checked",
+        "operations": [
+          "root",
+          "child",
+          "retain",
+          "snapshot",
+          "passBack",
+          "close",
+          "replaceFields"
+        ],
+        "shape": "checked",
+        "tag": 1,
+        "type": 36
+      },
+      {
+        "identity": "07869a3f66373783a772ed07cc473a534eddedf83aaf0079d9024a3218bfd000",
+        "name": "tree",
+        "operations": [
+          "root",
+          "child",
+          "retain",
+          "snapshot",
+          "passBack",
+          "close",
+          "replaceVariant",
+          "replaceElement"
+        ],
+        "shape": "tree",
+        "tag": 2,
+        "type": 47
+      },
+      {
+        "identity": "afcc78c48ff823e3a69fdbe0bc3c22fb053228bef8f7b3236a34efc2f7341885",
+        "name": "entries",
+        "operations": [
+          "root",
+          "child",
+          "retain",
+          "snapshot",
+          "passBack",
+          "close",
+          "replaceElement"
+        ],
+        "shape": "entries",
+        "tag": 3,
+        "type": 49
+      },
+      {
+        "identity": "26f0fa9f04601de2e854d298fd39e6c6525136e040a8b072919615d915d67b51",
+        "name": "nested",
+        "operations": [
+          "root",
+          "child",
+          "retain",
+          "snapshot",
+          "passBack",
+          "close",
+          "replaceVariant",
+          "replaceElement"
+        ],
+        "shape": "nested",
+        "tag": 4,
+        "type": 42
+      },
+      {
+        "identity": "001c51600edf55bfb5e266e4406be501bf324d9001e58549defd6572cb4385ee",
+        "name": "entryTrees",
+        "operations": [
+          "root",
+          "child",
+          "retain",
+          "snapshot",
+          "passBack",
+          "close",
+          "lookup",
+          "insert",
+          "remove"
+        ],
+        "shape": "entries",
+        "tag": 5,
+        "type": 49
+      },
+      {
+        "identity": "353d0bd025e964650e2329dafb2ccad27a1b6ef13b544b392ffc390f8a59d3ca",
+        "name": "hashTrees",
+        "operations": [
+          "root",
+          "child",
+          "retain",
+          "snapshot",
+          "passBack",
+          "close",
+          "lookup",
+          "insert",
+          "remove"
+        ],
+        "shape": "entries",
+        "tag": 6,
+        "type": 49
+      },
+      {
+        "identity": "c1d600b610749de4553c0a07e4d0eb039a91dca8f42d706c577340b77443e7e2",
+        "name": "nestedTrees",
+        "operations": [
+          "root",
+          "child",
+          "retain",
+          "snapshot",
+          "passBack",
+          "close",
+          "replaceVariant",
+          "lookup",
+          "insert",
+          "remove"
+        ],
+        "shape": "nested",
+        "tag": 7,
+        "type": 42
+      }
+    ],
+    "owner": "01a69fc478f74a7c75745885d617f304b01ebf071498d1bd1c2a98ab19511116",
+    "profiles": {
+      "browser-javascript": "7e7c1cb9c891e9fd702c1b8228b5f33e659822598792c1e92eb52aba059b3815",
+      "browser-react": "ed31d2dc0b20a0b8156e76898cd401fac228f19e9b66303042d105fd33eac2ad",
+      "browser-worker": "221f7424c23f9b88c3d4f6d58631444a2d34cd3b639c630bc7004b7b7c6520da"
+    },
+    "route": "ordinary",
+    "target": "wasm32-browser",
+    "views": "ab48cd0156aa503e215ebb3041634f2bf6896a3236ec054a1439dcf3c0a2ded7"
+  },
+  "wasm": "896260177a246888c2848d6d9fe0649c5c1750973f3f97e5368a5c12fabb6d75",
+  "files": {
+    "package.json": "8cf764344d0c275bbba96064b11c2c965baa26672e0b4bc6fe31e26701cf00ff",
+    "index.mjs": "4797db63ee20c59e084f85043b290b7e33739d1c2098ae7fa6386ba7a6479aa4",
+    "internal/module.wasm": "896260177a246888c2848d6d9fe0649c5c1750973f3f97e5368a5c12fabb6d75",
+    "internal/module.mjs": "5f8f0ee01b152c84bdf3832ac92dffc9e09c12a5ccbcdcaf8715714a9f512cff",
+    "internal/validators.mjs": "b56d7f07158e318c8cc109f6470f33fd6513c9f31102f076c5813763661ca2e4",
+    "internal/model.mjs": "f07addd2738e884e693bb6016155f4822b4497480b8cd2e9569d7c7380ce1e9a",
+    "internal/copies.mjs": "fb58d064d9dfc0a187a865bd847f2592501c732c8c5c76129838a5dbc28e147f",
+    "internal/views.mjs": "ebe2af78d720af01fca369013b54f1303029039a70570735243bd0d093affa5b",
+    "index.d.ts": "860a8c2fc2a86de1b0ff78ea1ffa3e0c9ace2572a201ab9a925ed240253406e5"
+  },
+  "archive": "b8c4690c5d53bdf5aed34c6509804bbaa9be1f062cbbf07819adde14652c6dc1"
+}
