@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "a8c2cdd6327788e640b171c49c1be416d6a4a5bb",
+  "release": "62ea8e344c411fcc0ba7d540bf3e73f202cb22ab",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6838,10 +6838,10 @@
       "previousSha256": "b639f07665a2552d60d976eac1217ba17ec9ffde5e1c94106b2b282b267e373f"
     },
     {
-      "currentSha256": "85506ceb454bb0c92f627f6c8c7ab8b0e7bcc3b1dca7026800bae715c37d67e1",
+      "currentSha256": "9ba1114115447aade10e6de55a84a8cbee08fcdcadebc69822b7088effbf8e20",
       "edits": [
         {
-          "current": "## Planned support for recursive generic applications\n\nThe [portable type identity design](cross-language-authoring.md#portable-type-identity)\nseparates a closed Lean application from the names available to consumers.\nThe [implementation plan](../roadmap.md#implementation-milestones) is under\nreview. Existing copied v3 and owned v4 documents retain their validators\nand canonical bytes.\n\nWhen an application has no source alias, the proposed representation needs\nan explicit schema version with separate references to the application and\nits public bindings. The compiler would record the origin, resolved arguments,\nparent selections and constructor obligations, including arguments absent\nfrom the stored fields. Review would compare that evidence with a fresh\nelaboration. Matching field layouts alone cannot establish type identity.\n\nOptional dictionary operations and Views would require separate, versioned\ndescriptors tied to the selected use and the installed package receipt.\nChanging the transport layout also requires explicit ABI negotiation.\nReaders that cannot verify a requested capability must reject it. Existing\ncopy calls keep their current contract.\n\n",
+          "current": "## Experimental support for recursive generic applications\n\nThe [portable type identity design](cross-language-authoring.md#portable-type-identity)\nand [implementation plan](../roadmap.md#implementation-milestones) are\napproved. Existing copied v3 and owned v4 documents retain their validators\nand canonical bytes. The Linux experiment uses a separate v5 document.\n\nThe experimental compiler records each concrete Lean application separately\nfrom its public names. It records the declaration, resolved arguments,\nparent selections and constructor obligations, including arguments absent\nfrom the stored fields. The reviewed build compares this evidence with a\nfresh elaboration. Changing a phantom argument changes the type identity\neven when the layout is unchanged.\n\nDictionary and live View operations use separate versioned descriptors\ntied to the selected use and the installed package receipt. Both routes\npassed checks for substituted packages and mismatched selections.\nChanging the transport layout requires explicit ABI negotiation. Existing\ncopy calls keep their current contract.\n\n",
           "previous": "",
           "start": 1732
         }
@@ -6850,10 +6850,10 @@
       "previousSha256": "05694ee257a2d4683c4265ade806429d58b0f4e8491f523f9a44b9f1665f0a6c"
     },
     {
-      "currentSha256": "087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148",
+      "currentSha256": "1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479",
       "edits": [
         {
-          "current": "## Portable type identity\n\nThe design for recursive generic types is approved. The\n[implementation milestones](../roadmap.md#implementation-milestones) are\nunder review. Today, authors still\n[name generic structure applications with an alias](../lean/existing-package.md#name-instantiations-of-generic-structures).\nThe [Ticket and YAML examples](../concepts/ownership.md#borrow-a-child-view)\nsupply their own View adapters.\n\n### Why a name or a layout can be insufficient\n\nSuppose `NatChain` names `Chain Nat` and its tail has type\n`Option (Chain Nat)`. The tail refers to the same concrete application\nwithout spelling `NatChain`. The current extractor asks for a name again.\nThe design gives the compiler a way to recognize the earlier application\nwhile preserving the author's public name.\n\nA phantom argument poses the opposite problem. In the research example,\n`Phantom Tree` stores only a count. Changing `Tree` to another type leaves\nthe bytes unchanged, but changes the application the author reviewed.\nA `Box Tree` also stores a tree, so a copy must visit that field.\n\nIn a 23-signature experiment with Lean 4.37.1, both the native and component\nextractors accepted nine signatures. Six passed review against fresh\ncompiler output. Review rejected `Box Tree`, `Entries Tree` and\n`Phantom Tree` when it followed the recursive type argument. The experiment\ntested extraction and review. Installed support for these combinations\nstill needs separate evidence.\n\n### What the compiler would verify\n\n1. **Type identity.** Start with the declaration and its origin, resolved\n   universes and ordered arguments. Verify each supported value argument\n   and authorized instance. Record the complete application before following\n   its fields. A repeated application closes a graph edge. `Chain String`\n   and `Chain Nat` have different keys.\n2. **Finite recursion.** Track stored fields, parent records and type\n   arguments separately. Check every reachable constructor and propagate\n   constraints around a cycle until they stabilize. Reject missing targets,\n   hidden refinements, ambiguous parents and recursion that keeps creating\n   new applications without a proven bound. Host values must still be finite.\n3. **Public names.** Keep both aliases when two names refer to the same\n   application. Give a new unnamed application a stable default and allow a\n   verified override. Check the complete set of names after each target\n   language applies its spelling rules. An extra import must never silently\n   change a published name.\n4. **Reviewed interfaces.** Recompute the graph from Lean on both build\n   paths. Compare the selected names, arguments, erased proofs and checked\n   constructors at each use. Report the first disagreement with its field\n   or argument path before building the package.\n\n### What a caller could request\n\n| Choice | Required check |\n| --- | --- |\n| Dictionary operations | For `Std.HashMap String α`, verify the exact equality and hash instances. For `Entries α`, verify the authorized declaration, constructor and `Array (String × α)` field at the selected path and direction. Reject duplicate keys before insertion and on output. Compare Unicode scalar sequences without normalization. |\n| Copy representation | Keep the existing public records and wrapper fields. A more compact encoding needs a checked conversion in both directions, explicit agreement on layout and limits, and the same error and cleanup behavior. |\n| Live access | Keep copies as the default. A requested View must verify the runtime, component, worker, owner, slot, generation and type on every operation. Recheck them on cache hits. Apply the selected Lean constructor before returning a new root from an edit. |\n\nA record with one array field grants no dictionary operations on its own.\nA plain array of pairs may repeat a key. YAML callers can still inspect\nthe original tagged values, complex keys and document boundaries if a\nconversion to a plain dictionary fails.\n\n### Compatibility and evidence\n\nThe design preserves existing copied and owned interfaces. New operations\nwould require a matching descriptor and an installed package receipt that\nbinds the reviewed types, public names, representation, runtime and requested\ncapabilities. Reject a stale receipt or unsupported operation before calling\nLean. An existing copy client can keep using its original interface.\n\nDepth counts the levels that the representation traverses. In the\nJavaScript codec experiment, the 128-level limit allowed 64 successive\nsingle-child array branches, 42 with an extra record around each array,\nor 32 with a wrapped array of pairs. These examples ended in an empty\nvariant. A leaf with a payload can use another level. The experiment with\n1,024 levels covered only the JavaScript codec. Changing the limit also\nrequires testing generated code, host stacks, output growth, failure\nrecovery and destruction.\n\n",
+          "current": "## Portable type identity\n\nThe design and [implementation plan](../roadmap.md#implementation-milestones)\nare approved. An experimental Linux build now verifies recursive applications,\nselected dictionaries and live Views on both authoring routes. When preparing\na release with the current compiler, continue to\n[name generic structure applications with an alias](../lean/existing-package.md#name-instantiations-of-generic-structures).\nThe [Ticket and YAML examples](../concepts/ownership.md#borrow-a-child-view)\nsupply their own View adapters.\n\n### Why a name or a layout can be insufficient\n\nSuppose `NatChain` names `Chain Nat` and its tail has type\n`Option (Chain Nat)`. The tail refers to the same concrete application\nwithout spelling `NatChain`. The current extractor asks for a name again.\nThe design gives the compiler a way to recognize the earlier application\nwhile preserving the author's public name.\n\nA phantom argument poses the opposite problem. In the research example,\n`Phantom Tree` stores only a count. Changing `Tree` to another type leaves\nthe bytes unchanged, but changes the application the author reviewed.\nA `Box Tree` also stores a tree, so a copy must visit that field.\n\nIn a 23-signature experiment with Lean 4.37.1, both the native and component\nextractors accepted nine signatures. Six passed review against fresh\ncompiler output. Review rejected `Box Tree`, `Entries Tree` and\n`Phantom Tree` when it followed the recursive type argument. The experiment\ntested extraction and review. A later experimental graph checker handled\n18 of the 23 declarations. Five stayed outside its supported set. A separate\ninstalled corpus exercises 26 declarations on both authoring routes.\n\n### What the experimental compiler verifies\n\n1. **Type identity.** Start with the declaration and its origin, resolved\n   universes and ordered arguments. Verify each supported value argument\n   and authorized instance. Record the complete application before following\n   its fields. A repeated application closes a graph edge. `Chain String`\n   and `Chain Nat` have different keys.\n2. **Finite recursion.** Track stored fields, parent records and type\n   arguments separately. Check every reachable constructor and propagate\n   constraints around a cycle until they stabilize. Reject missing targets,\n   hidden refinements, ambiguous parents and recursion that keeps creating\n   new applications without a proven bound. Host values must still be finite.\n3. **Public names.** Keep both aliases when two names refer to the same\n   application. Give a new unnamed application a stable default and allow a\n   verified override. Check the complete set of names after each target\n   language applies its spelling rules. An extra import must never silently\n   change a published name.\n4. **Reviewed interfaces.** Recompute the graph from Lean on both build\n   paths. Compare the selected names, arguments, erased proofs and checked\n   constructors at each use. Report the first disagreement with its field\n   or argument path before building the package.\n\n### What a caller could request\n\n| Choice | Required check |\n| --- | --- |\n| Dictionary operations | For `Std.HashMap String α`, verify the exact equality and hash instances. For `Entries α`, verify the authorized declaration, constructor and `Array (String × α)` field at the selected path and direction. Reject duplicate keys before insertion and on output. Compare Unicode scalar sequences without normalization. |\n| Copy representation | Keep the existing public records and wrapper fields. A more compact encoding needs a checked conversion in both directions, explicit agreement on layout and limits, and the same error and cleanup behavior. |\n| Live access | Keep copies as the default. A requested View must verify the runtime, component, worker, owner, slot, generation and type on every operation. Recheck them on cache hits. Apply the selected Lean constructor before returning a new root from an edit. |\n\nA record with one array field grants no dictionary operations on its own.\nA plain array of pairs may repeat a key. YAML callers can still inspect\nthe original tagged values, complex keys and document boundaries if a\nconversion to a plain dictionary fails.\n\n### Compatibility and evidence\n\nThe installer verifies the descriptor and receipt for the requested\ncapabilities. They bind the reviewed types, public names, representation\nand runtime. An existing copy client can keep using its original interface.\nThe Linux tests replayed that client before and after installing the\ncompanion and rejected substitutions before invoking the altered code.\n\nDepth counts each level the representation traverses. At the limit of 128,\ninstalled Node and C callers accepted 63 successive single-child array\nbranches, 42 with a record around each array, or 31 with a wrapped array\nof pairs. Those examples end in a natural-number leaf. An earlier\nJavaScript codec test ended with an empty variant and reached 64, 42\nand 32 branches respectively. The experiment with 1,024 levels covered\nonly the JavaScript codec. Raising the production limit requires separate\nchecks of generated code, host stacks, output growth, recovery and cleanup.\n\n",
           "previous": "",
           "start": 10420
         }
@@ -6923,10 +6923,10 @@
       "previousSha256": "175901ecec40e57eba5eff3668df1321ff5a0bf484a829a780bd1b8e1227d909"
     },
     {
-      "currentSha256": "22e1fedd3aa691bd3a3eca4ccf215ad0e0dac3177ba8ba05a2d59bfd620fd8f0",
+      "currentSha256": "2c7bda1fbc2a15d3c29aac61e47082c682ac79fd549052fa5c7ad35bbeb6e96f",
       "edits": [
         {
-          "current": "## Borrow a child View\n\nThe experimental [Ticket](../../demos/ticket-views/README.md) and\n[YAML](../../demos/lean-yaml/views/README.md) adapters let JavaScript and\nTypeScript callers read part of a Lean value while its owner is live.\nChoose what should survive the next step.\n\n| What you need | What to keep | What to release |\n| --- | --- | --- |\n| Several reads in one scope | The borrowed child | Dispose the scope after the last read. |\n| A live child after the scope closes | A new owner from `child.retain()` | Dispose the new owner when finished. |\n| Data to store or send to another worker | A detached copy from `child.snapshot()` | The copy needs no cleanup. |\n\nIn the [conditional Ticket lookup](../../demos/ticket-views/README.md#read-a-label-by-serial-number),\neach read calls Lean. Repeated calls to `scope.primary()` return the same\nchild. Closing the scope releases its lease and leaves the caller’s Bundle\nusable. Closing the last shared Bundle owner or consuming it also expires\nthe child. Retain the child before that happens if you need it later.\n\nIn the [YAML example](../../demos/lean-yaml/README.md#plain-values-and-live-views),\nthe parse result owns the stream. A named lookup borrows a child. An edit\nwith `withKey` or `withIndex` passes a live replacement back to Lean and\nreturns a new owner. Dispose both owners in `finally` blocks. The original\nremains readable until you dispose it. Keep live Views in their own worker.\n\n### When to copy a collection\n\nIf you need one child, read it through the View and take a snapshot before\nclosing the owner. If you need every item, try one snapshot of the collection.\nIt avoids a separate call for each item.\n\nIn one local Node.js test with a 128-item YAML sequence, parsing and reading\none item took 1.05 ms through a View and 1.57 ms with a copy. Reading all\n128 items through separate snapshots took 14.97 ms. Copying the result took\n1.54 ms and taking one array snapshot took 1.69 ms. These medians include\nparsing and, for Views, disposal. The best choice depends on how much of\nthe result you read.\n\nThe [roadmap](../roadmap.md#implementation-milestones) describes the checks\nthat generated Views will need. Today the Ticket and YAML examples provide\nthese helpers themselves.\n\n",
+          "current": "## Borrow a child View\n\nThe experimental [Ticket](../../demos/ticket-views/README.md) and\n[YAML](../../demos/lean-yaml/views/README.md) adapters let JavaScript and\nTypeScript callers read part of a Lean value while its owner is live.\nChoose what should survive the next step.\n\n| What you need | What to keep | What to release |\n| --- | --- | --- |\n| Several reads in one scope | The borrowed child | Dispose the scope after the last read. |\n| A live child after the scope closes | A new owner from `child.retain()` | Dispose the new owner when finished. |\n| Data to store or send to another worker | A detached copy from `child.snapshot()` | The copy needs no cleanup. |\n\nIn the [conditional Ticket lookup](../../demos/ticket-views/README.md#read-a-label-by-serial-number),\neach read calls Lean. Repeated calls to `scope.primary()` return the same\nchild. Closing the scope releases its lease and leaves the caller’s Bundle\nusable. Closing the last shared Bundle owner or consuming it also expires\nthe child. Retain the child before that happens if you need it later.\n\nIn the [YAML example](../../demos/lean-yaml/README.md#plain-values-and-live-views),\nthe parse result owns the stream. A named lookup borrows a child. An edit\nwith `withKey` or `withIndex` passes a live replacement back to Lean and\nreturns a new owner. Dispose both owners in `finally` blocks. The original\nremains readable until you dispose it. Keep live Views in their own worker.\n\n### When to copy a collection\n\nIf you need one child, read it through the View and take a snapshot before\nclosing the owner. If you need every item, try one snapshot of the collection.\nIt avoids a separate call for each item.\n\nIn one local Node.js test with a 128-item YAML sequence, parsing and reading\none item took 1.05 ms through a View and 1.57 ms with a copy. Reading all\n128 items through separate snapshots took 14.97 ms. Copying the result took\n1.54 ms and taking one array snapshot took 1.69 ms. These medians include\nparsing and, for Views, disposal. The best choice depends on how much of\nthe result you read.\n\nA separate experiment used a generated View over a 128-leaf tree in Node\non Linux x86-64. Reading one leaf took 0.80–1.03 ms across four batches.\nReading every leaf individually took 16.70–20.11 ms, compared with\n1.04–1.48 ms to take one snapshot and read all the leaves locally. These\nare ranges of batch medians. They include creating and closing each root.\nOpening the session once took an additional 17–21 ms.\n\nIn that experiment, passing a live child back to Lean required no snapshot.\nAn edit returned a new owner. A rejected edit left the original usable.\nThe [roadmap](../roadmap.md#implementation-milestones) tracks the remaining\nbrowser and runtime checks. The Ticket and YAML examples still supply their\nown helpers.\n\n",
           "previous": "",
           "start": 1081
         }
@@ -7265,10 +7265,10 @@
       "previousSha256": "d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a"
     },
     {
-      "currentSha256": "335c2a7473a4e14da3e217d43f8ecda4c4ab20ea588f68bc80b9ecd503cf61aa",
+      "currentSha256": "b2e1c5fd1a98e6a65022fd0be0c9d34912ebeb7df337f8bae259841de1275a70",
       "edits": [
         {
-          "current": "For repeated reads, the experimental Ticket and YAML adapters let you\n[borrow a child View](concepts/ownership.md#borrow-a-child-view).\nKeep the scope open while reading, call `retain()` for independent use,\nor take a `snapshot()` for plain data. These helpers come from the example\nadapters. Existing generated packages keep their usual APIs.\n\nFor a full scan, [compare a single collection snapshot with individual reads](concepts/ownership.md#when-to-copy-a-collection).\nThe [planned dictionary and View operations](roadmap.md#implementation-milestones)\nrequire separate checks. An array of pairs still preserves its order and\ncan contain duplicate keys.\n\n",
+          "current": "For repeated reads, the experimental Ticket and YAML adapters let you\n[borrow a child View](concepts/ownership.md#borrow-a-child-view).\nKeep the scope open while reading, call `retain()` for independent use,\nor take a `snapshot()` for plain data. These helpers come from the example\nadapters. Existing generated packages keep their usual APIs.\n\nFor a full scan, [compare a single collection snapshot with individual reads](concepts/ownership.md#when-to-copy-a-collection).\nIn the [Linux package experiment](roadmap.md#implementation-milestones),\nan author can select dictionary operations for a specific argument or\nresult. A regular array of pairs keeps its order and duplicate keys.\nThe experimental View package checks each edit and returns a new owner.\nExisting npm packages continue to expose their documented operations.\n\n",
           "previous": "",
           "start": 35658
         }
@@ -7277,7 +7277,7 @@
       "previousSha256": "17f4cfcca11af6b2e5daf759e27fb663f714d763687e0ca527ad399cb6db05e8"
     },
     {
-      "currentSha256": "ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e",
+      "currentSha256": "532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a",
       "edits": [
         {
           "current": "Keep the library's source and proof history. Work on a branch, inspect `lean-toolchain`, and use the compiler selected by the project to run its existing build and tests. The current bridge builders require Lean 4.37.1; a library pinned to another version needs a checked migration before packaging.\n",
@@ -7285,7 +7285,7 @@
           "start": 668
         },
         {
-          "current": "A name on the outer record can still leave an unnamed application inside\nit. For example, if `NatChain` names `Chain Nat`, a tail of type\n`Option (Chain Nat)` refers back to the application without the alias.\nThe current extractor can reject that tail. The\n[approved design for recursive generics](../architecture/cross-language-authoring.md#portable-type-identity)\nwould recognize the repeated application and preserve `NatChain`. Automatic\nnames for new applications are still planned.\n\n",
+          "current": "A name on the outer record can still leave an unnamed application inside\nit. For example, if `NatChain` names `Chain Nat`, a tail of type\n`Option (Chain Nat)` refers back to the application without the alias.\nThe current extractor can reject that tail. An experimental implementation\nof the [recursive type design](../architecture/cross-language-authoring.md#portable-type-identity)\nrecognizes repeated applications and keeps their public aliases. Continue\nto provide explicit names when building packages with the released tools.\n\n",
           "previous": "",
           "start": 34549
         }
@@ -7703,27 +7703,27 @@
       "previousSha256": "664c39e0e55ad0ba45deea4711a81558311a73874d43b80d1443ea4401010cac"
     },
     {
-      "currentSha256": "616229f6a05e3e23c4218144e3778c54ad3843ce415efa30c879dab9ef356bbc",
+      "currentSha256": "99ea041bfac28659ac83824745d7119fb500196bd82389b1a02d7d264a5208e5",
       "edits": [
         {
-          "current": "## Recursive generics, dictionaries and Views\n\nThe [type identity design](architecture/cross-language-authoring.md#portable-type-identity)\nis approved. The implementation plan is still under review. The first step\nwould be to record exactly what existing packages expose and what the\ncompiler rejects today.\n\n### Scoped Views in JavaScript and TypeScript\n\nThe [Ticket and YAML examples](concepts/ownership.md#borrow-a-child-view)\nnow share lifetime checks for borrowed children. Both let callers reuse a\nchild, retain it independently or copy its data. These experimental adapters\nare optional. Existing copy APIs stay available.\n\nWe tested installed packages in Node, Chromium, Firefox and WebKit. In the\n[local comparisons](../demos/ticket-views/README.md#local-measurements),\nreusing a Ticket saved time across eight reads. For YAML, a View was faster\nfor one key and a copy was faster for the whole mapping.\n\n### Implementation milestones\n\nA recursive type can refer to itself through a generic container. For\nexample, a tree can hold an `Entries Tree` field. The compiler first needs\nto recognize the same tree when it follows that field. Whether to offer\ndictionary lookup on the entries is a separate decision.\n\n| Milestone | What would establish that it works |\n| --- | --- |\n| M1. Record compatibility | Rebuild existing packages and compare public names, signatures, diagnostics and receipts. Run old clients after moving the packages to a clean installation. |\n| M2. Identify concrete Lean types | Follow recursive fields back to the same type, distinguish `Chain Nat` from `Chain String` and reject unbounded expansion. |\n| M3. Preserve public names | Keep every explicit alias. Check that generated names and author overrides survive reordered imports and that reviewed interfaces agree with fresh compiler output. |\n| M4. Test copies first | Round-trip records with their wrappers intact in installed JavaScript, strict TypeScript and C clients. Check rejection, cleanup and recovery. |\n| M5. Verify dictionaries | Check string keys, equality, hashing and duplicate handling at each selected site. Ordinary arrays of pairs keep their order and duplicates. |\n| M6. Test generated Views | Verify borrowing, independent retention, snapshots, passing live values back to Lean and edits that leave the original usable. |\n| M7. Evaluate transport | Measure the cost of wrappers and test whether removing one preserves validation, limits and cleanup. Keeping the wrapper is a valid outcome. |\n| M8. Check all 17 consumer profiles | Install packages from ordinary Lean exports and independently reviewed interfaces. Record results for copies, dictionaries and Views separately in each profile. |\n\nAfter M4, dictionary checks, View checks and transport experiments can\nproceed independently. Editing a dictionary through a View requires both M5\nand M6. M8 can use the existing wrappers. The recursive copy limit stays at\n128 value levels. Raising it requires a separate review.\n\n",
+          "current": "## Recursive generics, dictionaries and Views\n\nThe [type identity design](architecture/cross-language-authoring.md#portable-type-identity)\nand implementation plan are approved. As of 30 December 2026, local builds\non Linux x86-64 have passed the copy, dictionary and live View checks in\nNode.js, strict TypeScript and C11. The packages are experimental. Existing\nrelease APIs and installation instructions are unchanged.\n\nThe next step is to test generated Ticket and YAML companions in Chromium,\nFirefox and WebKit, including React cleanup and worker replacement.\n\n### Scoped Views in JavaScript and TypeScript\n\nThe [Ticket and YAML examples](concepts/ownership.md#borrow-a-child-view)\nnow share lifetime checks for borrowed children. Both let callers reuse a\nchild, retain it independently or copy its data. These experimental adapters\nare optional. Existing copy APIs stay available.\n\nThe example adapters ran in Node, Chromium, Firefox and WebKit. In the\n[local comparisons](../demos/ticket-views/README.md#local-measurements),\nreusing a Ticket saved time across eight reads. For YAML, a View was faster\nfor one key and a copy was faster for the whole mapping.\n\nA separate Linux experiment generated live operations for seven selected\nresults. It checked that closing a parent expires its borrowed children,\nretained children stay usable and rejected edits preserve the original.\nThe [ownership guide](concepts/ownership.md#when-to-copy-a-collection)\ncompares reading a single child with taking a snapshot of the whole tree.\n\n### Implementation milestones\n\nA tree can contain an `Entries Tree` field. The compiler has to recognize\nthe same tree when it follows that field. Whether callers can look up its\nentries by key depends on a separate choice by the author.\n\n| Milestone | Status | Evidence and remaining work |\n| --- | --- | --- |\n| M1. Record compatibility | Passed | Rebuilt the baseline and replayed existing clients against relocated packages. |\n| M2. Identify concrete Lean types | Passed | The experimental checker represented 18 of 23 declarations and rejected five. It distinguishes `Chain Nat` from `Chain String` and rejects unbounded growth. |\n| M3. Preserve public names | Passed | Ordinary and reviewed inputs agreed on 26 declarations and 43 concrete types. Source checks covered 17 profiles. |\n| M4. Test copies | Passed on Linux | Installed Node.js, strict TypeScript and C11 callers preserved public wrappers and recovered after rejected calls. |\n| M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |\n| M6. Test generated Views | In progress | Four clean Linux installations passed borrowing, retention, pass-back, immutable edits and cleanup checks. Generated browser, React and worker clients still need verification. |\n| M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. Keep the wrappers and the limit of 128 value levels. |\n| M8. Check all 17 consumer profiles | Pending | Install both ordinary and independently reviewed packages for each profile. Record separate results for copies, dictionaries and live Views. |\n\nEach Linux build started from ordinary Lean exports or an independently\nreviewed interface. Each route reproduced its own archives byte for byte\non the same toolchain. Source checks for other profiles establish how\nnames are generated. Each profile still needs its own installation tests\nfor these capabilities.\n\n",
           "previous": "",
           "start": 1428
         },
         {
           "current": "### Lean compiler upgrade\n\nWe’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.\n\n",
           "previous": "",
-          "start": 4428
+          "start": 5020
         },
         {
           "current": "The [adoption guide](concepts/adoption.md#try-l4yaml) uses fixed examples to show how a missing bracket, an alias, or a second document changes the result. In the separate [YAML demo](../demos/lean-yaml/), you can type your own input and compare a live edit with the original using L4YAML 0.7.0.\n",
           "previous": "[Try the parser in your browser](concepts/adoption.md#try-l4yaml) to see how a missing bracket, an alias, or a second document changes the result. The demo uses fixed examples because the separate resource-limited API still needs review.\n",
-          "start": 5896
+          "start": 6488
         },
         {
           "current": "The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing prebuilt Docker images for nine toolchains. Before we ship a digest, the checks must compare two clean Docker builds with two clean Nix builds, install the resulting packages, and exercise all 17 consumer configurations across the matrix. No release pins an image yet.\n",
           "previous": "The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait.\n",
-          "start": 32448
+          "start": 33040
         }
       ],
       "path": "docs/roadmap.md",
@@ -7742,7 +7742,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "8a9cfb2a4002621d59eee8338095121f4441e665454e1d71d22f3b71387dd359",
+      "currentSha256": "35a60e16076e885ec5cde16bcc049a3421f17b2fb2a2faceaa2d39b3106f11dc",
       "edits": [
         {
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
@@ -10515,7 +10515,7 @@
           "start": 990101
         },
         {
-          "current": "          \"sha256\": \"85506ceb454bb0c92f627f6c8c7ab8b0e7bcc3b1dca7026800bae715c37d67e1\"\n",
+          "current": "          \"sha256\": \"9ba1114115447aade10e6de55a84a8cbee08fcdcadebc69822b7088effbf8e20\"\n",
           "previous": "          \"sha256\": \"05694ee257a2d4683c4265ade806429d58b0f4e8491f523f9a44b9f1665f0a6c\"\n",
           "start": 990262
         },
@@ -10700,7 +10700,7 @@
           "start": 1072393
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1072910
         },
@@ -10740,7 +10740,7 @@
           "start": 1079787
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1080499
         },
@@ -10775,7 +10775,7 @@
           "start": 1086385
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1087100
         },
@@ -10805,7 +10805,7 @@
           "start": 1093487
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1094208
         },
@@ -10840,7 +10840,7 @@
           "start": 1100987
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1101702
         },
@@ -10870,7 +10870,7 @@
           "start": 1108037
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1108758
         },
@@ -10900,7 +10900,7 @@
           "start": 1115647
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1116359
         },
@@ -10930,7 +10930,7 @@
           "start": 1123369
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1126640
         },
@@ -10980,12 +10980,12 @@
           "start": 1138100
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1138275
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1138973
         },
@@ -11245,7 +11245,7 @@
           "start": 1189535
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1189710
         },
@@ -11255,7 +11255,7 @@
           "start": 1189868
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1192432
         },
@@ -11375,7 +11375,7 @@
           "start": 1222096
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1222271
         },
@@ -11385,7 +11385,7 @@
           "start": 1222429
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1224975
         },
@@ -11500,7 +11500,7 @@
           "start": 1252375
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1252550
         },
@@ -11510,7 +11510,7 @@
           "start": 1252708
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1255254
         },
@@ -11625,7 +11625,7 @@
           "start": 1285526
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1285701
         },
@@ -11635,7 +11635,7 @@
           "start": 1285859
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1288221
         },
@@ -11780,7 +11780,7 @@
           "start": 1325327
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1325502
         },
@@ -11800,7 +11800,7 @@
           "start": 1325962
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1329631
         },
@@ -11885,7 +11885,7 @@
           "start": 1351897
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1352072
         },
@@ -11900,7 +11900,7 @@
           "start": 1352382
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1355479
         },
@@ -11960,7 +11960,7 @@
           "start": 1374275
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1374450
         },
@@ -11985,7 +11985,7 @@
           "start": 1375062
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1378159
         },
@@ -12035,7 +12035,7 @@
           "start": 1393942
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1394117
         },
@@ -12060,7 +12060,7 @@
           "start": 1394729
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1397851
         },
@@ -12140,7 +12140,7 @@
           "start": 1417330
         },
         {
-          "current": "          \"sha256\": \"087dcba5bdf264811396ea1e9a2b3298f841aa797b72103527d5c5838ba2d148\"\n",
+          "current": "          \"sha256\": \"1ecf0f7b0903a60cd07d071b10ea85ceac288fe6469e2c3ce88684a26b5d7479\"\n",
           "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
           "start": 1417505
         },
@@ -12155,7 +12155,7 @@
           "start": 1417817
         },
         {
-          "current": "          \"sha256\": \"ac07fca88cd08ae787f77b929e9c225857b4dbfb1bb5a29b39edf7ba0360095e\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1418336
         },
@@ -14856,17 +14856,17 @@
       "previousSha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
     },
     {
-      "currentSha256": "40294c66a798ca0005f85f32742ac28d7b9d0ec4bb6067472708da5f3c7d37d7",
+      "currentSha256": "a9f6afa98cf3c30be7d889d13cef77920d6e7b024f716e23ec233e7e62cf2844",
       "edits": [
         {
-          "current": "  \"roadmap\": \"Explore the Ticket and YAML examples, the plan for recursive generics, dictionaries and Views, and the checks before release.\",\n",
+          "current": "  \"roadmap\": \"See which recursive types, dictionaries and live Views passed Linux package tests and what remains for browser and cross-language checks.\",\n",
           "previous": "  \"roadmap\": \"See which Lean libraries you can try, how the TypeScript hover prototype works, and what remains before release.\",\n",
           "start": 148
         },
         {
           "current": "  \"contributing-cross-language\": \"Review cross-language acceptance tests and the design for recursive generic types, dictionary operations and live Views.\",\n",
           "previous": "  \"contributing-cross-language\": \"Review the stages and acceptance criteria for supporting Lean exports across target languages.\",\n",
-          "start": 7703
+          "start": 7715
         }
       ],
       "path": "site-smgen/descriptions.json",
