@@ -2,7 +2,7 @@
 
 **VO #2627 · 30 December 2026 · Revised implementation plan**
 
-**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M5 passed. Ordinary and reviewed copies and selected dictionaries ran in Node JavaScript, strict TypeScript and C11 on Linux x86-64. M6 covers live Views and edits. M7 evaluates transport independently.
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M5 and the independent M7 evaluation passed. Installed evidence covers ordinary and reviewed copies and selected dictionaries in Node JavaScript, strict TypeScript and C11 on Linux x86-64. M6 is in progress. M8 still needs live View evidence.
 
 ## What changed
 
@@ -33,7 +33,7 @@ The package preview at `81450fe` demonstrates the earlier Ticket and YAML protot
 | [M7 · #2667](#m7) | Evaluate transparent transport separately from depth | M4 only |
 | [M8 · #2649](#m8) | Qualify all 17 installed consumer profiles | M5 and M6 |
 
-M5 passed for selected copies. Live dictionary edits still require M6. M8 can qualify preserved copies without waiting for M7. The depth proposal stays with #2600.
+M5 passed for selected copies. Live dictionary edits still require M6. M7 retained the preserved transport for M8. The depth proposal stays with #2600.
 
 The VO parent shows cumulative progress from earlier work. Decision #2663 controls whether engineering starts. Each milestone below names the evidence required for acceptance. Prior prototypes count only for the operations and versions they tested.
 
@@ -135,7 +135,7 @@ Bind the projection and capabilities to the measured component and package recei
 
 ## M6 · Qualify live Views, borrowing and immutable edits
 
-**VO #2634** · The M4 copy and M5 dictionary prerequisites passed. M5 also applies to dictionary operations.
+**VO #2634** · In progress under #2630. A seven-site negotiation draft refused 50 altered messages and eight installed copy packages. The positive handshake uses test bytes. Generated live operations, lifecycle and browser tests remain open. See `research/vo2627/m6/README.md`. M5 also applies to dictionary operations.
 
 Add an explicit companion capability. Keep copies as the default. Reuse only semantics demonstrated by both Ticket and YAML. Root results before exposure, preserve stable live identities on pass-back, and authenticate every read, edit and release. Existing prototypes are controls for the generated implementations.
 
@@ -177,7 +177,7 @@ Match the JS ownership expectations through C11. Compile against relocated heade
 
 ## M7 · Evaluate transparent transport separately from depth
 
-**VO #2667** · In progress with boundary checks under #2678. This evaluation is independent of M5 and M6.
+**VO #2667** · Completed under #2677 and #2678. Keep the existing wrappers at 128 levels. The 320 paired measurements showed no frame savings or consistent speedup. Node and C accepted 63, 42 and 31 steps with the installed natural-number leaves. Separate Lean growth controls rejected the first excess and recovered. See `research/vo2627/m7/README.md`. This evaluation is independent of M5 and M6.
 
 Use the preserved copy path as the reference for an isolated physical projection experiment. Retaining all wrappers is a valid result. Keep the production value-depth limit at 128. The separate #2600 investigation owns any proposal to change it.
 

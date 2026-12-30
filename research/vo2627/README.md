@@ -1,0 +1,38 @@
+# Live Lean Views and portable dictionaries
+
+**VO #2627 · Local implementation evidence · 30 December 2026**
+
+[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). The first five milestones and the transport evaluation passed. The generated live View implementation and the final profile matrix are still open.
+
+| Milestone | Evidence | Status |
+| --- | --- | --- |
+| [M1](m1/README.md) | Compatibility baseline and legacy controls | Passed |
+| [M2](m2/README.md) | Closed type graph and refusal paths | Passed |
+| [M3](m3/README.md) | Stable names and review across 17 source profiles | Passed |
+| [M4](m4/README.md) | Installed Node JavaScript, strict TypeScript and C11 copies | Passed on Linux x86-64 |
+| [M5](m5/README.md) | Installed, explicitly selected dictionary copies | Passed on Linux x86-64 |
+| [M6](m6/README.md) | Versioned negotiation draft and copy-only refusals | In progress |
+| [M7](m7/README.md) | Physical conversion and depth boundaries | Retain wrappers and depth 128 |
+| [M8](implementation-plan.md#m8) | Qualification across 17 installed profiles | Awaiting M6 |
+
+## Run the checks
+
+Use Bash in this directory on Linux x86-64 with the recorded Node 22.24.0. The two commands below check saved evidence through M7. They need Python 3, GNU coreutils and util-linux.
+
+```bash
+bash m6/run.sh check
+bash m7/run.sh check
+```
+
+The combined ZIP also includes the M4 and M5 archive pairs, their external release records and the existing YAML parser. Installations run offline in disposable directories. Use the pinned Node executable, npm 10.9.9, GNU tar, GCC 12.2 and TypeScript 5.9.3. Set `TSC_JS` to the absolute path of `typescript/lib/tsc.js` if it is outside the checkout.
+
+```bash
+bash m4/run.sh install
+bash m5/run.sh install
+bash m6/run.sh install
+bash m7/run.sh measure
+```
+
+M7 measures both accepted and rejected requests, including disposable native runners under small stack limits. It can take several minutes. The typed Lean rebuilds require the full checkout with the M4 toolchain. The companion Git bundle contains the local commits after `407abaf19be0058932e3e95365ab5f16056d6757`. The package archives are in the ZIP only.
+
+Nothing in this evidence changes production APIs, publishes a package or qualifies an untested host. The existing site preview is separate from this local roadmap.
