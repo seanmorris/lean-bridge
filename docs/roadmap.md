@@ -277,6 +277,14 @@ changed values. The installed Wasm clients matched native results on
 185 inputs in Chromium, Firefox, and WebKit. Repeat the round trips
 before dropping the patches or changing the pin.
 
+In a separate native trial, a local writer patch reduced changed
+values from 495 to zero across 1,566 block scalars. All 306 focused
+tests passed. Two demo outputs each lost a redundant separator line.
+Three other examples changed scalar types during normalization both
+with and without this patch. The writer trial still needs installed
+package checks before a dependency update. It is separate from the
+unmodified integration results above.
+
 Testing more YAML inputs exposed two problems in the shared Wasm runtime. Converting a string to a list could add an extra character, and packages using `Float.pow` could fail to load. With both fixes, the installed npm package matched native Lean on 24 documents across three operations. Before changing Lean versions, repeat those checks without the [temporary string patch](architecture/patches.md).
 
 In the [role editor](../demos/lean-policy/), a denial on a parent role overrides a direct grant. The [installed npm and Python packages](../demos/lean-policy/README.md) agreed on 18 policies, including cycles, conflicting rules, and invalid role IDs. The host still authenticates the user and enforces the decision.
