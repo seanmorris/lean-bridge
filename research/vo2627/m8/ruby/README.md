@@ -114,11 +114,19 @@ Both scripts destroy their session with status 0 first. The counts for the contr
 - The collection checks show that dropped Views are closed after the collector finds them. Ruby does not promise when that is.
 - A Ractor was refused while loading the client. Calling the package from a Ractor that had loaded it was not tried.
 
+## Installed archive replay
+
+The combined ZIP includes one version of the gem built with Ruby 3.3.12 and another built with 3.1.2. The first is the primary experiment. The older interpreter provides a compatibility comparison. The gem source is identical across routes. The installed SDK selects the route.
+
+A replay builds the gem again for each route, removes the staged source directory, and compares the archive with the one in the ZIP before installing it. The verifier requires records for both routes and checks the Ruby-specific archive digests. RubyGems runs on the host. To use the private glibc 2.39 loader for the clients, set `RUBY_GLIBC` to a directory matching [the loader digests](../python/glibc239.json). The ZIP omits the interpreters and glibc. Runs on the glibc 2.36 host are diagnostic. The release guide requires Ruby 3.3 and glibc 2.38 or newer.
+
+In the [archive replays](evidence/archive-replays.json) both clients matched the recorded suites on glibc 2.39. All 60 runs that kept the libraries loaded exited normally. The unloading control ended 23 of 60 runs with a signal.
+
 ## Replay
 
-`bash run.sh check` verifies the recorded evidence with Node alone. `bash run.sh replay` installs both SDKs from their archives through the native control, builds and installs the gem offline, runs every caller again, and requires the same records. It took 77 seconds here on two low-priority CPUs, with both Rubies and 100 unload runs.
+`bash run.sh check` verifies the recorded evidence with Node alone. `bash run.sh replay` installs both SDKs from their archives through the native control, builds and installs the gem offline, runs every caller again, and requires the same records. The two Ruby versions must agree when both are selected.
 
-A replay reads `ARCHIVES` (the directory that holds `ordinary1`, `reviewed1`, and `runtime.tgz`, default `/app/build/vo2645/archives`), `RUBY`, `RUBY_OTHER` (an optional second Ruby that must observe the same), `UNLOAD_RUNS` (default 100), `NODE`, and `WORK`. The two installed SDKs need 510 MB while it runs. The record was made with:
+A replay reads `ARCHIVES` (the directory that holds `ordinary1`, `reviewed1`, and `runtime.tgz`, default `../native/packages`), `RUBY_PACKAGES` (defaults to `packages` if present), `RUBY`, `RUBY_OTHER` (an optional second Ruby that must observe the same), `UNLOAD_RUNS` (default 100), `NODE`, and `WORK`. The two installed SDKs need 510 MB while it runs. The record was made with:
 
 ```
 RUBY=/app/.toolchains/ruby33/bin/ruby RUBY_OTHER=/usr/bin/ruby UNLOAD_RUNS=300 bash run.sh replay

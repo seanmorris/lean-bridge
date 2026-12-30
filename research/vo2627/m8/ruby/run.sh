@@ -5,7 +5,7 @@
 #                        run every caller again.
 # A replay reads these from the environment:
 #   ARCHIVES     the directory that holds ordinary1, reviewed1 and runtime.tgz.
-#                Default /app/build/vo2645/archives.
+#                Default ../native/packages.
 #   RUBY         a Ruby 3.1 or later with Fiddle, on x86-64 Linux. Default ruby.
 #   RUBY_OTHER   a second Ruby that must observe the same, or empty for none.
 #   UNLOAD_RUNS  runs of each unload script. Default 100.
@@ -25,7 +25,18 @@ node=${NODE:-node}
 sha256sum --quiet -c SHA256SUMS
 "$node" verify.mjs
 if [[ $mode == check ]]; then exit 0; fi
-archives=${ARCHIVES:-/app/build/vo2645/archives}
+archives=${ARCHIVES:-$PWD/../native/packages}
+if [[ -d packages && -z ${RUBY_PACKAGES:-} ]]; then export RUBY_PACKAGES="$PWD/packages"; fi
+if [[ -n ${RUBY_GLIBC:-} ]]; then
+  export RUBY_GLIBC=$(realpath "$RUBY_GLIBC")
+  python3 - <<'VERIFY'
+import hashlib, json, os
+from pathlib import Path
+for name, pin in json.loads(Path("../python/glibc239.json").read_text()).items():
+    if hashlib.sha256((Path(os.environ["RUBY_GLIBC"])/name).read_bytes()).hexdigest() != pin:
+        raise ValueError(name)
+VERIFY
+fi
 ruby=${RUBY:-ruby}
 if [[ -n ${WORK:-} ]]; then
   work=$WORK

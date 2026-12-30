@@ -178,7 +178,7 @@ if(replay !== null)
 	let compared = 0;
 	for(const { route, builds } of routes)
 	{
-		if(!existsSync(join(replay, `${route}.json`))) continue;
+		assert.ok(existsSync(join(replay, `${route}.json`)), route);
 		const kept = text(root, `${route}.json`);
 		const again = text(replay, `${route}.json`);
 		if(again !== kept)
@@ -191,6 +191,10 @@ if(replay !== null)
 		// must be zero is required.
 		const replayed = JSON.parse(text(replay, `${route}-ruby.json`));
 		assert.equal(replayed.unload.endedWithASignal.client, 0);
+		assert.ok(replayed.unload.runsEach > 0);
+		const hashes = new Map([[builds.ruby, builds.gemArchive], [builds.sameOn, builds.otherGemArchive]]);
+		assert.equal(replayed.gemArchive, hashes.get(replayed.ruby));
+		if(replayed.sameOn) assert.equal(replayed.otherGemArchive, hashes.get(replayed.sameOn));
 		const { closing } = replayed.unload.endedWithASignal;
 		report += `; ${route} replayed on Ruby ${replayed.ruby}`;
 		if(replayed.sameOn !== undefined) report += ` and ${replayed.sameOn}`;
@@ -198,7 +202,7 @@ if(replay !== null)
 		report += `, ${closing} of ${replayed.unload.runsEach} closing runs ended with a signal`;
 		compared++;
 	}
-	assert.ok(compared > 0, "The replay directory holds no record");
+	assert.equal(compared, routes.length, "Incomplete replay");
 	report += "; replay matches";
 }
 const digest = createHash("sha256");

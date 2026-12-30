@@ -43,17 +43,33 @@ SCENARIOS = %w[
 
 # Build with a fixed date so the archive is the same on every build, then
 # install from that file alone.
+def client(ruby)
+  root = ENV["RUBY_GLIBC"]
+  return [ruby] unless root
+  [File.join(root, "ld-linux-x86-64.so.2"), "--library-path",
+   "#{root}:#{File.expand_path('../lib', File.dirname(ruby))}", ruby]
+end
+
 def install(ruby, source, home)
   staged = "#{home}-source"
   FileUtils.cp_r(source, staged)
   gem = [ruby, "-S", "gem"]
   output, status = Open3.capture2e({ "SOURCE_DATE_EPOCH" => "315619200" }, *gem, "build", "vo_graph.gemspec", chdir: staged)
   abort "gem build failed: #{output}" unless status.success?
-  archive = Dir[File.join(staged, "*.gem")].fetch(0)
+  built = Dir[File.join(staged, "*.gem")].fetch(0)
+  archive = File.join(File.dirname(home), File.basename(home) + ".gem")
+  FileUtils.mv(built, archive)
+  FileUtils.remove_entry(staged)
+  version = IO.popen([ruby, "-e", "print RUBY_VERSION"], &:read)
+  if ENV["RUBY_PACKAGES"]
+    saved = File.join(ENV.fetch("RUBY_PACKAGES"), version, "vo_graph-0.1.0.gem")
+    abort "changed gem archive" unless FileUtils.compare_file(saved, archive)
+    archive = saved
+  end
   environment = { "GEM_HOME" => home, "GEM_PATH" => home }
   output, status = Open3.capture2e(environment, *gem, "install", "--local", "--no-document", "--ignore-dependencies", "--install-dir", home, archive)
   abort "gem install failed: #{output}" unless status.success?
-  loaded, status = Open3.capture2e(environment, ruby, "-e", 'require "vo_graph"; puts $LOADED_FEATURES.grep(/vo_graph\.rb\z/)')
+  loaded, status = Open3.capture2e(environment, *client(ruby), "-e", 'require "vo_graph"; abort "loader" if ENV["RUBY_GLIBC"] && !File.read("/proc/self/maps").include?(File.join(ENV["RUBY_GLIBC"],"libc.so.6")); puts $LOADED_FEATURES.grep(/vo_graph\.rb\z/)')
   abort "the installed gem did not load: #{loaded}" unless status.success? && loaded.strip.start_with?(File.realpath(home))
   { archive: Digest::SHA256.file(archive).hexdigest, loadedFrom: loaded.strip.delete_prefix("#{File.realpath(home)}/") }
 end
@@ -62,7 +78,7 @@ end
 def run(ruby, home, root, script, arguments, order: nil)
   environment = { "GEM_HOME" => home, "GEM_PATH" => home, "RUBYLIB" => nil, "RUBYOPT" => nil }
   environment["VO_ORDER"] = order if order
-  stdout, stderr, status = Open3.capture3(environment, ruby, File.join(root, "test", script), *arguments, chdir: root)
+  stdout, stderr, status = Open3.capture3(environment, *client(ruby), File.join(root, "test", script), *arguments, chdir: root)
   line = stdout.lines.last
   report = begin
     line && JSON.parse(line)

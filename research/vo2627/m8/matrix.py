@@ -10,6 +10,7 @@ sys.dont_write_bytecode = True
 import php_package
 from wit.verify import validate_results
 from python.verify import validate_result as python_result
+from perl.verify import validate as perl_result
 
 ROOT = Path(__file__).resolve().parent
 LABEL = {"node-javascript":"Node.js", "node-typescript":"TypeScript", "browser-javascript":"Browser JavaScript",
@@ -66,6 +67,50 @@ def observe(profile, route, capability):
         detail = "The Ticket and YAML browser tests do not qualify this capability on the recursive generic fixture."
     elif profile == "php-wasm":
         detail = "Needs a 32-bit build and independent startup and lazy loading tests."
+    elif profile in ("perl", "ruby"):
+        native = f"native/evidence/{route}/release.json"
+        sdk = read(native)
+        kind = ("copies", "dictionaries", "views")[CAPS.index(capability)]
+        status = "Native"
+        if profile == "perl":
+            source = f"perl/evidence/{route}/results.json"
+            record = f"perl/evidence/{route}/release.json"
+            value = perl_result(route, read(source))[kind]
+            packages = [read(record)["archive"]]
+            replay = "bash perl/run.sh install"
+            scope = "Perl 5.36.3 and 5.38.2, threaded and unthreaded, glibc 2.39. "
+            limit = "These compatibility targets require the opening interpreter."
+        else:
+            source = f"ruby/evidence/{route}.json"
+            record = "ruby/evidence/archive-replays.json"
+            results, builds = read(source), read(f"ruby/evidence/{route}-ruby.json")
+            proof = read(record)[route]
+            if (proof["sdk"] != digest(native) or proof["results"] != digest(source) or
+                    [run["glibc"] for run in proof["replays"]] != ["2.36", "2.39"]):
+                raise ValueError("Ruby replay identity")
+            for run in proof["replays"]:
+                if (any(run[key] != builds[key] for key in ("route", "ruby", "sameOn", "fiddle",
+                        "otherFiddle", "gemArchive", "otherGemArchive")) or
+                        run["unload"]["runsEach"] <= 0 or run["unload"]["endedWithASignal"]["client"]):
+                    raise ValueError("Ruby replay drift")
+            value = results["suites"][kind]
+            counts = {"copies": (633,92), "dictionaries": (173,32), "views": (1091,247)}
+            if (results["route"] != route or builds["route"] != route or
+                    results["identities"] != {"PROBE_ID": sdk["anchors"]["base"], "VO_COMPONENT": sdk["anchors"]["views"]} or
+                    results["package"]["lib/libleanshared.so"] != sdk["anchors"]["runtime"] or
+                    (builds["ruby"], builds["sameOn"]) != ("3.3.12", "3.1.2") or
+                    builds["unload"]["endedWithASignal"]["client"] != 0 or
+                    value["orders"] != ["copies,views", "views,copies"] or
+                    (value["checks"], value["rejected"]) != counts[kind]):
+                raise ValueError("Ruby installation mismatch")
+            packages = [builds["gemArchive"], builds["otherGemArchive"]]
+            replay = "RUBY=/app/.toolchains/ruby33/bin/ruby RUBY_OTHER=/usr/bin/ruby bash ruby/run.sh replay"
+            scope = "Ruby 3.3.12 and 3.1.2 through Fiddle on glibc 2.39. "
+            limit = ("Use one route per process and keep libraries mapped. "
+                     "View tokens rely on the Linux x86-64 calling convention.")
+        package = " ".join([*packages, sdk["archive"], sdk["runtimeArchive"]])
+        detail = (scope + f'{value["checks"]:,} checks per library order, '
+                  f'including {value["rejected"]} refusals. ' + limit)
     elif profile == "python":
         source = f"python/evidence/{route}/results.json"
         record = f"python/evidence/{route}/release.json"
@@ -119,7 +164,7 @@ def observe(profile, route, capability):
             status = "Limited"
             detail += (" Normal calls and guarded exceptions released the View. Exiting, exhausting memory "
                        "or letting an exception escape inside a callback left a pin until process exit.")
-    if profile != "python" and status in ("Native", "Limited"):
+    if profile in ("c", "cpp", "rust", "php-native"):
         package += " " + read(record)["runtimeArchive"]
     return dict(profile=profile, label=LABEL[profile], route=route, capability=capability,
                 status=status, detail=detail, results=source, results_sha256=digest(source) if source else "",
