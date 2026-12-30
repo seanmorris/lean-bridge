@@ -145,6 +145,32 @@ test('catalog generation rejects missing theorem names and altered Lean source',
 { await rm(temporary, { recursive: true, force: true }); }
 });
 
+function ownershipExamples(markdown)
+{
+	const section = heading => {
+		const matches = markdown.split(/^## /mu).filter(part => part.startsWith(heading + '\n'));
+		assert.equal(matches.length, 1, heading);
+		const examples = blocks(matches[0], 'js');
+		assert.equal(examples.length, 1, heading);
+		return examples[0];
+	};
+	const browser = section('Browser View sessions');
+	const solver = section('Release a prepared solver');
+	assert.deepEqual(blocks(markdown, 'js').sort(), [browser, solver].sort());
+	return { browser, solver };
+}
+
+// The installed browser suite runs this module in each engine with a real Wasm package.
+test('the browser View example imports the installed package and parses as a module', async () => {
+	const { browser } = ownershipExamples(await text('docs/concepts/ownership.md'));
+	assert.match(browser, /^import \{ open \} from ["']@vo\/browser-probe["'];/u);
+	const result = spawnSync(process.execPath, ['--input-type=module', '--check'], {
+		cwd: root, input: browser, encoding: 'utf8', timeout: 30000
+	});
+	assert.ifError(result.error);
+	assert.equal(result.status, 0, result.stderr);
+});
+
 for(const [name, expected] of [
 	['dijkstra', '[0,1,2,3]\n[]\n']
 	, ['flood-fill', '[0,1]\n[0,1,2,3,4]\n[0,1]\n']
@@ -153,8 +179,9 @@ for(const [name, expected] of [
 	test(`the ${name} guide's unchanged example runs against compiled Lean`, async () => {
 		const markdown = await text(`docs/concepts/${name}.md`);
 		const examples = blocks(markdown, 'js');
-		assert.equal(examples.length, 1);
-		const source = examples[0].replace(/'\.\/(demos\/[a-z-]+\/runtime\.mjs)'/gu,
+		if(name !== 'ownership') assert.equal(examples.length, 1);
+		const example = name === 'ownership' ? ownershipExamples(markdown).solver : examples[0];
+		const source = example.replace(/'\.\/(demos\/[a-z-]+\/runtime\.mjs)'/gu,
 			(_, relative) => JSON.stringify(pathToFileURL(path.join(root, relative)).href));
 		const result = spawnSync(process.execPath, ['--input-type=module'], {
 			cwd: root, input: source, encoding: 'utf8', timeout: 30000
