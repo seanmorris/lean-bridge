@@ -1,0 +1,3557 @@
+[
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "route": "reviewed",
+    "open": 153.60000038146973,
+    "root": 7.799999237060547,
+    "commits": 900,
+    "results": [
+      {
+        "width": 1,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 30.30000114440918,
+            "total": 30.500000953674316
+          },
+          {
+            "op": "snapshot",
+            "read": 7.59999942779541,
+            "total": 8.300000190734863
+          },
+          {
+            "op": "children",
+            "read": 1.800002098083496,
+            "total": 2.100001335144043
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 13.999999046325684,
+            "total": 14.90000057220459
+          },
+          {
+            "op": "children",
+            "read": 1.3999996185302734,
+            "total": 2.59999942779541
+          },
+          {
+            "op": "copy",
+            "read": 18.80000114440918,
+            "total": 20
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 0.6999998092651367,
+            "total": 0.9000005722045898
+          },
+          {
+            "op": "copy",
+            "read": 20.100000381469727,
+            "total": 22.800000190734863
+          },
+          {
+            "op": "snapshot",
+            "read": 10.59999942779541,
+            "total": 11.90000057220459
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 43.70000076293945,
+            "total": 44.30000114440918
+          },
+          {
+            "op": "snapshot",
+            "read": 12.199999809265137,
+            "total": 13.199999809265137
+          },
+          {
+            "op": "children",
+            "read": 5.800000190734863,
+            "total": 7.399999618530273
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 17.899998664855957,
+            "total": 19.100000381469727
+          },
+          {
+            "op": "children",
+            "read": 1.1999998092651367,
+            "total": 1.3999996185302734
+          },
+          {
+            "op": "copy",
+            "read": 21.29999828338623,
+            "total": 24.19999885559082
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 0.9000005722045898,
+            "total": 1.5999994277954102
+          },
+          {
+            "op": "copy",
+            "read": 23.100001335144043,
+            "total": 23.90000057220459
+          },
+          {
+            "op": "snapshot",
+            "read": 10.300000190734863,
+            "total": 12.100000381469727
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 22.300003051757812,
+            "total": 24.800000190734863
+          },
+          {
+            "op": "snapshot",
+            "read": 12.900001525878906,
+            "total": 14.299999237060547
+          },
+          {
+            "op": "children",
+            "read": 15.000000953674316,
+            "total": 16.40000057220459
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 13.399999618530273,
+            "total": 14.40000057220459
+          },
+          {
+            "op": "children",
+            "read": 12.80000114440918,
+            "total": 14.09999942779541
+          },
+          {
+            "op": "copy",
+            "read": 25.40000057220459,
+            "total": 26.500000953674316
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 10.999998092651367,
+            "total": 12.200000762939453
+          },
+          {
+            "op": "copy",
+            "read": 16.80000114440918,
+            "total": 17.699999809265137
+          },
+          {
+            "op": "snapshot",
+            "read": 10.199997901916504,
+            "total": 11.599998474121094
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 18.800002098083496,
+            "total": 20.80000114440918
+          },
+          {
+            "op": "snapshot",
+            "read": 11.200000762939453,
+            "total": 12
+          },
+          {
+            "op": "children",
+            "read": 10.90000057220459,
+            "total": 12.200000762939453
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 11.199997901916504,
+            "total": 16.199999809265137
+          },
+          {
+            "op": "children",
+            "read": 14.399999618530273,
+            "total": 14.90000057220459
+          },
+          {
+            "op": "copy",
+            "read": 20.70000171661377,
+            "total": 21.70000171661377
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 11.29999828338623,
+            "total": 11.899999618530273
+          },
+          {
+            "op": "copy",
+            "read": 19.600000381469727,
+            "total": 20.600001335144043
+          },
+          {
+            "op": "snapshot",
+            "read": 11.100001335144043,
+            "total": 12.000000953674316
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 19.899999618530273,
+            "total": 23.09999942779541
+          },
+          {
+            "op": "snapshot",
+            "read": 8.89999771118164,
+            "total": 12.600000381469727
+          },
+          {
+            "op": "children",
+            "read": 68.19999980926514,
+            "total": 72.99999809265137
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 10.30000114440918,
+            "total": 16.40000057220459
+          },
+          {
+            "op": "children",
+            "read": 83.99999904632568,
+            "total": 92.89999961853027
+          },
+          {
+            "op": "copy",
+            "read": 22.000001907348633,
+            "total": 23.699999809265137
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 69.09999942779541,
+            "total": 71.5
+          },
+          {
+            "op": "copy",
+            "read": 11.800002098083496,
+            "total": 13.700000762939453
+          },
+          {
+            "op": "snapshot",
+            "read": 6.500000953674316,
+            "total": 8.199999809265137
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 15.999999046325684,
+            "total": 17.699999809265137
+          },
+          {
+            "op": "snapshot",
+            "read": 6.899999618530273,
+            "total": 8.59999942779541
+          },
+          {
+            "op": "children",
+            "read": 53.59999656677246,
+            "total": 55.39999866485596
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 6.499999046325684,
+            "total": 7.799999237060547
+          },
+          {
+            "op": "children",
+            "read": 63.99999523162842,
+            "total": 66.5
+          },
+          {
+            "op": "copy",
+            "read": 13.30000114440918,
+            "total": 15.199999809265137
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 59.69999885559082,
+            "total": 61.999999046325684
+          },
+          {
+            "op": "copy",
+            "read": 13.600001335144043,
+            "total": 15.000000953674316
+          },
+          {
+            "op": "snapshot",
+            "read": 9.899998664855957,
+            "total": 11.700000762939453
+          }
+        ]
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 14800,
+      "passes": 0,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "firefox",
+    "version": "153.0",
+    "route": "reviewed",
+    "open": 295,
+    "root": 4,
+    "commits": 900,
+    "results": [
+      {
+        "width": 1,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 24,
+            "total": 26
+          },
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 11
+          },
+          {
+            "op": "children",
+            "read": 3,
+            "total": 5
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 10,
+            "total": 10
+          },
+          {
+            "op": "children",
+            "read": 4,
+            "total": 4
+          },
+          {
+            "op": "copy",
+            "read": 22,
+            "total": 24
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 2,
+            "total": 3
+          },
+          {
+            "op": "copy",
+            "read": 21,
+            "total": 23
+          },
+          {
+            "op": "snapshot",
+            "read": 6,
+            "total": 8
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 18,
+            "total": 20
+          },
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 8
+          },
+          {
+            "op": "children",
+            "read": 1,
+            "total": 4
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 17,
+            "total": 18
+          },
+          {
+            "op": "children",
+            "read": 4,
+            "total": 4
+          },
+          {
+            "op": "copy",
+            "read": 31,
+            "total": 32
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 6,
+            "total": 7
+          },
+          {
+            "op": "copy",
+            "read": 30,
+            "total": 32
+          },
+          {
+            "op": "snapshot",
+            "read": 9,
+            "total": 10
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 26,
+            "total": 29
+          },
+          {
+            "op": "snapshot",
+            "read": 15,
+            "total": 18
+          },
+          {
+            "op": "children",
+            "read": 54,
+            "total": 56
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 22,
+            "total": 26
+          },
+          {
+            "op": "children",
+            "read": 39,
+            "total": 39
+          },
+          {
+            "op": "copy",
+            "read": 33,
+            "total": 33
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 75,
+            "total": 76
+          },
+          {
+            "op": "copy",
+            "read": 46,
+            "total": 50
+          },
+          {
+            "op": "snapshot",
+            "read": 9,
+            "total": 9
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 37,
+            "total": 40
+          },
+          {
+            "op": "snapshot",
+            "read": 27,
+            "total": 28
+          },
+          {
+            "op": "children",
+            "read": 44,
+            "total": 46
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 8,
+            "total": 12
+          },
+          {
+            "op": "children",
+            "read": 32,
+            "total": 32
+          },
+          {
+            "op": "copy",
+            "read": 18,
+            "total": 20
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 23,
+            "total": 27
+          },
+          {
+            "op": "copy",
+            "read": 24,
+            "total": 25
+          },
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 7
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 19,
+            "total": 20
+          },
+          {
+            "op": "snapshot",
+            "read": 15,
+            "total": 18
+          },
+          {
+            "op": "children",
+            "read": 248,
+            "total": 249
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 20,
+            "total": 22
+          },
+          {
+            "op": "children",
+            "read": 249,
+            "total": 249
+          },
+          {
+            "op": "copy",
+            "read": 23,
+            "total": 25
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 274,
+            "total": 276
+          },
+          {
+            "op": "copy",
+            "read": 28,
+            "total": 33
+          },
+          {
+            "op": "snapshot",
+            "read": 13,
+            "total": 16
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 28,
+            "total": 29
+          },
+          {
+            "op": "snapshot",
+            "read": 15,
+            "total": 16
+          },
+          {
+            "op": "children",
+            "read": 295,
+            "total": 299
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 16,
+            "total": 17
+          },
+          {
+            "op": "children",
+            "read": 251,
+            "total": 253
+          },
+          {
+            "op": "copy",
+            "read": 25,
+            "total": 26
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 254,
+            "total": 258
+          },
+          {
+            "op": "copy",
+            "read": 24,
+            "total": 29
+          },
+          {
+            "op": "snapshot",
+            "read": 14,
+            "total": 16
+          }
+        ]
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 14800,
+      "passes": 0,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "webkit",
+    "version": "26.5",
+    "route": "reviewed",
+    "open": 148,
+    "root": 8,
+    "commits": 900,
+    "results": [
+      {
+        "width": 1,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 31,
+            "total": 35
+          },
+          {
+            "op": "snapshot",
+            "read": 14,
+            "total": 19
+          },
+          {
+            "op": "children",
+            "read": 2,
+            "total": 4
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 18,
+            "total": 19
+          },
+          {
+            "op": "children",
+            "read": 0,
+            "total": 2
+          },
+          {
+            "op": "copy",
+            "read": 37,
+            "total": 41
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 0,
+            "total": 1
+          },
+          {
+            "op": "copy",
+            "read": 21,
+            "total": 23
+          },
+          {
+            "op": "snapshot",
+            "read": 8,
+            "total": 8
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 22,
+            "total": 23
+          },
+          {
+            "op": "snapshot",
+            "read": 10,
+            "total": 10
+          },
+          {
+            "op": "children",
+            "read": 1,
+            "total": 1
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 6,
+            "total": 7
+          },
+          {
+            "op": "children",
+            "read": 1,
+            "total": 1
+          },
+          {
+            "op": "copy",
+            "read": 11,
+            "total": 13
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 0,
+            "total": 1
+          },
+          {
+            "op": "copy",
+            "read": 11,
+            "total": 14
+          },
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 7
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 13,
+            "total": 13
+          },
+          {
+            "op": "snapshot",
+            "read": 6,
+            "total": 7
+          },
+          {
+            "op": "children",
+            "read": 5,
+            "total": 9
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 16,
+            "total": 16
+          },
+          {
+            "op": "children",
+            "read": 7,
+            "total": 8
+          },
+          {
+            "op": "copy",
+            "read": 23,
+            "total": 24
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 8,
+            "total": 17
+          },
+          {
+            "op": "copy",
+            "read": 22,
+            "total": 22
+          },
+          {
+            "op": "snapshot",
+            "read": 10,
+            "total": 10
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 11,
+            "total": 12
+          },
+          {
+            "op": "snapshot",
+            "read": 9,
+            "total": 9
+          },
+          {
+            "op": "children",
+            "read": 6,
+            "total": 6
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 6,
+            "total": 7
+          },
+          {
+            "op": "children",
+            "read": 3,
+            "total": 6
+          },
+          {
+            "op": "copy",
+            "read": 13,
+            "total": 13
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 4,
+            "total": 4
+          },
+          {
+            "op": "copy",
+            "read": 12,
+            "total": 13
+          },
+          {
+            "op": "snapshot",
+            "read": 5,
+            "total": 6
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 23,
+            "total": 25
+          },
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 11
+          },
+          {
+            "op": "children",
+            "read": 66,
+            "total": 83
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 11
+          },
+          {
+            "op": "children",
+            "read": 49,
+            "total": 53
+          },
+          {
+            "op": "copy",
+            "read": 20,
+            "total": 25
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 62,
+            "total": 67
+          },
+          {
+            "op": "copy",
+            "read": 12,
+            "total": 14
+          },
+          {
+            "op": "snapshot",
+            "read": 5,
+            "total": 9
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 7,
+            "total": 10
+          },
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 7
+          },
+          {
+            "op": "children",
+            "read": 26,
+            "total": 28
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 9,
+            "total": 11
+          },
+          {
+            "op": "children",
+            "read": 34,
+            "total": 38
+          },
+          {
+            "op": "copy",
+            "read": 11,
+            "total": 13
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 25,
+            "total": 27
+          },
+          {
+            "op": "copy",
+            "read": 14,
+            "total": 16
+          },
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 7
+          }
+        ]
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 14800,
+      "passes": 0,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "route": "reviewed",
+    "open": 125.09999942779541,
+    "root": 6.199999809265137,
+    "commits": 900,
+    "results": [
+      {
+        "width": 1,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 19.099998474121094,
+            "total": 19.799999237060547
+          },
+          {
+            "op": "snapshot",
+            "read": 16.700000762939453,
+            "total": 17.40000057220459
+          },
+          {
+            "op": "children",
+            "read": 5.800000190734863,
+            "total": 5.899999618530273
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 6.2999982833862305,
+            "total": 6.69999885559082
+          },
+          {
+            "op": "children",
+            "read": 0.7000007629394531,
+            "total": 1.100001335144043
+          },
+          {
+            "op": "copy",
+            "read": 16.199997901916504,
+            "total": 17.999999046325684
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 0.5999994277954102,
+            "total": 1.9000005722045898
+          },
+          {
+            "op": "copy",
+            "read": 13.59999942779541,
+            "total": 16.299999237060547
+          },
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 8
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 30.90000343322754,
+            "total": 31.90000057220459
+          },
+          {
+            "op": "snapshot",
+            "read": 7.09999942779541,
+            "total": 7.5
+          },
+          {
+            "op": "children",
+            "read": 4.799999237060547,
+            "total": 4.899999618530273
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 13.399999618530273,
+            "total": 13.90000057220459
+          },
+          {
+            "op": "children",
+            "read": 0.5,
+            "total": 0.7999992370605469
+          },
+          {
+            "op": "copy",
+            "read": 13.199999809265137,
+            "total": 14.300000190734863
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 0.7000007629394531,
+            "total": 1.3000001907348633
+          },
+          {
+            "op": "copy",
+            "read": 13.900002479553223,
+            "total": 14.399999618530273
+          },
+          {
+            "op": "snapshot",
+            "read": 5.899999618530273,
+            "total": 7.300000190734863
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 13.299997329711914,
+            "total": 15.59999942779541
+          },
+          {
+            "op": "snapshot",
+            "read": 7.500000953674316,
+            "total": 8.40000057220459
+          },
+          {
+            "op": "children",
+            "read": 8.49999713897705,
+            "total": 9.699999809265137
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 8.09999942779541,
+            "total": 9.399999618530273
+          },
+          {
+            "op": "children",
+            "read": 7.699999809265137,
+            "total": 8.800000190734863
+          },
+          {
+            "op": "copy",
+            "read": 16.399999618530273,
+            "total": 17.09999942779541
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 7.69999885559082,
+            "total": 8.300000190734863
+          },
+          {
+            "op": "copy",
+            "read": 12.100001335144043,
+            "total": 12.40000057220459
+          },
+          {
+            "op": "snapshot",
+            "read": 6.400002479553223,
+            "total": 6.800000190734863
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 11.000000953674316,
+            "total": 11.80000114440918
+          },
+          {
+            "op": "snapshot",
+            "read": 6.100000381469727,
+            "total": 6.40000057220459
+          },
+          {
+            "op": "children",
+            "read": 7.7000017166137695,
+            "total": 8.300000190734863
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 10.400001525878906,
+            "total": 12.800000190734863
+          },
+          {
+            "op": "children",
+            "read": 10.5,
+            "total": 10.90000057220459
+          },
+          {
+            "op": "copy",
+            "read": 11.499999046325684,
+            "total": 11.899999618530273
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 6.100000381469727,
+            "total": 6.59999942779541
+          },
+          {
+            "op": "copy",
+            "read": 12.5,
+            "total": 12.799999237060547
+          },
+          {
+            "op": "snapshot",
+            "read": 5.7999982833862305,
+            "total": 6.199999809265137
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 14.199999809265137,
+            "total": 15.69999885559082
+          },
+          {
+            "op": "snapshot",
+            "read": 6.2000017166137695,
+            "total": 8.59999942779541
+          },
+          {
+            "op": "children",
+            "read": 66.50000095367432,
+            "total": 69.60000133514404
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 10.799999237060547,
+            "total": 18.599998474121094
+          },
+          {
+            "op": "children",
+            "read": 104.39999961853027,
+            "total": 113.69999980926514
+          },
+          {
+            "op": "copy",
+            "read": 21.899999618530273,
+            "total": 23.600000381469727
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 66.29999923706055,
+            "total": 68.60000038146973
+          },
+          {
+            "op": "copy",
+            "read": 11,
+            "total": 13.5
+          },
+          {
+            "op": "snapshot",
+            "read": 5.7000017166137695,
+            "total": 6.90000057220459
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 14.200000762939453,
+            "total": 15.5
+          },
+          {
+            "op": "snapshot",
+            "read": 7.800000190734863,
+            "total": 8.999999046325684
+          },
+          {
+            "op": "children",
+            "read": 50.79999923706055,
+            "total": 53
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 7.100000381469727,
+            "total": 8.700000762939453
+          },
+          {
+            "op": "children",
+            "read": 57.20000171661377,
+            "total": 59
+          },
+          {
+            "op": "copy",
+            "read": 17.79999828338623,
+            "total": 19.799999237060547
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 57.19999980926514,
+            "total": 58.80000019073486
+          },
+          {
+            "op": "copy",
+            "read": 13.199999809265137,
+            "total": 14.800000190734863
+          },
+          {
+            "op": "snapshot",
+            "read": 6.7000017166137695,
+            "total": 7.900001525878906
+          }
+        ]
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 14800,
+      "passes": 0,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "firefox",
+    "version": "153.0",
+    "route": "reviewed",
+    "open": 161,
+    "root": 11,
+    "commits": 900,
+    "results": [
+      {
+        "width": 1,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 35,
+            "total": 46
+          },
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 13
+          },
+          {
+            "op": "children",
+            "read": 7,
+            "total": 9
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 8,
+            "total": 12
+          },
+          {
+            "op": "children",
+            "read": 3,
+            "total": 4
+          },
+          {
+            "op": "copy",
+            "read": 23,
+            "total": 23
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 3,
+            "total": 3
+          },
+          {
+            "op": "copy",
+            "read": 33,
+            "total": 33
+          },
+          {
+            "op": "snapshot",
+            "read": 27,
+            "total": 33
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 18,
+            "total": 19
+          },
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 12
+          },
+          {
+            "op": "children",
+            "read": 2,
+            "total": 3
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 9,
+            "total": 9
+          },
+          {
+            "op": "children",
+            "read": 3,
+            "total": 4
+          },
+          {
+            "op": "copy",
+            "read": 43,
+            "total": 43
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 3,
+            "total": 4
+          },
+          {
+            "op": "copy",
+            "read": 20,
+            "total": 20
+          },
+          {
+            "op": "snapshot",
+            "read": 8,
+            "total": 8
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 27,
+            "total": 39
+          },
+          {
+            "op": "snapshot",
+            "read": 21,
+            "total": 30
+          },
+          {
+            "op": "children",
+            "read": 42,
+            "total": 45
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 18,
+            "total": 28
+          },
+          {
+            "op": "children",
+            "read": 39,
+            "total": 47
+          },
+          {
+            "op": "copy",
+            "read": 30,
+            "total": 31
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 59,
+            "total": 65
+          },
+          {
+            "op": "copy",
+            "read": 31,
+            "total": 32
+          },
+          {
+            "op": "snapshot",
+            "read": 12,
+            "total": 12
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 17,
+            "total": 17
+          },
+          {
+            "op": "snapshot",
+            "read": 10,
+            "total": 11
+          },
+          {
+            "op": "children",
+            "read": 32,
+            "total": 34
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 9,
+            "total": 9
+          },
+          {
+            "op": "children",
+            "read": 43,
+            "total": 44
+          },
+          {
+            "op": "copy",
+            "read": 25,
+            "total": 34
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 45,
+            "total": 46
+          },
+          {
+            "op": "copy",
+            "read": 14,
+            "total": 16
+          },
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 12
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 28,
+            "total": 30
+          },
+          {
+            "op": "snapshot",
+            "read": 12,
+            "total": 14
+          },
+          {
+            "op": "children",
+            "read": 258,
+            "total": 262
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 18,
+            "total": 21
+          },
+          {
+            "op": "children",
+            "read": 279,
+            "total": 283
+          },
+          {
+            "op": "copy",
+            "read": 27,
+            "total": 29
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 291,
+            "total": 293
+          },
+          {
+            "op": "copy",
+            "read": 30,
+            "total": 33
+          },
+          {
+            "op": "snapshot",
+            "read": 14,
+            "total": 18
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 29,
+            "total": 33
+          },
+          {
+            "op": "snapshot",
+            "read": 16,
+            "total": 20
+          },
+          {
+            "op": "children",
+            "read": 325,
+            "total": 327
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 21,
+            "total": 21
+          },
+          {
+            "op": "children",
+            "read": 280,
+            "total": 282
+          },
+          {
+            "op": "copy",
+            "read": 32,
+            "total": 34
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 412,
+            "total": 432
+          },
+          {
+            "op": "copy",
+            "read": 31,
+            "total": 40
+          },
+          {
+            "op": "snapshot",
+            "read": 16,
+            "total": 21
+          }
+        ]
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 14800,
+      "passes": 0,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "webkit",
+    "version": "26.5",
+    "route": "reviewed",
+    "open": 146,
+    "root": 16,
+    "commits": 900,
+    "results": [
+      {
+        "width": 1,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 36,
+            "total": 40
+          },
+          {
+            "op": "snapshot",
+            "read": 24,
+            "total": 27
+          },
+          {
+            "op": "children",
+            "read": 3,
+            "total": 4
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 18,
+            "total": 18
+          },
+          {
+            "op": "children",
+            "read": 1,
+            "total": 1
+          },
+          {
+            "op": "copy",
+            "read": 47,
+            "total": 47
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 3,
+            "total": 3
+          },
+          {
+            "op": "copy",
+            "read": 10,
+            "total": 16
+          },
+          {
+            "op": "snapshot",
+            "read": 19,
+            "total": 22
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 23,
+            "total": 25
+          },
+          {
+            "op": "snapshot",
+            "read": 8,
+            "total": 10
+          },
+          {
+            "op": "children",
+            "read": 1,
+            "total": 1
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 17,
+            "total": 17
+          },
+          {
+            "op": "children",
+            "read": 3,
+            "total": 3
+          },
+          {
+            "op": "copy",
+            "read": 19,
+            "total": 19
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 1,
+            "total": 1
+          },
+          {
+            "op": "copy",
+            "read": 16,
+            "total": 18
+          },
+          {
+            "op": "snapshot",
+            "read": 8,
+            "total": 9
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 15,
+            "total": 19
+          },
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 12
+          },
+          {
+            "op": "children",
+            "read": 13,
+            "total": 13
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 13,
+            "total": 14
+          },
+          {
+            "op": "children",
+            "read": 12,
+            "total": 15
+          },
+          {
+            "op": "copy",
+            "read": 44,
+            "total": 45
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 16,
+            "total": 17
+          },
+          {
+            "op": "copy",
+            "read": 34,
+            "total": 35
+          },
+          {
+            "op": "snapshot",
+            "read": 9,
+            "total": 9
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 24,
+            "total": 25
+          },
+          {
+            "op": "snapshot",
+            "read": 29,
+            "total": 29
+          },
+          {
+            "op": "children",
+            "read": 5,
+            "total": 6
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 7
+          },
+          {
+            "op": "children",
+            "read": 11,
+            "total": 12
+          },
+          {
+            "op": "copy",
+            "read": 14,
+            "total": 15
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 6,
+            "total": 6
+          },
+          {
+            "op": "copy",
+            "read": 14,
+            "total": 14
+          },
+          {
+            "op": "snapshot",
+            "read": 6,
+            "total": 6
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 16,
+            "total": 20
+          },
+          {
+            "op": "snapshot",
+            "read": 13,
+            "total": 13
+          },
+          {
+            "op": "children",
+            "read": 82,
+            "total": 87
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 19
+          },
+          {
+            "op": "children",
+            "read": 53,
+            "total": 56
+          },
+          {
+            "op": "copy",
+            "read": 22,
+            "total": 26
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 63,
+            "total": 66
+          },
+          {
+            "op": "copy",
+            "read": 10,
+            "total": 11
+          },
+          {
+            "op": "snapshot",
+            "read": 4,
+            "total": 6
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 13,
+            "total": 17
+          },
+          {
+            "op": "snapshot",
+            "read": 2,
+            "total": 6
+          },
+          {
+            "op": "children",
+            "read": 30,
+            "total": 31
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 6,
+            "total": 12
+          },
+          {
+            "op": "children",
+            "read": 35,
+            "total": 36
+          },
+          {
+            "op": "copy",
+            "read": 12,
+            "total": 15
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 22,
+            "total": 23
+          },
+          {
+            "op": "copy",
+            "read": 11,
+            "total": 12
+          },
+          {
+            "op": "snapshot",
+            "read": 3,
+            "total": 5
+          }
+        ]
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 14800,
+      "passes": 0,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "route": "reviewed",
+    "open": 124.5,
+    "root": 7.5,
+    "commits": 900,
+    "results": [
+      {
+        "width": 1,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 31.40000057220459,
+            "total": 32.60000038146973
+          },
+          {
+            "op": "snapshot",
+            "read": 8.80000114440918,
+            "total": 9.300000190734863
+          },
+          {
+            "op": "children",
+            "read": 1.399998664855957,
+            "total": 1.8999996185302734
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 16.800002098083496,
+            "total": 17.80000114440918
+          },
+          {
+            "op": "children",
+            "read": 2.59999942779541,
+            "total": 3.1999998092651367
+          },
+          {
+            "op": "copy",
+            "read": 21.899998664855957,
+            "total": 25.09999942779541
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 0.6999988555908203,
+            "total": 1.3999996185302734
+          },
+          {
+            "op": "copy",
+            "read": 17.900001525878906,
+            "total": 19.399999618530273
+          },
+          {
+            "op": "snapshot",
+            "read": 10.299999237060547,
+            "total": 11.5
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 32.500000953674316,
+            "total": 33.40000057220459
+          },
+          {
+            "op": "snapshot",
+            "read": 8.899999618530273,
+            "total": 12
+          },
+          {
+            "op": "children",
+            "read": 3.8999996185302734,
+            "total": 3.8999996185302734
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 16.70000171661377,
+            "total": 17.300000190734863
+          },
+          {
+            "op": "children",
+            "read": 1.0999994277954102,
+            "total": 1.1999998092651367
+          },
+          {
+            "op": "copy",
+            "read": 15.000000953674316,
+            "total": 15.5
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 1.1000003814697266,
+            "total": 2.6999998092651367
+          },
+          {
+            "op": "copy",
+            "read": 13,
+            "total": 13.40000057220459
+          },
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 8.300000190734863
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 13.300002098083496,
+            "total": 16.300000190734863
+          },
+          {
+            "op": "snapshot",
+            "read": 8.800002098083496,
+            "total": 10.100000381469727
+          },
+          {
+            "op": "children",
+            "read": 9.499999046325684,
+            "total": 10
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 6.699999809265137,
+            "total": 7.899999618530273
+          },
+          {
+            "op": "children",
+            "read": 7.599998474121094,
+            "total": 8.799999237060547
+          },
+          {
+            "op": "copy",
+            "read": 16.200000762939453,
+            "total": 17.800000190734863
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 6.7999982833862305,
+            "total": 8
+          },
+          {
+            "op": "copy",
+            "read": 12.799999237060547,
+            "total": 13.199999809265137
+          },
+          {
+            "op": "snapshot",
+            "read": 7.399998664855957,
+            "total": 8.200000762939453
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 12.499999046325684,
+            "total": 13.799999237060547
+          },
+          {
+            "op": "snapshot",
+            "read": 6.300000190734863,
+            "total": 7
+          },
+          {
+            "op": "children",
+            "read": 8.100000381469727,
+            "total": 8.799999237060547
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 12.299999237060547,
+            "total": 13.200000762939453
+          },
+          {
+            "op": "children",
+            "read": 10.39999771118164,
+            "total": 10.999999046325684
+          },
+          {
+            "op": "copy",
+            "read": 12.500001907348633,
+            "total": 12.90000057220459
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 7.899999618530273,
+            "total": 8.40000057220459
+          },
+          {
+            "op": "copy",
+            "read": 13.800000190734863,
+            "total": 14.09999942779541
+          },
+          {
+            "op": "snapshot",
+            "read": 5.799999237060547,
+            "total": 6.19999885559082
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 13.599997520446777,
+            "total": 15.199999809265137
+          },
+          {
+            "op": "snapshot",
+            "read": 5.5,
+            "total": 8.299999237060547
+          },
+          {
+            "op": "children",
+            "read": 61.29999923706055,
+            "total": 63.80000019073486
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 8.89999771118164,
+            "total": 14.899999618530273
+          },
+          {
+            "op": "children",
+            "read": 66.5999984741211,
+            "total": 74.4000015258789
+          },
+          {
+            "op": "copy",
+            "read": 20,
+            "total": 21.5
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 67.30000114440918,
+            "total": 69.59999942779541
+          },
+          {
+            "op": "copy",
+            "read": 13.900002479553223,
+            "total": 15.800000190734863
+          },
+          {
+            "op": "snapshot",
+            "read": 6.399999618530273,
+            "total": 8.099998474121094
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 16.400001525878906,
+            "total": 21.5
+          },
+          {
+            "op": "snapshot",
+            "read": 7.100000381469727,
+            "total": 8.299999237060547
+          },
+          {
+            "op": "children",
+            "read": 55.30000305175781,
+            "total": 57.00000190734863
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 6.700000762939453,
+            "total": 8.100000381469727
+          },
+          {
+            "op": "children",
+            "read": 54.79999923706055,
+            "total": 56.40000057220459
+          },
+          {
+            "op": "copy",
+            "read": 13.5,
+            "total": 15.499999046325684
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 52.5,
+            "total": 54.39999961853027
+          },
+          {
+            "op": "copy",
+            "read": 12.800000190734863,
+            "total": 16.400001525878906
+          },
+          {
+            "op": "snapshot",
+            "read": 5.90000057220459,
+            "total": 7.40000057220459
+          }
+        ]
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 14800,
+      "passes": 0,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "firefox",
+    "version": "153.0",
+    "route": "reviewed",
+    "open": 180,
+    "root": 4,
+    "commits": 900,
+    "results": [
+      {
+        "width": 1,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 39,
+            "total": 47
+          },
+          {
+            "op": "snapshot",
+            "read": 19,
+            "total": 20
+          },
+          {
+            "op": "children",
+            "read": 5,
+            "total": 7
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 17,
+            "total": 20
+          },
+          {
+            "op": "children",
+            "read": 3,
+            "total": 6
+          },
+          {
+            "op": "copy",
+            "read": 32,
+            "total": 32
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 11,
+            "total": 11
+          },
+          {
+            "op": "copy",
+            "read": 33,
+            "total": 38
+          },
+          {
+            "op": "snapshot",
+            "read": 17,
+            "total": 22
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 23,
+            "total": 23
+          },
+          {
+            "op": "snapshot",
+            "read": 20,
+            "total": 22
+          },
+          {
+            "op": "children",
+            "read": 4,
+            "total": 12
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 19,
+            "total": 20
+          },
+          {
+            "op": "children",
+            "read": 7,
+            "total": 9
+          },
+          {
+            "op": "copy",
+            "read": 46,
+            "total": 47
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 3,
+            "total": 3
+          },
+          {
+            "op": "copy",
+            "read": 21,
+            "total": 21
+          },
+          {
+            "op": "snapshot",
+            "read": 23,
+            "total": 27
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 33,
+            "total": 36
+          },
+          {
+            "op": "snapshot",
+            "read": 12,
+            "total": 13
+          },
+          {
+            "op": "children",
+            "read": 33,
+            "total": 35
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 11
+          },
+          {
+            "op": "children",
+            "read": 25,
+            "total": 27
+          },
+          {
+            "op": "copy",
+            "read": 21,
+            "total": 21
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 27,
+            "total": 28
+          },
+          {
+            "op": "copy",
+            "read": 23,
+            "total": 23
+          },
+          {
+            "op": "snapshot",
+            "read": 9,
+            "total": 11
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 14,
+            "total": 16
+          },
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 11
+          },
+          {
+            "op": "children",
+            "read": 42,
+            "total": 46
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 24,
+            "total": 24
+          },
+          {
+            "op": "children",
+            "read": 38,
+            "total": 38
+          },
+          {
+            "op": "copy",
+            "read": 25,
+            "total": 27
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 30,
+            "total": 31
+          },
+          {
+            "op": "copy",
+            "read": 20,
+            "total": 22
+          },
+          {
+            "op": "snapshot",
+            "read": 8,
+            "total": 9
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 21,
+            "total": 24
+          },
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 13
+          },
+          {
+            "op": "children",
+            "read": 254,
+            "total": 255
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 14,
+            "total": 17
+          },
+          {
+            "op": "children",
+            "read": 271,
+            "total": 289
+          },
+          {
+            "op": "copy",
+            "read": 25,
+            "total": 27
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 327,
+            "total": 334
+          },
+          {
+            "op": "copy",
+            "read": 46,
+            "total": 50
+          },
+          {
+            "op": "snapshot",
+            "read": 30,
+            "total": 39
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 55,
+            "total": 73
+          },
+          {
+            "op": "snapshot",
+            "read": 17,
+            "total": 30
+          },
+          {
+            "op": "children",
+            "read": 425,
+            "total": 430
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 13,
+            "total": 19
+          },
+          {
+            "op": "children",
+            "read": 419,
+            "total": 425
+          },
+          {
+            "op": "copy",
+            "read": 35,
+            "total": 40
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 334,
+            "total": 343
+          },
+          {
+            "op": "copy",
+            "read": 32,
+            "total": 35
+          },
+          {
+            "op": "snapshot",
+            "read": 19,
+            "total": 20
+          }
+        ]
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 14800,
+      "passes": 0,
+      "allocations": 0
+    }
+  },
+  {
+    "engine": "webkit",
+    "version": "26.5",
+    "route": "reviewed",
+    "open": 134,
+    "root": 9,
+    "commits": 900,
+    "results": [
+      {
+        "width": 1,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 61,
+            "total": 74
+          },
+          {
+            "op": "snapshot",
+            "read": 21,
+            "total": 26
+          },
+          {
+            "op": "children",
+            "read": 2,
+            "total": 4
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 17,
+            "total": 20
+          },
+          {
+            "op": "children",
+            "read": 1,
+            "total": 3
+          },
+          {
+            "op": "copy",
+            "read": 41,
+            "total": 41
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 1,
+            "total": 1
+          },
+          {
+            "op": "copy",
+            "read": 23,
+            "total": 24
+          },
+          {
+            "op": "snapshot",
+            "read": 10,
+            "total": 10
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 13,
+            "total": 18
+          },
+          {
+            "op": "snapshot",
+            "read": 14,
+            "total": 15
+          },
+          {
+            "op": "children",
+            "read": 7,
+            "total": 7
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 15,
+            "total": 16
+          },
+          {
+            "op": "children",
+            "read": 1,
+            "total": 1
+          },
+          {
+            "op": "copy",
+            "read": 18,
+            "total": 19
+          }
+        ]
+      },
+      {
+        "width": 1,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 1,
+            "total": 1
+          },
+          {
+            "op": "copy",
+            "read": 19,
+            "total": 19
+          },
+          {
+            "op": "snapshot",
+            "read": 8,
+            "total": 8
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 18,
+            "total": 23
+          },
+          {
+            "op": "snapshot",
+            "read": 9,
+            "total": 11
+          },
+          {
+            "op": "children",
+            "read": 13,
+            "total": 13
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 15,
+            "total": 15
+          },
+          {
+            "op": "children",
+            "read": 13,
+            "total": 15
+          },
+          {
+            "op": "copy",
+            "read": 34,
+            "total": 35
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 16,
+            "total": 16
+          },
+          {
+            "op": "copy",
+            "read": 19,
+            "total": 19
+          },
+          {
+            "op": "snapshot",
+            "read": 10,
+            "total": 11
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 17,
+            "total": 17
+          },
+          {
+            "op": "snapshot",
+            "read": 16,
+            "total": 17
+          },
+          {
+            "op": "children",
+            "read": 8,
+            "total": 10
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 16,
+            "total": 18
+          },
+          {
+            "op": "children",
+            "read": 4,
+            "total": 8
+          },
+          {
+            "op": "copy",
+            "read": 13,
+            "total": 13
+          }
+        ]
+      },
+      {
+        "width": 16,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 5,
+            "total": 7
+          },
+          {
+            "op": "copy",
+            "read": 12,
+            "total": 12
+          },
+          {
+            "op": "snapshot",
+            "read": 7,
+            "total": 7
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 0,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 25,
+            "total": 27
+          },
+          {
+            "op": "snapshot",
+            "read": 14,
+            "total": 15
+          },
+          {
+            "op": "children",
+            "read": 108,
+            "total": 112
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 1,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 11,
+            "total": 17
+          },
+          {
+            "op": "children",
+            "read": 47,
+            "total": 55
+          },
+          {
+            "op": "copy",
+            "read": 23,
+            "total": 24
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 2,
+        "rows": [
+          {
+            "op": "children",
+            "read": 58,
+            "total": 58
+          },
+          {
+            "op": "copy",
+            "read": 10,
+            "total": 11
+          },
+          {
+            "op": "snapshot",
+            "read": 5,
+            "total": 7
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 3,
+        "rows": [
+          {
+            "op": "copy",
+            "read": 12,
+            "total": 13
+          },
+          {
+            "op": "snapshot",
+            "read": 5,
+            "total": 5
+          },
+          {
+            "op": "children",
+            "read": 22,
+            "total": 25
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 4,
+        "rows": [
+          {
+            "op": "snapshot",
+            "read": 6,
+            "total": 8
+          },
+          {
+            "op": "children",
+            "read": 27,
+            "total": 28
+          },
+          {
+            "op": "copy",
+            "read": 7,
+            "total": 11
+          }
+        ]
+      },
+      {
+        "width": 128,
+        "run": 5,
+        "rows": [
+          {
+            "op": "children",
+            "read": 20,
+            "total": 24
+          },
+          {
+            "op": "copy",
+            "read": 9,
+            "total": 10
+          },
+          {
+            "op": "snapshot",
+            "read": 5,
+            "total": 5
+          }
+        ]
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 14800,
+      "passes": 0,
+      "allocations": 0
+    }
+  }
+]

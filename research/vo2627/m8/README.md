@@ -20,6 +20,8 @@ Select an entry for the results file, release record, package digests and replay
 
 The [Node.js and TypeScript installation](node/README.md) checked the legacy API before and after relocation and ran independent callers in the moved installation. The three suites exercised the original copies, the dictionary operations and live Views. The TypeScript compiler refused 35 invalid uses. The [Node and PHP study](access.md) reports 20 measured sessions. The [managed comparison](managed-costs/times.md) reports 12 more. The [memory study](footprint/README.md) records separate samples for native, Python, Wasmtime and browser clients.
 
+The [React chart](interaction/report.html) shows elapsed time and the share spent reading for one, 16 and 128 items. The [initial Ruby and Perl measurements](script-baseline/README.md) include interpreter-only memory controls and six failure cases.
+
 The [browser package](browser/README.md) ran in three engines on both routes. The page, React component and dedicated worker each exercised 26 copied operations, 5 dictionary operations and 7 View sites. Across all six [page measurements](browser/report.html), a borrowed child had the lowest median for one leaf and a single root snapshot had the lowest median for a full scan. All 18 runs closed with no live handles, owners or outstanding copy allocations. In every worker comparison, a single request for the 128 reads took less time at the median than 128 serial requests. One snapshot was faster still. Each engine also rejected a changed Wasm file. Browser reflection can invoke Proxy traps.
 
 The [C, C++ and Rust guide](native/README.md) covers both library orders, compiler refusals, failure recovery and the single shared Lean runtime. Across 54 processes, borrowing one child was fastest in 52 single-leaf tests. Copying was fastest in 45 full scans. A single snapshot won the other nine. [Raw observations and medians](native/times.md) describe this machine and fixture.
@@ -64,6 +66,8 @@ bash php-wasm/run.sh check
 python3 access.py
 python3 managed-costs/run.py
 python3 footprint/check.py
+python3 interaction/check.py
+bash script-baseline/run.sh check
 bash native/run.sh install
 bash wit/run.sh install
 bash python/run.sh install

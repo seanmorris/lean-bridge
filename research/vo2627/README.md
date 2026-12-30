@@ -38,6 +38,8 @@ bash m8/php-wasm/run.sh check
 python3 m8/access.py
 python3 m8/managed-costs/run.py
 python3 m8/footprint/check.py
+python3 m8/interaction/check.py
+bash m8/script-baseline/run.sh check
 ```
 
 For the [installed clients](m8/README.md#replay-from-this-directory), the ZIP includes both M8 SDKs, the shared Lean runtime, PHP-Wasm packages with their runtime, [browser npm archives](m8/browser/README.md), [NuGet feeds](m8/dotnet/README.md), [JARs and POMs](m8/jvm/README.md), the Ruby gems, Perl source distributions, [Python wheels](m8/python/README.md#replay) and the [WIT components and Wasmtime engine](m8/wit/README.md).

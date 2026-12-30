@@ -8,14 +8,20 @@ For each client, select the capability in the matrix to find the exact caller re
 
 ## Reading a tree
 
-For a single leaf on a live root, measure borrowing one child, taking a detached snapshot of it and closing the child. For a full traversal, measure taking a single snapshot and reading locally. Include a separate comparison that passes the original input through the copy API. Creating a root and opening a session have costs of their own. Check the read results of 127 and 8,128 before comparing timings.
+For a single leaf on a live root, measure borrowing one child, taking a detached snapshot of it and closing the child. For a full traversal, measure taking a single snapshot and reading locally. Include a separate comparison that passes the original input through the copy API. Creating a root and opening a session have costs of their own. Check the answers before comparing timings. The zero-based browser, Node, PHP and managed clients expect 127 and 8,128. The one-based Python, Ruby and Perl callers expect 64 and 8,256.
 
 - In all 20 [Node and PHP sessions](access.md), all 12 [managed sessions](managed-costs/times.md) and all 18 [browser sessions](footprint/samples.md), borrowing had the lowest median for one leaf. A single snapshot had the lowest median for all 128 leaves.
 - The [native measurements](native/times.md) differ. In 54 processes the cost of a full copy was lowest in 45 full scans. The single snapshot won the other nine. For one leaf the borrow won 52 times.
 - The [worker study](browser/report.html) separates request overhead from local reads. Across all six engine and route pairs, sending one request for all 128 leaves beat sending 128 requests in sequence. One snapshot was faster still. These timings exclude rendering a complete application.
-- The [Python](python/times.md), [Ruby and Perl](script-costs/times.md) and [Wasmtime](wit/times.md) studies report their own process distributions. The [second Wasmtime run](wit/replay-times.md) includes two full scans where copying won.
+- The [Python](python/times.md), [Ruby and Perl](script-baseline/times.md) and [Wasmtime](wit/times.md) studies report their own process distributions. The [second Wasmtime run](wit/replay-times.md) includes two full scans where copying won.
 
 Use the raw timings within each client. Starting a process per copy in Node, crossing a JS worker boundary, reading a WIT resource and calling a shared library have different fixed costs. These experiments ran on a shared Linux x86-64 host and exclude GPU measurements.
+
+## What a React user sees
+
+The [interactive chart](interaction/report.html) compares 16,200 verified list updates in three fresh sessions per browser and route. The [raw timings](interaction/README.md) measure the interval from starting a read through React committing the DOM change. Borrowing had the lowest median for one item in all six comparisons. Taking a snapshot won all six at 16 items and again at 128. For 128 items the snapshot medians ranged from 0.537 to 1.219 ms, with 69% to 84% of the interval spent reading. The measurement excludes layout and paint.
+
+The [initial Ruby and Perl study](script-baseline/README.md) checked 108 timing and 36 lifecycle processes. It measured a 1,000-round interval after warmup. Wide-tree memory remained above the original baseline even after live counts reached zero. The interpreter-only controls retained memory too.
 
 ## Client evidence and boundaries
 
@@ -25,8 +31,8 @@ Use the raw timings within each client. Starting a process per copy in Node, cro
 | [C++20](native/README.md) | Exception unwinding, lifetime checks and fork refusal | RSS and glibc, no general asynchronous cancellation result |
 | [Rust](native/README.md) | Invalid lifetimes at compile time, transfer, release and thread refusal | RSS and glibc, no independent fork claim for this binding |
 | [CPython](python/README.md) | Two interpreter versions, failed allocation, deferred release, fork and interpreter isolation | [Traced Python allocations and RSS](footprint/README.md) cover different memory |
-| [Ruby](ruby/README.md) | Two interpreters, exceptions and nonlocal returns, thread and fork refusal | [Wide trees and repeated operations](script-costs/times.md), Linux x86-64 Fiddle convention |
-| [Perl](perl/README.md) | Threaded and unthreaded builds, fork refusal, callback exit and shutdown | [Interpreter controls](script-costs/times.md), XS built per interpreter |
+| [Ruby](ruby/README.md) | Two interpreters, exceptions and nonlocal returns, thread and fork refusal | [Wide trees and repeated operations](script-baseline/times.md), Linux x86-64 Fiddle convention |
+| [Perl](perl/README.md) | Threaded and unthreaded builds, fork refusal, callback exit and shutdown | [Interpreter controls](script-baseline/times.md), XS built per interpreter |
 | [.NET](dotnet/README.md) | Allocation failure, exceptions and thread affinity | Keep release on the owning thread. A continuation can switch threads |
 | [Java](jvm/README.md) | Wrong route, visit exception, failed snapshot and recovery | [Managed and process samples](managed-costs/times.md) include JVM warmup |
 | [Kotlin](jvm/README.md) | Separate public types, wrong route, exception and failed snapshot | Same JVM limits, separate caller and timings |
