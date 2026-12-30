@@ -38,6 +38,7 @@ These experimental APIs vary by language. Use the guide for your caller.
 - [JavaScript and TypeScript](#borrow-a-child-view) and [workers](#keep-a-view-in-its-worker)
 - [C, C++, and Rust](#native-view-lifetimes)
 - [Python](#python-view-sessions), [Ruby](#ruby-view-sessions), and [Perl](#perl-view-sessions)
+- [.NET, Java, and Kotlin](#managed-view-sessions)
 - [WIT/WASI through Wasmtime](#wasmtime-sessions)
 
 ## Borrow a child View
@@ -195,6 +196,70 @@ die "unexpected leaf" unless $result->n == 17;
 Use the interpreter that opened the session. A forked child or a cloned
 Perl interpreter cannot reuse the session. Take a snapshot before moving
 the data elsewhere.
+
+## Managed View sessions
+
+These examples use the experimental Linux packages. Keep the session
+and its Views on the thread that opened the package. To send a result
+to another thread, take a snapshot first.
+
+### C# with a local NuGet package
+
+An `await` can resume on another thread. If your application uses a
+thread pool, send each operation to a dedicated thread that owns the
+package. Finish disposal there before returning from the program.
+The process exit handler ran on a different thread in the .NET 8 test.
+
+```csharp
+var package = new VoGraph.Package(sdkDirectory);
+using var views = new VoGraph.Views(package);
+using var root = views.Root(VoGraph.Views.Tree, tree);
+var copy = views.Snapshot(root, "tree");
+```
+
+### Java with an installed JAR
+
+For a tree with at least one child, this method copies only the first
+child. The return value survives the end of the session.
+
+```java
+import org.leanbridge.probe.*;
+
+class Example {
+    static Tree firstChild(Tree tree) {
+        try (var session = Views.open();
+             var root = session.tree(tree);
+             var child = root.child(0)) {
+            return child.snapshot();
+        }
+    }
+}
+```
+
+### Kotlin with an installed JAR
+
+Kotlin uses its own tree classes. This function retains a child, closes
+the root, and then reads the child through its new owner.
+
+```kotlin
+import org.leanbridge.probe.Live
+import org.leanbridge.probe.kotlin.Tree
+
+fun firstChild(tree: Tree): Tree = Live.open().use { session ->
+    val saved = session.tree(tree).use { root ->
+        root.child(0).use { child -> child.retain() }
+    }
+    saved.use { it.snapshot() }
+}
+```
+
+The Java and Kotlin examples use JDK 22 with
+`--enable-native-access=ALL-UNNAMED` and `-Dvo.sdk=/path/to/package`.
+Use the SDK that matches the JAR. Load a single route in each process.
+
+If a visit callback throws, all three packages wait for native cleanup
+before passing the exception back to the caller. The caller can then
+read the View again or close it.
 
 ## Wasmtime sessions
 

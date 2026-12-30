@@ -19,8 +19,8 @@ The project has tested the release archives in clean applications across 17 lang
 On 30 December 2026, Sean approved the [type identity design](architecture/cross-language-authoring.md#portable-type-identity)
 and implementation plan. On Linux x86-64, local builds passed copy,
 dictionary, and live View checks in Node.js, strict TypeScript, C11,
-C++20, Rust, Python, Ruby, Perl, and WIT/WASI through Wasmtime. These experiments leave
-existing release APIs and installation instructions unchanged.
+C++20, Rust, Python, Ruby, Perl, .NET, Java, Kotlin, and WIT/WASI through
+Wasmtime. These experiments leave existing release APIs and installation instructions unchanged.
 
 Generated Ticket and YAML companions passed browser, React, and
 dedicated worker checks in Chromium, Firefox, and WebKit. The installation
@@ -109,6 +109,23 @@ a visit callback left the session free to close.
 Both packages use the installed Linux SDK. Each exercised 26 copy
 operations, 5 dictionary operations, and 7 live View sites.
 
+### Installed .NET, Java, and Kotlin packages
+
+Separate C#, Java, and Kotlin callers exercised 26 copy operations,
+5 dictionary operations, and 7 live View sites on both authoring routes.
+Each caller ran with both library load orders on Linux x86-64.
+
+The .NET 8 caller restored its package from a local NuGet feed and
+passed 2,247 checks per route and order. The Java 22 and Kotlin 2.2.0
+callers each installed the same route's JAR in a fresh Maven repository.
+After the repository moved, Java passed 116 checks and Kotlin passed 124
+before warmup. Both rejected an SDK from the other route.
+
+The [managed View examples](concepts/ownership.md#managed-view-sessions)
+show how to close a handle on the thread that opened it. Each caller
+caught an exception inside a visit, let Lean unpin the View, and then
+raised the same exception again.
+
 ### WIT and Wasmtime
 
 The installed WIT/WASI component uses native Lean imports on Linux x86-64.
@@ -138,7 +155,7 @@ entries by key depends on a separate choice by the author.
 | M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
 | M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React, and worker tests in three browser engines. |
 | M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. The packages retain the wrappers and the limit of 128 value levels. |
-| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, Python, Ruby, Perl, and WIT/WASI passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
+| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, Python, Ruby, Perl, .NET, Java, Kotlin, and WIT/WASI passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
 
 Two native builds of each route produced identical archives with the
 same toolchain. The tests ran offline after the build directories were
