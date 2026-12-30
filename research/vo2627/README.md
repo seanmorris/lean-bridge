@@ -2,7 +2,7 @@
 
 **VO #2627 · Local implementation evidence · 30 December 2026**
 
-[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). Milestones M1 through M7 passed for their stated scopes. Both authoring routes passed the Linux and browser View experiments. The 17-profile installation matrix remains open.
+[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). Milestones M1 through M7 passed for their stated scopes. Both authoring routes passed the Linux and browser View experiments. The [17-profile installation matrix](m8/matrix.html) now includes C, C++, Rust and PHP FFI on both routes. PHP callback cleanup has a known limit.
 
 | Milestone | Evidence | Status |
 | --- | --- | --- |
@@ -13,16 +13,21 @@
 | [M5](m5/README.md) | Installed, explicitly selected dictionary copies | Passed on Linux x86-64 |
 | [M6](m6/README.md) | [Seven installed live operations](m6/live/README.md), immutable edits, borrowing and [timings](m6/live/times.md) | Linux and [three browser engines](m6/browser/README.md) passed |
 | [M7](m7/README.md) | Physical conversion and depth boundaries | Retain wrappers and depth 128 |
-| [M8](implementation-plan.md#m8) | Qualification across 17 installed profiles | Next |
+| [M8](m8/README.md) | Qualification across 17 installed profiles and two authoring routes | In progress |
 
 ## Run the checks
 
-Use Bash in this directory on Linux x86-64 with the recorded Node 22.24.0. The two commands below check saved evidence through M7. They need Python 3, GNU coreutils and util-linux.
+Use Bash in this directory on Linux x86-64 with the recorded Node 22.24.0. The commands below check saved evidence through the first M8 installations. They need Python 3, GNU coreutils and util-linux.
 
 ```bash
 bash m6/browser/run.sh check
 bash m7/run.sh check
+python3 m8/matrix.py
+bash m8/native/run.sh check
+bash m8/php/run.sh check
 ```
+
+For the [first native installations](m8/README.md#replay), the ZIP includes both M8 SDKs and the shared Lean runtime.
 
 The combined ZIP also includes the M4, M5 and M6 archives, their external release records and the existing YAML parser. Installations run offline in disposable directories. Use the pinned Node executable, npm 10.9.9, GNU tar, GCC 12.2 and TypeScript 5.9.3. Set `TSC_JS` to the absolute path of `typescript/lib/tsc.js` if it is outside the checkout.
 

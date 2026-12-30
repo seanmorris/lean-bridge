@@ -1,0 +1,114 @@
+"""Render installed evidence independently by capability and route."""
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+import php_package
+
+ROOT = Path(__file__).resolve().parent
+LABEL = {"node-javascript":"Node.js", "node-typescript":"TypeScript", "browser-javascript":"Browser JavaScript",
+         "browser-react":"React", "browser-worker":"Dedicated worker","c":"C11","cpp":"C++20","rust":"Rust",
+         "php-native":"PHP native (FFI)","php-wasm":"PHP-Wasm","dotnet":".NET","java":"Java","kotlin":"Kotlin",
+         "ruby":"Ruby","perl":"Perl","python":"Python","wit-wasi":"WIT/WASI"}
+CAPS = ("Copies","Dictionaries","Live Views")
+PROFILES = json.loads((ROOT/"../../vo2662/evidence/profiles.json").read_text())["profiles"]
+if set(LABEL) != {p["id"] for p in PROFILES} or len(LABEL) != 17:
+    raise ValueError("profile inventory")
+def read(path):
+    return json.loads((ROOT/path).read_text())
+def digest(path):
+    return hashlib.sha256((ROOT/path).read_bytes()).hexdigest()
+def observe(profile, route, capability):
+    status, source, record, package, replay = "Open", "", "", "", ""
+    detail = "An installed caller on this route still needs to exercise this capability."
+    if profile in ("c","cpp","rust"):
+        source = f"native/evidence/{route}/results.json"
+        record = f"native/evidence/{route}/release.json"
+        tests = read(source)
+        package = read(record)["archive"]
+        if tests["installation"]["sdk"] != package or len(tests["runs"]) != 2:
+            raise ValueError(source)
+        kind = ["copies","dictionaries","views"][CAPS.index(capability)] if profile=="c" else profile
+        values = [order["results"][kind] for order in tests["runs"]]
+        if values[0] != values[1] or values[0]["host"] != profile:
+            raise ValueError("different native results")
+        value = values[0]
+        status = "Native"
+        replay = "bash native/run.sh install"
+        scope = "in this suite" if profile=="c" else "across all three capabilities"
+        detail = (f'{value["checks"]} checks {scope} per library order, including {value["rejected"]} rejections. '
+                  'Both load orders shared one Lean runtime. Performance and broader fault testing remain open.')
+    elif profile in ("node-javascript","node-typescript"):
+        stage = ("m4","m5","m6/live")[CAPS.index(capability)]
+        source = f"../{stage}/evidence/{route}/results.json"
+        record = f"../{stage}/evidence/{route}/release.json"
+        package = read(record)["archives"]["node"]["sha256"]
+        value = next(v for v in read(source)["results"] if v["host"]==("js" if profile=="node-javascript" else "ts"))
+        status = "Earlier"
+        detail = f'{stage.upper()} recorded {value["checks"]} checks for this caller. The complete M8 installation review is pending.'
+        replay = f"bash ../{stage}/run.sh install"
+    elif profile.startswith("browser-") and capability == "Live Views":
+        source = f"../m6/browser/evidence/{route}/browsers.json"
+        record = f"../m6/browser/evidence/{route}/release.json"
+        package = " ".join(item["sha256"] for item in read(record)["archives"].values())
+        if [v["engine"] for v in read(source)["reports"]] != ["chromium","firefox","webkit"]:
+            raise ValueError(source)
+        status = "Earlier"
+        detail = "M6 tested Ticket and YAML with owned Wasm v4 in three engines. The seven Linux v5 sites require separate evidence."
+        replay = "bash ../m6/browser/run.sh browser"
+    elif profile.startswith("browser-"):
+        detail = "The Ticket and YAML browser tests do not qualify this capability on the recursive generic fixture."
+    elif profile == "php-wasm":
+        detail = "Needs a 32-bit build and independent startup and lazy loading tests."
+    elif profile == "wit-wasi":
+        detail = "Needs an installed component, arena validation and independent checks of post-return cleanup."
+    elif profile == "php-native":
+        record = f"native/evidence/{route}/release.json"
+        source = f"php/evidence/ffi/{route}.json"
+        release, tests = read(record), read(source)
+        php_package.verify(tests, release)
+        package = release["archive"]
+        kind = ("copies", "dictionaries", "views")[CAPS.index(capability)]
+        pair = tests["suites"][kind]
+        value = pair["strict"]
+        if tests["route"] != route or value["suite"] != kind or value["live"] != 0 or (
+            value["typedCallerWithInt"] != "refused" or pair["weak"] != dict(value, typedCallerWithInt="coerced")
+        ):
+            raise ValueError("PHP caller mismatch")
+        status = "Native"
+        replay = "bash php-install.sh"
+        detail = (f'PHP CLI with FFI ran {value["checks"]} checks per typing mode, including '
+                  f'{value["rejected"]} rejections. PHP 8.5.10 and 8.2.35 agreed. Zend and Wasm are separate.')
+        if kind == "views":
+            if any(tests["faults"][key]["destroy"] != 7 for key in
+                   ("exit-in-callback","memory-in-callback","unguarded-throw")):
+                raise ValueError("review PHP callback cleanup status")
+            status = "Limited"
+            detail += (" Normal calls and guarded exceptions released the View. Exiting, exhausting memory "
+                       "or letting an exception escape inside a callback left a pin until process exit.")
+    if status in ("Native", "Limited"):
+        package += " " + read(record)["runtimeArchive"]
+    return dict(profile=profile, label=LABEL[profile], route=route, capability=capability,
+                status=status, detail=detail, results=source, results_sha256=digest(source) if source else "",
+                release=record, release_sha256=digest(record) if record else "", packages_sha256=package, replay=replay)
+
+rows = [observe(profile,route,cap) for profile in LABEL for route in ("ordinary","reviewed") for cap in CAPS]
+if len({(r["profile"],r["route"],r["capability"]) for r in rows})!=102:
+    raise ValueError("incomplete matrix")
+stream = io.StringIO()
+writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+writer.writeheader()
+writer.writerows(rows)
+data = json.dumps(rows,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
+page = (ROOT/"template.html").read_text().replace("@RECORDS@",data)
+for filename, content in [("matrix.csv",stream.getvalue()), ("matrix.html",page)]:
+    path = ROOT / filename
+    if sys.argv[1:] == ["--record"]:
+        path.write_text(content)
+    elif path.read_text() != content:
+        raise ValueError("stale "+filename)
+print("Verified 17 profiles, 34 profile and route combinations and 102 capability outcomes")
