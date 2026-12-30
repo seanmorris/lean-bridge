@@ -118,7 +118,7 @@ const source = Object.fromEntries(["../m4/lower.mjs"
 	, "build.mjs"
 	, "Dictionaries.lean"
 	, "Inspect.lean"
-	, "projection.mjs", "lower.mjs", "review.mjs", "host.mjs", "host.d.ts"]
+	, "projection.mjs", "lower.mjs", "review.mjs", "host.mjs", "host.d.ts.in"]
 	.map(file => [file, digest(local(file))]));
 const dictionary = {
 	version: 1
@@ -129,7 +129,7 @@ const dictionary = {
 	, verify: digest(read("Verify.lean"))
 	, checks: digest(read("Check.lean"))
 	, module: digest(read("Dictionaries.olean"))
-	, signature: hash({ projection, js: digest(local("host.d.ts")), c: digest(read("probe-graph.h")) })
+	, signature: hash({ projection, js: digest(local("host.d.ts.in")), c: digest(read("probe-graph.h")) })
 };
 const contract = {
 	dictionary
@@ -181,7 +181,7 @@ for(const [host, files] of Object.entries({
 		"package.json": canonical(pkg)
 		, "index.mjs": js["index.mjs"] + '\nexport * from "./dictionary.mjs";\n'
 		, "dictionary.mjs": local("host.mjs")
-		, "index.d.ts": js["index.d.ts"] + "\n" + local("host.d.ts")
+		, "index.d.ts": js["index.d.ts"] + "\n" + local("host.d.ts.in")
 		, "internal/validators.mjs": js["internal/validators.mjs"]
 		, "internal/runtime.mjs": runtime, "internal/table.json": table
 		, "internal/runner": read("runner")
