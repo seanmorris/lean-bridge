@@ -14,11 +14,16 @@ The [interactive demos](../demos/) use generated npm packages. The [adoption gui
 
 The project has tested the release archives in clean applications across 17 language and runtime configurations. The [cross-language test plan](architecture/cross-language-authoring.md) lists the checks for each family of Lean types.
 
-## In progress
+## Recursive generics, dictionaries and Views
 
-### Lean compiler upgrade
+The [type identity design](architecture/cross-language-authoring.md#portable-type-identity)
+and implementation plan are approved. As of 30 December 2026, local builds
+on Linux x86-64 have passed the copy, dictionary and live View checks in
+Node.js, strict TypeScript and C11. The packages are experimental. Existing
+release APIs and installation instructions are unchanged.
 
-We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
+The next step is to test generated Ticket and YAML companions in Chromium,
+Firefox and WebKit, including React cleanup and worker replacement.
 
 ### Scoped Views in JavaScript and TypeScript
 
@@ -27,15 +32,45 @@ now share lifetime checks for borrowed children. Both let callers reuse a
 child, retain it independently or copy its data. These experimental adapters
 are optional. Existing copy APIs stay available.
 
-We tested installed packages in Node, Chromium, Firefox and WebKit. In the
+The example adapters ran in Node, Chromium, Firefox and WebKit. In the
 [local comparisons](../demos/ticket-views/README.md#local-measurements),
 reusing a Ticket saved time across eight reads. For YAML, a View was faster
 for one key and a copy was faster for the whole mapping.
 
-Next, the Lean compiler needs to verify string-keyed dictionaries and
-distinguish explicitly declared dictionaries from ordinary arrays of pairs.
-Then we can generate typed View operations, check edits against the original
-Lean constraints and test each additional runtime with installed packages.
+A separate Linux experiment generated live operations for seven selected
+results. It checked that closing a parent expires its borrowed children,
+retained children stay usable and rejected edits preserve the original.
+The [ownership guide](concepts/ownership.md#when-to-copy-a-collection)
+compares reading a single child with taking a snapshot of the whole tree.
+
+### Implementation milestones
+
+A tree can contain an `Entries Tree` field. The compiler has to recognize
+the same tree when it follows that field. Whether callers can look up its
+entries by key depends on a separate choice by the author.
+
+| Milestone | Status | Evidence and remaining work |
+| --- | --- | --- |
+| M1. Record compatibility | Passed | Rebuilt the baseline and replayed existing clients against relocated packages. |
+| M2. Identify concrete Lean types | Passed | The experimental checker represented 18 of 23 declarations and rejected five. It distinguishes `Chain Nat` from `Chain String` and rejects unbounded growth. |
+| M3. Preserve public names | Passed | Ordinary and reviewed inputs agreed on 26 declarations and 43 concrete types. Source checks covered 17 profiles. |
+| M4. Test copies | Passed on Linux | Installed Node.js, strict TypeScript and C11 callers preserved public wrappers and recovered after rejected calls. |
+| M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
+| M6. Test generated Views | In progress | Four clean Linux installations passed borrowing, retention, pass-back, immutable edits and cleanup checks. Generated browser, React and worker clients still need verification. |
+| M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. Keep the wrappers and the limit of 128 value levels. |
+| M8. Check all 17 consumer profiles | Pending | Install both ordinary and independently reviewed packages for each profile. Record separate results for copies, dictionaries and live Views. |
+
+Each Linux build started from ordinary Lean exports or an independently
+reviewed interface. Each route reproduced its own archives byte for byte
+on the same toolchain. Source checks for other profiles establish how
+names are generated. Each profile still needs its own installation tests
+for these capabilities.
+
+## In progress
+
+### Lean compiler upgrade
+
+We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
 
 ### Library pilots
 
