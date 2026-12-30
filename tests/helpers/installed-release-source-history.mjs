@@ -47,7 +47,7 @@ const transitions = () => {
 	for(const update of [...isolation.updates].reverse())
 		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
 	const upgradeBytes = readFileSync(new URL("../../" + leanUpgradeHistoryPath, import.meta.url));
-	assert.equal(sha256(upgradeBytes), "2d1c3de049241bb33fa20d9137aa5aec25334f7fa6fc07d24092264c7cf9a080");
+	assert.equal(sha256(upgradeBytes), "065c35eba4f5d4a3b1a92d3331890fefbfdb5446da37c053b5731aeb35a67772");
 	const upgrade = JSON.parse(upgradeBytes);
 	assert.equal(upgrade.schemaVersion, 1);
 	for(const update of upgrade.updates.toReversed())
