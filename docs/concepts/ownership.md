@@ -83,6 +83,23 @@ The installed clients tested these lifetimes with both authoring routes.
 See the [native installation results](../roadmap.md#native-installation-checks)
 for the scope of the experiment.
 
+## Wasmtime sessions
+
+In the experimental WIT/WASI client, open a session on the thread that
+will use it. The session owns the compiled component and the Lean Views.
+Each call gets a separate Wasmtime store. The resource passed to that
+call is valid only in its store.
+
+Use `wit_retain_view` before closing a root if you need its child later.
+Call `wit_close_view` for each owner and `wit_dispose` for the session.
+A detached snapshot owns its data and stays readable after disposal.
+Clear it with its generated helper. During a visit, finish the callback
+before making another call or closing the session. Reentry returns
+`VO_BUSY`.
+
+The [installation checks](../roadmap.md#wit-and-wasmtime) cover resource
+transfer, expired children and cleanup after failed calls.
+
 ## Keep a View in its worker
 
 In the generated browser experiment, a dedicated worker owns the live
