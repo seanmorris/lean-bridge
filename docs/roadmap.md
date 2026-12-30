@@ -86,11 +86,19 @@ entries by key depends on a separate choice by the author.
 | M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
 | M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React and worker tests in three browser engines. |
 | M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. Keep the wrappers and the limit of 128 value levels. |
-| M8. Check all 17 consumer profiles | In progress | C, C++ and Rust passed the first installation checks on both routes. The full review covers 34 combinations of profile and route. |
+| M8. Check all 17 consumer profiles | In progress | C, C++ and Rust passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. View cleanup has a known limit. The full review covers 34 combinations of profile and route. |
 
 The native builds reproduced each route’s archives byte for byte on the
 same toolchain. The tests ran offline after the build directories were
 removed.
+
+The PHP command-line tests loaded the same libraries through FFI on
+both routes. Strict and weak callers agreed on all 26 copied operations,
+three dictionary projections and seven live View sites. Normal returns
+and guarded exceptions released their Views. Exiting or running out of
+memory inside a callback left a View pinned until the process ended.
+This limits PHP FFI use with callbacks. Zend and 32-bit PHP-Wasm need
+separate checks for this example.
 
 ## In progress
 
