@@ -37,6 +37,8 @@ The [workload](timing.c) uses a tree with 128 leaves numbered 1 through 128. It 
 - For one leaf, compare copying the tree, creating a fresh root and reading a child, and reading a child on an existing root. All three return 64. Reading from the existing root won in all 18 processes.
 - For a complete scan, compare copying the tree, snapshotting the existing root once, and reading every child separately. All three sum to 8,256. One snapshot won in all 18 processes.
 
+During a [replay from the ZIP](replay-times.md), documentation checks shared the two CPUs. Reading one leaf on an existing root was fastest in all 18 processes. For full scans, one snapshot was fastest in 16 processes and copying was fastest in 2. Both tables report microseconds.
+
 Creating and disposing the existing root are outside the warm read measurements. These are low-priority runs on two shared CPUs. They do not measure application speedups, heap retention or the cost of opening a new process.
 
 ## Replay

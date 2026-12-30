@@ -18,9 +18,9 @@ Select an entry for the results file, release record, package digests and replay
 
 The [C, C++ and Rust guide](native/README.md) covers both library orders, compiler refusals, failure recovery and the single shared Lean runtime. Across 54 processes, borrowing one child was fastest in 52 single-leaf tests. Copying was fastest in 45 full scans. A single snapshot won the other nine. [Raw observations and medians](native/times.md) describe this machine and fixture.
 
-The [WIT/WASI guide](wit/README.md) covers typed node tables, resource lifetimes, post-return and disposable stores. Both routes passed in both library orders. The [18 timing runs](wit/times.md) favored an existing root for one leaf and a single snapshot for all 128 leaves.
+The [WIT/WASI guide](wit/README.md) covers typed node tables, resource lifetimes, post-return and disposable stores. Both routes passed in both library orders. The [first 18 timing runs](wit/times.md) favored an existing root for one leaf and a single snapshot for all 128 leaves. In a [second run](wit/replay-times.md), copying won 2 of the 18 full scans.
 
-The [PHP CLI guide](php/README.md) covers strict and weak callers, layout, shutdown and stack controls. Each route and typing mode recorded 1,829 checks, including 351 expected refusals. PHP 8.5.10 and 8.2.35 agreed. A separate replay on 8.5.10 and 8.2.36 reproduced the same behavior. Guarded exceptions released their Views. A jump out of the callback can bypass native cleanup. The PHP-only deep-array control can also crash a disposable process with a small Fiber stack.
+The [PHP CLI guide](php/README.md) covers strict and weak callers, layout, shutdown and stack controls. Each route and typing mode recorded 1,829 checks, including 351 expected refusals. PHP 8.5.10 and 8.2.35 agreed. A separate replay on 8.5.10 and 8.2.36 reproduced the same behavior. The FFI client catches exceptions in the callback so the library can unpin the View before the client rethrows the exception. Calling `exit` or exhausting memory inside the callback bypasses native cleanup. The PHP-only deep-array control can also crash a disposable process with a small Fiber stack.
 
 Zend needs independent diagnostics. PHP-Wasm needs a 32-bit producer for the same fixture, followed by startup and lazy-loading tests. The remaining host packages stay open under #2641.
 
