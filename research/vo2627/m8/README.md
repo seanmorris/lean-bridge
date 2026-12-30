@@ -44,7 +44,7 @@ The [PHP FFI client](php/README.md) retains a temporary owner, then calls user c
 
 The [Zend comparison](php-replay/README.md) covered 6 operations and 2 View sites on PHP 8.5.10. Unloading the extension at shutdown ended 81 of 400 processes with a signal in the archive replay. Keeping it loaded with `-z nodelete` let all 400 finish normally. The FFI entries in the matrix retain their original scope.
 
-The [PHP-Wasm installation](php-wasm/README.md) uses the eight real [Std initializers](wasm-std/README.md). Each route passed 2,402 checks with startup and lazy loading, including 369 expected refusals. A number above 2,147,483,647 travels as decimal text. Load extensions before a visit. A fatal error may require replacing the instance.
+The [PHP-Wasm installation](php-wasm/README.md) uses the eight real [Std initializers](wasm-std/README.md). In [headless Chromium](php-wasm-browser/README.md), both routes produced the same results as Node.js. Each route passed 2,402 checks with startup and lazy loading, including 369 expected refusals. Use a secure context for the browser client. A number above 2,147,483,647 travels as decimal text. Load extensions before a visit. A fatal error may require replacing the instance.
 
 ## Replay from this directory
 
@@ -65,6 +65,7 @@ python3 wasm-std/build.py check
 bash browser/run.sh check
 bash node/run.sh check
 bash php-wasm/run.sh check
+bash php-wasm-browser/run.sh check
 python3 access.py
 python3 managed-costs/run.py
 python3 footprint/check.py
@@ -86,6 +87,7 @@ bash jvm/run.sh install
 bash browser/run.sh install
 bash node/run.sh install
 bash php-wasm/run.sh replay
+bash php-wasm-browser/run.sh replay
 PHP=/app/.toolchains/php-8.5.10-ffi/bin/php PHP_OTHER=/usr/bin/php bash php-install.sh
 ```
 

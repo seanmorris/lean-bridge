@@ -68,6 +68,8 @@ for profile in profiles:
             assert len(paths) == count
             if folder=="php":
                 paths += ["php-recovery/SHA256SUMS",f"php-recovery/validate/{route}.json"]
+            else:
+                paths += [f"php-wasm-browser/evidence/{route}.json", f"php-wasm-browser/evidence/{route}-host.json"]
         for path in paths:
             if path.endswith(".json"):
                 assert read(path)

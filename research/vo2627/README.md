@@ -15,6 +15,8 @@
 | [M7](m7/README.md) | Physical conversion and depth boundaries | Retain wrappers and depth 128 |
 | [M8](m8/README.md) | Qualification across 17 installed profiles and two authoring routes | In progress |
 
+The [PHP-Wasm browser comparison](m8/php-wasm-browser/README.md) checks the same two packages on Node.js and headless Chromium 151. The browser client needs a secure context.
+
 The [release review](m8/review.md) covers 34 route decisions and the [dependency rehearsal](m8/yaml-next/README.md). All 102 installation entries pass. Keep M8 open for application budgets, memory attribution and recovery. Keep the L4YAML pin pending upstream review. The [installed writer study](m8/yaml-next/installed/README.md) tests the proposed fix in Node, three browser engines and CPython.
 
 ## Run the checks
@@ -37,6 +39,7 @@ bash m8/jvm/run.sh check
 bash m8/browser/run.sh check
 bash m8/node/run.sh check
 bash m8/php-wasm/run.sh check
+bash m8/php-wasm-browser/run.sh check
 python3 m8/access.py
 python3 m8/managed-costs/run.py
 python3 m8/footprint/check.py

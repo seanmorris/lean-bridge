@@ -106,11 +106,18 @@ def observe(profile, route, capability):
                 suite["runs"] != ["startup strict","startup weak","lazy strict","lazy weak"] or suite["live"] != 0 or
                 (suite["checks"],suite["rejected"]) != {"copies":(624,90),"dictionaries":(180,29),"views":(1025,232)}[kind]):
             raise ValueError("PHP-Wasm installation")
+        browser = f"php-wasm-browser/evidence/{route}"
+        host = read(browser+"-host.json")
+        if (digest(source) != digest(browser+".json") or host["route"] != route or
+                host["browser"]["name"] != "chromium" or not host["browser"]["headless"] or
+                not host["browser"]["secureContext"] or host["insecureOrigin"]["secureContext"] or
+                host["phpBinary"] != read(f"php-wasm/evidence/{route}-host.json")["phpBinary"]):
+            raise ValueError("PHP-Wasm browser coverage")
         status = "PHP-Wasm"
         package = " ".join(release["archives"][k] for k in ("sdk.tgz","runtime.tgz"))
-        replay = "bash php-wasm/run.sh replay"
-        detail = (f'{suite["checks"]:,} checks including {suite["rejected"]} refusals. PHP 8.4.1 on wasm32, '
-                  'strict and weak callers, startup and lazy loading. ')
+        replay = "bash php-wasm/run.sh replay && bash php-wasm-browser/run.sh replay"
+        detail = (f'{suite["checks"]:,} checks including {suite["rejected"]} refusals. PHP 8.4.1 on wasm32 in Node.js and headless Chromium, '
+                  'strict and weak callers, startup and lazy loading. Use a secure browser context. ')
         detail += ("Load extensions before a visit and retire the instance after a fatal error."
                    if kind == "views" else "Use decimal strings above 2,147,483,647.")
 
