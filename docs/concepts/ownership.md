@@ -40,6 +40,7 @@ These experimental APIs vary by language. Use the guide for your caller.
 - [C, C++, and Rust](#native-view-lifetimes)
 - [Python](#python-view-sessions), [Ruby](#ruby-view-sessions), and [Perl](#perl-view-sessions)
 - [.NET, Java, and Kotlin](#managed-view-sessions)
+- [Native PHP and PHP-Wasm](#php-view-sessions)
 - [WIT/WASI through Wasmtime](#wasmtime-sessions)
 
 ## Borrow a child View
@@ -261,6 +262,42 @@ Use the SDK that matches the JAR. Load a single route in each process.
 If a visit callback throws, all three packages wait for native cleanup
 before passing the exception back to the caller. The caller can then
 read the View again or close it.
+
+## PHP View sessions
+
+In the [installed PHP experiments](../roadmap.md#installed-php-clients),
+load the matching `Vo.php` client first. Pass the installed package
+directory as `$directory`. The snapshot here is a PHP array. It survives
+both the owner and the session.
+
+```php
+$views = new \Vo\Views(new \Vo\Package($directory));
+try {
+    $root = $views->root(\Vo\Views::TREE, [
+        'kind' => 'children',
+        'xs' => [['kind' => 'leaf', 'n' => 17]],
+    ]);
+    $child = $views->child($root, 0);
+    $snapshot = $views->snapshot($child, 'tree');
+    $child->close();
+    $root->close();
+} finally {
+    $views->destroy();
+}
+echo $snapshot['n']; // 17
+```
+
+In native PHP, call `$views->visit($root, $callback)` while the root
+is open. The FFI client holds a temporary owner for the visit.
+A direct callback through `vo_visit` can strand a native pin if PHP
+exits or exhausts memory. Keep the native libraries loaded for the
+whole process.
+
+In PHP-Wasm, load both extensions before starting a visit. On this
+32-bit build, pass natural numbers above 2,147,483,647 as decimal
+strings. Use `JSON_BIGINT_AS_STRING` when reading large JSON integers.
+Close sessions before refreshing the request. Retire the instance after
+a fatal error that prevents cleanup.
 
 ## Wasmtime sessions
 

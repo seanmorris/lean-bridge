@@ -26,7 +26,9 @@ The installed Wasm package passed the recursive tree and dictionary
 tests in a browser page, a React component, and a dedicated worker.
 Chromium, Firefox, and WebKit ran both authoring routes. The installation
 review tracks copies, dictionaries, and live Views separately for each of
-17 profiles on two authoring routes.
+17 profiles on two authoring routes. All 102 entries now have passing
+installed examples. The wider review of failure recovery, memory use,
+and performance remains open.
 
 The [View objects guide](concepts/ownership.md#view-objects) explains
 when a child expires, how to retain it, and when to take a snapshot.
@@ -47,6 +49,20 @@ results. When a caller closed the parent, borrowed children expired and
 retained children stayed usable. Rejected edits preserved the original.
 The [ownership guide](concepts/ownership.md#when-to-copy-a-collection)
 compares reading a single child with taking a snapshot of the whole tree.
+
+### Installed Node.js and TypeScript clients
+
+For both routes, the Node.js client and the independently compiled
+strict TypeScript client ran the copy, dictionary, and View suites in
+both import orders. Each installation moved before the tests ran.
+Each client could still use the 26 original copy operations. TypeScript
+rejected 35 invalid uses across the three suites.
+
+With a 128-leaf tree already in Lean, borrowing a child had the lowest
+median for reading the last leaf. Taking one snapshot had the lowest
+median for a full scan. The timings include closing borrowed children.
+The measurements tracked the Node.js process and the separate View
+process through shutdown.
 
 ### Generated browser companions
 
@@ -78,6 +94,10 @@ current result. The worker test sent a snapshot to the page, terminated
 the worker with an open root, and ran the suites in a new worker.
 Browser reflection can invoke Proxy traps. Use plain records and arrays
 for dictionary inputs.
+
+For a scan of 128 leaves, moving the same child reads from 128 serial
+requests into one worker request reduced the median in all six tests.
+Taking a single snapshot was faster still. These are local observations.
 
 ### Native installation checks
 
@@ -173,22 +193,31 @@ entries by key depends on a separate choice by the author.
 | M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
 | M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React, and worker tests in three browser engines. |
 | M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. The packages retain the wrappers and the limit of 128 value levels. |
-| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, Python, Ruby, Perl, .NET, Java, Kotlin, and WIT/WASI passed the first installation checks on both routes. The browser, React, and worker callers passed all three suites. PHP-Wasm still needs the full installed suites. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
+| M8. Check all 17 consumer profiles | In progress | All 34 combinations of profile and authoring route passed installed copy, dictionary, and View tests. The remaining review checks host limits, fault recovery, performance, and memory. |
 
 Two native builds of each route produced identical archives with the
 same toolchain. The tests ran offline after the build directories were
 removed.
 
-On both routes, strict and weak PHP callers agreed on 26 copy operations,
-3 dictionary projections, and 7 live View sites. Each mode passed 1,025
-View checks per route. The PHP FFI client catches exceptions inside a
-visit callback so the native library can unpin the View before the client
-rethrows the exception.
+### Installed PHP clients
 
-Do not call `exit` inside a visit callback. In the PHP CLI tests, calling
-`exit` or exhausting memory inside the callback left a View pinned until
-the process ended. The 32-bit PHP-Wasm build still needs separate
-installation and cleanup tests.
+The [PHP View example](concepts/ownership.md#php-view-sessions)
+shows how to keep a snapshot after closing the session.
+Strict and weak callers exercised 26 copy operations, 5 dictionary
+operations, and 7 View sites on both routes.
+
+On 64-bit Linux, PHP 8.5.10 and 8.2.36 each passed 1,829 checks per mode,
+route, and library order. The FFI client retains a temporary owner and
+returns from the native call before invoking PHP. The client released
+that owner even when the callback called `exit(9)`, exhausted memory,
+or threw an uncaught exception. The direct FFI callback controls still
+left the context busy.
+
+The separate 32-bit package ran on PHP 8.4.1 in PHP-Wasm 0.1.0 under
+Node.js. Each route passed 2,402 checks, including 369 expected refusals.
+The tests covered loading at startup and through `dl()`. Load the
+extensions before a visit. Loading one inside a visit stopped the Wasm
+instance. A request refresh can keep native state alive.
 
 ### PHP extension diagnostics
 
