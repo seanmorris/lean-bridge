@@ -1,0 +1,986 @@
+{
+  "schemaVersion": 4,
+  "component": {
+    "id": "yamlviews@0.1.0",
+    "name": "yamlviews",
+    "version": "0.1.0"
+  },
+  "producers": [
+    {
+      "id": "yamlViewsReview",
+      "adapter": "independent-yaml-views-contract",
+      "adapterVersion": 1,
+      "tool": "YamlViews contract review",
+      "toolVersion": "1",
+      "extensions": {}
+    }
+  ],
+  "aggregatePolicy": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  },
+  "types": [
+    {
+      "id": "lean:L4YAML.Schema.FloatValue",
+      "name": "FloatValue",
+      "kind": "variant",
+      "representation": "copied",
+      "mutability": "immutable",
+      "typeParameters": [],
+      "fields": [],
+      "cases": [
+        {
+          "name": "finite",
+          "fields": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "primitive",
+                "name": "float64"
+              },
+              "mutability": "immutable",
+              "documentation": {
+                "summary": "The number.",
+                "details": ""
+              }
+            }
+          ],
+          "documentation": {
+            "summary": "An ordinary number.",
+            "details": ""
+          }
+        },
+        {
+          "name": "inf",
+          "fields": [
+            {
+              "name": "positive",
+              "type": {
+                "kind": "primitive",
+                "name": "bool"
+              },
+              "mutability": "immutable",
+              "documentation": {
+                "summary": "True for positive infinity.",
+                "details": ""
+              }
+            }
+          ],
+          "documentation": {
+            "summary": "An infinity.",
+            "details": ""
+          }
+        },
+        {
+          "name": "nan",
+          "fields": [],
+          "documentation": {
+            "summary": "Not a number.",
+            "details": ""
+          }
+        }
+      ],
+      "target": null,
+      "resource": null,
+      "callable": null,
+      "host": null,
+      "aggregate": null,
+      "documentation": {
+        "summary": "A YAML float, with infinity and NaN kept apart.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "L4YAML.Schema.FloatValue",
+        "extensions": {}
+      },
+      "assurance": []
+    },
+    {
+      "id": "lean:L4YAML.Schema.YamlType",
+      "name": "YamlType",
+      "kind": "variant",
+      "representation": "copied",
+      "mutability": "immutable",
+      "typeParameters": [],
+      "fields": [],
+      "cases": [
+        {
+          "name": "null",
+          "fields": [],
+          "documentation": {
+            "summary": "The null value.",
+            "details": ""
+          }
+        },
+        {
+          "name": "bool",
+          "fields": [
+            {
+              "name": "b",
+              "type": {
+                "kind": "primitive",
+                "name": "bool"
+              },
+              "mutability": "immutable",
+              "documentation": {
+                "summary": "The boolean.",
+                "details": ""
+              }
+            }
+          ],
+          "documentation": {
+            "summary": "A boolean.",
+            "details": ""
+          }
+        },
+        {
+          "name": "int",
+          "fields": [
+            {
+              "name": "n",
+              "type": {
+                "kind": "primitive",
+                "name": "int"
+              },
+              "mutability": "immutable",
+              "documentation": {
+                "summary": "The integer.",
+                "details": ""
+              }
+            }
+          ],
+          "documentation": {
+            "summary": "An integer of any size.",
+            "details": ""
+          }
+        },
+        {
+          "name": "float",
+          "fields": [
+            {
+              "name": "f",
+              "type": {
+                "kind": "named",
+                "id": "lean:L4YAML.Schema.FloatValue"
+              },
+              "mutability": "immutable",
+              "documentation": {
+                "summary": "The float.",
+                "details": ""
+              }
+            }
+          ],
+          "documentation": {
+            "summary": "A float.",
+            "details": ""
+          }
+        },
+        {
+          "name": "str",
+          "fields": [
+            {
+              "name": "s",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              },
+              "mutability": "immutable",
+              "documentation": {
+                "summary": "The text.",
+                "details": ""
+              }
+            }
+          ],
+          "documentation": {
+            "summary": "A string.",
+            "details": ""
+          }
+        },
+        {
+          "name": "seq",
+          "fields": [
+            {
+              "name": "items",
+              "type": {
+                "kind": "apply",
+                "constructor": "array",
+                "arguments": [
+                  {
+                    "kind": "named",
+                    "id": "lean:L4YAML.Schema.YamlType"
+                  }
+                ]
+              },
+              "mutability": "immutable",
+              "documentation": {
+                "summary": "The items in order.",
+                "details": ""
+              }
+            }
+          ],
+          "documentation": {
+            "summary": "A sequence.",
+            "details": ""
+          }
+        },
+        {
+          "name": "map",
+          "fields": [
+            {
+              "name": "pairs",
+              "type": {
+                "kind": "apply",
+                "constructor": "array",
+                "arguments": [
+                  {
+                    "kind": "apply",
+                    "constructor": "tuple",
+                    "arguments": [
+                      {
+                        "kind": "named",
+                        "id": "lean:L4YAML.Schema.YamlType"
+                      },
+                      {
+                        "kind": "named",
+                        "id": "lean:L4YAML.Schema.YamlType"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "mutability": "immutable",
+              "documentation": {
+                "summary": "The key and value pairs in order.",
+                "details": ""
+              }
+            }
+          ],
+          "documentation": {
+            "summary": "A mapping.",
+            "details": ""
+          }
+        }
+      ],
+      "target": null,
+      "resource": null,
+      "callable": null,
+      "host": null,
+      "aggregate": null,
+      "documentation": {
+        "summary": "A resolved YAML value, copied whole.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "L4YAML.Schema.YamlType",
+        "extensions": {}
+      },
+      "assurance": []
+    },
+    {
+      "id": "lean:YamlViews.Root",
+      "name": "Root",
+      "kind": "resource",
+      "representation": "identity",
+      "mutability": "read",
+      "typeParameters": [],
+      "fields": [],
+      "cases": [],
+      "target": null,
+      "resource": {
+        "kindId": "resource:YamlViews.Root",
+        "disposal": "required",
+        "fallback": "queued-finalizer",
+        "cycles": "explicit-cut"
+      },
+      "callable": null,
+      "host": null,
+      "aggregate": null,
+      "documentation": {
+        "summary": "A live YAML value held in Lean.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.Root",
+        "extensions": {}
+      },
+      "assurance": []
+    }
+  ],
+  "declarations": [
+    {
+      "id": "lean:YamlViews.openStream",
+      "name": "openStream",
+      "kind": "function",
+      "owner": null,
+      "overloadKey": "YamlViews.openStream",
+      "typeParameters": [],
+      "receiver": null,
+      "parameters": [
+        {
+          "name": "input",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "ownership": "copy",
+          "lifetime": null,
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        }
+      ],
+      "result": {
+        "type": {
+          "kind": "apply",
+          "constructor": "result",
+          "arguments": [
+            {
+              "kind": "named",
+              "id": "lean:YamlViews.Root"
+            },
+            {
+              "kind": "primitive",
+              "name": "string"
+            }
+          ]
+        },
+        "ownership": "lease",
+        "lifetime": {
+          "scope": "explicit",
+          "anchor": null
+        }
+      },
+      "mutability": "immutable",
+      "effects": [
+        "allocates"
+      ],
+      "failure": {
+        "mode": "none",
+        "errors": [],
+        "unexpected": "poison-runtime"
+      },
+      "resultMode": "value",
+      "capabilities": [],
+      "assurance": [],
+      "documentation": {
+        "summary": "Parse a YAML stream and hold its documents as one live sequence.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.openStream",
+        "extensions": {}
+      }
+    },
+    {
+      "id": "lean:YamlViews.kind",
+      "name": "kind",
+      "kind": "function",
+      "owner": null,
+      "overloadKey": "YamlViews.kind",
+      "typeParameters": [],
+      "receiver": null,
+      "parameters": [
+        {
+          "name": "root",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        }
+      ],
+      "result": {
+        "type": {
+          "kind": "primitive",
+          "name": "string"
+        },
+        "ownership": "copy",
+        "lifetime": null
+      },
+      "mutability": "immutable",
+      "effects": [
+        "reads-resource"
+      ],
+      "failure": {
+        "mode": "none",
+        "errors": [],
+        "unexpected": "poison-runtime"
+      },
+      "resultMode": "value",
+      "capabilities": [],
+      "assurance": [],
+      "documentation": {
+        "summary": "Name the kind of the value a root holds.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.kind",
+        "extensions": {}
+      }
+    },
+    {
+      "id": "lean:YamlViews.size",
+      "name": "size",
+      "kind": "function",
+      "owner": null,
+      "overloadKey": "YamlViews.size",
+      "typeParameters": [],
+      "receiver": null,
+      "parameters": [
+        {
+          "name": "root",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        }
+      ],
+      "result": {
+        "type": {
+          "kind": "primitive",
+          "name": "nat"
+        },
+        "ownership": "copy",
+        "lifetime": null
+      },
+      "mutability": "immutable",
+      "effects": [
+        "reads-resource"
+      ],
+      "failure": {
+        "mode": "none",
+        "errors": [],
+        "unexpected": "poison-runtime"
+      },
+      "resultMode": "value",
+      "capabilities": [],
+      "assurance": [],
+      "documentation": {
+        "summary": "Count the items of a sequence or the pairs of a mapping.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.size",
+        "extensions": {}
+      }
+    },
+    {
+      "id": "lean:YamlViews.child",
+      "name": "child",
+      "kind": "function",
+      "owner": null,
+      "overloadKey": "YamlViews.child",
+      "typeParameters": [],
+      "receiver": null,
+      "parameters": [
+        {
+          "name": "root",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        },
+        {
+          "name": "index",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          },
+          "ownership": "copy",
+          "lifetime": null,
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        }
+      ],
+      "result": {
+        "type": {
+          "kind": "apply",
+          "constructor": "option",
+          "arguments": [
+            {
+              "kind": "named",
+              "id": "lean:YamlViews.Root"
+            }
+          ]
+        },
+        "ownership": "lease",
+        "lifetime": {
+          "scope": "explicit",
+          "anchor": null
+        }
+      },
+      "mutability": "immutable",
+      "effects": [
+        "reads-resource",
+        "allocates"
+      ],
+      "failure": {
+        "mode": "none",
+        "errors": [],
+        "unexpected": "poison-runtime"
+      },
+      "resultMode": "value",
+      "capabilities": [],
+      "assurance": [],
+      "documentation": {
+        "summary": "Take the item or the pair value at a position.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.child",
+        "extensions": {}
+      }
+    },
+    {
+      "id": "lean:YamlViews.keyAt",
+      "name": "keyAt",
+      "kind": "function",
+      "owner": null,
+      "overloadKey": "YamlViews.keyAt",
+      "typeParameters": [],
+      "receiver": null,
+      "parameters": [
+        {
+          "name": "root",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        },
+        {
+          "name": "index",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          },
+          "ownership": "copy",
+          "lifetime": null,
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        }
+      ],
+      "result": {
+        "type": {
+          "kind": "apply",
+          "constructor": "option",
+          "arguments": [
+            {
+              "kind": "named",
+              "id": "lean:YamlViews.Root"
+            }
+          ]
+        },
+        "ownership": "lease",
+        "lifetime": {
+          "scope": "explicit",
+          "anchor": null
+        }
+      },
+      "mutability": "immutable",
+      "effects": [
+        "reads-resource",
+        "allocates"
+      ],
+      "failure": {
+        "mode": "none",
+        "errors": [],
+        "unexpected": "poison-runtime"
+      },
+      "resultMode": "value",
+      "capabilities": [],
+      "assurance": [],
+      "documentation": {
+        "summary": "Take the key of the pair at a position.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.keyAt",
+        "extensions": {}
+      }
+    },
+    {
+      "id": "lean:YamlViews.lookup",
+      "name": "lookup",
+      "kind": "function",
+      "owner": null,
+      "overloadKey": "YamlViews.lookup",
+      "typeParameters": [],
+      "receiver": null,
+      "parameters": [
+        {
+          "name": "root",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        },
+        {
+          "name": "key",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "ownership": "copy",
+          "lifetime": null,
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        }
+      ],
+      "result": {
+        "type": {
+          "kind": "apply",
+          "constructor": "result",
+          "arguments": [
+            {
+              "kind": "apply",
+              "constructor": "option",
+              "arguments": [
+                {
+                  "kind": "named",
+                  "id": "lean:YamlViews.Root"
+                }
+              ]
+            },
+            {
+              "kind": "primitive",
+              "name": "string"
+            }
+          ]
+        },
+        "ownership": "lease",
+        "lifetime": {
+          "scope": "explicit",
+          "anchor": null
+        }
+      },
+      "mutability": "immutable",
+      "effects": [
+        "reads-resource",
+        "allocates"
+      ],
+      "failure": {
+        "mode": "none",
+        "errors": [],
+        "unexpected": "poison-runtime"
+      },
+      "resultMode": "value",
+      "capabilities": [],
+      "assurance": [],
+      "documentation": {
+        "summary": "Find the value under a string key of a mapping.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.lookup",
+        "extensions": {}
+      }
+    },
+    {
+      "id": "lean:YamlViews.withKey",
+      "name": "withKey",
+      "kind": "function",
+      "owner": null,
+      "overloadKey": "YamlViews.withKey",
+      "typeParameters": [],
+      "receiver": null,
+      "parameters": [
+        {
+          "name": "root",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        },
+        {
+          "name": "key",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "ownership": "copy",
+          "lifetime": null,
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        },
+        {
+          "name": "replacement",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        }
+      ],
+      "result": {
+        "type": {
+          "kind": "apply",
+          "constructor": "result",
+          "arguments": [
+            {
+              "kind": "named",
+              "id": "lean:YamlViews.Root"
+            },
+            {
+              "kind": "primitive",
+              "name": "string"
+            }
+          ]
+        },
+        "ownership": "lease",
+        "lifetime": {
+          "scope": "explicit",
+          "anchor": null
+        }
+      },
+      "mutability": "immutable",
+      "effects": [
+        "reads-resource",
+        "allocates"
+      ],
+      "failure": {
+        "mode": "none",
+        "errors": [],
+        "unexpected": "poison-runtime"
+      },
+      "resultMode": "value",
+      "capabilities": [],
+      "assurance": [],
+      "documentation": {
+        "summary": "Make a new mapping with one key set.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.withKey",
+        "extensions": {}
+      }
+    },
+    {
+      "id": "lean:YamlViews.withIndex",
+      "name": "withIndex",
+      "kind": "function",
+      "owner": null,
+      "overloadKey": "YamlViews.withIndex",
+      "typeParameters": [],
+      "receiver": null,
+      "parameters": [
+        {
+          "name": "root",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        },
+        {
+          "name": "index",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          },
+          "ownership": "copy",
+          "lifetime": null,
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        },
+        {
+          "name": "replacement",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        }
+      ],
+      "result": {
+        "type": {
+          "kind": "apply",
+          "constructor": "result",
+          "arguments": [
+            {
+              "kind": "named",
+              "id": "lean:YamlViews.Root"
+            },
+            {
+              "kind": "primitive",
+              "name": "string"
+            }
+          ]
+        },
+        "ownership": "lease",
+        "lifetime": {
+          "scope": "explicit",
+          "anchor": null
+        }
+      },
+      "mutability": "immutable",
+      "effects": [
+        "reads-resource",
+        "allocates"
+      ],
+      "failure": {
+        "mode": "none",
+        "errors": [],
+        "unexpected": "poison-runtime"
+      },
+      "resultMode": "value",
+      "capabilities": [],
+      "assurance": [],
+      "documentation": {
+        "summary": "Make a new sequence with one item replaced.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.withIndex",
+        "extensions": {}
+      }
+    },
+    {
+      "id": "lean:YamlViews.snapshot",
+      "name": "snapshot",
+      "kind": "function",
+      "owner": null,
+      "overloadKey": "YamlViews.snapshot",
+      "typeParameters": [],
+      "receiver": null,
+      "parameters": [
+        {
+          "name": "root",
+          "type": {
+            "kind": "named",
+            "id": "lean:YamlViews.Root"
+          },
+          "ownership": "borrow",
+          "lifetime": {
+            "scope": "call",
+            "anchor": null
+          },
+          "mutability": "immutable",
+          "optional": false,
+          "default": null
+        }
+      ],
+      "result": {
+        "type": {
+          "kind": "named",
+          "id": "lean:L4YAML.Schema.YamlType"
+        },
+        "ownership": "copy",
+        "lifetime": null
+      },
+      "mutability": "immutable",
+      "effects": [
+        "reads-resource"
+      ],
+      "failure": {
+        "mode": "none",
+        "errors": [],
+        "unexpected": "poison-runtime"
+      },
+      "resultMode": "value",
+      "capabilities": [],
+      "assurance": [],
+      "documentation": {
+        "summary": "Copy the whole value a root holds.",
+        "details": ""
+      },
+      "source": {
+        "producer": "yamlViewsReview",
+        "declaration": "YamlViews.snapshot",
+        "extensions": {}
+      }
+    }
+  ],
+  "errors": [],
+  "capabilities": [],
+  "assurance": [],
+  "documentation": {
+    "summary": "Reviewed live YAML values: open, read, edit and copy.",
+    "details": ""
+  }
+}

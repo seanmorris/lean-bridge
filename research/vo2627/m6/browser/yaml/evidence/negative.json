@@ -1,0 +1,312 @@
+{
+  "unchanged": "passes",
+  "refused": [
+    {
+      "name": "kind takes its root as a copy",
+      "layer": "schema",
+      "detail": "identity-ownership"
+    },
+    {
+      "name": "child returns a copy",
+      "layer": "schema",
+      "detail": "aggregate-ownership"
+    },
+    {
+      "name": "child returns a borrow",
+      "layer": "schema",
+      "detail": "borrow-lifetime"
+    },
+    {
+      "name": "keyAt keeps its lease for the call only",
+      "layer": "schema",
+      "detail": "lease-lifetime"
+    },
+    {
+      "name": "withKey takes ownership of the replacement",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[8].parameters[2].ownership"
+    },
+    {
+      "name": "snapshot returns a lease",
+      "layer": "schema",
+      "detail": "copied-ownership"
+    },
+    {
+      "name": "lookup cannot fail",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[3].result.type.constructor"
+    },
+    {
+      "name": "openStream cannot fail",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[4].result.type.kind"
+    },
+    {
+      "name": "withKey may find nothing",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[8].result.type.constructor"
+    },
+    {
+      "name": "withIndex fails with a number",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[7].result.type.arguments[1].name"
+    },
+    {
+      "name": "size returns text",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[5].result.type.name"
+    },
+    {
+      "name": "kind returns a number",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[2].result.type.name"
+    },
+    {
+      "name": "child takes a text position",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[0].parameters[1].type.name"
+    },
+    {
+      "name": "lookup takes a numeric key",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[3].parameters[1].type.name"
+    },
+    {
+      "name": "openStream takes a root",
+      "layer": "rules",
+      "detail": "lean:YamlViews.openStream"
+    },
+    {
+      "name": "keyAt takes one more position",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[1].parameters.length"
+    },
+    {
+      "name": "withIndex takes no replacement",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[7].parameters.length"
+    },
+    {
+      "name": "withKey takes its key first",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[8].parameters[0].type.kind"
+    },
+    {
+      "name": "snapshot returns a float",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases[5].fields[0].type.arguments[0].id"
+    },
+    {
+      "name": "snapshot is not exported",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations.length"
+    },
+    {
+      "name": "a private helper is exported",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations.length"
+    },
+    {
+      "name": "size names another declaration",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[1].id"
+    },
+    {
+      "name": "kind is exported under another name",
+      "layer": "comparison",
+      "detail": "bindingIr.declarations[2].name"
+    },
+    {
+      "name": "kind reads nothing",
+      "layer": "rules",
+      "detail": "lean:YamlViews.kind"
+    },
+    {
+      "name": "size allocates",
+      "layer": "rules",
+      "detail": "lean:YamlViews.size"
+    },
+    {
+      "name": "child allocates nothing",
+      "layer": "rules",
+      "detail": "lean:YamlViews.child"
+    },
+    {
+      "name": "lookup throws",
+      "layer": "schema",
+      "detail": "failure-errors"
+    },
+    {
+      "name": "kind is a method",
+      "layer": "schema",
+      "detail": "missing-receiver"
+    },
+    {
+      "name": "null and bool change places",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases[0].name"
+    },
+    {
+      "name": "a sequence names its items values",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases[5].fields[0].name"
+    },
+    {
+      "name": "an integer is a natural number",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases[2].fields[0].type.name"
+    },
+    {
+      "name": "an integer is 64 bits",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases[2].fields[0].type.name"
+    },
+    {
+      "name": "a mapping holds values only",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases[6].fields[0].type.arguments[0].kind"
+    },
+    {
+      "name": "a mapping key is text",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases[6].fields[0].type.arguments[0].arguments[0].kind"
+    },
+    {
+      "name": "a sequence is a list",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases[5].fields[0].type.constructor"
+    },
+    {
+      "name": "there is no float case",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases.length"
+    },
+    {
+      "name": "a string case is named text",
+      "layer": "comparison",
+      "detail": "bindingIr.types[1].cases[4].name"
+    },
+    {
+      "name": "a YAML value is owned",
+      "layer": "schema",
+      "detail": "invalid-type"
+    },
+    {
+      "name": "a YAML value is a record",
+      "layer": "schema",
+      "detail": "record-shape"
+    },
+    {
+      "name": "a YAML field can change",
+      "layer": "schema",
+      "detail": "invalid-value"
+    },
+    {
+      "name": "an infinity carries a number",
+      "layer": "comparison",
+      "detail": "bindingIr.types[0].cases[1].fields[0].type.name"
+    },
+    {
+      "name": "a finite float is 32 bits",
+      "layer": "comparison",
+      "detail": "bindingIr.types[0].cases[0].fields[0].type.name"
+    },
+    {
+      "name": "NaN carries a payload",
+      "layer": "comparison",
+      "detail": "bindingIr.types[0].cases[2].fields.length"
+    },
+    {
+      "name": "the float type has another name",
+      "layer": "comparison",
+      "detail": "bindingIr.types[0].id"
+    },
+    {
+      "name": "a root is copied data",
+      "layer": "schema",
+      "detail": "copied-ownership"
+    },
+    {
+      "name": "a root need not be released",
+      "layer": "schema",
+      "detail": "invalid-value"
+    },
+    {
+      "name": "a root has no fallback release",
+      "layer": "comparison",
+      "detail": "bindingIr.types[2].resource.fallback"
+    },
+    {
+      "name": "a root is another kind of resource",
+      "layer": "rules",
+      "detail": "lean:YamlViews.Root.resource.kindId"
+    },
+    {
+      "name": "a root can be written",
+      "layer": "rules",
+      "detail": "lean:YamlViews.Root"
+    },
+    {
+      "name": "a root rejects cycles",
+      "layer": "schema",
+      "detail": "invalid-value"
+    },
+    {
+      "name": "aggregates are owned outright",
+      "layer": "schema",
+      "detail": "invalid-value"
+    },
+    {
+      "name": "aggregates may hold cycles",
+      "layer": "schema",
+      "detail": "invalid-value"
+    },
+    {
+      "name": "the component has another version",
+      "layer": "comparison",
+      "detail": "bindingIr.component.id"
+    },
+    {
+      "name": "the component has another name",
+      "layer": "comparison",
+      "detail": "bindingIr.component.id"
+    },
+    {
+      "name": "the contract is version 3",
+      "layer": "schema",
+      "detail": "unsupported-schema"
+    },
+    {
+      "name": "the contract claims a capability",
+      "layer": "schema",
+      "detail": "invalid-type"
+    },
+    {
+      "name": "the contract declares an error",
+      "layer": "rules",
+      "detail": "errors"
+    },
+    {
+      "name": "the producer carries compiler evidence",
+      "layer": "rules",
+      "detail": "producers.yamlViewsReview.extensions"
+    },
+    {
+      "name": "a declaration carries compiler parameter names",
+      "layer": "rules",
+      "detail": "lean:YamlViews.kind.source.extensions"
+    }
+  ],
+  "layers": {
+    "schema": 17,
+    "rules": 9,
+    "comparison": 33
+  },
+  "allowed": [
+    "a parameter has another name",
+    "an operation has another description",
+    "a field has another description",
+    "the declarations come in another order",
+    "the effects come in another order"
+  ]
+}
