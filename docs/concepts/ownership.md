@@ -19,7 +19,6 @@ Reviewed native and managed packages can expose other resource wrappers. Use the
 The experimental [Ticket](../../demos/ticket-views/README.md) and
 [YAML](../../demos/lean-yaml/views/README.md) adapters let JavaScript and
 TypeScript callers read part of a Lean value while its owner is live.
-Choose what should survive the next step.
 
 | What you need | What to keep | What to release |
 | --- | --- | --- |
@@ -29,15 +28,16 @@ Choose what should survive the next step.
 
 In the [conditional Ticket lookup](../../demos/ticket-views/README.md#read-a-label-by-serial-number),
 each read calls Lean. Repeated calls to `scope.primary()` return the same
-child. Closing the scope releases its lease and leaves the caller’s Bundle
-usable. Closing the last shared Bundle owner or consuming it also expires
+child. Closing the scope releases its lease and leaves the caller's Bundle
+usable. Closing the last shared Bundle owner or consuming it expires
 the child. Retain the child before that happens if you need it later.
 
 In the [YAML example](../../demos/lean-yaml/README.md#plain-values-and-live-views),
-the parse result owns the stream. A named lookup borrows a child. An edit
-with `withKey` or `withIndex` passes a live replacement back to Lean and
-returns a new owner. Dispose both owners in `finally` blocks. The original
-remains readable until you dispose it. Keep live Views in their own worker.
+the parse result owns the stream and a named lookup borrows a child.
+When you call `withKey` or `withIndex`, Lean receives a live replacement
+and returns a new owner. You can still read the original until you dispose
+it. Dispose both owners in `finally` blocks and keep live Views in their
+original worker.
 
 ### When to copy a collection
 
@@ -49,8 +49,7 @@ In one local Node.js test with a 128-item YAML sequence, parsing and reading
 one item took 1.05 ms through a View and 1.57 ms with a copy. Reading all
 128 items through separate snapshots took 14.97 ms. Copying the result took
 1.54 ms and taking one array snapshot took 1.69 ms. These medians include
-parsing and, for Views, disposal. The best choice depends on how much of
-the result you read.
+parsing and, for Views, disposal.
 
 A separate experiment used a generated View over a 128-leaf tree in Node
 on Linux x86-64. Reading one leaf took 0.80–1.03 ms across four batches.
@@ -73,9 +72,10 @@ the root is still open. The retained child has its own owner.
 - In C, close a handle by address and clear a detached snapshot with its
   matching typed helper. A read through an expired handle returns `VO_STALE`.
 - In C++, move the View to transfer responsibility for cleanup. The wrapper
-  prevents copying a live handle. Destruction releases it during exception
-  unwinding. An expired borrow raises an error on use.
-- In Rust, a borrowed child keeps the root borrowed until the child drops.
+  prevents copying a live handle. The destructor releases the handle on
+  normal scope exit and during exception unwinding. The wrapper throws
+  if you use an expired borrow.
+- In Rust, a borrowed child keeps the root borrowed until the child is dropped.
   The compiler rejects a caller that drops the root first. A retained
   child can outlive the root within the same session.
 
@@ -98,7 +98,7 @@ before making another call or closing the session. Reentry returns
 `VO_BUSY`.
 
 The [installation checks](../roadmap.md#wit-and-wasmtime) cover resource
-transfer, expired children and cleanup after failed calls.
+transfer, expired children, and cleanup after failed calls.
 
 ## Keep a View in its worker
 
@@ -107,16 +107,17 @@ Ticket or YAML resource. Send a snapshot to the page when you need plain
 data. Keep a borrowed child only while its owner is open. Call `retain()`
 to give it an independent lifetime within the same worker.
 
-An already cancelled request fails before the client sends a message,
-even for a cached read. Cancelling an in-flight request or hitting a
-timeout retires the connection. All outstanding requests fail. Start
-a new worker and open a new root before trying again. A handle from
-the old connection cannot address the new worker.
+If a request is already canceled, the client rejects it before sending a
+message, even for a cached read. Canceling a pending request or reaching
+a timeout retires the connection and fails all outstanding requests.
+To retry, start a new worker and open a new root. The new worker rejects
+handles from the old connection.
 
 In React, create the owner inside the effect. On cleanup, abort pending
-work, dispose the owner and close the connection. In the Ticket and YAML
-tests, each effect mounted three times. The middle request was still
-pending at cleanup. Only the first and last results reached the page.
+work, dispose the owner, and close the connection. In the Ticket and YAML
+tests, the effect ran three times. Cleanup aborted the middle request
+before the worker replied, so only the first and last results reached
+the page.
 
 ## Release a prepared solver
 
