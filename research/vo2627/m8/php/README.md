@@ -2,18 +2,21 @@
 
 **VO #2642 · 30 December 2026**
 
-This directory covers PHP native through FFI. A PHP client loads the installed shared libraries of the M4 to M6 fixture and calls every copied operation, every dictionary operation, and the live View interface. It ran against the ordinary and the reviewed package, with strict and with weak callers, on PHP 8.5.10 and PHP 8.2.35. All four combinations per route recorded the same 1,829 checks and 351 expected refusals, and the two routes agree on everything except their identities.
+This directory covers PHP native in two ways. Through FFI, a PHP client loads the installed shared libraries of the M4 to M6 fixture and calls every copied operation, every dictionary operation, and the live View interface. It ran against the ordinary and the reviewed package, with strict and with weak callers, on PHP 8.5.10 and PHP 8.2.35. All four combinations per route recorded the same 1,829 checks and 351 expected refusals, and the two routes agree on everything except their identities.
 
-The Zend extension and PHP-Wasm have no evidence here. PHP-Wasm needs a 32-bit build of the fixture, which no producer emits yet.
+A hand-written Zend extension links against the same libraries. It wraps a few operations of each capability, enough to compare what PHP does at the boundary of an extension with what it does through FFI. It is no qualification of the whole interface. Two results from it apply to FFI as well: [a caller's typing mode changes what an extension receives](#declared-types-and-the-two-typing-modes), and [unloading the package at process exit can end the process with a signal](#unloading-at-process-exit).
+
+PHP-Wasm has no evidence here. It needs a 32-bit build of the fixture, which no producer emits yet.
 
 | M8 cell | Copies | Dictionaries | Live Views |
 | --- | --- | --- | --- |
-| PHP native, FFI, ordinary | pass | pass | pass |
-| PHP native, FFI, reviewed | pass | pass | pass |
-| PHP native, Zend extension | not recorded | not recorded | not recorded |
+| PHP native, FFI, ordinary | pass | pass | pass, with the [callback limit](#failure-and-cleanup) |
+| PHP native, FFI, reviewed | pass | pass | pass, with the same limit |
+| PHP native, Zend extension, ordinary | 2 of 26 operations pass | 2 of 5 operations pass | 2 of 7 sites pass |
+| PHP native, Zend extension, reviewed | 2 of 26 operations pass | 2 of 5 operations pass | 2 of 7 sites pass |
 | PHP-Wasm, startup and lazy | no 32-bit package | no 32-bit package | no 32-bit package |
 
-## What ran
+## What ran through FFI
 
 [`ffi/Vo.php`](ffi/Vo.php) is the client. It reads the four installed C headers, loads `libvo_copies.so` and `libvo_views.so` by absolute path, and converts values by the field names of the C types. It has no generated code and needs no extension besides FFI.
 
@@ -69,6 +72,66 @@ The [PHP build record](evidence/ffi/ordinary-php.json) holds what depends on the
 
 One control uses no package. PHP alone ends with signal 11 when it frees a 5,000-level array inside a 256 KiB Fiber, and frees it at 512 KiB. That is why the 5,000-level refusal is measured on the main stack.
 
+## The Zend extension
+
+[`zend/vozend.c`](zend/vozend.c) wraps `checked` and `tree`, `entry_trees` and `bad_entries`, and Views at the tree site and the tree dictionary site. [`zend/build.sh`](zend/build.sh) compiles it with warnings as errors against the installed headers and links it with `-lvo_copies -lvo_views`. It was built for PHP 8.5.10, the only PHP here with development headers.
+
+[`zend/checks.php`](zend/checks.php) recorded 262 checks and 49 expected refusals per route and typing mode: 24 refusals before the package was called and 25 by the package. They repeat the value rules above through the extension: exact integers up to 2^521 − 1, canonical order for the same 22 keys, the 63-step depth line, and View lifetimes. The package itself refuses a key that is not UTF-8 with status 1. The records are [ordinary](evidence/zend/ordinary.json) and [reviewed](evidence/zend/reviewed.json).
+
+### Declared types and the two typing modes
+
+The FFI client takes `mixed` and checks every value itself, so strict and weak callers see the same thing. An extension declares parameter types, and PHP checks and converts the arguments before the extension runs. Of 47 recorded calls, 19 differ between the two modes. In each of the 19 the strict caller gets a `TypeError`.
+
+| Call | Strict caller | Weak caller |
+| --- | --- | --- |
+| `lookup(10)`, key declared `string` | `TypeError` | finds the key `"10"` |
+| `lookup(true)` | `TypeError` | finds the key `"1"` |
+| `lookup(null)` | `TypeError` | finds the key `""`, with a deprecation notice |
+| `child(1.5)`, index declared `int` | `TypeError` | child 1, with a deprecation notice |
+| `checked(7.5, 1)`, number declared `int\|string` | `TypeError` | 7, with a deprecation notice |
+| `checked_exact(7.5, 1)`, number declared `mixed` | `TypeError` | `TypeError` |
+
+The fifth row is the one that matters for exact integers. PHP turns a weak caller's 7.5 into 7 before the extension sees it. `vozend_checked_exact` declares `mixed` and accepts only an int or a canonical decimal string, in both modes. An extension that must keep natural numbers exact has to declare them that way.
+
+PHP converts nothing inside an array, so a float leaf or an int key is a `TypeError` in both modes. An extension function refuses an extra argument with `ArgumentCountError`. A PHP function ignores it.
+
+### What an extension can clean up
+
+[`zend/faults.php`](zend/faults.php) ends a process in ten ways, nine of them the FFI caller's, and never destroys the context itself. The extension writes its own report when the module shuts down, after the last PHP code has run. In all ten scenarios that report shows one context opened, the same context destroyed by its free handler, none left busy, and nothing live in the package. PHP calls the free handler of every object when a request ends, after a fatal error too.
+
+Inside a visit callback the two bindings differ.
+
+| Inside a visit callback | FFI | Zend extension |
+| --- | --- | --- |
+| an exception | released, because the client catches it | released |
+| `exit(9)` | exit status 255, view left pinned | exit status 9, context destroyed |
+| a memory limit | view left pinned | context destroyed |
+
+An exception and `exit` both come back to the extension as a pending exception, and its callback returns to the package normally. A memory limit is a `longjmp`. The extension catches it, lets the package return and unpin the view, and then lets the jump continue. It does the same while it reads a result: when PHP ran out of memory during the conversion of 60,000 leaves, the extension released the result before the jump went on.
+
+A control build of the same source without those two guards shows what they do. After the memory limit in a callback the context stayed busy and could not be destroyed. After the memory limit while reading a result, 60,001 values stayed live. The exception and `exit` scenarios gave the same result with and without the guards.
+
+### Unloading at process exit
+
+PHP calls `dlclose` on every extension when the process shuts down. For an extension linked against the package in the ordinary way, that unmaps `libleanshared.so` while a thread of the Lean runtime is still running, and the process sometimes ends with signal 11 after the script has finished. A core file showed the main thread in `zend_unload_modules` and `dlclose`, and the other thread in `lean::lthread::imp::_main`.
+
+[`zend/unload.php`](zend/unload.php) holds scripts that end normally. The harness ran each 300 times per route, one run of each in turn, and counted the runs a signal ended.
+
+| How the package was loaded | Script | ordinary | reviewed |
+| --- | --- | ---: | ---: |
+| Extension, ordinary link | calls nothing | 22 | 37 |
+| Extension, ordinary link | opens a session and destroys it with status 0 | 19 | 27 |
+| Extension, linked with `-z nodelete` | calls nothing | 0 | 0 |
+| Extension, linked with `-z nodelete` | opens and destroys a session | 0 | 0 |
+| `FFI::cdef` with a library path | opens and destroys a session | 32 | 69 |
+| The FFI client of this directory | opens and destroys a session | 0 | 0 |
+
+The crash does not depend on the session. It happens when the script never calls the package, and when the session was destroyed cleanly first. It depends on the unload. `build.sh` therefore links the extension with `-z nodelete`, and the recorded checks ran on that build.
+
+The usual FFI form has the same fault. `FFI::cdef` with a library path closes that library when its object is freed. The client here opens both libraries through `dlopen` and never closes them, which is why the FFI runs above never ended with a signal. The counts are chance and change with machine load. Other runs of the ordinary-link control here gave between 1 of 200 and 37 of 300. They are in the [PHP build record](evidence/zend/ordinary-php.json), which a replay does not compare.
+
+Marking the package's own libraries `nodelete` when they are linked would protect every host that unloads them. That was not tried here.
+
 ## Caveats
 
 - Only the command line was run. PHP's default `ffi.enable=preload` allows `FFI::cdef` in the CLI and in preloaded files only, so a web server needs preloading or `ffi.enable=1`.
@@ -76,17 +139,18 @@ One control uses no package. PHP alone ends with signal 11 when it frees a 5,000
 - `lib/libleanshared.so` is a link to the local Lean 4.37.1 toolchain. Its digest is recorded with the other thirteen installed files.
 - The libraries are loaded with `RTLD_GLOBAL` and stay loaded for the life of the process.
 - The stack results are observations of these two PHP builds, not minimum safe sizes.
+- The extension covers 6 operations and 2 View sites, was built for PHP 8.5.10 only, and refuses to compile for a thread-safe PHP because it keeps process-wide counters.
+- The CLI runs one request per process. A server runs many, and module shutdown then comes once at the end. That was not tried.
 
 ## Replay
 
-`bash run.sh check` verifies the recorded evidence with Node alone. `bash run.sh replay` copies the client and each package into an empty directory, runs every caller again, and requires the same records. It took about 15 seconds here on two low-priority CPUs.
+`bash run.sh check` verifies the recorded evidence with Node alone. `bash run.sh replay` copies the FFI client and each package into an empty directory, runs every caller again, and requires the same records. It took 14 to 19 seconds here on two low-priority CPUs. `bash run.sh zend` does the same for the extension: it builds three modules per route with the C compiler and `php-config`, runs the checks and the exit scenarios, and requires the same records. The unload counts are reported and not compared, except that the three variants that never crashed must stay at zero. It took 34 to 47 seconds here with the default 100 runs per variant.
 
-A replay reads `PACKAGES` (the directory that holds `ordinary1` and `reviewed1`, default `/app/build/vo2645/installed`), `PHP` (a 64-bit PHP 8.2 or later with FFI), `PHP_OTHER` (an optional second PHP that must observe the same), `NODE`, and `WORK`. Before each route it checks the four installed C headers against the recorded digests. The record was made with:
+Both read `PACKAGES` (the directory that holds `ordinary1` and `reviewed1`, default `/app/build/vo2645/installed`), `PHP` (a 64-bit PHP 8.2 or later with FFI), `NODE`, and `WORK`. `replay` also reads `PHP_OTHER` (an optional second PHP that must observe the same). `zend` also reads `PHP_CONFIG`, `CC`, and `UNLOAD_RUNS` (default 100 per variant). Before each route it checks the four installed C headers against the recorded digests. The record was made with:
 
 ```
 PHP=/app/.toolchains/php-8.5.10-ffi/bin/php PHP_OTHER=/usr/bin/php bash run.sh replay
+PHP=/app/.toolchains/php-8.5.10-ffi/bin/php UNLOAD_RUNS=300 bash run.sh zend
 ```
-
-The [archive installer](../php-install.sh) extracts and verifies both packages and the shared runtime from the ZIP. It copies the runtime into each private installation. The second interpreter is optional. When present it must reproduce the primary interpreter’s layout, suites and shutdown observations. The verifier reports its version separately. Only the primary interpreter runs the stack probes.
 
 Child processes run with core dumps disabled. No binary is stored here.

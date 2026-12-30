@@ -1,0 +1,18 @@
+{
+    "route": "reviewed",
+    "php": "8.5.10",
+    "intSize": 8,
+    "threadSafe": false,
+    "compiler": "cc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "unload": {
+        "runsEach": 300,
+        "endedWithASignal": {
+            "extension, unloadable, no call": 37,
+            "extension, unloadable, session destroyed": 27,
+            "extension, nodelete, no call": 0,
+            "extension, nodelete, session destroyed": 0,
+            "FFI::cdef with a library path, session destroyed": 69,
+            "FFI client, session destroyed": 0
+        }
+    }
+}

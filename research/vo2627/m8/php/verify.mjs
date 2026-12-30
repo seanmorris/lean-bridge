@@ -10,7 +10,7 @@
  */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const root = resolve(process.argv[2] ?? join(import.meta.dirname, "evidence"));
@@ -152,35 +152,166 @@ for(const file of own) assert.notEqual(ordinary.package[file], reviewed.package[
 for(const name of ["PROBE_ID", "VO_COMPONENT"]) assert.notEqual(ordinary.identities[name], reviewed.identities[name]);
 assert.deepEqual(routes[0].builds.stack, routes[1].builds.stack);
 
+// The Zend extension, built against the same two packages.
+const zend = names.map(route => ({
+	route
+	, record: JSON.parse(text(join(root, "zend"), `${route}.json`))
+	, builds: JSON.parse(text(join(root, "zend"), `${route}-php.json`))
+}));
+const needed = ["libvo_copies.so", "libvo_views.so", "libc.so.6"];
+const seven = "value {\"item\":7,\"count\":1}";
+// How each hurried exit ends with the extension: exit status and fatal error.
+const zendFaults = {
+	"return": [0, null]
+	, "exit": [7, null]
+	, "uncaught": [255, "RuntimeException"]
+	, "fatal": [255, "Error"]
+	, "memory": [255, "Allowed memory size"]
+	, "throw-in-callback": [0, null]
+	, "error-in-callback": [255, "Error"]
+	, "exit-in-callback": [9, null]
+	, "memory-in-callback": [255, "Allowed memory size"]
+	, "memory-in-result": [255, "Allowed memory size"]
+};
+// The unload variants that must never end with a signal.
+const safe = [
+	"extension, nodelete, no call"
+	, "extension, nodelete, session destroyed"
+	, "FFI client, session destroyed"
+];
+let unloads = 0;
+for(const [index, { route, record, builds }] of zend.entries())
+{
+	assert.equal(record.route, route);
+	assert.equal(builds.route, route);
+	// The same package the FFI callers ran against.
+	assert.deepEqual(record.identities, routes[index].record.identities);
+	assert.deepEqual(record.package, routes[index].record.package);
+
+	// Three builds of one source, all linked against the two libraries. Only
+	// the unload control may be unloaded.
+	const { guarded, unguarded, unloadable } = record.modules;
+	for(const module of [guarded, unguarded, unloadable]) assert.deepEqual(module.needed, needed);
+	assert.deepEqual([guarded.nodelete, unguarded.nodelete, unloadable.nodelete], [true, true, false]);
+
+	const { strict, weak } = record.checks;
+	for(const [mode, report] of [[true, strict], [false, weak]])
+	{
+		assert.equal(report.host, "php-zend");
+		assert.equal(report.strictCaller, mode);
+		assert.equal(report.intSize, 8);
+		assert.deepEqual([report.checks, report.rejected, report.refusedBy], [262, 49, { zend: 24, native: 25 }]);
+		assert.deepEqual(report.identity, record.identities);
+		assert.deepEqual([report.rows, report.rowsThatDiffer, report.live], [47, 19, 0]);
+		const { stats } = report;
+		assert.equal(stats.contextsOpened, stats.contextsDestroyed + stats.contextsFreed);
+		assert.deepEqual([stats.outputsDropped, stats.jumpsCarried], [0, 0]);
+	}
+	// Declared parameter types. Where the two modes differ, the strict caller
+	// got a TypeError and the weak caller got a converted argument.
+	const labels = Object.keys(strict.typed);
+	assert.deepEqual(Object.keys(weak.typed), labels);
+	assert.equal(labels.length, 47);
+	const differing = labels.filter(label => strict.typed[label] !== weak.typed[label]);
+	assert.equal(differing.length, 19);
+	for(const label of differing) assert.equal(strict.typed[label], "TypeError", label);
+	// A number declared int|string: PHP hands a weak caller's 7.5 over as 7.
+	assert.equal(weak.typed["checked(7.5, 1)"], `${seven} with Deprecated`);
+	// Declared mixed and checked by the extension, it is refused in both modes.
+	assert.equal(weak.typed["checked_exact(7.5, 1)"], "TypeError");
+	// A key declared string: a weak caller's int 10 finds the key "10".
+	assert.equal(weak.typed["lookup(10)"], weak.typed["lookup(\"10\")"]);
+	assert.match(weak.typed["lookup(null)"], / with Deprecated$/);
+	// Nothing inside an array is converted, and no extra argument is accepted.
+	for(const label of labels.filter(name => /^(checked_exact|tree|pairs)/.test(name))) assert.equal(strict.typed[label], weak.typed[label], label);
+	assert.equal(weak.typed["lookup(\"a\", \"extra\")"], "ArgumentCountError");
+	assert.equal(weak.typed["a PHP function with an extra argument"], "value \"a\"");
+
+	// A hurried exit. The module's own report, written after the last PHP code
+	// ran, shows the one context destroyed by its free handler every time.
+	assert.deepEqual(Object.keys(record.faults), Object.keys(zendFaults));
+	for(const [scenario, [exit, fatal]] of Object.entries(zendFaults))
+	{
+		const seen = record.faults[scenario];
+		assert.deepEqual([seen.exit, seen.fatal], [exit, fatal], scenario);
+		assert.deepEqual([seen.shutdown, seen.ownersHeld, seen.slotsHeld, seen.usable], [true, 1, 2, true], scenario);
+		const { module } = seen;
+		assert.deepEqual([module.contextsOpened, module.contextsDestroyed, module.contextsFreed], [1, 0, 1], scenario);
+		assert.deepEqual([module.contextsLeftBusy, module.copiesLive], [0, 0], scenario);
+		assert.equal(module.jumpsCarried, scenario === "memory-in-callback" ? 1 : 0, scenario);
+		assert.equal(module.outputsDropped, scenario === "memory-in-result" ? 1 : 0, scenario);
+		assert.equal(module.calls, scenario === "memory-in-result" ? 1 : 0, scenario);
+	}
+	// Where FFI left the view pinned and lost the exit status, the extension did not.
+	const ffi = routes[index].record.faults;
+	assert.deepEqual([ffi["exit-in-callback"].exit, ffi["exit-in-callback"].destroy], [255, 7]);
+	assert.equal(ffi["memory-in-callback"].destroy, 7);
+	// The control without the guards. An exception or exit needs no guard. A
+	// memory limit does: the context stays busy, or the result stays live.
+	for(const scenario of ["throw-in-callback", "exit-in-callback"]) assert.deepEqual(record.unguarded[scenario], record.faults[scenario]);
+	const pinned = record.unguarded["memory-in-callback"].module;
+	assert.deepEqual([pinned.contextsFreed, pinned.contextsLeftBusy, pinned.jumpsCarried], [0, 1, 0]);
+	const leaked = record.unguarded["memory-in-result"].module;
+	assert.deepEqual([leaked.calls, leaked.outputsDropped], [1, 0]);
+	assert.ok(leaked.copiesLive > 60000);
+
+	// Unloading. A module linked nodelete and the FFI client never ended with
+	// a signal. The other counts are chance and are only reported.
+	assert.equal(builds.intSize, 8);
+	const { runsEach, endedWithASignal } = builds.unload;
+	assert.ok(runsEach > 0);
+	for(const variant of safe) assert.equal(endedWithASignal[variant], 0, variant);
+	assert.equal(Object.keys(endedWithASignal).length, 6);
+	for(const [variant, count] of Object.entries(endedWithASignal)) if(!safe.includes(variant)) unloads += count;
+}
+// The two authoring routes agree here too, apart from the identity.
+const comparable = ({ record }) => JSON.parse(JSON.stringify([record.modules, record.checks, record.faults, record.unguarded], (key, value) => key === "identity" ? undefined : value));
+assert.deepEqual(comparable(zend[0]), comparable(zend[1]));
+
 const total = key => Object.values(expected).reduce((sum, counts) => sum + counts[key], 0);
-let report = `${total("checks")} checks and ${total("rejected")} refusals per route and typing mode`;
+let report = `FFI ${total("checks")} checks and ${total("rejected")} refusals, Zend 262 and 49, per route and typing mode`;
+report += `; ${unloads} recorded runs ended with a signal when PHP unloaded the package`;
 
 if(replay !== null)
 {
-	// A replay must reproduce the version-free record byte for byte. Its PHP
-	// record is compared only when it used the same PHP version.
+	// A replay must reproduce each version-free record byte for byte. A replay
+	// directory holds the FFI records, the Zend records, or both.
+	const same = (kept, again, what) => {
+		if(again === kept) return;
+		const [before, after] = [JSON.parse(kept), JSON.parse(again)];
+		const parts = Object.keys(before).filter(key => JSON.stringify(before[key]) !== JSON.stringify(after[key]));
+		assert.fail(`The ${what} replay differs in: ${parts.join(", ")}`);
+	};
+	let compared = 0;
 	for(const { route, builds } of routes)
 	{
-		const recorded = text(join(root, "ffi"), `${route}.json`);
-		const again = text(replay, `${route}.json`);
-		if(again !== recorded)
-		{
-			const [before, after] = [JSON.parse(recorded), JSON.parse(again)];
-			const parts = Object.keys(before).filter(key => JSON.stringify(before[key]) !== JSON.stringify(after[key]));
-			assert.fail(`The ${route} replay differs in: ${parts.join(", ")}`);
-		}
-		const replayed = JSON.parse(text(replay, `${route}-php.json`));
-		// run.php requires the optional second interpreter to reproduce every suite
-		// and shutdown outcome. Only the primary interpreter runs the stack probes.
-		const { sameOn: second, ...primary } = replayed;
-		const { sameOn: recordedSecond, ...recordedPrimary } = builds;
-		if(second !== recordedSecond)
-			report += `; ${route} second PHP ${second ?? "omitted"}, recorded ${recordedSecond ?? "omitted"}`;
-		if(replayed.php === builds.php) assert.deepEqual(primary, recordedPrimary);
-		else report += `; ${route} replayed on PHP ${replayed.php}, recorded on ${builds.php}`;
+		if(!existsSync(join(replay, `${route}.json`))) continue;
+		same(text(join(root, "ffi"), `${route}.json`), text(replay, `${route}.json`), `${route} FFI`);
+		// The PHP record is compared only when the replay used the same PHP
+		// version. The second PHP is optional and may be another patch release.
+		// It already had to observe what the first one did.
+		const { sameOn: second, ...replayed } = JSON.parse(text(replay, `${route}-php.json`));
+		const { sameOn: recordedSecond, ...recorded } = builds;
+		if(replayed.php === recorded.php) assert.deepEqual(replayed, recorded);
+		else report += `; ${route} replayed on PHP ${replayed.php}, recorded on ${recorded.php}`;
+		if(second !== recordedSecond) report += `; ${route} second PHP ${second ?? "none"}, recorded ${recordedSecond ?? "none"}`;
+		compared++;
 	}
+	for(const { route } of zend)
+	{
+		if(!existsSync(join(replay, `${route}-zend.json`))) continue;
+		same(text(join(root, "zend"), `${route}.json`), text(replay, `${route}-zend.json`), `${route} Zend`);
+		// The unload counts are chance. The ones that must be zero must be zero.
+		const { unload } = JSON.parse(text(replay, `${route}-zend-php.json`));
+		for(const variant of safe) assert.equal(unload.endedWithASignal[variant], 0, variant);
+		const others = Object.entries(unload.endedWithASignal).filter(([variant]) => !safe.includes(variant));
+		report += `; ${route} Zend replay: ${others.reduce((sum, [, count]) => sum + count, 0)} of ${others.length * unload.runsEach} unloading runs ended with a signal`;
+		compared++;
+	}
+	assert.ok(compared > 0, "The replay directory holds no record");
 	report += "; replay matches";
 }
 const digest = createHash("sha256");
 for(const { route } of routes) digest.update(text(join(root, "ffi"), `${route}.json`));
-console.log(`Verified PHP FFI evidence: ${report} (${digest.digest("hex").slice(0, 16)})`);
+for(const { route } of zend) digest.update(text(join(root, "zend"), `${route}.json`));
+console.log(`Verified PHP evidence: ${report} (${digest.digest("hex").slice(0, 16)})`);
