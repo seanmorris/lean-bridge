@@ -87,4 +87,6 @@ A replay reads `PACKAGES` (the directory that holds `ordinary1` and `reviewed1`,
 PHP=/app/.toolchains/php-8.5.10-ffi/bin/php PHP_OTHER=/usr/bin/php bash run.sh replay
 ```
 
+The [archive installer](../php-install.sh) extracts and verifies both packages and the shared runtime from the ZIP. It copies the runtime into each private installation. The second interpreter is optional. When present it must reproduce the primary interpreter’s layout, suites and shutdown observations. The verifier reports its version separately. Only the primary interpreter runs the stack probes.
+
 Child processes run with core dumps disabled. No binary is stored here.

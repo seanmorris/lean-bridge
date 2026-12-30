@@ -170,7 +170,13 @@ if(replay !== null)
 			assert.fail(`The ${route} replay differs in: ${parts.join(", ")}`);
 		}
 		const replayed = JSON.parse(text(replay, `${route}-php.json`));
-		if(replayed.php === builds.php) assert.deepEqual(replayed, builds);
+		// run.php requires the optional second interpreter to reproduce every suite
+		// and shutdown outcome. Only the primary interpreter runs the stack probes.
+		const { sameOn: second, ...primary } = replayed;
+		const { sameOn: recordedSecond, ...recordedPrimary } = builds;
+		if(second !== recordedSecond)
+			report += `; ${route} second PHP ${second ?? "omitted"}, recorded ${recordedSecond ?? "omitted"}`;
+		if(replayed.php === builds.php) assert.deepEqual(primary, recordedPrimary);
 		else report += `; ${route} replayed on PHP ${replayed.php}, recorded on ${builds.php}`;
 	}
 	report += "; replay matches";
