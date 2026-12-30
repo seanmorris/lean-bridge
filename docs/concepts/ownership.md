@@ -293,6 +293,18 @@ A direct callback through `vo_visit` can strand a native pin if PHP
 exits or exhausts memory. Keep the native libraries loaded for the
 whole process.
 
+After a fork, keep using the session only in the parent. On the
+tested Linux PHP 8.2 CLI, the child could neither read an inherited
+View nor open another session. The parent could still read and
+release its Views. The PHP 8.5 CLI used here lacked `pcntl_fork`.
+
+A zero owner count does not tell you how much memory PHP still
+holds. From session 32 to 512, the FFI caller retained 65,280 bytes
+above the measurement control while making input arrays. A local
+variant used the struct names from the installed headers and showed
+no excess in all 24 comparisons. These results cover repeated
+128-leaf trees in one CLI process at a time.
+
 In PHP-Wasm, load both extensions before starting a visit. On this
 32-bit build, pass natural numbers above 2,147,483,647 as decimal
 strings. Use `JSON_BIGINT_AS_STRING` when reading large JSON integers.

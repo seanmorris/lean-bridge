@@ -30,6 +30,19 @@ review tracks copies, dictionaries, and live Views separately for each of
 installed examples. The wider review of failure recovery, memory use,
 and performance remains open.
 
+For a React list of 128 leaves, 18 sessions checked 16,200 DOM updates.
+Borrowing a child had the lowest median time for one item. Taking a
+snapshot had the lowest median for 16 and 128 items in every browser
+and route. The measurements end when React commits the DOM change.
+They exclude layout and paint.
+
+A second Ruby and Perl study checked 108 timing processes and 36
+lifecycle processes. Borrowing won every single-leaf comparison.
+One snapshot won all 36 Ruby scans and 65 of 72 Perl scans. A copy
+won the other seven. The independent replay also passed the checks,
+with 68 Perl scans favoring a snapshot. These results describe the
+tested workloads. Application budgets remain open.
+
 The [View objects guide](concepts/ownership.md#view-objects) explains
 when a child expires, how to retain it, and when to take a snapshot.
 
@@ -249,6 +262,20 @@ The [L4YAML pilot](../integrations/l4yaml/README.md) compared an installed Pytho
 Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.
 
 The [adoption guide](concepts/adoption.md#try-l4yaml) uses fixed examples to show how a missing bracket, an alias, or a second document changes the result. In the separate [YAML demo](../demos/lean-yaml/), you can type your own input and compare a live edit with the original using L4YAML 0.7.0.
+
+**L4YAML upgrade review.** Keep the demo on 0.7.0. A local test of
+[NASA JPL’s integration revision](https://github.com/nasa-jpl/L4YAML/commit/94150639e46ae891ca609d8e195138548af0dc36)
+passed all 14 complex-key cases without the two local writer patches.
+The ordinary and indexed readers agreed on 132 block scalars. The
+integration revision corrected 24 reads compared with our pin.
+
+The writer can still lose trailing line feeds. For example, a literal
+block with the `|+` header and one blank line reads as a single line
+feed. The writer emits `|` and the same blank line. Reading that text
+returns an empty string. Both normalization checks refused all 32
+changed values. The installed Wasm clients matched native results on
+185 inputs in Chromium, Firefox, and WebKit. Repeat the round trips
+before dropping the patches or changing the pin.
 
 Testing more YAML inputs exposed two problems in the shared Wasm runtime. Converting a string to a list could add an extra character, and packages using `Float.pow` could fail to load. With both fixes, the installed npm package matched native Lean on 24 documents across three operations. Before changing Lean versions, repeat those checks without the [temporary string patch](architecture/patches.md).
 
