@@ -12,6 +12,7 @@ case "$mode" in check|install|browser) ;; *) echo 'Use check, install or browser
 sha256sum --quiet -c SHA256SUMS
 bash ../live/run.sh check --limited
 node verify.mjs
+node report.mjs | cmp - report.html
 if [[ $mode == check ]]; then echo 'Verified browser evidence'; exit 0; fi
 
 export TOOLS_ROOT=${TOOLS_ROOT:-/app}

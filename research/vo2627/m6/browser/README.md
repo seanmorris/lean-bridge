@@ -2,6 +2,8 @@
 
 **VO #2679 · #2638 · M6 · 30 December 2026**
 
+[Inspect the results offline](report.html) by browser, authoring route and operation. The replay verifies this report against the recorded results.
+
 The [ordinary](evidence/ordinary/browsers.json) and [reviewed](evidence/reviewed/browsers.json) packages passed the same browser page, React and dedicated worker scenarios. The six runs agreed on every operation result and rejection. Each created 18 dedicated workers. These are local experiments on Linux x86-64.
 
 | Browser | Version | Ordinary route | Reviewed route |
