@@ -351,10 +351,10 @@ An application that is not named by an alias, in a signature or as an argument o
 A name on the outer record can still leave an unnamed application inside
 it. For example, if `NatChain` names `Chain Nat`, a tail of type
 `Option (Chain Nat)` refers back to the application without the alias.
-The current extractor can reject that tail. The
-[approved design for recursive generics](../architecture/cross-language-authoring.md#portable-type-identity)
-would recognize the repeated application and preserve `NatChain`. Automatic
-names for new applications are still planned.
+The current extractor can reject that tail. An experimental implementation
+of the [recursive type design](../architecture/cross-language-authoring.md#portable-type-identity)
+recognizes repeated applications and keeps their public aliases. Continue
+to provide explicit names when building packages with the released tools.
 
 The [installed checks](../evidence/generic-record-specializations-20261007.md) cover Node/TypeScript, C, C++, Python 3.11 and 3.12, Rust, Ruby, C#, Java, Kotlin, native PHP, WIT/WASI, and all four pinned Perl ABIs. They exercise direct record exports and nine configured specializations over record aliases, separate namespaces, lists and options.
 

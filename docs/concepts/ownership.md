@@ -52,9 +52,18 @@ one item took 1.05 ms through a View and 1.57 ms with a copy. Reading all
 parsing and, for Views, disposal. The best choice depends on how much of
 the result you read.
 
-The [roadmap](../roadmap.md#implementation-milestones) describes the checks
-that generated Views will need. Today the Ticket and YAML examples provide
-these helpers themselves.
+A separate experiment used a generated View over a 128-leaf tree in Node
+on Linux x86-64. Reading one leaf took 0.80–1.03 ms across four batches.
+Reading every leaf individually took 16.70–20.11 ms, compared with
+1.04–1.48 ms to take one snapshot and read all the leaves locally. These
+are ranges of batch medians. They include creating and closing each root.
+Opening the session once took an additional 17–21 ms.
+
+In that experiment, passing a live child back to Lean required no snapshot.
+An edit returned a new owner. A rejected edit left the original usable.
+The [roadmap](../roadmap.md#implementation-milestones) tracks the remaining
+browser and runtime checks. The Ticket and YAML examples still supply their
+own helpers.
 
 ## Release a prepared solver
 

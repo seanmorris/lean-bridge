@@ -728,9 +728,11 @@ or take a `snapshot()` for plain data. These helpers come from the example
 adapters. Existing generated packages keep their usual APIs.
 
 For a full scan, [compare a single collection snapshot with individual reads](concepts/ownership.md#when-to-copy-a-collection).
-The [planned dictionary and View operations](roadmap.md#implementation-milestones)
-require separate checks. An array of pairs still preserves its order and
-can contain duplicate keys.
+In the [Linux package experiment](roadmap.md#implementation-milestones),
+an author can select dictionary operations for a specific argument or
+result. A regular array of pairs keeps its order and duplicate keys.
+The experimental View package checks each edit and returns a new owner.
+Existing npm packages continue to expose their documented operations.
 
 When a generated record exposes a **leased function field**, use `retain()`
 if you need the function after closing the original handle. For example, in

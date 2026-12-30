@@ -146,9 +146,10 @@ coverage; compiler adapters and per-profile package checks must follow.
 
 ## Portable type identity
 
-The design for recursive generic types is approved. The
-[implementation milestones](../roadmap.md#implementation-milestones) are
-under review. Today, authors still
+The design and [implementation plan](../roadmap.md#implementation-milestones)
+are approved. An experimental Linux build now verifies recursive applications,
+selected dictionaries and live Views on both authoring routes. When preparing
+a release with the current compiler, continue to
 [name generic structure applications with an alias](../lean/existing-package.md#name-instantiations-of-generic-structures).
 The [Ticket and YAML examples](../concepts/ownership.md#borrow-a-child-view)
 supply their own View adapters.
@@ -170,10 +171,11 @@ In a 23-signature experiment with Lean 4.37.1, both the native and component
 extractors accepted nine signatures. Six passed review against fresh
 compiler output. Review rejected `Box Tree`, `Entries Tree` and
 `Phantom Tree` when it followed the recursive type argument. The experiment
-tested extraction and review. Installed support for these combinations
-still needs separate evidence.
+tested extraction and review. A later experimental graph checker handled
+18 of the 23 declarations. Five stayed outside its supported set. A separate
+installed corpus exercises 26 declarations on both authoring routes.
 
-### What the compiler would verify
+### What the experimental compiler verifies
 
 1. **Type identity.** Start with the declaration and its origin, resolved
    universes and ordered arguments. Verify each supported value argument
@@ -210,20 +212,20 @@ conversion to a plain dictionary fails.
 
 ### Compatibility and evidence
 
-The design preserves existing copied and owned interfaces. New operations
-would require a matching descriptor and an installed package receipt that
-binds the reviewed types, public names, representation, runtime and requested
-capabilities. Reject a stale receipt or unsupported operation before calling
-Lean. An existing copy client can keep using its original interface.
+The installer verifies the descriptor and receipt for the requested
+capabilities. They bind the reviewed types, public names, representation
+and runtime. An existing copy client can keep using its original interface.
+The Linux tests replayed that client before and after installing the
+companion and rejected substitutions before invoking the altered code.
 
-Depth counts the levels that the representation traverses. In the
-JavaScript codec experiment, the 128-level limit allowed 64 successive
-single-child array branches, 42 with an extra record around each array,
-or 32 with a wrapped array of pairs. These examples ended in an empty
-variant. A leaf with a payload can use another level. The experiment with
-1,024 levels covered only the JavaScript codec. Changing the limit also
-requires testing generated code, host stacks, output growth, failure
-recovery and destruction.
+Depth counts each level the representation traverses. At the limit of 128,
+installed Node and C callers accepted 63 successive single-child array
+branches, 42 with a record around each array, or 31 with a wrapped array
+of pairs. Those examples end in a natural-number leaf. An earlier
+JavaScript codec test ended with an empty variant and reached 64, 42
+and 32 branches respectively. The experiment with 1,024 levels covered
+only the JavaScript codec. Raising the production limit requires separate
+checks of generated code, host stacks, output growth, recovery and cleanup.
 
 ## Shared configuration and Perl cutover
 

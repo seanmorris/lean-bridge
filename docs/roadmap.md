@@ -17,9 +17,13 @@ The project has tested the release archives in clean applications across 17 lang
 ## Recursive generics, dictionaries and Views
 
 The [type identity design](architecture/cross-language-authoring.md#portable-type-identity)
-is approved. The implementation plan is still under review. The first step
-would be to record exactly what existing packages expose and what the
-compiler rejects today.
+and implementation plan are approved. As of 30 December 2026, local builds
+on Linux x86-64 have passed the copy, dictionary and live View checks in
+Node.js, strict TypeScript and C11. The packages are experimental. Existing
+release APIs and installation instructions are unchanged.
+
+The next step is to test generated Ticket and YAML companions in Chromium,
+Firefox and WebKit, including React cleanup and worker replacement.
 
 ### Scoped Views in JavaScript and TypeScript
 
@@ -28,33 +32,39 @@ now share lifetime checks for borrowed children. Both let callers reuse a
 child, retain it independently or copy its data. These experimental adapters
 are optional. Existing copy APIs stay available.
 
-We tested installed packages in Node, Chromium, Firefox and WebKit. In the
+The example adapters ran in Node, Chromium, Firefox and WebKit. In the
 [local comparisons](../demos/ticket-views/README.md#local-measurements),
 reusing a Ticket saved time across eight reads. For YAML, a View was faster
 for one key and a copy was faster for the whole mapping.
 
+A separate Linux experiment generated live operations for seven selected
+results. It checked that closing a parent expires its borrowed children,
+retained children stay usable and rejected edits preserve the original.
+The [ownership guide](concepts/ownership.md#when-to-copy-a-collection)
+compares reading a single child with taking a snapshot of the whole tree.
+
 ### Implementation milestones
 
-A recursive type can refer to itself through a generic container. For
-example, a tree can hold an `Entries Tree` field. The compiler first needs
-to recognize the same tree when it follows that field. Whether to offer
-dictionary lookup on the entries is a separate decision.
+A tree can contain an `Entries Tree` field. The compiler has to recognize
+the same tree when it follows that field. Whether callers can look up its
+entries by key depends on a separate choice by the author.
 
-| Milestone | What would establish that it works |
-| --- | --- |
-| M1. Record compatibility | Rebuild existing packages and compare public names, signatures, diagnostics and receipts. Run old clients after moving the packages to a clean installation. |
-| M2. Identify concrete Lean types | Follow recursive fields back to the same type, distinguish `Chain Nat` from `Chain String` and reject unbounded expansion. |
-| M3. Preserve public names | Keep every explicit alias. Check that generated names and author overrides survive reordered imports and that reviewed interfaces agree with fresh compiler output. |
-| M4. Test copies first | Round-trip records with their wrappers intact in installed JavaScript, strict TypeScript and C clients. Check rejection, cleanup and recovery. |
-| M5. Verify dictionaries | Check string keys, equality, hashing and duplicate handling at each selected site. Ordinary arrays of pairs keep their order and duplicates. |
-| M6. Test generated Views | Verify borrowing, independent retention, snapshots, passing live values back to Lean and edits that leave the original usable. |
-| M7. Evaluate transport | Measure the cost of wrappers and test whether removing one preserves validation, limits and cleanup. Keeping the wrapper is a valid outcome. |
-| M8. Check all 17 consumer profiles | Install packages from ordinary Lean exports and independently reviewed interfaces. Record results for copies, dictionaries and Views separately in each profile. |
+| Milestone | Status | Evidence and remaining work |
+| --- | --- | --- |
+| M1. Record compatibility | Passed | Rebuilt the baseline and replayed existing clients against relocated packages. |
+| M2. Identify concrete Lean types | Passed | The experimental checker represented 18 of 23 declarations and rejected five. It distinguishes `Chain Nat` from `Chain String` and rejects unbounded growth. |
+| M3. Preserve public names | Passed | Ordinary and reviewed inputs agreed on 26 declarations and 43 concrete types. Source checks covered 17 profiles. |
+| M4. Test copies | Passed on Linux | Installed Node.js, strict TypeScript and C11 callers preserved public wrappers and recovered after rejected calls. |
+| M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
+| M6. Test generated Views | In progress | Four clean Linux installations passed borrowing, retention, pass-back, immutable edits and cleanup checks. Generated browser, React and worker clients still need verification. |
+| M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. Keep the wrappers and the limit of 128 value levels. |
+| M8. Check all 17 consumer profiles | Pending | Install both ordinary and independently reviewed packages for each profile. Record separate results for copies, dictionaries and live Views. |
 
-After M4, dictionary checks, View checks and transport experiments can
-proceed independently. Editing a dictionary through a View requires both M5
-and M6. M8 can use the existing wrappers. The recursive copy limit stays at
-128 value levels. Raising it requires a separate review.
+Each Linux build started from ordinary Lean exports or an independently
+reviewed interface. Each route reproduced its own archives byte for byte
+on the same toolchain. Source checks for other profiles establish how
+names are generated. Each profile still needs its own installation tests
+for these capabilities.
 
 ## In progress
 
