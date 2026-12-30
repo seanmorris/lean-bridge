@@ -2,7 +2,7 @@
 
 **VO #2627 · 30 December 2026 · Revised implementation plan**
 
-**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M3 passed under #2628, #2631 and #2664. Next is M4 under #2665 for installed copies in JavaScript, strict TypeScript and C11.
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M4 passed. The installed copy controls cover Node JavaScript, strict TypeScript and C11 on Linux x86-64. M5, M6 and M7 can now proceed independently.
 
 ## What changed
 
@@ -95,7 +95,7 @@ Preserve existing copied v3 and owned v4 validators and bytes. For signatures ex
 
 ## M4 · Qualify installed copies with intact wrappers
 
-**VO #2665** · Next after M3. Installed behavior remains unqualified.
+**VO #2665** · Completed under #2674 and #2675. Four clean builds each passed 2,002 installed checks including 213 expected rejections. Independent ordinary and reviewed signatures agree. The original M1 archives also passed through both loader paths. This is an isolated Linux x86-64 copy experiment. See `research/vo2627/m4/README.md` for the replay, 57 separate negative controls and scope.
 
 Prove the first end-to-end path in Node JavaScript, strict TypeScript and C. Preserve record fields, copy semantics and all old entry points. Use acyclic or graph codecs only where validation, word width, layout, limits and cleanup agree.
 
@@ -113,7 +113,7 @@ Build twice per authoring route in clean roots, then install offline after remov
 
 ## M5 · Authenticate dictionary projections at each selected site
 
-**VO #2666** · Requires M4.
+**VO #2666** · Ready after M4. #2629 defines the dictionary semantics first.
 
 Make dictionary semantics opt-in for an exact binding, field or export path and direction. Leave ordinary pair arrays and unselected records unchanged. Extend the existing dictionary prototype to real recursive applications and independently reviewed packages.
 
@@ -135,7 +135,7 @@ Bind the projection and capabilities to the measured component and package recei
 
 ## M6 · Qualify live Views, borrowing and immutable edits
 
-**VO #2634** · Requires M4 for ordinary values. M5 also applies to dictionary operations.
+**VO #2634** · Ready for ordinary values after M4. M5 also applies to dictionary operations.
 
 Add an explicit companion capability. Keep copies as the default. Reuse only semantics demonstrated by both Ticket and YAML. Root results before exposure, preserve stable live identities on pass-back, and authenticate every read, edit and release. Existing prototypes are controls for the generated implementations.
 
@@ -177,7 +177,7 @@ Match the JS ownership expectations through C11. Compile against relocated heade
 
 ## M7 · Evaluate transparent transport separately from depth
 
-**VO #2667** · Requires M4. This evaluation is independent of M5 and M6.
+**VO #2667** · Ready after M4. This evaluation is independent of M5 and M6.
 
 Use the preserved copy path as the reference for an isolated physical projection experiment. Retaining all wrappers is a valid result. Keep the production value-depth limit at 128. The separate #2600 investigation owns any proposal to change it.
 
