@@ -2,13 +2,13 @@
 
 **VO #2627 · 30 December 2026 · Revised implementation plan**
 
-**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M4 passed. The installed copy controls cover Node JavaScript, strict TypeScript and C11 on Linux x86-64. M5, M6 and M7 can now proceed independently.
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 through M5 passed. Ordinary and reviewed copies and selected dictionaries ran in Node JavaScript, strict TypeScript and C11 on Linux x86-64. M6 covers live Views and edits. M7 evaluates transport independently.
 
 ## What changed
 
 Recursive applications need a stable identity before the compiler can authorize a nested dictionary. The research in #2662 found that nine of 23 signatures passed ordinary extraction, but only six passed review. Even Phantom Tree failed on the recursive argument, despite storing only a count. This changes the order proposed in note #210. Its acceptance criteria still apply.
 
-The package preview at `81450fe` demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at `407abaf` put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated API still needs installed verification.
+The package preview at `81450fe` demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at `407abaf` put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated live View API and the full profile matrix still need installed verification.
 
 ## Approved architecture
 
@@ -33,7 +33,7 @@ The package preview at `81450fe` demonstrates the earlier Ticket and YAML protot
 | [M7 · #2667](#m7) | Evaluate transparent transport separately from depth | M4 only |
 | [M8 · #2649](#m8) | Qualify all 17 installed consumer profiles | M5 and M6 |
 
-M5, M6 and M7 can start independently after M4. The dictionary edit tests need both M5 and M6. M8 can qualify preserved copies without waiting for M7. The depth proposal stays with #2600.
+M5 passed for selected copies. Live dictionary edits still require M6. M8 can qualify preserved copies without waiting for M7. The depth proposal stays with #2600.
 
 The VO parent shows cumulative progress from earlier work. Decision #2663 controls whether engineering starts. Each milestone below names the evidence required for acceptance. Prior prototypes count only for the operations and versions they tested.
 
@@ -113,7 +113,7 @@ Build twice per authoring route in clean roots, then install offline after remov
 
 ## M5 · Authenticate dictionary projections at each selected site
 
-**VO #2666** · Ready after M4. #2629 defines the dictionary semantics first.
+**VO #2666** · Completed under #2629, #2632 and #2676. Ten directions matched independent review. Four clean installations each passed 467 checks, including 65 expected failures. Another 89 controls stopped before dispatch. Unselected pairs and tagged YAML retained their original semantics. See `research/vo2627/m5/README.md` for the replay and limits.
 
 Make dictionary semantics opt-in for an exact binding, field or export path and direction. Leave ordinary pair arrays and unselected records unchanged. Extend the existing dictionary prototype to real recursive applications and independently reviewed packages.
 
@@ -135,7 +135,7 @@ Bind the projection and capabilities to the measured component and package recei
 
 ## M6 · Qualify live Views, borrowing and immutable edits
 
-**VO #2634** · Ready for ordinary values after M4. M5 also applies to dictionary operations.
+**VO #2634** · The M4 copy and M5 dictionary prerequisites passed. M5 also applies to dictionary operations.
 
 Add an explicit companion capability. Keep copies as the default. Reuse only semantics demonstrated by both Ticket and YAML. Root results before exposure, preserve stable live identities on pass-back, and authenticate every read, edit and release. Existing prototypes are controls for the generated implementations.
 
@@ -177,7 +177,7 @@ Match the JS ownership expectations through C11. Compile against relocated heade
 
 ## M7 · Evaluate transparent transport separately from depth
 
-**VO #2667** · Ready after M4. This evaluation is independent of M5 and M6.
+**VO #2667** · In progress with boundary checks under #2678. This evaluation is independent of M5 and M6.
 
 Use the preserved copy path as the reference for an isolated physical projection experiment. Retaining all wrappers is a valid result. Keep the production value-depth limit at 128. The separate #2600 investigation owns any proposal to change it.
 

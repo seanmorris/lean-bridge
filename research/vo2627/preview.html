@@ -31,13 +31,13 @@ li{margin-bottom:1em}section:target h2{color:var(--teal)}
 h1,h2,h3{break-after:avoid}tr,.pass{break-inside:avoid}.scroll{overflow:visible}table{min-width:0}*{print-color-adjust:exact}}
 </style>
 <header><nav><b>Lean Bridge &nbsp; / &nbsp; #2627</b><a href="#summary">Overview</a><a href="#design">Architecture</a><a href="#plan">8 milestones</a><a href="#coverage">17 profiles</a><a href="#review">Decision</a></nav></header><main>
-<section id="summary"><span class="status">Approved · M1 through M4 complete</span><h1>Live Lean Views and portable dictionaries</h1>
+<section id="summary"><span class="status">Approved · M1 through M5 complete</span><h1>Live Lean Views and portable dictionaries</h1>
 <p><strong>VO #2627 · 30 December 2026 · Revised implementation plan</strong></p>
-<p><strong>Architecture and implementation plan approved.</strong> Sean approved #2663 on 30 December 2026. M1 through M4 passed. The installed copy controls cover Node JavaScript, strict TypeScript and C11 on Linux x86-64. M5, M6 and M7 can now proceed independently.</p>
+<p><strong>Architecture and implementation plan approved.</strong> Sean approved #2663 on 30 December 2026. M1 through M5 passed. Ordinary and reviewed copies and selected dictionaries ran in Node JavaScript, strict TypeScript and C11 on Linux x86-64. M6 covers live Views and edits. M7 evaluates transport independently.</p>
 
 <div class="rail"><a href="#m1"><b>M1</b>Compatibility</a><i>→</i><a href="#m2"><b>M2–M3</b>Identity and names</a><i>→</i><a href="#m4"><b>M4</b>Installed copies</a><i>→</i><a href="#m5"><b>M5–M8</b>Capabilities and tests</a></div></section>
 <section id="changes" class=""><h2>What changed</h2><p>Recursive applications need a stable identity before the compiler can authorize a nested dictionary. The research in #2662 found that nine of 23 signatures passed ordinary extraction, but only six passed review. Even Phantom Tree failed on the recursive argument, despite storing only a count. This changes the order proposed in note #210. Its acceptance criteria still apply.</p>
-<p>The package preview at <code>81450fe</code> demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at <code>407abaf</code> put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated API still needs installed verification.</p>
+<p>The package preview at <code>81450fe</code> demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at <code>407abaf</code> put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated live View API and the full profile matrix still need installed verification.</p>
 </section>
 <section id="design" class=""><h2>Approved architecture</h2><div class="scroll"><table>
 <thead>
@@ -121,7 +121,7 @@ h1,h2,h3{break-after:avoid}tr,.pass{break-inside:avoid}.scroll{overflow:visible}
 </tr>
 </tbody>
 </table></div>
-<p>M5, M6 and M7 can start independently after M4. The dictionary edit tests need both M5 and M6. M8 can qualify preserved copies without waiting for M7. The depth proposal stays with #2600.</p>
+<p>M5 passed for selected copies. Live dictionary edits still require M6. M8 can qualify preserved copies without waiting for M7. The depth proposal stays with #2600.</p>
 <p>The VO parent shows cumulative progress from earlier work. Decision #2663 controls whether engineering starts. Each milestone below names the evidence required for acceptance. Prior prototypes count only for the operations and versions they tested.</p>
 </section>
 <section id="m1" class="milestone"><h2>M1 · Freeze the compatibility baseline</h2><p><strong>VO #2628</strong> · Completed under #2668 and #2669. See the replay guide at <code>research/vo2627/m1/README.md</code>.</p>
@@ -156,7 +156,7 @@ h1,h2,h3{break-after:avoid}tr,.pass{break-inside:avoid}.scroll{overflow:visible}
 <p>Build twice per authoring route in clean roots, then install offline after removing the producer. Compile and execute strict callers with library checking, plain JS and C11. Round-trip chains, wrapped collections, ordinary Entries pairs, phantom, mutual, inherited and checked records. Reject malformed values, cycles, failed constructors and over-budget growth. Check C output sentinels, cleanup and the next valid call. Exercise legacy and current loader/package pairs.</p>
 <p class="pass"><strong>Acceptance</strong> — Publish a local evidence set with matching builds within each route, equivalent signatures across routes and verified rejection and recovery in each consumer. Old packages still copy using old and new loaders. An old loader may access only an unchanged legacy surface. Unsupported capabilities fail closed. No dictionary or live handle is needed.</p>
 </section>
-<section id="m5" class="milestone"><h2>M5 · Authenticate dictionary projections at each selected site</h2><p><strong>VO #2666</strong> · Ready after M4. #2629 defines the dictionary semantics first.</p>
+<section id="m5" class="milestone"><h2>M5 · Authenticate dictionary projections at each selected site</h2><p><strong>VO #2666</strong> · Completed under #2629, #2632 and #2676. Ten directions matched independent review. Four clean installations each passed 467 checks, including 65 expected failures. Another 89 controls stopped before dispatch. Unselected pairs and tagged YAML retained their original semantics. See <code>research/vo2627/m5/README.md</code> for the replay and limits.</p>
 <p>Make dictionary semantics opt-in for an exact binding, field or export path and direction. Leave ordinary pair arrays and unselected records unchanged. Extend the existing dictionary prototype to real recursive applications and independently reviewed packages.</p>
 <h3>#2629 · Specify dictionary semantics</h3>
 <p>Accept exact Unicode scalar keys, including empty and prototype-like keys. Distinguish missing from present optional or null values. Reject invalid text, accessors and duplicates before insertion and on output. Define canonical scalar order for portable dictionary iteration. Retain original pair order and duplicates on ordinary paths. Preserve YAML tags, complex keys and document boundaries. Optional plain objects have a null prototype and exact bigint integers.</p>
@@ -166,7 +166,7 @@ h1,h2,h3{break-after:avoid}tr,.pass{break-inside:avoid}.scroll{overflow:visible}
 <p>Bind the projection and capabilities to the measured component and package receipt. Exercise Std.HashMap and Entries Tree nested under Tree from ordinary and reviewed installs in JS, strict TS and C. Check duplicate keys in both directions, key ordering, distinct normalized spellings, very large integers, hostile host objects, failed conversion and recovery. Verify unselected pair arrays and the original YAML remain accessible.</p>
 <p class="pass"><strong>Acceptance</strong> — An installed dictionary has the reviewed operations and exact semantics only at its selected site. Every unauthorized substitution fails before use. Legacy copies remain available without the companion. Checked edits through a live owner require M6 as well.</p>
 </section>
-<section id="m6" class="milestone"><h2>M6 · Qualify live Views, borrowing and immutable edits</h2><p><strong>VO #2634</strong> · Ready for ordinary values after M4. M5 also applies to dictionary operations.</p>
+<section id="m6" class="milestone"><h2>M6 · Qualify live Views, borrowing and immutable edits</h2><p><strong>VO #2634</strong> · The M4 copy and M5 dictionary prerequisites passed. M5 also applies to dictionary operations.</p>
 <p>Add an explicit companion capability. Keep copies as the default. Reuse only semantics demonstrated by both Ticket and YAML. Root results before exposure, preserve stable live identities on pass-back, and authenticate every read, edit and release. Existing prototypes are controls for the generated implementations.</p>
 <h3>#2630 · Specify companion APIs and capability negotiation</h3>
 <p>Specify root, borrowed child, independent retain, snapshot, pass-back, edit and disposal for each selected result. Bind canonical IR, exact site and direction, allowed operations, projection, layout and lifetime to the descriptor and measured receipt. Reject unknown versions, missing operations and stale or substituted evidence. A legacy copy client needs no companion.</p>
@@ -192,7 +192,7 @@ h1,h2,h3{break-after:avoid}tr,.pass{break-inside:avoid}.scroll{overflow:visible}
 <p>Match the JS ownership expectations through C11. Compile against relocated headers and run without producer inputs. Exercise independent retention, stale and foreign handles, constructor rejection, successful pass-back, repeated close, reentrant release, allocation faults and balanced cleanup. Reuse this receipt in #2645 only for the operations it actually covers.</p>
 <p class="pass"><strong>Acceptance</strong> — Installed ordinary and reviewed JS, strict TS and C controls prove lifetime, constructor and cleanup behavior. The generated browser clients pass in Chromium, Firefox and WebKit. Record balanced owners or explicit retirement, successful post-failure calls where valid, and paired sparse and full-scan results using #2652.</p>
 </section>
-<section id="m7" class="milestone"><h2>M7 · Evaluate transparent transport separately from depth</h2><p><strong>VO #2667</strong> · Ready after M4. This evaluation is independent of M5 and M6.</p>
+<section id="m7" class="milestone"><h2>M7 · Evaluate transparent transport separately from depth</h2><p><strong>VO #2667</strong> · In progress with boundary checks under #2678. This evaluation is independent of M5 and M6.</p>
 <p>Use the preserved copy path as the reference for an isolated physical projection experiment. Retaining all wrappers is a valid result. Keep the production value-depth limit at 128. The separate #2600 investigation owns any proposal to change it.</p>
 <h3>#2677 · Compare a checked inverse with preserved wrappers</h3>
 <p>Compare arrays and Children, pairs and Entries, repeated and mutual applications. Require a checked inverse preserving constructors, errors, public signatures, validation, depth accounting, ownership and cleanup. Measure both directions, allocations, bytes, visits, wall time, code size and compiler overhead in matched installed controls. Reject mismatched physical digests and require explicit ABI negotiation for changed frames.</p>
