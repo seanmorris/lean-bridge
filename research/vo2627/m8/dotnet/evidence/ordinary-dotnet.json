@@ -1,0 +1,22 @@
+{
+  "route": "ordinary",
+  "sdk": "8.0.424",
+  "runtime": "8.0.30",
+  "assembly": "d612248e818a64890ceab3276042d2a692542858916ca261a33ac78c35dcade3",
+  "unload": {
+    "runsEach": 300,
+    "endedWithASignal": {
+      "client": 0,
+      "freeing": 0
+    },
+    "stillMappedAtExit": {
+      "client": [
+        "libleanshared.so",
+        "libvo_copies.so",
+        "libvo_graph.so",
+        "libvo_views.so"
+      ],
+      "freeing": []
+    }
+  }
+}
