@@ -34,11 +34,11 @@ The [PHP CLI guide](php/README.md) covers strict and weak callers, layout, shutd
 
 The [Zend comparison](php-replay/README.md) covered 6 operations and 2 View sites on PHP 8.5.10. Unloading the extension at shutdown ended 81 of 400 processes with a signal in the archive replay. Keeping it loaded with `-z nodelete` let all 400 finish normally. The FFI entries in the matrix retain their original scope.
 
-PHP-Wasm needs a 32-bit producer for the same fixture, followed by startup and lazy-loading tests. The remaining host packages stay open under #2641.
+The [32-bit Lean standard library check](wasm-std/README.md) supplied eight initializers for the PHP-Wasm build. The PHP-Wasm caller still needs a linked runtime, installed extension and separate startup and lazy-loading tests on both routes. See #2642.
 
 ## Replay from this directory
 
-Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first ten commands verify saved results without installing the packages. The last eight extract and test private installations offline.
+Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first eleven commands verify saved results without installing the packages. The last eight extract and test private installations offline.
 
 ```bash
 python3 matrix.py
@@ -51,6 +51,7 @@ bash ruby/run.sh check
 bash perl/run.sh check
 bash dotnet/run.sh check
 bash jvm/run.sh check
+python3 wasm-std/build.py check
 bash native/run.sh install
 bash wit/run.sh install
 bash python/run.sh install
