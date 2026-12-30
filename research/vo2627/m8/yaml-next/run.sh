@@ -4,6 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 here=$PWD
 repo=$(realpath ../../../..)
+# A research-only mirror can supply the exact demo files inside this directory.
+if [[ ! -f "$repo/site-smgen/l4yaml/scenarios.mjs" && -d "$here/inputs" ]]; then
+    export YAML_BRIDGE_INPUTS="$here/inputs"
+fi
 ulimit -c 0
 mode=${1:-check}
 packages=${PACKAGES:-$here/packages}

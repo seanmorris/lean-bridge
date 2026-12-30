@@ -26,7 +26,7 @@ export function browserSource(name, bytes)
 		const marker = "/-! ## `resolveAliases` over an abstract lookup -/";
 		const parts = text.split(marker);
 		if(parts.length !== 2) throw new Error("Unexpected anchor index");
-		const browser = readFileSync(resolve(import.meta.dirname, "../../../../integrations/l4yaml/BrowserIndexes.lean"), "utf8");
+		const browser = readFileSync(join(process.env.YAML_BRIDGE_INPUTS || resolve(import.meta.dirname,"../../../.."), "integrations/l4yaml/BrowserIndexes.lean"), "utf8");
 		text = text.slice(0, text.indexOf("public import Std.")) + "public import L4YAML.Spec.Types\n"
 			+ "@[expose] public section Blanket\n" + browser + "\n" + marker + parts[1];
 	}

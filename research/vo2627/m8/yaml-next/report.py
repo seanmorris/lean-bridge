@@ -2,11 +2,13 @@
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 from statistics import median
 import sys
 
 here = Path(__file__).resolve().parent
+bridge = Path(os.environ.get("YAML_BRIDGE_INPUTS", here.parents[3]))
 evidence = here / "evidence"
 packages = Path(sys.argv[1]) if len(sys.argv) > 1 else here / "packages"
 read = lambda path: json.loads((evidence / path).read_text())
@@ -50,7 +52,7 @@ for route, (typed, views) in routes.items():
                                digest[typed]["@lean-bridge/runtime"]]
     assert digest[typed]["@lean-bridge/runtime"] == digest[views]["@lean-bridge/runtime"]
     for path, expected in rec["callers"].items():
-        assert sha((here if path == "client.mjs" else here.parents[3]) / path) == expected, path
+        assert sha((here if path == "client.mjs" else bridge) / path) == expected, path
     tap = (evidence / f"{route}-limits.tap").read_text()
     assert "# pass 2\n" in tap and "# fail 0\n" in tap
     samples = {e: [] for e in engines}

@@ -2,7 +2,7 @@
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {scenarios} from "../../../../site-smgen/l4yaml/scenarios.mjs";
-export const root=resolve(import.meta.dirname,"../../../..");
+export const root=process.env.YAML_BRIDGE_INPUTS || resolve(import.meta.dirname,"../../../..");
 const read=name=>JSON.parse(readFileSync(resolve(root,name),"utf8"));
 export const expected=read("demos/lean-yaml/expected.json");
 export const {documents,values}=read("integrations/l4yaml/backport.json");

@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import {browserSource} from "./browser.mjs";
 
 const [checkout, destination, mode="native"] = process.argv.slice(2);
-const base=resolve(import.meta.dirname,"../../../..");
+const base=process.env.YAML_BRIDGE_INPUTS || resolve(import.meta.dirname,"../../../..");
 const demo=join(base,"demos/lean-yaml"), pilot=join(base,"integrations/l4yaml");
 const revision="94150639e46ae891ca609d8e195138548af0dc36";
 const get=path=>execFileSync("git",["-C",checkout,"show",revision+":"+path],{maxBuffer:16*1024*1024});
