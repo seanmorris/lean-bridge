@@ -41,3 +41,6 @@ size_t vo_owners(vo_runtime *r);
 size_t vo_live(vo_runtime *r);
 size_t vo_snapshots(vo_runtime *r);
 size_t vo_passes(vo_runtime *r);
+int vo_info(vo_runtime *r, vo_view v, uint32_t *kind, uint32_t *size);
+int vo_transfer(vo_runtime *r, vo_view *v, vo_view *ticket);
+int vo_take(vo_runtime *r, vo_view *ticket, vo_view *out);
