@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "2c7352452b93856af302f77d97d49f26335abc1b",
+  "release": "555fe5feda8933e6173d60795b404ffe88ceea0d",
   "schemaVersion": 1,
   "updates": [
     {
@@ -15046,6 +15046,18 @@
       ],
       "path": "site/library-demo.test.mjs",
       "previousSha256": "ab7fa9866b4052f718d9f7f10da4f1d167d15c65d8343fb271f2d1d7e0d84501"
+    },
+    {
+      "currentSha256": "7593912c6912b24a847ae40fcfbe0b94587c6492f205b543a43fc36c1ce32789",
+      "edits": [
+        {
+          "current": "\t\t\t, ownership: ['Ownership', 'Cleanup', 'Dispose', 'View', 'Views', 'View objects', 'Child View', 'Live Views']\n",
+          "previous": "\t\t\t, ownership: ['Ownership', 'Cleanup', 'Dispose']\n",
+          "start": 11131
+        }
+      ],
+      "path": "site/registry.mjs",
+      "previousSha256": "7c78c8ab33b5e8360b5818122a12e86704c0a00ac1a00c5561659ce3eda8f39b"
     },
     {
       "currentSha256": "137426acd46febddbaf16abf6fd41cfce2ebb3ad402ca8e9d1210bff7675cf97",
