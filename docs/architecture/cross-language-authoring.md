@@ -146,9 +146,10 @@ coverage; compiler adapters and per-profile package checks must follow.
 
 ## Portable type identity
 
-The design and [implementation plan](../roadmap.md#implementation-milestones)
-are approved. An experimental Linux build now verifies recursive applications,
-selected dictionaries and live Views on both authoring routes. When preparing
+On 30 December 2026, Sean approved the design and
+[implementation plan](../roadmap.md#implementation-milestones).
+An experimental Linux build verifies recursive applications, selected
+dictionaries, and live Views on both authoring routes. When preparing
 a release with the current compiler, continue to
 [name generic structure applications with an alias](../lean/existing-package.md#name-instantiations-of-generic-structures).
 The [Ticket and YAML examples](../concepts/ownership.md#borrow-a-child-view)
@@ -158,74 +159,74 @@ supply their own View adapters.
 
 Suppose `NatChain` names `Chain Nat` and its tail has type
 `Option (Chain Nat)`. The tail refers to the same concrete application
-without spelling `NatChain`. The current extractor asks for a name again.
+without spelling `NatChain`. The current extractor can reject that tail.
 The design gives the compiler a way to recognize the earlier application
 while preserving the author's public name.
 
 A phantom argument poses the opposite problem. In the research example,
 `Phantom Tree` stores only a count. Changing `Tree` to another type leaves
 the bytes unchanged, but changes the application the author reviewed.
-A `Box Tree` also stores a tree, so a copy must visit that field.
+A `Box Tree` stores a tree, so a copy must visit that field.
 
-In a 23-signature experiment with Lean 4.37.1, both the native and component
-extractors accepted nine signatures. Six passed review against fresh
-compiler output. Review rejected `Box Tree`, `Entries Tree` and
-`Phantom Tree` when it followed the recursive type argument. The experiment
-tested extraction and review. A later experimental graph checker handled
-18 of the 23 declarations. Five stayed outside its supported set. A separate
+In a Lean 4.37.1 experiment, the native and component extractors each
+accepted 9 of 23 signatures. Of those 9, 6 passed review against fresh
+compiler output. The reviewer rejected `Box Tree`, `Entries Tree`, and
+`Phantom Tree` on reaching the recursive `Tree` argument in each type.
+A later graph checker handled 18 of the 23 declarations. A separate
 installed corpus exercises 26 declarations on both authoring routes.
 
 ### What the experimental compiler verifies
 
-1. **Type identity.** Start with the declaration and its origin, resolved
-   universes and ordered arguments. Verify each supported value argument
-   and authorized instance. Record the complete application before following
-   its fields. A repeated application closes a graph edge. `Chain String`
-   and `Chain Nat` have different keys.
-2. **Finite recursion.** Track stored fields, parent records and type
-   arguments separately. Check every reachable constructor and propagate
-   constraints around a cycle until they stabilize. Reject missing targets,
-   hidden refinements, ambiguous parents and recursion that keeps creating
-   new applications without a proven bound. Host values must still be finite.
-3. **Public names.** Keep both aliases when two names refer to the same
-   application. Give a new unnamed application a stable default and allow a
-   verified override. Check the complete set of names after each target
-   language applies its spelling rules. An extra import must never silently
-   change a published name.
-4. **Reviewed interfaces.** Recompute the graph from Lean on both build
-   paths. Compare the selected names, arguments, erased proofs and checked
-   constructors at each use. Report the first disagreement with its field
-   or argument path before building the package.
+1. **Type identity.** The compiler identifies an application by the
+   declaration and its origin, resolved universes, and ordered arguments.
+   It verifies supported value arguments and authorized instances before
+   following the fields. A repeated application links back to its original
+   entry. `Chain String` and `Chain Nat` have different keys.
+2. **Finite recursion.** The checker tracks stored fields, parent records,
+   and type arguments separately. It checks every reachable constructor
+   and propagates constraints around a cycle until they stabilize. Missing
+   targets, hidden refinements, ambiguous parents, and recursion that can
+   generate unboundedly many applications all fail verification. Host
+   values must still be finite.
+3. **Public names.** When two aliases name the same application, the
+   compiler preserves both. An unnamed application gets a stable default
+   name that the author can override after verification. The compiler checks
+   for collisions after each target language applies its spelling rules.
+   An extra import cannot silently change a published name.
+4. **Reviewed interfaces.** Both build paths recompute the graph from Lean.
+   The reviewer compares selected names, arguments, erased proofs, and
+   checked constructors at each use. A disagreement stops the build and
+   identifies the first field or argument path that differs.
 
 ### What a caller could request
 
 | Choice | Required check |
 | --- | --- |
-| Dictionary operations | For `Std.HashMap String α`, verify the exact equality and hash instances. For `Entries α`, verify the authorized declaration, constructor and `Array (String × α)` field at the selected path and direction. Reject duplicate keys before insertion and on output. Compare Unicode scalar sequences without normalization. |
-| Copy representation | Keep the existing public records and wrapper fields. A more compact encoding needs a checked conversion in both directions, explicit agreement on layout and limits, and the same error and cleanup behavior. |
-| Live access | Keep copies as the default. A requested View must verify the runtime, component, worker, owner, slot, generation and type on every operation. Recheck them on cache hits. Apply the selected Lean constructor before returning a new root from an edit. |
+| Dictionary operations | For `Std.HashMap String α`, the checker verifies the exact equality and hash instances. For `Entries α`, it verifies the authorized declaration, constructor, and `Array (String × α)` field at the selected path and direction. The package compares Unicode scalar sequences without normalization and rejects duplicate keys before insertion and on output. |
+| Copy representation | The package preserves public records and wrapper fields. A more compact encoding needs a checked conversion in both directions, explicit agreement on layout and limits, and the same error and cleanup behavior. |
+| Live access | Callers receive copies by default. For a View, the package checks the runtime, component, worker, owner, slot, generation, and type on every operation, including cache hits. An edit applies the selected Lean constructor before returning a new root. |
 
 A record with one array field grants no dictionary operations on its own.
 A plain array of pairs may repeat a key. YAML callers can still inspect
-the original tagged values, complex keys and document boundaries if a
+the original tagged values, complex keys, and document boundaries if a
 conversion to a plain dictionary fails.
 
 ### Compatibility and evidence
 
 The installer verifies the descriptor and receipt for the requested
-capabilities. They bind the reviewed types, public names, representation
-and runtime. An existing copy client can keep using its original interface.
-The Linux tests replayed that client before and after installing the
-companion and rejected substitutions before invoking the altered code.
+capabilities. They bind the reviewed types, public names, representation,
+and runtime. In the Linux tests, the same copy client ran before and after
+the companion installation. The installer rejected substituted packages
+before any altered code ran.
 
 Depth counts each level the representation traverses. At the limit of 128,
 installed Node and C callers accepted 63 successive single-child array
 branches, 42 with a record around each array, or 31 with a wrapped array
 of pairs. Those examples end in a natural-number leaf. An earlier
 JavaScript codec test ended with an empty variant and reached 64, 42
-and 32 branches respectively. The experiment with 1,024 levels covered
-only the JavaScript codec. Raising the production limit requires separate
-checks of generated code, host stacks, output growth, recovery and cleanup.
+and 32 branches respectively. Only the JavaScript codec ran a separate
+test at a depth of 1,024 levels. Raising the production limit requires separate
+checks of generated code, host stacks, output growth, recovery, and cleanup.
 
 ## Shared configuration and Perl cutover
 

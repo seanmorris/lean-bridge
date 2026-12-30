@@ -54,8 +54,8 @@ back to Lean. A snapshot performs both reads and returns a fresh object.
 Mutating the copy cannot edit the Ticket.
 
 Closing a scope releases only its child lease. Other scopes and the caller's
-Bundle stay usable. Closing the last shared Bundle root, consuming it or
-retiring its runtime also expires the child. A stale read throws. Calling
+Bundle stay usable. Closing the last shared Bundle root, consuming it, or
+retiring its runtime expires the child. A stale read throws. Calling
 `dispose()` twice on a scope or retained owner returns `false` the second time.
 Keep live references in their original worker. Send copies to another worker.
 
@@ -117,7 +117,7 @@ setup and disposal of the child leases.
 | Client | Median speedup for eight reads on one child |
 | --- | --- |
 | Node, JavaScript and compiled TypeScript | 2.67–2.80× |
-| Chromium, Firefox and WebKit | 2.00–3.00× |
+| Chromium, Firefox, and WebKit | 2.00–3.00× |
 
 The ranges span the median paired ratios for the clients and routes in
 each row. Browser clock resolution and machine load affect these timings.
@@ -125,4 +125,4 @@ each row. Browser clock resolution and machine load affect these timings.
 The [YAML comparison](../lean-yaml/README.md#plain-values-and-live-views)
 included parsing and cleanup of the same 32-key document. A View was faster
 when selecting one key. Copying was faster when reading all 32. Measure the
-keys your application actually reads before choosing between the two.
+keys your application reads before choosing between the two.

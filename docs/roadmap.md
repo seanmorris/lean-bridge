@@ -16,32 +16,31 @@ The project has tested the release archives in clean applications across 17 lang
 
 ## Recursive generics, dictionaries and Views
 
-The [type identity design](architecture/cross-language-authoring.md#portable-type-identity)
-and implementation plan are approved. As of 30 December 2026, local builds
-on Linux x86-64 have passed the copy, dictionary and live View checks in
-Node.js, strict TypeScript, C11, C++20, Rust and WIT/WASI through Wasmtime.
-These packages are experimental. Existing release APIs and installation instructions are unchanged.
+On 30 December 2026, Sean approved the [type identity design](architecture/cross-language-authoring.md#portable-type-identity)
+and implementation plan. On Linux x86-64, local builds passed copy,
+dictionary, and live View checks in Node.js, strict TypeScript, C11,
+C++20, Rust, and WIT/WASI through Wasmtime. These experiments leave
+existing release APIs and installation instructions unchanged.
 
-Generated Ticket and YAML companions also passed browser, React and
-dedicated worker checks in Chromium, Firefox and WebKit. The installation
-review tracks copies, dictionaries and live Views separately for each of
+Generated Ticket and YAML companions passed browser, React, and
+dedicated worker checks in Chromium, Firefox, and WebKit. The installation
+review tracks copies, dictionaries, and live Views separately for each of
 17 profiles on two authoring routes.
 
 ### Scoped Views in JavaScript and TypeScript
 
 The [Ticket and YAML examples](concepts/ownership.md#borrow-a-child-view)
-now share lifetime checks for borrowed children. Both let callers reuse a
-child, retain it independently or copy its data. These experimental adapters
-are optional. Existing copy APIs stay available.
+share lifetime checks for borrowed children. Callers can reuse a child,
+retain it independently, or copy its data.
 
-The example adapters ran in Node, Chromium, Firefox and WebKit. In the
-[local comparisons](../demos/ticket-views/README.md#local-measurements),
-reusing a Ticket saved time across eight reads. For YAML, a View was faster
-for one key and a copy was faster for the whole mapping.
+For eight reads of one Ticket, the [local comparisons](../demos/ticket-views/README.md#local-measurements)
+measured median speedups of 2.67–2.80× in Node and 2.00–3.00× in Chromium,
+Firefox, and WebKit when callers reused the child. For a 32-key YAML
+mapping, a View was faster for one key and a copy was faster for all 32.
 
 A separate Linux experiment generated live operations for seven selected
-results. It checked that closing a parent expires its borrowed children,
-retained children stay usable and rejected edits preserve the original.
+results. When a caller closed the parent, borrowed children expired and
+retained children stayed usable. Rejected edits preserved the original.
 The [ownership guide](concepts/ownership.md#when-to-copy-a-collection)
 compares reading a single child with taking a snapshot of the whole tree.
 
@@ -52,16 +51,16 @@ the installed Wasm packages. Both ordinary exports and independently
 reviewed interfaces passed the same checks in all three engines. Each run
 included 63 successful checks and 79 expected rejections.
 
-The tests remounted a React component while a worker response was delayed.
-The old response could not overwrite the new result. A timeout retired the
-worker and its handles. A replacement worker returned the expected value.
+When a React component remounted before a worker replied, the client
+discarded the delayed response. After a timeout retired the worker and
+its handles, a replacement worker returned the expected value.
 The [ownership guide](concepts/ownership.md#keep-a-view-in-its-worker)
 explains how cancellation and cleanup work.
 
 ### Native installation checks
 
-The C, C++ and Rust callers exercised 26 copy operations, the selected
-dictionary conversions and seven live View operations. Each program
+The C, C++, and Rust callers exercised 26 copy operations, the selected
+dictionary conversions, and seven live View operations. Each program
 loaded the copy and View libraries in both orders. In each run the two
 libraries shared one Lean runtime. Both ordinary exports and reviewed
 interfaces passed these checks on Linux x86-64.
@@ -69,15 +68,15 @@ interfaces passed these checks on Linux x86-64.
 The [ownership guide](concepts/ownership.md#native-view-lifetimes)
 shows when a child needs its own owner. The remaining profiles need their
 own installation evidence. The review also tracks recovery from faults,
-cleanup and performance for each host.
+cleanup, and performance for each host.
 
 ### WIT and Wasmtime
 
 The installed WIT/WASI component uses native Lean imports on Linux x86-64.
-Both routes passed the copy, dictionary and live View checks with Wasmtime
-42.0.1. The host rejected malformed references, cycles and unreachable
-rows before calling Lean. Two references to the same valid child produced
-independent copies.
+With Wasmtime 42.0.1, both routes passed 3,905 checks per library order
+across four callers. Before calling Lean, the host rejected invalid
+indices, cycles, and rows that no path from the root could reach. Two
+references to the same valid child produced independent copies.
 
 A [Wasmtime session](concepts/ownership.md#wasmtime-sessions) keeps the
 compiled component and creates a fresh store for each call. The tests
@@ -93,26 +92,29 @@ entries by key depends on a separate choice by the author.
 
 | Milestone | Status | Evidence and remaining work |
 | --- | --- | --- |
-| M1. Record compatibility | Passed | Rebuilt the baseline and replayed existing clients against relocated packages. |
-| M2. Identify concrete Lean types | Passed | The experimental checker represented 18 of 23 declarations and rejected five. It distinguishes `Chain Nat` from `Chain String` and rejects unbounded growth. |
+| M1. Record compatibility | Passed | Existing clients ran against the rebuilt baseline from a new installation directory. |
+| M2. Identify concrete Lean types | Passed | The experimental checker represented 18 of 23 declarations and rejected 5. It distinguishes `Chain Nat` from `Chain String` and rejects unbounded growth. |
 | M3. Preserve public names | Passed | Ordinary and reviewed inputs agreed on 26 declarations and 43 concrete types. Source checks covered 17 profiles. |
-| M4. Test copies | Passed on Linux | Installed Node.js, strict TypeScript and C11 callers preserved public wrappers and recovered after rejected calls. |
+| M4. Test copies | Passed on Linux | Installed Node.js, strict TypeScript, and C11 callers preserved public wrappers and recovered after rejected calls. |
 | M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
-| M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React and worker tests in three browser engines. |
-| M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. Keep the wrappers and the limit of 128 value levels. |
-| M8. Check all 17 consumer profiles | In progress | C, C++, Rust and WIT/WASI passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. View cleanup has a known limit. The full review covers 34 combinations of profile and route. |
+| M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React, and worker tests in three browser engines. |
+| M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. The packages retain the wrappers and the limit of 128 value levels. |
+| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, and WIT/WASI passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
 
-The native builds reproduced each route’s archives byte for byte on the
+Two native builds of each route produced identical archives with the
 same toolchain. The tests ran offline after the build directories were
 removed.
 
-The PHP command-line tests loaded the same libraries through FFI on
-both routes. Strict and weak callers agreed on all 26 copied operations,
-three dictionary projections and seven live View sites. Normal returns
-and guarded exceptions released their Views. Exiting or running out of
-memory inside a callback left a View pinned until the process ended.
-This limits PHP FFI use with callbacks. Zend and 32-bit PHP-Wasm need
-separate checks for this example.
+On both routes, strict and weak PHP callers agreed on 26 copy operations,
+3 dictionary projections, and 7 live View sites. Each mode passed 1,025
+View checks per route. The PHP FFI client catches exceptions inside a
+visit callback so the native library can unpin the View before the client
+rethrows the exception.
+
+Do not call `exit` inside a visit callback. In the PHP CLI tests, calling
+`exit` or exhausting memory inside the callback left a View pinned until
+the process ended. The Zend extension and 32-bit PHP-Wasm each need
+separate installation and cleanup tests.
 
 ## In progress
 

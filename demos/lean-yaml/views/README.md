@@ -14,8 +14,8 @@ owner rules and calls Lean for each scalar read.
 ## Install the adapters
 
 Install the matching YAML archives and runtime in a fresh Node project. From
-the repository root, set `app` to that project's absolute path and preserve
-the adapter imports with these commands.
+the repository root, set `app` to that project's absolute path. These commands
+preserve the directory layout so the adapters' relative imports resolve.
 
 ```sh
 mkdir -p "$app/demos/lean-yaml/views" "$app/demos/shared"
