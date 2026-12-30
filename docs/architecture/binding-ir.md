@@ -33,6 +33,15 @@ passed checks for substituted packages and mismatched selections.
 Changing the transport layout requires explicit ABI negotiation. Existing
 copy calls keep their current contract.
 
+The [browser companion experiment](../roadmap.md#generated-browser-companions)
+uses the owned v4 declarations already embedded in the Ticket and YAML
+Wasm packages. It verifies the parameter and result types, ownership
+modes and borrow anchors for five Ticket operations and nine YAML
+operations. The browser receipt binds these selections to the exact Wasm
+component, shared runtime and generated files. The Linux v5 experiment
+uses a separate set of seven selections. Neither receipt authorizes the
+other set of operations.
+
 ## What the IR records
 
 | Concern | Version 3 representation | Required backend behavior |

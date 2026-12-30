@@ -61,9 +61,26 @@ Opening the session once took an additional 17–21 ms.
 
 In that experiment, passing a live child back to Lean required no snapshot.
 An edit returned a new owner. A rejected edit left the original usable.
-The [roadmap](../roadmap.md#implementation-milestones) tracks the remaining
-browser and runtime checks. The Ticket and YAML examples still supply their
-own helpers.
+The [roadmap](../roadmap.md#implementation-milestones) tracks which
+packages have passed these checks.
+
+## Keep a View in its worker
+
+In the generated browser experiment, a dedicated worker owns the live
+Ticket or YAML resource. Send a snapshot to the page when you need plain
+data. Keep a borrowed child only while its owner is open. Call `retain()`
+to give it an independent lifetime within the same worker.
+
+An already cancelled request fails before the client sends a message,
+even for a cached read. Cancelling an in-flight request or hitting a
+timeout retires the connection. All outstanding requests fail. Start
+a new worker and open a new root before trying again. A handle from
+the old connection cannot address the new worker.
+
+In React, create the owner inside the effect. On cleanup, abort pending
+work, dispose the owner and close the connection. In the Ticket and YAML
+tests, each effect mounted three times. The middle request was still
+pending at cleanup. Only the first and last results reached the page.
 
 ## Release a prepared solver
 
