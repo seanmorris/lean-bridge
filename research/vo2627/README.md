@@ -2,7 +2,7 @@
 
 **VO #2627 · Local implementation evidence · 30 December 2026**
 
-[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). Milestones M1 through M7 passed for their stated scopes. Both authoring routes passed the Linux and browser View experiments. The [17-profile installation matrix](m8/matrix.html) includes C, C++, Rust, WIT/WASI, and PHP FFI on both routes. Calling `exit` or exhausting memory inside a PHP FFI visit callback can leave a View pinned until the process ends. The [Zend diagnostic](m8/php-replay/README.md) separates callback cleanup from a shutdown crash when PHP unloads the extension.
+[Open the roadmap](preview.html) or [read the Markdown](implementation-plan.md). Milestones M1 through M7 passed for their stated scopes. Both authoring routes passed the Linux and browser View experiments. The [17-profile installation matrix](m8/matrix.html) includes C, C++, Rust, [CPython](m8/python/README.md), WIT/WASI, and PHP FFI on both routes. Calling `exit` or exhausting memory inside a PHP FFI visit callback can leave a View pinned until the process ends. The [Zend diagnostic](m8/php-replay/README.md) separates callback cleanup from a shutdown crash when PHP unloads the extension.
 
 | Milestone | Evidence | Status |
 | --- | --- | --- |
@@ -27,9 +27,10 @@ bash m8/native/run.sh check
 bash m8/php/run.sh check
 python3 m8/php-replay/check.py
 bash m8/wit/run.sh check
+bash m8/python/run.sh check
 ```
 
-For the [first native installations](m8/README.md#replay), the ZIP includes both M8 SDKs, the shared Lean runtime and the [WIT components and Wasmtime engine](m8/wit/README.md).
+For the [first native installations](m8/README.md#replay), the ZIP includes both M8 SDKs, the shared Lean runtime, the [Python wheels](m8/python/README.md#replay) and the [WIT components and Wasmtime engine](m8/wit/README.md).
 
 The combined ZIP also includes the M4, M5 and M6 archives, their external release records and the existing YAML parser. Installations run offline in disposable directories. Use the pinned Node executable, npm 10.9.9, GNU tar, GCC 12.2 and TypeScript 5.9.3. Set `TSC_JS` to the absolute path of `typescript/lib/tsc.js` if it is outside the checkout.
 

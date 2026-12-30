@@ -6,19 +6,21 @@
 
 | Evidence | Entries | What the entry establishes |
 | --- | ---: | --- |
-| Native | 22 | The first Linux x86-64 installation checks passed in C11, C++20 and Rust, or for copies and dictionaries in PHP FFI. |
+| Native | 28 | Linux x86-64 installations passed all three suites in C11, C++20, Rust and CPython. PHP FFI passed copies and dictionaries. |
 | Wasmtime | 6 | Both WIT/WASI routes passed with an installed component and native Lean imports. |
 | Limited | 2 | PHP FFI can leave a View pinned if a callback exits, exhausts memory or lets an exception escape. |
 | Earlier | 18 | Node.js and strict TypeScript have M4–M6 evidence. The browser, React and worker View tests cover the Ticket and YAML examples. |
-| Open | 54 | This fixture still needs an installed caller and direct evidence for the route and capability. |
+| Open | 48 | This fixture still needs an installed caller and direct evidence for the route and capability. |
 
-Select an entry for the results file, release record, package digests and replay command. The CSV includes the SHA-256 of both records. Native entries identify the SDK archive followed by the shared runtime archive. Wasmtime lists the WIT package, engine, SDK and runtime in that order. Counts for a combined suite apply once per run. The matrix tracks experiments. Full M8 review still requires the [acceptance checks](../implementation-plan.md#m8), including the outstanding lifecycle and performance work.
+Select an entry for the results file, release record, package digests and replay command. The CSV includes the SHA-256 of both records. Python lists the route wheel, runtime wheel and typing dependency. Other native entries identify the SDK archive followed by the shared runtime archive. Wasmtime lists the WIT package, engine, SDK and runtime in that order. Counts for a combined suite apply once per run. The matrix tracks experiments. Full M8 review still requires the [acceptance checks](../implementation-plan.md#m8), including the outstanding lifecycle and performance work.
 
 ## What the first installations showed
 
 The [C, C++ and Rust guide](native/README.md) covers both library orders, compiler refusals, failure recovery and the single shared Lean runtime. Across 54 processes, borrowing one child was fastest in 52 single-leaf tests. Copying was fastest in 45 full scans. A single snapshot won the other nine. [Raw observations and medians](native/times.md) describe this machine and fixture.
 
 The [WIT/WASI guide](wit/README.md) covers typed node tables, resource lifetimes, post-return and disposable stores. Both routes passed in both library orders. The [first 18 timing runs](wit/times.md) favored an existing root for one leaf and a single snapshot for all 128 leaves. In a [second run](wit/replay-times.md), copying won 2 of the 18 full scans.
+
+The [CPython guide](python/README.md) covers installed wheels, interpreter isolation and release during garbage collection. Both library orders passed 895 checks on each route with CPython 3.11.16 and 3.12.14 on glibc 2.39. In [36 timing processes](python/times.md), a child on an existing root won every single-leaf read and a single snapshot won every full scan.
 
 The [PHP CLI guide](php/README.md) covers strict and weak callers, layout, shutdown and stack controls. Each route and typing mode recorded 1,829 checks, including 351 expected refusals. PHP 8.5.10 and 8.2.35 agreed. A separate replay on 8.5.10 and 8.2.36 reproduced the same behavior. The FFI client catches exceptions in the callback so the library can unpin the View before the client rethrows the exception. Calling `exit` or exhausting memory inside the callback bypasses native cleanup. The PHP-only deep-array control can also crash a disposable process with a small Fiber stack.
 
@@ -28,7 +30,7 @@ PHP-Wasm needs a 32-bit producer for the same fixture, followed by startup and l
 
 ## Replay from this directory
 
-Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first five commands verify saved results without installing the packages. The last three extract and test private installations offline.
+Use the combined ZIP on Linux x86-64. The [native guide](native/README.md#replay) lists the pinned tools. The first six commands verify saved results without installing the packages. The last four extract and test private installations offline.
 
 ```bash
 python3 matrix.py
@@ -36,8 +38,10 @@ bash native/run.sh check
 bash php/run.sh check
 python3 php-replay/check.py
 bash wit/run.sh check
+bash python/run.sh check
 bash native/run.sh install
 bash wit/run.sh install
+bash python/run.sh install
 PHP=/app/.toolchains/php-8.5.10-ffi/bin/php PHP_OTHER=/usr/bin/php bash php-install.sh
 ```
 

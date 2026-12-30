@@ -9,6 +9,7 @@ import sys
 sys.dont_write_bytecode = True
 import php_package
 from wit.verify import validate_results
+from python.verify import validate_result as python_result
 
 ROOT = Path(__file__).resolve().parent
 LABEL = {"node-javascript":"Node.js", "node-typescript":"TypeScript", "browser-javascript":"Browser JavaScript",
@@ -65,6 +66,18 @@ def observe(profile, route, capability):
         detail = "The Ticket and YAML browser tests do not qualify this capability on the recursive generic fixture."
     elif profile == "php-wasm":
         detail = "Needs a 32-bit build and independent startup and lazy loading tests."
+    elif profile == "python":
+        source = f"python/evidence/{route}/results.json"
+        record = f"python/evidence/{route}/release.json"
+        release = read(record)
+        suites = python_result(route, read(source))
+        value = suites[("copies", "dictionaries", "views")[CAPS.index(capability)]]
+        status = "Native"
+        package = " ".join((release["python"], release["runtime"], release["typing"]))
+        replay = "bash python/run.sh install"
+        detail = (f'CPython 3.11.16 and 3.12.14 with glibc 2.39. '
+                  f'{value["checks"]} checks per library order, including {value["rejected"]} refusals. '
+                  'Use the main thread of the main interpreter. The glibc 2.36 replay was diagnostic.')
     elif profile == "wit-wasi":
         source = f"wit/evidence/{route}/results.json"
         record = f"wit/evidence/{route}/release.json"
@@ -106,7 +119,7 @@ def observe(profile, route, capability):
             status = "Limited"
             detail += (" Normal calls and guarded exceptions released the View. Exiting, exhausting memory "
                        "or letting an exception escape inside a callback left a pin until process exit.")
-    if status in ("Native", "Limited"):
+    if profile != "python" and status in ("Native", "Limited"):
         package += " " + read(record)["runtimeArchive"]
     return dict(profile=profile, label=LABEL[profile], route=route, capability=capability,
                 status=status, detail=detail, results=source, results_sha256=digest(source) if source else "",
