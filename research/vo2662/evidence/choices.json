@@ -1,0 +1,913 @@
+{
+  "tests": [
+    "identical closed application, distinct existing aliases",
+    "different specialization",
+    "changing import breaks unique discovery",
+    "generated default unaffected by import",
+    "name override preserves key only when separate",
+    "finite mutual specializations",
+    "C collision after normalization",
+    "hidden refinement and indexed family remain refused"
+  ],
+  "rows": [
+    {
+      "site": "Probe.natChain",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.NatChain",
+              "identity": "Probe.NatChain"
+            }
+          ],
+          "visited": 3
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.NatChain",
+              "identity": "Probe.NatChain"
+            }
+          ],
+          "visited": 3
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.NatChain",
+              "identity": "Probe.NatChain"
+            }
+          ],
+          "visited": 3
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.NatChain",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Chain\",\"levels\":0}"
+            }
+          ],
+          "visited": 3
+        }
+      }
+    },
+    {
+      "site": "Probe.textChain",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.TextChain",
+              "identity": "Probe.TextChain"
+            }
+          ],
+          "visited": 3
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.TextChain",
+              "identity": "Probe.TextChain"
+            }
+          ],
+          "visited": 3
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.TextChain",
+              "identity": "Probe.TextChain"
+            }
+          ],
+          "visited": 3
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.TextChain",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"String\",\"levels\":0}],\"head\":\"Probe.Chain\",\"levels\":0}"
+            }
+          ],
+          "visited": 3
+        }
+      }
+    },
+    {
+      "site": "Probe.directChain",
+      "choices": {
+        "explicit": {
+          "error": "no alias at ChainNat"
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.NatChain",
+              "identity": "Probe.NatChain"
+            }
+          ],
+          "visited": 3
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "ChainNat_7712ad98230e",
+              "identity": "ChainNat_7712ad98230e"
+            }
+          ],
+          "visited": 3
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "ChainNat_7712ad98230e",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Chain\",\"levels\":0}"
+            }
+          ],
+          "visited": 3
+        }
+      }
+    },
+    {
+      "site": "Probe.outline",
+      "choices": {
+        "explicit": {
+          "error": "no alias at ChildrenOutline"
+        },
+        "automatic": {
+          "error": "no match"
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.Outline",
+              "identity": "Probe.Outline"
+            },
+            {
+              "name": "ChildrenOutline_2168aef4b712",
+              "identity": "ChildrenOutline_2168aef4b712"
+            }
+          ],
+          "visited": 4
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.Outline",
+              "identity": "{\"args\":[],\"head\":\"Probe.Outline\",\"levels\":0}"
+            },
+            {
+              "name": "ChildrenOutline_2168aef4b712",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Probe.Outline\",\"levels\":0}],\"head\":\"Probe.Children\",\"levels\":0}"
+            }
+          ],
+          "visited": 4
+        }
+      }
+    },
+    {
+      "site": "Probe.tree",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 3
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 3
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 3
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.Tree",
+              "identity": "{\"args\":[],\"head\":\"Probe.Tree\",\"levels\":0}"
+            }
+          ],
+          "visited": 3
+        }
+      }
+    },
+    {
+      "site": "Probe.entries",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.TreeEntries",
+              "identity": "Probe.TreeEntries"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 7
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.TreeEntries",
+              "identity": "Probe.TreeEntries"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 7
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.TreeEntries",
+              "identity": "Probe.TreeEntries"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 7
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.TreeEntries",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Probe.Tree\",\"levels\":0}],\"head\":\"LeanBridge.Dictionary.Entries\",\"levels\":0}"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "{\"args\":[],\"head\":\"Probe.Tree\",\"levels\":0}"
+            }
+          ],
+          "visited": 7
+        }
+      }
+    },
+    {
+      "site": "Probe.Nested.nested",
+      "choices": {
+        "explicit": {
+          "error": "no alias at EntriesTree"
+        },
+        "automatic": {
+          "error": "no match"
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.Nested.Tree",
+              "identity": "Probe.Nested.Tree"
+            },
+            {
+              "name": "EntriesTree_18b4e7395ec2",
+              "identity": "EntriesTree_18b4e7395ec2"
+            }
+          ],
+          "visited": 6
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.Nested.Tree",
+              "identity": "{\"args\":[],\"head\":\"Probe.Nested.Tree\",\"levels\":0}"
+            },
+            {
+              "name": "EntriesTree_18b4e7395ec2",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Probe.Nested.Tree\",\"levels\":0}],\"head\":\"LeanBridge.Dictionary.Entries\",\"levels\":0}"
+            }
+          ],
+          "visited": 6
+        }
+      }
+    },
+    {
+      "site": "Probe.box",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.TreeBox",
+              "identity": "Probe.TreeBox"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 4
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.TreeBox",
+              "identity": "Probe.TreeBox"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 4
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.TreeBox",
+              "identity": "Probe.TreeBox"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 4
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.TreeBox",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Probe.Tree\",\"levels\":0}],\"head\":\"Probe.Box\",\"levels\":0}"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "{\"args\":[],\"head\":\"Probe.Tree\",\"levels\":0}"
+            }
+          ],
+          "visited": 4
+        }
+      }
+    },
+    {
+      "site": "Probe.phantom",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.TreeTag",
+              "identity": "Probe.TreeTag"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 4
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.TreeTag",
+              "identity": "Probe.TreeTag"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 4
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.TreeTag",
+              "identity": "Probe.TreeTag"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "Probe.Tree"
+            }
+          ],
+          "visited": 4
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.TreeTag",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Probe.Tree\",\"levels\":0}],\"head\":\"Probe.Phantom\",\"levels\":0}"
+            },
+            {
+              "name": "Probe.Tree",
+              "identity": "{\"args\":[],\"head\":\"Probe.Tree\",\"levels\":0}"
+            }
+          ],
+          "visited": 4
+        }
+      }
+    },
+    {
+      "site": "Probe.both",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.Even",
+              "identity": "Probe.Even"
+            },
+            {
+              "name": "Probe.Odd",
+              "identity": "Probe.Odd"
+            }
+          ],
+          "visited": 4
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.Even",
+              "identity": "Probe.Even"
+            },
+            {
+              "name": "Probe.Odd",
+              "identity": "Probe.Odd"
+            }
+          ],
+          "visited": 4
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.Even",
+              "identity": "Probe.Even"
+            },
+            {
+              "name": "Probe.Odd",
+              "identity": "Probe.Odd"
+            }
+          ],
+          "visited": 4
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.Even",
+              "identity": "{\"args\":[],\"head\":\"Probe.Even\",\"levels\":0}"
+            },
+            {
+              "name": "Probe.Odd",
+              "identity": "{\"args\":[],\"head\":\"Probe.Odd\",\"levels\":0}"
+            }
+          ],
+          "visited": 4
+        }
+      }
+    },
+    {
+      "site": "Probe.left",
+      "choices": {
+        "explicit": {
+          "error": "no alias at RightNat"
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.LeftNat",
+              "identity": "Probe.LeftNat"
+            },
+            {
+              "name": "Probe.RightNat",
+              "identity": "Probe.RightNat"
+            }
+          ],
+          "visited": 5
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.LeftNat",
+              "identity": "Probe.LeftNat"
+            },
+            {
+              "name": "RightNat_4ab1d6d2c221",
+              "identity": "RightNat_4ab1d6d2c221"
+            }
+          ],
+          "visited": 5
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.LeftNat",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Left\",\"levels\":0}"
+            },
+            {
+              "name": "RightNat_4ab1d6d2c221",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Right\",\"levels\":0}"
+            }
+          ],
+          "visited": 5
+        }
+      }
+    },
+    {
+      "site": "Probe.right",
+      "choices": {
+        "explicit": {
+          "error": "no alias at LeftNat"
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.RightNat",
+              "identity": "Probe.RightNat"
+            },
+            {
+              "name": "Probe.LeftNat",
+              "identity": "Probe.LeftNat"
+            }
+          ],
+          "visited": 5
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.RightNat",
+              "identity": "Probe.RightNat"
+            },
+            {
+              "name": "LeftNat_0f3887717bd0",
+              "identity": "LeftNat_0f3887717bd0"
+            }
+          ],
+          "visited": 5
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.RightNat",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Right\",\"levels\":0}"
+            },
+            {
+              "name": "LeftNat_0f3887717bd0",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Left\",\"levels\":0}"
+            }
+          ],
+          "visited": 5
+        }
+      }
+    },
+    {
+      "site": "Probe.inherited",
+      "choices": {
+        "explicit": {
+          "error": "no alias at ParentNat"
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.NatChild",
+              "identity": "Probe.NatChild"
+            },
+            {
+              "name": "Probe.NatParent",
+              "identity": "Probe.NatParent"
+            }
+          ],
+          "visited": 4
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.NatChild",
+              "identity": "Probe.NatChild"
+            },
+            {
+              "name": "ParentNat_47c87436f22d",
+              "identity": "ParentNat_47c87436f22d"
+            }
+          ],
+          "visited": 4
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.NatChild",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Child\",\"levels\":0}"
+            },
+            {
+              "name": "ParentNat_47c87436f22d",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Parent\",\"levels\":0}"
+            }
+          ],
+          "visited": 4
+        }
+      }
+    },
+    {
+      "site": "Probe.first",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.A",
+              "identity": "Probe.A"
+            }
+          ],
+          "visited": 2
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.A",
+              "identity": "Probe.A"
+            }
+          ],
+          "visited": 2
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.A",
+              "identity": "Probe.A"
+            }
+          ],
+          "visited": 2
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.A",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Box\",\"levels\":0}"
+            }
+          ],
+          "visited": 2
+        }
+      }
+    },
+    {
+      "site": "Probe.second",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.B",
+              "identity": "Probe.B"
+            }
+          ],
+          "visited": 2
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.B",
+              "identity": "Probe.B"
+            }
+          ],
+          "visited": 2
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.B",
+              "identity": "Probe.B"
+            }
+          ],
+          "visited": 2
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.B",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Box\",\"levels\":0}"
+            }
+          ],
+          "visited": 2
+        }
+      }
+    },
+    {
+      "site": "Probe.repeated",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.A",
+              "identity": "Probe.A"
+            }
+          ],
+          "visited": 2
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.A",
+              "identity": "Probe.A"
+            }
+          ],
+          "visited": 2
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.A",
+              "identity": "Probe.A"
+            }
+          ],
+          "visited": 2
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.A",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Box\",\"levels\":0}"
+            }
+          ],
+          "visited": 2
+        }
+      }
+    },
+    {
+      "site": "Probe.ambiguous",
+      "choices": {
+        "explicit": {
+          "error": "no alias at BoxNat"
+        },
+        "automatic": {
+          "error": "ambiguous"
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.Ambiguous",
+              "identity": "Probe.Ambiguous"
+            },
+            {
+              "name": "BoxNat_cf9f1e0df473",
+              "identity": "BoxNat_cf9f1e0df473"
+            }
+          ],
+          "visited": 4
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.Ambiguous",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Derived\",\"levels\":0}"
+            },
+            {
+              "name": "BoxNat_cf9f1e0df473",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Box\",\"levels\":0}"
+            }
+          ],
+          "visited": 4
+        }
+      }
+    },
+    {
+      "site": "Probe.bare",
+      "choices": {
+        "explicit": {
+          "error": "no alias at BoxNat"
+        },
+        "automatic": {
+          "error": "ambiguous"
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "BoxNat_cf9f1e0df473",
+              "identity": "BoxNat_cf9f1e0df473"
+            }
+          ],
+          "visited": 2
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "BoxNat_cf9f1e0df473",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Box\",\"levels\":0}"
+            }
+          ],
+          "visited": 2
+        }
+      }
+    },
+    {
+      "site": "Probe.hidden",
+      "choices": {
+        "explicit": {
+          "error": "unsupported Fin"
+        },
+        "automatic": {
+          "error": "unsupported Fin"
+        },
+        "generated": {
+          "error": "unsupported Fin"
+        },
+        "separate": {
+          "error": "unsupported Fin"
+        }
+      }
+    },
+    {
+      "site": "Probe.checked",
+      "choices": {
+        "explicit": {
+          "bindings": [
+            {
+              "name": "Probe.CheckedNat",
+              "identity": "Probe.CheckedNat"
+            }
+          ],
+          "visited": 2
+        },
+        "automatic": {
+          "bindings": [
+            {
+              "name": "Probe.CheckedNat",
+              "identity": "Probe.CheckedNat"
+            }
+          ],
+          "visited": 2
+        },
+        "generated": {
+          "bindings": [
+            {
+              "name": "Probe.CheckedNat",
+              "identity": "Probe.CheckedNat"
+            }
+          ],
+          "visited": 2
+        },
+        "separate": {
+          "bindings": [
+            {
+              "name": "Probe.CheckedNat",
+              "identity": "{\"args\":[{\"args\":[],\"head\":\"Nat\",\"levels\":0}],\"head\":\"Probe.Checked\",\"levels\":0}"
+            }
+          ],
+          "visited": 2
+        }
+      }
+    },
+    {
+      "site": "Probe.unchecked",
+      "choices": {
+        "explicit": {
+          "error": "missing checked constructor"
+        },
+        "automatic": {
+          "error": "missing checked constructor"
+        },
+        "generated": {
+          "error": "missing checked constructor"
+        },
+        "separate": {
+          "error": "missing checked constructor"
+        }
+      }
+    },
+    {
+      "site": "Probe.nestedChecked",
+      "choices": {
+        "explicit": {
+          "error": "nested checked site"
+        },
+        "automatic": {
+          "error": "nested checked site"
+        },
+        "generated": {
+          "error": "nested checked site"
+        },
+        "separate": {
+          "error": "nested checked site"
+        }
+      }
+    },
+    {
+      "site": "Probe.indexed",
+      "choices": {
+        "explicit": {
+          "error": "unsupported Probe.Indexed"
+        },
+        "automatic": {
+          "error": "unsupported Probe.Indexed"
+        },
+        "generated": {
+          "error": "unsupported Probe.Indexed"
+        },
+        "separate": {
+          "error": "unsupported Probe.Indexed"
+        }
+      }
+    }
+  ]
+}

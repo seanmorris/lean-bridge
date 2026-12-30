@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean Bridge • Closed applications</title>
+<style>
+:root{color-scheme:light dark;--ink:CanvasText;--muted:color-mix(in srgb,CanvasText 67%,Canvas);--line:color-mix(in srgb,CanvasText 18%,Canvas);--soft:color-mix(in srgb,CanvasText 4%,Canvas);--valid:light-dark(#086853,#78dbc0);--refused:light-dark(#a13c1b,#ffad88);--link:light-dark(#194f9f,#9dbffa);font:16px/1.5 system-ui}
+*{box-sizing:border-box;min-width:0}
+body{max-width:940px;margin:0 auto;padding:clamp(1rem,4vw,3.5rem);color:var(--ink);overflow-wrap:anywhere}
+header,.row,.trail{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:1rem}
+header strong{letter-spacing:.09em;font-size:.85rem}
+h1{margin:1.3rem 0 .25rem;font-size:clamp(1.6rem,4vw,2.25rem);letter-spacing:-.035em}
+h2{margin:.3rem 0;font-size:1.35rem}
+h3,label{margin:1rem 0 .45rem;display:block;font-weight:600;font-size:.95rem}
+p{margin:.3rem 0 .8rem}
+small,.sub,footer,.trail{font-size:.88rem;color:var(--muted)}
+code,pre,select,.mono{font: .92rem/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button,select,summary{cursor:pointer;color:inherit;background:Canvas;border:1px solid var(--line);padding:.5rem .8rem;border-radius:7px;font-size:1rem}
+button{color:var(--link);font-weight:500;overflow-wrap:anywhere}
+button:hover,select:hover{border-color:currentColor}
+select{max-width:100%;width:24rem}
+[aria-pressed=true]{background:var(--link);color:Canvas;border-color:transparent}
+.valid,.refused{font-weight:600}
+.valid{color:var(--valid)}
+.refused{color:var(--refused)}
+.alert{padding:.7rem 1rem;border-left:3px solid var(--refused);background:color-mix(in srgb,var(--refused) 6%,Canvas);margin:1rem 0}
+.alert code{display:block}
+.trail{padding:1.1rem 0 .5rem}
+.trail button{font-size:.88rem;background:none;border:0;padding:.2rem;text-decoration:underline}
+.node{border:1px solid var(--line);border-radius:12px;padding:clamp(.85rem,3vw,1.6rem);margin:.6rem 0 1.3rem;background:var(--soft)}
+.edge{display:grid;grid-template-columns:minmax(0,1fr) 1.3rem minmax(0,1.2fr);align-items:center;gap:.4rem;border-top:1px solid var(--line);padding:.65rem 0}
+.edge button{text-align:left;font-family:ui-monospace,monospace;font-size:.92rem}
+.edge small{display:block}
+.note{color:var(--valid);font-size:.9rem;margin:.6rem 0}
+.uses{margin-top:1rem}
+.uses button{font-size:.9rem}
+details{margin-top:1rem}
+summary{background:none;border:none;padding:.3rem 0;font-size:.95rem;color:var(--link)}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+@media(max-width:540px){.edge{grid-template-columns:1fr}.edge>span{display:none}button,select{min-height:44px}.row>*{max-width:100%}}
+</style>
+<header><strong>LEAN BRIDGE &nbsp; / &nbsp; M2</strong><small>VO #2631 &nbsp; · &nbsp; Lean 4.37.1</small></header>
+<main>
+<h1>Closed applications</h1>
+<p id="summary" class="sub"></p>
+<label for="decl">Lean declaration</label>
+<div class="row"><select id="decl"></select><span id="status" aria-live="polite"></span></div>
+<div id="errors"></div>
+<div class="row uses" id="uses"></div>
+<section id="view" aria-live="polite"></section>
+<footer>Diagnostic extraction only. Passing this check does not authorize a package, dictionary or View. The original 23 declarations come from #2662. The controls exercise additional boundary cases.</footer>
+</main>
+<script type="application/json" id="record">INSERT_DIAGNOSTIC_JSON</script>
+<script>
+const el=id=>document.getElementById(id)
+const g=JSON.parse(el('record').textContent), nodes=new Map(g.nodes.map(n=>[n.id,n]))
+const groups=new Map(g.components.flatMap(c=>c.map(id=>[id,c])))
+function add(target,tag,text,cls=''){
+  const child=document.createElement(tag)
+  child.className=cls
+  child.textContent=text
+  target.append(child)
+  return child
+}
+function action(target,text,handler){
+  const b=add(target,'button',text)
+  b.onclick=handler
+  return b
+}
+function title(key) {
+  const parts=key.arguments.map(a=>a.kind==='instance'?'[BEq String]':a.kind==='nat'?a.value:title(a.key))
+  const head=key.origin.declaration.replace('LeanBridge.Dictionary.','')
+  return parts.length?head+' ('+parts.join(', ')+')':head
+}
+const label=id=>title(nodes.get(id).key)
+const decl=el('decl')
+const original=g.outcomes.filter(o=>o.path.startsWith('Probe.'))
+el('summary').textContent=original.filter(o=>o.status==='valid').length+' of '+original.length+' original declarations validated. The full run covers '+g.nodes.length+' distinct applications in '+g.outcomes.length+' declarations.'
+for(const [prefix,name] of [['Probe.','Original corpus'],['Cases.','Additional controls']]) {
+  const section=add(decl,'optgroup','')
+  section.label=name
+  for(const row of g.outcomes.filter(o=>o.path.startsWith(prefix))){
+    const opt=add(section,'option',row.path+(row.status==='valid'?'':'  ·  refused'))
+    opt.value=row.path
+  }
+}
+let selected, trail=[]
+function showNode(){
+  const panel=el('view')
+  panel.replaceChildren()
+  const id=trail.at(-1), node=nodes.get(id), group=groups.get(id)
+  const crumbs=add(panel,'nav','','trail')
+  if(trail.length>1) {
+    for(let i=0;i<trail.length-1;i++){
+      action(crumbs,label(trail[i]),()=>{trail=trail.slice(0,i+1);showNode()})
+      add(crumbs,'span','›')
+    }
+  }
+  add(crumbs,'span',label(id))
+  const box=add(panel,'article','','node')
+  add(box,'small',node.key.origin.package+'   /   '+node.key.origin.module)
+  add(box,'h2',label(id))
+  const names=g.aliases.filter(a=>a.id===id).map(a=>a.name)
+  if(names.length)add(box,'div','Aliases · '+names.join(', '),'mono')
+  if(trail.length===1)for(const a of selected.arguments){
+    add(box,'div',a.site.slice(selected.site.length+1)+' · '+a.alias,'mono')
+  }
+  if(group.length>1) add(box,'div','Recursive group · '+group.map(label).join('  ·  '),'note')
+  if(trail.length===1 && selected.selected)add(box,'div','Checked by '+selected.selected,'note')
+  const flags=g.obligations.find(o=>o.id===id).flags
+  if(flags.length)add(box,'p','Reachable requirements · '+flags.join(', '),'sub')
+  for(const [kind,name] of [['storage','Stored values'],['parent','Parent subobjects'],['provenance','Type arguments']]){
+    const edges=node.edges.filter(e=>e.kind===kind)
+    if(!edges.length)continue
+    add(box,'h3',name)
+    for(const e of edges) {
+      const line=add(box,'div','','edge')
+      const key=add(line,'div',e.projection||e.label,'mono')
+      if(e.choices.length)add(key,'small','Candidates · '+e.choices.join(', '))
+      add(line,'span','→')
+      const prev=trail.indexOf(e.to)
+      const next=action(line,(prev>=0?'↩  ':'')+label(e.to),()=>{
+        trail=prev>=0?trail.slice(0,prev+1):[...trail,e.to]
+        showNode()
+      })
+      next.title=prev>=0?'Return to this application':'Follow this edge'
+    }
+  }
+  if(!node.edges.length)add(box,'p','No further edges.','sub')
+  for(const e of node.erased)add(box,'p','Erased proof · '+e.field+' proves '+e.predicate,'mono')
+  const details=add(box,'details','')
+  add(details,'summary','Full key and constructor evidence')
+  add(details,'pre',JSON.stringify({id,key:node.key,constructors:node.constructors,erased:node.erased},null,2))
+}
+function render(){
+  const o=g.outcomes.find(o=>o.path===decl.value)
+  el('status').textContent=o.status==='valid'?'✓ Valid':'× Refused'
+  el('status').className=o.status
+  for(const id of ['errors','uses','view'])el(id).replaceChildren()
+  for(const p of o.problems) {
+    const a=add(el('errors'),'div','','alert')
+    add(a,'strong',p.detail.replace(p.path+' - ',''))
+    add(a,'code',p.path)
+  }
+  const checks=g.checks.filter(c=>c.site.startsWith(o.path+'.'))
+  for(const c of checks){
+    const text=c.site.slice(o.path.length+1)+(c.alias?' · '+c.alias:'')
+    action(el('uses'),text,()=>{
+      selected=c
+      for(const [i,button] of Array.from(el('uses').children).entries())button.setAttribute('aria-pressed',checks[i]===c)
+      trail=[c.id]
+      showNode()
+    })
+  }
+  el('uses').firstChild?.click()
+}
+decl.value='Probe.natChain'
+decl.onchange=render
+render()
+</script>
+</html>

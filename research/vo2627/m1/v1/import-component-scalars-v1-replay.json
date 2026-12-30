@@ -1,0 +1,65 @@
+{
+  "request": {
+    "arities": [],
+    "contracts": {
+      "Probe.checked": {
+        "parameters": [
+          {
+            "lifetime": null,
+            "ownership": "copy",
+            "refinement": {
+              "constructor": "Probe.accept"
+            }
+          }
+        ],
+        "result": {
+          "lifetime": null,
+          "ownership": "copy"
+        }
+      }
+    },
+    "exportModules": [
+      "Corpus"
+    ],
+    "exports": [
+      "Probe.both",
+      "Probe.checked",
+      "Probe.first",
+      "Probe.repeated",
+      "Probe.second",
+      "Probe.tree"
+    ],
+    "metadata": {
+      "invocationIdentitySha256": "94d88eb938d06bbc5f89f506b0f140199c6d614246790000e2c55a6eccfad994",
+      "modules": [
+        {
+          "interfaceSha256": "9e53394a2822e42f2943cfe044b2c0e2ce0a6e8ec9d70f91a94874ab201fe5d9",
+          "name": "Portable",
+          "sourcePath": "Portable.lean",
+          "sourceSha256": "7da9300a47e75c363c9958efd47b29edc7c98e809f125c48ea189fae0ce088a4"
+        },
+        {
+          "interfaceSha256": "ea3e9f718d50a7312eaf3c7e5c3453c5f7bc24ac737999c6f8b0aff5acac4a44",
+          "name": "Unrelated",
+          "sourcePath": "Unrelated.lean",
+          "sourceSha256": "b26c8e025c2999be7b16f2579da675a5e0e86cf9c777020fe029ce5dcdb2507b"
+        },
+        {
+          "interfaceSha256": "0a43c1320f5880a54cb8c254ad6f1e35dac41bdb8d374ff84a9783006636905b",
+          "name": "Corpus",
+          "sourcePath": "Corpus.lean",
+          "sourceSha256": "1fe26471dc73ae20e32bb003d8760a18da32eb88dea8137a5678a4c6f3ef5bcb"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.1"
+    },
+    "modules": [
+      "Portable",
+      "Unrelated",
+      "Corpus"
+    ],
+    "profile": "component-scalars-v1",
+    "resources": []
+  },
+  "reportSha256": "c81d8b815e7e90a9456d302175896f6f8a1b2358f743756e993478afaf702d6e"
+}

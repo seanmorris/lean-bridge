@@ -1,0 +1,891 @@
+{
+  "inventory": "0.109.0",
+  "profiles": [
+    {
+      "id": "perl",
+      "context": "Native Perl XS; Linux x86-64; one process-wide Lean runtime",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedPerlGraphValues",
+      "file": "backends/perl/copied-graph-values.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "native-recursive-perl-ordinary-source",
+          "perl-recursive-callables-ordinary-source",
+          "perl-finite-specializations-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "native-recursive-perl-reviewed-ir",
+          "perl-recursive-callables-reviewed-ir",
+          "signature-completion-native-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 2,
+          "digest": "018a88ce40dd0ad8352d7a01a16c784aa530792ae557fcc86562ab187cc383f3"
+        },
+        "first second": {
+          "strings": 2,
+          "digest": "20873665b70aa394308559338b160097b122cd3b1587587e849bcb250fa0b9b6"
+        },
+        "box": {
+          "strings": 2,
+          "digest": "cf4bcee63b38d080da8058a2576a123354e40dca368c386e54adc654d2abec71"
+        },
+        "phantom": {
+          "strings": 2,
+          "digest": "8be93747f873b326a50e0c29ce1b1f6306d7dec4bb24ef17bdcc163614fb53d3"
+        },
+        "checked": {
+          "strings": 2,
+          "digest": "4dd2be3d96c42087226d186d656b0ea409f0bbeb5380bec31be45d7f94b860f7"
+        },
+        "entries": {
+          "strings": 2,
+          "digest": "2ea992c1271935e68ccfb6dce88a578777acb1758bb2fced978aa6545e7b9001"
+        },
+        "tree": {
+          "strings": 2,
+          "digest": "8da41ae2a4aa900b722d5d108046f4d6af057fce018405f73b78fe1354495bd8"
+        }
+      }
+    },
+    {
+      "id": "node-javascript",
+      "context": "Node ESM",
+      "wordBits": 32,
+      "source": "component-scalars-v1",
+      "entry": "generateJavaScriptPackage",
+      "file": "backends/javascript/generate.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "npm-recursive-ordinary-source",
+          "npm-structured-callables-ordinary-source",
+          "npm-record-specializations-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "npm-recursive-reviewed-ir",
+          "npm-structured-callables-reviewed-ir",
+          "reviewed-record-specializations-npm-reviewed-ir"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 6,
+          "digest": "c3393dbffde3dffa73316ab583b3c364636f3fb06f915685f8866f815f86208c"
+        },
+        "first second": {
+          "strings": 6,
+          "digest": "6d55830fbe856d78feb856d75e74378c204df032b87957b188fee454574db7fa"
+        },
+        "box": {
+          "strings": 6,
+          "digest": "1d12520ef37500008ee24c622b30fa4c6d9c3f380bba719094071618ddb575f5"
+        },
+        "phantom": {
+          "strings": 6,
+          "digest": "fc1e0b8efc5db60533856a1ce349825a890e4708d8fc734afca9b72249c786ac"
+        },
+        "checked": {
+          "strings": 8,
+          "digest": "ff55dc2e12bb4844a035b3a8c8d370f018b48538f013367d1eaa0e85f704d11c"
+        },
+        "entries": {
+          "strings": 6,
+          "digest": "42e59f821f355291b60071a9dd3fd627a1cac0cab3dcbaf199a9f70050ce4091"
+        },
+        "tree": {
+          "strings": 6,
+          "digest": "5fadc081c9b370ce71ef94cde6836130189ea40b82e4fccfd05d52c25c0698ef"
+        }
+      }
+    },
+    {
+      "id": "node-typescript",
+      "context": "Strict TypeScript over Node ESM",
+      "wordBits": 32,
+      "source": "component-scalars-v1",
+      "entry": "generateJavaScriptPackage",
+      "file": "backends/javascript/generate.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "npm-recursive-ordinary-source",
+          "npm-structured-callables-ordinary-source",
+          "npm-record-specializations-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "npm-recursive-reviewed-ir",
+          "npm-structured-callables-reviewed-ir",
+          "reviewed-record-specializations-npm-reviewed-ir"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 6,
+          "digest": "c3393dbffde3dffa73316ab583b3c364636f3fb06f915685f8866f815f86208c"
+        },
+        "first second": {
+          "strings": 6,
+          "digest": "6d55830fbe856d78feb856d75e74378c204df032b87957b188fee454574db7fa"
+        },
+        "box": {
+          "strings": 6,
+          "digest": "1d12520ef37500008ee24c622b30fa4c6d9c3f380bba719094071618ddb575f5"
+        },
+        "phantom": {
+          "strings": 6,
+          "digest": "fc1e0b8efc5db60533856a1ce349825a890e4708d8fc734afca9b72249c786ac"
+        },
+        "checked": {
+          "strings": 8,
+          "digest": "ff55dc2e12bb4844a035b3a8c8d370f018b48538f013367d1eaa0e85f704d11c"
+        },
+        "entries": {
+          "strings": 6,
+          "digest": "42e59f821f355291b60071a9dd3fd627a1cac0cab3dcbaf199a9f70050ce4091"
+        },
+        "tree": {
+          "strings": 6,
+          "digest": "5fadc081c9b370ce71ef94cde6836130189ea40b82e4fccfd05d52c25c0698ef"
+        }
+      }
+    },
+    {
+      "id": "browser-javascript",
+      "context": "Browser main thread",
+      "wordBits": 32,
+      "source": "component-scalars-v1",
+      "entry": "generateJavaScriptPackage",
+      "file": "backends/javascript/generate.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "npm-recursive-ordinary-source",
+          "npm-structured-callables-ordinary-source",
+          "browser-generic-specializations-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "npm-recursive-reviewed-ir",
+          "npm-structured-callables-reviewed-ir",
+          "signature-completion-browser-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 6,
+          "digest": "c3393dbffde3dffa73316ab583b3c364636f3fb06f915685f8866f815f86208c"
+        },
+        "first second": {
+          "strings": 6,
+          "digest": "6d55830fbe856d78feb856d75e74378c204df032b87957b188fee454574db7fa"
+        },
+        "box": {
+          "strings": 6,
+          "digest": "1d12520ef37500008ee24c622b30fa4c6d9c3f380bba719094071618ddb575f5"
+        },
+        "phantom": {
+          "strings": 6,
+          "digest": "fc1e0b8efc5db60533856a1ce349825a890e4708d8fc734afca9b72249c786ac"
+        },
+        "checked": {
+          "strings": 8,
+          "digest": "ff55dc2e12bb4844a035b3a8c8d370f018b48538f013367d1eaa0e85f704d11c"
+        },
+        "entries": {
+          "strings": 6,
+          "digest": "42e59f821f355291b60071a9dd3fd627a1cac0cab3dcbaf199a9f70050ce4091"
+        },
+        "tree": {
+          "strings": 6,
+          "digest": "5fadc081c9b370ce71ef94cde6836130189ea40b82e4fccfd05d52c25c0698ef"
+        }
+      }
+    },
+    {
+      "id": "browser-react",
+      "context": "React lifecycle on the browser main thread",
+      "wordBits": 32,
+      "source": "component-scalars-v1",
+      "entry": "generateJavaScriptPackage",
+      "file": "backends/javascript/generate.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "npm-recursive-ordinary-source",
+          "npm-structured-callables-ordinary-source",
+          "browser-generic-specializations-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "npm-recursive-reviewed-ir",
+          "npm-structured-callables-reviewed-ir",
+          "signature-completion-browser-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 6,
+          "digest": "c3393dbffde3dffa73316ab583b3c364636f3fb06f915685f8866f815f86208c"
+        },
+        "first second": {
+          "strings": 6,
+          "digest": "6d55830fbe856d78feb856d75e74378c204df032b87957b188fee454574db7fa"
+        },
+        "box": {
+          "strings": 6,
+          "digest": "1d12520ef37500008ee24c622b30fa4c6d9c3f380bba719094071618ddb575f5"
+        },
+        "phantom": {
+          "strings": 6,
+          "digest": "fc1e0b8efc5db60533856a1ce349825a890e4708d8fc734afca9b72249c786ac"
+        },
+        "checked": {
+          "strings": 8,
+          "digest": "ff55dc2e12bb4844a035b3a8c8d370f018b48538f013367d1eaa0e85f704d11c"
+        },
+        "entries": {
+          "strings": 6,
+          "digest": "42e59f821f355291b60071a9dd3fd627a1cac0cab3dcbaf199a9f70050ce4091"
+        },
+        "tree": {
+          "strings": 6,
+          "digest": "5fadc081c9b370ce71ef94cde6836130189ea40b82e4fccfd05d52c25c0698ef"
+        }
+      }
+    },
+    {
+      "id": "browser-worker",
+      "context": "Dedicated browser worker",
+      "wordBits": 32,
+      "source": "component-scalars-v1",
+      "entry": "generateJavaScriptPackage",
+      "file": "backends/javascript/generate.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "npm-recursive-ordinary-source",
+          "npm-structured-callables-ordinary-source",
+          "browser-generic-specializations-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "npm-recursive-reviewed-ir",
+          "npm-structured-callables-reviewed-ir",
+          "signature-completion-browser-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 6,
+          "digest": "c3393dbffde3dffa73316ab583b3c364636f3fb06f915685f8866f815f86208c"
+        },
+        "first second": {
+          "strings": 6,
+          "digest": "6d55830fbe856d78feb856d75e74378c204df032b87957b188fee454574db7fa"
+        },
+        "box": {
+          "strings": 6,
+          "digest": "1d12520ef37500008ee24c622b30fa4c6d9c3f380bba719094071618ddb575f5"
+        },
+        "phantom": {
+          "strings": 6,
+          "digest": "fc1e0b8efc5db60533856a1ce349825a890e4708d8fc734afca9b72249c786ac"
+        },
+        "checked": {
+          "strings": 8,
+          "digest": "ff55dc2e12bb4844a035b3a8c8d370f018b48538f013367d1eaa0e85f704d11c"
+        },
+        "entries": {
+          "strings": 6,
+          "digest": "42e59f821f355291b60071a9dd3fd627a1cac0cab3dcbaf199a9f70050ce4091"
+        },
+        "tree": {
+          "strings": 6,
+          "digest": "5fadc081c9b370ce71ef94cde6836130189ea40b82e4fccfd05d52c25c0698ef"
+        }
+      }
+    },
+    {
+      "id": "php-native",
+      "context": "Ordinary NTS CLI with FFI; reviewed Alpha Zend extension; PHP_INT_SIZE = 8",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedPhpGraphValues",
+      "file": "backends/php/copied-graph-values.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "managed-recursive-php-native-ordinary-source",
+          "php-native-recursive-callables-ordinary-source",
+          "native-specializations-php-native-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "managed-recursive-php-native-reviewed-ir",
+          "php-native-recursive-callables-reviewed-ir",
+          "signature-completion-native-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 3,
+          "digest": "80f8532413a189dea07a352afb2978899d608f86fb826cd277ebbf1140cd6f81"
+        },
+        "first second": {
+          "strings": 3,
+          "digest": "4734937e09d85f7b7ce29ccb68e7d4a4e3b132d1415b231f98b4a28055cc1354"
+        },
+        "box": {
+          "strings": 3,
+          "digest": "be940677c9ed5d6e146aee11823d61c1fdcbd75f767758f29c754b64cfffa430"
+        },
+        "phantom": {
+          "strings": 3,
+          "digest": "60408707f45514202beea7a8c7796f771b39ba4768623a064ec180038d1a4c0b"
+        },
+        "checked": {
+          "strings": 3,
+          "digest": "91b14a32c6cae7a309dfccd934700803cd1f705fce64daa3cf8aa7ec4cf3d50c"
+        },
+        "entries": {
+          "strings": 3,
+          "digest": "7a30e1c9819d9894344cc7c4a12250fef5aa732c76fb94a3c2d4c2c94c380249"
+        },
+        "tree": {
+          "strings": 3,
+          "digest": "85b3564b13af545cb94c8c68dd637324ab7915b6296b7b44566ae2a011a8b4ba"
+        }
+      }
+    },
+    {
+      "id": "php-wasm",
+      "context": "Node and Chromium PHP-Wasm; PHP_INT_SIZE = 4; weak/strict callers; lazy and startup adapters",
+      "wordBits": 32,
+      "source": "native-library-v1",
+      "entry": "generateCopiedPhpGraphValues",
+      "file": "backends/php/copied-graph-values.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "managed-recursive-php-wasm-ordinary-source",
+          "php-wasm-recursive-callables-ordinary-source",
+          "signature-completion-php-wasm-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "managed-recursive-php-wasm-reviewed-ir",
+          "php-wasm-recursive-callables-reviewed-ir",
+          "signature-completion-php-wasm-reviewed-ir"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 3,
+          "digest": "80f8532413a189dea07a352afb2978899d608f86fb826cd277ebbf1140cd6f81"
+        },
+        "first second": {
+          "strings": 3,
+          "digest": "4734937e09d85f7b7ce29ccb68e7d4a4e3b132d1415b231f98b4a28055cc1354"
+        },
+        "box": {
+          "strings": 3,
+          "digest": "be940677c9ed5d6e146aee11823d61c1fdcbd75f767758f29c754b64cfffa430"
+        },
+        "phantom": {
+          "strings": 3,
+          "digest": "60408707f45514202beea7a8c7796f771b39ba4768623a064ec180038d1a4c0b"
+        },
+        "checked": {
+          "strings": 3,
+          "digest": "91b14a32c6cae7a309dfccd934700803cd1f705fce64daa3cf8aa7ec4cf3d50c"
+        },
+        "entries": {
+          "strings": 3,
+          "digest": "7a30e1c9819d9894344cc7c4a12250fef5aa732c76fb94a3c2d4c2c94c380249"
+        },
+        "tree": {
+          "strings": 3,
+          "digest": "85b3564b13af545cb94c8c68dd637324ab7915b6296b7b44566ae2a011a8b4ba"
+        }
+      }
+    },
+    {
+      "id": "dotnet",
+      "context": "C# over generated native interop",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedDotnetGraphValues",
+      "file": "backends/dotnet/copied-graph-values.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "managed-recursive-dotnet-ordinary-source",
+          "dotnet-recursive-callables-ordinary-source",
+          "native-specializations-dotnet-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "managed-recursive-dotnet-reviewed-ir",
+          "dotnet-recursive-callables-reviewed-ir",
+          "signature-completion-native-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 3,
+          "digest": "45cad0b8328da49f635eb8652c642dcb344f3f8ff8bb7394c237a6f6c0e88a49"
+        },
+        "first second": {
+          "strings": 3,
+          "digest": "24a9244c1700d655a6ef20504ca69b2c9890e02e5ad7fca633fffb0591b798f6"
+        },
+        "box": {
+          "strings": 3,
+          "digest": "02b9c6652e08db4f1be4b3e224e6a8e02df48e12767b29023be440e3b2ea67f9"
+        },
+        "phantom": {
+          "strings": 3,
+          "digest": "1121ca1150a96dddc11cb71699afacb1f445b7d53834619bbeef3324698a7f2b"
+        },
+        "checked": {
+          "strings": 3,
+          "digest": "ff1ddb0fa270629d5d80ab18dae660674ea41a4653aa2ceba5e951f7df7ba469"
+        },
+        "entries": {
+          "strings": 3,
+          "digest": "eca28bf7cf4f7eecfb2177c4f472f643dacea7aaa7eaeb2b023a3be0ddcffac5"
+        },
+        "tree": {
+          "strings": 3,
+          "digest": "bcb2d879f4fb21260bd6b6727d5e2e4dd064d38131855a12ca8b1ee9e3a2a726"
+        }
+      }
+    },
+    {
+      "id": "java",
+      "context": "Java over finalized FFM",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedJvmGraphValues",
+      "file": "backends/jvm/copied-graph-values.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "managed-recursive-java-ordinary-source",
+          "java-recursive-callables-ordinary-source",
+          "native-specializations-java-kotlin-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "managed-recursive-java-reviewed-ir",
+          "java-recursive-callables-reviewed-ir",
+          "signature-completion-native-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 7,
+          "digest": "f3ee6d480b6097bdf1df9f87e8f995f6c115ea1ceac20039de4baac82f96c6c3"
+        },
+        "first second": {
+          "strings": 7,
+          "digest": "970de376f4767571199749c683c4989623c6d054f9fa4bd7bd7e4cf7f9b7c374"
+        },
+        "box": {
+          "strings": 9,
+          "digest": "69d593b3c42e433f9ba04d7241bd0463cf238ef299899ef5a23687bfd7e4668a"
+        },
+        "phantom": {
+          "strings": 9,
+          "digest": "23b0aac6161f609ffafa00d7bde9b1db2f80dbce5e44ab3f82a18becfe014eae"
+        },
+        "checked": {
+          "strings": 6,
+          "digest": "cfde131afa6ad8945b26f4345a83f822dc340e0296eec9d37e479fcca436231c"
+        },
+        "entries": {
+          "strings": 9,
+          "digest": "f99b6ef6f19848b2525300b7751cb9a02b9d71945b0a08a21f1272914947391e"
+        },
+        "tree": {
+          "strings": 8,
+          "digest": "a6a79cd986995a2141121767da33af70f61b0be736185eee43340025d010b057"
+        }
+      }
+    },
+    {
+      "id": "kotlin",
+      "context": "Kotlin calling the generated Java API",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedKotlinGraphValues",
+      "file": "backends/jvm/copied-graph-kotlin.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "managed-recursive-kotlin-ordinary-source",
+          "kotlin-recursive-callables-ordinary-source",
+          "native-specializations-java-kotlin-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "managed-recursive-kotlin-reviewed-ir",
+          "kotlin-recursive-callables-reviewed-ir",
+          "signature-completion-native-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 10,
+          "digest": "7c6fc618d573fd2fbc4d98ad51156a6e570ab3a4a3385bf01153dc4c3d33506c"
+        },
+        "first second": {
+          "strings": 10,
+          "digest": "64844d32f738e5b34a1fc11aa969b371425f5f42a16b32ffb22896c71a135d50"
+        },
+        "box": {
+          "strings": 12,
+          "digest": "221855ec0e2663929ccd92cc3f488146b284b82fa77d2e7647dfda3c36b414fe"
+        },
+        "phantom": {
+          "strings": 12,
+          "digest": "e9c5ae357a8cc33d968b362e9a62ecd47d041a638b834a438bc9d3054ee58e14"
+        },
+        "checked": {
+          "strings": 9,
+          "digest": "d4c212a166422f7bcf709888f3733288f773ed865d1fd0995e00d9fc59bf5b74"
+        },
+        "entries": {
+          "strings": 12,
+          "digest": "f5148a14e2a152976aac224f1fed5bc0e20dc4bfd4b1c69d65514e46e899a31b"
+        },
+        "tree": {
+          "strings": 11,
+          "digest": "3ae655c8bacf8e1999992162fee16a2fec6826f34bb1573736a4c2b6e7a0eb4a"
+        }
+      }
+    },
+    {
+      "id": "ruby",
+      "context": "MRI over Fiddle",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedRubyGraphValues",
+      "file": "backends/ruby/copied-graph-values.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "native-recursive-ruby-ordinary-source",
+          "ruby-recursive-callables-ordinary-source",
+          "native-specializations-ruby-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "native-recursive-ruby-reviewed-ir",
+          "ruby-recursive-callables-reviewed-ir",
+          "signature-completion-native-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 4,
+          "digest": "3000b5f00c8682666ea2a46ce184680cd3c4f76652b8788f72f7dcbd1d738516"
+        },
+        "first second": {
+          "strings": 4,
+          "digest": "e7f238d02079fb75c80d3517f425f1c25bc7f92b538d4e7ad949de0166002add"
+        },
+        "box": {
+          "strings": 4,
+          "digest": "3d3256ed4ad9d8d03edb6a5d1b3cd574ec0dfb28791402ec335f0d09fc028404"
+        },
+        "phantom": {
+          "strings": 4,
+          "digest": "ef5d5936d00d33c8e3237190956165a0796ebb8a29e5b3b5a653427cd710396f"
+        },
+        "checked": {
+          "strings": 4,
+          "digest": "e70742faaa27b5805f0b6e9de730d473cc502178a8161c547ff4cfc9ab2a1008"
+        },
+        "entries": {
+          "strings": 4,
+          "digest": "b6dd941c5d24aae18397a1b90ef1c778a540e86ee849da3d74d6b6ec6b5d81ad"
+        },
+        "tree": {
+          "strings": 4,
+          "digest": "1f20740455ac5801d8a58870c24bc04093afe50194cad4c57c63159c87cdfea7"
+        }
+      }
+    },
+    {
+      "id": "python",
+      "context": "CPython wheel with native adapter",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedPythonGraphValues",
+      "file": "backends/python/copied-graph-values.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "native-specializations-python-ordinary-source",
+          "native-recursive-python-ordinary-source",
+          "python-recursive-callables-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "native-recursive-python-reviewed-ir",
+          "python-recursive-callables-reviewed-ir",
+          "signature-completion-native-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 3,
+          "digest": "5b0b47a198889d5d2ddfed95983d1381e67952052a8cbb12a653a0d0849e609d"
+        },
+        "first second": {
+          "strings": 3,
+          "digest": "60f55a89d0954c81f727cbf0e241bc5d2556b1aa872436197b0bdef781c50d32"
+        },
+        "box": {
+          "strings": 3,
+          "digest": "b93dcb4f3ef8801f9231931db4146a139c57979a26ba1677e7dcf7d311018336"
+        },
+        "phantom": {
+          "strings": 3,
+          "digest": "49b05f7625d5061639e660ed5cf500f32c0960cebbbab0a346e3e86530b96c16"
+        },
+        "checked": {
+          "strings": 3,
+          "digest": "fb3aa4ae6b9b09e4dd1a5e6e329bbced99a0a99bf59400665529597ea934814c"
+        },
+        "entries": {
+          "strings": 3,
+          "digest": "b58cd8a2086e1df5354f0e3e413a0754e69750a8664af6b1cb9faad98061731d"
+        },
+        "tree": {
+          "strings": 3,
+          "digest": "3999f9787e902af60039a16143bb1c249d44f5df4c419d711db92c1a2e265562"
+        }
+      }
+    },
+    {
+      "id": "rust",
+      "context": "Rust crate with native adapter",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedRustGraphValues",
+      "file": "backends/rust/copied-graph-values.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "native-recursive-rust-ordinary-source",
+          "rust-recursive-callables-ordinary-source",
+          "native-specializations-rust-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "native-recursive-rust-reviewed-ir",
+          "rust-recursive-callables-reviewed-ir",
+          "signature-completion-native-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 1,
+          "digest": "298d48ba83e8f8ad6378d250f7969f620dd81aebaeda91399665280378bf5dd9"
+        },
+        "first second": {
+          "strings": 1,
+          "digest": "c3d175ced867e792915d3be6dc5a2273ac27220a8bfc4b92fe60dae2061fea51"
+        },
+        "box": {
+          "error": "Rust graph value name is reserved or duplicated: box",
+          "syntheticPublicNameAccepted": "echoBox"
+        },
+        "phantom": {
+          "strings": 1,
+          "digest": "b96674c46c507db88bee1e1e6bb07e22d6b490f264a52a4d986151b2123ade52"
+        },
+        "checked": {
+          "strings": 1,
+          "digest": "49f15c949e5f6a6843cf0af5d05169d7c2ac9bc9e8e7c1f8c97ff48602c01cb1"
+        },
+        "entries": {
+          "strings": 1,
+          "digest": "ad27b9ada4fef2a79682bf424a61e57e3c6a5d19d3c25ed417fe35785051c127"
+        },
+        "tree": {
+          "strings": 1,
+          "digest": "49b13cf41e362b8f0e60913547a453c730641dd7f89d62019d1e74550f6c2f15"
+        }
+      }
+    },
+    {
+      "id": "c",
+      "context": "C11 native package",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedGraphPackage",
+      "file": "backends/c/graph-package.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "native-recursive-c-ordinary-source",
+          "c-recursive-callables-ordinary-source",
+          "native-specializations-c-cpp-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "native-recursive-c-reviewed-ir",
+          "c-recursive-callables-reviewed-ir",
+          "reviewed-record-specializations-c-cpp-reviewed-ir"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 7,
+          "digest": "9c662b32040632cf6f56cb985231d2619ccb663c85647eec91b88e33e3a28320"
+        },
+        "first second": {
+          "strings": 7,
+          "digest": "f7adc3231693d09b0388190563f4a6e97db19bec94dd73185851e32263c3ad2a"
+        },
+        "box": {
+          "strings": 7,
+          "digest": "c1489e9405bdb92b63d7b8b937c9cf6aaf66c03d4207568f4258cec854f96da3"
+        },
+        "phantom": {
+          "strings": 7,
+          "digest": "1eac78fed77b3871c5b916037889fb31dab8df38a2c9e5d65996888d5be2aee9"
+        },
+        "checked": {
+          "strings": 7,
+          "digest": "37200b235146d9b3f4f011997647d145a912ede4da2bb0df768aee2c9c1e2b2c"
+        },
+        "entries": {
+          "strings": 7,
+          "digest": "354abf44ce3e76b07c681c7a61f063dcf4a65c162112ec576793d4a2d0c528a1"
+        },
+        "tree": {
+          "strings": 7,
+          "digest": "5a906067a2ec5bfae8d0ac2ec8f793bf33a816d4ccf9abbd6ee52a5e3ee7c186"
+        }
+      }
+    },
+    {
+      "id": "cpp",
+      "context": "C++20 over the generated C API",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "generateCopiedCppGraphValues",
+      "file": "backends/cpp/copied-graph-values.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "native-recursive-cpp-ordinary-source",
+          "cpp-recursive-callables-ordinary-source",
+          "native-specializations-c-cpp-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "native-recursive-cpp-reviewed-ir",
+          "cpp-recursive-callables-reviewed-ir",
+          "reviewed-record-specializations-c-cpp-reviewed-ir"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 1,
+          "digest": "d21d2cde4a27f64606e634e2ae992330262c3de04e651926e23ddc01dfd0add5"
+        },
+        "first second": {
+          "strings": 1,
+          "digest": "6bdaf52fca8dba63d7f5b415f299c083a549e708f745d375ae503858f3be1efb"
+        },
+        "box": {
+          "strings": 1,
+          "digest": "b9d0dafbbe61a117398af5d0842791994af58380b2beab69b9b972ac95234306"
+        },
+        "phantom": {
+          "strings": 1,
+          "digest": "79d20b9b0527b6fa3c49f0abb4c3ef25e4f6e6c96060fb9aa68c8f97e70daa62"
+        },
+        "checked": {
+          "strings": 1,
+          "digest": "4f19e1ba42ad83a069c6ca3198c821182cb5ee4c59ecf1273b440e7b4aa27137"
+        },
+        "entries": {
+          "strings": 1,
+          "digest": "393642df13bab29fbb7dda7c4e6ac064ff70110c6bd2e72055e9d99b29318df7"
+        },
+        "tree": {
+          "strings": 1,
+          "digest": "8c48ef40a073421e517806c3fb7eff4dd9ceb962d5e57794cc9dfb110af43f64"
+        }
+      }
+    },
+    {
+      "id": "wit-wasi",
+      "context": "Wasmtime Component Model wrapper over an x86-64 native Lean host",
+      "wordBits": 64,
+      "source": "native-library-v1",
+      "entry": "compileCopiedWitGraphModel",
+      "file": "backends/wit/copied-graph-model.mjs",
+      "scopes": {
+        "ordinary-source": [
+          "native-recursive-wit-wasi-ordinary-source",
+          "wit-recursive-callables-ordinary-source",
+          "native-specializations-wit-wasi-ordinary-source"
+        ],
+        "reviewed-ir": [
+          "native-recursive-wit-wasi-reviewed-ir",
+          "wit-recursive-callables-reviewed-ir",
+          "signature-completion-native-reviewed"
+        ]
+      },
+      "probes": {
+        "both": {
+          "strings": 4,
+          "digest": "e5f1d8e056cf7720b4a71398159e6a4788cac9d767707375bba58d6bc01e2efc"
+        },
+        "first second": {
+          "strings": 4,
+          "digest": "410845666547a931845bcf39001e32742c712e212ca8751512406dd0f5143b24"
+        },
+        "box": {
+          "strings": 4,
+          "digest": "697f7366feb0b044ffebc673b429f081c0f0f6807c1f25ef742cb67da1b8c599"
+        },
+        "phantom": {
+          "strings": 4,
+          "digest": "d2f289469a1181b27a82e2088c7e5a54d229579446b4ffe0eef39b794ae1fcd7"
+        },
+        "checked": {
+          "strings": 4,
+          "digest": "e5dcf252e0b84a34b56fe79e7a0171215b45b740452846570df0995783fb1134"
+        },
+        "entries": {
+          "strings": 4,
+          "digest": "f17096de980a67fd594a6cc2267bdb260b1776461012825b425ecbf7f657e9d4"
+        },
+        "tree": {
+          "strings": 4,
+          "digest": "bc1a2dd18e7b37b9be3be5598ec01a6390777f63f2eb811258e65cfeeae858f4"
+        }
+      }
+    }
+  ],
+  "sourceFiles": {
+    "src/abi/component-records.mjs": "a2d4a89b0b8d5664516707692e481565106bfb28426911cbe14e6d4c938f5941",
+    "src/abi/component-recursive-abi.mjs": "2c6313445c66f51c504044f948139f7e576db534cffcbaf507f2c300ec57eee4",
+    "src/abi/component-recursive.mjs": "1d9a893673d0a73aed0e2f924d8b209a51572e427b14ba630667adffbc58b11d",
+    "src/analyze/NativeExports.lean": "bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315",
+    "src/analyze/copied-metadata-graph.mjs": "d0184ce489ab96f09da45bc427fbc7a3aeebbf7f3c8e69291006f38c955a5dd1",
+    "src/analyze/elaborated-metadata.mjs": "34ac5c577b0db89b6c0058b2afc6e9f0eb0c5db1fda37b63e7dc6035a62f18a4",
+    "src/analyze/native-types.mjs": "67dd2376f9308e994f122e07b8de9cdcfde84fe863042e00fd72ee812802b2ed",
+    "src/analyze/reviewed-instantiation.mjs": "f05cd648c0f86666afe222cd5d015eaa8c7dea9243b98bb5081c60919148f03b",
+    "src/analyze/reviewed-source.mjs": "427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c",
+    "src/analyze/semantic-model.mjs": "6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be",
+    "src/backends/c/copied-graph-layout.mjs": "bf3e31b5ba6c37446b34db7fe830259c9108df3508de0a76ba8009bb9267737d",
+    "src/backends/c/graph-package.mjs": "ea864eb1cac24d102aba102a39e04a2342055065397437c18b8acaf237d8c135",
+    "src/backends/c/native-graph-adapters.mjs": "0cba565be1ff8193f2e58b143a43cecbed535396813d83001a065c746439b8e1",
+    "src/backends/cpp/copied-graph-values.mjs": "94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4",
+    "src/backends/dotnet/copied-graph-values.mjs": "95124708cea0855cbbaf4f998d370154c499d2955bbb3b30e11f01793ccb248c",
+    "src/backends/javascript/generate.mjs": "957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa",
+    "src/backends/jvm/copied-graph-kotlin.mjs": "20f64e9cc266fe11490e943671b6aa08f53f26fbc6cce0a5e0c82abd82a3de8a",
+    "src/backends/jvm/copied-graph-values.mjs": "ac275aa17b794affe54796ef12aa513c17c121842dc59b6da7710ef453fee71c",
+    "src/backends/perl/copied-graph-values.mjs": "e63090534796eac485f449a20126296ea40f897876a2a98ad9c180834de98f60",
+    "src/backends/php/copied-graph-values.mjs": "e0c781675d8d7bd44c1baf846571883eebfa6da6aad56e65c2fd6c2091e28dcf",
+    "src/backends/python/copied-graph-values.mjs": "bdc84f5630f4dbe914447bf03295c24476f8ddd22081957839e862fa8404da90",
+    "src/backends/ruby/copied-graph-values.mjs": "73bcecf56df13e5c2a74722810bcc36c47930005986c4a8a63cd04ce234b7d70",
+    "src/backends/rust/copied-graph-values.mjs": "988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a",
+    "src/backends/wit/copied-graph-model.mjs": "bdcbb56b3da131a6ec0fe8695187d75232c3ec832a43e5908d3757b8713cadcf",
+    "src/binding-ir/companions.mjs": "1d2fa4af5b1d2cfafc3628f4c87339604f1b8a97c6edbccbe163c36acb4790c5",
+    "src/binding-ir/contract.mjs": "de4051b9e8adf2fb15900533c52aa7566be1cfc0a79f0943469e2e6850d1157e",
+    "src/build/component-recursive-adapters.mjs": "f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021",
+    "src/build/component-recursive-lean.mjs": "5494034d2f0c2b87c1474586bb88dab836f94b53aa1fc9ab6f1e367b014a2b88",
+    "src/build/native-model.mjs": "a3872210950d334122d62d13076dc33a2744e3d88b3299a04daec2accf59beb8",
+    "src/release/component-package-receipt.mjs": "76fcbba827ce3850b688763b64786dd3141b4bde07f78eacabdfe65c3b3da9b0",
+    "src/release/component-recursive-codec.mjs": "8b2e79a44289e7f5148cca3e8a24ba71e87aefe4b9cfa20b809eec5ff97e8d8a",
+    "src/release/native-c-family.mjs": "5bf515ce819452a0ac75041c3e380876b0ce2d4215b641ccfb64d46e93cd7c83",
+    "src/release/package-set-receipt.mjs": "c4bc5802057cf053d93d56b63fef05884331bc3aaca90808e05101eef05a74e2",
+    "src/release/php-wasm-copied-package.mjs": "63528d77f27b4909c9d6a6add3d0c3e630a816bef0511dec9d3b985a694a9a9e"
+  }
+}

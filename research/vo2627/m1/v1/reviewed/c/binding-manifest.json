@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "component": "genericrecords@1.0.0",
+  "bindingIrSha256": "7f9b08dd9e8498b808ff61a1625233164983c12685617445465e1178185b3736",
+  "generator": {
+    "id": "lean-wasm/c",
+    "version": 1
+  },
+  "publicHeader": "include/genericrecords.h",
+  "internalHeader": "internal/genericrecords_runtime.h",
+  "implementation": "src/genericrecords.c",
+  "exports": [
+    "genericrecords_again",
+    "genericrecords_bump",
+    "genericrecords_first_boxes",
+    "genericrecords_or_zero",
+    "genericrecords_relabel",
+    "genericrecords_retag",
+    "genericrecords_shout",
+    "genericrecords_swap_named",
+    "genericrecords_total",
+    "genericrecords_unpair"
+  ],
+  "files": [
+    "include/genericrecords.h",
+    "internal/genericrecords_runtime.h",
+    "src/genericrecords.c",
+    "README.md",
+    "binding-manifest.json"
+  ]
+}

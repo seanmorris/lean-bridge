@@ -1,0 +1,14 @@
+{
+  "abiVersion": 1,
+  "artifactIncluded": false,
+  "kind": "lean-bridge-shared-runtime-requirement",
+  "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "patchSetSha256": "cde3b5c909c1da0cfedf80f8b7abe7b5202dada2dd1add0d1be46b3eb2297e7d",
+  "profile": "side-lazy",
+  "requiredImports": [
+    "memory",
+    "__indirect_function_table"
+  ],
+  "schemaVersion": 1,
+  "shared": true
+}

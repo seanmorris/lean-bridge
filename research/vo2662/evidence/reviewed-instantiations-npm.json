@@ -1,0 +1,155 @@
+{
+  "abi": 7,
+  "archiveSha256": "bb8259d657cf6781731edf5c7da639a904af4f7d72a8dd66871cae1c4b95ce07",
+  "bindingIrFileSha256": "623ef183827324e117f804c0ae4277b3e3255e38fa9ddaf378c42580e70ad54a",
+  "bindingIrSha256": "77939dc299a2d41750702a41deacb0167b7229c9398c6fd028176eaabc996478",
+  "checks": 1010,
+  "compilerFreePath": true,
+  "consumerSha256": "b0b3b09c738e9d203f7ee1dfb9bc11f21f858a4492395f0b678d92ccd1a631ac",
+  "dispatch": "not measured",
+  "independentBuilds": 2,
+  "instantiations": {
+    "BoxPair": {
+      "arguments": [
+        {
+          "id": "NatBox",
+          "kind": "named"
+        },
+        {
+          "id": "TextBox",
+          "kind": "named"
+        }
+      ],
+      "structure": "Pair"
+    },
+    "MarkerTag": {
+      "arguments": [
+        {
+          "id": "Marker",
+          "kind": "named"
+        }
+      ],
+      "fields": 1,
+      "structure": "Tag"
+    },
+    "MaybeBox": {
+      "arguments": [
+        {
+          "arguments": [
+            {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          ],
+          "constructor": "option",
+          "kind": "apply"
+        }
+      ],
+      "structure": "Box"
+    },
+    "NatBox": {
+      "arguments": [
+        {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      ],
+      "structure": "Box"
+    },
+    "NatBoxAgain": {
+      "arguments": [
+        {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      ],
+      "structure": "Box"
+    },
+    "TaggedNat": {
+      "arguments": [
+        {
+          "kind": "primitive",
+          "name": "string"
+        },
+        {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      ],
+      "structure": "Tagged"
+    },
+    "TextBox": {
+      "arguments": [
+        {
+          "kind": "primitive",
+          "name": "string"
+        }
+      ],
+      "structure": "Box"
+    },
+    "WordPair": {
+      "arguments": [
+        {
+          "kind": "primitive",
+          "name": "string"
+        },
+        {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      ],
+      "structure": "Pair"
+    }
+  },
+  "offlineInstall": true,
+  "path": "reviewed-source",
+  "profile": "npm",
+  "receipt": {
+    "bindingIrSha256": "77939dc299a2d41750702a41deacb0167b7229c9398c6fd028176eaabc996478",
+    "component": {
+      "id": "onboarding-small@1.0.0",
+      "name": "onboarding-small",
+      "version": "1.0.0"
+    },
+    "componentArtifactSha256": "a5f6c5b7bdaf617594330ac967c3e528b01689b7819fa64c6c845590c230be1e",
+    "componentBundleSha256": "5211eeefe9db13c9fb134faea8a1557f422b091d7db10ae307e5b065eaf92bdc",
+    "componentIdentitySha256": "90c9afc7285710bb6e62382b2aa4735f7588f2c866e1e79de0e9a2eb7e654050",
+    "kind": "lean-bridge-component-package-receipt",
+    "package": {
+      "archive": "onboarding-small-1.0.0.tgz",
+      "package": "onboarding-small@1.0.0",
+      "sha256": "bb8259d657cf6781731edf5c7da639a904af4f7d72a8dd66871cae1c4b95ce07"
+    },
+    "policies": {
+      "componentCompiledOnce": true,
+      "nativeCallablesOnly": true,
+      "runtimeBinaryInComponent": false,
+      "runtimeShared": true
+    },
+    "provenanceSha256": "288ddb7ca647b892d8d561cf1bdf5903f55dc5f87da1235e1aa133745e1a0923",
+    "runtime": {
+      "archive": "lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+      "package": "@lean-bridge/runtime@0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+    },
+    "runtimeRequirementSha256": "790f104805612e36f6391fdeae46779177c3d0a1906366309ae229914a117094",
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "16111160873e94ac81c4c9ffbbe22261e27f0f1add9958637d6e50928dd0133f"
+    },
+    "verificationCommand": "node verify-component-package-receipt.mjs --receipt component-package-receipt.json"
+  },
+  "receiptSha256": "dbb422f4c74020fe998e635433e83d63a39937ad376f3ba4f043f1f20af36267",
+  "rejections": 1005,
+  "reproducible": true,
+  "reviewedBindingIrSha256": "6b94239f9a06ba206e58fbf2eef9d71658658bbef5a67da4e59fa4ece057f8db",
+  "runtimeArchiveSha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7",
+  "schemaVersion": 1,
+  "sourceRemovedBeforeInstallation": true,
+  "typescript": {
+    "declarationsSha256": "578375477fee21baa2127f14d107829a1e0a301d26c1ba7a8d4e7d4ef5933f9c",
+    "skipLibCheck": false,
+    "sourceSha256": "0b954fff034a11eb3759be135406c1b5b1b65813508c43c43e11988b8eb25e27",
+    "strict": true
+  }
+}

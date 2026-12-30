@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "reference": "407abaf19be0058932e3e95365ab5f16056d6757",
+  "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "compiler": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+  "sources": {
+    "Portable.lean": "7da9300a47e75c363c9958efd47b29edc7c98e809f125c48ea189fae0ce088a4",
+    "Corpus.lean": "259832ed1f68b1f12508f0071d50ffc0b9f306e4cc4e3577969ae0b83b289429",
+    "Cases.lean": "11bbf7abf740113b9fa671daae8e101ffa71b99f2d89e409a04e5d45a68f4ae7",
+    "Growth.lean": "9bf9cd70ab7dc9ae6d3c5b93deb2e72bdfee3995cb5fb32774eba0502cafbde7",
+    "Extract.lean": "5229b23a7b18bac769d07b40346d19e0ea49abb5960c6b5593a1098dcb7e797d"
+  },
+  "interfaces": {
+    "Portable.olean": "04aa19c68f8ba893e72c96ac9b1ea40b211def4cfa10748e1697c7c973f955f7",
+    "Corpus.olean": "2fca3900debe81a0ca1cb9ed8fadb8ae094597080ccecdb843f7d74ddc578b58",
+    "Cases.olean": "a576a7d1aca84bc0d0fcf1adae121774f26bdb59a8cb65f045a1b386452bb5db"
+  },
+  "diagnostic": "Growth.lean:1:0: error: (kernel) invalid occurrence of datatype 'Growing' being declared: it must be applied to the parameters and universe levels of the mutual declaration",
+  "facts": "471abf6c6ba787b6198793316e9b8cdffcba67e303b81fc38439ea8016b608ee"
+}

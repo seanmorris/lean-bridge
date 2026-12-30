@@ -1,0 +1,39 @@
+{
+  "component": {
+    "id": "genericrecords@1.0.0",
+    "name": "genericrecords",
+    "version": "1.0.0"
+  },
+  "kind": "lean-bridge-package-set-receipt",
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "bytes": 67429037,
+          "path": "archives/genericrecords-1.0.0-c.tar.gz",
+          "sha256": "55fd49bbfa61cc564d5414afd15141abf460e4bcf15e460df066c18fd6a63e49"
+        }
+      ],
+      "ecosystem": "c",
+      "name": "genericrecords",
+      "profile": "native-library-v1",
+      "requires": [],
+      "role": "component",
+      "runtimeDelivery": "embedded",
+      "runtimeIdentity": "502a40fff76f3e282a1f55142a51dcfa56e33fd0850d1027b75857c309d6683e",
+      "target": "c",
+      "version": "1.0.0"
+    }
+  ],
+  "profiles": [
+    {
+      "bindingIrSha256": "7f9b08dd9e8498b808ff61a1625233164983c12685617445465e1178185b3736",
+      "id": "native-library-v1",
+      "runtimeIdentity": "502a40fff76f3e282a1f55142a51dcfa56e33fd0850d1027b75857c309d6683e"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": {
+    "treeSha256": "bfa0669729253ef367f15daea8f3d010e25faae06bb2f0e668d22866cb15159e"
+  }
+}

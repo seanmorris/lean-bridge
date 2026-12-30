@@ -1,0 +1,58 @@
+{
+  "request": {
+    "arities": [],
+    "contracts": {
+      "Probe.checked": {
+        "parameters": [
+          {
+            "lifetime": null,
+            "ownership": "copy",
+            "refinement": {
+              "constructor": "Probe.accept"
+            }
+          }
+        ],
+        "result": {
+          "lifetime": null,
+          "ownership": "copy"
+        }
+      }
+    },
+    "exportModules": [
+      "Corpus"
+    ],
+    "exports": [
+      "Probe.tree",
+      "Probe.second",
+      "Probe.repeated",
+      "Probe.first",
+      "Probe.checked",
+      "Probe.both"
+    ],
+    "metadata": {
+      "invocationIdentitySha256": "bc64bf17af34ece6d242e832b85891639c73204acab8adf4037d8f79844adb1b",
+      "modules": [
+        {
+          "interfaceSha256": "9e53394a2822e42f2943cfe044b2c0e2ce0a6e8ec9d70f91a94874ab201fe5d9",
+          "name": "Portable",
+          "sourcePath": "Portable.lean",
+          "sourceSha256": "7da9300a47e75c363c9958efd47b29edc7c98e809f125c48ea189fae0ce088a4"
+        },
+        {
+          "interfaceSha256": "a73269a860a4b89d82fcb226334b40ff5c4c7a0c57c5f6c28854d425bf78f10f",
+          "name": "Corpus",
+          "sourcePath": "Corpus.lean",
+          "sourceSha256": "259832ed1f68b1f12508f0071d50ffc0b9f306e4cc4e3577969ae0b83b289429"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.1"
+    },
+    "modules": [
+      "Portable",
+      "Corpus"
+    ],
+    "profile": "component-scalars-v1",
+    "resources": []
+  },
+  "reportSha256": "46aeab2e2dc645942e2a6ce75df8795ea3d1777ccf75bbf60cc90e78f439bdb3"
+}

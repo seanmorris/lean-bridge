@@ -1,0 +1,24 @@
+{
+  "exports": [
+    "GenericRecords.swapNamed",
+    "GenericRecords.bump",
+    "GenericRecords.shout",
+    "GenericRecords.again",
+    "GenericRecords.orZero",
+    "GenericRecords.total",
+    "GenericRecords.firstBoxes",
+    "GenericRecords.unpair",
+    "GenericRecords.retag",
+    "GenericRecords.relabel"
+  ],
+  "modules": [
+    "GenericRecords"
+  ],
+  "schemaVersion": 1,
+  "targets": {
+    "c": {
+      "name": "genericrecords",
+      "version": "1.0.0"
+    }
+  }
+}

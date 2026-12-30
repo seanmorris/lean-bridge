@@ -1,0 +1,3723 @@
+{
+  "bindingIr": {
+    "assurance": [],
+    "capabilities": [],
+    "component": {
+      "id": "genericrecords@1.0.0",
+      "name": "genericrecords",
+      "version": "1.0.0"
+    },
+    "declarations": [
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.again",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "again",
+        "overloadKey": "GenericRecords.again",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "id": "lean:GenericRecords.NatBoxAgain",
+              "kind": "named"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:GenericRecords.NatBoxAgain",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.again",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 79,
+              "endLine": 42,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 42
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.bump",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "bump",
+        "overloadKey": "GenericRecords.bump",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "id": "lean:GenericRecords.NatBox",
+              "kind": "named"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:GenericRecords.NatBox",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.bump",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 72,
+              "endLine": 40,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 40
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.firstBoxes",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "firstBoxes",
+        "overloadKey": "GenericRecords.firstBoxes",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "arguments": [
+              {
+                "id": "lean:GenericRecords.Boxes",
+                "kind": "named"
+              }
+            ],
+            "constructor": "option",
+            "kind": "apply"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.firstBoxes",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 125,
+              "endLine": 45,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 45
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.orZero",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "orZero",
+        "overloadKey": "GenericRecords.orZero",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "id": "lean:GenericRecords.MaybeBox",
+              "kind": "named"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.orZero",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 71,
+              "endLine": 43,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 43
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.relabel",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "relabel",
+        "overloadKey": "GenericRecords.relabel",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "id": "lean:GenericRecords.MarkerTag",
+              "kind": "named"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:GenericRecords.MarkerTag",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.relabel",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 67,
+              "endLine": 48,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 48
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.retag",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "retag",
+        "overloadKey": "GenericRecords.retag",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "id": "lean:GenericRecords.TaggedNat",
+              "kind": "named"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:GenericRecords.TaggedNat",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.retag",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 82,
+              "endLine": 47,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 47
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.shout",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "shout",
+        "overloadKey": "GenericRecords.shout",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "id": "lean:GenericRecords.TextBox",
+              "kind": "named"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:GenericRecords.TextBox",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.shout",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 74,
+              "endLine": 41,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 41
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.swapNamed",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "swapNamed",
+        "overloadKey": "GenericRecords.swapNamed",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "id": "lean:GenericRecords.WordPair",
+              "kind": "named"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "id": "lean:GenericRecords.WordPair",
+            "kind": "named"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.swapNamed",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 85,
+              "endLine": 39,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 39
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.total",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "total",
+        "overloadKey": "GenericRecords.total",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "id": "lean:GenericRecords.Boxes",
+              "kind": "named"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.total",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 83,
+              "endLine": 44,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 44
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "capabilities": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "effects": [],
+        "failure": {
+          "errors": [],
+          "mode": "none",
+          "unexpected": "poison-runtime"
+        },
+        "id": "lean:GenericRecords.unpair",
+        "kind": "function",
+        "mutability": "immutable",
+        "name": "unpair",
+        "overloadKey": "GenericRecords.unpair",
+        "owner": null,
+        "parameters": [
+          {
+            "default": null,
+            "lifetime": null,
+            "mutability": "immutable",
+            "name": "arg0",
+            "optional": false,
+            "ownership": "copy",
+            "type": {
+              "id": "lean:GenericRecords.BoxPair",
+              "kind": "named"
+            }
+          }
+        ],
+        "receiver": null,
+        "result": {
+          "lifetime": null,
+          "ownership": "copy",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        "resultMode": "value",
+        "source": {
+          "declaration": "GenericRecords.unpair",
+          "extensions": {
+            "lean-lang.org/parameter-names": [
+              "arg0"
+            ],
+            "lean-lang.org/source-position": {
+              "endColumn": 83,
+              "endLine": 46,
+              "path": "GenericRecords.lean",
+              "startColumn": 0,
+              "startLine": 46
+            },
+            "lean-lang.org/theorem-references": []
+          },
+          "producer": "lean"
+        },
+        "typeParameters": []
+      }
+    ],
+    "documentation": {
+      "details": "",
+      "summary": "Independent corpus contract."
+    },
+    "errors": [],
+    "producers": [
+      {
+        "adapter": "lean-bridge-elaborator",
+        "adapterVersion": 2,
+        "extensions": {
+          "lean-lang.org/elaboration-sha256": "b16769a2de77d72bcfad9483b665db4c1a7304f8ddef8831b33f2bae35c95df6",
+          "lean-lang.org/toolchain": "leanprover/lean4:v4.37.1"
+        },
+        "id": "lean",
+        "tool": "Lean",
+        "toolVersion": "4.37.1"
+      }
+    ],
+    "schemaVersion": 3,
+    "types": [
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "first",
+            "type": {
+              "id": "lean:GenericRecords.NatBox",
+              "kind": "named"
+            }
+          },
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "second",
+            "type": {
+              "id": "lean:GenericRecords.TextBox",
+              "kind": "named"
+            }
+          }
+        ],
+        "host": null,
+        "id": "lean:GenericRecords.BoxPair",
+        "kind": "record",
+        "mutability": "immutable",
+        "name": "BoxPair",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.BoxPair",
+          "extensions": {
+            "lean-lang.org/instantiation": {
+              "arguments": [
+                {
+                  "id": "lean:GenericRecords.NatBox",
+                  "kind": "named"
+                },
+                {
+                  "id": "lean:GenericRecords.TextBox",
+                  "kind": "named"
+                }
+              ],
+              "structure": "GenericRecords.Pair"
+            }
+          },
+          "producer": "lean"
+        },
+        "target": null,
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [],
+        "host": null,
+        "id": "lean:GenericRecords.Boxes",
+        "kind": "alias",
+        "mutability": "immutable",
+        "name": "Boxes",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.Boxes",
+          "extensions": {},
+          "producer": "lean"
+        },
+        "target": {
+          "arguments": [
+            {
+              "id": "lean:GenericRecords.NatBox",
+              "kind": "named"
+            }
+          ],
+          "constructor": "list",
+          "kind": "apply"
+        },
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "id",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "host": null,
+        "id": "lean:GenericRecords.Marker",
+        "kind": "record",
+        "mutability": "immutable",
+        "name": "Marker",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.Marker",
+          "extensions": {},
+          "producer": "lean"
+        },
+        "target": null,
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "label",
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          }
+        ],
+        "host": null,
+        "id": "lean:GenericRecords.MarkerTag",
+        "kind": "record",
+        "mutability": "immutable",
+        "name": "MarkerTag",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.MarkerTag",
+          "extensions": {
+            "lean-lang.org/instantiation": {
+              "arguments": [
+                {
+                  "id": "lean:GenericRecords.Marker",
+                  "kind": "named"
+                }
+              ],
+              "structure": "GenericRecords.Tag"
+            }
+          },
+          "producer": "lean"
+        },
+        "target": null,
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "value",
+            "type": {
+              "arguments": [
+                {
+                  "kind": "primitive",
+                  "name": "nat"
+                }
+              ],
+              "constructor": "option",
+              "kind": "apply"
+            }
+          },
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "count",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "host": null,
+        "id": "lean:GenericRecords.MaybeBox",
+        "kind": "record",
+        "mutability": "immutable",
+        "name": "MaybeBox",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.MaybeBox",
+          "extensions": {
+            "lean-lang.org/instantiation": {
+              "arguments": [
+                {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "nat"
+                    }
+                  ],
+                  "constructor": "option",
+                  "kind": "apply"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          },
+          "producer": "lean"
+        },
+        "target": null,
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "value",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          },
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "count",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "host": null,
+        "id": "lean:GenericRecords.NatBox",
+        "kind": "record",
+        "mutability": "immutable",
+        "name": "NatBox",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.NatBox",
+          "extensions": {
+            "lean-lang.org/instantiation": {
+              "arguments": [
+                {
+                  "kind": "primitive",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          },
+          "producer": "lean"
+        },
+        "target": null,
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "value",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          },
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "count",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "host": null,
+        "id": "lean:GenericRecords.NatBoxAgain",
+        "kind": "record",
+        "mutability": "immutable",
+        "name": "NatBoxAgain",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.NatBoxAgain",
+          "extensions": {
+            "lean-lang.org/instantiation": {
+              "arguments": [
+                {
+                  "kind": "primitive",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          },
+          "producer": "lean"
+        },
+        "target": null,
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "tag",
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          },
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "payload",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "host": null,
+        "id": "lean:GenericRecords.TaggedNat",
+        "kind": "record",
+        "mutability": "immutable",
+        "name": "TaggedNat",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.TaggedNat",
+          "extensions": {
+            "lean-lang.org/instantiation": {
+              "arguments": [
+                {
+                  "kind": "primitive",
+                  "name": "string"
+                },
+                {
+                  "kind": "primitive",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Tagged"
+            }
+          },
+          "producer": "lean"
+        },
+        "target": null,
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "value",
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          },
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "count",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "host": null,
+        "id": "lean:GenericRecords.TextBox",
+        "kind": "record",
+        "mutability": "immutable",
+        "name": "TextBox",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.TextBox",
+          "extensions": {
+            "lean-lang.org/instantiation": {
+              "arguments": [
+                {
+                  "kind": "primitive",
+                  "name": "string"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          },
+          "producer": "lean"
+        },
+        "target": null,
+        "typeParameters": []
+      },
+      {
+        "assurance": [],
+        "callable": null,
+        "cases": [],
+        "documentation": {
+          "details": "",
+          "summary": "Independent corpus contract."
+        },
+        "fields": [
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "first",
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          },
+          {
+            "documentation": {
+              "details": "",
+              "summary": "Independent corpus contract."
+            },
+            "mutability": "immutable",
+            "name": "second",
+            "type": {
+              "kind": "primitive",
+              "name": "nat"
+            }
+          }
+        ],
+        "host": null,
+        "id": "lean:GenericRecords.WordPair",
+        "kind": "record",
+        "mutability": "immutable",
+        "name": "WordPair",
+        "representation": "copied",
+        "resource": null,
+        "source": {
+          "declaration": "GenericRecords.WordPair",
+          "extensions": {
+            "lean-lang.org/instantiation": {
+              "arguments": [
+                {
+                  "kind": "primitive",
+                  "name": "string"
+                },
+                {
+                  "kind": "primitive",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Pair"
+            }
+          },
+          "producer": "lean"
+        },
+        "target": null,
+        "typeParameters": []
+      }
+    ]
+  },
+  "bindingIrSha256": "7f9b08dd9e8498b808ff61a1625233164983c12685617445465e1178185b3736",
+  "byteOrder": "little",
+  "component": {
+    "id": "genericrecords@1.0.0",
+    "name": "genericrecords",
+    "version": "1.0.0"
+  },
+  "exports": [
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.again",
+      "parameters": [
+        {
+          "name": "value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Box.mk",
+            "fields": [
+              {
+                "name": "value",
+                "projection": "GenericRecords.Box.value",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              },
+              {
+                "name": "count",
+                "projection": "GenericRecords.Box.count",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.NatBoxAgain",
+            "name": "GenericRecords.NatBoxAgain",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": true,
+          "unbox": "lean_unbox"
+        },
+        "constructor": "GenericRecords.Box.mk",
+        "fields": [
+          {
+            "name": "value",
+            "projection": "GenericRecords.Box.value",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          },
+          {
+            "name": "count",
+            "projection": "GenericRecords.Box.count",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          }
+        ],
+        "kind": "record",
+        "lean": "GenericRecords.NatBoxAgain",
+        "name": "GenericRecords.NatBoxAgain",
+        "provenance": {
+          "arguments": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          ],
+          "structure": "GenericRecords.Box"
+        }
+      },
+      "sourcePosition": {
+        "endColumn": 79,
+        "endLine": 42,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 42
+      },
+      "symbol": "lb_e41ee93afb8ed144fc79efbc",
+      "theoremReferences": []
+    },
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.bump",
+      "parameters": [
+        {
+          "name": "value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Box.mk",
+            "fields": [
+              {
+                "name": "value",
+                "projection": "GenericRecords.Box.value",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              },
+              {
+                "name": "count",
+                "projection": "GenericRecords.Box.count",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.NatBox",
+            "name": "GenericRecords.NatBox",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": true,
+          "unbox": "lean_unbox"
+        },
+        "constructor": "GenericRecords.Box.mk",
+        "fields": [
+          {
+            "name": "value",
+            "projection": "GenericRecords.Box.value",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          },
+          {
+            "name": "count",
+            "projection": "GenericRecords.Box.count",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          }
+        ],
+        "kind": "record",
+        "lean": "GenericRecords.NatBox",
+        "name": "GenericRecords.NatBox",
+        "provenance": {
+          "arguments": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          ],
+          "structure": "GenericRecords.Box"
+        }
+      },
+      "sourcePosition": {
+        "endColumn": 72,
+        "endLine": 40,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 40
+      },
+      "symbol": "lb_79f961413d2154a29b048c17",
+      "theoremReferences": []
+    },
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.firstBoxes",
+      "parameters": [
+        {
+          "name": "count",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": false,
+          "unbox": "lean_unbox"
+        },
+        "element": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": false,
+            "unbox": "lean_unbox"
+          },
+          "element": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Box.mk",
+            "fields": [
+              {
+                "name": "value",
+                "projection": "GenericRecords.Box.value",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              },
+              {
+                "name": "count",
+                "projection": "GenericRecords.Box.count",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.NatBox",
+            "name": "GenericRecords.NatBox",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          },
+          "kind": "list"
+        },
+        "kind": "option"
+      },
+      "sourcePosition": {
+        "endColumn": 125,
+        "endLine": 45,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 45
+      },
+      "symbol": "lb_e29f4ede683a74f2d4ac7295",
+      "theoremReferences": []
+    },
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.orZero",
+      "parameters": [
+        {
+          "name": "value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Box.mk",
+            "fields": [
+              {
+                "name": "value",
+                "projection": "GenericRecords.Box.value",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "element": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  },
+                  "kind": "option"
+                }
+              },
+              {
+                "name": "count",
+                "projection": "GenericRecords.Box.count",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.MaybeBox",
+            "name": "GenericRecords.MaybeBox",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "element": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  },
+                  "kind": "option"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": false,
+          "unbox": "lean_unbox"
+        },
+        "kind": "primitive",
+        "lean": "Nat",
+        "name": "nat"
+      },
+      "sourcePosition": {
+        "endColumn": 71,
+        "endLine": 43,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 43
+      },
+      "symbol": "lb_b4cc232e41980d2be0eca99e",
+      "theoremReferences": []
+    },
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.relabel",
+      "parameters": [
+        {
+          "name": "value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Tag.mk",
+            "fields": [
+              {
+                "name": "label",
+                "projection": "GenericRecords.Tag.label",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.MarkerTag",
+            "name": "GenericRecords.MarkerTag",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "GenericRecords.Marker.mk",
+                  "fields": [
+                    {
+                      "name": "id",
+                      "projection": "GenericRecords.Marker.id",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "GenericRecords.Marker",
+                  "name": "GenericRecords.Marker"
+                }
+              ],
+              "structure": "GenericRecords.Tag"
+            }
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": true,
+          "unbox": "lean_unbox"
+        },
+        "constructor": "GenericRecords.Tag.mk",
+        "fields": [
+          {
+            "name": "label",
+            "projection": "GenericRecords.Tag.label",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "String",
+              "name": "string"
+            }
+          }
+        ],
+        "kind": "record",
+        "lean": "GenericRecords.MarkerTag",
+        "name": "GenericRecords.MarkerTag",
+        "provenance": {
+          "arguments": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "GenericRecords.Marker.mk",
+              "fields": [
+                {
+                  "name": "id",
+                  "projection": "GenericRecords.Marker.id",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "GenericRecords.Marker",
+              "name": "GenericRecords.Marker"
+            }
+          ],
+          "structure": "GenericRecords.Tag"
+        }
+      },
+      "sourcePosition": {
+        "endColumn": 67,
+        "endLine": 48,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 48
+      },
+      "symbol": "lb_4742fd2412f6a68b8d4545e3",
+      "theoremReferences": []
+    },
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.retag",
+      "parameters": [
+        {
+          "name": "value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Tagged.mk",
+            "fields": [
+              {
+                "name": "tag",
+                "projection": "GenericRecords.Tagged.tag",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                }
+              },
+              {
+                "name": "payload",
+                "projection": "GenericRecords.Tagged.payload",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.TaggedNat",
+            "name": "GenericRecords.TaggedNat",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                },
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Tagged"
+            }
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": true,
+          "unbox": "lean_unbox"
+        },
+        "constructor": "GenericRecords.Tagged.mk",
+        "fields": [
+          {
+            "name": "tag",
+            "projection": "GenericRecords.Tagged.tag",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "String",
+              "name": "string"
+            }
+          },
+          {
+            "name": "payload",
+            "projection": "GenericRecords.Tagged.payload",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          }
+        ],
+        "kind": "record",
+        "lean": "GenericRecords.TaggedNat",
+        "name": "GenericRecords.TaggedNat",
+        "provenance": {
+          "arguments": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "String",
+              "name": "string"
+            },
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          ],
+          "structure": "GenericRecords.Tagged"
+        }
+      },
+      "sourcePosition": {
+        "endColumn": 82,
+        "endLine": 47,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 47
+      },
+      "symbol": "lb_abd81687bd11007da61a5d90",
+      "theoremReferences": []
+    },
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.shout",
+      "parameters": [
+        {
+          "name": "value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Box.mk",
+            "fields": [
+              {
+                "name": "value",
+                "projection": "GenericRecords.Box.value",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                }
+              },
+              {
+                "name": "count",
+                "projection": "GenericRecords.Box.count",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.TextBox",
+            "name": "GenericRecords.TextBox",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": true,
+          "unbox": "lean_unbox"
+        },
+        "constructor": "GenericRecords.Box.mk",
+        "fields": [
+          {
+            "name": "value",
+            "projection": "GenericRecords.Box.value",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "String",
+              "name": "string"
+            }
+          },
+          {
+            "name": "count",
+            "projection": "GenericRecords.Box.count",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          }
+        ],
+        "kind": "record",
+        "lean": "GenericRecords.TextBox",
+        "name": "GenericRecords.TextBox",
+        "provenance": {
+          "arguments": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "String",
+              "name": "string"
+            }
+          ],
+          "structure": "GenericRecords.Box"
+        }
+      },
+      "sourcePosition": {
+        "endColumn": 74,
+        "endLine": 41,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 41
+      },
+      "symbol": "lb_c7b2033cc5f6c6bff2846a51",
+      "theoremReferences": []
+    },
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.swapNamed",
+      "parameters": [
+        {
+          "name": "value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Pair.mk",
+            "fields": [
+              {
+                "name": "first",
+                "projection": "GenericRecords.Pair.first",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                }
+              },
+              {
+                "name": "second",
+                "projection": "GenericRecords.Pair.second",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.WordPair",
+            "name": "GenericRecords.WordPair",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                },
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Pair"
+            }
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": true,
+          "unbox": "lean_unbox"
+        },
+        "constructor": "GenericRecords.Pair.mk",
+        "fields": [
+          {
+            "name": "first",
+            "projection": "GenericRecords.Pair.first",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "String",
+              "name": "string"
+            }
+          },
+          {
+            "name": "second",
+            "projection": "GenericRecords.Pair.second",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          }
+        ],
+        "kind": "record",
+        "lean": "GenericRecords.WordPair",
+        "name": "GenericRecords.WordPair",
+        "provenance": {
+          "arguments": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "String",
+              "name": "string"
+            },
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          ],
+          "structure": "GenericRecords.Pair"
+        }
+      },
+      "sourcePosition": {
+        "endColumn": 85,
+        "endLine": 39,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 39
+      },
+      "symbol": "lb_b8dad56014976b5a50e7b2b1",
+      "theoremReferences": []
+    },
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.total",
+      "parameters": [
+        {
+          "name": "values",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "element": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "GenericRecords.Box.mk",
+              "fields": [
+                {
+                  "name": "value",
+                  "projection": "GenericRecords.Box.value",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                },
+                {
+                  "name": "count",
+                  "projection": "GenericRecords.Box.count",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "GenericRecords.NatBox",
+              "name": "GenericRecords.NatBox",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                ],
+                "structure": "GenericRecords.Box"
+              }
+            },
+            "kind": "list"
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": false,
+          "unbox": "lean_unbox"
+        },
+        "kind": "primitive",
+        "lean": "Nat",
+        "name": "nat"
+      },
+      "sourcePosition": {
+        "endColumn": 83,
+        "endLine": 44,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 44
+      },
+      "symbol": "lb_d46ec09d9ae6a744e931ae8b",
+      "theoremReferences": []
+    },
+    {
+      "documentation": null,
+      "module": "GenericRecords",
+      "name": "GenericRecords.unpair",
+      "parameters": [
+        {
+          "name": "value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Pair.mk",
+            "fields": [
+              {
+                "name": "first",
+                "projection": "GenericRecords.Pair.first",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "GenericRecords.Box.mk",
+                  "fields": [
+                    {
+                      "name": "value",
+                      "projection": "GenericRecords.Box.value",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    },
+                    {
+                      "name": "count",
+                      "projection": "GenericRecords.Box.count",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "GenericRecords.NatBox",
+                  "name": "GenericRecords.NatBox",
+                  "provenance": {
+                    "arguments": [
+                      {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    ],
+                    "structure": "GenericRecords.Box"
+                  }
+                }
+              },
+              {
+                "name": "second",
+                "projection": "GenericRecords.Pair.second",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "GenericRecords.Box.mk",
+                  "fields": [
+                    {
+                      "name": "value",
+                      "projection": "GenericRecords.Box.value",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "String",
+                        "name": "string"
+                      }
+                    },
+                    {
+                      "name": "count",
+                      "projection": "GenericRecords.Box.count",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "GenericRecords.TextBox",
+                  "name": "GenericRecords.TextBox",
+                  "provenance": {
+                    "arguments": [
+                      {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "String",
+                        "name": "string"
+                      }
+                    ],
+                    "structure": "GenericRecords.Box"
+                  }
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.BoxPair",
+            "name": "GenericRecords.BoxPair",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "GenericRecords.Box.mk",
+                  "fields": [
+                    {
+                      "name": "value",
+                      "projection": "GenericRecords.Box.value",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    },
+                    {
+                      "name": "count",
+                      "projection": "GenericRecords.Box.count",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "GenericRecords.NatBox",
+                  "name": "GenericRecords.NatBox",
+                  "provenance": {
+                    "arguments": [
+                      {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    ],
+                    "structure": "GenericRecords.Box"
+                  }
+                },
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "GenericRecords.Box.mk",
+                  "fields": [
+                    {
+                      "name": "value",
+                      "projection": "GenericRecords.Box.value",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "String",
+                        "name": "string"
+                      }
+                    },
+                    {
+                      "name": "count",
+                      "projection": "GenericRecords.Box.count",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "GenericRecords.TextBox",
+                  "name": "GenericRecords.TextBox",
+                  "provenance": {
+                    "arguments": [
+                      {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "String",
+                        "name": "string"
+                      }
+                    ],
+                    "structure": "GenericRecords.Box"
+                  }
+                }
+              ],
+              "structure": "GenericRecords.Pair"
+            }
+          }
+        }
+      ],
+      "result": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": false,
+          "unbox": "lean_unbox"
+        },
+        "kind": "primitive",
+        "lean": "Nat",
+        "name": "nat"
+      },
+      "sourcePosition": {
+        "endColumn": 83,
+        "endLine": 46,
+        "path": "GenericRecords.lean",
+        "startColumn": 0,
+        "startLine": 46
+      },
+      "symbol": "lb_613f46a8695a91bb20c86d60",
+      "theoremReferences": []
+    }
+  ],
+  "pointerBits": 64,
+  "profile": "native-library-v1",
+  "schemaVersion": 3,
+  "sourceIdentity": {
+    "exportConfigurationSha256": "f6ea4ce2944fe92e9b27bd68914853f2ca5f1ea0f4a4da1a5a7eb749c90dc9f0",
+    "exportConfigurationSource": "{\n  \"modules\": [\n    \"GenericRecords\"\n  ],\n  \"schemaVersion\": 1,\n  \"targets\": {\n    \"c\": {\n      \"name\": \"genericrecords\",\n      \"version\": \"1.0.0\"\n    }\n  }\n}\n",
+    "extractorSha256": "bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315",
+    "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "leanCompilerSha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+    "leanVersion": "4.37.1",
+    "modules": [
+      {
+        "interface": {
+          "bytes": 197008,
+          "interfaceSha256": "f85cd054489e278477358b4bdbcf3529b534fee5de534c2694cff8ceeabeaf1c",
+          "sha256": "e3bc4f0caa49aa57ed4c8e4fc573768630160098509eb5a7cda7d57f956e50bf"
+        },
+        "module": "GenericRecords",
+        "source": {
+          "bytes": 2184,
+          "path": "GenericRecords.lean",
+          "sha256": "01e2a3c3c4d7eb9552a32191d5ae69aad7b713a82607507c8f702a0cc624cf5f"
+        }
+      }
+    ],
+    "request": {
+      "arities": [],
+      "exportModules": [
+        "GenericRecords"
+      ],
+      "exports": [
+        "GenericRecords.again",
+        "GenericRecords.bump",
+        "GenericRecords.firstBoxes",
+        "GenericRecords.orZero",
+        "GenericRecords.relabel",
+        "GenericRecords.retag",
+        "GenericRecords.shout",
+        "GenericRecords.swapNamed",
+        "GenericRecords.total",
+        "GenericRecords.unpair"
+      ],
+      "metadata": {
+        "invocationIdentitySha256": "054f92dfb55e341c89a40fb6c874043e56800cfd3dd1114ac763e14e578439d6",
+        "modules": [
+          {
+            "interfaceSha256": "f85cd054489e278477358b4bdbcf3529b534fee5de534c2694cff8ceeabeaf1c",
+            "name": "GenericRecords",
+            "sourcePath": "GenericRecords.lean",
+            "sourceSha256": "01e2a3c3c4d7eb9552a32191d5ae69aad7b713a82607507c8f702a0cc624cf5f"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.37.1"
+      },
+      "modules": [
+        "GenericRecords"
+      ],
+      "profile": "native-library-v1",
+      "resources": []
+    },
+    "reviewedBindingIr": {
+      "path": "api.binding-ir.json",
+      "schemaVersion": 1,
+      "semanticSha256": "a99f3d5ee2a8b0d394bf8020371b3611ce81924afd79db93cc6d1410e40849af",
+      "source": "{\n  \"assurance\": [],\n  \"capabilities\": [],\n  \"component\": {\n    \"id\": \"genericrecords@1.0.0\",\n    \"name\": \"genericrecords\",\n    \"version\": \"1.0.0\"\n  },\n  \"declarations\": [\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.swapNamed\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"swapNamed\",\n      \"overloadKey\": \"GenericRecords.swapNamed\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.WordPair\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"id\": \"lean:GenericRecords.WordPair\",\n          \"kind\": \"named\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.swapNamed\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.bump\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"bump\",\n      \"overloadKey\": \"GenericRecords.bump\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.NatBox\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"id\": \"lean:GenericRecords.NatBox\",\n          \"kind\": \"named\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.bump\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.shout\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"shout\",\n      \"overloadKey\": \"GenericRecords.shout\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.TextBox\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"id\": \"lean:GenericRecords.TextBox\",\n          \"kind\": \"named\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.shout\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.again\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"again\",\n      \"overloadKey\": \"GenericRecords.again\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.NatBoxAgain\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"id\": \"lean:GenericRecords.NatBoxAgain\",\n          \"kind\": \"named\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.again\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.orZero\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"orZero\",\n      \"overloadKey\": \"GenericRecords.orZero\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.MaybeBox\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"kind\": \"primitive\",\n          \"name\": \"nat\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.orZero\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.total\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"total\",\n      \"overloadKey\": \"GenericRecords.total\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.Boxes\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"kind\": \"primitive\",\n          \"name\": \"nat\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.total\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.firstBoxes\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"firstBoxes\",\n      \"overloadKey\": \"GenericRecords.firstBoxes\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"arguments\": [\n            {\n              \"id\": \"lean:GenericRecords.Boxes\",\n              \"kind\": \"named\"\n            }\n          ],\n          \"constructor\": \"option\",\n          \"kind\": \"apply\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.firstBoxes\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.unpair\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"unpair\",\n      \"overloadKey\": \"GenericRecords.unpair\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.BoxPair\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"kind\": \"primitive\",\n          \"name\": \"nat\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.unpair\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.retag\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"retag\",\n      \"overloadKey\": \"GenericRecords.retag\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.TaggedNat\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"id\": \"lean:GenericRecords.TaggedNat\",\n          \"kind\": \"named\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.retag\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"capabilities\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"effects\": [],\n      \"failure\": {\n        \"errors\": [],\n        \"mode\": \"none\",\n        \"unexpected\": \"poison-runtime\"\n      },\n      \"id\": \"lean:GenericRecords.relabel\",\n      \"kind\": \"function\",\n      \"mutability\": \"immutable\",\n      \"name\": \"relabel\",\n      \"overloadKey\": \"GenericRecords.relabel\",\n      \"owner\": null,\n      \"parameters\": [\n        {\n          \"default\": null,\n          \"lifetime\": null,\n          \"mutability\": \"immutable\",\n          \"name\": \"arg0\",\n          \"optional\": false,\n          \"ownership\": \"copy\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.MarkerTag\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"receiver\": null,\n      \"result\": {\n        \"lifetime\": null,\n        \"ownership\": \"copy\",\n        \"type\": {\n          \"id\": \"lean:GenericRecords.MarkerTag\",\n          \"kind\": \"named\"\n        }\n      },\n      \"resultMode\": \"value\",\n      \"source\": {\n        \"declaration\": \"GenericRecords.relabel\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"typeParameters\": []\n    }\n  ],\n  \"documentation\": {\n    \"details\": \"\",\n    \"summary\": \"Independent corpus contract.\"\n  },\n  \"errors\": [],\n  \"producers\": [\n    {\n      \"adapter\": \"independent-corpus-contract\",\n      \"adapterVersion\": 1,\n      \"extensions\": {},\n      \"id\": \"corpusReview\",\n      \"tool\": \"Corpus contract review\",\n      \"toolVersion\": \"1\"\n    }\n  ],\n  \"schemaVersion\": 3,\n  \"types\": [\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"first\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"string\"\n          }\n        },\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"second\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        }\n      ],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.WordPair\",\n      \"kind\": \"record\",\n      \"mutability\": \"immutable\",\n      \"name\": \"WordPair\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.WordPair\",\n        \"extensions\": {\n          \"lean-lang.org/instantiation\": {\n            \"arguments\": [\n              {\n                \"kind\": \"primitive\",\n                \"name\": \"string\"\n              },\n              {\n                \"kind\": \"primitive\",\n                \"name\": \"nat\"\n              }\n            ],\n            \"structure\": \"GenericRecords.Pair\"\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": null,\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"value\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        },\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"count\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        }\n      ],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.NatBox\",\n      \"kind\": \"record\",\n      \"mutability\": \"immutable\",\n      \"name\": \"NatBox\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.NatBox\",\n        \"extensions\": {\n          \"lean-lang.org/instantiation\": {\n            \"arguments\": [\n              {\n                \"kind\": \"primitive\",\n                \"name\": \"nat\"\n              }\n            ],\n            \"structure\": \"GenericRecords.Box\"\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": null,\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"value\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"string\"\n          }\n        },\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"count\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        }\n      ],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.TextBox\",\n      \"kind\": \"record\",\n      \"mutability\": \"immutable\",\n      \"name\": \"TextBox\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.TextBox\",\n        \"extensions\": {\n          \"lean-lang.org/instantiation\": {\n            \"arguments\": [\n              {\n                \"kind\": \"primitive\",\n                \"name\": \"string\"\n              }\n            ],\n            \"structure\": \"GenericRecords.Box\"\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": null,\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"value\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        },\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"count\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        }\n      ],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.NatBoxAgain\",\n      \"kind\": \"record\",\n      \"mutability\": \"immutable\",\n      \"name\": \"NatBoxAgain\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.NatBoxAgain\",\n        \"extensions\": {\n          \"lean-lang.org/instantiation\": {\n            \"arguments\": [\n              {\n                \"kind\": \"primitive\",\n                \"name\": \"nat\"\n              }\n            ],\n            \"structure\": \"GenericRecords.Box\"\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": null,\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"value\",\n          \"type\": {\n            \"arguments\": [\n              {\n                \"kind\": \"primitive\",\n                \"name\": \"nat\"\n              }\n            ],\n            \"constructor\": \"option\",\n            \"kind\": \"apply\"\n          }\n        },\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"count\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        }\n      ],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.MaybeBox\",\n      \"kind\": \"record\",\n      \"mutability\": \"immutable\",\n      \"name\": \"MaybeBox\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.MaybeBox\",\n        \"extensions\": {\n          \"lean-lang.org/instantiation\": {\n            \"arguments\": [\n              {\n                \"arguments\": [\n                  {\n                    \"kind\": \"primitive\",\n                    \"name\": \"nat\"\n                  }\n                ],\n                \"constructor\": \"option\",\n                \"kind\": \"apply\"\n              }\n            ],\n            \"structure\": \"GenericRecords.Box\"\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": null,\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.Boxes\",\n      \"kind\": \"alias\",\n      \"mutability\": \"immutable\",\n      \"name\": \"Boxes\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.Boxes\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": {\n        \"arguments\": [\n          {\n            \"id\": \"lean:GenericRecords.NatBox\",\n            \"kind\": \"named\"\n          }\n        ],\n        \"constructor\": \"list\",\n        \"kind\": \"apply\"\n      },\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"first\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.NatBox\",\n            \"kind\": \"named\"\n          }\n        },\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"second\",\n          \"type\": {\n            \"id\": \"lean:GenericRecords.TextBox\",\n            \"kind\": \"named\"\n          }\n        }\n      ],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.BoxPair\",\n      \"kind\": \"record\",\n      \"mutability\": \"immutable\",\n      \"name\": \"BoxPair\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.BoxPair\",\n        \"extensions\": {\n          \"lean-lang.org/instantiation\": {\n            \"arguments\": [\n              {\n                \"id\": \"lean:GenericRecords.NatBox\",\n                \"kind\": \"named\"\n              },\n              {\n                \"id\": \"lean:GenericRecords.TextBox\",\n                \"kind\": \"named\"\n              }\n            ],\n            \"structure\": \"GenericRecords.Pair\"\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": null,\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"tag\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"string\"\n          }\n        },\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"payload\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        }\n      ],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.TaggedNat\",\n      \"kind\": \"record\",\n      \"mutability\": \"immutable\",\n      \"name\": \"TaggedNat\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.TaggedNat\",\n        \"extensions\": {\n          \"lean-lang.org/instantiation\": {\n            \"arguments\": [\n              {\n                \"kind\": \"primitive\",\n                \"name\": \"string\"\n              },\n              {\n                \"kind\": \"primitive\",\n                \"name\": \"nat\"\n              }\n            ],\n            \"structure\": \"GenericRecords.Tagged\"\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": null,\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"label\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"string\"\n          }\n        }\n      ],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.MarkerTag\",\n      \"kind\": \"record\",\n      \"mutability\": \"immutable\",\n      \"name\": \"MarkerTag\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.MarkerTag\",\n        \"extensions\": {\n          \"lean-lang.org/instantiation\": {\n            \"arguments\": [\n              {\n                \"id\": \"lean:GenericRecords.Marker\",\n                \"kind\": \"named\"\n              }\n            ],\n            \"structure\": \"GenericRecords.Tag\"\n          }\n        },\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": null,\n      \"typeParameters\": []\n    },\n    {\n      \"assurance\": [],\n      \"callable\": null,\n      \"cases\": [],\n      \"documentation\": {\n        \"details\": \"\",\n        \"summary\": \"Independent corpus contract.\"\n      },\n      \"fields\": [\n        {\n          \"documentation\": {\n            \"details\": \"\",\n            \"summary\": \"Independent corpus contract.\"\n          },\n          \"mutability\": \"immutable\",\n          \"name\": \"id\",\n          \"type\": {\n            \"kind\": \"primitive\",\n            \"name\": \"nat\"\n          }\n        }\n      ],\n      \"host\": null,\n      \"id\": \"lean:GenericRecords.Marker\",\n      \"kind\": \"record\",\n      \"mutability\": \"immutable\",\n      \"name\": \"Marker\",\n      \"representation\": \"copied\",\n      \"resource\": null,\n      \"source\": {\n        \"declaration\": \"GenericRecords.Marker\",\n        \"extensions\": {},\n        \"producer\": \"corpusReview\"\n      },\n      \"target\": null,\n      \"typeParameters\": []\n    }\n  ]\n}\n",
+      "sourceSha256": "88ef6373b056d18a3c0ae92288bdfe56f1be0f3b5a0651fce1a1a2d46fa51fa1"
+    },
+    "sourceNoticesSha256": "af535fe31d6e0969285d62253862e25179cafd37e950fd1d620084213e8f5a8f",
+    "sourceTreeSha256": "bfa0669729253ef367f15daea8f3d010e25faae06bb2f0e668d22866cb15159e"
+  },
+  "types": [
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": false,
+        "unbox": "lean_unbox"
+      },
+      "key": "bcb803bc837008bec599",
+      "kind": "primitive",
+      "lean": "Nat",
+      "name": "nat"
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": true,
+        "unbox": "lean_unbox"
+      },
+      "constructor": "GenericRecords.Box.mk",
+      "fields": [
+        {
+          "name": "value",
+          "projection": "GenericRecords.Box.value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        },
+        {
+          "name": "count",
+          "projection": "GenericRecords.Box.count",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        }
+      ],
+      "key": "709856ef809ff0b2b5a0",
+      "kind": "record",
+      "lean": "GenericRecords.NatBoxAgain",
+      "name": "GenericRecords.NatBoxAgain",
+      "provenance": {
+        "arguments": [
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        ],
+        "structure": "GenericRecords.Box"
+      }
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": true,
+        "unbox": "lean_unbox"
+      },
+      "constructor": "GenericRecords.Box.mk",
+      "fields": [
+        {
+          "name": "value",
+          "projection": "GenericRecords.Box.value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        },
+        {
+          "name": "count",
+          "projection": "GenericRecords.Box.count",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        }
+      ],
+      "key": "267d27067661255b5ebc",
+      "kind": "record",
+      "lean": "GenericRecords.NatBox",
+      "name": "GenericRecords.NatBox",
+      "provenance": {
+        "arguments": [
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        ],
+        "structure": "GenericRecords.Box"
+      }
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": false,
+        "unbox": "lean_unbox"
+      },
+      "element": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": true,
+          "unbox": "lean_unbox"
+        },
+        "constructor": "GenericRecords.Box.mk",
+        "fields": [
+          {
+            "name": "value",
+            "projection": "GenericRecords.Box.value",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          },
+          {
+            "name": "count",
+            "projection": "GenericRecords.Box.count",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          }
+        ],
+        "kind": "record",
+        "lean": "GenericRecords.NatBox",
+        "name": "GenericRecords.NatBox",
+        "provenance": {
+          "arguments": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            }
+          ],
+          "structure": "GenericRecords.Box"
+        }
+      },
+      "key": "7eca2aaff2831ae72702",
+      "kind": "list"
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": false,
+        "unbox": "lean_unbox"
+      },
+      "element": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": false,
+          "unbox": "lean_unbox"
+        },
+        "element": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": true,
+            "unbox": "lean_unbox"
+          },
+          "constructor": "GenericRecords.Box.mk",
+          "fields": [
+            {
+              "name": "value",
+              "projection": "GenericRecords.Box.value",
+              "type": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            },
+            {
+              "name": "count",
+              "projection": "GenericRecords.Box.count",
+              "type": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            }
+          ],
+          "kind": "record",
+          "lean": "GenericRecords.NatBox",
+          "name": "GenericRecords.NatBox",
+          "provenance": {
+            "arguments": [
+              {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            ],
+            "structure": "GenericRecords.Box"
+          }
+        },
+        "kind": "list"
+      },
+      "key": "5cebddfcbad7fd6a2d5e",
+      "kind": "option"
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": false,
+        "unbox": "lean_unbox"
+      },
+      "element": {
+        "abi": {
+          "box": "lean_box",
+          "cType": "lean_object*",
+          "heap": false,
+          "unbox": "lean_unbox"
+        },
+        "kind": "primitive",
+        "lean": "Nat",
+        "name": "nat"
+      },
+      "key": "3d0403c7f86fde2ead4d",
+      "kind": "option"
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": true,
+        "unbox": "lean_unbox"
+      },
+      "constructor": "GenericRecords.Box.mk",
+      "fields": [
+        {
+          "name": "value",
+          "projection": "GenericRecords.Box.value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "element": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            },
+            "kind": "option"
+          }
+        },
+        {
+          "name": "count",
+          "projection": "GenericRecords.Box.count",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        }
+      ],
+      "key": "9e7526b29af3a1f04111",
+      "kind": "record",
+      "lean": "GenericRecords.MaybeBox",
+      "name": "GenericRecords.MaybeBox",
+      "provenance": {
+        "arguments": [
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "element": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "primitive",
+              "lean": "Nat",
+              "name": "nat"
+            },
+            "kind": "option"
+          }
+        ],
+        "structure": "GenericRecords.Box"
+      }
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": true,
+        "unbox": "lean_unbox"
+      },
+      "key": "fef73841aaed14bc1688",
+      "kind": "primitive",
+      "lean": "String",
+      "name": "string"
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": true,
+        "unbox": "lean_unbox"
+      },
+      "constructor": "GenericRecords.Tag.mk",
+      "fields": [
+        {
+          "name": "label",
+          "projection": "GenericRecords.Tag.label",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "String",
+            "name": "string"
+          }
+        }
+      ],
+      "key": "346b8c5ac902cfd22fa0",
+      "kind": "record",
+      "lean": "GenericRecords.MarkerTag",
+      "name": "GenericRecords.MarkerTag",
+      "provenance": {
+        "arguments": [
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Marker.mk",
+            "fields": [
+              {
+                "name": "id",
+                "projection": "GenericRecords.Marker.id",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.Marker",
+            "name": "GenericRecords.Marker"
+          }
+        ],
+        "structure": "GenericRecords.Tag"
+      }
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": true,
+        "unbox": "lean_unbox"
+      },
+      "constructor": "GenericRecords.Tagged.mk",
+      "fields": [
+        {
+          "name": "tag",
+          "projection": "GenericRecords.Tagged.tag",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "String",
+            "name": "string"
+          }
+        },
+        {
+          "name": "payload",
+          "projection": "GenericRecords.Tagged.payload",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        }
+      ],
+      "key": "4fff225ed24d64ed2f05",
+      "kind": "record",
+      "lean": "GenericRecords.TaggedNat",
+      "name": "GenericRecords.TaggedNat",
+      "provenance": {
+        "arguments": [
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "String",
+            "name": "string"
+          },
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        ],
+        "structure": "GenericRecords.Tagged"
+      }
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": true,
+        "unbox": "lean_unbox"
+      },
+      "constructor": "GenericRecords.Box.mk",
+      "fields": [
+        {
+          "name": "value",
+          "projection": "GenericRecords.Box.value",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "String",
+            "name": "string"
+          }
+        },
+        {
+          "name": "count",
+          "projection": "GenericRecords.Box.count",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        }
+      ],
+      "key": "a2b5fa6686349d8a5946",
+      "kind": "record",
+      "lean": "GenericRecords.TextBox",
+      "name": "GenericRecords.TextBox",
+      "provenance": {
+        "arguments": [
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "String",
+            "name": "string"
+          }
+        ],
+        "structure": "GenericRecords.Box"
+      }
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": true,
+        "unbox": "lean_unbox"
+      },
+      "constructor": "GenericRecords.Pair.mk",
+      "fields": [
+        {
+          "name": "first",
+          "projection": "GenericRecords.Pair.first",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "String",
+            "name": "string"
+          }
+        },
+        {
+          "name": "second",
+          "projection": "GenericRecords.Pair.second",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        }
+      ],
+      "key": "609a4d6000f169c0d0a9",
+      "kind": "record",
+      "lean": "GenericRecords.WordPair",
+      "name": "GenericRecords.WordPair",
+      "provenance": {
+        "arguments": [
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "String",
+            "name": "string"
+          },
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "primitive",
+            "lean": "Nat",
+            "name": "nat"
+          }
+        ],
+        "structure": "GenericRecords.Pair"
+      }
+    },
+    {
+      "abi": {
+        "box": "lean_box",
+        "cType": "lean_object*",
+        "heap": true,
+        "unbox": "lean_unbox"
+      },
+      "constructor": "GenericRecords.Pair.mk",
+      "fields": [
+        {
+          "name": "first",
+          "projection": "GenericRecords.Pair.first",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Box.mk",
+            "fields": [
+              {
+                "name": "value",
+                "projection": "GenericRecords.Box.value",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              },
+              {
+                "name": "count",
+                "projection": "GenericRecords.Box.count",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.NatBox",
+            "name": "GenericRecords.NatBox",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          }
+        },
+        {
+          "name": "second",
+          "projection": "GenericRecords.Pair.second",
+          "type": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Box.mk",
+            "fields": [
+              {
+                "name": "value",
+                "projection": "GenericRecords.Box.value",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                }
+              },
+              {
+                "name": "count",
+                "projection": "GenericRecords.Box.count",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.TextBox",
+            "name": "GenericRecords.TextBox",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          }
+        }
+      ],
+      "key": "306898de69d792495182",
+      "kind": "record",
+      "lean": "GenericRecords.BoxPair",
+      "name": "GenericRecords.BoxPair",
+      "provenance": {
+        "arguments": [
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Box.mk",
+            "fields": [
+              {
+                "name": "value",
+                "projection": "GenericRecords.Box.value",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              },
+              {
+                "name": "count",
+                "projection": "GenericRecords.Box.count",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.NatBox",
+            "name": "GenericRecords.NatBox",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          },
+          {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "constructor": "GenericRecords.Box.mk",
+            "fields": [
+              {
+                "name": "value",
+                "projection": "GenericRecords.Box.value",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                }
+              },
+              {
+                "name": "count",
+                "projection": "GenericRecords.Box.count",
+                "type": {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "Nat",
+                  "name": "nat"
+                }
+              }
+            ],
+            "kind": "record",
+            "lean": "GenericRecords.TextBox",
+            "name": "GenericRecords.TextBox",
+            "provenance": {
+              "arguments": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "kind": "primitive",
+                  "lean": "String",
+                  "name": "string"
+                }
+              ],
+              "structure": "GenericRecords.Box"
+            }
+          }
+        ],
+        "structure": "GenericRecords.Pair"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "default": "./index.mjs",
+      "browser": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "binding-manifest.json",
+    "internal",
+    "notices",
+    "LICENSE"
+  ],
+  "name": "onboarding-small",
+  "license": "MIT",
+  "description": "Independent corpus contract.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@lean-bridge/runtime": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+  },
+  "leanBridge": {
+    "component": "onboarding-small@1.0.0",
+    "componentBundleSha256": "5211eeefe9db13c9fb134faea8a1557f422b091d7db10ae307e5b065eaf92bdc",
+    "componentIdentitySha256": "90c9afc7285710bb6e62382b2aa4735f7588f2c866e1e79de0e9a2eb7e654050",
+    "bindingIrSha256": "77939dc299a2d41750702a41deacb0167b7229c9398c6fd028176eaabc996478",
+    "sharedRuntime": true
+  }
+}

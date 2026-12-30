@@ -1,0 +1,2659 @@
+{
+  "declarations": [
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.Nested.nested",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.Nested.Tree"
+        }
+      ],
+      "projection": {
+        "expression": "name this instantiation of a generic structure with an abbrev: LeanBridge.Dictionary.Entries Probe.Nested.Tree",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.Nested.Tree",
+      "selected": true,
+      "source": {
+        "endColumn": 26,
+        "endLine": 32,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 32
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.Nested.Tree → Probe.Nested.Tree",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.ambiguous",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.Ambiguous"
+        }
+      ],
+      "projection": {
+        "expression": "ambiguous inherited generic parent; candidates: Probe.A, Probe.B: Probe.Box Nat",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.Ambiguous",
+      "selected": true,
+      "source": {
+        "endColumn": 34,
+        "endLine": 80,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 80
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.Ambiguous → Probe.Ambiguous",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.bare",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.Box Nat"
+        }
+      ],
+      "projection": {
+        "expression": "name this instantiation of a generic structure with an abbrev: Probe.Box Nat",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.Box Nat",
+      "selected": true,
+      "source": {
+        "endColumn": 27,
+        "endLine": 81,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 81
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.Box Nat → Probe.Box Nat",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.both",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.Even"
+        }
+      ],
+      "projection": {
+        "bindingShape": "native-function",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "graph",
+              "root": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": true,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "reference",
+                "lean": "Probe.Even",
+                "name": "Probe.Even"
+              },
+              "types": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "Probe.Even.mk",
+                  "fields": [
+                    {
+                      "name": "next",
+                      "projection": "Probe.Even.next",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "element": {
+                          "abi": {
+                            "box": "lean_box",
+                            "cType": "lean_object*",
+                            "heap": true,
+                            "unbox": "lean_unbox"
+                          },
+                          "kind": "reference",
+                          "lean": "Probe.Odd",
+                          "name": "Probe.Odd"
+                        },
+                        "kind": "option"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "Probe.Even",
+                  "name": "Probe.Even"
+                },
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "Probe.Odd.mk",
+                  "fields": [
+                    {
+                      "name": "next",
+                      "projection": "Probe.Odd.next",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "element": {
+                          "abi": {
+                            "box": "lean_box",
+                            "cType": "lean_object*",
+                            "heap": true,
+                            "unbox": "lean_unbox"
+                          },
+                          "kind": "reference",
+                          "lean": "Probe.Even",
+                          "name": "Probe.Even"
+                        },
+                        "kind": "option"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "Probe.Odd",
+                  "name": "Probe.Odd"
+                }
+              ]
+            }
+          }
+        ],
+        "result": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": true,
+            "unbox": "lean_unbox"
+          },
+          "kind": "graph",
+          "root": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "reference",
+            "lean": "Probe.Even",
+            "name": "Probe.Even"
+          },
+          "types": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Even.mk",
+              "fields": [
+                {
+                  "name": "next",
+                  "projection": "Probe.Even.next",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "element": {
+                      "abi": {
+                        "box": "lean_box",
+                        "cType": "lean_object*",
+                        "heap": true,
+                        "unbox": "lean_unbox"
+                      },
+                      "kind": "reference",
+                      "lean": "Probe.Odd",
+                      "name": "Probe.Odd"
+                    },
+                    "kind": "option"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.Even",
+              "name": "Probe.Even"
+            },
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Odd.mk",
+              "fields": [
+                {
+                  "name": "next",
+                  "projection": "Probe.Odd.next",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "element": {
+                      "abi": {
+                        "box": "lean_box",
+                        "cType": "lean_object*",
+                        "heap": true,
+                        "unbox": "lean_unbox"
+                      },
+                      "kind": "reference",
+                      "lean": "Probe.Even",
+                      "name": "Probe.Even"
+                    },
+                    "kind": "option"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.Odd",
+              "name": "Probe.Odd"
+            }
+          ]
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Probe.Even",
+      "selected": true,
+      "source": {
+        "endColumn": 24,
+        "endLine": 50,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 50
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.Even → Probe.Even",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.box",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.TreeBox"
+        }
+      ],
+      "projection": {
+        "bindingShape": "native-function",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "graph",
+              "root": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": true,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "reference",
+                "lean": "Probe.TreeBox",
+                "name": "Probe.TreeBox"
+              },
+              "types": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "cases": [
+                    {
+                      "constructor": "Probe.Tree.leaf",
+                      "fields": [
+                        {
+                          "name": "n",
+                          "type": {
+                            "abi": {
+                              "box": "lean_box",
+                              "cType": "lean_object*",
+                              "heap": false,
+                              "unbox": "lean_unbox"
+                            },
+                            "kind": "primitive",
+                            "lean": "Nat",
+                            "name": "nat"
+                          }
+                        }
+                      ],
+                      "name": "leaf"
+                    },
+                    {
+                      "constructor": "Probe.Tree.children",
+                      "fields": [
+                        {
+                          "name": "xs",
+                          "type": {
+                            "abi": {
+                              "box": "lean_box",
+                              "cType": "lean_object*",
+                              "heap": true,
+                              "unbox": "lean_unbox"
+                            },
+                            "element": {
+                              "abi": {
+                                "box": "lean_box",
+                                "cType": "lean_object*",
+                                "heap": true,
+                                "unbox": "lean_unbox"
+                              },
+                              "kind": "reference",
+                              "lean": "Probe.Tree",
+                              "name": "Probe.Tree"
+                            },
+                            "kind": "array"
+                          }
+                        }
+                      ],
+                      "name": "children"
+                    }
+                  ],
+                  "kind": "variant",
+                  "lean": "Probe.Tree",
+                  "name": "Probe.Tree"
+                },
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "Probe.Box.mk",
+                  "fields": [
+                    {
+                      "name": "item",
+                      "projection": "Probe.Box.item",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "reference",
+                        "lean": "Probe.Tree",
+                        "name": "Probe.Tree"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "Probe.TreeBox",
+                  "name": "Probe.TreeBox",
+                  "provenance": {
+                    "arguments": [
+                      {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "reference",
+                        "lean": "Probe.Tree",
+                        "name": "Probe.Tree"
+                      }
+                    ],
+                    "structure": "Probe.Box"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "result": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": true,
+            "unbox": "lean_unbox"
+          },
+          "kind": "graph",
+          "root": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "reference",
+            "lean": "Probe.TreeBox",
+            "name": "Probe.TreeBox"
+          },
+          "types": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "cases": [
+                {
+                  "constructor": "Probe.Tree.leaf",
+                  "fields": [
+                    {
+                      "name": "n",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "name": "leaf"
+                },
+                {
+                  "constructor": "Probe.Tree.children",
+                  "fields": [
+                    {
+                      "name": "xs",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "element": {
+                          "abi": {
+                            "box": "lean_box",
+                            "cType": "lean_object*",
+                            "heap": true,
+                            "unbox": "lean_unbox"
+                          },
+                          "kind": "reference",
+                          "lean": "Probe.Tree",
+                          "name": "Probe.Tree"
+                        },
+                        "kind": "array"
+                      }
+                    }
+                  ],
+                  "name": "children"
+                }
+              ],
+              "kind": "variant",
+              "lean": "Probe.Tree",
+              "name": "Probe.Tree"
+            },
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Box.mk",
+              "fields": [
+                {
+                  "name": "item",
+                  "projection": "Probe.Box.item",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": true,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "reference",
+                    "lean": "Probe.Tree",
+                    "name": "Probe.Tree"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.TreeBox",
+              "name": "Probe.TreeBox",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": true,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "reference",
+                    "lean": "Probe.Tree",
+                    "name": "Probe.Tree"
+                  }
+                ],
+                "structure": "Probe.Box"
+              }
+            }
+          ]
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Probe.TreeBox",
+      "selected": true,
+      "source": {
+        "endColumn": 26,
+        "endLine": 41,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 41
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.TreeBox → Probe.TreeBox",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.checked",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.CheckedNat"
+        }
+      ],
+      "projection": {
+        "bindingShape": "native-function",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "base": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": true,
+                  "unbox": "lean_unbox"
+                },
+                "constructor": "Probe.Checked.mk",
+                "erased": [
+                  "positive"
+                ],
+                "fields": [
+                  {
+                    "name": "item",
+                    "projection": "Probe.Checked.item",
+                    "type": {
+                      "abi": {
+                        "box": "lean_box",
+                        "cType": "lean_object*",
+                        "heap": false,
+                        "unbox": "lean_unbox"
+                      },
+                      "kind": "primitive",
+                      "lean": "Nat",
+                      "name": "nat"
+                    }
+                  },
+                  {
+                    "name": "count",
+                    "projection": "Probe.Checked.count",
+                    "type": {
+                      "abi": {
+                        "box": "lean_box",
+                        "cType": "lean_object*",
+                        "heap": false,
+                        "unbox": "lean_unbox"
+                      },
+                      "kind": "primitive",
+                      "lean": "Nat",
+                      "name": "nat"
+                    }
+                  }
+                ],
+                "kind": "record",
+                "lean": "Probe.CheckedNat",
+                "name": "Probe.CheckedNat",
+                "provenance": {
+                  "arguments": [
+                    {
+                      "abi": {
+                        "box": "lean_box",
+                        "cType": "lean_object*",
+                        "heap": false,
+                        "unbox": "lean_unbox"
+                      },
+                      "kind": "primitive",
+                      "lean": "Nat",
+                      "name": "nat"
+                    }
+                  ],
+                  "structure": "Probe.Checked"
+                }
+              },
+              "kind": "refinement",
+              "predicate": {
+                "constructor": "Probe.accept",
+                "kind": "checked-record"
+              }
+            }
+          }
+        ],
+        "result": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": true,
+            "unbox": "lean_unbox"
+          },
+          "constructor": "Probe.Checked.mk",
+          "erased": [
+            "positive"
+          ],
+          "fields": [
+            {
+              "name": "item",
+              "projection": "Probe.Checked.item",
+              "type": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            },
+            {
+              "name": "count",
+              "projection": "Probe.Checked.count",
+              "type": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            }
+          ],
+          "kind": "record",
+          "lean": "Probe.CheckedNat",
+          "name": "Probe.CheckedNat",
+          "provenance": {
+            "arguments": [
+              {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            ],
+            "structure": "Probe.Checked"
+          }
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Probe.CheckedNat",
+      "selected": true,
+      "source": {
+        "endColumn": 33,
+        "endLine": 92,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 92
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.CheckedNat → Probe.CheckedNat",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.directChain",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.Chain Nat"
+        }
+      ],
+      "projection": {
+        "expression": "name this instantiation of a generic structure with an abbrev: Probe.Chain Nat",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.Chain Nat",
+      "selected": true,
+      "source": {
+        "endColumn": 36,
+        "endLine": 13,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 13
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.Chain Nat → Probe.Chain Nat",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.entries",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.TreeEntries"
+        }
+      ],
+      "projection": {
+        "bindingShape": "native-function",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "graph",
+              "root": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": true,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "reference",
+                "lean": "Probe.TreeEntries",
+                "name": "Probe.TreeEntries"
+              },
+              "types": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "cases": [
+                    {
+                      "constructor": "Probe.Tree.leaf",
+                      "fields": [
+                        {
+                          "name": "n",
+                          "type": {
+                            "abi": {
+                              "box": "lean_box",
+                              "cType": "lean_object*",
+                              "heap": false,
+                              "unbox": "lean_unbox"
+                            },
+                            "kind": "primitive",
+                            "lean": "Nat",
+                            "name": "nat"
+                          }
+                        }
+                      ],
+                      "name": "leaf"
+                    },
+                    {
+                      "constructor": "Probe.Tree.children",
+                      "fields": [
+                        {
+                          "name": "xs",
+                          "type": {
+                            "abi": {
+                              "box": "lean_box",
+                              "cType": "lean_object*",
+                              "heap": true,
+                              "unbox": "lean_unbox"
+                            },
+                            "element": {
+                              "abi": {
+                                "box": "lean_box",
+                                "cType": "lean_object*",
+                                "heap": true,
+                                "unbox": "lean_unbox"
+                              },
+                              "kind": "reference",
+                              "lean": "Probe.Tree",
+                              "name": "Probe.Tree"
+                            },
+                            "kind": "array"
+                          }
+                        }
+                      ],
+                      "name": "children"
+                    }
+                  ],
+                  "kind": "variant",
+                  "lean": "Probe.Tree",
+                  "name": "Probe.Tree"
+                },
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "LeanBridge.Dictionary.Entries.mk",
+                  "fields": [
+                    {
+                      "name": "pairs",
+                      "projection": "LeanBridge.Dictionary.Entries.pairs",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "element": {
+                          "abi": {
+                            "box": "lean_box",
+                            "cType": "lean_object*",
+                            "heap": true,
+                            "unbox": "lean_unbox"
+                          },
+                          "arguments": [
+                            {
+                              "abi": {
+                                "box": "lean_box",
+                                "cType": "lean_object*",
+                                "heap": true,
+                                "unbox": "lean_unbox"
+                              },
+                              "kind": "primitive",
+                              "lean": "String",
+                              "name": "string"
+                            },
+                            {
+                              "abi": {
+                                "box": "lean_box",
+                                "cType": "lean_object*",
+                                "heap": true,
+                                "unbox": "lean_unbox"
+                              },
+                              "kind": "reference",
+                              "lean": "Probe.Tree",
+                              "name": "Probe.Tree"
+                            }
+                          ],
+                          "kind": "tuple"
+                        },
+                        "kind": "array"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "Probe.TreeEntries",
+                  "name": "Probe.TreeEntries",
+                  "provenance": {
+                    "arguments": [
+                      {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "reference",
+                        "lean": "Probe.Tree",
+                        "name": "Probe.Tree"
+                      }
+                    ],
+                    "structure": "LeanBridge.Dictionary.Entries"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "result": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": true,
+            "unbox": "lean_unbox"
+          },
+          "kind": "graph",
+          "root": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "reference",
+            "lean": "Probe.TreeEntries",
+            "name": "Probe.TreeEntries"
+          },
+          "types": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "cases": [
+                {
+                  "constructor": "Probe.Tree.leaf",
+                  "fields": [
+                    {
+                      "name": "n",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "name": "leaf"
+                },
+                {
+                  "constructor": "Probe.Tree.children",
+                  "fields": [
+                    {
+                      "name": "xs",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "element": {
+                          "abi": {
+                            "box": "lean_box",
+                            "cType": "lean_object*",
+                            "heap": true,
+                            "unbox": "lean_unbox"
+                          },
+                          "kind": "reference",
+                          "lean": "Probe.Tree",
+                          "name": "Probe.Tree"
+                        },
+                        "kind": "array"
+                      }
+                    }
+                  ],
+                  "name": "children"
+                }
+              ],
+              "kind": "variant",
+              "lean": "Probe.Tree",
+              "name": "Probe.Tree"
+            },
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "LeanBridge.Dictionary.Entries.mk",
+              "fields": [
+                {
+                  "name": "pairs",
+                  "projection": "LeanBridge.Dictionary.Entries.pairs",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": true,
+                      "unbox": "lean_unbox"
+                    },
+                    "element": {
+                      "abi": {
+                        "box": "lean_box",
+                        "cType": "lean_object*",
+                        "heap": true,
+                        "unbox": "lean_unbox"
+                      },
+                      "arguments": [
+                        {
+                          "abi": {
+                            "box": "lean_box",
+                            "cType": "lean_object*",
+                            "heap": true,
+                            "unbox": "lean_unbox"
+                          },
+                          "kind": "primitive",
+                          "lean": "String",
+                          "name": "string"
+                        },
+                        {
+                          "abi": {
+                            "box": "lean_box",
+                            "cType": "lean_object*",
+                            "heap": true,
+                            "unbox": "lean_unbox"
+                          },
+                          "kind": "reference",
+                          "lean": "Probe.Tree",
+                          "name": "Probe.Tree"
+                        }
+                      ],
+                      "kind": "tuple"
+                    },
+                    "kind": "array"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.TreeEntries",
+              "name": "Probe.TreeEntries",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": true,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "reference",
+                    "lean": "Probe.Tree",
+                    "name": "Probe.Tree"
+                  }
+                ],
+                "structure": "LeanBridge.Dictionary.Entries"
+              }
+            }
+          ]
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Probe.TreeEntries",
+      "selected": true,
+      "source": {
+        "endColumn": 34,
+        "endLine": 27,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 27
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.TreeEntries → Probe.TreeEntries",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.first",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.A"
+        }
+      ],
+      "projection": {
+        "bindingShape": "native-function",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Box.mk",
+              "fields": [
+                {
+                  "name": "item",
+                  "projection": "Probe.Box.item",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.A",
+              "name": "Probe.A",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                ],
+                "structure": "Probe.Box"
+              }
+            }
+          }
+        ],
+        "result": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": false,
+            "unbox": "lean_unbox"
+          },
+          "constructor": "Probe.Box.mk",
+          "fields": [
+            {
+              "name": "item",
+              "projection": "Probe.Box.item",
+              "type": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            }
+          ],
+          "kind": "record",
+          "lean": "Probe.A",
+          "name": "Probe.A",
+          "provenance": {
+            "arguments": [
+              {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            ],
+            "structure": "Probe.Box"
+          }
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Probe.A",
+      "selected": true,
+      "source": {
+        "endColumn": 22,
+        "endLine": 77,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 77
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.A → Probe.A",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.hidden",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.Hidden"
+        }
+      ],
+      "projection": {
+        "expression": "Fin refinements are not implemented by the native-library profile inside callbacks or generic record instantiations: Fin\n  3",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.Hidden",
+      "selected": true,
+      "source": {
+        "endColumn": 28,
+        "endLine": 83,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 83
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.Hidden → Probe.Hidden",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.indexed",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.Indexed 2"
+        }
+      ],
+      "projection": {
+        "expression": "unsupported native export type: Probe.Indexed 2",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.Indexed 2",
+      "selected": true,
+      "source": {
+        "endColumn": 32,
+        "endLine": 101,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 101
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.Indexed 2 → Probe.Indexed 2",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.inherited",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.NatChild"
+        }
+      ],
+      "projection": {
+        "expression": "name this instantiation of a generic structure with an abbrev: Probe.Child Nat",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.NatChild",
+      "selected": true,
+      "source": {
+        "endColumn": 33,
+        "endLine": 70,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 70
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.NatChild → Probe.NatChild",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.left",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.LeftNat"
+        }
+      ],
+      "projection": {
+        "expression": "name this instantiation of a generic structure with an abbrev: Probe.Right Nat",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.LeftNat",
+      "selected": true,
+      "source": {
+        "endColumn": 27,
+        "endLine": 61,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 61
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.LeftNat → Probe.LeftNat",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.natChain",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.NatChain"
+        }
+      ],
+      "projection": {
+        "expression": "name this instantiation of a generic structure with an abbrev: Probe.Chain Nat",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.NatChain",
+      "selected": true,
+      "source": {
+        "endColumn": 32,
+        "endLine": 11,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 11
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.NatChain → Probe.NatChain",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.nestedChecked",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Array.{0} Probe.CheckedNat"
+        }
+      ],
+      "projection": {
+        "expression": "nested generic checked records require a reviewed projection: Probe.Checked Nat",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Array.{0} Probe.CheckedNat",
+      "selected": true,
+      "source": {
+        "endColumn": 45,
+        "endLine": 94,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 94
+      },
+      "theoremReferences": [],
+      "typeExpression": "Array.{0} Probe.CheckedNat → Array.{0} Probe.CheckedNat",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.outline",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.Outline"
+        }
+      ],
+      "projection": {
+        "expression": "name this instantiation of a generic structure with an abbrev: Probe.Children Probe.Outline",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.Outline",
+      "selected": true,
+      "source": {
+        "endColumn": 30,
+        "endLine": 20,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 20
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.Outline → Probe.Outline",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.phantom",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.TreeTag"
+        }
+      ],
+      "projection": {
+        "bindingShape": "native-function",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "kind": "graph",
+              "root": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "reference",
+                "lean": "Probe.TreeTag",
+                "name": "Probe.TreeTag"
+              },
+              "types": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "cases": [
+                    {
+                      "constructor": "Probe.Tree.leaf",
+                      "fields": [
+                        {
+                          "name": "n",
+                          "type": {
+                            "abi": {
+                              "box": "lean_box",
+                              "cType": "lean_object*",
+                              "heap": false,
+                              "unbox": "lean_unbox"
+                            },
+                            "kind": "primitive",
+                            "lean": "Nat",
+                            "name": "nat"
+                          }
+                        }
+                      ],
+                      "name": "leaf"
+                    },
+                    {
+                      "constructor": "Probe.Tree.children",
+                      "fields": [
+                        {
+                          "name": "xs",
+                          "type": {
+                            "abi": {
+                              "box": "lean_box",
+                              "cType": "lean_object*",
+                              "heap": true,
+                              "unbox": "lean_unbox"
+                            },
+                            "element": {
+                              "abi": {
+                                "box": "lean_box",
+                                "cType": "lean_object*",
+                                "heap": true,
+                                "unbox": "lean_unbox"
+                              },
+                              "kind": "reference",
+                              "lean": "Probe.Tree",
+                              "name": "Probe.Tree"
+                            },
+                            "kind": "array"
+                          }
+                        }
+                      ],
+                      "name": "children"
+                    }
+                  ],
+                  "kind": "variant",
+                  "lean": "Probe.Tree",
+                  "name": "Probe.Tree"
+                },
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": false,
+                    "unbox": "lean_unbox"
+                  },
+                  "constructor": "Probe.Phantom.mk",
+                  "fields": [
+                    {
+                      "name": "count",
+                      "projection": "Probe.Phantom.count",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "kind": "record",
+                  "lean": "Probe.TreeTag",
+                  "name": "Probe.TreeTag",
+                  "provenance": {
+                    "arguments": [
+                      {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "reference",
+                        "lean": "Probe.Tree",
+                        "name": "Probe.Tree"
+                      }
+                    ],
+                    "structure": "Probe.Phantom"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "result": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": false,
+            "unbox": "lean_unbox"
+          },
+          "kind": "graph",
+          "root": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": false,
+              "unbox": "lean_unbox"
+            },
+            "kind": "reference",
+            "lean": "Probe.TreeTag",
+            "name": "Probe.TreeTag"
+          },
+          "types": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "cases": [
+                {
+                  "constructor": "Probe.Tree.leaf",
+                  "fields": [
+                    {
+                      "name": "n",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "name": "leaf"
+                },
+                {
+                  "constructor": "Probe.Tree.children",
+                  "fields": [
+                    {
+                      "name": "xs",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "element": {
+                          "abi": {
+                            "box": "lean_box",
+                            "cType": "lean_object*",
+                            "heap": true,
+                            "unbox": "lean_unbox"
+                          },
+                          "kind": "reference",
+                          "lean": "Probe.Tree",
+                          "name": "Probe.Tree"
+                        },
+                        "kind": "array"
+                      }
+                    }
+                  ],
+                  "name": "children"
+                }
+              ],
+              "kind": "variant",
+              "lean": "Probe.Tree",
+              "name": "Probe.Tree"
+            },
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Phantom.mk",
+              "fields": [
+                {
+                  "name": "count",
+                  "projection": "Probe.Phantom.count",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.TreeTag",
+              "name": "Probe.TreeTag",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": true,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "reference",
+                    "lean": "Probe.Tree",
+                    "name": "Probe.Tree"
+                  }
+                ],
+                "structure": "Probe.Phantom"
+              }
+            }
+          ]
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Probe.TreeTag",
+      "selected": true,
+      "source": {
+        "endColumn": 30,
+        "endLine": 42,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 42
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.TreeTag → Probe.TreeTag",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.repeated",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.A"
+        },
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "y",
+          "typeExpression": "Probe.A"
+        }
+      ],
+      "projection": {
+        "bindingShape": "native-function",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Box.mk",
+              "fields": [
+                {
+                  "name": "item",
+                  "projection": "Probe.Box.item",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.A",
+              "name": "Probe.A",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                ],
+                "structure": "Probe.Box"
+              }
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Box.mk",
+              "fields": [
+                {
+                  "name": "item",
+                  "projection": "Probe.Box.item",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.A",
+              "name": "Probe.A",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                ],
+                "structure": "Probe.Box"
+              }
+            }
+          }
+        ],
+        "result": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": true,
+            "unbox": "lean_unbox"
+          },
+          "arguments": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Box.mk",
+              "fields": [
+                {
+                  "name": "item",
+                  "projection": "Probe.Box.item",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.A",
+              "name": "Probe.A",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                ],
+                "structure": "Probe.Box"
+              }
+            },
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Box.mk",
+              "fields": [
+                {
+                  "name": "item",
+                  "projection": "Probe.Box.item",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.A",
+              "name": "Probe.A",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                ],
+                "structure": "Probe.Box"
+              }
+            }
+          ],
+          "kind": "tuple"
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Prod.{0, 0} Probe.A Probe.A",
+      "selected": true,
+      "source": {
+        "endColumn": 40,
+        "endLine": 79,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 79
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.A → Probe.A → Prod.{0, 0} Probe.A Probe.A",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.right",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.RightNat"
+        }
+      ],
+      "projection": {
+        "expression": "name this instantiation of a generic structure with an abbrev: Probe.Left Nat",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.RightNat",
+      "selected": true,
+      "source": {
+        "endColumn": 29,
+        "endLine": 62,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 62
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.RightNat → Probe.RightNat",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.second",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.B"
+        }
+      ],
+      "projection": {
+        "bindingShape": "native-function",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": false,
+                "unbox": "lean_unbox"
+              },
+              "constructor": "Probe.Box.mk",
+              "fields": [
+                {
+                  "name": "item",
+                  "projection": "Probe.Box.item",
+                  "type": {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "lean": "Probe.B",
+              "name": "Probe.B",
+              "provenance": {
+                "arguments": [
+                  {
+                    "abi": {
+                      "box": "lean_box",
+                      "cType": "lean_object*",
+                      "heap": false,
+                      "unbox": "lean_unbox"
+                    },
+                    "kind": "primitive",
+                    "lean": "Nat",
+                    "name": "nat"
+                  }
+                ],
+                "structure": "Probe.Box"
+              }
+            }
+          }
+        ],
+        "result": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": false,
+            "unbox": "lean_unbox"
+          },
+          "constructor": "Probe.Box.mk",
+          "fields": [
+            {
+              "name": "item",
+              "projection": "Probe.Box.item",
+              "type": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            }
+          ],
+          "kind": "record",
+          "lean": "Probe.B",
+          "name": "Probe.B",
+          "provenance": {
+            "arguments": [
+              {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": false,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "primitive",
+                "lean": "Nat",
+                "name": "nat"
+              }
+            ],
+            "structure": "Probe.Box"
+          }
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Probe.B",
+      "selected": true,
+      "source": {
+        "endColumn": 23,
+        "endLine": 78,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 78
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.B → Probe.B",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.textChain",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.TextChain"
+        }
+      ],
+      "projection": {
+        "expression": "name this instantiation of a generic structure with an abbrev: Probe.Chain String",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.TextChain",
+      "selected": true,
+      "source": {
+        "endColumn": 34,
+        "endLine": 12,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 12
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.TextChain → Probe.TextChain",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.tree",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.Tree"
+        }
+      ],
+      "projection": {
+        "bindingShape": "native-function",
+        "parameters": [
+          {
+            "name": "x",
+            "type": {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "kind": "graph",
+              "root": {
+                "abi": {
+                  "box": "lean_box",
+                  "cType": "lean_object*",
+                  "heap": true,
+                  "unbox": "lean_unbox"
+                },
+                "kind": "reference",
+                "lean": "Probe.Tree",
+                "name": "Probe.Tree"
+              },
+              "types": [
+                {
+                  "abi": {
+                    "box": "lean_box",
+                    "cType": "lean_object*",
+                    "heap": true,
+                    "unbox": "lean_unbox"
+                  },
+                  "cases": [
+                    {
+                      "constructor": "Probe.Tree.leaf",
+                      "fields": [
+                        {
+                          "name": "n",
+                          "type": {
+                            "abi": {
+                              "box": "lean_box",
+                              "cType": "lean_object*",
+                              "heap": false,
+                              "unbox": "lean_unbox"
+                            },
+                            "kind": "primitive",
+                            "lean": "Nat",
+                            "name": "nat"
+                          }
+                        }
+                      ],
+                      "name": "leaf"
+                    },
+                    {
+                      "constructor": "Probe.Tree.children",
+                      "fields": [
+                        {
+                          "name": "xs",
+                          "type": {
+                            "abi": {
+                              "box": "lean_box",
+                              "cType": "lean_object*",
+                              "heap": true,
+                              "unbox": "lean_unbox"
+                            },
+                            "element": {
+                              "abi": {
+                                "box": "lean_box",
+                                "cType": "lean_object*",
+                                "heap": true,
+                                "unbox": "lean_unbox"
+                              },
+                              "kind": "reference",
+                              "lean": "Probe.Tree",
+                              "name": "Probe.Tree"
+                            },
+                            "kind": "array"
+                          }
+                        }
+                      ],
+                      "name": "children"
+                    }
+                  ],
+                  "kind": "variant",
+                  "lean": "Probe.Tree",
+                  "name": "Probe.Tree"
+                }
+              ]
+            }
+          }
+        ],
+        "result": {
+          "abi": {
+            "box": "lean_box",
+            "cType": "lean_object*",
+            "heap": true,
+            "unbox": "lean_unbox"
+          },
+          "kind": "graph",
+          "root": {
+            "abi": {
+              "box": "lean_box",
+              "cType": "lean_object*",
+              "heap": true,
+              "unbox": "lean_unbox"
+            },
+            "kind": "reference",
+            "lean": "Probe.Tree",
+            "name": "Probe.Tree"
+          },
+          "types": [
+            {
+              "abi": {
+                "box": "lean_box",
+                "cType": "lean_object*",
+                "heap": true,
+                "unbox": "lean_unbox"
+              },
+              "cases": [
+                {
+                  "constructor": "Probe.Tree.leaf",
+                  "fields": [
+                    {
+                      "name": "n",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": false,
+                          "unbox": "lean_unbox"
+                        },
+                        "kind": "primitive",
+                        "lean": "Nat",
+                        "name": "nat"
+                      }
+                    }
+                  ],
+                  "name": "leaf"
+                },
+                {
+                  "constructor": "Probe.Tree.children",
+                  "fields": [
+                    {
+                      "name": "xs",
+                      "type": {
+                        "abi": {
+                          "box": "lean_box",
+                          "cType": "lean_object*",
+                          "heap": true,
+                          "unbox": "lean_unbox"
+                        },
+                        "element": {
+                          "abi": {
+                            "box": "lean_box",
+                            "cType": "lean_object*",
+                            "heap": true,
+                            "unbox": "lean_unbox"
+                          },
+                          "kind": "reference",
+                          "lean": "Probe.Tree",
+                          "name": "Probe.Tree"
+                        },
+                        "kind": "array"
+                      }
+                    }
+                  ],
+                  "name": "children"
+                }
+              ],
+              "kind": "variant",
+              "lean": "Probe.Tree",
+              "name": "Probe.Tree"
+            }
+          ]
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Probe.Tree",
+      "selected": true,
+      "source": {
+        "endColumn": 24,
+        "endLine": 25,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 25
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.Tree → Probe.Tree",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.unchecked",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "x",
+          "typeExpression": "Probe.CheckedNat"
+        }
+      ],
+      "projection": {
+        "expression": "checked records require a configured checked constructor: Probe.Checked Nat",
+        "reason": "unsupported-native-type",
+        "status": "unsupported"
+      },
+      "resultExpression": "Probe.CheckedNat",
+      "selected": true,
+      "source": {
+        "endColumn": 35,
+        "endLine": 93,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 93
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.CheckedNat → Probe.CheckedNat",
+      "visibility": "public"
+    }
+  ],
+  "diagnostics": [
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.Nested.nested",
+      "message": "Probe.Nested.nested: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.ambiguous",
+      "message": "Probe.ambiguous: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.bare",
+      "message": "Probe.bare: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.directChain",
+      "message": "Probe.directChain: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.hidden",
+      "message": "Probe.hidden: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.indexed",
+      "message": "Probe.indexed: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.inherited",
+      "message": "Probe.inherited: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.left",
+      "message": "Probe.left: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.natChain",
+      "message": "Probe.natChain: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.nestedChecked",
+      "message": "Probe.nestedChecked: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.outline",
+      "message": "Probe.outline: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.right",
+      "message": "Probe.right: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.textChain",
+      "message": "Probe.textChain: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    },
+    {
+      "category": "unsupported-meaning",
+      "code": "unsupported-native-type",
+      "declaration": "Probe.unchecked",
+      "message": "Probe.unchecked: unsupported-native-type",
+      "module": "Corpus",
+      "severity": "error"
+    }
+  ],
+  "reportSha256": "82351d1ab85e490ed9adcc2fb5659f9b7c36a9bc2836035ac7a4a4cdaf7d1c7d",
+  "request": {
+    "arities": [],
+    "contracts": {
+      "Probe.checked": {
+        "parameters": [
+          {
+            "lifetime": null,
+            "ownership": "copy",
+            "refinement": {
+              "constructor": "Probe.accept"
+            }
+          }
+        ],
+        "result": {
+          "lifetime": null,
+          "ownership": "copy"
+        }
+      }
+    },
+    "exportModules": [
+      "Corpus"
+    ],
+    "exports": [
+      "Probe.natChain",
+      "Probe.textChain",
+      "Probe.directChain",
+      "Probe.outline",
+      "Probe.tree",
+      "Probe.entries",
+      "Probe.Nested.nested",
+      "Probe.box",
+      "Probe.phantom",
+      "Probe.both",
+      "Probe.left",
+      "Probe.right",
+      "Probe.inherited",
+      "Probe.first",
+      "Probe.second",
+      "Probe.repeated",
+      "Probe.ambiguous",
+      "Probe.bare",
+      "Probe.hidden",
+      "Probe.checked",
+      "Probe.unchecked",
+      "Probe.nestedChecked",
+      "Probe.indexed"
+    ],
+    "metadata": {
+      "invocationIdentitySha256": "9de0463a90b22ad1f52b6d64dd2e93379d22c079c93a664ecbf30d01a1cbe152",
+      "modules": [
+        {
+          "interfaceSha256": "9e53394a2822e42f2943cfe044b2c0e2ce0a6e8ec9d70f91a94874ab201fe5d9",
+          "name": "Portable",
+          "sourcePath": "Portable.lean",
+          "sourceSha256": "7da9300a47e75c363c9958efd47b29edc7c98e809f125c48ea189fae0ce088a4"
+        },
+        {
+          "interfaceSha256": "a73269a860a4b89d82fcb226334b40ff5c4c7a0c57c5f6c28854d425bf78f10f",
+          "name": "Corpus",
+          "sourcePath": "Corpus.lean",
+          "sourceSha256": "259832ed1f68b1f12508f0071d50ffc0b9f306e4cc4e3577969ae0b83b289429"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.1"
+    },
+    "modules": [
+      "Portable",
+      "Corpus"
+    ],
+    "profile": "native-library-v1",
+    "resources": []
+  }
+}

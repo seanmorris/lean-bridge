@@ -1,0 +1,242 @@
+# Live Lean Views and portable dictionaries
+
+**VO #2627 · 30 December 2026 · Revised implementation plan**
+
+**Architecture and implementation plan approved.** Sean approved #2663 on 30 December 2026. M1 and M2 passed under #2628 and #2631. M3 covers stable public names and reviewed Binding IR under #2664.
+
+## What changed
+
+Recursive applications need a stable identity before the compiler can authorize a nested dictionary. The research in #2662 found that nine of 23 signatures passed ordinary extraction, but only six passed review. Even Phantom Tree failed on the recursive argument, despite storing only a count. This changes the order proposed in note #210. Its acceptance criteria still apply.
+
+The package preview at `81450fe` demonstrates the earlier Ticket and YAML prototypes. The earlier roadmap at `407abaf` put dictionaries first. The revised local roadmap starts with compatibility checks and type identity. The generated API still needs installed verification.
+
+## Approved architecture
+
+| Concern | Rule |
+|---|---|
+| Type identity | Use compiler-verified closed applications and finite graph references. Keep proof, provenance and storage edges distinct. |
+| Public naming | Preserve every explicit alias and existing public ID. Generate stable defaults for unnamed uses and allow an explicit verified override. |
+| Semantic projection | Require fresh compiler evidence for the precise site and direction. Preserve ordinary pairs and complete tagged YAML. |
+| Transport | Preserve copied records and existing entry points first. Evaluate transparent encoding independently. Leave the 128-level limit unchanged under this plan. |
+| Ownership | A copy stays detached. A View borrows from an active owner. Explicit retention creates an independent owner. Edits return checked new roots. |
+
+## Milestones and dependencies
+
+| Stage | Deliverable | Requires |
+|---|---|---|
+| [M1 · #2628](#m1) | Freeze the compatibility baseline | Approved in #2663 |
+| [M2 · #2631](#m2) | Validate a finite graph of closed Lean applications | M1 |
+| [M3 · #2664](#m3) | Stabilize public names and reviewed Binding IR | M2 |
+| [M4 · #2665](#m4) | Qualify installed copies with intact wrappers | M3 |
+| [M5 · #2666](#m5) | Authenticate dictionary projections at each selected site | M4 |
+| [M6 · #2634](#m6) | Qualify live Views, borrowing and immutable edits | M4, plus M5 for dictionary edits |
+| [M7 · #2667](#m7) | Evaluate transparent transport separately from depth | M4 only |
+| [M8 · #2649](#m8) | Qualify all 17 installed consumer profiles | M5 and M6 |
+
+M5, M6 and M7 can start independently after M4. The dictionary edit tests need both M5 and M6. M8 can qualify preserved copies without waiting for M7. The depth proposal stays with #2600.
+
+The VO parent shows cumulative progress from earlier work. Decision #2663 controls whether engineering starts. Each milestone below names the evidence required for acceptance. Prior prototypes count only for the operations and versions they tested.
+
+<a id="m1"></a>
+
+## M1 · Freeze the compatibility baseline
+
+**VO #2628** · Completed under #2668 and #2669. See the replay guide at `research/vo2627/m1/README.md`.
+
+Record the public and installed behavior of the current ordinary and reviewed routes before changing extraction. Start from 407abaf and Lean 4.37.1. Record any newer candidate revision separately. Use #1216, #1433, #1439 and #2662 as the historical controls.
+
+### #2668 · Capture the legacy signatures and receipts
+
+Freeze the alias IDs, exported spellings, resolved parents, constructor choices, canonical v3 and v4 bytes, ABI layouts, manifests, package and runtime receipts, loader versions and exact rejection paths. Include alias A and B, checked and phantom records, ordinary pairs, owned aggregates and old copy-only callers. Pin the two source routes and toolchains.
+
+### #2669 · Reproduce the baseline and the 23-site corpus
+
+Repeat builds in two clean roots per route. Compare unchanged outputs byte for byte within a route, and compare equivalent public signatures across routes. Reverse export order, add an unrelated import and relocate packages. Run source-free Node, strict TypeScript and C controls. Replay the 23 declarations on native and component extraction and retain the expected refusals. Keep all original receipts immutable.
+
+**Acceptance** — A versioned baseline and replay commands establish old-reader and copy compatibility. Reproduce nine ordinary projections and six reviewed replays per profile at 407abaf, including all three argument-cycle refusals. Account for every difference before advancing. Future newly supported sites must have an explicit expected change.
+
+<a id="m2"></a>
+
+## M2 · Validate a finite graph of closed Lean applications
+
+**VO #2631** · Completed under #2670 and #2671. The experimental validator accepted 18 of 23 original declarations as diagnostic graphs. Five remained refused. Production acceptance is unchanged. See the replay guide at `research/vo2627/m2/README.md`.
+
+Build a bounded experimental validator at the elaboration and compiler metadata boundary. Intern each verified application before visiting its members. Keep public spellings, instantiation provenance, stored fields, parent subobjects and per-use obligations distinct. Produce a diagnostic graph only.
+
+### #2670 · Derive closed keys from elaborated Lean types
+
+Verify package and module origin, declaration, universes, arity and ordered type, supported value and authorized instance arguments. Expand only admitted aliases and compare full tuples. Check constructor results, projection signatures, parent identity and proof erasure. Reject open terms, unsupported indices and arbitrary instance substitutions. Never use the public name or wire shape as the key.
+
+### #2671 · Close recursive edges and propagate obligations
+
+Close identical applications by reference and analyze strongly connected components. Propagate forbidden refinements, callbacks, resources and constructor requirements across storage and provenance edges until stable. Bound work, edges and nodes. Reject unproved parameter growth, alias-only loops, unguarded parents, conflicts, dangling or unreachable evidence, hidden Fin and a bad sibling after a backedge. Reject cyclic input values separately.
+
+**Acceptance** — Graph fixtures distinguish Chain Nat from Chain String, reuse repeated A and B internally, close Children Outline, nested Entries Tree, mutual applications and inherited parents. Box Tree stores its Tree. Phantom Tree authenticates Tree while storing only count. Every negative terminates with a qualified path. No package is emitted.
+
+<a id="m3"></a>
+
+## M3 · Stabilize public names and reviewed Binding IR
+
+**VO #2664** · Next after the completed diagnostic graph in M2.
+
+Map each public site to its verified closed key. Keep old explicit aliases, public IDs, constructor selections and parent choices. Pin a deterministic naming algorithm for unnamed applications, allow verified author overrides, and compare independently authored reviews with fresh Lean facts.
+
+### #2672 · Version the public binding map and check all host names
+
+Generate a readable deterministic default from the versioned key. Exclude paths, import order and traversal indices. Retain both A and B. Reordering, adding equivalent aliases or changing a public override must leave the key stable. Reject ambiguous inherited parents and all case, escaping, length, keyword, suffix or helper collisions with both source sites. Exercise the Rust box refusal, an echoBox override and a C normalization collision.
+
+### #2673 · Verify both authoring routes against the closed graph
+
+Preserve existing copied v3 and owned v4 validators and bytes. For signatures existing IR cannot express, introduce an explicit schema discriminator, typed references, canonicalization and matching schema, parity and package checks. Bind the key and parent tables, all reachable definitions, erased proofs and checked constructors per input. Reject fabricated metadata, altered arguments or sites, missing obligations and unsupported nested checked inputs before emission.
+
+**Acceptance** — A versioned mapping and replayable test set show equivalent signatures across both routes. All 17 generator contexts give deterministic output or an expected refusal. Renames change public bindings only. Legacy canonical bytes still match M1. No semantic or ownership capability is implied by naming.
+
+<a id="m4"></a>
+
+## M4 · Qualify installed copies with intact wrappers
+
+**VO #2665** · Requires M3.
+
+Prove the first end-to-end path in Node JavaScript, strict TypeScript and C. Preserve record fields, copy semantics and all old entry points. Use acyclic or graph codecs only where validation, word width, layout, limits and cleanup agree.
+
+### #2674 · Bind verified types and layouts to the installed artifact
+
+Use typed Lean constructors, finite table references and indirection for recursive C edges. Bind source and toolchain evidence, review and IR digests, names, physical layout, ABI version, runtime, host and generated artifacts through bundle and package receipts. Reject altered layouts, mixed releases, stale runtimes, wrong profiles and missing evidence before dispatch. Require explicit version negotiation for any incompatible ABI.
+
+### #2675 · Execute the copy compatibility matrix in JS, strict TS and C
+
+Build twice per authoring route in clean roots, then install offline after removing the producer. Compile and execute strict callers with library checking, plain JS and C11. Round-trip chains, wrapped collections, ordinary Entries pairs, phantom, mutual, inherited and checked records. Reject malformed values, cycles, failed constructors and over-budget growth. Check C output sentinels, cleanup and the next valid call. Exercise legacy and current loader/package pairs.
+
+**Acceptance** — Publish a local evidence set with matching builds within each route, equivalent signatures across routes and verified rejection and recovery in each consumer. Old packages still copy using old and new loaders. An old loader may access only an unchanged legacy surface. Unsupported capabilities fail closed. No dictionary or live handle is needed.
+
+<a id="m5"></a>
+
+## M5 · Authenticate dictionary projections at each selected site
+
+**VO #2666** · Requires M4.
+
+Make dictionary semantics opt-in for an exact binding, field or export path and direction. Leave ordinary pair arrays and unselected records unchanged. Extend the existing dictionary prototype to real recursive applications and independently reviewed packages.
+
+### #2629 · Specify dictionary semantics
+
+Accept exact Unicode scalar keys, including empty and prototype-like keys. Distinguish missing from present optional or null values. Reject invalid text, accessors and duplicates before insertion and on output. Define canonical scalar order for portable dictionary iteration. Retain original pair order and duplicates on ordinary paths. Preserve YAML tags, complex keys and document boundaries. Optional plain objects have a null prototype and exact bigint integers.
+
+### #2632 · Authenticate dictionary declarations
+
+Authenticate Std.HashMap String α and the exact trusted BEq and Hashable instances through Lean. For authorized Entries, verify origin, declaration, constructor and sole Array (String × α) field. Recompute the nested site, argument identities, direction, adapter and policy on both routes. Reject lookalikes, raw pairs as dictionaries, wrong keys, changed instances, stale descriptors and a v3 selection claiming v4 authority.
+
+### #2676 · Install and exercise recursive dictionaries independently
+
+Bind the projection and capabilities to the measured component and package receipt. Exercise Std.HashMap and Entries Tree nested under Tree from ordinary and reviewed installs in JS, strict TS and C. Check duplicate keys in both directions, key ordering, distinct normalized spellings, very large integers, hostile host objects, failed conversion and recovery. Verify unselected pair arrays and the original YAML remain accessible.
+
+**Acceptance** — An installed dictionary has the reviewed operations and exact semantics only at its selected site. Every unauthorized substitution fails before use. Legacy copies remain available without the companion. Checked edits through a live owner require M6 as well.
+
+<a id="m6"></a>
+
+## M6 · Qualify live Views, borrowing and immutable edits
+
+**VO #2634** · Requires M4 for ordinary values. M5 also applies to dictionary operations.
+
+Add an explicit companion capability. Keep copies as the default. Reuse only semantics demonstrated by both Ticket and YAML. Root results before exposure, preserve stable live identities on pass-back, and authenticate every read, edit and release. Existing prototypes are controls for the generated implementations.
+
+### #2630 · Specify companion APIs and capability negotiation
+
+Specify root, borrowed child, independent retain, snapshot, pass-back, edit and disposal for each selected result. Bind canonical IR, exact site and direction, allowed operations, projection, layout and lifetime to the descriptor and measured receipt. Reject unknown versions, missing operations and stale or substituted evidence. A legacy copy client needs no companion.
+
+### #2633 · Generate typed View operations
+
+Generate bounded traversal, checked construction, snapshots, pass-back and persistent updates over the verified table. Check helper names and ABI dispatch. Re-elaborate reviews, verify installed receipts and refuse unsupported nested selections. Keep dictionary operations contingent on their M5 evidence.
+
+### #2635 · Retain roots and borrow children
+
+Root before serialization. Check runtime, compatible component, execution context, worker, owner, slot, generation, projection and type on every access. Children borrow until the anchor expires. Explicit retention creates a separate owner. Make close idempotent, pin through reentrant callbacks, consume transfers once, and release or retire owners on faults and traps.
+
+### #2636 · Navigate, snapshot and pass back
+
+Use bounded iterative traversal. Navigate and pass compatible live values back without reconstruction. Verify liveness even on cached reads. Cache only explicitly verified immutable data within owner bounds. Exercise detached snapshots, expired anchors, wrong types, cross-worker and cross-runtime misuse, and retained siblings.
+
+### #2637 · Edit through new immutable roots
+
+Check record, sequence, variant and authorized dictionary edits with the selected Lean constructors. Include a rejected checked edit, conversion and allocation faults. Roll back provisional outputs. Both success and failure preserve the original owner. Require a valid subsequent operation or explicit runtime retirement.
+
+### #2638 · Generate and install JavaScript and TypeScript companions
+
+Complete the public interfaces in #2639 and repeat the #2640 and #2661 controls against generated packages. Preserve #2646 as prior YAML evidence. Run plain JS, strict TypeScript, browser pages, React and owning workers. Include the separate C control for the same lifetime contract. Never infer generated support from the two hand-built examples.
+
+- **#2639 · Install Node and TypeScript companions** — Install separate runtime and component packages on both authoring routes. Generate strict declarations and test positive and expected-error callers. Execute the emitted JS and an independent JS client. Demonstrate authenticated dictionaries, typed snapshots and edits, stale and foreign token rejection, detached copies, deterministic disposal and the old client without the companion.
+
+- **#2679 · Recheck the generated browser, React and worker clients** — Rerun the YAML and Ticket scenarios on ordinary and reviewed installed artifacts in Chromium, Firefox and WebKit. Check effect remount and cleanup, worker-local handles, cancellation before a cache hit, timeouts, stale replies, worker replacement and shutdown. Require operation-specific results and explicit rejection after retirement. Keep #2640 and #2661 as historical evidence.
+
+### #2680 · Exercise the C owner lifecycle from an installed client
+
+Match the JS ownership expectations through C11. Compile against relocated headers and run without producer inputs. Exercise independent retention, stale and foreign handles, constructor rejection, successful pass-back, repeated close, reentrant release, allocation faults and balanced cleanup. Reuse this receipt in #2645 only for the operations it actually covers.
+
+**Acceptance** — Installed ordinary and reviewed JS, strict TS and C controls prove lifetime, constructor and cleanup behavior. The generated browser clients pass in Chromium, Firefox and WebKit. Record balanced owners or explicit retirement, successful post-failure calls where valid, and paired sparse and full-scan results using #2652.
+
+<a id="m7"></a>
+
+## M7 · Evaluate transparent transport separately from depth
+
+**VO #2667** · Requires M4. This evaluation is independent of M5 and M6.
+
+Use the preserved copy path as the reference for an isolated physical projection experiment. Retaining all wrappers is a valid result. Keep the production value-depth limit at 128. The separate #2600 investigation owns any proposal to change it.
+
+### #2677 · Compare a checked inverse with preserved wrappers
+
+Compare arrays and Children, pairs and Entries, repeated and mutual applications. Require a checked inverse preserving constructors, errors, public signatures, validation, depth accounting, ownership and cleanup. Measure both directions, allocations, bytes, visits, wall time, code size and compiler overhead in matched installed controls. Reject mismatched physical digests and require explicit ABI negotiation for changed frames.
+
+### #2678 · Report the boundary evidence to #2600
+
+Recheck the existing 128-level boundary, first excess, output growth, width, stack pressure, cleanup and recovery. Keep the 262,144-visit and 16 MiB component limits. At 128, direct arrays, wrapped arrays and wrapped pairs fit 64, 42 and 32 branch steps in the reference shapes. The 1,024 observation was JS-only. Any larger limit requires an independent #2600 decision and per-host validation of conversion, equality, destruction and recovery.
+
+**Acceptance** — Record a keep-or-propose decision with raw paired evidence. Reject a projection on semantic drift, unsafe cleanup or no material installed benefit. M8 can qualify preserved copies at 128 without adopting an optimization or waiting for a depth increase.
+
+<a id="m8"></a>
+
+## M8 · Qualify all 17 installed consumer profiles
+
+**VO #2649** · Requires M5 and M6. Use the preserved M4 path unless a separate transport decision is approved.
+
+Require each host and authoring route to establish its own evidence for copied generics, dictionary operations and live Views. Carry forward the installation, fault and performance requirements in project notes #208 and #210. Preserve the exact historical scope of #2640, #2646, #2652, #2661 and #2662.
+
+### #2641 · Implement and verify the remaining host bindings
+
+Use #2642–2645 to test each profile with its own installed public caller. Match the verified key, public name, constructor, semantic and lifetime contracts. Include both source routes, cross-component use, checked edits, cleanup and host-specific refusal paths. Keep unavailable cases explicit.
+
+- **#2642 · Qualify native PHP and PHP-Wasm independently** — Record the installed PHP native path and distinguish FFI from Zend diagnostics. Test 32-bit PHP-Wasm separately under startup and lazy loading. Exercise exact integer conversion, numeric-string keys, weak and strict callers, bailout, stack limits and runtime cleanup.
+
+- **#2643 · Qualify .NET, Java and Kotlin independently** — Build separate C#, Java and Kotlin public callers. Include NuGet and Maven installation, nullable inputs, recursion and equality, lifetime across FFM and native calls, managed exception recovery, deterministic disposal, thread affinity and warmup. Never inherit Java results for Kotlin.
+
+- **#2644 · Qualify Python, Ruby and Perl independently** — Install a wheel, gem and CPAN archive. Check exact integers and keys, expiry through garbage collection, interpreter isolation, exception cleanup, deep conversion and release. Exercise supported Python floors and threaded and unthreaded Perl. Label test-only floors and diagnostic runs.
+
+- **#2645 · Qualify C, C++, Rust and WIT/WASI independently** — Extend the M4 and M6 C controls to full qualification. Check C layout, sentinels, initialization and cleanup. Test C++ copy, move and RAII, Rust borrow, drop and unwinding, and WIT arena indices, cycles, resource release and post-return. Separate warm Wasmtime sessions from cold startup, retaining disposable per-call stores and reentry isolation.
+
+### #2650 · Verify all 17 profiles
+
+Record one row per profile, source route and capability, with revision, toolchain closure, compiler, runtime, receipt, artifact digests, consumer commands and results. Build in two clean roots, install offline, remove producer inputs, test both component load orders and one compatible runtime. Verify legacy copies, rejection, recovery, shutdown and cleanup. Require direct evidence for each row before counting it.
+
+### #2651 · Measure, document and gate
+
+Use #794, #1225 and #2652. Compare matched workloads within each host. Separate initialization, first call, warm access, message costs, edits, failures, release and shutdown. Capture distributions, owner counts, native bytes and retained memory. Exclude semantic failures. Reconcile claims and guides to exact measured rows. Preserve unqualified gaps and existing CI budgets.
+
+**Acceptance** — Deliver the 17-by-2 route matrix with per-capability outcomes, reproducible receipts, host controls and a list of gaps. Full qualification requires passing evidence for every required cell. Missing or failed cells stay unqualified. No publication, PR change, support promotion or CI budget change is authorized.
+
+## How to judge coverage
+
+Track 34 combinations of profile and authoring route. For each, report copied generics, authorized dictionaries and live Views separately. A pass requires actual installed evidence. Record a reason for every missing, unsupported or failed case. Do not combine unrelated successes into a new support claim.
+
+| Responsibility | Individual profiles | Count |
+|---|---|---:|
+| #2639 and #2679 | Node JavaScript, Node TypeScript, browser JavaScript, React, browser worker | 5 |
+| #2642 | PHP native, PHP-Wasm | 2 |
+| #2643 | .NET, Java, Kotlin | 3 |
+| #2644 | Python, Ruby, Perl | 3 |
+| #2645 | C, C++, Rust, WIT/WASI | 4 |
+
+Pair equivalent public operations within a host. Use the same input, validated output, compiler and runtime closure. Compare a one-item read with a broad scan, including owner creation and disposal. In the 128-item YAML control, one selected leaf took 1.05 ms with a View and 1.57 ms with a copy. Reading all leaves individually took 14.97 ms versus 1.54 ms for a copy. A whole-array snapshot took 1.69 ms. These are observations from one setup. No timing threshold follows from them.
+
+## Decision and scope
+
+Approval of #2663 authorizes the sequence above. Keep the earlier scoped JS and TypeScript examples, the completed L4YAML work (#2646), cost study (#2652) and architecture study (#2662) as historical evidence. Preserve established public entry points. This plan excludes publication, production depth changes, CI budget changes, PR #35 and changes to the public site.
+
+The local research index is `research/vo2662/README.md`. The decision record, measurements, negative controls and original artifacts remain unchanged. This plan supersedes the proposed scheduling in that research. VO #2627 is the working plan.

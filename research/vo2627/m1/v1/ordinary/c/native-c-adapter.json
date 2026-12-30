@@ -1,0 +1,90 @@
+{
+  "bindingIrSha256": "a24fb3b909e2258f2a6b66e793a9b5e4d8cf417dc5b97e064d983e0c2882ef8d",
+  "componentReceiptSha256": "e31759a0cbb514ef74b4a00f25ac1ff2cd0bd6eeb5f26389a5c1c63583f64ae4",
+  "files": {
+    "README.md": {
+      "bytes": 926,
+      "sha256": "4b281170a982ee28e79fe5a1b6410d53e154d231ca4c71552b5f950058fd505f"
+    },
+    "binding-manifest.json": {
+      "bytes": 842,
+      "sha256": "5d797b14a3a3d45a5cedd5e105303aa352c1a44cc8baa352302e405ffc9b7a01"
+    },
+    "gmp/include/detail/genericrecords_gmp.h": {
+      "bytes": 7237,
+      "sha256": "44dd91ddfac3b22c17be3ae190691659fc9fb79df9e1c0816074b98f725507a3"
+    },
+    "gmp/include/genericrecords.h": {
+      "bytes": 10356,
+      "sha256": "db30b33fe4fe78506f3fa4596fc15aa06994c467c1027445160e255cf54e5e9f"
+    },
+    "gmp/include/gmp.h": {
+      "bytes": 84337,
+      "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+    },
+    "gmp/lib/libgenericrecords_gmp.so": {
+      "bytes": 39936,
+      "sha256": "5087bb433dc38a29562b7863add1ecf4ef2d80cefa7b640b60c0fd66b23b2fab"
+    },
+    "gmp/lib/libgmp.so.10": {
+      "bytes": 706376,
+      "sha256": "bdb6ab8202f23707f6501fe97a1a5cef0ed0d7ee2d2c0287c93fad0698095468"
+    },
+    "gmp/share/lean-bridge/gmp.json": {
+      "bytes": 1615,
+      "sha256": "0171ea1d2bbfdc4d7f82f3943519b87330964b2a679ce17c299fe84efa1220cc"
+    },
+    "gmp/share/lean-bridge/licenses/GMP-COPYING": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3": {
+      "bytes": 7639,
+      "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+    },
+    "gmp/share/lean-bridge/licenses/GMP-COPYINGv2": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "gmp/share/lean-bridge/licenses/GMP-COPYINGv3": {
+      "bytes": 35150,
+      "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+    },
+    "gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz": {
+      "bytes": 2094196,
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+    },
+    "gmp/src/genericrecords_gmp.c": {
+      "bytes": 38814,
+      "sha256": "29385103e4f1260fe68c25314453f132c16cc94a61f43dbcc9eb2d3ac3189411"
+    },
+    "include/genericrecords.h": {
+      "bytes": 7123,
+      "sha256": "e1288413498686e3c62f3bab412829233064e5b7b52dd89aabde77065d06f67c"
+    },
+    "internal/genericrecords_runtime.h": {
+      "bytes": 2061,
+      "sha256": "a95a3c0023db64b02963115a24e3e5c66c0539311c2c12d64ff0b11aec615af4"
+    },
+    "lib/libgenericrecords.so": {
+      "bytes": 49600,
+      "sha256": "8252fc36236e72599a1b1fbc641d88b6307c5fe0fa59f22a4f1be16c4c1a9ee2"
+    },
+    "src/genericrecords.c": {
+      "bytes": 13846,
+      "sha256": "7e5b68915de37f34a7ad6e5325dd4d42a8b4a7758008b8f72f3d6c88b7c1c3c5"
+    },
+    "src/native.c": {
+      "bytes": 32779,
+      "sha256": "2b559fde708c0d712e0dc359f122967174e38e80f5c90ea4030775520ceb6054"
+    }
+  },
+  "gmp": {
+    "library": "libgenericrecords_gmp.so",
+    "version": "6.3.0"
+  },
+  "library": "libgenericrecords.so",
+  "profile": "native-library-v1",
+  "runtimeIdentity": "502a40fff76f3e282a1f55142a51dcfa56e33fd0850d1027b75857c309d6683e",
+  "schemaVersion": 1
+}

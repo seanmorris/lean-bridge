@@ -1,0 +1,113 @@
+{
+  "runs": [
+    {
+      "browsers": [],
+      "compilerFreePath": true,
+      "consumerSha256": "9a6b9e471d7346a6d29846ff32b17d84db64d15365b5677e6711ad7c6b366221",
+      "node": "v22.24.0",
+      "offlineInstall": true,
+      "path": "ordinary-source",
+      "receipt": {
+        "bindingIrSha256": "4e97345a328ba5c8b9354b1f58485089d3da11e34419d53591d3f9fda8ce40ab",
+        "component": {
+          "id": "recursive@1.0.0",
+          "name": "recursive",
+          "version": "1.0.0"
+        },
+        "componentArtifactSha256": "1ba852f2764fc69ef0588135a668285421f63db16daad62b4bd407f41f1c57f3",
+        "componentBundleSha256": "3b9fbc1eecd55b7d74d2f4646f5e1a3135a6011928c0bd601141dd431c54ee63",
+        "componentIdentitySha256": "4bf53eeabc1353c8e99c0ccc26189aec19c2e200e549115bffc0f571c0bb83b6",
+        "kind": "lean-bridge-component-package-receipt",
+        "package": {
+          "archive": "recursive-1.0.0.tgz",
+          "package": "recursive@1.0.0",
+          "sha256": "804822688057457010f6f3161d5cb00ae113f19c72c7da5b40089a4246ca415b"
+        },
+        "policies": {
+          "componentCompiledOnce": true,
+          "nativeCallablesOnly": true,
+          "runtimeBinaryInComponent": false,
+          "runtimeShared": true
+        },
+        "provenanceSha256": "ac80071b95ef56f9f257d9b370ff40eddd4c4c098a0bea64a83314c2eb067292",
+        "runtime": {
+          "archive": "lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+          "package": "@lean-bridge/runtime@0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+          "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+        },
+        "runtimeRequirementSha256": "790f104805612e36f6391fdeae46779177c3d0a1906366309ae229914a117094",
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "f7cf5ce627532d1c4ffbc3966c7a425313b81e36e6b8836d6850525ff99286cb"
+        },
+        "verificationCommand": "node verify-component-package-receipt.mjs --receipt component-package-receipt.json"
+      },
+      "result": {
+        "checks": 199675,
+        "primitives": 19,
+        "rejections": 46
+      },
+      "sourceRelocatedBeforeInstallation": true,
+      "sourceSha256": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3",
+      "typescript": {
+        "executed": true,
+        "strict": true
+      }
+    },
+    {
+      "browsers": [],
+      "compilerFreePath": true,
+      "consumerSha256": "9a6b9e471d7346a6d29846ff32b17d84db64d15365b5677e6711ad7c6b366221",
+      "node": "v22.24.0",
+      "offlineInstall": true,
+      "path": "reviewed-ir",
+      "receipt": {
+        "bindingIrSha256": "2f08bd3edb35c07397ce4b83e354d5e2bd9ee8c3487ff743fc8d7385b6c18037",
+        "component": {
+          "id": "recursive@1.0.0",
+          "name": "recursive",
+          "version": "1.0.0"
+        },
+        "componentArtifactSha256": "1ba852f2764fc69ef0588135a668285421f63db16daad62b4bd407f41f1c57f3",
+        "componentBundleSha256": "b8872bf356488497e8d526adf9bc242cdbb300573be8884003b489771c0daac8",
+        "componentIdentitySha256": "ea6c4261a3bdb318a2b8b799a633b0fdb135ee0775bb61891cff4657503ddf86",
+        "kind": "lean-bridge-component-package-receipt",
+        "package": {
+          "archive": "recursive-1.0.0.tgz",
+          "package": "recursive@1.0.0",
+          "sha256": "4d5d05285ca107add2d7d77e1d5c2f4cf87cc70f9018a4aa2aa40415424a7d13"
+        },
+        "policies": {
+          "componentCompiledOnce": true,
+          "nativeCallablesOnly": true,
+          "runtimeBinaryInComponent": false,
+          "runtimeShared": true
+        },
+        "provenanceSha256": "e9d5987a69699f5720a9cc67374a8200698e358b099dd26e494331b9b70dca9a",
+        "runtime": {
+          "archive": "lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+          "package": "@lean-bridge/runtime@0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+          "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+        },
+        "runtimeRequirementSha256": "790f104805612e36f6391fdeae46779177c3d0a1906366309ae229914a117094",
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "18333b8d99473b2b092125c5ee3f06987402b5d1f7b58f5bb1e23bf18452358c"
+        },
+        "verificationCommand": "node verify-component-package-receipt.mjs --receipt component-package-receipt.json"
+      },
+      "result": {
+        "checks": 199675,
+        "primitives": 19,
+        "rejections": 46
+      },
+      "sourceRelocatedBeforeInstallation": true,
+      "sourceSha256": "e63ad95cf9c5cea264803a470498b0e2c6a1b419382d671894785e3b998009f3",
+      "typescript": {
+        "executed": true,
+        "strict": true
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

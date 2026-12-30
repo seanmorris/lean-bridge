@@ -1,0 +1,100 @@
+[
+  {
+    "name": "baseline",
+    "source": "def pass0 (x : Nat) : Nat := x\n",
+    "samplesMs": [
+      144.46484399999986,
+      141.64843199999996,
+      147.03247999999985,
+      145.9694410000002,
+      150.10432499999933
+    ],
+    "cBytes": 1502,
+    "digest": "de0a0b2f7f1a1e2ff8cbc64a3b0127e576d0c6aaab7e98a49aa705cda6e6f781",
+    "medianMs": 145.9694410000002
+  },
+  {
+    "name": "direct",
+    "source": "inductive T where\n  | empty\n  | next (xs : Array T)\ndef pass0 (x : T) : T := x\n",
+    "samplesMs": [
+      148.1440009999999,
+      147.55303000000004,
+      146.14672599999994,
+      158.1833340000003,
+      160.37692799999968
+    ],
+    "cBytes": 4572,
+    "digest": "da95696a817d5611c0c0446559b630f1032044615688135f834b8e21a998d7f6",
+    "medianMs": 148.1440009999999
+  },
+  {
+    "name": "wrapped",
+    "source": "structure Children (α : Type) where\n  items : Array α\ninductive T where\n  | empty\n  | next (xs : Children T)\ndef pass0 (x : T) : T := x\n",
+    "samplesMs": [
+      170.13291600000002,
+      173.76945899999964,
+      180.250356,
+      169.2914810000002,
+      174.6014409999998
+    ],
+    "cBytes": 4572,
+    "digest": "da95696a817d5611c0c0446559b630f1032044615688135f834b8e21a998d7f6",
+    "medianMs": 173.76945899999964
+  },
+  {
+    "name": "single",
+    "source": "structure Chain (α : Type) where\n  item : α\n  tail : Option (Chain α)\ndef pass0 (x : Chain Nat) : Chain Nat := x\n",
+    "samplesMs": [
+      158.57860000000005,
+      149.89591199999995,
+      233.27828799999997,
+      150.42660199999955,
+      148.28253100000074
+    ],
+    "cBytes": 1510,
+    "digest": "c1e201d7961c3ed3b93938fdc13549bbbf5d6460d8888ab690d01b8d2a6771b2",
+    "medianMs": 150.42660199999955
+  },
+  {
+    "name": "repeated",
+    "source": "structure Chain (α : Type) where\n  item : α\n  tail : Option (Chain α)\ndef pass0 (x : Chain Nat) : Chain Nat := x\ndef pass1 (x : Chain Nat) : Chain Nat := x\ndef pass2 (x : Chain Nat) : Chain Nat := x\ndef pass3 (x : Chain Nat) : Chain Nat := x\ndef pass4 (x : Chain Nat) : Chain Nat := x\ndef pass5 (x : Chain Nat) : Chain Nat := x\ndef pass6 (x : Chain Nat) : Chain Nat := x\ndef pass7 (x : Chain Nat) : Chain Nat := x\n",
+    "samplesMs": [
+      153.38481899999988,
+      143.38846999999987,
+      165.43220500000052,
+      146.2634079999998,
+      149.71755400000075
+    ],
+    "cBytes": 4201,
+    "digest": "d092811bb5377638c877b5b6078297b3f112905a9414b483fed870f5f0dfdb03",
+    "medianMs": 149.71755400000075
+  },
+  {
+    "name": "distinct",
+    "source": "structure Chain (α : Type) where\n  item : α\n  tail : Option (Chain α)\ndef pass0 (x : Chain Nat) : Chain Nat := x\ndef pass1 (x : Chain String) : Chain String := x\ndef pass2 (x : Chain Bool) : Chain Bool := x\ndef pass3 (x : Chain UInt8) : Chain UInt8 := x\ndef pass4 (x : Chain UInt16) : Chain UInt16 := x\ndef pass5 (x : Chain UInt32) : Chain UInt32 := x\ndef pass6 (x : Chain UInt64) : Chain UInt64 := x\ndef pass7 (x : Chain Int) : Chain Int := x\n",
+    "samplesMs": [
+      151.2529330000002,
+      162.236625,
+      160.81833000000006,
+      143.40248799999972,
+      149.5380409999998
+    ],
+    "cBytes": 4201,
+    "digest": "d092811bb5377638c877b5b6078297b3f112905a9414b483fed870f5f0dfdb03",
+    "medianMs": 151.2529330000002
+  },
+  {
+    "name": "mutual",
+    "source": "mutual\n  structure L (α : Type) where\n    item : α\n    tail : Option (R α)\n  structure R (α : Type) where\n    item : α\n    tail : Option (L α)\nend\ndef pass0 (x : R Nat) : R Nat := x\ndef pass1 (x : L Nat) : L Nat := x\ndef pass2 (x : R Nat) : R Nat := x\ndef pass3 (x : L Nat) : L Nat := x\ndef pass4 (x : R Nat) : R Nat := x\ndef pass5 (x : L Nat) : L Nat := x\ndef pass6 (x : R Nat) : R Nat := x\ndef pass7 (x : L Nat) : L Nat := x\n",
+    "samplesMs": [
+      153.75745099999995,
+      156.38679899999988,
+      195.20518600000014,
+      170.77066000000013,
+      168.26146700000027
+    ],
+    "cBytes": 4201,
+    "digest": "d092811bb5377638c877b5b6078297b3f112905a9414b483fed870f5f0dfdb03",
+    "medianMs": 168.26146700000027
+  }
+]

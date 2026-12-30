@@ -1,0 +1,6203 @@
+{
+  "schemaVersion": 1,
+  "scope": "diagnostic",
+  "nodes": [
+    {
+      "id": "09e385d4dcf8cf7f26ff488475b9ee22e37fc44e930f6d0776ad87e30478d8a4",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          },
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "arrow",
+          "module": "kernel",
+          "package": "lean-4.37.1"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": [
+        "callback"
+      ]
+    },
+    {
+      "id": "0ae97b0d616a621a3edb25bfe9d2e0729d25ee45c0d75b5d96048093480b8f15",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Nested.Tree",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "LeanBridge.Dictionary.Entries",
+          "module": "Portable",
+          "package": "lean-bridge-dictionaries"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "LeanBridge.Dictionary.Entries.mk.pairs",
+          "parent": null,
+          "projection": "LeanBridge.Dictionary.Entries.pairs",
+          "to": "f0958fed21161e5e347c432bb7a07d0187961a6f51229b26882f55bdd8efe21d"
+        }
+      ],
+      "constructors": [
+        "LeanBridge.Dictionary.Entries.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "0c4f7215d2d4c3ecfcab330642970701ee1813805ebe7583a3fbb4eedd70006c",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Cases.Sibling",
+                "module": "Cases",
+                "package": "vo2627-controls"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Box",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          },
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Box",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Prod",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0,
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[1]",
+          "parent": null,
+          "projection": null,
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "Cases.Sibling",
+          "module": "Cases",
+          "package": "vo2627-controls"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Cases.Sibling.mk.next",
+          "parent": null,
+          "projection": "Cases.Sibling.next",
+          "to": "0c4f7215d2d4c3ecfcab330642970701ee1813805ebe7583a3fbb4eedd70006c"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Cases.Sibling.mk.invalid",
+          "parent": null,
+          "projection": "Cases.Sibling.invalid",
+          "to": "aa82ad5a98e158bc2e80f002d3f2284ee5a8a568e8d9b0b3a90ab2970e495bb1"
+        }
+      ],
+      "constructors": [
+        "Cases.Sibling.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Checked",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Array",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "1b649f45c021f413ed05226ff9db43cf16fceb5844c02df1c8e92bcf94efd46b",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Child",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "String",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Chain",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Chain.mk.item",
+          "parent": null,
+          "projection": "Probe.Chain.item",
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Chain.mk.tail",
+          "parent": null,
+          "projection": "Probe.Chain.tail",
+          "to": "83e42a5a76813541f887967ddf5d1ec2ab4a54742c18f58ba871aeaaed23505d"
+        }
+      ],
+      "constructors": [
+        "Probe.Chain.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "2509ceddf0bcac06963cfc6811540f44c9defdbe09e61edf7fee107650bc45ff",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "Cases.Resource",
+          "module": "Cases",
+          "package": "vo2627-controls"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Cases.Resource.mk.handle",
+          "parent": null,
+          "projection": "Cases.Resource.handle",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Cases.Resource.mk"
+      ],
+      "erased": [],
+      "flags": [
+        "resource"
+      ]
+    },
+    {
+      "id": "2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68",
+      "key": {
+        "arguments": [
+          {
+            "kind": "nat",
+            "value": "4"
+          },
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Cases.Width",
+          "module": "Cases",
+          "package": "vo2627-controls"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Cases.Width.mk.item",
+          "parent": null,
+          "projection": "Cases.Width.item",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Cases.Width.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "2cad6b13f7200d4d2ef66bef0c50b794d9c041f7e82b1eaa292f738762e662b6",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "String",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          },
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Nested.Tree",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Prod",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0,
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[1]",
+          "parent": null,
+          "projection": null,
+          "to": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "2e2a95daf5746526b7398d67c649f4e3fca0e3540f30d09b2bbb3f0e32289ff3",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "kind": "nat",
+                  "value": "3"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Fin",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "aa82ad5a98e158bc2e80f002d3f2284ee5a8a568e8d9b0b3a90ab2970e495bb1"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "aa82ad5a98e158bc2e80f002d3f2284ee5a8a568e8d9b0b3a90ab2970e495bb1"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "2f61ee53a2bfa4294ef0ce56e2e43bb898aa843ea1b9f8f63d616167139b43eb",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Even",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "3b1a26beb446b93e70622eec0438246b52bf161da54ae9b631b0e270a75de7d4",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [
+                      {
+                        "kind": "nat",
+                        "value": "3"
+                      }
+                    ],
+                    "arity": 1,
+                    "origin": {
+                      "declaration": "Fin",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Option",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [
+                0
+              ],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Phantom",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "2e2a95daf5746526b7398d67c649f4e3fca0e3540f30d09b2bbb3f0e32289ff3"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Phantom.mk.count",
+          "parent": null,
+          "projection": "Probe.Phantom.count",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Probe.Phantom.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "41fa0c4a56741ae3e34a60dcc4f282173ddd290530e68fa5db30b8e292316b94",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Outline",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Array",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "4225bcdf6a2acf817b79d72d61b4bea80e6445ec2515acaa7138b01babe311be",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "String",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                },
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Probe.Tree",
+                      "module": "Corpus",
+                      "package": "vo2662-probe"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 2,
+              "origin": {
+                "declaration": "Prod",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [
+                0,
+                0
+              ],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Array",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "73d16a1d2cbe3b4078b9a381510d58bfeadf6ee8b45e9f5c7435efbdce1757f1"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "73d16a1d2cbe3b4078b9a381510d58bfeadf6ee8b45e9f5c7435efbdce1757f1"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Child",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [
+            "Probe.NatParent"
+          ],
+          "kind": "parent",
+          "label": "Probe.Child.mk.toParent",
+          "parent": "Probe.Parent",
+          "projection": "Probe.Child.toParent",
+          "to": "be041e11cfa9ae88da2ba2d3dc9618e7cd3646c41d4cd905139df76e2942d1dd"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Child.mk.next",
+          "parent": null,
+          "projection": "Probe.Child.next",
+          "to": "1b649f45c021f413ed05226ff9db43cf16fceb5844c02df1c8e92bcf94efd46b"
+        }
+      ],
+      "constructors": [
+        "Probe.Child.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "4406eeec082f9c0baa9b588da74ee7c4c9929a5b98ecbf4c983aff2a8d79f371",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Cases.Resource",
+                "module": "Cases",
+                "package": "vo2627-controls"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Phantom",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "2509ceddf0bcac06963cfc6811540f44c9defdbe09e61edf7fee107650bc45ff"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Phantom.mk.count",
+          "parent": null,
+          "projection": "Probe.Phantom.count",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Probe.Phantom.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Box",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Box.mk.item",
+          "parent": null,
+          "projection": "Probe.Box.item",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Probe.Box.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "5123d5d511e50e758e3ea69c5d1cde864d973d5ac63534e3f47ee4b75305023f",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Tree",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Array",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "550e6ee251c1f4b39bcea49f402d80a7aadf46473d2b73e093bdb1bcfedfae02",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Odd",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "acfe218a5636ffdabe83950bdb5a3649f8177c0440ca7428a67522cc8f5c535e"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "acfe218a5636ffdabe83950bdb5a3649f8177c0440ca7428a67522cc8f5c535e"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Left",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Left.mk.value",
+          "parent": null,
+          "projection": "Probe.Left.value",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Left.mk.next",
+          "parent": null,
+          "projection": "Probe.Left.next",
+          "to": "8d1481b86a1af2a09f35b70b86ad2b5d9433eb9eaa3c9fcb7ac002c31e7c9d01"
+        }
+      ],
+      "constructors": [
+        "Probe.Left.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Checked",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Checked.mk.item",
+          "parent": null,
+          "projection": "Probe.Checked.item",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Checked.mk.count",
+          "parent": null,
+          "projection": "Probe.Checked.count",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Probe.Checked.mk"
+      ],
+      "erased": [
+        {
+          "field": "positive",
+          "position": 2,
+          "predicate": "0 < count",
+          "projection": "Probe.Checked.positive"
+        }
+      ],
+      "flags": [
+        "checked"
+      ]
+    },
+    {
+      "id": "5cb57b9dd9d3abb266d7daed2f521a7f00ccad49c5f07b8355003f967f93edd6",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Checked",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Phantom",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Phantom.mk.count",
+          "parent": null,
+          "projection": "Probe.Phantom.count",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Probe.Phantom.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "61bacf8495360c54d1d0f809f6a734e8c56fa59945d033a74be974440e991e73",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "Bool",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2",
+      "key": {
+        "arguments": [
+          {
+            "kind": "nat",
+            "value": "3"
+          },
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Cases.Width",
+          "module": "Cases",
+          "package": "vo2627-controls"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Cases.Width.mk.item",
+          "parent": null,
+          "projection": "Cases.Width.item",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Cases.Width.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "String",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          },
+          {
+            "kind": "instance",
+            "term": {
+              "arguments": [
+                {
+                  "arguments": [],
+                  "arity": 0,
+                  "origin": {
+                    "declaration": "String",
+                    "module": "Init.Prelude",
+                    "package": "lean-4.37.1"
+                  },
+                  "universes": [],
+                  "version": 1
+                },
+                {
+                  "arguments": [
+                    {
+                      "arguments": [],
+                      "arity": 0,
+                      "origin": {
+                        "declaration": "String",
+                        "module": "Init.Prelude",
+                        "package": "lean-4.37.1"
+                      },
+                      "universes": [],
+                      "version": 1
+                    },
+                    {
+                      "arguments": [
+                        {
+                          "arguments": [],
+                          "arity": 0,
+                          "origin": {
+                            "declaration": "String",
+                            "module": "Init.Prelude",
+                            "package": "lean-4.37.1"
+                          },
+                          "universes": [],
+                          "version": 1
+                        },
+                        {
+                          "arguments": [],
+                          "arity": 0,
+                          "origin": {
+                            "declaration": "String.instLinearOrderPackage",
+                            "module": "Init.Data.String.Compare",
+                            "package": "lean-4.37.1"
+                          },
+                          "universes": [],
+                          "version": 1
+                        }
+                      ],
+                      "arity": 2,
+                      "origin": {
+                        "declaration": "Std.LinearOrderPackage.toLinearPreorderPackage",
+                        "module": "Init.Data.Order.PackageFactories",
+                        "package": "lean-4.37.1"
+                      },
+                      "universes": [
+                        0
+                      ],
+                      "version": 1
+                    }
+                  ],
+                  "arity": 2,
+                  "origin": {
+                    "declaration": "Std.LinearPreorderPackage.toPreorderPackage",
+                    "module": "Init.Data.Order.PackageFactories",
+                    "package": "lean-4.37.1"
+                  },
+                  "universes": [
+                    0
+                  ],
+                  "version": 1
+                }
+              ],
+              "arity": 2,
+              "origin": {
+                "declaration": "Std.PreorderPackage.toBEq",
+                "module": "Init.Data.Order.PackageFactories",
+                "package": "lean-4.37.1"
+              },
+              "universes": [
+                0
+              ],
+              "version": 1
+            }
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Cases.EqBox",
+          "module": "Cases",
+          "package": "vo2627-controls"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Cases.EqBox.mk.item",
+          "parent": null,
+          "projection": "Cases.EqBox.item",
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        }
+      ],
+      "constructors": [
+        "Cases.EqBox.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "73d16a1d2cbe3b4078b9a381510d58bfeadf6ee8b45e9f5c7435efbdce1757f1",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "String",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          },
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Tree",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Prod",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0,
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[1]",
+          "parent": null,
+          "projection": null,
+          "to": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "Probe.Nested.Tree",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Nested.Tree.leaf.n",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Nested.Tree.branch.children",
+          "parent": null,
+          "projection": null,
+          "to": "0ae97b0d616a621a3edb25bfe9d2e0729d25ee45c0d75b5d96048093480b8f15"
+        }
+      ],
+      "constructors": [
+        "Probe.Nested.Tree.leaf",
+        "Probe.Nested.Tree.branch"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "83e42a5a76813541f887967ddf5d1ec2ab4a54742c18f58ba871aeaaed23505d",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "String",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Chain",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "8cc4b4adaec13161f362473a898fec3c4602b6ae57cab08a2dee0774000a389d",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          },
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "String",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Prod",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0,
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[1]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "8d1481b86a1af2a09f35b70b86ad2b5d9433eb9eaa3c9fcb7ac002c31e7c9d01",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Right",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "8e32df6f243d38a42933c13f29f2e8a6caf0045fbf8589b0dee9a2fe538fc20d",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Checked",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Right",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Right.mk.next",
+          "parent": null,
+          "projection": "Probe.Right.next",
+          "to": "d251ce87425a8a0b51adfaeb0b3eb25af7e20d7867baf1942d28b38e0a3b74b3"
+        }
+      ],
+      "constructors": [
+        "Probe.Right.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "Probe.Even",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Even.mk.next",
+          "parent": null,
+          "projection": "Probe.Even.next",
+          "to": "550e6ee251c1f4b39bcea49f402d80a7aadf46473d2b73e093bdb1bcfedfae02"
+        }
+      ],
+      "constructors": [
+        "Probe.Even.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Chain",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Chain.mk.item",
+          "parent": null,
+          "projection": "Probe.Chain.item",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Chain.mk.tail",
+          "parent": null,
+          "projection": "Probe.Chain.tail",
+          "to": "e2930eaeaf1dca3a09a9b3550a57ae6db425a8a54384c8df965007a9dd555e8e"
+        }
+      ],
+      "constructors": [
+        "Probe.Chain.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "a9824466f6a99ea144da1dc1d03be417c9056993627601d15f141e736b5d175e",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Derived",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [
+            "Probe.A",
+            "Probe.B"
+          ],
+          "kind": "parent",
+          "label": "Probe.Derived.mk.toBox",
+          "parent": "Probe.Box",
+          "projection": "Probe.Derived.toBox",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Derived.mk.flag",
+          "parent": null,
+          "projection": "Probe.Derived.flag",
+          "to": "61bacf8495360c54d1d0f809f6a734e8c56fa59945d033a74be974440e991e73"
+        }
+      ],
+      "constructors": [
+        "Probe.Derived.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "aa82ad5a98e158bc2e80f002d3f2284ee5a8a568e8d9b0b3a90ab2970e495bb1",
+      "key": {
+        "arguments": [
+          {
+            "kind": "nat",
+            "value": "3"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Fin",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [],
+      "constructors": [],
+      "erased": [],
+      "flags": [
+        "refinement"
+      ]
+    },
+    {
+      "id": "acfe218a5636ffdabe83950bdb5a3649f8177c0440ca7428a67522cc8f5c535e",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "Probe.Odd",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Odd.mk.next",
+          "parent": null,
+          "projection": "Probe.Odd.next",
+          "to": "2f61ee53a2bfa4294ef0ce56e2e43bb898aa843ea1b9f8f63d616167139b43eb"
+        }
+      ],
+      "constructors": [
+        "Probe.Odd.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Checked",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          },
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Checked",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Prod",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0,
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[1]",
+          "parent": null,
+          "projection": null,
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Tree",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Phantom",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Phantom.mk.count",
+          "parent": null,
+          "projection": "Probe.Phantom.count",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Probe.Phantom.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "Nat",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "be041e11cfa9ae88da2ba2d3dc9618e7cd3646c41d4cd905139df76e2942d1dd",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Parent",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Parent.mk.payload",
+          "parent": null,
+          "projection": "Probe.Parent.payload",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Probe.Parent.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "String",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "ca1e14dd760b5a873a15bd0ed4da0960dcc19a4a4f2d11fe65f2d518c2bf9faa",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                },
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 2,
+              "origin": {
+                "declaration": "arrow",
+                "module": "kernel",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Phantom",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "09e385d4dcf8cf7f26ff488475b9ee22e37fc44e930f6d0776ad87e30478d8a4"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Phantom.mk.count",
+          "parent": null,
+          "projection": "Probe.Phantom.count",
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [
+        "Probe.Phantom.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Tree",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Box",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Box.mk.item",
+          "parent": null,
+          "projection": "Probe.Box.item",
+          "to": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        }
+      ],
+      "constructors": [
+        "Probe.Box.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "d251ce87425a8a0b51adfaeb0b3eb25af7e20d7867baf1942d28b38e0a3b74b3",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Left",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Tree",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "LeanBridge.Dictionary.Entries",
+          "module": "Portable",
+          "package": "lean-bridge-dictionaries"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "LeanBridge.Dictionary.Entries.mk.pairs",
+          "parent": null,
+          "projection": "LeanBridge.Dictionary.Entries.pairs",
+          "to": "4225bcdf6a2acf817b79d72d61b4bea80e6445ec2515acaa7138b01babe311be"
+        }
+      ],
+      "constructors": [
+        "LeanBridge.Dictionary.Entries.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "dd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Box",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Box",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Box.mk.item",
+          "parent": null,
+          "projection": "Probe.Box.item",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ],
+      "constructors": [
+        "Probe.Box.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "dffb696913d852068c786293450a927f5af42cc6992db97e3fc9356f6543af1f",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                },
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "String",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 2,
+              "origin": {
+                "declaration": "Prod",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [
+                0,
+                0
+              ],
+              "version": 1
+            },
+            "kind": "type"
+          },
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "String",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                },
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 2,
+              "origin": {
+                "declaration": "Prod",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [
+                0,
+                0
+              ],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Prod",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0,
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "8cc4b4adaec13161f362473a898fec3c4602b6ae57cab08a2dee0774000a389d"
+        },
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "eca2a1d879164e4584e82fe11e79159d9b28b18919c2bcba0b5d21d3ccf1c2bc"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "8cc4b4adaec13161f362473a898fec3c4602b6ae57cab08a2dee0774000a389d"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[1]",
+          "parent": null,
+          "projection": null,
+          "to": "eca2a1d879164e4584e82fe11e79159d9b28b18919c2bcba0b5d21d3ccf1c2bc"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "e2930eaeaf1dca3a09a9b3550a57ae6db425a8a54384c8df965007a9dd555e8e",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Nat",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 1,
+              "origin": {
+                "declaration": "Probe.Chain",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Option",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "Probe.Outline",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Outline.tip.n",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Outline.node.children",
+          "parent": null,
+          "projection": null,
+          "to": "ec91617d002feba83d1745785e1ebe721c9e4f64e8cee05b9c9b4957557bacf1"
+        }
+      ],
+      "constructors": [
+        "Probe.Outline.tip",
+        "Probe.Outline.node"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "ec91617d002feba83d1745785e1ebe721c9e4f64e8cee05b9c9b4957557bacf1",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Probe.Outline",
+                "module": "Corpus",
+                "package": "vo2662-probe"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Probe.Children",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Children.mk.items",
+          "parent": null,
+          "projection": "Probe.Children.items",
+          "to": "41fa0c4a56741ae3e34a60dcc4f282173ddd290530e68fa5db30b8e292316b94"
+        }
+      ],
+      "constructors": [
+        "Probe.Children.mk"
+      ],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "eca2a1d879164e4584e82fe11e79159d9b28b18919c2bcba0b5d21d3ccf1c2bc",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "String",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          },
+          {
+            "key": {
+              "arguments": [],
+              "arity": 0,
+              "origin": {
+                "declaration": "Nat",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 2,
+        "origin": {
+          "declaration": "Prod",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0,
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[1]",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "f0958fed21161e5e347c432bb7a07d0187961a6f51229b26882f55bdd8efe21d",
+      "key": {
+        "arguments": [
+          {
+            "key": {
+              "arguments": [
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "String",
+                      "module": "Init.Prelude",
+                      "package": "lean-4.37.1"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                },
+                {
+                  "key": {
+                    "arguments": [],
+                    "arity": 0,
+                    "origin": {
+                      "declaration": "Probe.Nested.Tree",
+                      "module": "Corpus",
+                      "package": "vo2662-probe"
+                    },
+                    "universes": [],
+                    "version": 1
+                  },
+                  "kind": "type"
+                }
+              ],
+              "arity": 2,
+              "origin": {
+                "declaration": "Prod",
+                "module": "Init.Prelude",
+                "package": "lean-4.37.1"
+              },
+              "universes": [
+                0,
+                0
+              ],
+              "version": 1
+            },
+            "kind": "type"
+          }
+        ],
+        "arity": 1,
+        "origin": {
+          "declaration": "Array",
+          "module": "Init.Prelude",
+          "package": "lean-4.37.1"
+        },
+        "universes": [
+          0
+        ],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "parent": null,
+          "projection": null,
+          "to": "2cad6b13f7200d4d2ef66bef0c50b794d9c041f7e82b1eaa292f738762e662b6"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "payload[0]",
+          "parent": null,
+          "projection": null,
+          "to": "2cad6b13f7200d4d2ef66bef0c50b794d9c041f7e82b1eaa292f738762e662b6"
+        }
+      ],
+      "constructors": [],
+      "erased": [],
+      "flags": []
+    },
+    {
+      "id": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c",
+      "key": {
+        "arguments": [],
+        "arity": 0,
+        "origin": {
+          "declaration": "Probe.Tree",
+          "module": "Corpus",
+          "package": "vo2662-probe"
+        },
+        "universes": [],
+        "version": 1
+      },
+      "edges": [
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Tree.leaf.n",
+          "parent": null,
+          "projection": null,
+          "to": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "choices": [],
+          "kind": "storage",
+          "label": "Probe.Tree.children.xs",
+          "parent": null,
+          "projection": null,
+          "to": "5123d5d511e50e758e3ea69c5d1cde864d973d5ac63534e3f47ee4b75305023f"
+        }
+      ],
+      "constructors": [
+        "Probe.Tree.leaf",
+        "Probe.Tree.children"
+      ],
+      "erased": [],
+      "flags": []
+    }
+  ],
+  "bindings": [
+    {
+      "path": "Probe.natChain",
+      "sites": [
+        {
+          "alias": "Probe.NatChain",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.natChain.parameters[0]",
+          "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817"
+        },
+        {
+          "alias": "Probe.NatChain",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.natChain.result",
+          "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.textChain",
+      "sites": [
+        {
+          "alias": "Probe.TextChain",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.textChain.parameters[0]",
+          "id": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee"
+        },
+        {
+          "alias": "Probe.TextChain",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.textChain.result",
+          "id": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.directChain",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.directChain.parameters[0]",
+          "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.directChain.result",
+          "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.outline",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.outline.parameters[0]",
+          "id": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.outline.result",
+          "id": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.tree",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.tree.parameters[0]",
+          "id": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.tree.result",
+          "id": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.entries",
+      "sites": [
+        {
+          "alias": "Probe.TreeEntries",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.entries.parameters[0]",
+          "id": "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568"
+        },
+        {
+          "alias": "Probe.TreeEntries",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.entries.result",
+          "id": "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.Nested.nested",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.Nested.nested.parameters[0]",
+          "id": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.Nested.nested.result",
+          "id": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.box",
+      "sites": [
+        {
+          "alias": "Probe.TreeBox",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.box.parameters[0]",
+          "id": "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18"
+        },
+        {
+          "alias": "Probe.TreeBox",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.box.result",
+          "id": "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.phantom",
+      "sites": [
+        {
+          "alias": "Probe.TreeTag",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.phantom.parameters[0]",
+          "id": "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a"
+        },
+        {
+          "alias": "Probe.TreeTag",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.phantom.result",
+          "id": "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.both",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.both.parameters[0]",
+          "id": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.both.result",
+          "id": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.left",
+      "sites": [
+        {
+          "alias": "Probe.LeftNat",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.left.parameters[0]",
+          "id": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49"
+        },
+        {
+          "alias": "Probe.LeftNat",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.left.result",
+          "id": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.right",
+      "sites": [
+        {
+          "alias": "Probe.RightNat",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.right.parameters[0]",
+          "id": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3"
+        },
+        {
+          "alias": "Probe.RightNat",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.right.result",
+          "id": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.inherited",
+      "sites": [
+        {
+          "alias": "Probe.NatChild",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.inherited.parameters[0]",
+          "id": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b"
+        },
+        {
+          "alias": "Probe.NatChild",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.inherited.result",
+          "id": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.first",
+      "sites": [
+        {
+          "alias": "Probe.A",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.first.parameters[0]",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "alias": "Probe.A",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.first.result",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.second",
+      "sites": [
+        {
+          "alias": "Probe.B",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.second.parameters[0]",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "alias": "Probe.B",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.second.result",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.repeated",
+      "sites": [
+        {
+          "alias": "Probe.A",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.repeated.parameters[0]",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "alias": "Probe.A",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.repeated.parameters[1]",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Probe.repeated.result.arguments[0]",
+              "alias": "Probe.A",
+              "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+            },
+            {
+              "site": "Probe.repeated.result.arguments[1]",
+              "alias": "Probe.A",
+              "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+            }
+          ],
+          "direction": "out",
+          "site": "Probe.repeated.result",
+          "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66"
+        }
+      ],
+      "spellings": [
+        {
+          "from": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "alias": "Probe.A",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "from": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "alias": "Probe.A",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "from": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+          "kind": "storage",
+          "label": "payload[0]",
+          "alias": "Probe.A",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "from": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+          "kind": "storage",
+          "label": "payload[1]",
+          "alias": "Probe.A",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ]
+    },
+    {
+      "path": "Probe.ambiguous",
+      "sites": [
+        {
+          "alias": "Probe.Ambiguous",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.ambiguous.parameters[0]",
+          "id": "a9824466f6a99ea144da1dc1d03be417c9056993627601d15f141e736b5d175e"
+        },
+        {
+          "alias": "Probe.Ambiguous",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.ambiguous.result",
+          "id": "a9824466f6a99ea144da1dc1d03be417c9056993627601d15f141e736b5d175e"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.bare",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.bare.parameters[0]",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.bare.result",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.hidden",
+      "sites": [
+        {
+          "alias": "Probe.Hidden",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.hidden.parameters[0]",
+          "id": "3b1a26beb446b93e70622eec0438246b52bf161da54ae9b631b0e270a75de7d4"
+        },
+        {
+          "alias": "Probe.Hidden",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.hidden.result",
+          "id": "3b1a26beb446b93e70622eec0438246b52bf161da54ae9b631b0e270a75de7d4"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.checked",
+      "sites": [
+        {
+          "alias": "Probe.CheckedNat",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.checked.parameters[0]",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "alias": "Probe.CheckedNat",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.checked.result",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.unchecked",
+      "sites": [
+        {
+          "alias": "Probe.CheckedNat",
+          "arguments": [],
+          "direction": "in",
+          "site": "Probe.unchecked.parameters[0]",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "alias": "Probe.CheckedNat",
+          "arguments": [],
+          "direction": "out",
+          "site": "Probe.unchecked.result",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Probe.nestedChecked",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Probe.nestedChecked.parameters[0].arguments[0]",
+              "alias": "Probe.CheckedNat",
+              "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+            }
+          ],
+          "direction": "in",
+          "site": "Probe.nestedChecked.parameters[0]",
+          "id": "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42"
+        },
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Probe.nestedChecked.result.arguments[0]",
+              "alias": "Probe.CheckedNat",
+              "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+            }
+          ],
+          "direction": "out",
+          "site": "Probe.nestedChecked.result",
+          "id": "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42"
+        }
+      ],
+      "spellings": [
+        {
+          "from": "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42",
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "from": "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42",
+          "kind": "storage",
+          "label": "payload[0]",
+          "alias": "Probe.CheckedNat",
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ]
+    },
+    {
+      "path": "Cases.width3",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.width3.parameters[0]",
+          "id": "691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Cases.width3.result",
+          "id": "691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Cases.width4",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.width4.parameters[0]",
+          "id": "2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Cases.width4.result",
+          "id": "2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Cases.standard",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.standard.parameters[0]",
+          "id": "731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Cases.standard.result",
+          "id": "731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Cases.hiddenResource",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.hiddenResource.parameters[0]",
+          "id": "4406eeec082f9c0baa9b588da74ee7c4c9929a5b98ecbf4c983aff2a8d79f371"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Cases.hiddenResource.result",
+          "id": "4406eeec082f9c0baa9b588da74ee7c4c9929a5b98ecbf4c983aff2a8d79f371"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Cases.hiddenCallback",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.hiddenCallback.parameters[0]",
+          "id": "ca1e14dd760b5a873a15bd0ed4da0960dcc19a4a4f2d11fe65f2d518c2bf9faa"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Cases.hiddenCallback.result",
+          "id": "ca1e14dd760b5a873a15bd0ed4da0960dcc19a4a4f2d11fe65f2d518c2bf9faa"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Cases.sibling",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.sibling.parameters[0]",
+          "id": "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Cases.sibling.result",
+          "id": "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Cases.hiddenChecked",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Cases.hiddenChecked.parameters[0].arguments[0]",
+              "alias": "Probe.CheckedNat",
+              "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+            }
+          ],
+          "direction": "in",
+          "site": "Cases.hiddenChecked.parameters[0]",
+          "id": "5cb57b9dd9d3abb266d7daed2f521a7f00ccad49c5f07b8355003f967f93edd6"
+        },
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Cases.hiddenChecked.result.arguments[0]",
+              "alias": "Probe.CheckedNat",
+              "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+            }
+          ],
+          "direction": "out",
+          "site": "Cases.hiddenChecked.result",
+          "id": "5cb57b9dd9d3abb266d7daed2f521a7f00ccad49c5f07b8355003f967f93edd6"
+        }
+      ],
+      "spellings": [
+        {
+          "from": "5cb57b9dd9d3abb266d7daed2f521a7f00ccad49c5f07b8355003f967f93edd6",
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ]
+    },
+    {
+      "path": "Cases.resultOnly",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.resultOnly.parameters[0]",
+          "id": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+        },
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Cases.resultOnly.result.arguments[0]",
+              "alias": "Probe.CheckedNat",
+              "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+            }
+          ],
+          "direction": "out",
+          "site": "Cases.resultOnly.result",
+          "id": "8e32df6f243d38a42933c13f29f2e8a6caf0045fbf8589b0dee9a2fe538fc20d"
+        }
+      ],
+      "spellings": [
+        {
+          "from": "8e32df6f243d38a42933c13f29f2e8a6caf0045fbf8589b0dee9a2fe538fc20d",
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "from": "8e32df6f243d38a42933c13f29f2e8a6caf0045fbf8589b0dee9a2fe538fc20d",
+          "kind": "storage",
+          "label": "payload[0]",
+          "alias": "Probe.CheckedNat",
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ]
+    },
+    {
+      "path": "Cases.nestedBox",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.nestedBox.parameters[0]",
+          "id": "dd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Cases.nestedBox.result",
+          "id": "dd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Cases.ordered",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.ordered.parameters[0]",
+          "id": "8cc4b4adaec13161f362473a898fec3c4602b6ae57cab08a2dee0774000a389d"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.ordered.parameters[1]",
+          "id": "eca2a1d879164e4584e82fe11e79159d9b28b18919c2bcba0b5d21d3ccf1c2bc"
+        },
+        {
+          "alias": null,
+          "arguments": [],
+          "direction": "out",
+          "site": "Cases.ordered.result",
+          "id": "dffb696913d852068c786293450a927f5af42cc6992db97e3fc9356f6543af1f"
+        }
+      ],
+      "spellings": []
+    },
+    {
+      "path": "Cases.twice",
+      "sites": [
+        {
+          "alias": "Probe.CheckedNat",
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.twice.parameters[0]",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "alias": "Probe.CheckedNat",
+          "arguments": [],
+          "direction": "in",
+          "site": "Cases.twice.parameters[1]",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Cases.twice.result.arguments[0]",
+              "alias": "Probe.CheckedNat",
+              "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+            },
+            {
+              "site": "Cases.twice.result.arguments[1]",
+              "alias": "Probe.CheckedNat",
+              "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+            }
+          ],
+          "direction": "out",
+          "site": "Cases.twice.result",
+          "id": "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e"
+        }
+      ],
+      "spellings": [
+        {
+          "from": "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e",
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "from": "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e",
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "alias": "Probe.CheckedNat",
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "from": "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e",
+          "kind": "storage",
+          "label": "payload[0]",
+          "alias": "Probe.CheckedNat",
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "from": "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e",
+          "kind": "storage",
+          "label": "payload[1]",
+          "alias": "Probe.CheckedNat",
+          "to": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ]
+    },
+    {
+      "path": "Cases.swapAliases",
+      "sites": [
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Cases.swapAliases.parameters[0].arguments[0]",
+              "alias": "Probe.A",
+              "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+            },
+            {
+              "site": "Cases.swapAliases.parameters[0].arguments[1]",
+              "alias": "Probe.B",
+              "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+            }
+          ],
+          "direction": "in",
+          "site": "Cases.swapAliases.parameters[0]",
+          "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66"
+        },
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Cases.swapAliases.parameters[1].arguments[0]",
+              "alias": "Probe.B",
+              "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+            },
+            {
+              "site": "Cases.swapAliases.parameters[1].arguments[1]",
+              "alias": "Probe.A",
+              "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+            }
+          ],
+          "direction": "in",
+          "site": "Cases.swapAliases.parameters[1]",
+          "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66"
+        },
+        {
+          "alias": null,
+          "arguments": [
+            {
+              "site": "Cases.swapAliases.result.arguments[0]",
+              "alias": "Probe.B",
+              "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+            },
+            {
+              "site": "Cases.swapAliases.result.arguments[1]",
+              "alias": "Probe.A",
+              "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+            }
+          ],
+          "direction": "out",
+          "site": "Cases.swapAliases.result",
+          "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66"
+        }
+      ],
+      "spellings": [
+        {
+          "from": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+          "kind": "provenance",
+          "label": "arguments[0]",
+          "alias": "Probe.A",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "from": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+          "kind": "provenance",
+          "label": "arguments[1]",
+          "alias": "Probe.B",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "from": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+          "kind": "storage",
+          "label": "payload[0]",
+          "alias": "Probe.A",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "from": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+          "kind": "storage",
+          "label": "payload[1]",
+          "alias": "Probe.B",
+          "to": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ]
+    }
+  ],
+  "roots": [
+    "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+    "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b",
+    "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42",
+    "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee",
+    "2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68",
+    "3b1a26beb446b93e70622eec0438246b52bf161da54ae9b631b0e270a75de7d4",
+    "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b",
+    "4406eeec082f9c0baa9b588da74ee7c4c9929a5b98ecbf4c983aff2a8d79f371",
+    "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+    "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49",
+    "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+    "5cb57b9dd9d3abb266d7daed2f521a7f00ccad49c5f07b8355003f967f93edd6",
+    "691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2",
+    "731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f",
+    "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f",
+    "8cc4b4adaec13161f362473a898fec3c4602b6ae57cab08a2dee0774000a389d",
+    "8e32df6f243d38a42933c13f29f2e8a6caf0045fbf8589b0dee9a2fe538fc20d",
+    "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3",
+    "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a",
+    "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+    "a9824466f6a99ea144da1dc1d03be417c9056993627601d15f141e736b5d175e",
+    "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e",
+    "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a",
+    "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95",
+    "ca1e14dd760b5a873a15bd0ed4da0960dcc19a4a4f2d11fe65f2d518c2bf9faa",
+    "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18",
+    "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568",
+    "dd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee",
+    "dffb696913d852068c786293450a927f5af42cc6992db97e3fc9356f6543af1f",
+    "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0",
+    "eca2a1d879164e4584e82fe11e79159d9b28b18919c2bcba0b5d21d3ccf1c2bc",
+    "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+  ],
+  "aliases": [
+    {
+      "name": "Probe.A",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+    },
+    {
+      "name": "Probe.Ambiguous",
+      "id": "a9824466f6a99ea144da1dc1d03be417c9056993627601d15f141e736b5d175e"
+    },
+    {
+      "name": "Probe.B",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+    },
+    {
+      "name": "Probe.CheckedNat",
+      "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+    },
+    {
+      "name": "Probe.Hidden",
+      "id": "3b1a26beb446b93e70622eec0438246b52bf161da54ae9b631b0e270a75de7d4"
+    },
+    {
+      "name": "Probe.LeftNat",
+      "id": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49"
+    },
+    {
+      "name": "Probe.NatChain",
+      "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817"
+    },
+    {
+      "name": "Probe.NatChild",
+      "id": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b"
+    },
+    {
+      "name": "Probe.NatParent",
+      "id": "be041e11cfa9ae88da2ba2d3dc9618e7cd3646c41d4cd905139df76e2942d1dd"
+    },
+    {
+      "name": "Probe.RightNat",
+      "id": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3"
+    },
+    {
+      "name": "Probe.TextChain",
+      "id": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee"
+    },
+    {
+      "name": "Probe.TreeBox",
+      "id": "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18"
+    },
+    {
+      "name": "Probe.TreeEntries",
+      "id": "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568"
+    },
+    {
+      "name": "Probe.TreeTag",
+      "id": "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a"
+    }
+  ],
+  "components": [
+    [
+      "09e385d4dcf8cf7f26ff488475b9ee22e37fc44e930f6d0776ad87e30478d8a4"
+    ],
+    [
+      "0ae97b0d616a621a3edb25bfe9d2e0729d25ee45c0d75b5d96048093480b8f15",
+      "2cad6b13f7200d4d2ef66bef0c50b794d9c041f7e82b1eaa292f738762e662b6",
+      "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f",
+      "f0958fed21161e5e347c432bb7a07d0187961a6f51229b26882f55bdd8efe21d"
+    ],
+    [
+      "0c4f7215d2d4c3ecfcab330642970701ee1813805ebe7583a3fbb4eedd70006c",
+      "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b"
+    ],
+    [
+      "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66"
+    ],
+    [
+      "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42"
+    ],
+    [
+      "1b649f45c021f413ed05226ff9db43cf16fceb5844c02df1c8e92bcf94efd46b",
+      "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b"
+    ],
+    [
+      "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee",
+      "83e42a5a76813541f887967ddf5d1ec2ab4a54742c18f58ba871aeaaed23505d"
+    ],
+    [
+      "2509ceddf0bcac06963cfc6811540f44c9defdbe09e61edf7fee107650bc45ff"
+    ],
+    [
+      "2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68"
+    ],
+    [
+      "2e2a95daf5746526b7398d67c649f4e3fca0e3540f30d09b2bbb3f0e32289ff3"
+    ],
+    [
+      "2f61ee53a2bfa4294ef0ce56e2e43bb898aa843ea1b9f8f63d616167139b43eb",
+      "550e6ee251c1f4b39bcea49f402d80a7aadf46473d2b73e093bdb1bcfedfae02",
+      "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a",
+      "acfe218a5636ffdabe83950bdb5a3649f8177c0440ca7428a67522cc8f5c535e"
+    ],
+    [
+      "3b1a26beb446b93e70622eec0438246b52bf161da54ae9b631b0e270a75de7d4"
+    ],
+    [
+      "41fa0c4a56741ae3e34a60dcc4f282173ddd290530e68fa5db30b8e292316b94",
+      "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0",
+      "ec91617d002feba83d1745785e1ebe721c9e4f64e8cee05b9c9b4957557bacf1"
+    ],
+    [
+      "4225bcdf6a2acf817b79d72d61b4bea80e6445ec2515acaa7138b01babe311be"
+    ],
+    [
+      "4406eeec082f9c0baa9b588da74ee7c4c9929a5b98ecbf4c983aff2a8d79f371"
+    ],
+    [
+      "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+    ],
+    [
+      "5123d5d511e50e758e3ea69c5d1cde864d973d5ac63534e3f47ee4b75305023f",
+      "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c"
+    ],
+    [
+      "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49",
+      "8d1481b86a1af2a09f35b70b86ad2b5d9433eb9eaa3c9fcb7ac002c31e7c9d01",
+      "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3",
+      "d251ce87425a8a0b51adfaeb0b3eb25af7e20d7867baf1942d28b38e0a3b74b3"
+    ],
+    [
+      "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+    ],
+    [
+      "5cb57b9dd9d3abb266d7daed2f521a7f00ccad49c5f07b8355003f967f93edd6"
+    ],
+    [
+      "61bacf8495360c54d1d0f809f6a734e8c56fa59945d033a74be974440e991e73"
+    ],
+    [
+      "691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2"
+    ],
+    [
+      "731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f"
+    ],
+    [
+      "73d16a1d2cbe3b4078b9a381510d58bfeadf6ee8b45e9f5c7435efbdce1757f1"
+    ],
+    [
+      "8cc4b4adaec13161f362473a898fec3c4602b6ae57cab08a2dee0774000a389d"
+    ],
+    [
+      "8e32df6f243d38a42933c13f29f2e8a6caf0045fbf8589b0dee9a2fe538fc20d"
+    ],
+    [
+      "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+      "e2930eaeaf1dca3a09a9b3550a57ae6db425a8a54384c8df965007a9dd555e8e"
+    ],
+    [
+      "a9824466f6a99ea144da1dc1d03be417c9056993627601d15f141e736b5d175e"
+    ],
+    [
+      "aa82ad5a98e158bc2e80f002d3f2284ee5a8a568e8d9b0b3a90ab2970e495bb1"
+    ],
+    [
+      "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e"
+    ],
+    [
+      "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a"
+    ],
+    [
+      "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95"
+    ],
+    [
+      "be041e11cfa9ae88da2ba2d3dc9618e7cd3646c41d4cd905139df76e2942d1dd"
+    ],
+    [
+      "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3"
+    ],
+    [
+      "ca1e14dd760b5a873a15bd0ed4da0960dcc19a4a4f2d11fe65f2d518c2bf9faa"
+    ],
+    [
+      "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18"
+    ],
+    [
+      "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568"
+    ],
+    [
+      "dd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee"
+    ],
+    [
+      "dffb696913d852068c786293450a927f5af42cc6992db97e3fc9356f6543af1f"
+    ],
+    [
+      "eca2a1d879164e4584e82fe11e79159d9b28b18919c2bcba0b5d21d3ccf1c2bc"
+    ]
+  ],
+  "obligations": [
+    {
+      "id": "09e385d4dcf8cf7f26ff488475b9ee22e37fc44e930f6d0776ad87e30478d8a4",
+      "flags": [
+        "callback"
+      ]
+    },
+    {
+      "id": "0ae97b0d616a621a3edb25bfe9d2e0729d25ee45c0d75b5d96048093480b8f15",
+      "flags": []
+    },
+    {
+      "id": "0c4f7215d2d4c3ecfcab330642970701ee1813805ebe7583a3fbb4eedd70006c",
+      "flags": [
+        "refinement"
+      ]
+    },
+    {
+      "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+      "flags": []
+    },
+    {
+      "id": "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b",
+      "flags": [
+        "refinement"
+      ]
+    },
+    {
+      "id": "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42",
+      "flags": [
+        "checked"
+      ]
+    },
+    {
+      "id": "1b649f45c021f413ed05226ff9db43cf16fceb5844c02df1c8e92bcf94efd46b",
+      "flags": []
+    },
+    {
+      "id": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee",
+      "flags": []
+    },
+    {
+      "id": "2509ceddf0bcac06963cfc6811540f44c9defdbe09e61edf7fee107650bc45ff",
+      "flags": [
+        "resource"
+      ]
+    },
+    {
+      "id": "2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68",
+      "flags": []
+    },
+    {
+      "id": "2cad6b13f7200d4d2ef66bef0c50b794d9c041f7e82b1eaa292f738762e662b6",
+      "flags": []
+    },
+    {
+      "id": "2e2a95daf5746526b7398d67c649f4e3fca0e3540f30d09b2bbb3f0e32289ff3",
+      "flags": [
+        "refinement"
+      ]
+    },
+    {
+      "id": "2f61ee53a2bfa4294ef0ce56e2e43bb898aa843ea1b9f8f63d616167139b43eb",
+      "flags": []
+    },
+    {
+      "id": "3b1a26beb446b93e70622eec0438246b52bf161da54ae9b631b0e270a75de7d4",
+      "flags": [
+        "refinement"
+      ]
+    },
+    {
+      "id": "41fa0c4a56741ae3e34a60dcc4f282173ddd290530e68fa5db30b8e292316b94",
+      "flags": []
+    },
+    {
+      "id": "4225bcdf6a2acf817b79d72d61b4bea80e6445ec2515acaa7138b01babe311be",
+      "flags": []
+    },
+    {
+      "id": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b",
+      "flags": []
+    },
+    {
+      "id": "4406eeec082f9c0baa9b588da74ee7c4c9929a5b98ecbf4c983aff2a8d79f371",
+      "flags": [
+        "resource"
+      ]
+    },
+    {
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "flags": []
+    },
+    {
+      "id": "5123d5d511e50e758e3ea69c5d1cde864d973d5ac63534e3f47ee4b75305023f",
+      "flags": []
+    },
+    {
+      "id": "550e6ee251c1f4b39bcea49f402d80a7aadf46473d2b73e093bdb1bcfedfae02",
+      "flags": []
+    },
+    {
+      "id": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49",
+      "flags": []
+    },
+    {
+      "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+      "flags": [
+        "checked"
+      ]
+    },
+    {
+      "id": "5cb57b9dd9d3abb266d7daed2f521a7f00ccad49c5f07b8355003f967f93edd6",
+      "flags": [
+        "checked"
+      ]
+    },
+    {
+      "id": "61bacf8495360c54d1d0f809f6a734e8c56fa59945d033a74be974440e991e73",
+      "flags": []
+    },
+    {
+      "id": "691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2",
+      "flags": []
+    },
+    {
+      "id": "731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f",
+      "flags": []
+    },
+    {
+      "id": "73d16a1d2cbe3b4078b9a381510d58bfeadf6ee8b45e9f5c7435efbdce1757f1",
+      "flags": []
+    },
+    {
+      "id": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f",
+      "flags": []
+    },
+    {
+      "id": "83e42a5a76813541f887967ddf5d1ec2ab4a54742c18f58ba871aeaaed23505d",
+      "flags": []
+    },
+    {
+      "id": "8cc4b4adaec13161f362473a898fec3c4602b6ae57cab08a2dee0774000a389d",
+      "flags": []
+    },
+    {
+      "id": "8d1481b86a1af2a09f35b70b86ad2b5d9433eb9eaa3c9fcb7ac002c31e7c9d01",
+      "flags": []
+    },
+    {
+      "id": "8e32df6f243d38a42933c13f29f2e8a6caf0045fbf8589b0dee9a2fe538fc20d",
+      "flags": [
+        "checked"
+      ]
+    },
+    {
+      "id": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3",
+      "flags": []
+    },
+    {
+      "id": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a",
+      "flags": []
+    },
+    {
+      "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+      "flags": []
+    },
+    {
+      "id": "a9824466f6a99ea144da1dc1d03be417c9056993627601d15f141e736b5d175e",
+      "flags": []
+    },
+    {
+      "id": "aa82ad5a98e158bc2e80f002d3f2284ee5a8a568e8d9b0b3a90ab2970e495bb1",
+      "flags": [
+        "refinement"
+      ]
+    },
+    {
+      "id": "acfe218a5636ffdabe83950bdb5a3649f8177c0440ca7428a67522cc8f5c535e",
+      "flags": []
+    },
+    {
+      "id": "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e",
+      "flags": [
+        "checked"
+      ]
+    },
+    {
+      "id": "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a",
+      "flags": []
+    },
+    {
+      "id": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95",
+      "flags": []
+    },
+    {
+      "id": "be041e11cfa9ae88da2ba2d3dc9618e7cd3646c41d4cd905139df76e2942d1dd",
+      "flags": []
+    },
+    {
+      "id": "c07f937ea460d5a474ea8c8d898fdc1e3784a87af3a2449a042181ae72f24bb3",
+      "flags": []
+    },
+    {
+      "id": "ca1e14dd760b5a873a15bd0ed4da0960dcc19a4a4f2d11fe65f2d518c2bf9faa",
+      "flags": [
+        "callback"
+      ]
+    },
+    {
+      "id": "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18",
+      "flags": []
+    },
+    {
+      "id": "d251ce87425a8a0b51adfaeb0b3eb25af7e20d7867baf1942d28b38e0a3b74b3",
+      "flags": []
+    },
+    {
+      "id": "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568",
+      "flags": []
+    },
+    {
+      "id": "dd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee",
+      "flags": []
+    },
+    {
+      "id": "dffb696913d852068c786293450a927f5af42cc6992db97e3fc9356f6543af1f",
+      "flags": []
+    },
+    {
+      "id": "e2930eaeaf1dca3a09a9b3550a57ae6db425a8a54384c8df965007a9dd555e8e",
+      "flags": []
+    },
+    {
+      "id": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0",
+      "flags": []
+    },
+    {
+      "id": "ec91617d002feba83d1745785e1ebe721c9e4f64e8cee05b9c9b4957557bacf1",
+      "flags": []
+    },
+    {
+      "id": "eca2a1d879164e4584e82fe11e79159d9b28b18919c2bcba0b5d21d3ccf1c2bc",
+      "flags": []
+    },
+    {
+      "id": "f0958fed21161e5e347c432bb7a07d0187961a6f51229b26882f55bdd8efe21d",
+      "flags": []
+    },
+    {
+      "id": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c",
+      "flags": []
+    }
+  ],
+  "checks": [
+    {
+      "alias": "Probe.NatChain",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.natChain.parameters[0]",
+      "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.NatChain",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.natChain.result",
+      "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.TextChain",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.textChain.parameters[0]",
+      "id": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.TextChain",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.textChain.result",
+      "id": "1dbeaa2e6627c7392bea05807306c95ae8dbc6300f52ae2963e0ed0ef0974eee",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.directChain.parameters[0]",
+      "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.directChain.result",
+      "id": "95dedbc34005eb53701945d629127d0b67dd13a275a50e1e5ff0b542ce43e817",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.outline.parameters[0]",
+      "id": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.outline.result",
+      "id": "e7666335c0c7976dd362b685700237bada2a2debafb4bb1f37d0bbd9b93c25b0",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.tree.parameters[0]",
+      "id": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.tree.result",
+      "id": "f26f0c03b1ed35b2d3610ff3b7ed197ed0cf732b4c61827ae4841fa3b6712a4c",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.TreeEntries",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.entries.parameters[0]",
+      "id": "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.TreeEntries",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.entries.result",
+      "id": "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.Nested.nested.parameters[0]",
+      "id": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.Nested.nested.result",
+      "id": "7e523f7d0653c0b777eebfc4d547859e374d9f932bfb213590ac50708e96218f",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.TreeBox",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.box.parameters[0]",
+      "id": "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.TreeBox",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.box.result",
+      "id": "cdc10c3e27b186d0da9bdc824225421e848eced1f84bc8a1727e8f56d2aafb18",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.TreeTag",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.phantom.parameters[0]",
+      "id": "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.TreeTag",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.phantom.result",
+      "id": "b5215683c38d9554fba28f41e3eb5b436e73168aeafa9e82175f70867a8ae69a",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.both.parameters[0]",
+      "id": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.both.result",
+      "id": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.LeftNat",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.left.parameters[0]",
+      "id": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.LeftNat",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.left.result",
+      "id": "55583ffeed1f6a6dd0ba2be46bd9bb84d51638bf836fc8d10b85d713edea6b49",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.RightNat",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.right.parameters[0]",
+      "id": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.RightNat",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.right.result",
+      "id": "94d91d34c15c65a081a576ec49359c1c535a8ae9823d1284b236f3da84d0bbd3",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.NatChild",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.inherited.parameters[0]",
+      "id": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b",
+      "selected": null,
+      "required": [],
+      "parents": [
+        {
+          "path": "Probe.inherited.parameters[0].Probe.Child.mk.toParent",
+          "alias": "Probe.NatParent",
+          "id": "be041e11cfa9ae88da2ba2d3dc9618e7cd3646c41d4cd905139df76e2942d1dd"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "alias": "Probe.NatChild",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.inherited.result",
+      "id": "42307a624585800834c84471359df298b770a49cd80d476f27354715a3a58a2b",
+      "selected": null,
+      "required": [],
+      "parents": [
+        {
+          "path": "Probe.inherited.result.Probe.Child.mk.toParent",
+          "alias": "Probe.NatParent",
+          "id": "be041e11cfa9ae88da2ba2d3dc9618e7cd3646c41d4cd905139df76e2942d1dd"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "alias": "Probe.A",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.first.parameters[0]",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.A",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.first.result",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.B",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.second.parameters[0]",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.B",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.second.result",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.A",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.repeated.parameters[0]",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.A",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.repeated.parameters[1]",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Probe.repeated.result.arguments[0]",
+          "alias": "Probe.A",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "site": "Probe.repeated.result.arguments[1]",
+          "alias": "Probe.A",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ],
+      "direction": "out",
+      "site": "Probe.repeated.result",
+      "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.Ambiguous",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.ambiguous.parameters[0]",
+      "id": "a9824466f6a99ea144da1dc1d03be417c9056993627601d15f141e736b5d175e",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": [
+        {
+          "code": "parent",
+          "path": "Probe.ambiguous.parameters[0].Probe.Derived.mk.toBox",
+          "detail": "parent choices Probe.A, Probe.B"
+        }
+      ]
+    },
+    {
+      "alias": "Probe.Ambiguous",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.ambiguous.result",
+      "id": "a9824466f6a99ea144da1dc1d03be417c9056993627601d15f141e736b5d175e",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": [
+        {
+          "code": "parent",
+          "path": "Probe.ambiguous.result.Probe.Derived.mk.toBox",
+          "detail": "parent choices Probe.A, Probe.B"
+        }
+      ]
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.bare.parameters[0]",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.bare.result",
+      "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.Hidden",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.hidden.parameters[0]",
+      "id": "3b1a26beb446b93e70622eec0438246b52bf161da54ae9b631b0e270a75de7d4",
+      "selected": null,
+      "required": [
+        "refinement"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "refinement",
+          "path": "Probe.hidden.parameters[0].arguments[0].arguments[0]",
+          "detail": "forbidden refinement"
+        }
+      ]
+    },
+    {
+      "alias": "Probe.Hidden",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.hidden.result",
+      "id": "3b1a26beb446b93e70622eec0438246b52bf161da54ae9b631b0e270a75de7d4",
+      "selected": null,
+      "required": [
+        "refinement"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "refinement",
+          "path": "Probe.hidden.result.arguments[0].arguments[0]",
+          "detail": "forbidden refinement"
+        }
+      ]
+    },
+    {
+      "alias": "Probe.CheckedNat",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.checked.parameters[0]",
+      "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+      "selected": "Probe.accept",
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.CheckedNat",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.checked.result",
+      "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+      "selected": null,
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.CheckedNat",
+      "arguments": [],
+      "direction": "in",
+      "site": "Probe.unchecked.parameters[0]",
+      "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+      "selected": null,
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "constructor",
+          "path": "Probe.unchecked.parameters[0]",
+          "detail": "missing or mismatched checked constructor"
+        }
+      ]
+    },
+    {
+      "alias": "Probe.CheckedNat",
+      "arguments": [],
+      "direction": "out",
+      "site": "Probe.unchecked.result",
+      "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+      "selected": null,
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Probe.nestedChecked.parameters[0].arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "direction": "in",
+      "site": "Probe.nestedChecked.parameters[0]",
+      "id": "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42",
+      "selected": null,
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "nested-checked",
+          "path": "Probe.nestedChecked.parameters[0].arguments[0]",
+          "detail": "nested checked input"
+        }
+      ]
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Probe.nestedChecked.result.arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "direction": "out",
+      "site": "Probe.nestedChecked.result",
+      "id": "1ae63bc1f7f5b256940ed3a6db5358b67b7b0728de13717ef7b41dfd08ff6e42",
+      "selected": null,
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.width3.parameters[0]",
+      "id": "691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Cases.width3.result",
+      "id": "691978d63c211e0b6887b0df5216d09346f427a31ad054f7701cbd445bfa9fa2",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.width4.parameters[0]",
+      "id": "2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Cases.width4.result",
+      "id": "2c82beda864602576ec93bc072fa6dc8d52d4ed93d72abc1879511935037ac68",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.standard.parameters[0]",
+      "id": "731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Cases.standard.result",
+      "id": "731dce70c083566d9e97776cc48fa19f11e6f27100180159e1fb3321da71310f",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.hiddenResource.parameters[0]",
+      "id": "4406eeec082f9c0baa9b588da74ee7c4c9929a5b98ecbf4c983aff2a8d79f371",
+      "selected": null,
+      "required": [
+        "resource"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "resource",
+          "path": "Cases.hiddenResource.parameters[0].arguments[0]",
+          "detail": "forbidden resource"
+        }
+      ]
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Cases.hiddenResource.result",
+      "id": "4406eeec082f9c0baa9b588da74ee7c4c9929a5b98ecbf4c983aff2a8d79f371",
+      "selected": null,
+      "required": [
+        "resource"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "resource",
+          "path": "Cases.hiddenResource.result.arguments[0]",
+          "detail": "forbidden resource"
+        }
+      ]
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.hiddenCallback.parameters[0]",
+      "id": "ca1e14dd760b5a873a15bd0ed4da0960dcc19a4a4f2d11fe65f2d518c2bf9faa",
+      "selected": null,
+      "required": [
+        "callback"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "callback",
+          "path": "Cases.hiddenCallback.parameters[0].arguments[0]",
+          "detail": "forbidden callback"
+        }
+      ]
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Cases.hiddenCallback.result",
+      "id": "ca1e14dd760b5a873a15bd0ed4da0960dcc19a4a4f2d11fe65f2d518c2bf9faa",
+      "selected": null,
+      "required": [
+        "callback"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "callback",
+          "path": "Cases.hiddenCallback.result.arguments[0]",
+          "detail": "forbidden callback"
+        }
+      ]
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.sibling.parameters[0]",
+      "id": "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b",
+      "selected": null,
+      "required": [
+        "refinement"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "refinement",
+          "path": "Cases.sibling.parameters[0].Cases.Sibling.mk.invalid",
+          "detail": "forbidden refinement"
+        }
+      ]
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Cases.sibling.result",
+      "id": "134a49ec851877867d248c66e86aa2a14978b095a1d99aa4bc8d3fba3fd2889b",
+      "selected": null,
+      "required": [
+        "refinement"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "refinement",
+          "path": "Cases.sibling.result.Cases.Sibling.mk.invalid",
+          "detail": "forbidden refinement"
+        }
+      ]
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Cases.hiddenChecked.parameters[0].arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "direction": "in",
+      "site": "Cases.hiddenChecked.parameters[0]",
+      "id": "5cb57b9dd9d3abb266d7daed2f521a7f00ccad49c5f07b8355003f967f93edd6",
+      "selected": null,
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": [
+        {
+          "code": "nested-checked",
+          "path": "Cases.hiddenChecked.parameters[0].arguments[0]",
+          "detail": "nested checked input"
+        }
+      ]
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Cases.hiddenChecked.result.arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "direction": "out",
+      "site": "Cases.hiddenChecked.result",
+      "id": "5cb57b9dd9d3abb266d7daed2f521a7f00ccad49c5f07b8355003f967f93edd6",
+      "selected": null,
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.resultOnly.parameters[0]",
+      "id": "bd70b39714b491ca2bf37bd4c97af8f613dabddf9b512c8539aef639eb395a95",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Cases.resultOnly.result.arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "direction": "out",
+      "site": "Cases.resultOnly.result",
+      "id": "8e32df6f243d38a42933c13f29f2e8a6caf0045fbf8589b0dee9a2fe538fc20d",
+      "selected": null,
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.nestedBox.parameters[0]",
+      "id": "dd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Cases.nestedBox.result",
+      "id": "dd29602696bec6d34144eb636147f1a38290dbf2c5afebd39559a701b6dd68ee",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.ordered.parameters[0]",
+      "id": "8cc4b4adaec13161f362473a898fec3c4602b6ae57cab08a2dee0774000a389d",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.ordered.parameters[1]",
+      "id": "eca2a1d879164e4584e82fe11e79159d9b28b18919c2bcba0b5d21d3ccf1c2bc",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [],
+      "direction": "out",
+      "site": "Cases.ordered.result",
+      "id": "dffb696913d852068c786293450a927f5af42cc6992db97e3fc9356f6543af1f",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.CheckedNat",
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.twice.parameters[0]",
+      "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+      "selected": "Probe.accept",
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": "Probe.CheckedNat",
+      "arguments": [],
+      "direction": "in",
+      "site": "Cases.twice.parameters[1]",
+      "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05",
+      "selected": "Probe.accept",
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Cases.twice.result.arguments[0]",
+          "alias": "Probe.CheckedNat",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        },
+        {
+          "site": "Cases.twice.result.arguments[1]",
+          "alias": "Probe.CheckedNat",
+          "id": "5bfd646eedd4d7b45b869a5436cffc49c3923c79f94d962b74f6a27a55b8ae05"
+        }
+      ],
+      "direction": "out",
+      "site": "Cases.twice.result",
+      "id": "ae4f16f3238d2fb6108ba7572d7c3557037428901ab101b9d178f985517a192e",
+      "selected": null,
+      "required": [
+        "checked"
+      ],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Cases.swapAliases.parameters[0].arguments[0]",
+          "alias": "Probe.A",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "site": "Cases.swapAliases.parameters[0].arguments[1]",
+          "alias": "Probe.B",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ],
+      "direction": "in",
+      "site": "Cases.swapAliases.parameters[0]",
+      "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Cases.swapAliases.parameters[1].arguments[0]",
+          "alias": "Probe.B",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "site": "Cases.swapAliases.parameters[1].arguments[1]",
+          "alias": "Probe.A",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ],
+      "direction": "in",
+      "site": "Cases.swapAliases.parameters[1]",
+      "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    },
+    {
+      "alias": null,
+      "arguments": [
+        {
+          "site": "Cases.swapAliases.result.arguments[0]",
+          "alias": "Probe.B",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        },
+        {
+          "site": "Cases.swapAliases.result.arguments[1]",
+          "alias": "Probe.A",
+          "id": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+        }
+      ],
+      "direction": "out",
+      "site": "Cases.swapAliases.result",
+      "id": "1084ceeef61fbec91815c1175f96b3bb414bb3c4da01e3b5e96c38e82a6cfe66",
+      "selected": null,
+      "required": [],
+      "parents": [],
+      "problems": []
+    }
+  ],
+  "outcomes": [
+    {
+      "path": "Probe.natChain",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.textChain",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.directChain",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.outline",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.tree",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.entries",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.Nested.nested",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.box",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.phantom",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.both",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.left",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.right",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.inherited",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.first",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.second",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.repeated",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.ambiguous",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "parent",
+          "path": "Probe.ambiguous.parameters[0].Probe.Derived.mk.toBox",
+          "detail": "parent choices Probe.A, Probe.B"
+        },
+        {
+          "code": "parent",
+          "path": "Probe.ambiguous.result.Probe.Derived.mk.toBox",
+          "detail": "parent choices Probe.A, Probe.B"
+        }
+      ]
+    },
+    {
+      "path": "Probe.bare",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.hidden",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "refinement",
+          "path": "Probe.hidden.parameters[0].arguments[0].arguments[0]",
+          "detail": "forbidden refinement"
+        },
+        {
+          "code": "refinement",
+          "path": "Probe.hidden.result.arguments[0].arguments[0]",
+          "detail": "forbidden refinement"
+        }
+      ]
+    },
+    {
+      "path": "Probe.checked",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Probe.unchecked",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "constructor",
+          "path": "Probe.unchecked.parameters[0]",
+          "detail": "missing or mismatched checked constructor"
+        }
+      ]
+    },
+    {
+      "path": "Probe.nestedChecked",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "nested-checked",
+          "path": "Probe.nestedChecked.parameters[0].arguments[0]",
+          "detail": "nested checked input"
+        }
+      ]
+    },
+    {
+      "path": "Probe.indexed",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "compiler",
+          "path": "Probe.indexed.parameters[0]",
+          "detail": "Probe.indexed.parameters[0] - unsupported indexed or unsafe family Probe.Indexed"
+        }
+      ]
+    },
+    {
+      "path": "Cases.width3",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Cases.width4",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Cases.computed",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "compiler",
+          "path": "Cases.computed.parameters[0].arguments[0]",
+          "detail": "Cases.computed.parameters[0].arguments[0] - expected a natural literal"
+        }
+      ]
+    },
+    {
+      "path": "Cases.standard",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Cases.substituted",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "compiler",
+          "path": "Cases.substituted.parameters[0].arguments[1]",
+          "detail": "Cases.substituted.parameters[0].arguments[1] - unauthorized instance"
+        }
+      ]
+    },
+    {
+      "path": "Cases.hiddenResource",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "resource",
+          "path": "Cases.hiddenResource.parameters[0].arguments[0]",
+          "detail": "forbidden resource"
+        },
+        {
+          "code": "resource",
+          "path": "Cases.hiddenResource.result.arguments[0]",
+          "detail": "forbidden resource"
+        }
+      ]
+    },
+    {
+      "path": "Cases.hiddenCallback",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "callback",
+          "path": "Cases.hiddenCallback.parameters[0].arguments[0]",
+          "detail": "forbidden callback"
+        },
+        {
+          "code": "callback",
+          "path": "Cases.hiddenCallback.result.arguments[0]",
+          "detail": "forbidden callback"
+        }
+      ]
+    },
+    {
+      "path": "Cases.sibling",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "refinement",
+          "path": "Cases.sibling.parameters[0].Cases.Sibling.mk.invalid",
+          "detail": "forbidden refinement"
+        },
+        {
+          "code": "refinement",
+          "path": "Cases.sibling.result.Cases.Sibling.mk.invalid",
+          "detail": "forbidden refinement"
+        }
+      ]
+    },
+    {
+      "path": "Cases.hiddenChecked",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "nested-checked",
+          "path": "Cases.hiddenChecked.parameters[0].arguments[0]",
+          "detail": "nested checked input"
+        }
+      ]
+    },
+    {
+      "path": "Cases.resultOnly",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Cases.openType",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "compiler",
+          "path": "Cases.openType.parameters[0]",
+          "detail": "Cases.openType.parameters[0] - expected a closed constant application"
+        }
+      ]
+    },
+    {
+      "path": "Cases.concealed",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "compiler",
+          "path": "Cases.concealed.parameters[0]",
+          "detail": "Cases.concealed.parameters[0] - unapproved head or alias Cases.unapproved"
+        }
+      ]
+    },
+    {
+      "path": "Cases.nestedBox",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Cases.ordered",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Cases.twice",
+      "status": "valid",
+      "problems": []
+    },
+    {
+      "path": "Cases.oversized",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "compiler",
+          "path": "Cases.oversized.parameters[0].arguments[0]",
+          "detail": "Cases.oversized.parameters[0].arguments[0] - noncanonical natural argument"
+        }
+      ]
+    },
+    {
+      "path": "Cases.proofArgument",
+      "status": "refused",
+      "problems": [
+        {
+          "code": "compiler",
+          "path": "Cases.proofArgument.parameters[0].arguments[1]",
+          "detail": "Cases.proofArgument.parameters[0].arguments[1] - unsupported value, instance or proof"
+        }
+      ]
+    },
+    {
+      "path": "Cases.swapAliases",
+      "status": "valid",
+      "problems": []
+    }
+  ],
+  "controls": [
+    {
+      "path": "Controls.arity",
+      "detail": "Controls.arity - arity mismatch for Probe.Box"
+    },
+    {
+      "path": "Controls.variable",
+      "detail": "Controls.variable - open term or unresolved universe"
+    },
+    {
+      "path": "Controls.metavariable",
+      "detail": "Controls.metavariable - open term or unresolved universe"
+    },
+    {
+      "path": "Controls.level",
+      "detail": "Controls.level - open term or unresolved universe"
+    },
+    {
+      "path": "Controls.depth",
+      "detail": "Controls.depth.arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0].arguments[0] - application nesting bound"
+    },
+    {
+      "path": "Controls.universe",
+      "detail": "Controls.universe - unsupported universe"
+    },
+    {
+      "path": "Controls.choice",
+      "detail": "Cases.badChoice - unapproved checked constructor"
+    },
+    {
+      "path": "Controls.growth",
+      "detail": "Controls.growth - unproved parameter change Probe.Box"
+    }
+  ]
+}
