@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>VoGraph</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>lean-bridge research</Authors>
+    <Description>A .NET client for one installed M4 to M6 research package. It reads the installed C headers, loads the shared libraries, and converts values by the field names of the C types.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- The same sources give the same assembly and the same package in any directory. -->
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+</Project>

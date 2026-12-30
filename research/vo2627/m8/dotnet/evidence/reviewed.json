@@ -1,0 +1,274 @@
+{
+  "route": "reviewed",
+  "identities": {
+    "PROBE_ID": "fb1daf7f652a63e50151a9aadddf21560ff49e0fa468346f8e8689b9e7aff79b",
+    "VO_COMPONENT": "4c188587d581466a5b86b9792603fa01dea3a7a2567aee7f970c5ca36e180fa8"
+  },
+  "package": {
+    "include/probe-graph-types.h": "9c72b9d444a022441e2bf0789a2d7c265ede0b2567db3a0cb47e5a79bc10d896",
+    "include/probe-graph.h": "947e081c03d5e7cc129a61815777345dd70b756da9babc69983e052010c8090a",
+    "include/probe.h": "f9204e92dc46694f2f4d5561462115810c4cc3a83e455c48b9fcb29d6c2bb596",
+    "include/views.h": "0b2cfd509340690c1fdc8f613c0e04b549cd9eddcbfde87395bb849aeb2b2fbc",
+    "metadata/sizes.txt": "195f0a91b289c0ed115621187da56cbadab703de97e6aab3a8078a4ace774f77",
+    "lib/libleanshared.so": "56ded81cf7e8314eaa45126b793749b574a7dfe82f780b5412704a53faebce5e",
+    "lib/libvo_copies.so": "98f83dc59724196a3d69314c5f398ed3e9b2444996547614ce8f0e9ef5ff3276",
+    "lib/libvo_graph.so": "9811c663b127ab4b406a3a3a31acbbf7119a455f9dbb893ec0c3a5e9d6c3626d",
+    "lib/libvo_views.so": "e2a29d1f62bdb4419c2b40c27d0b2f519e5c79d7c618f1bdc079541d093c0f85"
+  },
+  "client": {
+    "restoredFrom": "packages/vograph/0.1.0/lib/net8.0/VoGraph.dll",
+    "sources": {
+      "package/Memory.cs": "8bdf55dca6621ff2442f2386e80fa56bc51f620e596d5aa213783b930cf8e4dc",
+      "package/Package.cs": "5eae5339ae49f7062013cc3fc7f3cb541f198fea6ab8d598b80ed1ac83f6cfc8",
+      "package/Schema.cs": "5630d8e850e6748c7651ccb2283801c53caefc467ae4b8eeacfdd872065a8ec9",
+      "package/Values.cs": "366dd5dfae66da2073348898e6c10b4cdc4c184480b2f220dee31760fa08114b",
+      "package/Views.cs": "41c664f85bcd2e4c4bd7b7784c7acd1624018292e5e16ed6fb5c20a070f3f794",
+      "package/VoGraph.csproj": "3af750486547597a7ace34093addaadae151ee474661a61d30260f9db090aa28",
+      "caller/Caller.csproj": "18170c7b42e4a0ff7a7ae14313791bcf5a3bd24ccdaad865fd77486a437914d0",
+      "caller/Check.cs": "12bb13dbc8e28094b5231fd926810155ad5ad0741299ac3415082b8e530df6a9",
+      "caller/CopiesSuite.cs": "ac9280adf7329bd3d50d5ab0b18749347c63129256fe68b2d897c87043d718e9",
+      "caller/DictionariesSuite.cs": "46a15082aeb2571abd99a575d8fbe3edb05b0397d665e3772b3eb1b9a8ceb2ed",
+      "caller/DisposalSuite.cs": "899ad367a6c3e8c25a7e9e6c65741ca3951d82cc942f8281adf96b5d8314feb3",
+      "caller/Faults.cs": "266ff6d6d8723fe1358749dfb1b89c49fc19d82958db3bbb97c594b99229dd30",
+      "caller/IsolationSuite.cs": "cd848fec281b8dd78ae746ed7be651852fc715a9fb6df1b2bea029d865dfd682",
+      "caller/LayoutSuite.cs": "1e7bd33694d195a033645cbf19b8d64ddaf2acf4daa2f284c40f7a2f32f4c0f4",
+      "caller/Program.cs": "0e10d2651d8057a30a9ec1168e21849088d166ebef81da389195d127220b7035",
+      "caller/ViewsSuite.cs": "dbc314caaaca0a63692285d14dc9fb815b1c44a13dfe302d7fdc26d90f459e40"
+    }
+  },
+  "suites": {
+    "layout": {
+      "host": "dotnet-pinvoke",
+      "suite": "layout",
+      "checks": 369,
+      "rejected": 0,
+      "refusedBy": {
+        "dotnet": 0,
+        "native": 0
+      },
+      "types": 53,
+      "fields": 198,
+      "operations": 31,
+      "kinds": {
+        "array": 4,
+        "nat": 1,
+        "option": 11,
+        "pair": 9,
+        "record": 24,
+        "text": 1,
+        "variant": 3
+      },
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "copies": {
+      "host": "dotnet-pinvoke",
+      "suite": "copies",
+      "checks": 645,
+      "rejected": 93,
+      "refusedBy": {
+        "dotnet": 76,
+        "native": 17
+      },
+      "operations": 26,
+      "depth": {
+        "tree": 63,
+        "box": 63,
+        "entries": 62,
+        "outline": 42,
+        "nested": 31,
+        "nat_chain": 63,
+        "text_chain": 63,
+        "both": 63,
+        "inherited": 63
+      },
+      "allocations": 3,
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "dictionaries": {
+      "host": "dotnet-pinvoke",
+      "suite": "dictionaries",
+      "checks": 166,
+      "rejected": 31,
+      "refusedBy": {
+        "dotnet": 15,
+        "native": 16
+      },
+      "keys": 22,
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "views": {
+      "host": "dotnet-pinvoke",
+      "suite": "views",
+      "checks": 1003,
+      "rejected": 225,
+      "refusedBy": {
+        "dotnet": 16,
+        "native": 209
+      },
+      "sites": 7,
+      "destroyWithLiveOwner": 0,
+      "owners": 0,
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "disposal": {
+      "host": "dotnet-pinvoke",
+      "suite": "disposal",
+      "checks": 32,
+      "rejected": 3,
+      "refusedBy": {
+        "dotnet": 0,
+        "native": 3
+      },
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "isolation": {
+      "host": "dotnet-pinvoke",
+      "suite": "isolation",
+      "checks": 24,
+      "rejected": 14,
+      "refusedBy": {
+        "dotnet": 3,
+        "native": 11
+      },
+      "otherRouteViews": "status 5",
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "dedicated": {
+      "host": "dotnet-pinvoke",
+      "suite": "dedicated",
+      "checks": 8,
+      "rejected": 3,
+      "refusedBy": {
+        "dotnet": 1,
+        "native": 2
+      },
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    }
+  },
+  "faults": {
+    "return": {
+      "exit": 0,
+      "signal": null,
+      "announced": null,
+      "shutdown": "ProcessExit",
+      "onOwningThread": false
+    },
+    "disposed": {
+      "exit": 0,
+      "signal": null,
+      "announced": null,
+      "ownersAfterDispose": 0,
+      "destroyBeforeExit": 0,
+      "shutdown": "ProcessExit",
+      "onOwningThread": false
+    },
+    "exit": {
+      "exit": 7,
+      "signal": null,
+      "announced": null,
+      "shutdown": "ProcessExit",
+      "onOwningThread": false
+    },
+    "uncaught": {
+      "exit": null,
+      "signal": 6,
+      "announced": "Unhandled exception",
+      "shutdown": "UnhandledException",
+      "onOwningThread": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "stack": {
+      "exit": null,
+      "signal": 6,
+      "announced": "Stack overflow",
+      "shutdown": null
+    },
+    "failfast": {
+      "exit": null,
+      "signal": 6,
+      "announced": "Process terminated",
+      "shutdown": null
+    },
+    "throw-in-block": {
+      "exit": 0,
+      "signal": null,
+      "announced": null,
+      "raised": "ArgumentException",
+      "readableAfter": true,
+      "shutdown": "ProcessExit",
+      "onOwningThread": false
+    },
+    "error-in-block": {
+      "exit": null,
+      "signal": 6,
+      "announced": "Unhandled exception",
+      "shutdown": "UnhandledException",
+      "onOwningThread": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "exit-in-block": {
+      "exit": 9,
+      "signal": null,
+      "announced": null,
+      "shutdown": "ProcessExit",
+      "onOwningThread": false
+    },
+    "stack-in-block": {
+      "exit": null,
+      "signal": 6,
+      "announced": "Stack overflow",
+      "shutdown": null
+    },
+    "signal-in-block": {
+      "exit": 143,
+      "signal": null,
+      "announced": null,
+      "shutdown": "ProcessExit",
+      "onOwningThread": false
+    },
+    "unguarded-throw": {
+      "exit": null,
+      "signal": 6,
+      "announced": "Unhandled exception",
+      "shutdown": "UnhandledException",
+      "onOwningThread": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 7
+    }
+  }
+}
