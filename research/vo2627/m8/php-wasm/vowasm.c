@@ -79,6 +79,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_write, 0, 2, IS_VOID, 0)
   ZEND_ARG_TYPE_INFO(0, address, IS_LONG, 0)
   ZEND_ARG_TYPE_INFO(0, bytes, IS_STRING, 0)
 ZEND_END_ARG_INFO()
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_release, 0, 2, IS_VOID, 0)
+  ZEND_ARG_TYPE_INFO(0, address, IS_LONG, 0)
+  ZEND_ARG_TYPE_INFO(0, size, IS_LONG, 0)
+ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_count, 0, 0, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_text, 0, 0, IS_STRING, 0)
@@ -176,6 +180,26 @@ static ZEND_NAMED_FUNCTION(ext_write) {
   memcpy((void *)(uintptr_t)(uint32_t)address, ZSTR_VAL(bytes), ZSTR_LEN(bytes));
 }
 
+/* release(int $address, int $size): void
+ * What a C caller does with a successful output: take its owner and its
+ * release function, zero the output, then release the owner. */
+static ZEND_NAMED_FUNCTION(ext_release) {
+  zend_long address, size;
+  ZEND_PARSE_PARAMETERS_START(2, 2)
+    Z_PARAM_LONG(address)
+    Z_PARAM_LONG(size)
+  ZEND_PARSE_PARAMETERS_END();
+  if (size < (zend_long)(2 * sizeof(void *)) || !in_memory(address, size)) {
+    zend_value_error("%s cannot release %d bytes at %u", EXT_NAME, (int)size, (unsigned)(uint32_t)address);
+    RETURN_THROWS();
+  }
+  void **output = (void **)(uintptr_t)(uint32_t)address;
+  void *owner = output[0];
+  void (*release)(void *) = (void (*)(void *))output[1];
+  memset(output, 0, (size_t)size);
+  if (owner && release) release(owner);
+}
+
 /* blocks(): int. Blocks handed out and not yet freed. */
 static ZEND_NAMED_FUNCTION(ext_blocks) {
   ZEND_PARSE_PARAMETERS_NONE();
@@ -267,6 +291,7 @@ static const zend_function_entry ext_entries[] = {
   ZEND_NAMED_FE(vo_views_free, ext_free, arginfo_free)
   ZEND_NAMED_FE(vo_views_read, ext_read, arginfo_read)
   ZEND_NAMED_FE(vo_views_write, ext_write, arginfo_write)
+  ZEND_NAMED_FE(vo_views_release, ext_release, arginfo_release)
   ZEND_NAMED_FE(vo_views_blocks, ext_blocks, arginfo_count)
   ZEND_NAMED_FE(vo_views_layout, ext_layout, arginfo_text)
   ZEND_NAMED_FE(vo_views_functions, ext_table, arginfo_table)
@@ -280,6 +305,7 @@ static const zend_function_entry ext_entries[] = {
   ZEND_NAMED_FE(vo_copies_free, ext_free, arginfo_free)
   ZEND_NAMED_FE(vo_copies_read, ext_read, arginfo_read)
   ZEND_NAMED_FE(vo_copies_write, ext_write, arginfo_write)
+  ZEND_NAMED_FE(vo_copies_release, ext_release, arginfo_release)
   ZEND_NAMED_FE(vo_copies_blocks, ext_blocks, arginfo_count)
   ZEND_NAMED_FE(vo_copies_layout, ext_layout, arginfo_text)
   ZEND_NAMED_FE(vo_copies_functions, ext_table, arginfo_table)

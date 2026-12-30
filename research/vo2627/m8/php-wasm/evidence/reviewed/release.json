@@ -1,0 +1,85 @@
+{
+  "archives": {
+    "runtime.tgz": "2404fa5b03ea5a47b6194aca02fda7b2102cde6c46edaca554c7cdf4ce9d6738",
+    "sdk.tgz": "3a9c9b54272fe4ed0c8617827604542c740a35487fa7f55db00966a12c5c2c04"
+  },
+  "compiler": "3.1.68 (ceee49d2ecdab36a3feb85a684f8e5a453dde910)",
+  "files": {
+    "include/probe-graph-types.h": "9c72b9d444a022441e2bf0789a2d7c265ede0b2567db3a0cb47e5a79bc10d896",
+    "include/probe-graph.h": "947e081c03d5e7cc129a61815777345dd70b756da9babc69983e052010c8090a",
+    "include/probe.h": "0c422a1de67a714655fbb76fb463d7a163ce5705abbd3e5ea4e99f0a43f870b8",
+    "include/views.h": "1fd95c57d5e63e8c25e0d8b801c4c21b200b8c6b9299c9a7b33c54b2ede1c992",
+    "lib/libvo_graph.so": "169daebf9396de55c72cb34a87f815831a98cff947a323d8b1fe0b9e97cf41dc",
+    "lib/php8.4-vo_copies.so": "c0c6ebd7fb732f64ac54ddcd962941d5e1da0e9a7f7d7ad4dd0694587d0a50f5",
+    "lib/php8.4-vo_views.so": "c465556af42117bb9d059d447822f8ba9db7edc7ebbdfcdb7beb01a2802c8b6a",
+    "metadata/api.binding-ir.v5.json": "bf544d7cf5367c15da4f8360b303c45f5a6aa67b75851997268720eaec117ea7",
+    "metadata/component.json": "4c188587d581466a5b86b9792603fa01dea3a7a2567aee7f970c5ca36e180fa8",
+    "metadata/dictionary.json": "2318075792201d1b391ecaa5036234734240330f6fb0b76deebad0e9cd235215",
+    "metadata/layout.json": "dd793f433162e533b3873204542432b7134f4c23dc10ec3f48a7ac3c5a0c526b",
+    "metadata/request.json": "1301820a1839c42c4afe9ea1f56ae12e19bb61c07c25412fb58e72f73832dfef"
+  },
+  "fixture": {
+    "Cases.c": "8eb1f8400fda922a052bd59522ada7ffc7e7301d9f2010a93bcb61d90e946bd9",
+    "Corpus.c": "14ed285af9e9da14bddb6e6a9e9f49b87a3805a57362e1812c60a7fdaf0fe897",
+    "Dictionaries.c": "ee6e1dc78caa571716054b8b28b98ee087bbe90ac88b735e244b652fe79eb3f3",
+    "Live.c": "625b1e289a6cdfcdc883ea9dcb27b9c3e72d6ad621359030dff66f84fc049f5a",
+    "Portable.c": "5098f37869e661dedf5d066e6378764aa8ef1be4d68995ed7833a2dcc0818af8",
+    "component.json": "4c188587d581466a5b86b9792603fa01dea3a7a2567aee7f970c5ca36e180fa8",
+    "native.c": "42a297ca5f4c5ddd554e6fa24f692316a5f6ce45b13d125433970c674e94b322",
+    "probe.h": "f9204e92dc46694f2f4d5561462115810c4cc3a83e455c48b9fcb29d6c2bb596",
+    "request.json": "1301820a1839c42c4afe9ea1f56ae12e19bb61c07c25412fb58e72f73832dfef",
+    "sites.inc": "5af8a7d5569fe50c4caef130c37ad2256214cf7b4efb3b54958106348493f0f6",
+    "views.h": "0b2cfd509340690c1fdc8f613c0e04b549cd9eddcbfde87395bb849aeb2b2fbc"
+  },
+  "identities": {
+    "PROBE_ID": {
+      "from": "fb1daf7f652a63e50151a9aadddf21560ff49e0fa468346f8e8689b9e7aff79b",
+      "to": "17383869e68db1b141a15d6522eafc58e46d633f26d2aa5fc24d63e3c0e8b7e3"
+    },
+    "VO_COMPONENT": {
+      "from": "4c188587d581466a5b86b9792603fa01dea3a7a2567aee7f970c5ca36e180fa8",
+      "to": "70dc7e643802185747bebb98b7104cff94ed6d2100e838ab8bbe2c57473ed278"
+    }
+  },
+  "lowering": {
+    "layout.json": "dd793f433162e533b3873204542432b7134f4c23dc10ec3f48a7ac3c5a0c526b",
+    "native.c": "816e8772279a98a3bbd00bb948beec466876bb67416719957dd2e36aaa5ff245",
+    "probe-graph-types.h": "9c72b9d444a022441e2bf0789a2d7c265ede0b2567db3a0cb47e5a79bc10d896",
+    "probe-graph.h": "947e081c03d5e7cc129a61815777345dd70b756da9babc69983e052010c8090a",
+    "probe.h": "0c422a1de67a714655fbb76fb463d7a163ce5705abbd3e5ea4e99f0a43f870b8",
+    "views.h": "1fd95c57d5e63e8c25e0d8b801c4c21b200b8c6b9299c9a7b33c54b2ede1c992"
+  },
+  "php": "8.4.1 in php-wasm 0.1.0",
+  "route": "reviewed",
+  "runtime": {
+    "library": "lib/liblean_bridge_php_wasm_copied_bfabeb0c83b6bbdcdff5.so",
+    "manifest": "3ff4ab3d3a65023c2f1313942966143460e8396c7fbc18138a91eb37c2f7f122",
+    "pins": {
+      "emscriptenCommit": "ceee49d2ecdab36a3feb85a684f8e5a453dde910",
+      "emscriptenVersion": "3.1.68",
+      "emsdkCommit": "54ef088329e5a329614b3659a579d2ccd31fd621",
+      "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "patchSetSha256": "cde3b5c909c1da0cfedf80f8b7abe7b5202dada2dd1add0d1be46b3eb2297e7d",
+      "phpCommit": "0454901ed1518cfb42bc77ac91728591b58c3e6e",
+      "phpVersion": "8.4.1",
+      "phpWasmCommit": "bd9a46bf4984bfbdfef4bb6f5b04b7dcd6264c89",
+      "phpWasmVersion": "0.1.0"
+    }
+  },
+  "runtimeFiles": {
+    "lib/liblean_bridge_php_wasm_copied_bfabeb0c83b6bbdcdff5.so": "22c4c80a49b24149c762ee4c5736862bf2a676ac5387d3534eb1cd4738b5d650",
+    "runtime.json": "3ff4ab3d3a65023c2f1313942966143460e8396c7fbc18138a91eb37c2f7f122"
+  },
+  "std": {
+    "Std.Data.DHashMap.Basic.o": "feb2f0692f953237ae295389cf31913a6f0cb6d660f7889ea5743e4962b96ee7",
+    "Std.Data.DHashMap.Internal.AssocList.Basic.o": "963f21e5d8d78300613f8f4b2081d56732b565962f53b83a5aa23447e1dd3956",
+    "Std.Data.DHashMap.Internal.Defs.o": "5b9c92d3b506832611430feb0e2691a79ded2628ada7cce4cc29616e2af36cb4",
+    "Std.Data.DHashMap.Internal.Index.o": "fb186b9a912f979169f8bb9539f19346ddbd713b0727afe68ac136f5f9e0fb6d",
+    "Std.Data.DHashMap.Raw.o": "b26d1f28aa8df184eaeb03b206e322942985233a890c3d8ce47844aa34636d2c",
+    "Std.Data.DHashMap.RawDef.o": "f106caeb0adafccea1419d98e3aba109ec277e41fe36b8f38c3b63f3140280f3",
+    "Std.Data.HashMap.Basic.o": "d55d870e03cbf7255e2185296de8052d9c152ad07e6558409b9dde52fee964d0",
+    "Std.Data.Internal.List.Defs.o": "09451bc03f86319fd4b9127b2a052f239173a77235d495a6973057cc9e6b689f"
+  },
+  "target": "wasm32-unknown-emscripten",
+  "wordBits": 32
+}

@@ -12,7 +12,9 @@
 #                the Std modules it imports. The word stand-in links an empty
 #                initializer in their place, for diagnosis only.
 #   EM_CACHE     a private Emscripten cache.
-# OUTPUT_DIR/package then holds lib, include and metadata.
+# OUTPUT_DIR then holds sdk.tgz, runtime.tgz and release.json, which names
+# every packed file and every input by its SHA-256. The runtime archive is
+# the same for both routes. Two builds of a route give the same three files.
 set -euo pipefail
 route=$1 compiler=$(cd "$2" && pwd) out=$3
 here=$(cd "$(dirname "$0")" && pwd)
@@ -100,8 +102,40 @@ for role in copies views; do
   "$emcc" "${link[@]}" "-sEXPORTED_FUNCTIONS=['_get_module']" "vowasm-$role.o" "bridge-$role.o" \
     "$package/lib/libvo_graph.so" "$RUNTIME/$runtime_library" -o "$package/lib/php8.4-vo_$role.so"
 done
-cp "$RUNTIME/$runtime_library" "$package/lib/"
 cp probe.h probe-graph.h probe-graph-types.h views.h "$package/include/"
 cp gen/layout.json "$compiler/request.json" "$compiler/component.json" "$package/metadata/"
 cp "$compiler/c/package/metadata/"{api.binding-ir.v5,dictionary}.json "$package/metadata/"
-(cd "$package" && find . -type f | LC_ALL=C sort | sed 's|^\./||' | xargs sha256sum) > "$out/files.sha256"
+mkdir -p "$out/runtime-package/lib"
+cp "$RUNTIME/$runtime_library" "$out/runtime-package/lib/"
+cp "$RUNTIME/runtime.json" "$out/runtime-package/"
+
+pack() {
+  tar -C "$1" --sort=name --mtime=@0 --numeric-owner --owner=0 --group=0 \
+    --mode=u+rwX,go+rX,go-w -cf - "${@:3}" | gzip -n -9 > "$2"
+}
+pack "$package" "$out/sdk.tgz" include lib metadata
+pack "$out/runtime-package" "$out/runtime.tgz" lib runtime.json
+python3 - "$route" "$out" "$compiler" "$("$emcc" --version | head -1)" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+route, out, compiler, emcc = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4]
+digest = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+tree = lambda root: {str(p.relative_to(root)): digest(p) for p in sorted(root.rglob("*")) if p.is_file()}
+lowering = json.loads((out / "lowering.json").read_text())
+runtime = json.loads((out / "runtime-package/runtime.json").read_text())
+release = {
+    "route": route, "wordBits": 32, "target": "wasm32-unknown-emscripten",
+    "identities": lowering["identities"], "lowering": lowering["files"],
+    "compiler": emcc.split(" ld) ")[1],
+    "php": "8.4.1 in php-wasm 0.1.0",
+    "runtime": {"library": runtime["library"], "pins": runtime["pins"], "manifest": digest(out / "runtime-package/runtime.json")},
+    "std": json.loads((out / "std.json").read_text())["std"],
+    # The fixture's own sources, as the native build of this route left them.
+    "fixture": {name: digest(compiler / name) for name in ["Portable.c", "Corpus.c", "Cases.c", "Dictionaries.c", "Live.c", "sites.inc", "native.c", "probe.h", "views.h", "request.json", "component.json"]},
+    "files": tree(out / "package"),
+    "runtimeFiles": tree(out / "runtime-package"),
+    "archives": {name: digest(out / name) for name in ["sdk.tgz", "runtime.tgz"]},
+}
+(out / "release.json").write_text(json.dumps(release, indent=2, sort_keys=True) + "\n")
+PY
+rm -r "$work" "$package" "$out/runtime-package" "$out/lowering.json" "$out/std.json"
