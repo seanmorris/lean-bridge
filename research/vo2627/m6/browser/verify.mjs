@@ -13,6 +13,19 @@ import { hash } from "./selection.mjs";
 
 const [, , runs] = process.argv;
 const identities = new Set(), runtimes = new Set(), packages = new Set();
+// Repacking from the same compiler outputs changes only the archive directory.
+const producer = read(join(import.meta.dirname, "yaml/evidence/package-set-receipt.json"));
+const staged = evidence("reviewed", "yaml");
+for(const item of staged.packages)
+{
+	const [artifact] = item.artifacts;
+	artifact.path = "packages/npm/" + artifact.path;
+}
+assert.deepEqual(producer, staged);
+const build = read(join(import.meta.dirname, "yaml/evidence/build.json"));
+assert.equal(build.ordinary.archiveSha256, evidence("ordinary", "release").inputs.yaml.sha256);
+assert.equal(build.componentWasmSha256, evidence("reviewed", "yaml-admission").request.wasm);
+
 let baseline;
 for(const route of ["ordinary", "reviewed"])
 {
