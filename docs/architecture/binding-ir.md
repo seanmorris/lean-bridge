@@ -13,6 +13,27 @@ The version 3 artifacts are:
 
 The JavaScript, PHP, Python, C, and Rust generators consume this fixture. The PHP generator compiles one public Composer package and a shared typed transport contract before selecting a native Zend or PHP-Wasm adapter. The Python generator emits a normal package, typed value and resource classes, stubs, a private transport protocol, documentation, and a hash-bound manifest. The C generator emits a public C11 header, implementation, internal per-declaration runtime interface, documentation, and a hash-bound manifest. The Rust generator emits a safe crate, a hidden typed runtime trait, documentation, capability-gap metadata, and a hash-bound manifest. Their tests demonstrate that target syntax, transport, and lifecycle conventions can change without creating another semantic contract.
 
+## Planned support for recursive generic applications
+
+The [portable type identity design](cross-language-authoring.md#portable-type-identity)
+separates a closed Lean application from the names available to consumers.
+The [implementation plan](../roadmap.md#implementation-milestones) is under
+review. Existing copied v3 and owned v4 documents retain their validators
+and canonical bytes.
+
+When an application has no source alias, the proposed representation needs
+an explicit schema version with separate references to the application and
+its public bindings. The compiler would record the origin, resolved arguments,
+parent selections and constructor obligations, including arguments absent
+from the stored fields. Review would compare that evidence with a fresh
+elaboration. Matching field layouts alone cannot establish type identity.
+
+Optional dictionary operations and Views would require separate, versioned
+descriptors tied to the selected use and the installed package receipt.
+Changing the transport layout also requires explicit ABI negotiation.
+Readers that cannot verify a requested capability must reject it. Existing
+copy calls keep their current contract.
+
 ## What the IR records
 
 | Concern | Version 3 representation | Required backend behavior |

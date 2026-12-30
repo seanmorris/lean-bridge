@@ -144,6 +144,87 @@ containers. A staged codec preserves alias identities and tagged variants in
 bounded copied descriptors. These transport tests do not advance installed
 coverage; compiler adapters and per-profile package checks must follow.
 
+## Portable type identity
+
+The design for recursive generic types is approved. The
+[implementation milestones](../roadmap.md#implementation-milestones) are
+under review. Today, authors still
+[name generic structure applications with an alias](../lean/existing-package.md#name-instantiations-of-generic-structures).
+The [Ticket and YAML examples](../concepts/ownership.md#borrow-a-child-view)
+supply their own View adapters.
+
+### Why a name or a layout can be insufficient
+
+Suppose `NatChain` names `Chain Nat` and its tail has type
+`Option (Chain Nat)`. The tail refers to the same concrete application
+without spelling `NatChain`. The current extractor asks for a name again.
+The design gives the compiler a way to recognize the earlier application
+while preserving the author's public name.
+
+A phantom argument poses the opposite problem. In the research example,
+`Phantom Tree` stores only a count. Changing `Tree` to another type leaves
+the bytes unchanged, but changes the application the author reviewed.
+A `Box Tree` also stores a tree, so a copy must visit that field.
+
+In a 23-signature experiment with Lean 4.37.1, both the native and component
+extractors accepted nine signatures. Six passed review against fresh
+compiler output. Review rejected `Box Tree`, `Entries Tree` and
+`Phantom Tree` when it followed the recursive type argument. The experiment
+tested extraction and review. Installed support for these combinations
+still needs separate evidence.
+
+### What the compiler would verify
+
+1. **Type identity.** Start with the declaration and its origin, resolved
+   universes and ordered arguments. Verify each supported value argument
+   and authorized instance. Record the complete application before following
+   its fields. A repeated application closes a graph edge. `Chain String`
+   and `Chain Nat` have different keys.
+2. **Finite recursion.** Track stored fields, parent records and type
+   arguments separately. Check every reachable constructor and propagate
+   constraints around a cycle until they stabilize. Reject missing targets,
+   hidden refinements, ambiguous parents and recursion that keeps creating
+   new applications without a proven bound. Host values must still be finite.
+3. **Public names.** Keep both aliases when two names refer to the same
+   application. Give a new unnamed application a stable default and allow a
+   verified override. Check the complete set of names after each target
+   language applies its spelling rules. An extra import must never silently
+   change a published name.
+4. **Reviewed interfaces.** Recompute the graph from Lean on both build
+   paths. Compare the selected names, arguments, erased proofs and checked
+   constructors at each use. Report the first disagreement with its field
+   or argument path before building the package.
+
+### What a caller could request
+
+| Choice | Required check |
+| --- | --- |
+| Dictionary operations | For `Std.HashMap String α`, verify the exact equality and hash instances. For `Entries α`, verify the authorized declaration, constructor and `Array (String × α)` field at the selected path and direction. Reject duplicate keys before insertion and on output. Compare Unicode scalar sequences without normalization. |
+| Copy representation | Keep the existing public records and wrapper fields. A more compact encoding needs a checked conversion in both directions, explicit agreement on layout and limits, and the same error and cleanup behavior. |
+| Live access | Keep copies as the default. A requested View must verify the runtime, component, worker, owner, slot, generation and type on every operation. Recheck them on cache hits. Apply the selected Lean constructor before returning a new root from an edit. |
+
+A record with one array field grants no dictionary operations on its own.
+A plain array of pairs may repeat a key. YAML callers can still inspect
+the original tagged values, complex keys and document boundaries if a
+conversion to a plain dictionary fails.
+
+### Compatibility and evidence
+
+The design preserves existing copied and owned interfaces. New operations
+would require a matching descriptor and an installed package receipt that
+binds the reviewed types, public names, representation, runtime and requested
+capabilities. Reject a stale receipt or unsupported operation before calling
+Lean. An existing copy client can keep using its original interface.
+
+Depth counts the levels that the representation traverses. In the
+JavaScript codec experiment, the 128-level limit allowed 64 successive
+single-child array branches, 42 with an extra record around each array,
+or 32 with a wrapped array of pairs. These examples ended in an empty
+variant. A leaf with a payload can use another level. The experiment with
+1,024 levels covered only the JavaScript codec. Changing the limit also
+requires testing generated code, host stacks, output growth, failure
+recovery and destruction.
+
 ## Shared configuration and Perl cutover
 
 `lean-bridge.exports.json` holds language-neutral author intent. Module and export selection apply before host-language projection. Package-specific names and versions belong under canonical target keys. Machine paths and credentials stay outside source configuration.

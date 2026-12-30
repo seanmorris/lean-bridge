@@ -348,6 +348,14 @@ The alias is the record's name in every host: npm declares `interface NatBox`, C
 
 An application that is not named by an alias, in a signature or as an argument of another instantiation (`Box (Box Nat)` needs an alias for the inner box), stops the build with `name this instantiation of a generic structure with an abbrev`. Fields whose runtime type depends on a value, propositions as arguments, and arguments that carry a resource, a callback, or a refinement anywhere inside them (`Box (Fin 10)`, `Tag (Option (Fin 10))`, or a record whose field is refined) are rejected at the source. [Inherited records](#export-inherited-records) preserve parent subobjects. [Checked records](#export-a-record-with-proof-fields) have a separate constructor-checked mapping for erased proof fields and closed `Nat` indices. An argument that no field carries (a phantom parameter) is admitted: the package still carries the nominal type it names, reachable only through the instantiation. Generic variants still require a [specialization](#export-concrete-specializations), and refined fields inside an instantiated record follow the [refinement matrix](#refinement-support-by-target).
 
+A name on the outer record can still leave an unnamed application inside
+it. For example, if `NatChain` names `Chain Nat`, a tail of type
+`Option (Chain Nat)` refers back to the application without the alias.
+The current extractor can reject that tail. The
+[approved design for recursive generics](../architecture/cross-language-authoring.md#portable-type-identity)
+would recognize the repeated application and preserve `NatChain`. Automatic
+names for new applications are still planned.
+
 The [installed checks](../evidence/generic-record-specializations-20261007.md) cover Node/TypeScript, C, C++, Python 3.11 and 3.12, Rust, Ruby, C#, Java, Kotlin, native PHP, WIT/WASI, and all four pinned Perl ABIs. They exercise direct record exports and nine configured specializations over record aliases, separate namespaces, lists and options.
 
 The [native Array supplement](../evidence/generic-record-array-rollout-20261009.md) adds `Box (Array Nat)`, `Array NatBox`, and `Box (Array NatBox)` on all eleven native profiles. Give each structure application its own alias, such as `ArrayBox` and `RowBox`; the array alias `BoxRow` keeps its distinct identity. These installed consumers retain all earlier direct exports and nine specializations, and exercise empty arrays, invalid members, and recovery. Both Python floors and all four pinned Perl ABIs passed locally. Hosted acceptance is tracked separately from these glibc 2.36 runs.

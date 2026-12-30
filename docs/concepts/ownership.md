@@ -39,6 +39,23 @@ with `withKey` or `withIndex` passes a live replacement back to Lean and
 returns a new owner. Dispose both owners in `finally` blocks. The original
 remains readable until you dispose it. Keep live Views in their own worker.
 
+### When to copy a collection
+
+If you need one child, read it through the View and take a snapshot before
+closing the owner. If you need every item, try one snapshot of the collection.
+It avoids a separate call for each item.
+
+In one local Node.js test with a 128-item YAML sequence, parsing and reading
+one item took 1.05 ms through a View and 1.57 ms with a copy. Reading all
+128 items through separate snapshots took 14.97 ms. Copying the result took
+1.54 ms and taking one array snapshot took 1.69 ms. These medians include
+parsing and, for Views, disposal. The best choice depends on how much of
+the result you read.
+
+The [roadmap](../roadmap.md#implementation-milestones) describes the checks
+that generated Views will need. Today the Ticket and YAML examples provide
+these helpers themselves.
+
 ## Release a prepared solver
 
 This repository-local example owns an immutable graph until the query is finished. Run it from the checkout root with the maintained Dijkstra artifacts present:

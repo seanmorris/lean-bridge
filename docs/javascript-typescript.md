@@ -727,6 +727,11 @@ Keep the scope open while reading, call `retain()` for independent use,
 or take a `snapshot()` for plain data. These helpers come from the example
 adapters. Existing generated packages keep their usual APIs.
 
+For a full scan, [compare a single collection snapshot with individual reads](concepts/ownership.md#when-to-copy-a-collection).
+The [planned dictionary and View operations](roadmap.md#implementation-milestones)
+require separate checks. An array of pairs still preserves its order and
+can contain duplicate keys.
+
 When a generated record exposes a **leased function field**, use `retain()`
 if you need the function after closing the original handle. For example, in
 the [Tariff package and its five clients](evidence/npm-function-fields-20261126.md):

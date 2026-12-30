@@ -14,6 +14,8 @@ This directory contains the reviewed architecture for moving Lean components fro
 - [Accessibility and universal composition contract](accessibility-composition.md)
 - [Generated native binding contract](native-bindings.md)
 - [Canonical binding IR](binding-ir.md)
+- [Portable type identity for recursive generics](cross-language-authoring.md#portable-type-identity)
+- [Dictionary and View implementation milestones](../roadmap.md#implementation-milestones)
 - [Component and lifecycle diagrams](diagrams.md)
 - [Architecture decisions](adr/README.md)
 - [Managed runtime target profiles](adr/23-managed-runtime-target-profiles.md)

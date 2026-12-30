@@ -14,11 +14,12 @@ The [interactive demos](../demos/) use generated npm packages. The [adoption gui
 
 The project has tested the release archives in clean applications across 17 language and runtime configurations. The [cross-language test plan](architecture/cross-language-authoring.md) lists the checks for each family of Lean types.
 
-## In progress
+## Recursive generics, dictionaries and Views
 
-### Lean compiler upgrade
-
-We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
+The [type identity design](architecture/cross-language-authoring.md#portable-type-identity)
+is approved. The implementation plan is still under review. The first step
+would be to record exactly what existing packages expose and what the
+compiler rejects today.
 
 ### Scoped Views in JavaScript and TypeScript
 
@@ -32,10 +33,34 @@ We tested installed packages in Node, Chromium, Firefox and WebKit. In the
 reusing a Ticket saved time across eight reads. For YAML, a View was faster
 for one key and a copy was faster for the whole mapping.
 
-Next, the Lean compiler needs to verify string-keyed dictionaries and
-distinguish explicitly declared dictionaries from ordinary arrays of pairs.
-Then we can generate typed View operations, check edits against the original
-Lean constraints and test each additional runtime with installed packages.
+### Implementation milestones
+
+A recursive type can refer to itself through a generic container. For
+example, a tree can hold an `Entries Tree` field. The compiler first needs
+to recognize the same tree when it follows that field. Whether to offer
+dictionary lookup on the entries is a separate decision.
+
+| Milestone | What would establish that it works |
+| --- | --- |
+| M1. Record compatibility | Rebuild existing packages and compare public names, signatures, diagnostics and receipts. Run old clients after moving the packages to a clean installation. |
+| M2. Identify concrete Lean types | Follow recursive fields back to the same type, distinguish `Chain Nat` from `Chain String` and reject unbounded expansion. |
+| M3. Preserve public names | Keep every explicit alias. Check that generated names and author overrides survive reordered imports and that reviewed interfaces agree with fresh compiler output. |
+| M4. Test copies first | Round-trip records with their wrappers intact in installed JavaScript, strict TypeScript and C clients. Check rejection, cleanup and recovery. |
+| M5. Verify dictionaries | Check string keys, equality, hashing and duplicate handling at each selected site. Ordinary arrays of pairs keep their order and duplicates. |
+| M6. Test generated Views | Verify borrowing, independent retention, snapshots, passing live values back to Lean and edits that leave the original usable. |
+| M7. Evaluate transport | Measure the cost of wrappers and test whether removing one preserves validation, limits and cleanup. Keeping the wrapper is a valid outcome. |
+| M8. Check all 17 consumer profiles | Install packages from ordinary Lean exports and independently reviewed interfaces. Record results for copies, dictionaries and Views separately in each profile. |
+
+After M4, dictionary checks, View checks and transport experiments can
+proceed independently. Editing a dictionary through a View requires both M5
+and M6. M8 can use the existing wrappers. The recursive copy limit stays at
+128 value levels. Raising it requires a separate review.
+
+## In progress
+
+### Lean compiler upgrade
+
+We’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.
 
 ### Library pilots
 
