@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "2fdd8053f6fe990fc3bd3aa99d9b363f80dcc07d",
+  "release": "398d741fb63be140ad44581e32f90aa52d88e5e7",
   "schemaVersion": 1,
   "updates": [
     {
@@ -21594,7 +21594,7 @@
       "previousSha256": "d7ec55e872ff3ebba1cb67aa5041b80588e4cebc1a51ddd7908a558f1428fd99"
     },
     {
-      "currentSha256": "0918521fc5e7d395d5cee7d903bbb830f6c40fa9ce1cb25c564348e71fd896b6",
+      "currentSha256": "5a36dd39be8d3dedb59399ea133dc481401dcefb83e3ac108c0c8b823b39ccbc",
       "edits": [
         {
           "current": "  assert.match(bootstrap, /^LEAN_ARCHIVE=lean-4\\.37\\.1-linux\\.tar\\.zst$/m);\n",
@@ -21625,6 +21625,11 @@
           "current": "    , /hash = \"sha256-3TVNjxJBTePKnFMpDHDDj0JyvW1sm2Wdok\\/TQ4hzvqE=\";/u);\n",
           "previous": "    , /hash = \"sha256-XyBp5vXbc3gPN0zLSc6OpkmqIKDOvwEWgWdEyZnOcqo=\";/u);\n",
           "start": 13721
+        },
+        {
+          "current": "  ).length - 1, 42);\n",
+          "previous": "  ).length - 1, 41);\n",
+          "start": 14441
         }
       ],
       "path": "tests/performance-ci-report.test.mjs",
