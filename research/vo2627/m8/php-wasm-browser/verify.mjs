@@ -74,8 +74,10 @@ for(const route of names)
 	assert.equal(host.php, "8.4.1");
 	assert.deepEqual(host.phpBinary, nodeHost.phpBinary);
 	assert.equal(host.page, sha256(readFileSync(join(here, "page.mjs"))));
-	// One instance for each case, as on Node.
-	assert.equal(host.instances, nodeHost.instances);
+	// One instance for each case, as on Node, and one for the check that an
+	// early error event does not decide how a run ended.
+	assert.equal(host.instances, nodeHost.instances + 1);
+	assert.deepEqual(host.earlyErrorEvent, { exit: 0, crash: null, returned: true, stdout: "ran" });
 	assert.deepEqual(host.unanswered, unanswered);
 	// The same limit of the JavaScript engine as on Node.
 	assert.deepEqual(host.freeingNestedArrays, nodeHost.freeingNestedArrays);
@@ -101,6 +103,7 @@ if(replay !== null)
 		const host = json(root, `${route}-host.json`), replayed = json(replay, `${route}-host.json`);
 		assert.deepEqual(replayed.unanswered, host.unanswered);
 		assert.deepEqual(replayed.insecureOrigin, host.insecureOrigin);
+		assert.deepEqual(replayed.earlyErrorEvent, host.earlyErrorEvent);
 		report += `; ${route} replayed in Chromium ${replayed.browser.version} in ${replayed.seconds} s`;
 		if(replayed.phpBinary.sha256 !== host.phpBinary.sha256) report += ", another PHP binary";
 		if(JSON.stringify(replayed.freeingNestedArrays) !== JSON.stringify(host.freeingNestedArrays)) report += `, nested arrays: ${JSON.stringify(replayed.freeingNestedArrays)}`;

@@ -17,6 +17,9 @@ const requested = [];
 let php = null, stdout = "", escape = null;
 
 const describe = error => error instanceof Error ? `${error.name}: ${error.message}` : `${error?.name ?? typeof error}: ${error?.message ?? ""}`;
+const pause = milliseconds => new Promise(accept => {
+	globalThis.setTimeout(accept, milliseconds);
+});
 // PHP-Wasm resumes a suspended dl() from a callback of its own. An error
 // there reaches no promise of ours, only the window. While a run waits,
 // these hand such an error to it.
@@ -66,23 +69,29 @@ globalThis.voStart = async ({ runtime, startup, lazy, files }) => {
 /**
  * Run PHP code and return what it printed and how the run ended.
  *
+ * A failing run can announce itself twice: its own promise rejects, and
+ * PhpWeb awaits the same run under its lock, where the rejection is handled
+ * by nobody and reaches the window as an event. Which comes first is a
+ * matter of timing. So the run's own promise decides. After an error event
+ * it gets two seconds to settle, and `returned` says whether it did.
+ *
  * @param code - PHP source, with its opening tag.
  */
 globalThis.voRun = async code => {
 	stdout = "";
-	let exit = null, crash = null, escaped = false;
-	const outside = new Promise((accept, reject) => {
+	let outside = null;
+	const arrived = new Promise(accept => {
 		escape = error => {
-			escaped = true;
-			reject(error);
+			outside ??= describe(error);
+			accept();
 		};
 	});
-	try
-	{ exit = await Promise.race([php.run(code), outside]); }
-	catch(error)
-	{ crash = describe(error); }
+	const run = php.run(code).then(exit => ({ exit, crash: null }), error => ({ exit: null, crash: describe(error) }));
+	const afterEvent = arrived.then(() => Promise.race([run, pause(2000).then(() => null)]));
+	const settled = await Promise.race([run, afterEvent]);
 	escape = null;
-	return { exit, crash, escaped, stdout, requested: [...requested] };
+	const result = settled ?? { exit: null, crash: outside };
+	return { ...result, returned: settled !== null, stdout, requested: [...requested] };
 };
 
 /**

@@ -15,9 +15,9 @@
     "name": "e31ec3faf3e2323a2b4a448342b50307765b8217.wasm",
     "sha256": "66b6a6f127e984215d792b676d12bcbb6dd5c3bd09409ca2599a929f77634df0"
   },
-  "page": "3ec8067316f7dacbe9b253f762a37191f25e840954259488cd730110a6aeff18",
+  "page": "11eaee6ada80ae27a34007e6dacd3c9ca0d4a1eeadf69ce03bd8c139c03f72a9",
   "php": "8.4.1",
-  "instances": 45,
+  "instances": 46,
   "unanswered": [
     "/php-wasm/php8.4-vo_copies.so",
     "/php-wasm/php8.4-vo_copies.so.so",
@@ -28,12 +28,18 @@
     "secureContext": false,
     "outcome": "TypeError: Cannot read properties of undefined (reading 'request')"
   },
-  "seconds": 214,
+  "earlyErrorEvent": {
+    "exit": 0,
+    "crash": null,
+    "returned": true,
+    "stdout": "ran"
+  },
+  "seconds": 164,
   "suiteMilliseconds": {
-    "copies": 52163,
-    "dictionaries": 14452,
-    "integers": 14103,
-    "views": 16965
+    "copies": 38490,
+    "dictionaries": 11148,
+    "integers": 10974,
+    "views": 15848
   },
   "freeingNestedArrays": {
     "2000": "freed",

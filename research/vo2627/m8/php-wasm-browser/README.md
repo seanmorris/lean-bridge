@@ -20,7 +20,7 @@ So everything `../php-wasm/README.md` reports for Node holds in this browser: th
 | `faults.php` with `after.php` | 12 abrupt ends, each asked again in the next run and after a refresh | | |
 | `facts.php` | once before and once after a refresh | | |
 
-Each run is a new browser context, a new page, and a new PHP-Wasm instance: 45 for each route, and one more page over plain `http`. The four callers in the first rows ran with only the extension they need registered, and the harness requires one report from all four runs. The records are [ordinary](evidence/ordinary.json) and [reviewed](evidence/reviewed.json). [`verify.mjs`](verify.mjs) requires each to equal `../php-wasm/evidence/ROUTE.json` byte for byte, and `../php-wasm/verify.mjs` checks that record value by value.
+Each run is a new browser context, a new page, and a new PHP-Wasm instance: 45 for each route, as on Node. Two more pages check the harness itself and the plain `http` case, both described below. The four callers in the first rows ran with only the extension they need registered, and the harness requires one report from all four runs. The records are [ordinary](evidence/ordinary.json) and [reviewed](evidence/reviewed.json). [`verify.mjs`](verify.mjs) requires each to equal `../php-wasm/evidence/ROUTE.json` byte for byte, and `../php-wasm/verify.mjs` checks that record value by value.
 
 ## How it runs
 
@@ -61,9 +61,10 @@ A new context worked in every case that left PHP running.
 - **A secure context is required.** `PhpWeb` takes a lock from `navigator.locks` for every run. The same page over plain `http` is no secure context: the instance starts, and the first `run` fails with `TypeError: Cannot read properties of undefined (reading 'request')`. The page of every other case had an `https` origin.
 - **Cross-origin isolation is not required.** The page had `crossOriginIsolated` false.
 - **An extension that is not registered is looked for over the network.** Asking for the absent half made PHP-Wasm request `php8.4-vo_views.so` and `php8.4-vo_views.so.so` beside the `php-wasm` package. Both were answered 404, and the client then raised `Cannot load the views extension`. These four requests, two for each half, are the only ones the origin could not answer.
-- **The lost instance.** `dl()` inside a visit block ends the run with an error event of the window and not with a rejected promise. `page.mjs` listens for it while a run waits. The run's own promise had not settled when the error arrived, so the harness asks nothing more of that page.
+- **A failing run can announce itself twice.** `PhpWeb` awaits each run under its lock. When a run's promise rejects, that second await rejects too, nobody handles it, and the window gets an `unhandledrejection` event with the same error. Which of the two a page sees first is a matter of timing. Codex's replay of an earlier revision of this harness showed it: one cell of the terminated-instance case came out differently on his machine. [`page.mjs`](page.mjs) now lets the run's own promise decide and gives it two seconds after an error event. Each replay also checks this directly: it sends the window an error event while a good run is under way, and the run must still return its output.
+- **The lost instance.** `dl()` inside a visit block is the case where only the event arrives. The run's own promise had not settled two seconds later, so the harness asks nothing more of that page.
 - **The deep-array limit is the same here.** An array 2,000 levels deep was freed. One 20,000 levels deep ended the run with `RangeError: Maximum call stack size exceeded`.
-- **Time.** The recorded routes took 139 and 214 seconds here, against 69 and 62 on Node. The machine is shared: three earlier Chromium runs of a route took 128 to 143 seconds. Each `run` through `PhpWeb` takes the lock and syncs its file system with IndexedDB.
+- **Time.** The recorded routes took 179 and 164 seconds here, against 69 and 62 on Node. The machine is shared: other Chromium runs of a route took 128 to 286 seconds. Each `run` through `PhpWeb` takes the lock and syncs its file system with IndexedDB.
 
 ## Limitations
 
@@ -85,6 +86,6 @@ A new context worked in every case that left PHP running.
 PHP_WASM=/app/build/vo1224-gauge-replay.E03HUMTF/node_modules/php-wasm bash run.sh replay
 ```
 
-It reads `ARCHIVES` (default `/app/build/vo2642-php-wasm/archives`), `TOOLS_ROOT` (the directory whose `node_modules` holds Playwright, default `/app`), `PLAYWRIGHT_BROWSERS_PATH` (default `TOOLS_ROOT/.toolchains/playwright`), `NODE`, and `WORK`. The two installed packages need 25 MB. Chromium's profile goes to a new directory under `/tmp`, which the replay removes. Core dumps are off.
+It reads `ARCHIVES` (default `/app/build/vo2642-php-wasm/archives`), `TOOLS_ROOT` (the directory whose `node_modules` holds Playwright, default `/app`), `PLAYWRIGHT_BROWSERS_PATH` (default `TOOLS_ROOT/.toolchains/playwright`, also used when the given directory lacks the Chromium this Playwright wants), `NODE`, and `WORK`. The two installed packages need 25 MB. Chromium's profile goes to a new directory under `/tmp`, which the replay removes. Core dumps are off.
 
 No binary is stored here.

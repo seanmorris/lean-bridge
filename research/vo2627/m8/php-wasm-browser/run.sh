@@ -10,8 +10,9 @@
 #               Default /app/build/vo2642-php-wasm/archives.
 #   PHP_WASM    the directory of the php-wasm 0.1.0 npm package.
 #   TOOLS_ROOT  the directory whose node_modules holds Playwright. Default /app.
-#   PLAYWRIGHT_BROWSERS_PATH  where Playwright's Chromium is installed.
-#               Default TOOLS_ROOT/.toolchains/playwright.
+#   PLAYWRIGHT_BROWSERS_PATH  where Playwright's Chromium is installed. A
+#               value without the Chromium this Playwright wants is replaced
+#               by TOOLS_ROOT/.toolchains/playwright, which is also the default.
 #   NODE        the Node executable. Default node.
 #   WORK        where to install. Default a new directory under /var/tmp,
 #               removed afterwards. Two installed packages need 25 MB.
@@ -35,7 +36,17 @@ if [[ $mode == check ]]; then exit 0; fi
 archives=${ARCHIVES:-/app/build/vo2642-php-wasm/archives}
 : "${PHP_WASM:?Set PHP_WASM to the directory of the php-wasm 0.1.0 npm package}"
 export PHP_WASM TOOLS_ROOT=${TOOLS_ROOT:-/app}
-export PLAYWRIGHT_BROWSERS_PATH=${PLAYWRIGHT_BROWSERS_PATH:-$TOOLS_ROOT/.toolchains/playwright}
+# Some containers preset this variable to the browsers of another Playwright.
+# Ask this Playwright where its Chromium would be, and look there.
+has_chromium() {
+  PLAYWRIGHT_BROWSERS_PATH=$1 "$node" -e 'const { createRequire } = require("node:module");
+const path = createRequire(process.argv[1] + "/package.json")("playwright").chromium.executablePath();
+process.exit(require("node:fs").existsSync(path) ? 0 : 1);' "$TOOLS_ROOT"
+}
+browsers=${PLAYWRIGHT_BROWSERS_PATH:-$TOOLS_ROOT/.toolchains/playwright}
+has_chromium "$browsers" || browsers=$TOOLS_ROOT/.toolchains/playwright
+has_chromium "$browsers" || { echo "No Chromium for this Playwright under $browsers" >&2; exit 2; }
+export PLAYWRIGHT_BROWSERS_PATH=$browsers
 if [[ -n ${WORK:-} ]]; then
   work=$WORK
   mkdir "$work"
@@ -44,6 +55,8 @@ else
 fi
 # A short path: Chromium puts a socket under it.
 profile=$(mktemp -d /tmp/vo2651-web.XXXXXX)
+# Only the two directories this run made itself are removed. /tmp can be
+# shared with other containers, and another run's profile looks the same.
 cleanup() { rm -rf -- "$profile"; if [[ -z ${WORK:-} ]]; then rm -rf -- "$work"; fi; }
 trap cleanup EXIT
 export TMPDIR=$profile PYTHONDONTWRITEBYTECODE=1

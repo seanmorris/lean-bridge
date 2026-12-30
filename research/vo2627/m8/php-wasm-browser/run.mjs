@@ -125,8 +125,8 @@ async function start({ startup = [], lazy = [] })
 			session.lost = true;
 			return { exit: null, crash: `${error.name}: ${error.message}`, stdout: "", lines: [] };
 		}
-		// A run that ended through the window's error event never returns.
-		if(result.escaped) session.lost = true;
+		// A run whose own promise never settled holds PhpWeb's lock for good.
+		if(!result.returned) session.lost = true;
 		session.requested = result.requested;
 		const lines = result.stdout.split("\n").filter(line => line.startsWith("{")).map(parse).filter(Boolean);
 		return { exit: result.exit, crash: result.crash, stdout: result.stdout, lines };
@@ -141,6 +141,14 @@ async function start({ startup = [], lazy = [] })
 		catch(error)
 		{ return `${error.name}: ${error.message}`; }
 	};
+	// Start a run that succeeds, and send the window an error event before
+	// the run can settle.
+	session.early = () => within(page.evaluate(() => {
+		const run = globalThis.voRun("<?php echo 'ran';");
+		const error = new Error("early event");
+		globalThis.dispatchEvent(new globalThis.ErrorEvent("error", { error, message: error.message }));
+		return run.then(({ exit, crash, returned, stdout }) => ({ exit, crash, returned, stdout }));
+	}), 60);
 	session.refresh = () => within(page.evaluate(() => globalThis.voRefresh()), 120);
 	session.close = () => context.close();
 	return session;
@@ -321,6 +329,15 @@ for(const levels of [2000, 20000])
 	await session.close();
 }
 
+// An error event that reaches the window before a run's own promise has
+// settled must not decide how that run ended.
+const early = {};
+{
+	const session = await start({});
+	Object.assign(early, await session.early());
+	await session.close();
+}
+
 // PhpWeb takes a lock from navigator.locks, which a page has only in a
 // secure context. The same page over plain http shows what happens without.
 const insecure = { secureContext: null, outcome: null };
@@ -373,6 +390,7 @@ const hostRecord = {
 	, instances: facts.instances
 	, unanswered: [...facts.missed].sort()
 	, insecureOrigin: insecure
+	, earlyErrorEvent: early
 	, seconds: Math.round((Date.now() - started) / 1000)
 	, suiteMilliseconds: times
 	, freeingNestedArrays: deep
