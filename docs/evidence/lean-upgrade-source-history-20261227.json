@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "081bd2973fec29c320277b6907797134d21502f5",
+  "release": "e23bdac529a0187d1d583440f2919c3b855a3aa2",
   "schemaVersion": 1,
   "updates": [
     {
@@ -23315,6 +23315,23 @@
       ],
       "path": "tests/recursive-checked-records.test.mjs",
       "previousSha256": "432b87a8bdaf53a17faa5d84740844eda29262e0f43ccaf1674c56138fe02e10"
+    },
+    {
+      "currentSha256": "1c10890e1b847f1446bb2bd447b52cbc8aa99b47d6d3c12506c8fe3c24937c5e",
+      "edits": [
+        {
+          "current": "function ownershipExamples(markdown)\n{\n\tconst section = heading => {\n\t\tconst matches = markdown.split(/^## /mu).filter(part => part.startsWith(heading + '\\n'));\n\t\tassert.equal(matches.length, 1, heading);\n\t\tconst examples = blocks(matches[0], 'js');\n\t\tassert.equal(examples.length, 1, heading);\n\t\treturn examples[0];\n\t};\n\tconst browser = section('Browser View sessions');\n\tconst solver = section('Release a prepared solver');\n\tassert.deepEqual(blocks(markdown, 'js').sort(), [browser, solver].sort());\n\treturn { browser, solver };\n}\n\n// The installed browser suite runs this module in each engine with a real Wasm package.\ntest('the browser View example imports the installed package and parses as a module', async () => {\n\tconst { browser } = ownershipExamples(await text('docs/concepts/ownership.md'));\n\tassert.match(browser, /^import \\{ open \\} from [\"']@vo\\/browser-probe[\"'];/u);\n\tconst result = spawnSync(process.execPath, ['--input-type=module', '--check'], {\n\t\tcwd: root, input: browser, encoding: 'utf8', timeout: 30000\n\t});\n\tassert.ifError(result.error);\n\tassert.equal(result.status, 0, result.stderr);\n});\n\n",
+          "previous": "",
+          "start": 8381
+        },
+        {
+          "current": "\t\tif(name !== 'ownership') assert.equal(examples.length, 1);\n\t\tconst example = name === 'ownership' ? ownershipExamples(markdown).solver : examples[0];\n\t\tconst source = example.replace(/'\\.\\/(demos\\/[a-z-]+\\/runtime\\.mjs)'/gu,\n",
+          "previous": "\t\tassert.equal(examples.length, 1);\n\t\tconst source = examples[0].replace(/'\\.\\/(demos\\/[a-z-]+\\/runtime\\.mjs)'/gu,\n",
+          "start": 9835
+        }
+      ],
+      "path": "tests/reference-documentation.test.mjs",
+      "previousSha256": "a84234e0e724e16d178c1e1c0895d8bc0adcc8f1ed75951ce4129e8a01639f7a"
     },
     {
       "currentSha256": "cce0c2dba57b19fab0a4249bc98ef5f0f4625e9e88f1b853e31bb2e2b6079ecb",
