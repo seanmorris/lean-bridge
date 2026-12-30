@@ -83,6 +83,36 @@ The installed clients tested these lifetimes with both authoring routes.
 See the [native installation results](../roadmap.md#native-installation-checks)
 for the scope of the experiment.
 
+## Python View sessions
+
+The [experimental Python wheels](../roadmap.md#installed-python-wheels)
+expose `Session` in `lean_probe.views`. Open a session and use its Views
+on the main thread of the main interpreter. A session owns all its live
+handles. Even a retained child expires when the session closes.
+
+```python
+from lean_probe import TreeChildren, TreeLeaf
+from lean_probe.views import Session
+
+with Session() as session:
+    with session.tree(TreeChildren((TreeLeaf(17),))) as root:
+        with root.child(0) as child:
+            kept = child.retain()
+    with kept:
+        result = kept.snapshot()
+
+assert result == TreeLeaf(17)
+```
+
+Use `with` or `close()` for predictable cleanup. If another thread drops
+the last reference, the package queues the release for the main thread.
+The next session operation drains that queue. You can also call
+`lean_probe.views.collect()` on the main thread. A callback exception
+returns to the caller after the native visit releases its pin.
+
+The client rejects calls in a subinterpreter or a forked child. To send
+the value to another process, take a snapshot and start a fresh interpreter.
+
 ## Wasmtime sessions
 
 In the experimental WIT/WASI client, open a session on the thread that
