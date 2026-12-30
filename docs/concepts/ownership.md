@@ -36,6 +36,7 @@ session or runtime. A snapshot survives the end of the session.
 These experimental APIs vary by language. Use the guide for your caller.
 
 - [JavaScript and TypeScript](#borrow-a-child-view) and [workers](#keep-a-view-in-its-worker)
+- [Browser pages, React, and dedicated workers](#browser-view-sessions)
 - [C, C++, and Rust](#native-view-lifetimes)
 - [Python](#python-view-sessions), [Ruby](#ruby-view-sessions), and [Perl](#perl-view-sessions)
 - [.NET, Java, and Kotlin](#managed-view-sessions)
@@ -277,6 +278,43 @@ before making another call or closing the session. Reentry returns
 
 The [installation checks](../roadmap.md#wit-and-wasmtime) cover resource
 transfer, expired children, and cleanup after failed calls.
+
+## Browser View sessions
+
+In the [installed browser experiment](../roadmap.md#installed-browser-package),
+`open()` starts a private Wasm instance for both copies and live Views.
+This example keeps the tree in Lean while it reads the first child.
+The snapshot stays usable after the session closes.
+
+```js
+import { open } from "@vo/browser-probe";
+
+const { views } = await open();
+let result;
+try {
+    const root = await views.tree({
+        kind: "children",
+        xs: [{ kind: "leaf", n: 17n }]
+    });
+    const child = await root.child(0);
+    result = await child.snapshot();
+    await child.close();
+    await root.close();
+} finally {
+    await views.close();
+}
+console.log(result.n); // 17n
+```
+
+Call `await child.retain()` before closing the root if you still need a
+live child in the same session. A retained View still belongs to that
+Wasm instance. To send the result to a worker, use `postMessage(result)`.
+The browser refuses to clone the live handle. In React, close the old
+session during effect cleanup and ignore any late result from it.
+
+Use plain data for dictionary inputs. The browser adapter checks
+property descriptors and rejects getters without invoking them.
+A JavaScript Proxy can run its own traps during that check.
 
 ## Keep a View in its worker
 

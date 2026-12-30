@@ -22,8 +22,9 @@ dictionary, and live View checks in Node.js, strict TypeScript, C11,
 C++20, Rust, Python, Ruby, Perl, .NET, Java, Kotlin, and WIT/WASI through
 Wasmtime. These experiments leave existing release APIs and installation instructions unchanged.
 
-Generated Ticket and YAML companions passed browser, React, and
-dedicated worker checks in Chromium, Firefox, and WebKit. The installation
+The installed Wasm package passed the recursive tree and dictionary
+tests in a browser page, a React component, and a dedicated worker.
+Chromium, Firefox, and WebKit ran both authoring routes. The installation
 review tracks copies, dictionaries, and live Views separately for each of
 17 profiles on two authoring routes.
 
@@ -60,6 +61,24 @@ its handles, a replacement worker returned the expected value.
 The [ownership guide](concepts/ownership.md#keep-a-view-in-its-worker)
 explains how cancellation and cleanup work.
 
+### Installed browser package
+
+The [browser View example](concepts/ownership.md#browser-view-sessions)
+reads a child from a recursive tree. The installed npm package runs
+the Lean code in WebAssembly. Each authoring route produced identical
+archives in two clean builds.
+
+Each page, React component, and worker tested 26 copy operations,
+5 dictionary operations, and 7 live View sites. Each run ended with
+zero live handles and no outstanding copy allocations. All three
+engines refused an altered Wasm file before initialization.
+
+The React test closed the old session on remount and rendered only the
+current result. The worker test sent a snapshot to the page, terminated
+the worker with an open root, and ran the suites in a new worker.
+Browser reflection can invoke Proxy traps. Use plain records and arrays
+for dictionary inputs.
+
 ### Native installation checks
 
 The C, C++, and Rust callers exercised 26 copy operations, the selected
@@ -69,8 +88,7 @@ libraries shared one Lean runtime. Both ordinary exports and reviewed
 interfaces passed these checks on Linux x86-64.
 
 The [ownership guide](concepts/ownership.md#native-view-lifetimes)
-shows when a child needs its own owner. The remaining profiles need their
-own installation evidence. The review also tracks recovery from faults,
+shows when a child needs its own owner. The review also tracks recovery from faults,
 cleanup, and performance for each host.
 
 ### Installed Python wheels
@@ -155,7 +173,7 @@ entries by key depends on a separate choice by the author.
 | M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
 | M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React, and worker tests in three browser engines. |
 | M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. The packages retain the wrappers and the limit of 128 value levels. |
-| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, Python, Ruby, Perl, .NET, Java, Kotlin, and WIT/WASI passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
+| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, Python, Ruby, Perl, .NET, Java, Kotlin, and WIT/WASI passed the first installation checks on both routes. The browser, React, and worker callers passed all three suites. PHP-Wasm still needs the full installed suites. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
 
 Two native builds of each route produced identical archives with the
 same toolchain. The tests ran offline after the build directories were
