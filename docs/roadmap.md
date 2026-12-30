@@ -19,13 +19,16 @@ The project has tested the release archives in clean applications across 17 lang
 On 30 December 2026, Sean approved the [type identity design](architecture/cross-language-authoring.md#portable-type-identity)
 and implementation plan. On Linux x86-64, local builds passed copy,
 dictionary, and live View checks in Node.js, strict TypeScript, C11,
-C++20, Rust, Python, and WIT/WASI through Wasmtime. These experiments leave
+C++20, Rust, Python, Ruby, Perl, and WIT/WASI through Wasmtime. These experiments leave
 existing release APIs and installation instructions unchanged.
 
 Generated Ticket and YAML companions passed browser, React, and
 dedicated worker checks in Chromium, Firefox, and WebKit. The installation
 review tracks copies, dictionaries, and live Views separately for each of
 17 profiles on two authoring routes.
+
+The [View objects guide](concepts/ownership.md#view-objects) explains
+when a child expires, how to retain it, and when to take a snapshot.
 
 ### Scoped Views in JavaScript and TypeScript
 
@@ -86,6 +89,26 @@ survived, and a callback could raise an exception without leaving a View
 pinned. The [ownership guide](concepts/ownership.md#python-view-sessions)
 covers cleanup and thread restrictions in these experimental wheels.
 
+### Installed Ruby and Perl packages
+
+The [Ruby gem](concepts/ownership.md#ruby-view-sessions) passed 2,323
+checks per route and library order on Ruby 3.3.12 and 3.1.2. Its Fiddle
+binding depends on the Linux x86-64 calling convention for View tokens.
+The gem keeps the libraries loaded. In the original shutdown test, all
+600 processes using the gem exited normally. In a control that unloaded
+the libraries, 112 of 600 processes ended with a signal.
+
+The [Perl distribution](concepts/ownership.md#perl-view-sessions)
+passed 493 checks per route and library order on threaded and unthreaded
+builds of Perl 5.36.3 and 5.38.2. Those versions are compatibility test
+targets. The installer compiled the XS adapter against each interpreter,
+removed the build tree, and moved the installation before running the
+client. A separate shutdown test verified that calling `exit` inside
+a visit callback left the session free to close.
+
+Both packages use the installed Linux SDK. Each exercised 26 copy
+operations, 5 dictionary operations, and 7 live View sites.
+
 ### WIT and Wasmtime
 
 The installed WIT/WASI component uses native Lean imports on Linux x86-64.
@@ -115,7 +138,7 @@ entries by key depends on a separate choice by the author.
 | M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
 | M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React, and worker tests in three browser engines. |
 | M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. The packages retain the wrappers and the limit of 128 value levels. |
-| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, Python, and WIT/WASI passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
+| M8. Check all 17 consumer profiles | In progress | C, C++, Rust, Python, Ruby, Perl, and WIT/WASI passed the first installation checks on both routes. PHP FFI passed copy and dictionary checks. Calling `exit` inside a visit callback can leave a View pinned. The full review covers 34 combinations of profile and route. |
 
 Two native builds of each route produced identical archives with the
 same toolchain. The tests ran offline after the build directories were

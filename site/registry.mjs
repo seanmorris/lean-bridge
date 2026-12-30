@@ -235,7 +235,7 @@ export const docPages = Object.freeze([
 		, group: 'Concepts'
 		, searchAliases: {
 			'shared-runtime': ['Shared runtime', 'Composition', 'Combine packages']
-			, ownership: ['Ownership', 'Cleanup', 'Dispose']
+			, ownership: ['Ownership', 'Cleanup', 'Dispose', 'View', 'Views', 'View objects', 'Child View', 'Live Views']
 			, 'dijkstra-explained': ['Dijkstra', 'Shortest path', 'CSR']
 			, 'flood-fill-explained': ['Flood fill', 'Capability closure', 'Reachability']
 		}[id]
