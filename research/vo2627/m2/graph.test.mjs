@@ -343,11 +343,12 @@ test("a deep chain and one large recursive group need no call stack", () => {
 
 test("each input property is read once and results are independent copies", () => {
 	const reads = { id: 0, edges: 0, flags: 0 };
-	const shifting = {
-		get id() { return reads.id++ ? "changed" : "a"; }
-		, get edges() { return reads.edges++ ? [{ kind: "alias", label: "x", to: "a" }] : []; }
-		, get flags() { return reads.flags++ ? ["late"] : ["first"]; }
-	};
+	// Each property answers correctly on its first read and differently afterwards.
+	const shifting = Object.defineProperties({}, {
+		id: { get: () => reads.id++ ? "changed" : "a" }
+		, edges: { get: () => reads.edges++ ? [{ kind: "alias", label: "x", to: "a" }] : [] }
+		, flags: { get: () => reads.flags++ ? ["late"] : ["first"] }
+	});
 	const result = analyzeGraph({ nodes: [shifting], roots: ["a"] });
 	assert.deepEqual(reads, { id: 1, edges: 1, flags: 1 });
 	assert.deepEqual(result, { components: [["a"]], obligations: [{ id: "a", flags: ["first"] }] });
@@ -477,7 +478,7 @@ test("oversized values stop at the work limit before their members are read", ()
 	assert.throws(() => assertAcyclicValue([new Map(Array.from({ length: 6 }, (_, i) => [i, i]))], limit)
 		, error => error.code === "work-limit" && error.path === "$[0]");
 	// A getter that returns a fresh object on every read never closes a cycle; the budget ends it.
-	const fresh = () => ({ pad: 1, get more() { return fresh(); } });
+	const fresh = () => Object.defineProperty({ pad: 1 }, "more", { enumerable: true, get: () => fresh() });
 	assert.throws(() => assertAcyclicValue(fresh(), { maxWork: 50 })
 		, error => error.code === "work-limit" && error.path.startsWith("$.more.more"));
 });

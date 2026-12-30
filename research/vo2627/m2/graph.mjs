@@ -326,7 +326,7 @@ const openValue = value => {
 		const count = Object.getOwnPropertyDescriptor(keyed ? Map.prototype : Set.prototype, "size").get.call(value);
 		const entries = (keyed ? Map.prototype.entries : Set.prototype.values).call(value);
 		let i = 0, held;
-		return { size: keyed ? count * 2 : count, next: () => {
+		const next = () => {
 			if(held !== undefined)
 			{
 				const item = [`<value ${i++}>`, held[0]];
@@ -338,15 +338,17 @@ const openValue = value => {
 			if(!keyed) return [`<member ${i++}>`, step.value];
 			held = [step.value[1]];
 			return [`<key ${i}>`, step.value[0]];
-		} };
+		};
+		return { size: keyed ? count * 2 : count, next };
 	}
 	const keys = Object.keys(value), size = keys.length;
 	let i = 0;
-	return { size, next: () => {
+	const next = () => {
 		if(i >= size) return undefined;
 		const key = keys[i++];
 		return [keySegment(key), value[key]];
-	} };
+	};
+	return { size, next };
 };
 
 /**
