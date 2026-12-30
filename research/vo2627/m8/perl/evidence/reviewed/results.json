@@ -1,0 +1,336 @@
+{
+  "cc": "12.2.0",
+  "libc": "2.39",
+  "release": "df2592588846d10fb3c6d39cedb066a27849b00e6a4fdbd70157915529f71b27",
+  "route": "reviewed",
+  "runs": [
+    {
+      "arch": "x86_64-linux-thread-multi",
+      "executable": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+      "first": "copies",
+      "libc": "2.39",
+      "order": [
+        "copies",
+        "views"
+      ],
+      "perl": "5.36.3-threaded",
+      "shutdown": [
+        "return",
+        "exit"
+      ],
+      "suites": {
+        "copies": {
+          "allocationFailures": 3,
+          "checks": 114,
+          "operations": 26,
+          "rejected": 36
+        },
+        "dictionaries": {
+          "checks": 110,
+          "distinctKeys": 18,
+          "operations": 5,
+          "rejected": 50
+        },
+        "isolation": {
+          "checks": 9,
+          "collected": 100,
+          "fork": "refused",
+          "rejected": 1,
+          "thread": "refused"
+        },
+        "views": {
+          "checks": 260,
+          "rejected": 64,
+          "sites": 7
+        }
+      }
+    },
+    {
+      "arch": "x86_64-linux-thread-multi",
+      "executable": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+      "first": "views",
+      "libc": "2.39",
+      "order": [
+        "views",
+        "copies"
+      ],
+      "perl": "5.36.3-threaded",
+      "shutdown": [
+        "return",
+        "exit"
+      ],
+      "suites": {
+        "copies": {
+          "allocationFailures": 3,
+          "checks": 114,
+          "operations": 26,
+          "rejected": 36
+        },
+        "dictionaries": {
+          "checks": 110,
+          "distinctKeys": 18,
+          "operations": 5,
+          "rejected": 50
+        },
+        "isolation": {
+          "checks": 9,
+          "collected": 100,
+          "fork": "refused",
+          "rejected": 1,
+          "thread": "refused"
+        },
+        "views": {
+          "checks": 260,
+          "rejected": 64,
+          "sites": 7
+        }
+      }
+    },
+    {
+      "arch": "x86_64-linux",
+      "executable": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+      "first": "copies",
+      "libc": "2.39",
+      "order": [
+        "copies",
+        "views"
+      ],
+      "perl": "5.36.3-unthreaded",
+      "shutdown": [
+        "return",
+        "exit"
+      ],
+      "suites": {
+        "copies": {
+          "allocationFailures": 3,
+          "checks": 114,
+          "operations": 26,
+          "rejected": 36
+        },
+        "dictionaries": {
+          "checks": 110,
+          "distinctKeys": 18,
+          "operations": 5,
+          "rejected": 50
+        },
+        "isolation": {
+          "checks": 9,
+          "collected": 100,
+          "fork": "refused",
+          "rejected": 1,
+          "thread": "unthreaded"
+        },
+        "views": {
+          "checks": 260,
+          "rejected": 64,
+          "sites": 7
+        }
+      }
+    },
+    {
+      "arch": "x86_64-linux",
+      "executable": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+      "first": "views",
+      "libc": "2.39",
+      "order": [
+        "views",
+        "copies"
+      ],
+      "perl": "5.36.3-unthreaded",
+      "shutdown": [
+        "return",
+        "exit"
+      ],
+      "suites": {
+        "copies": {
+          "allocationFailures": 3,
+          "checks": 114,
+          "operations": 26,
+          "rejected": 36
+        },
+        "dictionaries": {
+          "checks": 110,
+          "distinctKeys": 18,
+          "operations": 5,
+          "rejected": 50
+        },
+        "isolation": {
+          "checks": 9,
+          "collected": 100,
+          "fork": "refused",
+          "rejected": 1,
+          "thread": "unthreaded"
+        },
+        "views": {
+          "checks": 260,
+          "rejected": 64,
+          "sites": 7
+        }
+      }
+    },
+    {
+      "arch": "x86_64-linux-thread-multi",
+      "executable": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+      "first": "copies",
+      "libc": "2.39",
+      "order": [
+        "copies",
+        "views"
+      ],
+      "perl": "5.38.2-threaded",
+      "shutdown": [
+        "return",
+        "exit"
+      ],
+      "suites": {
+        "copies": {
+          "allocationFailures": 3,
+          "checks": 114,
+          "operations": 26,
+          "rejected": 36
+        },
+        "dictionaries": {
+          "checks": 110,
+          "distinctKeys": 18,
+          "operations": 5,
+          "rejected": 50
+        },
+        "isolation": {
+          "checks": 9,
+          "collected": 100,
+          "fork": "refused",
+          "rejected": 1,
+          "thread": "refused"
+        },
+        "views": {
+          "checks": 260,
+          "rejected": 64,
+          "sites": 7
+        }
+      }
+    },
+    {
+      "arch": "x86_64-linux-thread-multi",
+      "executable": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+      "first": "views",
+      "libc": "2.39",
+      "order": [
+        "views",
+        "copies"
+      ],
+      "perl": "5.38.2-threaded",
+      "shutdown": [
+        "return",
+        "exit"
+      ],
+      "suites": {
+        "copies": {
+          "allocationFailures": 3,
+          "checks": 114,
+          "operations": 26,
+          "rejected": 36
+        },
+        "dictionaries": {
+          "checks": 110,
+          "distinctKeys": 18,
+          "operations": 5,
+          "rejected": 50
+        },
+        "isolation": {
+          "checks": 9,
+          "collected": 100,
+          "fork": "refused",
+          "rejected": 1,
+          "thread": "refused"
+        },
+        "views": {
+          "checks": 260,
+          "rejected": 64,
+          "sites": 7
+        }
+      }
+    },
+    {
+      "arch": "x86_64-linux",
+      "executable": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+      "first": "copies",
+      "libc": "2.39",
+      "order": [
+        "copies",
+        "views"
+      ],
+      "perl": "5.38.2-unthreaded",
+      "shutdown": [
+        "return",
+        "exit"
+      ],
+      "suites": {
+        "copies": {
+          "allocationFailures": 3,
+          "checks": 114,
+          "operations": 26,
+          "rejected": 36
+        },
+        "dictionaries": {
+          "checks": 110,
+          "distinctKeys": 18,
+          "operations": 5,
+          "rejected": 50
+        },
+        "isolation": {
+          "checks": 9,
+          "collected": 100,
+          "fork": "refused",
+          "rejected": 1,
+          "thread": "unthreaded"
+        },
+        "views": {
+          "checks": 260,
+          "rejected": 64,
+          "sites": 7
+        }
+      }
+    },
+    {
+      "arch": "x86_64-linux",
+      "executable": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+      "first": "views",
+      "libc": "2.39",
+      "order": [
+        "views",
+        "copies"
+      ],
+      "perl": "5.38.2-unthreaded",
+      "shutdown": [
+        "return",
+        "exit"
+      ],
+      "suites": {
+        "copies": {
+          "allocationFailures": 3,
+          "checks": 114,
+          "operations": 26,
+          "rejected": 36
+        },
+        "dictionaries": {
+          "checks": 110,
+          "distinctKeys": 18,
+          "operations": 5,
+          "rejected": 50
+        },
+        "isolation": {
+          "checks": 9,
+          "collected": 100,
+          "fork": "refused",
+          "rejected": 1,
+          "thread": "unthreaded"
+        },
+        "views": {
+          "checks": 260,
+          "rejected": 64,
+          "sites": 7
+        }
+      }
+    }
+  ]
+}
