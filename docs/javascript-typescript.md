@@ -734,6 +734,13 @@ result. A regular array of pairs keeps its order and duplicate keys.
 The experimental View package checks each edit and returns a new owner.
 Existing npm packages continue to expose their documented operations.
 
+The [generated browser experiment](roadmap.md#generated-browser-companions)
+uses separate companions for the installed Ticket and YAML Wasm packages.
+It checks each operation against the component's type and lifetime records.
+The worker client exposes asynchronous methods and keeps resources in
+their [original worker](concepts/ownership.md#keep-a-view-in-its-worker).
+Both ordinary and reviewed inputs passed the three-engine tests.
+
 When a generated record exposes a **leased function field**, use `retain()`
 if you need the function after closing the original handle. For example, in
 the [Tariff package and its five clients](evidence/npm-function-fields-20261126.md):

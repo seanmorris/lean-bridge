@@ -22,8 +22,10 @@ on Linux x86-64 have passed the copy, dictionary and live View checks in
 Node.js, strict TypeScript and C11. The packages are experimental. Existing
 release APIs and installation instructions are unchanged.
 
-The next step is to test generated Ticket and YAML companions in Chromium,
-Firefox and WebKit, including React cleanup and worker replacement.
+Generated Ticket and YAML companions also passed browser, React and
+dedicated worker checks in Chromium, Firefox and WebKit. The next step is
+to verify installed packages across all 17 consumer profiles, recording
+copies, dictionaries and live Views separately.
 
 ### Scoped Views in JavaScript and TypeScript
 
@@ -43,6 +45,19 @@ retained children stay usable and rejected edits preserve the original.
 The [ownership guide](concepts/ownership.md#when-to-copy-a-collection)
 compares reading a single child with taking a snapshot of the whole tree.
 
+### Generated browser companions
+
+The browser experiment generated JavaScript and TypeScript interfaces from
+the installed Wasm packages. Both ordinary exports and independently
+reviewed interfaces passed the same checks in all three engines. Each run
+included 63 successful checks and 79 expected rejections.
+
+The tests remounted a React component while a worker response was delayed.
+The old response could not overwrite the new result. A timeout retired the
+worker and its handles. A replacement worker returned the expected value.
+The [ownership guide](concepts/ownership.md#keep-a-view-in-its-worker)
+explains how cancellation and cleanup work.
+
 ### Implementation milestones
 
 A tree can contain an `Entries Tree` field. The compiler has to recognize
@@ -56,7 +71,7 @@ entries by key depends on a separate choice by the author.
 | M3. Preserve public names | Passed | Ordinary and reviewed inputs agreed on 26 declarations and 43 concrete types. Source checks covered 17 profiles. |
 | M4. Test copies | Passed on Linux | Installed Node.js, strict TypeScript and C11 callers preserved public wrappers and recovered after rejected calls. |
 | M5. Verify dictionaries | Passed on Linux | Ten selected input or result positions matched the reviewed signatures. Ordinary pairs kept their order and duplicate keys. |
-| M6. Test generated Views | In progress | Four clean Linux installations passed borrowing, retention, pass-back, immutable edits and cleanup checks. Generated browser, React and worker clients still need verification. |
+| M6. Test generated Views | Passed for the selected cases | Four Linux installations passed lifetime and edit checks. Both Ticket and YAML routes passed page, React and worker tests in three browser engines. |
 | M7. Evaluate transport | Complete | Across 320 paired measurements, removing wrappers saved no bytes on the wire and gave no consistent speedup. Keep the wrappers and the limit of 128 value levels. |
 | M8. Check all 17 consumer profiles | Pending | Install both ordinary and independently reviewed packages for each profile. Record separate results for copies, dictionaries and live Views. |
 
