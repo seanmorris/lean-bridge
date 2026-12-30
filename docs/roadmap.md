@@ -113,8 +113,23 @@ rethrows the exception.
 
 Do not call `exit` inside a visit callback. In the PHP CLI tests, calling
 `exit` or exhausting memory inside the callback left a View pinned until
-the process ended. The Zend extension and 32-bit PHP-Wasm each need
-separate installation and cleanup tests.
+the process ended. The 32-bit PHP-Wasm build still needs separate
+installation and cleanup tests.
+
+### PHP extension diagnostics
+
+A separate Zend extension for PHP 8.5.10 covered 6 operations and 2 View
+sites on Linux x86-64. Each route passed 262 checks per typing mode. The
+extension let the native visit finish before propagating a memory error,
+so the library could unpin the View. In 19 of 47 calls, PHP converted
+a weak caller's argument where a strict caller received a type error.
+
+The extension could crash at shutdown even if the script never opened a
+session. In a replay with both installed packages, 81 of 400 processes
+ended with a signal when PHP unloaded the extension. With the linker
+flag `-z nodelete`, the extension stayed loaded and all 400 processes
+finished normally. These checks cover single requests on the command
+line. Long-running servers and the full Zend interface remain untested.
 
 ## In progress
 
