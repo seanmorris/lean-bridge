@@ -79,10 +79,10 @@ function labelFor(bundle, serial) {
 
 ## Build and install the example
 
-Run from a configured Lean Bridge producer checkout with Node 22.24 or newer.
-Run each route in its own temporary directory. Change `ordinary` to `reviewed`
-to build from reviewed Binding IR. Both routes use the same Lean declarations
-and the same package name.
+[Set up the author tools](../../docs/lean/setup.md) with Node 22.24 or newer.
+Run these commands from the repository root. Change `ordinary` to `reviewed`
+to build from reviewed Binding IR. Use a fresh temporary directory for
+each build because both use the same Lean declarations and package name.
 
 ```sh
 work=$(mktemp -d)
@@ -102,7 +102,7 @@ node_modules/.bin/tsc --strict --noEmit --target es2022 --module nodenext "$work
 ```
 
 The installed check also exercises aliases, consumption inside a callback,
-retention and failed calls. The benchmark compares eight fresh leases with
+retention, and failed calls. The benchmark compares eight fresh leases with
 eight calls on one child. Both timers include acquisition and disposal.
 The reported medians and p95s are per eight-read cycle. Measure the application
 separately before predicting an end-to-end speedup.
@@ -116,11 +116,18 @@ setup and disposal of the child leases.
 
 | Client | Median speedup for eight reads on one child |
 | --- | --- |
-| Node, JavaScript and compiled TypeScript | 2.67–2.80× |
+| Node.js with JavaScript and compiled TypeScript | 2.67–2.80× |
 | Chromium, Firefox, and WebKit | 2.00–3.00× |
 
 The ranges span the median paired ratios for the clients and routes in
-each row. Browser clock resolution and machine load affect these timings.
+each row. Both paths read the serial number eight times. The scoped path
+saves seven acquisitions and seven releases, so the ratios tell you little
+about a caller that reads a Ticket only once.
+
+The repository includes [the benchmark](benchmark.mjs) but no per-process
+samples for this run. To compare with your application, time a complete
+cycle with its usual number of reads. Browser clock resolution and machine
+load affect these timings.
 
 The [YAML comparison](../lean-yaml/README.md#plain-values-and-live-views)
 included parsing and cleanup of the same 32-key document. A View was faster

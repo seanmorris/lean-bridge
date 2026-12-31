@@ -20,6 +20,22 @@ For repeated queries, call `prepare(model)` once, then `query(snapshot, action)`
 
 The [proofs](Proof.lean) relate the [evaluator](Policy.lean) to reachability from assigned roles. They cover the verdict, all three explanation lists, and how adding one rule affects access. The host must authenticate the user, supply authoritative inputs, and enforce the decision. Proceed only on an explicit allow. A browser preview is not an enforcement point.
 
+## Editor hints
+
+After [installing the example packages](#reproduce-the-checks), open the
+consumer project in your editor. In Python, select the interpreter that
+has the wheel installed and add `import lean_policy`. Type `lean_policy.ev`
+to request a completion for `evaluate`. The wheel's `__init__.pyi` file
+gives the argument types `p: Model` and `action: int`. The docstring also
+explains why a role ID must be below the role count while an action ID
+can be new.
+
+In TypeScript, enter `ev` between the braces of
+`import { } from "@lean-bridge/policy"`. The completion for `evaluate`
+includes its Lean description. For repeated queries, hover over
+`prepare` to see the disposal instructions. The [editor check](../../integrations/guarantees/README.md#read-constraints-from-a-package)
+runs against the installed npm declarations.
+
 ## Reproduce the checks
 
 From the repository root with the pinned Lean toolchain:
