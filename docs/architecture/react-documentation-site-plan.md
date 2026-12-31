@@ -1,8 +1,11 @@
 # React gallery and documentation-site plan
 
-Status: implementation and combined acceptance are complete as of 9 September 2026. VO phase 1185 extends portfolio plan 1123. Tasks 1186, 1187, and 1189 delivered the foundation, shell, and Myers pilot; the remaining ports are committed as `3e764d2`. VO1193 added four generated reference pages and ten concept guides, bringing the site to 68 documentation routes and 83 React routes overall. Clean candidate `2249a33` passed VO1194's root and deployment-path checks in Chromium, Firefox, and WebKit. Its exact archive and a separately tested fallback are retained for the [Pages handoff](../evidence/react-site-acceptance-20260909.md). VO1145 owns the first public deployment and requires separate authority.
-
-Audit prerequisite: commit `949b5005f85fee13a270e80361c85014925c19a6`, recorded in the [twelve-demo audit](../evidence/demo-portfolio-audit-20260908.md). VO tasks 1143 and 1144 are complete. Publication task 1145 remains open.
+The [twelve-demo audit](../evidence/demo-portfolio-audit-20260908.md)
+established the requirements for the original React site. On 9 September 2026,
+the [site acceptance checks](../evidence/react-site-acceptance-20260909.md)
+covered 68 documentation routes and 83 React routes in total. Chromium,
+Firefox and WebKit tested both the site root and a nested deployment path.
+For the current build, see [Develop the documentation site](../../site/README.md).
 
 ## Product outcome
 
@@ -49,7 +52,7 @@ Each tutorial states its audience, prerequisites, files to create, exact command
 
 ## Proposed architecture
 
-Use React with Vite and React Router's [static prerendering](https://reactrouter.com/how-to/pre-rendering), with repository-owned Markdown/MDX for documentation. Set `ssr: false` and enumerate every documentation and demo path from the page registry; `prerender: true` alone does not expand dynamic slugs. Emit real HTML for every public route, retain the generated client-navigation data files, and include a meaningful 404 page. GitHub Pages needs no application server. Verify and pin the compatible React, router, Vite, and MDX versions in task 1186 before adopting the configuration.
+Use React with Vite and React Router's [static prerendering](https://reactrouter.com/how-to/pre-rendering), with repository-owned Markdown/MDX for documentation. Set `ssr: false` and enumerate every documentation and demo path from the page registry; `prerender: true` alone does not expand dynamic slugs. Emit real HTML for every public route, retain the generated client-navigation data files, and include a meaningful 404 page. GitHub Pages needs no application server. Verify and pin the compatible React, router, Vite, and MDX versions before adopting the configuration.
 
 Follow Vite's [Pages base-path configuration](https://vite.dev/guide/static-deploy.html). Preserve today's published `<base>/<lean-slug>/` routes as generated aliases to the new demo routes. Test source-preview `/demos/<lean-slug>/` paths too. Alias pages preserve query strings and anchors and provide a normal link without JavaScript. Raw artifact aliases serve the actual files with the correct content type, never the HTML app fallback.
 
@@ -126,21 +129,18 @@ Explain all three verification records precisely: gallery hashes identify emitte
 
 Documentation CI uses local artifacts and sandbox rehearsals. It must never publish to production or expose credentials in commands, browser bundles, screenshots, or logs. Actual package publication and Pages deployment require separate authority.
 
-## Delivery sequence in VO
+## Delivery sequence
 
-| Task | Deliverable | Dependency and exit check |
-| --- | --- | --- |
-| 1186 | Route, asset, package, and performance inventory; static React prototype | Start here. Pin compatible dependencies, verify nested-base prerender and raw assets, and record load/render/memory budgets. |
-| 1187 | Shared shell, audience hubs, documentation navigation, and search | After 1186. HTML is readable without JavaScript; mobile navigation and the single-shell layout pass. |
-| 1189 | Myers React pilot and shared proof/receipt/benchmark components | After 1187. Preserve Unicode, raw newlines, history, checker flows, and benchmark behavior; pass lifecycle and old/new parity checks. |
-| 1188 | Remaining eleven React demos | Complete. Sweep-and-prune, Dinic, and the final nine ports retain legacy aliases and pass interaction and lifecycle checks. |
-| 1190 | Lean author tutorials and executable source examples | After 1186; publish into the shell when ready. The exact documented source produces and verifies its package. |
-| 1191 | Downstream tutorials and clean installed React fixture | After 1190. No repository-private imports; exact archives execute, TypeScript checks pass, and Strict Mode cleanup works. |
-| 1192 | Package-release and Pages-publication guides | After 1190. Local/sandbox flows and rejection cases pass; production operations remain explicitly gated. |
-| 1193 | Generated reference, status, search content, and concept guides | Complete. Contract-generated references, connected concepts, installed examples, source ownership, and root/nested three-browser acceptance are recorded in the reference evidence. |
-| 1194 | Full acceptance evidence and Pages cutover handoff | Complete. Clean root/deployment-path candidates, installed packages, and a retained fallback passed acceptance; exact identities are handed to publication task 1145. |
-
-Task 1143's gallery/navigation requirements were fulfilled through 1187, 1188, and 1193 and reconciled as complete during the acceptance handoff. The earlier [concept-page plan](../../demos/CONTENT_PLAN.md) supplies content for `/docs/concepts/`, not a second competing site implementation.
+| Deliverable | Acceptance criteria |
+| --- | --- |
+| Static prototype | Verify routes and raw assets at a nested base path. Measure initial loading, rendering and memory use. |
+| Navigation and search | Keep the guides readable without JavaScript and the navigation usable on mobile. |
+| Myers pilot | Preserve Unicode, line breaks, history, checker behavior and benchmark results. |
+| Remaining demos | Keep earlier URLs working and test interaction and cleanup in each demo. |
+| Author and consumer guides | Build packages from the documented source. Run installed examples and check TypeScript and React cleanup. |
+| Release guides | Exercise the local and sandbox workflows, including rejection cases. |
+| Reference and concepts | Generate the reference from the contracts and connect it to the [concept guides](../../demos/CONTENT_PLAN.md). |
+| Deployment | Verify the site at both base paths and keep a tested fallback for rollback. |
 
 ## Release acceptance
 
@@ -148,11 +148,13 @@ Task 1143's gallery/navigation requirements were fulfilled through 1187, 1188, a
 2. The three-browser matrix runs against the prerendered artifact under a nested base. Extend it for React routes and retain touch, keyboard, rapid edits, animation, reload, failed download, checker, clipboard, cancellation, and restored-page regressions.
 3. Every declared route and legacy alias survives direct navigation, refresh, and client navigation, including generated navigation-data requests under a nested base. Anchors and query strings survive aliasing. Missing routes show a useful 404, and missing Wasm/source files never return HTML with status 200.
 4. Gallery links and documentation content render without JavaScript. At 320 through 1920 pixels, navigation, code, graphs, and workbenches do not cause page overflow. Check focus order, keyboard operation, touch dragging, contrast, reduced motion, and screen-reader labels.
-5. Repeated Strict Mode mounting, route switching, cancellation, and failed initialization leave no stale updates or live prepared handles. Memory and render costs stay within the measured budgets from 1186. Prose pages download no Wasm before the visitor explicitly starts an example.
+5. Repeated Strict Mode mounting, route switching, cancellation, and failed initialization leave no stale updates or live prepared handles. Memory and render costs stay within the budgets measured with the static prototype. Prose pages download no Wasm before the visitor explicitly starts an example.
 6. Copyable author and consumer examples run in clean directories against their exact generated archives. Test unsupported call shapes, wrong value types, mutated archives, and untrusted policies. Support claims come from the versioned contract and executed evidence.
 7. Build metadata identifies the source revision and emitted artifact hashes. Content generation uses an explicit allowlist; secrets and arbitrary repository files never enter the site. Documentation examples cannot initiate production publication.
-8. Preserve the previous verified static artifact, record the cutover and rollback commands, and verify the deployed routes only after deployment is authorized. A completed React build alone does not close publication task 1145.
+8. Preserve the previous verified static artifact, record the cutover and rollback commands, and verify the deployed routes only after deployment is authorized.
 
 The implementation lives in [site/](../../site/README.md). It uses explicit route modules for each canonical guide and all twelve workbenches. React owns the common shell and page structure. Scoped controllers preserve the existing grid, graph, canvas, and editor interactions. All twelve retain their raw artifact URLs; their former page URLs redirect to the corresponding React routes.
 
-Tasks 1190 through 1192 delivered author, consumer, and publisher guides. VO1193 connects those guides to generated CLI/API/type/algorithm references, shared-runtime composition, ownership, Dijkstra and flood-fill walkthroughs, and adoption guidance. The concept backlog is now an [implemented content map](../../demos/CONTENT_PLAN.md). Exact prepared archives pass installed Node and browser examples; source ownership and expected results are recorded in the evidence. VO1195's large-Nat runtime defect was fixed in commit `425ce9d`; the new installed-package checks include 4096-bit values. VO1194 must complete the combined release checks, including the isolated Docker checkout-ownership finding, and retain a rollback artifact before handing a clean candidate to VO1145.
+The [installed examples](../evidence/reference-documentation-20260909.md)
+connect the author and consumer guides to the generated references. They
+include Node.js and browser calls with 4096-bit natural numbers.

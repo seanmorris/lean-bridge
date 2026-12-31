@@ -15,11 +15,10 @@ The JavaScript, PHP, Python, C, and Rust generators consume this fixture. The PH
 
 ## Experimental support for recursive generic applications
 
-On 30 December 2026, Sean approved the
-[portable type identity design](cross-language-authoring.md#portable-type-identity)
-and [implementation plan](../roadmap.md#implementation-milestones).
+The Linux experiment uses a separate v5 document to record
+[concrete type applications](cross-language-authoring.md#portable-type-identity).
 Existing copied v3 and owned v4 documents retain their validators
-and canonical bytes. The Linux experiment uses a separate v5 document.
+and canonical bytes.
 
 The experimental compiler records each concrete Lean application separately
 from its public names. It records the declaration, resolved arguments,
@@ -33,7 +32,7 @@ tied to the selected use and the installed package receipt. On both routes,
 the installer rejected a substituted package and a mismatched selection.
 Changing the transport layout requires explicit ABI negotiation.
 
-The [browser companion experiment](../roadmap.md#generated-browser-companions)
+The [browser companion experiment](../concepts/ownership.md#borrow-a-child-view)
 uses the owned v4 declarations already embedded in the Ticket and YAML
 Wasm packages. It verifies the parameter and result types, ownership
 modes, and borrow anchors for five Ticket operations and nine YAML
@@ -42,7 +41,7 @@ component, shared runtime, and generated files. The Linux v5 experiment
 uses a separate set of seven selections. Neither receipt authorizes the
 other set of operations.
 
-The [native installation experiment](../roadmap.md#native-installation-checks)
+The [native installation experiment](cross-language-authoring.md#experimental-packages)
 uses a separate public spelling for the Rust operation `Probe.box`.
 Rust reserves `box`, so the reviewed spelling generates `echo_box`.
 The C and C++ callers retain their original spelling. The installer

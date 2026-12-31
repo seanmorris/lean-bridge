@@ -59,7 +59,7 @@ Read [Combine Lean packages](concepts/shared-runtime.md) and [Ownership and clea
 
 ## Contributor workflow
 
-The [roadmap](roadmap.md) covers current work, the next release review, and longer-term research.
+The [roadmap](roadmap.md) shows what you can use today, where to find [editor support](roadmap.md#editor-support), and which features are experimental.
 
 [Contributing](../CONTRIBUTING.md) covers implementation, documentation, tests, demos, Lean Bridge releases, and site deployment. These procedures maintain the bridge itself.
 

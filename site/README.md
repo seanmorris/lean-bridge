@@ -57,6 +57,8 @@ The root README is a landing page. It links to canonical records and selects cur
 
 ## Style and references
 
+The [roadmap](../docs/roadmap.md) explains what readers can use today, what they can try experimentally, and what may change. Link to language guides for examples and keep build logs and test counts in the evidence records. Describe the feature or constraint directly. Readers should never need an internal task number, a developer’s name, or a chat transcript to understand a guide.
+
 Follow the [documentation checklist](../CONTRIBUTING.md#documentation-changes). Use project URNs for identifiers; no project web domain is assumed. Use repository-relative links in committed Markdown. Keep examples on public generated APIs and omit private ABI names, raw pointers, and internal transport imports.
 
 Evidence pages should identify the command, environment, source revision, artifacts, result, and limitation. A design expectation belongs in architecture; a command that passed belongs in evidence. Do not write future intent as an observed result. Link to raw measurement and acceptance records rather than translating them into vague claims.
