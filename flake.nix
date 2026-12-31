@@ -202,9 +202,12 @@
               inherit name;
               runtimeInputs = engineInputs;
               text = ''
-                work_home=''${TMPDIR:-/tmp}
+                # Native Nix runs can share TMPDIR. Each invocation needs private compiler
+                # state, including the read-only configuration copied from the store.
+                work_home=$(mktemp -d "''${TMPDIR:-/tmp}/lean-bridge-native.XXXXXXXX")
+                trap 'rm -rf -- "$work_home"' EXIT
                 ${setup}
-                exec env -i \
+                env -i \
                   PATH='${pkgs.lib.makeBinPath engineInputs}' \
                   HOME="$work_home" TMPDIR="$work_home" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
                   NIX_STORE=/nix/store NIX_DONT_SET_RPATH_x86_64_unknown_linux_gnu=1 \
