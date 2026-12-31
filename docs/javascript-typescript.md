@@ -516,6 +516,8 @@ Move the cursor to the second argument to see its constraint. Both arguments are
 
 ![Signature help highlights the second argument, value, and explains that it must be nonnegative and below bound.](images/typescript-signature.png)
 
+With the [policy package](../demos/lean-policy/README.md) installed, type `ev` between the braces in `import { } from "@lean-bridge/policy"`. IntelliSense suggests `evaluate` and shows the same description you see when you hover over the function.
+
 ### Check rejected types
 
 Optionally save `typecheck.ts`:

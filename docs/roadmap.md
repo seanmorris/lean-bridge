@@ -24,7 +24,7 @@ You can [check an input before calling a function](concepts/auditable-claims.md#
 
 ## Editor support
 
-In TypeScript, IntelliSense uses the declarations in a Lean Bridge package to autocomplete function names. Hover over a function to see which inputs it accepts and when to release its result.
+In TypeScript, IntelliSense uses the declarations in a Lean Bridge package to autocomplete function names. The language guides explain which inputs a function accepts and how long its results stay valid.
 
 | Language | API documentation and examples |
 | --- | --- |
