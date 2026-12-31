@@ -433,11 +433,14 @@ test("a failed installed client reports its exit status and its own bounded, san
 		assert.match(failure.process.stderr, /error: no matching package named `num-bigint` found\nrequired by <work>\/rust\/vendor and <home>\/\.cargo\n$/u);
 		assert.equal(failure.process.args, "<work>/fail.mjs <work>/argument");
 		assert.ok(failure.process.stderr.length <= 600);
+		// The runner kept all 9,000 characters. The filter cut them here, and the report has to say so.
+		assert.deepEqual([failure.process.stdoutTruncated, failure.process.stderrTruncated], [false, true]);
 		const text = JSON.stringify(failure);
 		for(const hidden of [work, home, "never-print-this", "LEAN_BRIDGE_PRIVATE_SETTING", "\\u001b", "\\r"])
 			assert.ok(!text.includes(hidden), hidden);
 		const log = failedCommandLog("rust", failure);
-		assert.match(log, /^rust: .* ended with exit status 101\n--- stderr\n/u);
+		assert.match(log, /^rust: .* ended with exit status 101\n--- stderr \(earlier output dropped\)\n/u);
+		assert.match(log, /\n--- stdout\nCompiling\n$/u);
 		assert.match(log, /no matching package named `num-bigint` found/u);
 	}
 	// An error that names no command adds nothing and prints no command block.
@@ -446,6 +449,27 @@ test("a failed installed client reports its exit status and its own bounded, san
 	assert.equal(failedCommandLog("rust", plain), null);
 	const killed = describeFailure({ message: "stopped", details: { command: "cargo", args: ["build"], exitCode: null, signal: "SIGKILL", stderr: "", stdout: "", stderrTruncated: true } }, diagnostic);
 	assert.match(failedCommandLog("rust", killed), /ended with signal SIGKILL\n--- stderr \(earlier output dropped\)\n\(empty\)/u);
+	// Output is cut in two places: by the runner, and by this filter at its own
+	// limit. Either cut is reported, for each stream on its own.
+	const whole = createDiagnostic([]);
+	const run = { command: "cargo", args: ["build"], exitCode: 1, signal: null };
+	const describe = (stdout, stderr, cut = {}) => describeFailure({ message: "failed", details: { ...run, stdout, stderr, ...cut } }, whole);
+	const flags = failure => [failure.process.stdoutTruncated, failure.process.stderrTruncated];
+	const long = describe("o".repeat(3100), "e".repeat(3100));
+	assert.deepEqual([long.process.stdout.length, long.process.stderr.length, ...flags(long)], [3000, 3000, true, true]);
+	assert.match(failedCommandLog("rust", long), /\n--- stderr \(earlier output dropped\)\ne{3000}\n--- stdout \(earlier output dropped\)\no{3000}$/u);
+	const full = describe("o".repeat(3000), "e".repeat(3000));
+	assert.deepEqual(flags(full), [false, false]);
+	assert.match(failedCommandLog("rust", full), /\n--- stderr\ne{3000}\n--- stdout\no{3000}$/u);
+	const oneStream = describe("o".repeat(3001), "e");
+	assert.deepEqual(flags(oneStream), [true, false]);
+	assert.deepEqual(flags(describe("short", "short", { stderrTruncated: true })), [false, true]);
+	// Control codes the filter removes are not lost output.
+	const colored = describe("", "\u001b[31m".repeat(40) + "e".repeat(2990));
+	assert.deepEqual([colored.process.stderr.length, ...flags(colored)], [2990, false, false]);
+	// A filter with no limit of its own leaves the runner's flag as the only source.
+	const unfiltered = describeFailure({ message: "failed", details: { command: "cargo", args: [], exitCode: 1, stdout: "o".repeat(9000), stderr: "", stdoutTruncated: false } }, String);
+	assert.deepEqual(flags(unfiltered), [false, false]);
 	// The hosted check must use this description for every failed row.
 	const check = await read("scripts/check-engine-image.mjs");
 	assert.ok(check.includes("const failure={...describeFailure(error,diagnostic)"));
