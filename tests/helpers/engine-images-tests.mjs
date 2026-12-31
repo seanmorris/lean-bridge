@@ -150,6 +150,22 @@ test("qualification requires the same CLI, all 17 clients, and real checks in bo
 	}
 });
 
+test("the workflow records the image stream hash in the form qualification accepts", async () => {
+	const workflow = await read(".github/workflows/engine-images.yml");
+	const argument = /--arg stream "([^"]*)"/u.exec(workflow);
+	assert.ok(argument, "the observation step passes the stream hash to jq");
+	// $first is the sixty-four hexadecimal characters the step cuts from sha256sum.
+	assert.ok(workflow.includes('first=$("$IMAGE_PATH" | sha256sum | cut -c1-64)'));
+	const recorded = argument[1].replace("$first", "c".repeat(64));
+	const reports = complete();
+	for(const report of reports) if(report.engine !== "mixed") report.streamSha256 = recorded;
+	assert.equal(qualify(reports, identity).profiles.length, 17);
+	// The registry digest keeps its prefix and the stream hash has none.
+	const prefixed = complete();
+	prefixed[0].streamSha256 = "sha256:" + hash;
+	assert.throws(() => qualify(prefixed, identity), /did not match the regular expression/u);
+});
+
 test("invalid publication records never replace even one pin",async t=>{
 	const dir=await mkdtemp(join(tmpdir(),"pin-test-"));
 	t.after(()=>rm(dir,{recursive: true,force: true}));

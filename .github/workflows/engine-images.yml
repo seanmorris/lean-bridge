@@ -215,7 +215,7 @@ jobs:
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           mkdir -p build/engine-images
           jq -n --argjson rebuilt "$REBUILT" --argjson sourceMs "$ENGINE_MS" --argjson diskKiB "$(du -sk "$RUNNER_TEMP/image" | cut -f1)" --arg engine "$ENGINE" --arg enginePath "$ENGINE_PATH" --arg tag "$TAG" \
-            --arg digest "$digest" --arg stream "sha256:$first" --argjson compressedBytes "$compressed" \
+            --arg digest "$digest" --arg stream "$first" --argjson compressedBytes "$compressed" \
             --arg definition "$definition" \
             '{schemaVersion: 1, engine: $engine, enginePath: $enginePath, engineDefinitionSha256: $definition, tag: $tag, digest: $digest, streamSha256: $stream, compressedBytes: $compressedBytes, published: false, rebuilt: $rebuilt, sourceMs: $sourceMs, diskKiB: $diskKiB}' \
             > "build/engine-images/$ENGINE.json"
