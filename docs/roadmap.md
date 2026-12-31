@@ -24,7 +24,7 @@ The [L4YAML pilot](../integrations/l4yaml/README.md) compared an installed Pytho
 
 Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.
 
-The [YAML demo](../demos/lean-yaml/) runs L4YAML on any document you type or paste. Its `parse` function returns typed values (null, boolean, integer, float, string, sequence, or mapping), and two more functions write the document back out. Compared with upstream's `parseYaml` on 44 documents, it gave the same values for 31 and the same error for 7. The demo's limits refused 4, and 1 error was worded differently.
+The [YAML demo](../demos/lean-yaml/) runs L4YAML on any document you type or paste. Its `parse` function returns typed values (null, boolean, integer, float, string, sequence, or mapping), and two more functions write the document back out. Compared with upstream's `parseYaml` on 44 documents, it gave the same values for 31 and the same error for 7. The demo's limits refused 4, and 1 error was worded differently. For the last one, nine levels of nested aliases, upstream gave no result within 90 seconds, so there was nothing to compare.
 
 The wrapper [limits](../demos/lean-yaml/README.md#limits-the-wrapper-sets) input size, tokens, nesting, and alias copies. L4YAML's writers make one nested call per item, so the token and value limits keep them from overflowing the browser's stack. After an overflow, every later call on that runtime fails.
 
