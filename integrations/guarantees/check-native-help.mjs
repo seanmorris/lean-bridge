@@ -33,8 +33,14 @@ const show = ts.displayPartsToString;
 try
 {
 	assert.deepEqual(service.getSemanticDiagnostics(file).map(d => d.messageText), []);
+	// Request completion after the first two letters of the named import.
+	const cursor = code.indexOf("evaluate") + "ev".length;
+	const suggestions = service.getCompletionsAtPosition(file, cursor, {});
+	assert.ok(suggestions?.entries.some(item => item.name === "evaluate" && item.kind === "function"));
+	const entry = service.getCompletionEntryDetails(file, cursor, "evaluate", {}, undefined, {}, undefined);
 	const hover = service.getQuickInfoAtPosition(file, code.lastIndexOf("evaluate"));
 	const doc = show(hover.documentation);
+	assert.equal(show(entry?.documentation), doc);
 	assert.match(doc, /Decide one action.*\[0, count\)/u);
 	assert.match(doc, /Policy\.lean:\d+/u);
 	const path = "./metadata/compiler/binding-ir.json";
@@ -54,7 +60,7 @@ try
 	assert.match(tag(hover, "throws"), /boundary check/u);
 	const prepare = service.getQuickInfoAtPosition(file, code.lastIndexOf("prepare"));
 	assert.match(tag(prepare, "returns"), /Dispose when finished/u);
-	console.log("TypeScript", ts.version, "resolved installed policy hover, source, type links, lifetime, and signature help");
+	console.log("TypeScript", ts.version, "resolved installed policy autocomplete, hover, source, type links, lifetime, and signature help");
 }
 finally
 { service.dispose(); }

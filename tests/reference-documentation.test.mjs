@@ -145,6 +145,11 @@ test('catalog generation rejects missing theorem names and altered Lean source',
 { await rm(temporary, { recursive: true, force: true }); }
 });
 
+/**
+ * Extract the browser and solver examples from their sections of the ownership guide.
+ *
+ * @param markdown - Source of the ownership guide.
+ */
 function ownershipExamples(markdown)
 {
 	const section = heading => {
