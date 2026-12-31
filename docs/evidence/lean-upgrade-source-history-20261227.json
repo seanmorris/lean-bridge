@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "a8e1939070fa37952050f28a5d0555eb9308deb8",
+  "release": "959d20f0dbc2ff3cd8a955e74b3b06edaa216400",
   "schemaVersion": 1,
   "updates": [
     {
@@ -7870,7 +7870,7 @@
       "previousSha256": "0671c91dcf3394dac66f222f9a22bc4872afb937b91e1b0709c652a5c96cbbda"
     },
     {
-      "currentSha256": "a64dd313f4d56a81f634c957870cce57ffdd49cbac3041c98cf75109d447d47c",
+      "currentSha256": "e55c5ed53eedec4d3256d94cc08565d681c5ab06b803e9e90287605b250d0e38",
       "edits": [
         {
           "current": "Lean Bridge packages Lean functions for use in other languages. You can install a package without installing Lean. We’re working on ways to read large values one piece at a time and to shorten the first build.\n",
@@ -7928,84 +7928,84 @@
           "start": 1979
         },
         {
-          "current": "Your editor can use the documentation in a Lean Bridge package to show which inputs a function accepts and how long its results stay valid.\n",
+          "current": "In TypeScript, IntelliSense uses the declarations in a Lean Bridge package to autocomplete function names. Hover over a function to see which inputs it accepts and when to release its result.\n",
           "previous": "Some clients share the same files. Java and Kotlin, for example, installed the same Maven packages. You can [review their results separately](../integrations/guarantees/consumers/README.md#collect-the-results-of-an-installed-run). We also tested copies of all 96 package sets. The checks caught every missing receipt, outdated interface identifier, and single-byte change to an archive.\n",
           "start": 1998
         },
         {
           "current": "| Language | API documentation and examples |\n| --- | --- |\n| JavaScript and TypeScript | [Hover over a parameter](javascript-typescript.md#read-the-constraints-in-your-editor) to see its constraint and Lean source. |\n| Python | Use [type stubs or `help()`](consume/python.md#check-an-interval-before-using-it) to see how to save a checked interval. |\n| Rust | [Rustdoc](consume/rust.md#check-a-transfer-before-committing-to-it) explains how to check a transfer while you still own the ticket. |\n| C | Find the theorem behind a seat reservation in the [installed header](consume/c.md#reserve-seats-with-fixed-width-integers). |\n| C++ | The [generated header](consume/cpp.md#borrowed-results) explains when a borrowed ticket expires. |\n| C# | The [XML documentation for the Intervals package](consume/dotnet.md#check-an-interval-before-using-it) specifies that the lower endpoint must be less than or equal to the upper endpoint. |\n| Java | [Attach the Maven sources](consume/java.md#borrowed-results-and-whole-owners) to see which argument keeps a result alive. |\n| Kotlin | [KDoc in the source JAR](consume/kotlin.md#await-tasks-and-consume-streams) describes suspending functions and streams. |\n| Ruby | Check argument names and order in the gem’s [RBS signatures](consume/ruby.md#read-a-ruby-signature). |\n| Perl | The [installed POD](consume/perl.md#check-a-ticket-before-handing-it-off) identifies which calls take ownership of a ticket. |\n| PHP | [PHPDoc](php.md#read-a-function-signature-in-your-editor) connects named arguments to their Lean input rules. |\n| WIT/WASI | Compare the [field types in the interface](consume/wit-wasi.md#inspect-an-interval-before-calling-lean) with the rules Lean checks at runtime. |\n",
           "previous": "The [source check](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) caught four Maven packages whose export settings named PHP. We rebuilt them with the Maven settings and ran the Java and Kotlin examples again. All eight checks passed.\n",
-          "start": 2139
+          "start": 2191
         },
         {
           "current": "## In progress\n",
           "previous": "The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. For the [December 23 review](../integrations/guarantees/consumers/reviews/8317eb3/README.md), we built all 96 package sets twice from one revision. Each pair produced identical files. All 136 client results matched those builds.\n",
-          "start": 3863
+          "start": 3915
         },
         {
           "current": "### Recursive generics, dictionaries, and Views\n",
           "previous": "Rechecking the borrowing and transfer examples exposed a difference between building and using an npm package. Changing the Node patch version changed the runtime identity. CI now pins Node for those publication checks, and the examples report which tools differ. Consumers can still use the installed packages without matching the builder’s Node patch version.\n",
-          "start": 3879
+          "start": 3931
         },
         {
           "current": "These features are experimental. Existing packages keep their current APIs.\n",
           "previous": "You can [replay the review](../integrations/guarantees/consumers/reviews/8317eb3/README.md#replay-the-records) with Node.js. For example, the replay checks that the browser worker used the same components as the Node.js client and rejected the same invalid intervals.\n",
-          "start": 3928
+          "start": 3980
         },
         {
           "current": "- **Recursive types.** Each link in a chain of numbers can point to another chain of numbers. The prototype recognizes `Chain Nat` when it appears inside `Option (Chain Nat)` and keeps it distinct from `Chain String`. See [how to name a generic type today](lean/existing-package.md#name-instantiations-of-generic-structures).\n- **Dictionaries.** Authors can enable key lookup for a specific argument or result. That choice requires unique keys. An ordinary array of pairs keeps its order and can repeat a key.\n- **View objects.** A [View](concepts/ownership.md#view-objects) lets you read one branch while the rest of the tree stays in Lean. Borrow the branch while its owner is open, retain it for later, or [take one snapshot](concepts/ownership.md#when-to-copy-a-collection) to read the entire tree.\n",
           "previous": "The Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.\n",
-          "start": 4005
+          "start": 4057
         },
         {
           "current": "The [Ticket and YAML examples](concepts/ownership.md#borrow-a-child-view) let you try this style of access in JavaScript and TypeScript. We’re checking how much memory each approach uses and what happens to open Views when a call fails or a worker stops.\n",
           "previous": "You can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.\n",
-          "start": 4809
+          "start": 4861
         },
         {
           "current": "### YAML editing\n",
           "previous": "### Type conversions\n",
-          "start": 5065
+          "start": 5117
         },
         {
           "current": "We’re testing a YAML reader that preserves blank lines in more blocks of text. The writer can still drop a trailing line break. Before updating the [YAML demo](../demos/lean-yaml/), we want edits to preserve those breaks even between documents in a stream.\n",
           "previous": "The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.\n\nEach [language guide](consume.md) now links its conversion table to an interval example. You can [compare a direct call with a separate input check](concepts/auditable-claims.md#try-both-calls) and [look up the argument names](lean/existing-package.md#migrate-named-arguments) before changing packages.\n",
-          "start": 5083
+          "start": 5135
         },
         {
           "current": "The first build can spend much of its time compiling tools. We’re testing prebuilt Docker images to shorten that wait. For now, you can [build with Docker or use Nix on x86-64 Linux](lean/setup.md#select-the-build-backend).\n",
           "previous": "By default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n\nThe first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait.\n",
-          "start": 5377
+          "start": 5429
         },
         {
           "current": "### Package compatibility with Lean 4.37.1\n",
           "previous": "All 21 gallery packages [built in Nix and installed offline together](https://github.com/seanmorris/lean-bridge/actions/runs/51618466268/job/159548055070). Each example ran against its installed `@lean-bridge` package. The build packs both archives inside the engine, so all 21 packages share one runtime.\n",
-          "start": 5602
+          "start": 5654
         },
         {
           "current": "The repository builds with Lean 4.37.1. We’re still checking browser, threaded, PHP-Wasm, and native packages built with this version. Each release’s build record identifies the compiler that produced it.\n",
           "previous": "The host still supplies the browser runtime. The [gallery build](../demos/packages.md#rebuild) checks that the installed loader and Wasm match the files prepared for the current Lean version and patches.\n",
-          "start": 5646
+          "start": 5698
         },
         {
           "current": "When two packages [share a runtime](concepts/shared-runtime.md), canceling work in one should leave the other usable. We’re testing cleanup when a callback fails or a caller stops reading a stream early. The [benchmark guide](concepts/benchmarks.md) separates startup time from the cost of repeated calls.\n",
           "previous": "For contributors, we’re measuring which build steps take the most time and whether running two Python versions together shortens a [CI run](contributing/testing.md#measure-individual-commands). We’ll compare the installed package results and memory use before changing the default.\n\nWe’re measuring startup separately from repeated calls, including calls that copy large integers, pass nested records, or invoke callbacks. The [benchmark guide](concepts/benchmarks.md) explains how to read the timings.\n\nWhen two packages [share a runtime](concepts/shared-runtime.md), canceling a task in one package should leave the other usable. We’re checking that both packages release the resources they own, even when a callback fails or an application stops reading a stream early.\n\n## Next: release review\n",
-          "start": 5881
+          "start": 5933
         },
         {
           "current": "## Next release review\n",
           "previous": "Before publishing Lean Bridge, reviewers will compare independent builds, verify the exact archives used in the installation tests, and check the documentation against those results. Each supported type must work everywhere the guide advertises it, including in callback arguments and return values.\n",
-          "start": 6188
+          "start": 6240
         },
         {
           "current": "Before releasing Lean Bridge, we’ll check that independent builds produce the same packages and that the examples run against the exact archives users receive. See [current platform support](consumers.md) before choosing a package for your application.\n",
           "previous": "The [production release procedure](contributing/production-release.md) lists the approvals the project still needs. Library authors can already [publish their own packages](publishing.md).\n",
-          "start": 6212
+          "start": 6264
         },
         {
           "current": "We’re exploring whether an application could use inputs it already processes to find exceptions to a proposed rule. It would save a candidate counterexample locally and ask before sharing it. A separate Lean proof would establish whether the example disproves the rule.\n",
           "previous": "**Counterexamples from ordinary use.** An application could check a conjecture against inputs it already processes. A failed check would save a candidate counterexample locally. Sharing it would require consent, and an independent Lean proof would establish whether the example disproves the conjecture.\n",
-          "start": 6479
+          "start": 6531
         }
       ],
       "path": "docs/roadmap.md",
@@ -13683,6 +13683,28 @@
       ],
       "path": "flake.nix",
       "previousSha256": "530ac31818c6adc1ceced2747df22bb78328a450fefd3a3a982e0149eed4c5c2"
+    },
+    {
+      "currentSha256": "c0744f6ddbcc1827cc204d5dc5329188f5122f284ed027cb8355441b112deb9e",
+      "edits": [
+        {
+          "current": "\t// Request completion after the first two letters of the named import.\n\tconst cursor = code.indexOf(\"evaluate\") + \"ev\".length;\n\tconst suggestions = service.getCompletionsAtPosition(file, cursor, {});\n\tassert.ok(suggestions?.entries.some(item => item.name === \"evaluate\" && item.kind === \"function\"));\n\tconst entry = service.getCompletionEntryDetails(file, cursor, \"evaluate\", {}, undefined, {}, undefined);\n",
+          "previous": "",
+          "start": 1327
+        },
+        {
+          "current": "\tassert.equal(show(entry?.documentation), doc);\n",
+          "previous": "",
+          "start": 1858
+        },
+        {
+          "current": "\tconsole.log(\"TypeScript\", ts.version, \"resolved installed policy autocomplete, hover, source, type links, lifetime, and signature help\");\n",
+          "previous": "\tconsole.log(\"TypeScript\", ts.version, \"resolved installed policy hover, source, type links, lifetime, and signature help\");\n",
+          "start": 3128
+        }
+      ],
+      "path": "integrations/guarantees/check-native-help.mjs",
+      "previousSha256": "e892a4c52feba36d709e0088ce523bbaf83122c2ec7760a83c0817bce81afe71"
     },
     {
       "currentSha256": "ea5b01cc77fbdd6b7c6e6c57aaf02a2b1166e54187b625b0fca94c982dbab3a7",
@@ -23623,17 +23645,17 @@
       "previousSha256": "432b87a8bdaf53a17faa5d84740844eda29262e0f43ccaf1674c56138fe02e10"
     },
     {
-      "currentSha256": "1c10890e1b847f1446bb2bd447b52cbc8aa99b47d6d3c12506c8fe3c24937c5e",
+      "currentSha256": "33956f53278278a1c62649ce706ef38de433f639af9494fce44f86926c2abe32",
       "edits": [
         {
-          "current": "function ownershipExamples(markdown)\n{\n\tconst section = heading => {\n\t\tconst matches = markdown.split(/^## /mu).filter(part => part.startsWith(heading + '\\n'));\n\t\tassert.equal(matches.length, 1, heading);\n\t\tconst examples = blocks(matches[0], 'js');\n\t\tassert.equal(examples.length, 1, heading);\n\t\treturn examples[0];\n\t};\n\tconst browser = section('Browser View sessions');\n\tconst solver = section('Release a prepared solver');\n\tassert.deepEqual(blocks(markdown, 'js').sort(), [browser, solver].sort());\n\treturn { browser, solver };\n}\n\n// The installed browser suite runs this module in each engine with a real Wasm package.\ntest('the browser View example imports the installed package and parses as a module', async () => {\n\tconst { browser } = ownershipExamples(await text('docs/concepts/ownership.md'));\n\tassert.match(browser, /^import \\{ open \\} from [\"']@vo\\/browser-probe[\"'];/u);\n\tconst result = spawnSync(process.execPath, ['--input-type=module', '--check'], {\n\t\tcwd: root, input: browser, encoding: 'utf8', timeout: 30000\n\t});\n\tassert.ifError(result.error);\n\tassert.equal(result.status, 0, result.stderr);\n});\n\n",
+          "current": "/**\n * Extract the browser and solver examples from their sections of the ownership guide.\n *\n * @param markdown - Source of the ownership guide.\n */\nfunction ownershipExamples(markdown)\n{\n\tconst section = heading => {\n\t\tconst matches = markdown.split(/^## /mu).filter(part => part.startsWith(heading + '\\n'));\n\t\tassert.equal(matches.length, 1, heading);\n\t\tconst examples = blocks(matches[0], 'js');\n\t\tassert.equal(examples.length, 1, heading);\n\t\treturn examples[0];\n\t};\n\tconst browser = section('Browser View sessions');\n\tconst solver = section('Release a prepared solver');\n\tassert.deepEqual(blocks(markdown, 'js').sort(), [browser, solver].sort());\n\treturn { browser, solver };\n}\n\n// The installed browser suite runs this module in each engine with a real Wasm package.\ntest('the browser View example imports the installed package and parses as a module', async () => {\n\tconst { browser } = ownershipExamples(await text('docs/concepts/ownership.md'));\n\tassert.match(browser, /^import \\{ open \\} from [\"']@vo\\/browser-probe[\"'];/u);\n\tconst result = spawnSync(process.execPath, ['--input-type=module', '--check'], {\n\t\tcwd: root, input: browser, encoding: 'utf8', timeout: 30000\n\t});\n\tassert.ifError(result.error);\n\tassert.equal(result.status, 0, result.stderr);\n});\n\n",
           "previous": "",
           "start": 8381
         },
         {
           "current": "\t\tif(name !== 'ownership') assert.equal(examples.length, 1);\n\t\tconst example = name === 'ownership' ? ownershipExamples(markdown).solver : examples[0];\n\t\tconst source = example.replace(/'\\.\\/(demos\\/[a-z-]+\\/runtime\\.mjs)'/gu,\n",
           "previous": "\t\tassert.equal(examples.length, 1);\n\t\tconst source = examples[0].replace(/'\\.\\/(demos\\/[a-z-]+\\/runtime\\.mjs)'/gu,\n",
-          "start": 9835
+          "start": 9985
         }
       ],
       "path": "tests/reference-documentation.test.mjs",
