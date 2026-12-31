@@ -1,0 +1,236 @@
+{
+  "declarations": [
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.increment",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "child",
+          "typeExpression": "Probe.NatChild"
+        }
+      ],
+      "projection": {
+        "bindingShape": "pure-function",
+        "parameters": [
+          {
+            "name": "child",
+            "type": {
+              "fields": [
+                {
+                  "name": "toBase",
+                  "type": {
+                    "fields": [
+                      {
+                        "name": "value",
+                        "type": {
+                          "kind": "primitive",
+                          "name": "nat"
+                        }
+                      }
+                    ],
+                    "kind": "record",
+                    "name": "Probe.NatBase",
+                    "provenance": {
+                      "arguments": [
+                        {
+                          "kind": "primitive",
+                          "name": "nat"
+                        }
+                      ],
+                      "structure": "Probe.Base"
+                    }
+                  }
+                },
+                {
+                  "name": "count",
+                  "type": {
+                    "kind": "primitive",
+                    "name": "nat"
+                  }
+                }
+              ],
+              "kind": "record",
+              "name": "Probe.NatChild",
+              "provenance": {
+                "arguments": [
+                  {
+                    "kind": "primitive",
+                    "name": "nat"
+                  }
+                ],
+                "structure": "Probe.Derived"
+              }
+            }
+          }
+        ],
+        "result": {
+          "fields": [
+            {
+              "name": "toBase",
+              "type": {
+                "fields": [
+                  {
+                    "name": "value",
+                    "type": {
+                      "kind": "primitive",
+                      "name": "nat"
+                    }
+                  }
+                ],
+                "kind": "record",
+                "name": "Probe.NatBase",
+                "provenance": {
+                  "arguments": [
+                    {
+                      "kind": "primitive",
+                      "name": "nat"
+                    }
+                  ],
+                  "structure": "Probe.Base"
+                }
+              }
+            },
+            {
+              "name": "count",
+              "type": {
+                "kind": "primitive",
+                "name": "nat"
+              }
+            }
+          ],
+          "kind": "record",
+          "name": "Probe.NatChild",
+          "provenance": {
+            "arguments": [
+              {
+                "kind": "primitive",
+                "name": "nat"
+              }
+            ],
+            "structure": "Probe.Derived"
+          }
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Probe.NatChild",
+      "selected": true,
+      "source": {
+        "endColumn": 41,
+        "endLine": 10,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 9
+      },
+      "theoremReferences": [],
+      "typeExpression": "Probe.NatChild → Probe.NatChild",
+      "visibility": "public"
+    },
+    {
+      "documentation": null,
+      "effects": [],
+      "identity": "Probe.pairs",
+      "kind": "definition",
+      "parameters": [
+        {
+          "anonymous": false,
+          "binderInfo": "explicit",
+          "name": "xs",
+          "typeExpression": "Array.{0} (Prod.{0, 0} String Nat)"
+        }
+      ],
+      "projection": {
+        "bindingShape": "pure-function",
+        "parameters": [
+          {
+            "name": "xs",
+            "type": {
+              "element": {
+                "arguments": [
+                  {
+                    "kind": "primitive",
+                    "name": "string"
+                  },
+                  {
+                    "kind": "primitive",
+                    "name": "nat"
+                  }
+                ],
+                "kind": "tuple"
+              },
+              "kind": "array"
+            }
+          }
+        ],
+        "result": {
+          "element": {
+            "arguments": [
+              {
+                "kind": "primitive",
+                "name": "string"
+              },
+              {
+                "kind": "primitive",
+                "name": "nat"
+              }
+            ],
+            "kind": "tuple"
+          },
+          "kind": "array"
+        },
+        "status": "supported"
+      },
+      "resultExpression": "Array.{0} (Prod.{0, 0} String Nat)",
+      "selected": true,
+      "source": {
+        "endColumn": 43,
+        "endLine": 11,
+        "path": "Corpus.lean",
+        "startColumn": 0,
+        "startLine": 11
+      },
+      "theoremReferences": [],
+      "typeExpression": "Array.{0} (Prod.{0, 0} String Nat) → Array.{0} (Prod.{0, 0} String Nat)",
+      "visibility": "public"
+    }
+  ],
+  "diagnostics": [],
+  "reportSha256": "e7c71f37b50f30f88625030f2701d40b099eeb3d69432318252545cd4a258348",
+  "request": {
+    "arities": [],
+    "exportModules": [
+      "Corpus"
+    ],
+    "exports": [
+      "Probe.increment",
+      "Probe.pairs"
+    ],
+    "metadata": {
+      "invocationIdentitySha256": "658305707253312f6735f80ea46f6be5d3c4a7d4e42e87dcf1ba76461c3e680c",
+      "modules": [
+        {
+          "interfaceSha256": "9e53394a2822e42f2943cfe044b2c0e2ce0a6e8ec9d70f91a94874ab201fe5d9",
+          "name": "Portable",
+          "sourcePath": "Portable.lean",
+          "sourceSha256": "7da9300a47e75c363c9958efd47b29edc7c98e809f125c48ea189fae0ce088a4"
+        },
+        {
+          "interfaceSha256": "3b226bcb8ea2c433facc080d2ef3f1fdbfeea012a2646601aec18d7681748a26",
+          "name": "Corpus",
+          "sourcePath": "Corpus.lean",
+          "sourceSha256": "ca6a135bc3a06ed5149d312baa76460312e1aa963f29f9a29a38fe5d6c02e208"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.1"
+    },
+    "modules": [
+      "Portable",
+      "Corpus"
+    ],
+    "profile": "component-scalars-v1",
+    "resources": []
+  }
+}

@@ -12,7 +12,7 @@ import { mirror } from "dependentfin";
 const i = mirror(8n, 2n);
 ```
 
-The [guide screenshots](../../docs/javascript-typescript.md#read-the-constraints-in-your-editor) use Monaco 0.52.2 and the installed declarations. The separate policy example covers generated record links and cleanup. After [installing the policy archives](../../demos/lean-policy/README.md), run `node integrations/guarantees/check-native-help.mjs /path/to/consumer` from the repository root. The script reads TypeScript’s quick info and signature help without an overlay.
+The [guide screenshots](../../docs/javascript-typescript.md#read-the-constraints-in-your-editor) use Monaco 0.52.2 and the installed declarations. The separate policy example covers generated record links and cleanup. After [installing the policy archives](../../demos/lean-policy/README.md), run `node integrations/guarantees/check-native-help.mjs /path/to/consumer` from the repository root. The script checks that TypeScript suggests `evaluate` after `ev` in the import and that the suggestion matches the hover text. It also checks signature help and the instructions for releasing the result of `prepare`.
 
 ## Read an interval proof
 

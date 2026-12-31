@@ -1,0 +1,63 @@
+{
+  "component": {
+    "id": "yaml-pilot@0.1.0",
+    "name": "yaml-pilot",
+    "version": "0.1.0"
+  },
+  "kind": "lean-bridge-package-set-receipt",
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "bytes": 176065,
+          "path": "@lean-bridge-l4yaml-0.1.0.tgz",
+          "sha256": "32f784d265b1bf7a473cecdd4309006466723c56e2a75d0452b7ef923e8c2585"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/l4yaml",
+      "profile": "component-scalars-v1",
+      "requires": [
+        {
+          "ecosystem": "npm",
+          "name": "@lean-bridge/runtime",
+          "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+        }
+      ],
+      "role": "component",
+      "runtimeDelivery": "dependency",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.1.0"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 1762594,
+          "path": "lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+          "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/runtime",
+      "profile": "component-scalars-v1",
+      "requires": [],
+      "role": "runtime",
+      "runtimeDelivery": "provided",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    }
+  ],
+  "profiles": [
+    {
+      "bindingIrSha256": "9c033c6dc448a3bf7f04a2f977e1cd953d58e66050755edd7f2e5291da07c6c4",
+      "id": "component-scalars-v1",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": {
+    "treeSha256": "cd076caff75e599e2130acb3cc570ae4c2fb8079eeb0ab081c5e2aeaaddfe231"
+  }
+}

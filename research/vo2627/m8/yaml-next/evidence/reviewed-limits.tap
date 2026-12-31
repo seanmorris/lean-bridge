@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: each limit accepts a document at it and refuses one just past it
+ok 1 - each limit accepts a document at it and refuses one just past it
+  ---
+  duration_ms: 1977.281411
+  type: 'test'
+  ...
+# Subtest: nested aliases are measured before they are copied, and the package stays usable
+ok 2 - nested aliases are measured before they are copied, and the package stays usable
+  ---
+  duration_ms: 18.095169
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2488.836943

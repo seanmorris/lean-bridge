@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Bridge · Reading a list in React</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f5f6f1;color:#173840;font:16px/1.55 system-ui,sans-serif} main{max-width:1000px;margin:auto;padding:40px 22px 60px}
+header{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #c4d2cf;padding-bottom:13px}
+header b{letter-spacing:.12em;font-size:14px}h1{font:500 clamp(2.45rem,6vw,4.3rem)/1.04 Georgia,serif;letter-spacing:-.042em;margin:38px 0 16px}
+p{max-width:77ch;margin:8px 0 20px} .intro{font-size:1.15rem;max-width:67ch} .controls{display:flex;flex-wrap:wrap;gap:12px 26px;margin:30px 0 20px;align-items:flex-end}
+label{font-weight:650;font-size:14px;flex:1;min-width:142px}select{display:block;background:white;width:100%;margin-top:5px;border:1px solid #8daba6;color:#173840;border-radius:5px;padding:10px;font:inherit;font-size:16px}
+select:focus-visible,summary:focus-visible{outline:3px solid #b75e17;outline-offset:3px}article{background:white;border:1px solid #ccd8d5;border-radius:9px;padding:clamp(14px,3.5vw,32px);box-shadow:0 6px 20px #0a475207}
+#chart{display:grid;gap:21px;margin:16px 0 22px}h2{font-size:1.35rem;letter-spacing:-.02em;margin:0} .row{display:grid;grid-template-columns:155px 1fr 98px;gap:16px;align-items:center;font-variant-numeric:tabular-nums}
+.row strong{text-align:right}.track{height:23px;background:#edf1f0;border-radius:3px;overflow:hidden}.bar{display:flex;height:100%;background:#90bcb6}.read{background:#08635f}
+sub{vertical-align:baseline;font-size:14px;color:#48666b} .key{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 20px}.key span:before{display:inline-block;content:"";width:10px;height:10px;border-radius:2px;margin-right:7px;background:#08635f}.key span+span:before{background:#90bcb6}
+details{margin-top:20px;border-top:1px solid #dce5e2;padding-top:14px} summary{cursor:pointer;font-weight:600}.scroll{overflow:auto}table{border-collapse:collapse;min-width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:9px;border-bottom:1px solid #dce5e2;text-align:right}td:first-child,th:first-child{text-align:left}
+.caption,footer{color:#466367;font-size:14px}.caption{margin:14px 0 0}section{margin:30px 0}footer{border-top:1px solid #c4d2cf;padding-top:12px}
+@media(max-width:650px){main{padding:22px 14px} .row{grid-template-columns:1fr auto;gap:6px}.track{grid-column:1/3;grid-row:2}.controls{gap:12px}label{min-width:128px}h1{margin-top:25px}}
+</style></head><body><main>
+<header><b>LEAN BRIDGE</b><span>30 December 2026 · Local experiment</span></header>
+<h1>Reading a list in React</h1>
+<p class="intro">For one item, borrowing a child gave the fastest update. For 16 or 128 items, taking one snapshot of the root was faster. Both patterns held across three browsers and both installation routes.</p>
+<div class="controls">
+<label>Selected items<select id="width"><option>1</option><option>16</option><option selected>128</option></select></label>
+<label>Browser<select id="engine"><option value="chromium">Chromium</option><option value="firefox">Firefox</option><option value="webkit">WebKit</option></select></label>
+<label>Authoring route<select id="route"><option value="ordinary">Ordinary exports</option><option value="reviewed">Reviewed interface</option></select></label>
+</div>
+<article aria-live="polite"><h2 id="title"></h2>
+<p class="key"><span>Reading values</span><span>React update through DOM commit</span></p>
+<div id="chart"></div><p id="summary" class="caption"></p>
+<details><summary>Show all three browser sessions</summary><div class="scroll"><table>
+<thead><tr><th>Method</th><th>Session 1</th><th>Session 2</th><th>Session 3</th></tr></thead><tbody id="runs"></tbody></table></div>
+<p class="caption">Each cell shows milliseconds per update and the percentage spent obtaining the selected values. Timer resolution limits precision, especially for short reads.</p>
+</details></article>
+<section><h2>What happens during an update</h2>
+<p>The caller selects a range in a 128-leaf tree. It either passes the whole input through Lean, reads one snapshot from an existing root, or borrows and releases each selected child. React renders the same list in all three cases. The test checks each displayed value and the list length after the commit.</p>
+<p>Each session warms up each method four times, then rotates their order across six blocks of 16 updates. The chart shows the median of three session medians. The dark segment estimates time spent reading from the median read share. Each session computes that share from the sums of its measured durations.</p>
+<p>These measurements begin with the selection already known and end when the DOM changes. Startup, input dispatch, layout, paint and GPU work fall outside this interval. A different application needs its own measurements.</p></section>
+<footer>16,200 verified updates including warmup · 18 sessions · Zero remaining View handles, owners or outstanding copies at shutdown</footer>
+</main><script>
+const dataset=@DATA@;
+const names={copy:"Pass a copy",snapshot:"Root snapshot",children:"Borrow children"};
+const el=id=>document.getElementById(id);
+function render(){
+ const {rows,width}=dataset.find(r=>r.width===Number(el("width").value)&&r.engine===el("engine").value&&r.route===el("route").value);
+ const scale=Math.max(...rows.map(r=>r.ms));
+ el("title").textContent="Time to commit "+width+(width===1?" item":" items");
+ el("chart").replaceChildren();el("runs").replaceChildren();
+ for(const r of rows){
+  const node=document.createElement("div");node.className="row";
+  node.innerHTML='<div>'+names[r.op]+'<br><sub>'+Math.round(r.share*100)+'% reading</sub></div><div class="track"><div class="bar" style="width:'+r.ms*100/scale+'%"><span class="read" style="width:'+r.share*100+'%"></span></div></div><strong>'+r.ms.toFixed(3)+' ms</strong>';
+  el("chart").append(node);
+  const tr=el("runs").insertRow();tr.insertCell().textContent=names[r.op];
+  r.samples.forEach((t,i)=>tr.insertCell().textContent=t.toFixed(3)+" ms · "+Math.round(r.shares[i]*100)+"%");
+ }
+ const [first,second]=[...rows].sort((a,b)=>a.ms-b.ms);
+ el("summary").textContent=names[first.op]+" had the lowest median. The next fastest method took "+(second.ms/first.ms).toFixed(2)+" times as long. The scale adjusts to the longest time in each selection.";
+}
+document.querySelectorAll("select").forEach(s=>s.addEventListener("change",render));render();
+</script></body></html>

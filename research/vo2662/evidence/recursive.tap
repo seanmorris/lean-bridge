@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: installed npm recursive copies preserve finite values and reject cycles and excess depth
+ok 1 - installed npm recursive copies preserve finite values and reject cycles and excess depth
+  ---
+  duration_ms: 51674.230321
+  type: 'test'
+  ...
+# Compiling ordinary-source Recursive release
+# Compiling reviewed-ir Recursive release
+# Subtest: recursive public C/C++ packages preserve named values and ordinary error semantics
+ok 2 - recursive public C/C++ packages preserve named values and ordinary error semantics
+  ---
+  duration_ms: 1457.874651
+  type: 'test'
+  ...
+# Subtest: prepared recursive C and C++ packages run after removing source, headers and handoff
+ok 3 - prepared recursive C and C++ packages run after removing source, headers and handoff
+  ---
+  duration_ms: 593205.377037
+  type: 'test'
+  ...
+# ordinary-source: building prepared C/C++ graph archives
+# ordinary-source/c: compiling against relocated public headers
+# ordinary-source/cpp: compiling against relocated public headers
+# ordinary-source/c: 1425 installed and source-free checks
+# ordinary-source/cpp: 270 installed and source-free checks
+# reviewed-ir: building prepared C/C++ graph archives
+# reviewed-ir/c: compiling against relocated public headers
+# reviewed-ir/cpp: compiling against relocated public headers
+# reviewed-ir/c: 1425 installed and source-free checks
+# reviewed-ir/cpp: 270 installed and source-free checks
+# Subtest: native recursive transport authenticates carrier identities before emitting C
+ok 4 - native recursive transport authenticates carrier identities before emitting C
+  ---
+  duration_ms: 82.171811
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 649157.8513

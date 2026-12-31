@@ -1,0 +1,182 @@
+[
+  {
+    "diagnostic": "Probe.Nested.Tree",
+    "identity": "Probe.Nested.nested",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Probe.Ambiguous",
+    "identity": "Probe.ambiguous",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Probe.Box Nat",
+    "identity": "Probe.bare",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "identity": "Probe.both",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.Even",
+      "lean:Probe.Odd"
+    ]
+  },
+  {
+    "diagnostic": "Reviewed generic record instantiations are invalid: named definitions cannot form a cycle",
+    "identity": "Probe.box",
+    "ordinary": "supported",
+    "path": "lean:Probe.TreeBox.source.extensions.lean-lang.org/instantiation.arguments[0]",
+    "review": "refused",
+    "types": [
+      "lean:Probe.Tree",
+      "lean:Probe.TreeBox"
+    ]
+  },
+  {
+    "identity": "Probe.checked",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.CheckedNat"
+    ]
+  },
+  {
+    "diagnostic": "Probe.Chain Nat",
+    "identity": "Probe.directChain",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Reviewed generic record instantiations are invalid: named definitions cannot form a cycle",
+    "identity": "Probe.entries",
+    "ordinary": "supported",
+    "path": "lean:Probe.TreeEntries.source.extensions.lean-lang.org/instantiation.arguments[0]",
+    "review": "refused",
+    "types": [
+      "lean:Probe.Tree",
+      "lean:Probe.TreeEntries"
+    ]
+  },
+  {
+    "identity": "Probe.first",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.A"
+    ]
+  },
+  {
+    "diagnostic": "Probe.Hidden",
+    "identity": "Probe.hidden",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Probe.Indexed 2",
+    "identity": "Probe.indexed",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Probe.NatChild",
+    "identity": "Probe.inherited",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Probe.LeftNat",
+    "identity": "Probe.left",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Probe.NatChain",
+    "identity": "Probe.natChain",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Array.{0} Probe.CheckedNat",
+    "identity": "Probe.nestedChecked",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Probe.Outline",
+    "identity": "Probe.outline",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Reviewed generic record instantiations are invalid: named definitions cannot form a cycle",
+    "identity": "Probe.phantom",
+    "ordinary": "supported",
+    "path": "lean:Probe.TreeTag.source.extensions.lean-lang.org/instantiation.arguments[0]",
+    "review": "refused",
+    "types": [
+      "lean:Probe.Tree",
+      "lean:Probe.TreeTag"
+    ]
+  },
+  {
+    "identity": "Probe.repeated",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.A"
+    ]
+  },
+  {
+    "diagnostic": "Probe.RightNat",
+    "identity": "Probe.right",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "identity": "Probe.second",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.B"
+    ]
+  },
+  {
+    "diagnostic": "Probe.TextChain",
+    "identity": "Probe.textChain",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  },
+  {
+    "identity": "Probe.tree",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.Tree"
+    ]
+  },
+  {
+    "diagnostic": "Probe.CheckedNat",
+    "identity": "Probe.unchecked",
+    "ordinary": "unsupported",
+    "reason": "unsupported-parameter-type",
+    "review": "no supported signature"
+  }
+]

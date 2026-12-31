@@ -1,0 +1,1640 @@
+[
+  {
+    "route": "reviewed",
+    "engine": "chromium",
+    "role": "page",
+    "ms": {
+      "access": {
+        "bytes": [
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": 5707680
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": 7163260
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": 7173940
+          }
+        ],
+        "route": "reviewed",
+        "open": 156.60000038146973,
+        "root": 6.59999942779541,
+        "release": 0,
+        "close": 0.10000038146972656,
+        "rows": [
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 132.9000005722046,
+              "snapshot": 52.80000019073486,
+              "child": 6.399999618530273
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 43.89999961853027,
+              "child": 2.6000003814697266,
+              "copy": 64
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 2.5,
+              "copy": 62.29999923706055,
+              "snapshot": 31
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 55.10000038146973,
+              "snapshot": 36.10000038146973,
+              "child": 2
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 78,
+              "child": 1.9000005722045898,
+              "copy": 67.69999980926514
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 2.09999942779541,
+              "copy": 67.20000076293945,
+              "snapshot": 46.09999942779541
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 11.199999809265137,
+              "snapshot": 3.3999996185302734,
+              "child": 34.5
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 3,
+              "child": 30,
+              "copy": 9.300000190734863
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 42.39999961853027,
+              "copy": 11.90000057220459,
+              "snapshot": 3.1999998092651367
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 5.399999618530273,
+              "snapshot": 4.100000381469727,
+              "child": 36.69999980926514
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 5.800000190734863,
+              "child": 66.5,
+              "copy": 20
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 36.39999961853027,
+              "copy": 10.300000190734863,
+              "snapshot": 3.3999996185302734
+            }
+          }
+        ],
+        "extra": {
+          "pass": [
+            2.799999237060547,
+            1.4000005722045898,
+            4.399999618530273,
+            2,
+            1.1999998092651367,
+            1.2000007629394531
+          ],
+          "edit": [
+            4,
+            3.1999998092651367,
+            2.6000003814697266,
+            1.8999996185302734,
+            5.40000057220459,
+            1.7999992370605469
+          ],
+          "missing": [
+            0.19999980926513672,
+            0.19999980926513672,
+            0.10000038146972656,
+            0.39999961853027344,
+            0.3000001907348633,
+            6.199999809265137
+          ]
+        },
+        "final": {
+          "owners": 0,
+          "live": 0,
+          "snapshots": 7486,
+          "passes": 388,
+          "allocations": 0
+        }
+      },
+      "open": 70.80000019073486,
+      "first": 1,
+      "copy": 106.70000076293945,
+      "snapshot": 31.199999809265137,
+      "borrow": 2.6999998092651367
+    }
+  },
+  {
+    "route": "reviewed",
+    "engine": "chromium",
+    "role": "react",
+    "ms": {
+      "access": {
+        "bytes": [
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": 18354057
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": 21573181
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": 21578285
+          }
+        ],
+        "route": "reviewed",
+        "open": 44.19999980926514,
+        "root": 0.5999994277954102,
+        "release": 0,
+        "close": 0.10000038146972656,
+        "rows": [
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 93.89999961853027,
+              "snapshot": 63.90000057220459,
+              "child": 2.6999998092651367
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 32.80000019073486,
+              "child": 6,
+              "copy": 60
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 3.09999942779541,
+              "copy": 83.40000057220459,
+              "snapshot": 69
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 107.19999980926514,
+              "snapshot": 34.69999980926514,
+              "child": 6
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 31.899999618530273,
+              "child": 2.8000001907348633,
+              "copy": 68.69999980926514
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 2.3000001907348633,
+              "copy": 71,
+              "snapshot": 33.19999980926514
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 10.899999618530273,
+              "snapshot": 6,
+              "child": 48.60000038146973
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 5.899999618530273,
+              "child": 43.10000038146973,
+              "copy": 11.899999618530273
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 45.10000038146973,
+              "copy": 6,
+              "snapshot": 2.59999942779541
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 7.5,
+              "snapshot": 3.200000762939453,
+              "child": 37
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 6.299999237060547,
+              "child": 52.5,
+              "copy": 7.700000762939453
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 35.19999980926514,
+              "copy": 8.399999618530273,
+              "snapshot": 2.3000001907348633
+            }
+          }
+        ],
+        "extra": {
+          "pass": [
+            4.100000381469727,
+            1.1999998092651367,
+            1.3999996185302734,
+            1.6000003814697266,
+            1.3999996185302734,
+            1.4000005722045898
+          ],
+          "edit": [
+            5.300000190734863,
+            3.6000003814697266,
+            1.6999998092651367,
+            1.8999996185302734,
+            2.200000762939453,
+            2.1999998092651367
+          ],
+          "missing": [
+            0.3000001907348633,
+            0.19999980926513672,
+            0.3000001907348633,
+            0.19999980926513672,
+            0.3000001907348633,
+            0.19999980926513672
+          ]
+        },
+        "final": {
+          "owners": 0,
+          "live": 0,
+          "snapshots": 7486,
+          "passes": 388,
+          "allocations": 0
+        }
+      },
+      "open": 54.69999980926514,
+      "first": 0.6999998092651367,
+      "copy": 80.10000038146973,
+      "snapshot": 29,
+      "borrow": 1.8000001907348633
+    }
+  },
+  {
+    "route": "reviewed",
+    "engine": "chromium",
+    "role": "worker",
+    "ms": {
+      "access": {
+        "bytes": [
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          }
+        ],
+        "route": "reviewed",
+        "open": 65.69999980926514,
+        "root": 10.199999809265137,
+        "release": 0,
+        "close": 0.10000038146972656,
+        "rows": [
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 152.70000076293945,
+              "snapshot": 74.29999923706055,
+              "child": 1.8000001907348633
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 52,
+              "child": 5.300000190734863,
+              "copy": 111.29999923706055
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 5.600000381469727,
+              "copy": 109.39999961853027,
+              "snapshot": 39.39999961853027
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 75.40000057220459,
+              "snapshot": 40.89999961853027,
+              "child": 6
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 46.90000057220459,
+              "child": 4.699999809265137,
+              "copy": 129.30000019073486
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 11.399999618530273,
+              "copy": 100.30000019073486,
+              "snapshot": 32
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 9.40000057220459,
+              "snapshot": 6,
+              "child": 40.30000019073486
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 6.09999942779541,
+              "child": 35.30000019073486,
+              "copy": 11.600000381469727
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 28.299999237060547,
+              "copy": 8.90000057220459,
+              "snapshot": 7.300000190734863
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 4.899999618530273,
+              "snapshot": 5.300000190734863,
+              "child": 42.39999961853027
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 16.199999809265137,
+              "child": 49.5,
+              "copy": 10.700000762939453
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 52.69999980926514,
+              "copy": 19.699999809265137,
+              "snapshot": 14
+            }
+          }
+        ],
+        "extra": {
+          "pass": [
+            1.0999994277954102,
+            1.4000005722045898,
+            6.5,
+            4,
+            1.3999996185302734,
+            6.40000057220459
+          ],
+          "edit": [
+            6.800000190734863,
+            2,
+            6.899999618530273,
+            4.899999618530273,
+            14.5,
+            1.5
+          ],
+          "missing": [
+            0.19999980926513672,
+            0.10000038146972656,
+            0.19999980926513672,
+            0.3000001907348633,
+            3,
+            2.8000001907348633
+          ]
+        },
+        "final": {
+          "owners": 0,
+          "live": 0,
+          "snapshots": 7486,
+          "passes": 388,
+          "allocations": 0
+        }
+      },
+      "open": 62.19999980926514,
+      "first": 1.4000005722045898,
+      "copy": 163.0999994277954,
+      "snapshot": 39.40000057220459,
+      "borrow": 2.09999942779541
+    }
+  },
+  {
+    "route": "reviewed",
+    "engine": "firefox",
+    "role": "page",
+    "ms": {
+      "access": {
+        "bytes": [
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          }
+        ],
+        "route": "reviewed",
+        "open": 244,
+        "root": 6,
+        "release": 0,
+        "close": 1,
+        "rows": [
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 118,
+              "snapshot": 104,
+              "child": 15
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 51,
+              "child": 14,
+              "copy": 134
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 13,
+              "copy": 145,
+              "snapshot": 135
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 100,
+              "snapshot": 48,
+              "child": 9
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 36,
+              "child": 11,
+              "copy": 100
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 6,
+              "copy": 109,
+              "snapshot": 69
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 10,
+              "snapshot": 4,
+              "child": 239
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 4,
+              "child": 199,
+              "copy": 35
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 196,
+              "copy": 22,
+              "snapshot": 7
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 14,
+              "snapshot": 6,
+              "child": 198
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 26,
+              "child": 433,
+              "copy": 37
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 446,
+              "copy": 77,
+              "snapshot": 49
+            }
+          }
+        ],
+        "extra": {
+          "pass": [
+            26,
+            20,
+            23,
+            22,
+            30,
+            20
+          ],
+          "edit": [
+            52,
+            36,
+            35,
+            30,
+            34,
+            46
+          ],
+          "missing": [
+            10,
+            8,
+            16,
+            10,
+            2,
+            10
+          ]
+        },
+        "final": {
+          "owners": 0,
+          "live": 0,
+          "snapshots": 7486,
+          "passes": 388,
+          "allocations": 0
+        }
+      },
+      "open": 260,
+      "first": 21,
+      "copy": 140,
+      "snapshot": 57,
+      "borrow": 9
+    }
+  },
+  {
+    "route": "reviewed",
+    "engine": "firefox",
+    "role": "react",
+    "ms": {
+      "access": {
+        "bytes": [
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          }
+        ],
+        "route": "reviewed",
+        "open": 176,
+        "root": 3,
+        "release": 1,
+        "close": 0,
+        "rows": [
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 164,
+              "snapshot": 175,
+              "child": 14
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 54,
+              "child": 12,
+              "copy": 149
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 18,
+              "copy": 138,
+              "snapshot": 74
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 159,
+              "snapshot": 76,
+              "child": 15
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 83,
+              "child": 10,
+              "copy": 165
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 19,
+              "copy": 177,
+              "snapshot": 102
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 17,
+              "snapshot": 6,
+              "child": 234
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 11,
+              "child": 293,
+              "copy": 33
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 280,
+              "copy": 76,
+              "snapshot": 30
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 38,
+              "snapshot": 56,
+              "child": 318
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 36,
+              "child": 423,
+              "copy": 63
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 369,
+              "copy": 181,
+              "snapshot": 93
+            }
+          }
+        ],
+        "extra": {
+          "pass": [
+            31,
+            43,
+            33,
+            39,
+            44,
+            42
+          ],
+          "edit": [
+            50,
+            47,
+            68,
+            57,
+            56,
+            78
+          ],
+          "missing": [
+            17,
+            19,
+            21,
+            14,
+            12,
+            15
+          ]
+        },
+        "final": {
+          "owners": 0,
+          "live": 0,
+          "snapshots": 7486,
+          "passes": 388,
+          "allocations": 0
+        }
+      },
+      "open": 218,
+      "first": 37,
+      "copy": 1514,
+      "snapshot": 819,
+      "borrow": 35
+    }
+  },
+  {
+    "route": "reviewed",
+    "engine": "firefox",
+    "role": "worker",
+    "ms": {
+      "access": {
+        "bytes": [
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          }
+        ],
+        "route": "reviewed",
+        "open": 174,
+        "root": 4,
+        "release": 0,
+        "close": 0,
+        "rows": [
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 136,
+              "snapshot": 59,
+              "child": 13
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 43,
+              "child": 8,
+              "copy": 158
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 10,
+              "copy": 118,
+              "snapshot": 49
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 127,
+              "snapshot": 48,
+              "child": 10
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 75,
+              "child": 26,
+              "copy": 127
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 13,
+              "copy": 116,
+              "snapshot": 56
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 16,
+              "snapshot": 7,
+              "child": 160
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 5,
+              "child": 169,
+              "copy": 8
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 168,
+              "copy": 7,
+              "snapshot": 6
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 12,
+              "snapshot": 5,
+              "child": 250
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 5,
+              "child": 146,
+              "copy": 13
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 147,
+              "copy": 15,
+              "snapshot": 8
+            }
+          }
+        ],
+        "extra": {
+          "pass": [
+            11,
+            11,
+            10,
+            11,
+            10,
+            5
+          ],
+          "edit": [
+            14,
+            25,
+            16,
+            15,
+            14,
+            11
+          ],
+          "missing": [
+            4,
+            3,
+            6,
+            2,
+            2,
+            4
+          ]
+        },
+        "final": {
+          "owners": 0,
+          "live": 0,
+          "snapshots": 7486,
+          "passes": 388,
+          "allocations": 0
+        }
+      },
+      "open": 184,
+      "first": 9,
+      "copy": 117,
+      "snapshot": 65,
+      "borrow": 10
+    }
+  },
+  {
+    "route": "reviewed",
+    "engine": "webkit",
+    "role": "page",
+    "ms": {
+      "access": {
+        "bytes": [
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          }
+        ],
+        "route": "reviewed",
+        "open": 169,
+        "root": 8,
+        "release": 0,
+        "close": 0,
+        "rows": [
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 208,
+              "snapshot": 52,
+              "child": 5
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 47,
+              "child": 4,
+              "copy": 75
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 2,
+              "copy": 87,
+              "snapshot": 32
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 57,
+              "snapshot": 30,
+              "child": 5
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 41,
+              "child": 2,
+              "copy": 52
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 1,
+              "copy": 63,
+              "snapshot": 14
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 4,
+              "snapshot": 4,
+              "child": 14
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 8,
+              "child": 26,
+              "copy": 10
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 19,
+              "copy": 3,
+              "snapshot": 1
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 4,
+              "snapshot": 3,
+              "child": 15
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 2,
+              "child": 12,
+              "copy": 5
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 31,
+              "copy": 6,
+              "snapshot": 4
+            }
+          }
+        ],
+        "extra": {
+          "pass": [
+            2,
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "edit": [
+            6,
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "final": {
+          "owners": 0,
+          "live": 0,
+          "snapshots": 7486,
+          "passes": 388,
+          "allocations": 0
+        }
+      },
+      "open": 147,
+      "first": 8,
+      "copy": 62,
+      "snapshot": 21,
+      "borrow": 2
+    }
+  },
+  {
+    "route": "reviewed",
+    "engine": "webkit",
+    "role": "react",
+    "ms": {
+      "access": {
+        "bytes": [
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          }
+        ],
+        "route": "reviewed",
+        "open": 154,
+        "root": 4,
+        "release": 0,
+        "close": 0,
+        "rows": [
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 73,
+              "snapshot": 22,
+              "child": 4
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 41,
+              "child": 1,
+              "copy": 117
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 2,
+              "copy": 63,
+              "snapshot": 45
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 71,
+              "snapshot": 35,
+              "child": 1
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 57,
+              "child": 1,
+              "copy": 68
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 1,
+              "copy": 46,
+              "snapshot": 22
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 5,
+              "snapshot": 2,
+              "child": 16
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 2,
+              "child": 15,
+              "copy": 5
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 28,
+              "copy": 8,
+              "snapshot": 4
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 5,
+              "snapshot": 2,
+              "child": 15
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 3,
+              "child": 13,
+              "copy": 5
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 17,
+              "copy": 8,
+              "snapshot": 3
+            }
+          }
+        ],
+        "extra": {
+          "pass": [
+            1,
+            2,
+            0,
+            1,
+            1,
+            0
+          ],
+          "edit": [
+            2,
+            5,
+            3,
+            3,
+            2,
+            2
+          ],
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        "final": {
+          "owners": 0,
+          "live": 0,
+          "snapshots": 7486,
+          "passes": 388,
+          "allocations": 0
+        }
+      },
+      "open": 137,
+      "first": 2,
+      "copy": 77,
+      "snapshot": 31,
+      "borrow": 6
+    }
+  },
+  {
+    "route": "reviewed",
+    "engine": "webkit",
+    "role": "worker",
+    "ms": {
+      "access": {
+        "bytes": [
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          },
+          {
+            "wasm": [
+              33554432
+            ],
+            "js": null
+          }
+        ],
+        "route": "reviewed",
+        "open": 176,
+        "root": 16,
+        "release": 0,
+        "close": 0,
+        "rows": [
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 107,
+              "snapshot": 83,
+              "child": 7
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 55,
+              "child": 1,
+              "copy": 78
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 2,
+              "copy": 78,
+              "snapshot": 41
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "copy": 40,
+              "snapshot": 22,
+              "child": 1
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "snapshot": 58,
+              "child": 1,
+              "copy": 76
+            }
+          },
+          {
+            "name": "one",
+            "count": 64,
+            "ms": {
+              "child": 1,
+              "copy": 38,
+              "snapshot": 21
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 8,
+              "snapshot": 3,
+              "child": 23
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 7,
+              "child": 30,
+              "copy": 9
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 30,
+              "copy": 6,
+              "snapshot": 3
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "copy": 5,
+              "snapshot": 2,
+              "child": 17
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "snapshot": 2,
+              "child": 16,
+              "copy": 6
+            }
+          },
+          {
+            "name": "all",
+            "count": 8,
+            "ms": {
+              "child": 18,
+              "copy": 5,
+              "snapshot": 2
+            }
+          }
+        ],
+        "extra": {
+          "pass": [
+            2,
+            1,
+            1,
+            2,
+            1,
+            0
+          ],
+          "edit": [
+            11,
+            4,
+            4,
+            2,
+            2,
+            1
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "final": {
+          "owners": 0,
+          "live": 0,
+          "snapshots": 7486,
+          "passes": 388,
+          "allocations": 0
+        }
+      },
+      "open": 154,
+      "first": 6,
+      "copy": 87,
+      "snapshot": 49,
+      "borrow": 3
+    }
+  }
+]

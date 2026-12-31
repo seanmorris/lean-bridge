@@ -1,24 +1,29 @@
 # Complete cross-language authoring
 
-Virtual Office plan 1208 owns the full type and authoring implementation. The completion contract covers all 48 source forms, all 17 existing consumer profiles, both ordinary-source and reviewed-IR paths, and each applicable argument, result, field, and callback position in [the type inventory](../type-surface.v1.json).
+A type can work as a function argument but fail inside a record or a callback.
+The [type inventory](../type-surface.v1.json) tracks 48 source forms across
+17 consumer profiles. It separates packages built from ordinary Lean exports
+from those built with a reviewed interface.
 
-Stages can finish independently. Plan 1208 stays open until every required cell passes analysis, generation, compilation, packaging, and installed execution. Proof-only cells require explicit erasure checks. New exclusions do not count as completing the approved work.
+For each applicable position, check analysis, generation, compilation,
+packaging and execution from an installed archive. For proof-only values,
+check that the compiler erases the proof and preserves any runtime constraint.
 
 ## Stages
 
-| Stage | Virtual Office tasks | Acceptance |
-| --- | --- | --- |
-| Inventory and evidence | 1213, 1214; reuse 1215 | Classify every profile, shape, position, and Binding IR facet. Separate inspected, generated, compiled, packaged, and installed evidence. |
-| Shared author configuration | 1238 | Share source selection and author decisions across npm and native builds, reject unimplemented choices, and preserve installed behavior. |
-| Locked dependencies and elaboration | 1239, 1107, 1108 | Resolve pinned external and hashed local dependencies in isolated staging. Bind source, compiler, dependency, and interface identities; reject drift. |
-| Generic compilation and corpus | 1216, 1217 | Compile unrelated ordinary projects once per compatible ABI/toolchain profile. Generate every target's adapters without Alpha-specific assumptions. |
-| Exact scalars | 1218 | Preserve integer widths and arbitrary precision, text and bytes, Char, platform-sized integers, and floating-point behavior in every applicable position. |
-| Structured values | 1219 | Preserve arrays, lists, tuples, records, aliases, variants, recursive copied values, nested Option, and Except branches. |
-| Specialization and checked values | 1220 | Resolve finite generics, implicit and instance arguments, refinements, defaults, nulls, and proof erasure without dropping runtime constraints. |
-| Identity and callbacks | 1221; reuse 1237 | Cover resources, host objects, mutation, ownership, callbacks, closures, disposal, reentry, and cross-component identity. |
-| Effects and async | 1222, then 1223 | Preserve declared errors and effect order; generate asynchronous delivery, cancellation, iteration, and cleanup. |
-| Packages and verification | 1240, 1224 | Produce native ecosystem packages and generic local receipts, verify exact installed archives, and retain signed-receipt compatibility. |
-| Documentation and acceptance | 1227, 1225, 1226 | Execute documentation examples, pass the complete matrix and latency/throughput thresholds, and reconcile every remaining gap. |
+| Stage | What to verify |
+| --- | --- |
+| Inventory | Distinguish a type the compiler recognizes from one an installed client can use. |
+| Author configuration | Apply the same export choices across npm and native builds. Reject unsupported choices. |
+| Dependencies | Pin external dependencies, hash local files and reject changes before building. |
+| Compilation | Compile unrelated Lean projects once per compatible toolchain and ABI. |
+| Scalar values | Preserve integer widths, arbitrary precision, text, bytes, characters and floating-point behavior. |
+| Structured values | Preserve arrays, lists, tuples, records, aliases, variants, recursive copies, and both branches of `Option` and `Except`. |
+| Generic and checked values | Resolve concrete type arguments, instances, refinements, defaults and nulls. Check runtime constraints after proof erasure. |
+| Identity and callbacks | Test ownership, mutation, reentry, disposal and identity across components. |
+| Effects and asynchronous work | Verify the order of effects, error delivery, cancellation, iteration and cleanup. |
+| Packages | Install the exact archives identified by each receipt. Check both local and signed formats. |
+| Documentation | Run examples against the packages they describe. Check latency and throughput on the target platforms. |
 
 For identity, effects and async, use the installed consumer records:
 
@@ -35,11 +40,11 @@ For identity, effects and async, use the installed consumer records:
   how demand starts a read, who finalizes a canceled cursor and what happens
   to a late result.
 
-These results come from the packages named in each record. Task 1224 checks
-the complete matrix against the exact archives selected for a release.
+Each result applies to the packages named in its record. Repeat the checks
+with the exact archives selected for a release.
 
-Task 1219 has installed arrays, Lists, products, Option, Except, copied records,
-aliases, and variants across all seventeen consumer profiles. The
+Installed examples cover arrays, lists, products, `Option`, `Except`, copied
+records, aliases and variants across all seventeen consumer profiles. The
 [structured-types record](../evidence/structured-types-20260921.md) links the
 ordinary-source and independently reviewed package checks.
 [Recursive npm values](../evidence/npm-recursive-20260922.md) also pass installed
@@ -58,7 +63,7 @@ every profile. npm, [C/C++](../evidence/native-recursive-callables-20260925.md),
 [PHP-Wasm](../evidence/php-wasm-recursive-callables-20260926.md) and
 [WIT/WASI](../evidence/wit-recursive-callables-20260926.md) also accept
 recursive callback payloads, completing all seventeen consumer profiles.
-Aggregates with explicit resource ownership remain part of the same task.
+For records containing resources, check [ownership and cleanup](../concepts/ownership.md) separately.
 
 Host objects travel in the opposite direction from Lean-owned resources: Lean
 calls methods implemented by a consumer's class. [Python host imports](../publish/pypi.md#call-python-objects-from-lean)
@@ -133,16 +138,113 @@ arrays with 32-bit PHP integer mappings in Node and Chromium on both paths.
 - [WIT/WASI packages](../evidence/wit-lists-20260921.md) use canonical lists through
 the packaged Wasmtime host on both paths.
 
-Copied Lists now cover all seventeen
-consumer profiles. Aliases, arbitrary and recursive variants, and compound
-callables remain open.
+The [structured type checks](../evidence/structured-types-20260921.md)
+distinguish compiler and transport tests from calls through installed packages.
+For example, validation rejects a cycle of aliases even if the cycle passes
+through a container. The package still needs a test that constructs and
+reads a valid value through the generated API.
 
-The [structured-type implementation record](../evidence/structured-types-20260921.md)
-tracks the remaining compiler, transport, ownership, and installed-package work.
-Shared validation now rejects alias-only cycles, including cycles inside
-containers. A staged codec preserves alias identities and tagged variants in
-bounded copied descriptors. These transport tests do not advance installed
-coverage; compiler adapters and per-profile package checks must follow.
+## Portable type identity
+
+An experimental Linux build verifies recursive applications, selected
+dictionaries, and live Views on both authoring routes. When preparing
+a release with the current compiler, continue to
+[name generic structure applications with an alias](../lean/existing-package.md#name-instantiations-of-generic-structures).
+The [Ticket and YAML examples](../concepts/ownership.md#borrow-a-child-view)
+supply their own View adapters.
+
+### Why a name or a layout can be insufficient
+
+Suppose `NatChain` names `Chain Nat` and its tail has type
+`Option (Chain Nat)`. The tail refers to the same concrete application
+without spelling `NatChain`. The current extractor can reject that tail.
+The design gives the compiler a way to recognize the earlier application
+while preserving the author's public name.
+
+A phantom argument poses the opposite problem. In the research example,
+`Phantom Tree` stores only a count. Changing `Tree` to another type leaves
+the bytes unchanged, but changes the application the author reviewed.
+A `Box Tree` stores a tree, so a copy must visit that field.
+
+In a Lean 4.37.1 experiment, the native and component extractors each
+accepted 9 of 23 signatures. Of those 9, 6 passed review against fresh
+compiler output. The reviewer rejected `Box Tree`, `Entries Tree`, and
+`Phantom Tree` on reaching the recursive `Tree` argument in each type.
+A later graph checker handled 18 of the 23 declarations. A separate
+installed corpus exercises 26 declarations on both authoring routes.
+
+### What the experimental compiler verifies
+
+1. **Type identity.** The compiler identifies an application by the
+   declaration and its origin, resolved universes, and ordered arguments.
+   It verifies supported value arguments and authorized instances before
+   following the fields. A repeated application links back to its original
+   entry. `Chain String` and `Chain Nat` have different keys.
+2. **Finite recursion.** The checker tracks stored fields, parent records,
+   and type arguments separately. It checks every reachable constructor
+   and propagates constraints around a cycle until they stabilize. Missing
+   targets, hidden refinements, ambiguous parents, and recursion that can
+   generate unboundedly many applications all fail verification. Host
+   values must still be finite.
+3. **Public names.** When two aliases name the same application, the
+   compiler preserves both. An unnamed application gets a stable default
+   name that the author can override after verification. The compiler checks
+   for collisions after each target language applies its spelling rules.
+   An extra import cannot silently change a published name.
+4. **Reviewed interfaces.** Both build paths recompute the graph from Lean.
+   The reviewer compares selected names, arguments, erased proofs, and
+   checked constructors at each use. A disagreement stops the build and
+   identifies the first field or argument path that differs.
+
+### What a caller could request
+
+| Choice | Required check |
+| --- | --- |
+| Dictionary operations | For `Std.HashMap String α`, the checker verifies the exact equality and hash instances. For `Entries α`, it verifies the authorized declaration, constructor, and `Array (String × α)` field at the selected path and direction. The package compares Unicode scalar sequences without normalization and rejects duplicate keys before insertion and on output. |
+| Copy representation | The package preserves public records and wrapper fields. A more compact encoding needs a checked conversion in both directions, explicit agreement on layout and limits, and the same error and cleanup behavior. |
+| Live access | Callers receive copies by default. For a View, the package checks the runtime, component, worker, owner, slot, generation, and type on every operation, including cache hits. An edit applies the selected Lean constructor before returning a new root. |
+
+A record with one array field grants no dictionary operations on its own.
+A plain array of pairs may repeat a key. YAML callers can still inspect
+the original tagged values, complex keys, and document boundaries if a
+conversion to a plain dictionary fails.
+
+### Compatibility and evidence
+
+The installer verifies the descriptor and receipt for the requested
+capabilities. They bind the reviewed types, public names, representation,
+and runtime. In the Linux tests, the same copy client ran before and after
+the companion installation. The installer rejected substituted packages
+before any altered code ran.
+
+Depth counts each level the representation traverses. At the limit of 128,
+installed Node and C callers accepted 63 successive single-child array
+branches, 42 with a record around each array, or 31 with a wrapped array
+of pairs. Those examples end in a natural-number leaf. An earlier
+JavaScript codec test ended with an empty variant and reached 64, 42
+and 32 branches respectively. Only the JavaScript codec ran a separate
+test at a depth of 1,024 levels. Raising the production limit requires separate
+checks of generated code, host stacks, output growth, recovery, and cleanup.
+
+### Experimental packages
+
+On Linux x86-64, the experimental packages support copied trees, selected
+dictionary operations, and live [View objects](../concepts/ownership.md#view-objects).
+Installed examples exercised all three features across 17 profiles using
+both ordinary exports and reviewed interfaces. These results cover the
+examples below. Applications still need to check memory use, recovery
+and performance with their own data.
+
+| Client | What the experiment checked |
+| --- | --- |
+| Node.js and TypeScript | The original copy calls still work when the View library loads first. Strict TypeScript catches invalid uses before execution. |
+| [Browser, React and workers](../concepts/ownership.md#browser-view-sessions) | Chromium, Firefox and WebKit ran the installed package. Remounting a component discards late replies. A new worker uses a new session. |
+| [C, C++ and Rust](../concepts/ownership.md#native-view-lifetimes) | Copies and Views share a single Lean runtime in either library load order. |
+| [Python](../concepts/ownership.md#python-view-sessions) | In CPython 3.11 and 3.12, a retained child outlives its parent. An exception during a visit releases the temporary borrow. |
+| [Ruby](../concepts/ownership.md#ruby-view-sessions) and [Perl](../concepts/ownership.md#perl-view-sessions) | The Ruby gem keeps the libraries loaded through shutdown. The Perl adapter releases the borrow even when the callback calls `exit`. |
+| [.NET, Java and Kotlin](../concepts/ownership.md#managed-view-sessions) | After an exception in a callback, the client can read the View again or close it. |
+| [Native PHP and PHP-Wasm](../concepts/ownership.md#php-view-sessions) | The native FFI client holds a temporary owner during callbacks. In PHP-Wasm, load the extensions before a visit and replace the instance after a fatal error. |
+| [WIT/WASI](../concepts/ownership.md#wasmtime-sessions) | The Wasmtime host creates a fresh store for each call. A trap leaves the next store usable. This experiment uses local native Lean imports. |
 
 ## Shared configuration and Perl cutover
 
@@ -160,7 +262,7 @@ Public analysis, ordinary npm builds, and native CPAN use fresh elaboration thro
 
 ## Shared semantic model and combined builds
 
-Task 1216's first adapter slice uses one compiler-metadata lowering function for scalar and native Binding IR. Source declarations retain Lean names; the Perl projection applies its own namespace validation and snake-case names. Native representations stay in the native adapter model. Callback type identities describe their semantic signatures, without including native boxing or C layout.
+The scalar and native adapters share a function that converts compiler metadata to Binding IR. Source declarations retain Lean names. The Perl adapter validates namespaces and applies snake case. Native representations stay in the native adapter model. Callback type identities describe their semantic signatures, without including native boxing or C layout.
 
 The [combined npm/CPAN build](../publish/npm.md#build-npm-and-cpan-together) passes the same immutable Lake snapshot to both compiler profiles. It compares the resulting source API while retaining each profile's complete Binding IR, source positions, compiler evidence, and artifact hashes. Source/API identity includes contracts, specializations, and theorem references. It excludes source positions and producer hashes, which remain bound by the individual profile evidence.
 
@@ -190,7 +292,7 @@ The [shared-model acceptance record](../evidence/shared-model-multi-profile-2026
 
 ## Locked dependency milestones
 
-Task 1239 now has an offline input snapshotter for the flat package list in `lake-manifest.json`, including inherited entries. It verifies cached Git files against full pinned commits and hashes local package files, native sources, and data. Snapshot identities survive relocation. Capture leaves projects and locks unchanged; writing uses the captured bytes in a new staging directory outside the input projects.
+The offline snapshotter reads the package list in `lake-manifest.json`, including inherited entries. It verifies cached Git files against full pinned commits and hashes local package files, native sources, and data. Snapshot identities survive relocation. Capture leaves projects and locks unchanged; writing uses the captured bytes in a new staging directory outside the input projects.
 
 The [snapshot contract](../../schema/lake-dependency-snapshot.schema.json) records the root lock, selected toolchain, package sources, executable modes, and file hashes. The snapshotter rejects changed Git inputs, symlinks, submodules, missing declared files, package overrides, and mismatched toolchains. It neither fetches dependencies nor runs Lake configuration, Git filters, or package hooks.
 
@@ -236,7 +338,7 @@ Compare isolated relocated builds, reject stale interfaces and corrupted artifac
 
 Keep the two documentation workflows: build and publish a Lean package; install and use a published package. Cover every target, keep PHP consolidated, retain package-manager guidance and bookmarks, and execute named example files against candidate archives. Site/toolchain maintenance belongs under Contributing.
 
-Record commands, artifact hashes, covered cells, failures, and remaining work on the owning VO tasks. Completed milestones may be committed locally. Pushes, registry uploads, and deployment require separate approval. Existing platform profiles and release approval requirements remain unchanged.
+Record the commands, archive hashes, coverage, failures and known limitations in the [evidence index](../evidence/README.md). Follow the [production release procedure](../contributing/production-release.md) before publishing a package.
 
 For the standalone Perl resource and callback checks, dispatch **Perl native packages**
 with `suite=standalone-resources` on the branch under review:

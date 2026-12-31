@@ -1,0 +1,63 @@
+{
+  "component": {
+    "id": "owned-aggregates@1.0.0",
+    "name": "owned-aggregates",
+    "version": "1.0.0"
+  },
+  "kind": "lean-bridge-package-set-receipt",
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "bytes": 1762594,
+          "path": "packages/npm/lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+          "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/runtime",
+      "profile": "javascript-wasm-owned-v1",
+      "requires": [],
+      "role": "runtime",
+      "runtimeDelivery": "provided",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 201179,
+          "path": "packages/npm/@owned-borrows-1.2.3.tgz",
+          "sha256": "5e5231cb3a3e68b1919eb885064a317af9365426ea2ff0ae00b1e22a14e223e4"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@owned/borrows",
+      "profile": "javascript-wasm-owned-v1",
+      "requires": [
+        {
+          "ecosystem": "npm",
+          "name": "@lean-bridge/runtime",
+          "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+        }
+      ],
+      "role": "component",
+      "runtimeDelivery": "dependency",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "1.2.3"
+    }
+  ],
+  "profiles": [
+    {
+      "bindingIrSha256": "fe550c512863957fc41da58ede6b4cfe22a02167812328c131e7ebefc1bb41f3",
+      "id": "javascript-wasm-owned-v1",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": {
+    "treeSha256": "8d7619c5673a8cf660ce9f3b52e66c4db3b8bb81c389bb12c61bdfaf659f9d15"
+  }
+}

@@ -1,0 +1,294 @@
+{
+    "route": "ordinary",
+    "identities": {
+        "PROBE_ID": "b27408fab4e23fef6bb427961ac616348237527ee2d88dd9573ee45d6860690b",
+        "VO_COMPONENT": "ab48cd0156aa503e215ebb3041634f2bf6896a3236ec054a1439dcf3c0a2ded7"
+    },
+    "package": {
+        "include/probe-graph-types.h": "9c72b9d444a022441e2bf0789a2d7c265ede0b2567db3a0cb47e5a79bc10d896",
+        "include/probe-graph.h": "947e081c03d5e7cc129a61815777345dd70b756da9babc69983e052010c8090a",
+        "include/probe.h": "fb50f3903229a8936db5e38f518dd413812d0fd6ab779564fee976dce05b5d0f",
+        "include/views.h": "b456b71ab4a49e272de1a6d72b6b806b2bea1b1f03cd4f7fc88970202363ebaf",
+        "metadata/api.binding-ir.v5.json": "bf544d7cf5367c15da4f8360b303c45f5a6aa67b75851997268720eaec117ea7",
+        "metadata/component.json": "ab48cd0156aa503e215ebb3041634f2bf6896a3236ec054a1439dcf3c0a2ded7",
+        "metadata/dictionary.json": "2318075792201d1b391ecaa5036234734240330f6fb0b76deebad0e9cd235215",
+        "metadata/layout.json": "acee5ae2d0f27e78147c75511a5d657c5df19de99c95cbd6e8ab86bad4114674",
+        "metadata/request.json": "6ce6805d644281833cae7b2190a0747bcf0cffbdd57f99167636c9257545bdfe",
+        "metadata/sizes.txt": "195f0a91b289c0ed115621187da56cbadab703de97e6aab3a8078a4ace774f77",
+        "lib/libleanshared.so": "56ded81cf7e8314eaa45126b793749b574a7dfe82f780b5412704a53faebce5e",
+        "lib/libvo_copies.so": "98f83dc59724196a3d69314c5f398ed3e9b2444996547614ce8f0e9ef5ff3276",
+        "lib/libvo_graph.so": "8a782b9d0d2563e75f794f72d72700b9a44aab6deaa793872c17e0964c7a76e1",
+        "lib/libvo_views.so": "f369e8c6c239188156fd9b98b9454cc4fb6598c69b65bd93057aade40020acaa"
+    },
+    "orders": [
+        "copies,views",
+        "views,copies"
+    ],
+    "client": "386ec1aa3bdd13e37f793ac8a49b988842181a29273752624aaecca19622028d",
+    "layout": {
+        "host": "php-ffi",
+        "suite": "layout",
+        "intSize": 8,
+        "checks": 305,
+        "rejected": 0,
+        "refusedBy": {
+            "php": 0,
+            "native": 0
+        },
+        "types": 53,
+        "fields": 198,
+        "functions": 63
+    },
+    "suites": {
+        "copies": {
+            "strict": {
+                "host": "php-ffi",
+                "suite": "copies",
+                "intSize": 8,
+                "checks": 624,
+                "rejected": 90,
+                "refusedBy": {
+                    "php": 73,
+                    "native": 17
+                },
+                "typedCallerWithInt": "refused",
+                "operations": 26,
+                "depth": {
+                    "tree": 63,
+                    "box": 63,
+                    "entries": 62,
+                    "outline": 42,
+                    "nested": 31,
+                    "nat_chain": 63,
+                    "text_chain": 63,
+                    "both": 63,
+                    "inherited": 63
+                },
+                "allocations": 3,
+                "live": 0
+            },
+            "weak": {
+                "host": "php-ffi",
+                "suite": "copies",
+                "intSize": 8,
+                "checks": 624,
+                "rejected": 90,
+                "refusedBy": {
+                    "php": 73,
+                    "native": 17
+                },
+                "typedCallerWithInt": "coerced",
+                "operations": 26,
+                "depth": {
+                    "tree": 63,
+                    "box": 63,
+                    "entries": 62,
+                    "outline": 42,
+                    "nested": 31,
+                    "nat_chain": 63,
+                    "text_chain": 63,
+                    "both": 63,
+                    "inherited": 63
+                },
+                "allocations": 3,
+                "live": 0
+            }
+        },
+        "dictionaries": {
+            "strict": {
+                "host": "php-ffi",
+                "suite": "dictionaries",
+                "intSize": 8,
+                "checks": 180,
+                "rejected": 29,
+                "refusedBy": {
+                    "php": 13,
+                    "native": 16
+                },
+                "typedCallerWithInt": "refused",
+                "keys": 22,
+                "keysPhpMadeInt": 5,
+                "live": 0
+            },
+            "weak": {
+                "host": "php-ffi",
+                "suite": "dictionaries",
+                "intSize": 8,
+                "checks": 180,
+                "rejected": 29,
+                "refusedBy": {
+                    "php": 13,
+                    "native": 16
+                },
+                "typedCallerWithInt": "coerced",
+                "keys": 22,
+                "keysPhpMadeInt": 5,
+                "live": 0
+            }
+        },
+        "views": {
+            "strict": {
+                "host": "php-ffi",
+                "suite": "views",
+                "intSize": 8,
+                "checks": 1025,
+                "rejected": 232,
+                "refusedBy": {
+                    "php": 26,
+                    "native": 206
+                },
+                "typedCallerWithInt": "refused",
+                "sites": 7,
+                "destroyWithLiveOwner": 0,
+                "owners": 0,
+                "live": 0
+            },
+            "weak": {
+                "host": "php-ffi",
+                "suite": "views",
+                "intSize": 8,
+                "checks": 1025,
+                "rejected": 232,
+                "refusedBy": {
+                    "php": 26,
+                    "native": 206
+                },
+                "typedCallerWithInt": "coerced",
+                "sites": 7,
+                "destroyWithLiveOwner": 0,
+                "owners": 0,
+                "live": 0
+            }
+        }
+    },
+    "faults": {
+        "return": {
+            "exit": 0,
+            "fatal": null,
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "exit": {
+            "exit": 7,
+            "fatal": null,
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "uncaught": {
+            "exit": 255,
+            "fatal": "RuntimeException",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "fatal": {
+            "exit": 255,
+            "fatal": "Error",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "memory": {
+            "exit": 255,
+            "fatal": "Allowed memory size",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "throw-in-callback": {
+            "exit": 0,
+            "fatal": null,
+            "caught": true,
+            "readableAfter": true,
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "error-in-callback": {
+            "exit": 255,
+            "fatal": "Error",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "exit-in-callback": {
+            "exit": 9,
+            "fatal": null,
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "memory-in-callback": {
+            "exit": 255,
+            "fatal": "Allowed memory size",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "uncaught-in-callback": {
+            "exit": 255,
+            "fatal": "DomainException",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "nested-exit": {
+            "exit": 11,
+            "fatal": null,
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 0
+        },
+        "direct-exit": {
+            "exit": 255,
+            "fatal": "Throwing from FFI callbacks is not allowed",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 7
+        },
+        "direct-memory": {
+            "exit": 255,
+            "fatal": "Allowed memory size",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 7
+        },
+        "direct-throw": {
+            "exit": 255,
+            "fatal": "Throwing from FFI callbacks is not allowed",
+            "shutdown": true,
+            "ownersHeld": 1,
+            "slotsHeld": 2,
+            "usable": true,
+            "destroy": 7
+        }
+    }
+}

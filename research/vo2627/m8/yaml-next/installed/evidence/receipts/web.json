@@ -1,0 +1,63 @@
+{
+  "component": {
+    "id": "yaml@0.1.0",
+    "name": "yaml",
+    "version": "0.1.0"
+  },
+  "kind": "lean-bridge-package-set-receipt",
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "bytes": 1762594,
+          "path": "lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+          "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/runtime",
+      "profile": "component-scalars-v1",
+      "requires": [],
+      "role": "runtime",
+      "runtimeDelivery": "provided",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 186665,
+          "path": "@lean-bridge-yaml-0.1.0.tgz",
+          "sha256": "2b54cdae4e39d3b129762ec7e567c108fef81eac1fdd22b75fa3177ee61eb671"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/yaml",
+      "profile": "component-scalars-v1",
+      "requires": [
+        {
+          "ecosystem": "npm",
+          "name": "@lean-bridge/runtime",
+          "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+        }
+      ],
+      "role": "component",
+      "runtimeDelivery": "dependency",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.1.0"
+    }
+  ],
+  "profiles": [
+    {
+      "bindingIrSha256": "83323c6df60790c03e2c2223afe15a8d6e8c8c29c9c3f88b2fa8adeca3ab4612",
+      "id": "component-scalars-v1",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": {
+    "treeSha256": "25ca1b69e33287fcac9886ed7233cc4284aba60f9c7bbf1156926badd665aed6"
+  }
+}

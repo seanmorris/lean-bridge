@@ -1,0 +1,63 @@
+{
+  "component": {
+    "id": "yaml@0.1.0",
+    "name": "yaml",
+    "version": "0.1.0"
+  },
+  "kind": "lean-bridge-package-set-receipt",
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "bytes": 1762594,
+          "path": "lean-bridge-runtime-0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e.tgz",
+          "sha256": "1de905902315de318a43d1fc5fb452510ce260a806a38cdfb2eda090002d8bd7"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/runtime",
+      "profile": "component-scalars-v1",
+      "requires": [],
+      "role": "runtime",
+      "runtimeDelivery": "provided",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 186592,
+          "path": "@lean-bridge-yaml-0.1.0.tgz",
+          "sha256": "731c87a4719a241847a082f4f62b4f8089f9d21d385da0b50b83e0189bda0405"
+        }
+      ],
+      "ecosystem": "npm",
+      "name": "@lean-bridge/yaml",
+      "profile": "component-scalars-v1",
+      "requires": [
+        {
+          "ecosystem": "npm",
+          "name": "@lean-bridge/runtime",
+          "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+        }
+      ],
+      "role": "component",
+      "runtimeDelivery": "dependency",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+      "target": "npm",
+      "version": "0.1.0"
+    }
+  ],
+  "profiles": [
+    {
+      "bindingIrSha256": "30c11ae55e6f7d0a0581270ac8b05c4f372fcca7b49b23797de6c85e6829a44b",
+      "id": "component-scalars-v1",
+      "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": {
+    "treeSha256": "56321574c69106f8552076e086797f6298b5a5dde5471b87e0be21c28fe6b0ec"
+  }
+}

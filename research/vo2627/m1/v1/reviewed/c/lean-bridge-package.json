@@ -1,0 +1,168 @@
+{
+  "adapterReceiptSha256": "818a50abf4e1ecee225b630d513b9473f9163b4c787d966c1262cf3abc12ef31",
+  "bindingIrSha256": "7f9b08dd9e8498b808ff61a1625233164983c12685617445465e1178185b3736",
+  "cmakePackage": "LeanBridgeGenericrecords",
+  "cmakeTarget": "LeanBridge::genericrecords",
+  "component": {
+    "id": "genericrecords@1.0.0",
+    "name": "genericrecords",
+    "version": "1.0.0"
+  },
+  "componentReceiptSha256": "718de1f64f70b9785ce810d20eff4e763a0f951fc464121e147c7106b2d6b74f",
+  "ecosystem": "c",
+  "exactIntegers": "gmp-6.3.0",
+  "files": {
+    "README.md": {
+      "bytes": 3079,
+      "sha256": "944c1d017d2b2277167d8ba8876f222e177037213eee1fcfd755f53d751c7fc4"
+    },
+    "include/detail/genericrecords_gmp.h": {
+      "bytes": 7237,
+      "sha256": "44dd91ddfac3b22c17be3ae190691659fc9fb79df9e1c0816074b98f725507a3"
+    },
+    "include/genericrecords.h": {
+      "bytes": 10342,
+      "sha256": "1a3d14f3c2b0703aed4be554832e41cbd110f015e7991bd0a6e70e34f1a7ff63"
+    },
+    "include/gmp.h": {
+      "bytes": 84337,
+      "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+    },
+    "lib/cmake/LeanBridgeGenericrecords/LeanBridgeGenericrecordsConfig.cmake": {
+      "bytes": 577,
+      "sha256": "fd0738e566d9aeeeeb6b6be4cc80e8dc97d2c70556f33a56bb28a564c60c9dc7"
+    },
+    "lib/cmake/LeanBridgeGenericrecords/LeanBridgeGenericrecordsConfigVersion.cmake": {
+      "bytes": 212,
+      "sha256": "08b61a3f510f333a5bbc6a15c8942bf58af57d7f43044fbc2201de061ad97584"
+    },
+    "lib/lean-bridge-bin-layout.rsp": {
+      "bytes": 26,
+      "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+    },
+    "lib/libcomponent_d4c03e047632061884f6.so": {
+      "bytes": 46064,
+      "sha256": "92078f9d00811f8248b6cabbf759eedd904592e72dc50c31b444a860093020b8"
+    },
+    "lib/libgenericrecords.so": {
+      "bytes": 49600,
+      "sha256": "8252fc36236e72599a1b1fbc641d88b6307c5fe0fa59f22a4f1be16c4c1a9ee2"
+    },
+    "lib/libgenericrecords_gmp.so": {
+      "bytes": 39936,
+      "sha256": "5087bb433dc38a29562b7863add1ecf4ef2d80cefa7b640b60c0fd66b23b2fab"
+    },
+    "lib/libgmp.so.10": {
+      "bytes": 706376,
+      "sha256": "bdb6ab8202f23707f6501fe97a1a5cef0ed0d7ee2d2c0287c93fad0698095468"
+    },
+    "lib/liblean_bridge_native.so": {
+      "bytes": 21888,
+      "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+    },
+    "lib/libleanshared.so": {
+      "bytes": 258441920,
+      "sha256": "56ded81cf7e8314eaa45126b793749b574a7dfe82f780b5412704a53faebce5e"
+    },
+    "lib/pkgconfig/genericrecords.pc": {
+      "bytes": 280,
+      "sha256": "24c086b2a8ddef5ff5693cd7700cbca102297a16da9ef3758294d5b88eeccf81"
+    },
+    "package-metadata.json": {
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    "share/lean-bridge/component/allocation-guard.h": {
+      "bytes": 1396,
+      "sha256": "985c0f4494871901c64711704369aa449e18fbba6e03f1be6ee6c94cbd7b3bef"
+    },
+    "share/lean-bridge/component/artifacts.json": {
+      "bytes": 1532,
+      "sha256": "6bcdb5dfc0f8889f32fc7adf3f35984bd2a1d314201b02fbaf3080de80831377"
+    },
+    "share/lean-bridge/component/binding-ir.json": {
+      "bytes": 30186,
+      "sha256": "68813dd86f9a716c41a52e27a66fff30181ce815a886dedce75b64fa0083f063"
+    },
+    "share/lean-bridge/component/component.h": {
+      "bytes": 3135,
+      "sha256": "d761a08c11648e202c86fe738f066de74981fa341601d3c9fb2fb16329d6c40e"
+    },
+    "share/lean-bridge/component/generated.lean": {
+      "bytes": 8716,
+      "sha256": "70fa079076495bc109776a055645f48e25fdaad58627601b834788922bdb8adc"
+    },
+    "share/lean-bridge/component/metadata.json": {
+      "bytes": 68097,
+      "sha256": "22ede76ebc8da5789027113b89d84edb45c3dafadfaa6609bad13118b073d3a5"
+    },
+    "share/lean-bridge/component/model.json": {
+      "bytes": 136107,
+      "sha256": "b9fccc6637662dfae9f1ffb78951d6e6be030f9bb6fd107a8f910c882ef7cae5"
+    },
+    "share/lean-bridge/component/native-component.json": {
+      "bytes": 35006,
+      "sha256": "718de1f64f70b9785ce810d20eff4e763a0f951fc464121e147c7106b2d6b74f"
+    },
+    "share/lean-bridge/gmp.json": {
+      "bytes": 1615,
+      "sha256": "0171ea1d2bbfdc4d7f82f3943519b87330964b2a679ce17c299fe84efa1220cc"
+    },
+    "share/lean-bridge/licenses/GMP-COPYING": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "share/lean-bridge/licenses/GMP-COPYING.LESSERv3": {
+      "bytes": 7639,
+      "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+    },
+    "share/lean-bridge/licenses/GMP-COPYINGv2": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "share/lean-bridge/licenses/GMP-COPYINGv3": {
+      "bytes": 35150,
+      "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+    },
+    "share/lean-bridge/licenses/Lean-LICENSE": {
+      "bytes": 9160,
+      "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+    },
+    "share/lean-bridge/licenses/Lean-LICENSES": {
+      "bytes": 81952,
+      "sha256": "0b3a608e1a0026e69d27a994a57717e2a31d0540104a86b4cdd1134f46f304aa"
+    },
+    "share/lean-bridge/licenses/LeanBridge-LICENSE": {
+      "bytes": 1093,
+      "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+    },
+    "share/lean-bridge/licenses/source-notices.json": {
+      "bytes": 2082,
+      "sha256": "af535fe31d6e0969285d62253862e25179cafd37e950fd1d620084213e8f5a8f"
+    },
+    "share/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt": {
+      "bytes": 1093,
+      "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+    },
+    "share/lean-bridge/native-c-adapter.json": {
+      "bytes": 3345,
+      "sha256": "818a50abf4e1ecee225b630d513b9473f9163b4c787d966c1262cf3abc12ef31"
+    },
+    "share/lean-bridge/runtime.json": {
+      "bytes": 1466,
+      "sha256": "502a40fff76f3e282a1f55142a51dcfa56e33fd0850d1027b75857c309d6683e"
+    },
+    "share/lean-bridge/sources/gmp-6.3.0.tar.xz": {
+      "bytes": 2094196,
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+    }
+  },
+  "glibcMinimumVersion": "2.38",
+  "kind": "lean-bridge-native-c-package",
+  "name": "genericrecords",
+  "pkgConfig": "genericrecords",
+  "profile": "native-library-v1",
+  "runtimeIdentity": "502a40fff76f3e282a1f55142a51dcfa56e33fd0850d1027b75857c309d6683e",
+  "schemaVersion": 1,
+  "version": "1.0.0"
+}

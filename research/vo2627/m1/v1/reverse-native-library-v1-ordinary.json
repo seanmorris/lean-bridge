@@ -1,0 +1,75 @@
+{
+  "request": {
+    "arities": [],
+    "contracts": {
+      "Probe.checked": {
+        "parameters": [
+          {
+            "lifetime": null,
+            "ownership": "copy",
+            "refinement": {
+              "constructor": "Probe.accept"
+            }
+          }
+        ],
+        "result": {
+          "lifetime": null,
+          "ownership": "copy"
+        }
+      }
+    },
+    "exportModules": [
+      "Corpus"
+    ],
+    "exports": [
+      "Probe.indexed",
+      "Probe.nestedChecked",
+      "Probe.unchecked",
+      "Probe.checked",
+      "Probe.hidden",
+      "Probe.bare",
+      "Probe.ambiguous",
+      "Probe.repeated",
+      "Probe.second",
+      "Probe.first",
+      "Probe.inherited",
+      "Probe.right",
+      "Probe.left",
+      "Probe.both",
+      "Probe.phantom",
+      "Probe.box",
+      "Probe.Nested.nested",
+      "Probe.entries",
+      "Probe.tree",
+      "Probe.outline",
+      "Probe.directChain",
+      "Probe.textChain",
+      "Probe.natChain"
+    ],
+    "metadata": {
+      "invocationIdentitySha256": "9c61975319d4a23136d6586cf86389a23bcbe628dbbf96a1c190ddfc93ff259e",
+      "modules": [
+        {
+          "interfaceSha256": "9e53394a2822e42f2943cfe044b2c0e2ce0a6e8ec9d70f91a94874ab201fe5d9",
+          "name": "Portable",
+          "sourcePath": "Portable.lean",
+          "sourceSha256": "7da9300a47e75c363c9958efd47b29edc7c98e809f125c48ea189fae0ce088a4"
+        },
+        {
+          "interfaceSha256": "a73269a860a4b89d82fcb226334b40ff5c4c7a0c57c5f6c28854d425bf78f10f",
+          "name": "Corpus",
+          "sourcePath": "Corpus.lean",
+          "sourceSha256": "259832ed1f68b1f12508f0071d50ffc0b9f306e4cc4e3577969ae0b83b289429"
+        }
+      ],
+      "toolchain": "leanprover/lean4:v4.37.1"
+    },
+    "modules": [
+      "Portable",
+      "Corpus"
+    ],
+    "profile": "native-library-v1",
+    "resources": []
+  },
+  "reportSha256": "8bab9fc0e437386fb5b2970b4306472820df8841de6a2ca50079cc89d9be2158"
+}

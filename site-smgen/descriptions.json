@@ -1,6 +1,6 @@
 {
   "documentation": "Find a guide for publishing a Lean library, installing a package in your language, or inspecting a proof in a working demo.",
-  "roadmap": "See which Lean libraries you can try, how the TypeScript hover prototype works, and what remains before release.",
+  "roadmap": "Explore current features, find editor support for your language, and see what’s coming for recursive types, dictionaries, and Views.",
   "lean-author": "Start a Lean library or adapt a Lake project, choose exports, and build packages that applications can install.",
   "lean-setup": "Choose a package backend and install the Lean toolchain and target-specific build tools it needs.",
   "lean-first-component": "Create a Lake project, prove that addition commutes, and build your first component for a local application.",
@@ -65,7 +65,7 @@
   "contributing-testing": "Build example packages and run the repository checks for your change.",
   "contributing-release-pipeline": "Trace how the release tools turn a verified bundle into ecosystem packages and receipts.",
   "contributing-author-setup": "Build the Lean Bridge author tools from a repository checkout.",
-  "contributing-cross-language": "Review the stages and acceptance criteria for supporting Lean exports across target languages.",
+  "contributing-cross-language": "Review cross-language acceptance tests and the design for recursive generic types, dictionary operations and live Views.",
   "contributing-sandbox": "Rehearse the release workflow locally before testing a sandbox registry transaction.",
   "contributing-production": "Review the deployment profile, release checks, and credentials required for a production release.",
   "contributing-pages": "Follow the GitHub Pages workflow from static site generation to a verified deployment."

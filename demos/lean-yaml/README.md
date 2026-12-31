@@ -61,9 +61,8 @@ receipt, installs the archives offline without lifecycle scripts, runs the
 installed checks and compares the shared runtime bytes before writing assets.
 
 To measure composition, install both component archives and their matching
-runtime into one empty Node project. Copy `views/api.mjs`, `views/read-cache.mjs` and
-`views/benchmark.mjs` beside its package manifest and run
-`node --expose-gc benchmark.mjs`. It alternates order after eight warmups and
+runtime into one empty Node project. Follow the [adapter setup](views/README.md#install-the-adapters)
+and run `node --expose-gc demos/lean-yaml/views/benchmark.mjs` there. It alternates order after eight warmups and
 records 31 samples per operation. The heap delta includes retained JS state and
 measurement storage. It cannot establish a leak or bound Lean allocations.
 
@@ -71,12 +70,11 @@ measurement storage. It cannot establish a leak or bound Lean allocations.
 
 The [View adapters](views/README.md#repeated-reads) reuse live children,
 metadata and small scalar snapshots. To time the first lookup on a parsed
-mapping separately from repeated reads, copy `views/lookup-benchmark.mjs`
-and `views/installed.mjs` into the same project and run both commands.
+mapping separately from repeated reads, run these checks in the same consumer directory.
 
 ```sh
-node installed.mjs
-node lookup-benchmark.mjs
+node demos/lean-yaml/views/installed.mjs
+node demos/lean-yaml/views/lookup-benchmark.mjs
 ```
 
 The shared JavaScript runtime defers export enumeration until it needs to
@@ -184,7 +182,7 @@ node demos/lean-yaml/browser-limits.mjs chromium
 
 It types seven documents at the limits into the page, twelve times each, then three just past them, and prints the times the page reports.
 
-Before the limits were added, the wrapper's reading was compared with upstream's `parseYaml` on 44 documents: 31 gave the same values, 7 the same error, 4 were refused only by the limits, and 1 error was worded differently (an anchor on an alias).
+With its first limits (65,536 bytes, 64 levels, and 20,000 values), the wrapper's reading was compared with upstream's `parseYaml` on 44 documents: 31 gave the same values, 7 the same error, 4 were refused only by those limits, and 1 error was worded differently (an anchor on an alias). For the last one, nine levels of nested aliases, upstream gave no result within 90 seconds, so there was nothing to compare.
 
 ## Build
 

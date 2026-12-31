@@ -1,0 +1,206 @@
+{
+  "installs": [
+    {
+      "denied": [
+        "__init__.py",
+        "__init__.pyi",
+        "_assets.py",
+        "_guard.py",
+        "_native.py",
+        "contract.json",
+        "libvo_copies.so",
+        "libvo_graph.so",
+        "libvo_views.so",
+        "py.typed",
+        "route.json",
+        "views.py",
+        "views.pyi",
+        "foreign wheel"
+      ],
+      "executable": "22e747b1e8a04719d4af2094133a0479b33728d2e4d03ab01539064dc6f45cfb",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "python": "3.11.16",
+      "runs": [
+        {
+          "first": "copies",
+          "shutdown": "released",
+          "suites": {
+            "copies": {
+              "allocationFailures": 3,
+              "checks": 132,
+              "operations": 26,
+              "rejected": 42
+            },
+            "dictionaries": {
+              "checks": 114,
+              "distinctKeys": 18,
+              "operations": 5,
+              "rejected": 52
+            },
+            "isolation": {
+              "checks": 14,
+              "fork": "refused",
+              "gc": "drained",
+              "rejected": 1,
+              "subinterpreter": "refused",
+              "thread": "refused"
+            },
+            "layout": {
+              "checks": 367,
+              "offsets": 198,
+              "rejected": 0,
+              "types": 53
+            },
+            "views": {
+              "checks": 268,
+              "rejected": 66,
+              "sites": 7
+            }
+          }
+        },
+        {
+          "first": "views",
+          "shutdown": "released",
+          "suites": {
+            "copies": {
+              "allocationFailures": 3,
+              "checks": 132,
+              "operations": 26,
+              "rejected": 42
+            },
+            "dictionaries": {
+              "checks": 114,
+              "distinctKeys": 18,
+              "operations": 5,
+              "rejected": 52
+            },
+            "isolation": {
+              "checks": 14,
+              "fork": "refused",
+              "gc": "drained",
+              "rejected": 1,
+              "subinterpreter": "refused",
+              "thread": "refused"
+            },
+            "layout": {
+              "checks": 367,
+              "offsets": 198,
+              "rejected": 0,
+              "types": 53
+            },
+            "views": {
+              "checks": 268,
+              "rejected": 66,
+              "sites": 7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "denied": [
+        "__init__.py",
+        "__init__.pyi",
+        "_assets.py",
+        "_guard.py",
+        "_native.py",
+        "contract.json",
+        "libvo_copies.so",
+        "libvo_graph.so",
+        "libvo_views.so",
+        "py.typed",
+        "route.json",
+        "views.py",
+        "views.pyi",
+        "foreign wheel"
+      ],
+      "executable": "4dbf3143240288fb2170257ffaa7bd030cdda5d2703d1f5f30b627042267e2e3",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "python": "3.12.14",
+      "runs": [
+        {
+          "first": "copies",
+          "shutdown": "released",
+          "suites": {
+            "copies": {
+              "allocationFailures": 3,
+              "checks": 132,
+              "operations": 26,
+              "rejected": 42
+            },
+            "dictionaries": {
+              "checks": 114,
+              "distinctKeys": 18,
+              "operations": 5,
+              "rejected": 52
+            },
+            "isolation": {
+              "checks": 14,
+              "fork": "refused",
+              "gc": "drained",
+              "rejected": 1,
+              "subinterpreter": "refused",
+              "thread": "refused"
+            },
+            "layout": {
+              "checks": 367,
+              "offsets": 198,
+              "rejected": 0,
+              "types": 53
+            },
+            "views": {
+              "checks": 268,
+              "rejected": 66,
+              "sites": 7
+            }
+          }
+        },
+        {
+          "first": "views",
+          "shutdown": "released",
+          "suites": {
+            "copies": {
+              "allocationFailures": 3,
+              "checks": 132,
+              "operations": 26,
+              "rejected": 42
+            },
+            "dictionaries": {
+              "checks": 114,
+              "distinctKeys": 18,
+              "operations": 5,
+              "rejected": 52
+            },
+            "isolation": {
+              "checks": 14,
+              "fork": "refused",
+              "gc": "drained",
+              "rejected": 1,
+              "subinterpreter": "refused",
+              "thread": "refused"
+            },
+            "layout": {
+              "checks": 367,
+              "offsets": 198,
+              "rejected": 0,
+              "types": 53
+            },
+            "views": {
+              "checks": 268,
+              "rejected": 66,
+              "sites": 7
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "release": "8ab2aea6bc51a094b165561b192c60643c54bba3f3bada8e0fe4fceb48b1ffb5",
+  "route": "ordinary"
+}

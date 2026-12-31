@@ -1,0 +1,193 @@
+{
+  "archives": {
+    "libInit.a": {
+      "sha256": "8a84143c1db28fc321746ee587b23031ba301829568a82b7a8f3106d8aa10e7a",
+      "symbols": [
+        "initialize_Init_BinderPredicates",
+        "initialize_Init_ByCases",
+        "initialize_Init_Data_Array_Basic",
+        "initialize_Init_Data_Array_Lemmas",
+        "initialize_Init_Data_LawfulHashable",
+        "initialize_Init_Data_List_Impl",
+        "initialize_Init_Data_Nat_Power2_Basic",
+        "initialize_Init_Data_Nat_Power2_Lemmas",
+        "initialize_Init_Data_UInt_Bitwise",
+        "initialize_Init_Data_UInt_Lemmas",
+        "initialize_Init_NotationExtra",
+        "initialize_Init_Omega",
+        "l_Array_instForIn_x27InferInstanceMembershipOfMonad___redArg___lam__0",
+        "l_Id_instMonad___lam__0",
+        "l_Id_instMonad___lam__1___boxed",
+        "l_Id_instMonad___lam__2___boxed",
+        "l_Id_instMonad___lam__3",
+        "l_Id_instMonad___lam__4___boxed",
+        "l_Id_instMonad___lam__5___boxed",
+        "l_Id_instMonad___lam__6",
+        "l_Lean_SourceInfo_fromRef",
+        "l_Lean_Syntax_getArg",
+        "l_Lean_Syntax_isOfKind",
+        "l_Lean_Syntax_matchesNull",
+        "l_Lean_Syntax_node2",
+        "l_Lean_Syntax_node3",
+        "l_Lean_addMacroScope",
+        "l_Lean_replaceRef",
+        "l_List_foldl___at___00Array_appendList_spec__0___redArg",
+        "l_List_foldrTR___redArg",
+        "l_List_instForIn_x27InferInstanceMembershipOfMonad___redArg___lam__0___boxed",
+        "l_List_repr___redArg",
+        "l_Nat_nextPowerOfTwo",
+        "l_Prod_repr___boxed",
+        "l_Repr_addAppParen",
+        "l_Sigma_repr___boxed",
+        "l_String_toRawSubstring_x27",
+        "l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold",
+        "l___private_Init_Data_Array_Basic_0__Array_foldrMUnsafe_fold",
+        "l___private_Init_Data_Array_Basic_0__Array_forIn_x27Unsafe_loop",
+        "l___private_Init_Data_Array_Basic_0__Array_mapMUnsafe_map",
+        "l_instBEqOption_beq___redArg",
+        "l_instForInOfForIn_x27___redArg___lam__1",
+        "l_instReprTupleOfRepr___redArg___lam__0",
+        "l_mkPanicMessageWithDecl",
+        "l_panic___redArg",
+        "runtime_initialize_Init_BinderPredicates",
+        "runtime_initialize_Init_ByCases",
+        "runtime_initialize_Init_Data_Array_Basic",
+        "runtime_initialize_Init_Data_Array_Lemmas",
+        "runtime_initialize_Init_Data_LawfulHashable",
+        "runtime_initialize_Init_Data_List_Impl",
+        "runtime_initialize_Init_Data_Nat_Power2_Basic",
+        "runtime_initialize_Init_Data_Nat_Power2_Lemmas",
+        "runtime_initialize_Init_Data_UInt_Bitwise",
+        "runtime_initialize_Init_Data_UInt_Lemmas",
+        "runtime_initialize_Init_NotationExtra",
+        "runtime_initialize_Init_Omega"
+      ]
+    },
+    "libleanrt.a": {
+      "sha256": "9c64bf57d85128391d690abf198a2bd9fdda88a467597ea652deecaeab5720c6",
+      "symbols": [
+        "lean_alloc_object",
+        "lean_apply_1",
+        "lean_apply_2",
+        "lean_apply_3",
+        "lean_apply_4",
+        "lean_array_push",
+        "lean_array_to_list",
+        "lean_big_usize_to_nat",
+        "lean_copy_expand_array_nonlinear",
+        "lean_dec_ref_cold",
+        "lean_free_object",
+        "lean_inc_heartbeat",
+        "lean_initialize_runtime_module",
+        "lean_internal_panic_out_of_memory",
+        "lean_internal_panic_overflow",
+        "lean_mk_array",
+        "lean_nat_big_add",
+        "lean_nat_big_div",
+        "lean_nat_big_eq",
+        "lean_nat_big_le",
+        "lean_nat_big_lt",
+        "lean_nat_big_mul",
+        "lean_nat_big_sub",
+        "lean_nat_overflow_mul",
+        "lean_obj_once_cold",
+        "lean_uint8_once_cold",
+        "lean_usize_of_big_nat"
+      ]
+    }
+  },
+  "external": [
+    "__indirect_function_table",
+    "__memory_base",
+    "__table_base",
+    "malloc"
+  ],
+  "headers": {
+    "config.h": "22103872fe759ddfd3afc0d62e3744ec4668d1077c0e7f9b4a26fa4d0a69a93e",
+    "lean.h": "f996ee1ef856c03e969ecf9563c4012c565e322df61f3636d3e58bdb1ae18cd5",
+    "lean_gmp.h": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d",
+    "lean_libuv.h": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "version.h": "6067158eedc75accd1c6bd2b9df895caf6c39d4b013eb2bd5cc3889006d58800"
+  },
+  "initializers": [
+    "initialize_Std_Data_DHashMap_Basic",
+    "initialize_Std_Data_DHashMap_Internal_AssocList_Basic",
+    "initialize_Std_Data_DHashMap_Internal_Defs",
+    "initialize_Std_Data_DHashMap_Internal_Index",
+    "initialize_Std_Data_DHashMap_Raw",
+    "initialize_Std_Data_DHashMap_RawDef",
+    "initialize_Std_Data_HashMap_Basic",
+    "initialize_Std_Data_Internal_List_Defs"
+  ],
+  "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "modules": {
+    "Std.Data.DHashMap.Basic": {
+      "c": "3aa0fffebcd49358a64beab03b69e49108c2ef395f1472b97bb3e8e757503d45",
+      "imports": [
+        "Std.Data.DHashMap.Raw"
+      ],
+      "obj": "feb2f0692f953237ae295389cf31913a6f0cb6d660f7889ea5743e4962b96ee7",
+      "source": "a44e1bed6c3c6ba8eebdc741baebef7ec39362492eb62e8f35f7d76503042aa3"
+    },
+    "Std.Data.DHashMap.Internal.AssocList.Basic": {
+      "c": "3e8d8502177b5087c9a301c08f43bf8db07c52a220a1b35785b8c9d84492cb01",
+      "imports": [],
+      "obj": "963f21e5d8d78300613f8f4b2081d56732b565962f53b83a5aa23447e1dd3956",
+      "source": "532cb244f5bc0a7280b1b14ef58bcf9976b7c5dca093180b8ade237745cf8ba9"
+    },
+    "Std.Data.DHashMap.Internal.Defs": {
+      "c": "282d5eee492b6eb4ea15dc28a4efd6276592de416979dc554bb75b07fd8d709e",
+      "imports": [
+        "Std.Data.DHashMap.Internal.Index",
+        "Std.Data.DHashMap.RawDef",
+        "Std.Data.Internal.List.Defs"
+      ],
+      "obj": "5b9c92d3b506832611430feb0e2691a79ded2628ada7cce4cc29616e2af36cb4",
+      "source": "85b9a8fae789ca949d4db6c8afe7e9d2dd452d7dc45183784ead42a830f14ff4"
+    },
+    "Std.Data.DHashMap.Internal.Index": {
+      "c": "d71be0d6ef25d535f528ba8e88b0cabeb19d8f3aee6478ee79f43a9ddd5936a7",
+      "imports": [],
+      "obj": "fb186b9a912f979169f8bb9539f19346ddbd713b0727afe68ac136f5f9e0fb6d",
+      "source": "1306a77117e7c8528cd67729147355b63537d6ece7761bd6d223d834cd999f42"
+    },
+    "Std.Data.DHashMap.Raw": {
+      "c": "fb88d3085305e26a530a39e047d26e67f068f2a6241f4ecad1567effe1456b17",
+      "imports": [
+        "Std.Data.DHashMap.Internal.Defs"
+      ],
+      "obj": "b26d1f28aa8df184eaeb03b206e322942985233a890c3d8ce47844aa34636d2c",
+      "source": "9a83b82cc8ea8bf02dde9680c7bea176a10544301ad5429e02bf707dc59fa33f"
+    },
+    "Std.Data.DHashMap.RawDef": {
+      "c": "5cc93dd2f60728432472d353329a9cfcd2a97730e9183131d0b427d9cfe0f13d",
+      "imports": [
+        "Std.Data.DHashMap.Internal.AssocList.Basic"
+      ],
+      "obj": "f106caeb0adafccea1419d98e3aba109ec277e41fe36b8f38c3b63f3140280f3",
+      "source": "4771fde9ba69b9823cc196cc59966bae842cd978fc8233c6553b233588519757"
+    },
+    "Std.Data.HashMap.Basic": {
+      "c": "07f1eee51926524b27dcf5275db9c094f8a86c73d67b53dfeb776e53ae87b702",
+      "imports": [
+        "Std.Data.DHashMap.Basic"
+      ],
+      "obj": "d55d870e03cbf7255e2185296de8052d9c152ad07e6558409b9dde52fee964d0",
+      "source": "09f88380eb02e29684bf4c0ba512fe714a662c90690e580570fab350cdf7d59e"
+    },
+    "Std.Data.Internal.List.Defs": {
+      "c": "50c56834c46ed6776ed7faa31a4ee3592209a6784d30714cc6152f24aef08dd2",
+      "imports": [],
+      "obj": "09451bc03f86319fd4b9127b2a052f239173a77235d495a6973057cc9e6b689f",
+      "source": "28b8d8d2419e3ffcc403f3f6ede1344bedc1db35016f1f2060aa1f6191722b22"
+    }
+  },
+  "std": "6e9e61fe03ad41aaed0cc35fbc8ef488457f59be70dc83982457b903462bb3b2",
+  "tools": {
+    "clang": "cbac1be8f3026afc67c45beb7baab688a06d548e52ef5d010146160d46618860",
+    "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+    "llvm-nm": "a2c6da0feb2bec43603a49f247d6700a952017bd817aba470d1c980a0ca1c1c0",
+    "wasm-ld": "af23d9d3f6c30a496f566c817c954de3e9139fa7d2562579cdbbbff8f21caa72"
+  },
+  "unresolved": 89
+}

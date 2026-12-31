@@ -1,0 +1,182 @@
+[
+  {
+    "diagnostic": "name this instantiation of a generic structure with an abbrev: LeanBridge.Dictionary.Entries Probe.Nested.Tree",
+    "identity": "Probe.Nested.nested",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "ambiguous inherited generic parent; candidates: Probe.A, Probe.B: Probe.Box Nat",
+    "identity": "Probe.ambiguous",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "name this instantiation of a generic structure with an abbrev: Probe.Box Nat",
+    "identity": "Probe.bare",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "identity": "Probe.both",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.Even",
+      "lean:Probe.Odd"
+    ]
+  },
+  {
+    "diagnostic": "Reviewed generic record instantiations are invalid: named definitions cannot form a cycle",
+    "identity": "Probe.box",
+    "ordinary": "supported",
+    "path": "lean:Probe.TreeBox.source.extensions.lean-lang.org/instantiation.arguments[0]",
+    "review": "refused",
+    "types": [
+      "lean:Probe.Tree",
+      "lean:Probe.TreeBox"
+    ]
+  },
+  {
+    "identity": "Probe.checked",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.CheckedNat"
+    ]
+  },
+  {
+    "diagnostic": "name this instantiation of a generic structure with an abbrev: Probe.Chain Nat",
+    "identity": "Probe.directChain",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Reviewed generic record instantiations are invalid: named definitions cannot form a cycle",
+    "identity": "Probe.entries",
+    "ordinary": "supported",
+    "path": "lean:Probe.TreeEntries.source.extensions.lean-lang.org/instantiation.arguments[0]",
+    "review": "refused",
+    "types": [
+      "lean:Probe.Tree",
+      "lean:Probe.TreeEntries"
+    ]
+  },
+  {
+    "identity": "Probe.first",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.A"
+    ]
+  },
+  {
+    "diagnostic": "Fin refinements are not implemented by the native-library profile inside callbacks or generic record instantiations: Fin\n  3",
+    "identity": "Probe.hidden",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "unsupported native export type: Probe.Indexed 2",
+    "identity": "Probe.indexed",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "name this instantiation of a generic structure with an abbrev: Probe.Child Nat",
+    "identity": "Probe.inherited",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "name this instantiation of a generic structure with an abbrev: Probe.Right Nat",
+    "identity": "Probe.left",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "name this instantiation of a generic structure with an abbrev: Probe.Chain Nat",
+    "identity": "Probe.natChain",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "nested generic checked records require a reviewed projection: Probe.Checked Nat",
+    "identity": "Probe.nestedChecked",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "name this instantiation of a generic structure with an abbrev: Probe.Children Probe.Outline",
+    "identity": "Probe.outline",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "diagnostic": "Reviewed generic record instantiations are invalid: named definitions cannot form a cycle",
+    "identity": "Probe.phantom",
+    "ordinary": "supported",
+    "path": "lean:Probe.TreeTag.source.extensions.lean-lang.org/instantiation.arguments[0]",
+    "review": "refused",
+    "types": [
+      "lean:Probe.Tree",
+      "lean:Probe.TreeTag"
+    ]
+  },
+  {
+    "identity": "Probe.repeated",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.A"
+    ]
+  },
+  {
+    "diagnostic": "name this instantiation of a generic structure with an abbrev: Probe.Left Nat",
+    "identity": "Probe.right",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "identity": "Probe.second",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.B"
+    ]
+  },
+  {
+    "diagnostic": "name this instantiation of a generic structure with an abbrev: Probe.Chain String",
+    "identity": "Probe.textChain",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  },
+  {
+    "identity": "Probe.tree",
+    "ordinary": "supported",
+    "review": "selected",
+    "types": [
+      "lean:Probe.Tree"
+    ]
+  },
+  {
+    "diagnostic": "checked records require a configured checked constructor: Probe.Checked Nat",
+    "identity": "Probe.unchecked",
+    "ordinary": "unsupported",
+    "reason": "unsupported-native-type",
+    "review": "no supported signature"
+  }
+]

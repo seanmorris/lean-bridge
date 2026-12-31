@@ -1,0 +1,491 @@
+{
+  "route": "reviewed",
+  "c": {
+    "stack": [
+      {
+        "operation": "tree",
+        "steps": 0,
+        "status": 0,
+        "live": 1,
+        "stackBytes": {
+          "call": 2544,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "tree",
+        "steps": 63,
+        "status": 0,
+        "live": 64,
+        "stackBytes": {
+          "call": 8592,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "box",
+        "steps": 0,
+        "status": 0,
+        "live": 1,
+        "stackBytes": {
+          "call": 2560,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "box",
+        "steps": 63,
+        "status": 0,
+        "live": 64,
+        "stackBytes": {
+          "call": 8608,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "entries",
+        "steps": 0,
+        "status": 0,
+        "live": 3,
+        "stackBytes": {
+          "call": 2544,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "entries",
+        "steps": 62,
+        "status": 0,
+        "live": 65,
+        "stackBytes": {
+          "call": 8496,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "outline",
+        "steps": 0,
+        "status": 0,
+        "live": 1,
+        "stackBytes": {
+          "call": 2576,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "outline",
+        "steps": 42,
+        "status": 0,
+        "live": 43,
+        "stackBytes": {
+          "call": 7280,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "nested",
+        "steps": 0,
+        "status": 0,
+        "live": 1,
+        "stackBytes": {
+          "call": 2592,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "nested",
+        "steps": 31,
+        "status": 0,
+        "live": 63,
+        "stackBytes": {
+          "call": 6680,
+          "clear": 232
+        }
+      },
+      {
+        "operation": "natChain",
+        "steps": 0,
+        "status": 0,
+        "live": 2,
+        "stackBytes": {
+          "call": 2544,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "natChain",
+        "steps": 63,
+        "status": 0,
+        "live": 191,
+        "stackBytes": {
+          "call": 8712,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "directChain",
+        "steps": 0,
+        "status": 0,
+        "live": 2,
+        "stackBytes": {
+          "call": 2544,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "directChain",
+        "steps": 63,
+        "status": 0,
+        "live": 191,
+        "stackBytes": {
+          "call": 8712,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "textChain",
+        "steps": 0,
+        "status": 0,
+        "live": 2,
+        "stackBytes": {
+          "call": 2512,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "textChain",
+        "steps": 63,
+        "status": 0,
+        "live": 191,
+        "stackBytes": {
+          "call": 8680,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "inherited",
+        "steps": 0,
+        "status": 0,
+        "live": 2,
+        "stackBytes": {
+          "call": 2560,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "inherited",
+        "steps": 63,
+        "status": 0,
+        "live": 191,
+        "stackBytes": {
+          "call": 8728,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "both",
+        "steps": 0,
+        "status": 0,
+        "live": 1,
+        "stackBytes": {
+          "call": 2432,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "both",
+        "steps": 63,
+        "status": 0,
+        "live": 127,
+        "stackBytes": {
+          "call": 6008,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "left",
+        "steps": 0,
+        "status": 0,
+        "live": 2,
+        "stackBytes": {
+          "call": 2576,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "left",
+        "steps": 63,
+        "status": 0,
+        "live": 159,
+        "stackBytes": {
+          "call": 6664,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "right",
+        "steps": 0,
+        "status": 0,
+        "live": 1,
+        "stackBytes": {
+          "call": 2448,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "right",
+        "steps": 63,
+        "status": 0,
+        "live": 159,
+        "stackBytes": {
+          "call": 6632,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "tree",
+        "steps": 16,
+        "status": 0,
+        "live": 17,
+        "stackBytes": {
+          "call": 4080,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "tree",
+        "steps": 32,
+        "status": 0,
+        "live": 33,
+        "stackBytes": {
+          "call": 5616,
+          "clear": 184
+        }
+      },
+      {
+        "operation": "tree",
+        "steps": 64,
+        "status": 2,
+        "live": 0,
+        "stackBytes": {
+          "call": 6424,
+          "clear": 40
+        }
+      },
+      {
+        "operation": "tree",
+        "steps": 100000,
+        "status": 2,
+        "live": 0,
+        "stackBytes": {
+          "call": 6424,
+          "clear": 40
+        }
+      }
+    ],
+    "naturals": [
+      {
+        "operation": "bare",
+        "limbs": 1024,
+        "status": 0,
+        "processorMs": 2.1
+      },
+      {
+        "operation": "bare",
+        "limbs": 4096,
+        "status": 0,
+        "processorMs": 14.4
+      },
+      {
+        "operation": "bare",
+        "limbs": 16384,
+        "status": 0,
+        "processorMs": 174.9
+      },
+      {
+        "operation": "bare",
+        "limbs": 32768,
+        "status": 0,
+        "processorMs": 1021.4
+      },
+      {
+        "operation": "bare",
+        "limbs": 65536,
+        "status": 0,
+        "processorMs": 5493.7
+      }
+    ]
+  },
+  "js": {
+    "host": "js",
+    "naturals": [
+      {
+        "limbs": 1024,
+        "copied": true,
+        "ms": 5,
+        "signal": null
+      },
+      {
+        "limbs": 4096,
+        "copied": true,
+        "ms": 32,
+        "signal": null
+      },
+      {
+        "limbs": 16384,
+        "copied": true,
+        "ms": 339,
+        "signal": null
+      },
+      {
+        "limbs": 32768,
+        "copied": true,
+        "ms": 3031,
+        "signal": null
+      },
+      {
+        "limbs": 65536,
+        "copied": true,
+        "ms": 12797,
+        "signal": null
+      },
+      {
+        "limbs": 131072,
+        "copied": false,
+        "ms": 15077,
+        "signal": "SIGTERM"
+      }
+    ],
+    "stack": [
+      {
+        "operation": "tree",
+        "steps": 0,
+        "copiedAtKiB": [
+          8192,
+          1024,
+          256,
+          128,
+          64,
+          32
+        ],
+        "failedAtKiB": [
+          16,
+          8
+        ]
+      },
+      {
+        "operation": "tree",
+        "steps": 63,
+        "copiedAtKiB": [
+          8192,
+          1024,
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "failedAtKiB": [
+          8
+        ]
+      },
+      {
+        "operation": "outline",
+        "steps": 0,
+        "copiedAtKiB": [
+          8192,
+          1024,
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "failedAtKiB": [
+          8
+        ]
+      },
+      {
+        "operation": "outline",
+        "steps": 42,
+        "copiedAtKiB": [
+          8192,
+          1024,
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "failedAtKiB": [
+          8
+        ]
+      },
+      {
+        "operation": "nested",
+        "steps": 0,
+        "copiedAtKiB": [
+          8192,
+          1024,
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "failedAtKiB": [
+          8
+        ]
+      },
+      {
+        "operation": "nested",
+        "steps": 31,
+        "copiedAtKiB": [
+          8192,
+          1024,
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "failedAtKiB": [
+          8
+        ]
+      },
+      {
+        "operation": "natChain",
+        "steps": 0,
+        "copiedAtKiB": [
+          8192,
+          1024,
+          256,
+          128,
+          64,
+          32
+        ],
+        "failedAtKiB": [
+          16,
+          8
+        ]
+      },
+      {
+        "operation": "natChain",
+        "steps": 63,
+        "copiedAtKiB": [
+          8192,
+          1024,
+          256,
+          128,
+          64,
+          32,
+          16
+        ],
+        "failedAtKiB": [
+          8
+        ]
+      }
+    ],
+    "checks": 277
+  }
+}

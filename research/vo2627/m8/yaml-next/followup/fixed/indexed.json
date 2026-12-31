@@ -1,0 +1,807 @@
+[
+  [
+    "ok",
+    "[a, b]: pair",
+    "stable"
+  ],
+  [
+    "ok",
+    "[a, b]: pair",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"line1\\nline2\\n\": v",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"one two\\n\": v",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"a\\nb\": v",
+    "stable"
+  ],
+  [
+    "ok",
+    "-\n  [a, b]: pair",
+    "stable"
+  ],
+  [
+    "ok",
+    "[a]:\n  - x\n  - y",
+    "stable"
+  ],
+  [
+    "ok",
+    "!!null \"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "hello",
+    "stable"
+  ],
+  [
+    "ok",
+    "build:\n  tasks:\n    - lint\n    - test\n  jobs: 2",
+    "stable"
+  ],
+  [
+    "ok",
+    "greeting: \"Bonjour, 世界\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "roles: [read, write]",
+    "stable"
+  ],
+  [
+    "ok",
+    "note: |\n  one\n  two\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "base: [a, b]\ncopy: [a, b]",
+    "stable"
+  ],
+  [
+    "error",
+    "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1",
+    ""
+  ],
+  [
+    "error",
+    "under-indented continuation line in double-quoted scalar at line 1",
+    ""
+  ],
+  [
+    "error",
+    "unterminated double-quoted scalar at line 0",
+    ""
+  ],
+  [
+    "error",
+    "expected single document, found 2",
+    ""
+  ],
+  [
+    "error",
+    "undefined alias '*missing' at line 0, column 6 — no preceding '&missing' anchor in this document (§7.1)",
+    ""
+  ],
+  [
+    "ok",
+    "tasks: [lint, test]",
+    "stable"
+  ],
+  [
+    "ok",
+    "tasks:\n  - lint\n  - test",
+    "stable"
+  ],
+  [
+    "error",
+    "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1",
+    ""
+  ],
+  [
+    "ok",
+    "base: [a, b]\ncopy: [a, b]",
+    "stable"
+  ],
+  [
+    "error",
+    "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)",
+    ""
+  ],
+  [
+    "ok",
+    "label: ship",
+    "stable"
+  ],
+  [
+    "ok",
+    "label: \"ship # today\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "one",
+    "stable"
+  ],
+  [
+    "error",
+    "expected single document, found 2",
+    ""
+  ],
+  [
+    "ok",
+    "!!null \"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "|\n  text\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "|\n  text\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "|\n  text\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |\n  text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |\n  text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |\n  text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "text",
+    "stable"
+  ],
+  [
+    "ok",
+    "text",
+    "stable"
+  ],
+  [
+    "ok",
+    "text",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "|+\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "|+\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "|+\n\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "|+\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "|+\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "|+\n\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "|\n  text\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "|+\n  text\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "|+\n  text\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |+\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |+\n\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |+\n\n\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |+\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |+\n\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |+\n\n\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |\n  text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |+\n  text\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: |+\n  text\n\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    ">\n  text\n",
+    "stable"
+  ],
+  [
+    "ok",
+    ">\n  text\n",
+    "stable"
+  ],
+  [
+    "ok",
+    ">\n  text\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >\n  text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >\n  text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >\n  text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    "text",
+    "stable"
+  ],
+  [
+    "ok",
+    "text",
+    "stable"
+  ],
+  [
+    "ok",
+    "text",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    ">+\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    ">+\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    ">+\n\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "\"\"",
+    "stable"
+  ],
+  [
+    "ok",
+    ">+\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    ">+\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    ">+\n\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    ">\n  text\n",
+    "stable"
+  ],
+  [
+    "ok",
+    ">+\n  text\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    ">+\n  text\n\n\n",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >+\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >+\n\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >+\n\n\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: \"\"\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >+\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >+\n\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >+\n\n\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >\n  text\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >+\n  text\n\nafter: 7",
+    "stable"
+  ],
+  [
+    "ok",
+    "v: >+\n  text\n\n\nafter: 7",
+    "stable"
+  ]
+]

@@ -1,0 +1,82 @@
+{
+  "ordinary": {
+    "results": "fefa0465ddea8c13eb412b35ca1cee0f89c275dd9587fac063e8b3f701b641b4",
+    "sdk": "9e94f6589c3811828b27c136618bf19f8afa3fdd136bdef946836fffcb580679",
+    "replays": [
+      {
+        "glibc": "2.36",
+        "route": "ordinary",
+        "ruby": "3.3.12",
+        "fiddle": "1.1.2",
+        "gemArchive": "45dfdc0af36bd13d6ce6568574e7539b52bc0e68fb1b3d6fbc6fe87ceb88845d",
+        "sameOn": "3.1.2",
+        "otherFiddle": "1.1.0",
+        "otherGemArchive": "255f223d0d4d0bf911523cb2d37b24606a779ce060aa1289e8634690068fb293",
+        "unload": {
+          "runsEach": 40,
+          "endedWithASignal": {
+            "client": 0,
+            "closing": 10
+          }
+        }
+      },
+      {
+        "glibc": "2.39",
+        "route": "ordinary",
+        "ruby": "3.3.12",
+        "fiddle": "1.1.2",
+        "gemArchive": "45dfdc0af36bd13d6ce6568574e7539b52bc0e68fb1b3d6fbc6fe87ceb88845d",
+        "sameOn": "3.1.2",
+        "otherFiddle": "1.1.0",
+        "otherGemArchive": "255f223d0d4d0bf911523cb2d37b24606a779ce060aa1289e8634690068fb293",
+        "unload": {
+          "runsEach": 30,
+          "endedWithASignal": {
+            "client": 0,
+            "closing": 14
+          }
+        }
+      }
+    ]
+  },
+  "reviewed": {
+    "results": "728ae0275e459393df830242010ed94adb6f7214c5384ca7970b74f98ddb0c5d",
+    "sdk": "cbc4845d5557da977eb70454e65665aed0d98cb79a887fad33faad1ae41f4642",
+    "replays": [
+      {
+        "glibc": "2.36",
+        "route": "reviewed",
+        "ruby": "3.3.12",
+        "fiddle": "1.1.2",
+        "gemArchive": "45dfdc0af36bd13d6ce6568574e7539b52bc0e68fb1b3d6fbc6fe87ceb88845d",
+        "sameOn": "3.1.2",
+        "otherFiddle": "1.1.0",
+        "otherGemArchive": "255f223d0d4d0bf911523cb2d37b24606a779ce060aa1289e8634690068fb293",
+        "unload": {
+          "runsEach": 40,
+          "endedWithASignal": {
+            "client": 0,
+            "closing": 8
+          }
+        }
+      },
+      {
+        "glibc": "2.39",
+        "route": "reviewed",
+        "ruby": "3.3.12",
+        "fiddle": "1.1.2",
+        "gemArchive": "45dfdc0af36bd13d6ce6568574e7539b52bc0e68fb1b3d6fbc6fe87ceb88845d",
+        "sameOn": "3.1.2",
+        "otherFiddle": "1.1.0",
+        "otherGemArchive": "255f223d0d4d0bf911523cb2d37b24606a779ce060aa1289e8634690068fb293",
+        "unload": {
+          "runsEach": 30,
+          "endedWithASignal": {
+            "client": 0,
+            "closing": 9
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,189 @@
+--- a/L4YAML/Output/Dump.lean
++++ b/L4YAML/Output/Dump.lean
+@@ -443,6 +443,11 @@
+   | .block => nodeStyle
+   | .auto => nodeStyle
+
++/-- A kept final break also separates the next block entry or document.
++    An extra separator would become another newline of scalar content. -/
++def endLine (s : String) : String :=
++  if s.endsWith "\n" then s else s.push '\n'
++
+ /--
+ Append a block scalar (literal `|` or folded `>`) to `acc`.
+
+@@ -452,18 +457,37 @@
+ -/
+ def pushBlockScalar (acc : String) (content : String) (indicator : String)
+     (bsMeta : Option BlockScalarMeta) (depth : Nat) (indentWidth : Nat) : String :=
+-  let chomp := match bsMeta with | some m => m.chomp | none => .clip
++  -- The parser returns the chomped text and may have no block metadata.
++  -- A following sibling or document adds a break if the value has none.
++  let body := content.dropEndWhile (· == '\n')
++  let chomp := match bsMeta with
++    | some m => m.chomp
++    | none =>
++      if !content.endsWith "\n" then .strip
++      else if body.isEmpty || content.endsWith "\n\n" then .keep
++      else .clip
+   let chompStr := match chomp with | .clip => "" | .strip => "-" | .keep => "+"
+-  -- Block scalar content must be indented ≥ 1 space from the indicator
+-  let effectiveDepth := if depth == 0 then 1 else depth
+-  let ind := makeIndent effectiveDepth indentWidth
+-  let pushLine := fun (acc : String) (line : String) =>
+-    if line.isEmpty then acc else acc ++ ind ++ line
+-  let acc := acc ++ indicator ++ chompStr ++ "\n"
+-  match content.splitOn "\n" with
+-  | [] => acc
+-  | line :: rest =>
+-    rest.foldl (fun acc line => pushLine (acc.push '\n') line) (pushLine acc line)
++  -- Auto-detection consumes the first nonempty line's leading spaces.
++  -- Escape instead when those spaces belong to the value.
++  let first := content.dropWhile (· == '\n')
++  if first.startsWith " " || first.startsWith "\t" then pushDoubleQuoted acc content
++  else
++    let ind := makeIndent (max 1 depth) indentWidth
++    let acc := acc ++ indicator ++ chompStr ++ "\n"
++    -- §8.1.3 removes one break between ordinary text lines. Put it back
++    -- once per run, leaving leading, trailing and more-indented lines alone.
++    let pushLine := fun (state : String × Bool) (line : String) =>
++      let (acc, previousText) := state
++      if line.isEmpty then (acc, previousText)
++      else
++        let text := !line.startsWith " " && !line.startsWith "\t"
++        let acc := if indicator == ">" && previousText && text then acc.push '\n' else acc
++        (acc ++ ind ++ line, text)
++    match content.splitOn "\n" with
++    | [] => acc
++    | line :: rest =>
++      (rest.foldl (fun st line => pushLine (st.1.push '\n', st.2) line)
++        (pushLine (acc, false) line)).1
+
+ /-- Emit a block scalar (literal `|` or folded `>`); see `pushBlockScalar`. -/
+ def dumpBlockScalar (content : String) (indicator : String)
+@@ -675,7 +699,7 @@
+   dumpBlockListInto (acc : String) (items : Array YamlValue) (i : Nat)
+       (cfg : DumpConfig) (depth : Nat) : String :=
+     if h : i < items.size then
+-      let acc := if i == 0 then acc else (acc.push '\n').pushn ' ' (depth * cfg.indent)
++      let acc := if i == 0 then acc else (endLine acc).pushn ' ' (depth * cfg.indent)
+       let acc :=
+         if isInlineValue items[i] ||
+             (cfg.compactSequenceMap && isCompactableMapping items[i]) then
+@@ -716,7 +740,7 @@
+         if cfg.omitEmpty && isEmptyCollection v then
+           dumpBlockPairsInto acc pairs (i + 1) cfg depth first
+         else
+-          let acc := if first then acc else (acc.push '\n').pushn ' ' (depth * cfg.indent)
++          let acc := if first then acc else (endLine acc).pushn ' ' (depth * cfg.indent)
+           let acc := dumpValueInto acc k cfg depth keyCtx ++ keyGap
+           let acc :=
+             if isInlineValue v then
+@@ -814,9 +838,9 @@
+   | [] => ""
+   | [doc] => dumpDocument doc cfg
+   | doc :: rest =>
+-    let first := dumpDocument doc cfg
+-    let others := rest.map (fun d => "---\n" ++ dumpDocument d cfg)
+-    first ++ "\n" ++ String.intercalate "\n" others ++ "\n..."
++    let first := endLine (dumpDocument doc cfg)
++    let others := rest.map (fun d => "---\n" ++ endLine (dumpDocument d cfg))
++    first ++ String.join others ++ "..."
+
+ end L4YAML.Dump
+
+--- a/L4YAML/Proofs/Output/DumpRoundTrip.lean
++++ b/L4YAML/Proofs/Output/DumpRoundTrip.lean
+@@ -211,13 +211,13 @@
+ /-- Literal block scalar style is honored when content has newlines. -/
+ lemma dump_literal_honored :
+     dump (.scalar ⟨"line1\nline2", .literal, none, none, none⟩) =
+-      "|\n  line1\n  line2" := by
++      "|-\n  line1\n  line2" := by
+   native_decide
+
+ /-- Folded block scalar style is honored when content has newlines. -/
+ lemma dump_folded_honored :
+     dump (.scalar ⟨"line1\nline2", .folded, none, none, none⟩) =
+-      ">\n  line1\n  line2" := by
++      ">-\n  line1\n\n  line2" := by
+   native_decide
+
+ /-- Block scalar with strip chomp produces `|-`. -/
+--- a/Tests/DumpRoundTrip.lean
++++ b/Tests/DumpRoundTrip.lean
+@@ -188,10 +188,10 @@
+   -- Block scalar styles
+   check state "literal block scalar honored"
+     (dump (.scalar ⟨"line1\nline2", .literal, none, none, none⟩) ==
+-      "|\n  line1\n  line2")
++      "|-\n  line1\n  line2")
+   check state "folded block scalar honored"
+     (dump (.scalar ⟨"line1\nline2", .folded, none, none, none⟩) ==
+-      ">\n  line1\n  line2")
++      ">-\n  line1\n\n  line2")
+   check state "literal strip chomp (|-)"
+     (dump (.scalar ⟨"text\nhere", .literal, none, none, some ⟨.strip, none⟩⟩) ==
+       "|-\n  text\n  here")
+@@ -231,6 +231,17 @@
+ def testDumpRoundTrip (state : IO.Ref TestCollector) : IO Unit := do
+   setCategory state "Dump→Parse round-trip"
+
++  -- Check the value after parsing, including when a sibling follows.
++  for style in [ScalarStyle.literal, .folded] do
++    for text in ["\n", "\n\n", "x\n", "x\n\n", "x\ny", "x\n\ny\n", "x\n  y\nz", " x\n"] do
++      let v := YamlValue.scalar ⟨text, style, none, none, none⟩
++      let tail := YamlValue.plainScalar "next"
++      check state s!"{repr style} block {repr text}" (dumpRoundTrips v)
++      check state s!"{repr style} entry {repr text}"
++        (dumpRoundTrips (.sequence .block #[v, tail]))
++      check state s!"{repr style} value {repr text}"
++        (dumpRoundTrips (.mapping .block #[(tail, v), (.plainScalar "other", tail)]))
++
+   -- Plain scalars
+   check state "plain 'hello' round-trips"
+     (dumpRoundTrips (.plainScalar "hello"))
+--- a/Tests/Guards/Dump.lean
++++ b/Tests/Guards/Dump.lean
+@@ -35,7 +35,7 @@
+ -- literal block scalar; falls back to double-quoted with escapes.
+ #guard dump (.plainScalar ("a\nb" ++ String.singleton (Char.ofNat 0x01)))
+   == "\"a\\nb\\x01\""
+-#guard dump (.plainScalar "a\nb") == "|\n  a\n  b"
++#guard dump (.plainScalar "a\nb") == "|-\n  a\n  b"
+ -- explicit single-quoted config with non-printables falls back to double-quoted
+ #guard dump (.plainScalar ("a" ++ String.singleton (Char.ofNat 0x01)))
+     { scalarStyle := .singleQuoted } == "\"a\\x01\""
+@@ -52,11 +52,11 @@
+ #guard dump (.plainScalar "key: value") { allowReservedPlain := true } == "\"key: value\""
+ #guard dump (.plainScalar "{flow}") { allowReservedPlain := true } == "\"{flow}\""
+ #guard dump (.quotedScalar "hello" .doubleQuoted) == "hello"
+-#guard dump (.quotedScalar "line\nnewline" .doubleQuoted) == "|\n  line\n  newline"
++#guard dump (.quotedScalar "line\nnewline" .doubleQuoted) == "|-\n  line\n  newline"
+ #guard dump (.plainScalar "hello") { scalarStyle := .singleQuoted } == "'hello'"
+ #guard dump (.plainScalar "it's") { scalarStyle := .singleQuoted } == "'it''s'"
+ #guard dump (.scalar ⟨"line1\nline2", .literal, none, none, none⟩) ==
+-  "|\n  line1\n  line2"
++  "|-\n  line1\n  line2"
+
+ #guard dump (.scalar ⟨"line1\nline2", .literal, none, none,
+   some ⟨.strip, none⟩⟩) == "|-\n  line1\n  line2"
+@@ -64,8 +64,16 @@
+ #guard dump (.scalar ⟨"line1\nline2", .literal, none, none,
+   some ⟨.keep, none⟩⟩) == "|+\n  line1\n  line2"
+ #guard dump (.scalar ⟨"line1\nline2", .folded, none, none, none⟩) ==
+-  ">\n  line1\n  line2"
+-#guard dump (.plainScalar "multi\nline") == "|\n  multi\n  line"
++  ">-\n  line1\n\n  line2"
++#guard dump (.plainScalar "multi\nline") == "|-\n  multi\n  line"
++-- The scanner may not retain the original chomping indicator.
++#guard dump (.plainScalar "x\n") == "|\n  x\n"
++#guard dump (.plainScalar "x\n\n") == "|+\n  x\n\n"
++#guard dump (.plainScalar "\n") == "|+\n\n"
++#guard dump (.sequence .block #[.plainScalar "x\n\n", .plainScalar "y"]) ==
++  "- |+\n  x\n\n- y"
++#guard dump (.mapping .block #[(.plainScalar "x", .plainScalar "a\nb"),
++    (.plainScalar "y", .plainScalar "c")]) == "x: |-\n  a\n  b\ny: c"
+ #guard dump (.alias "anchor1") == "*anchor1"
+ -- `:` is an `ns-anchor-char` [102], so `*k: v` names the anchor `k:`. An alias key is
+ -- separated from its value indicator (§7.1, [104]).

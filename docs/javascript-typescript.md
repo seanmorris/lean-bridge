@@ -516,6 +516,8 @@ Move the cursor to the second argument to see its constraint. Both arguments are
 
 ![Signature help highlights the second argument, value, and explains that it must be nonnegative and below bound.](images/typescript-signature.png)
 
+With the [policy package](../demos/lean-policy/README.md) installed, type `ev` between the braces in `import { } from "@lean-bridge/policy"`. IntelliSense suggests `evaluate` and shows the same description you see when you hover over the function.
+
 ### Check rejected types
 
 Optionally save `typecheck.ts`:
@@ -720,6 +722,30 @@ Nested resource views do not keep their whole owner alive. Their `retain()`
 method creates an independent `LeanValue`. Compare resource identity with
 `view.equals(otherView)`, including views obtained from different owners.
 Returned functions can also borrow results from their own arguments.
+
+The experimental Ticket and YAML adapters let you
+[borrow a child View](concepts/ownership.md#borrow-a-child-view). For
+example, you might need a Ticket's label only if its serial number matches
+a search. Read the serial number first and ask Lean for the label only
+on a match. The [Ticket lookup](../demos/ticket-views/README.md#read-a-label-by-serial-number)
+releases the borrow on both paths.
+
+If a later callback needs to call Lean with that child, use `retain()`
+before closing the scope and dispose the retained owner after the callback.
+If the callback only needs the fields, `snapshot()` gives it a plain
+object that stays usable after the runtime closes. For a full scan,
+[compare a collection snapshot with individual reads](concepts/ownership.md#individual-reads-and-full-scans).
+
+In the [dictionary prototype](architecture/cross-language-authoring.md#what-a-caller-could-request),
+an author can select dictionary operations for a specific argument or
+result. A regular array of pairs keeps its order and duplicate keys.
+A dictionary needs one value per key, so a duplicate causes the call to
+fail. The [YAML edit example](concepts/ownership.md#borrow-a-child-view)
+shows how to preview a change while keeping the original sequence open.
+
+In a browser, keep live Views in their [original worker](concepts/ownership.md#keep-a-view-in-its-worker).
+The experimental Ticket and YAML clients expose asynchronous methods.
+Send a snapshot to the page when it needs to display the result.
 
 When a generated record exposes a **leased function field**, use `retain()`
 if you need the function after closing the original handle. For example, in

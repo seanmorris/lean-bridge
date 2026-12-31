@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "default": "./index.mjs",
+      "browser": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "binding-manifest.json",
+    "internal",
+    "notices",
+    "LICENSE"
+  ],
+  "name": "onboarding-small",
+  "license": "MIT",
+  "description": "Compiler-checked exports for onboarding-small.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@lean-bridge/runtime": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+  },
+  "leanBridge": {
+    "component": "onboarding-small@1.0.0",
+    "componentBundleSha256": "5fa10bc2fffdbaa4f0320e34752390905cbd4cbb43dd5c9642668dea0f9aab20",
+    "componentIdentitySha256": "3f97844c5dacd37d081cf5860a45c8d75c41042438ac1cd532bbd0adba7eb874",
+    "bindingIrSha256": "ad16ae961baec21188c17bd0d08cc9658579221dcba04f5e688549d3e6a7363e",
+    "sharedRuntime": true
+  }
+}

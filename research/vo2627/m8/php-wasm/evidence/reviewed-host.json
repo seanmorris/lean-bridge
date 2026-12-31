@@ -1,0 +1,22 @@
+{
+  "route": "reviewed",
+  "node": "v22.24.0",
+  "phpWasm": "php-wasm 0.1.0",
+  "phpBinary": {
+    "name": "e31ec3faf3e2323a2b4a448342b50307765b8217.wasm",
+    "sha256": "66b6a6f127e984215d792b676d12bcbb6dd5c3bd09409ca2599a929f77634df0"
+  },
+  "php": "8.4.1",
+  "instances": 45,
+  "seconds": 62,
+  "suiteMilliseconds": {
+    "copies": 25618,
+    "dictionaries": 3080,
+    "integers": 3099,
+    "views": 3262
+  },
+  "freeingNestedArrays": {
+    "2000": "freed",
+    "20000": "RangeError: Maximum call stack size exceeded"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "artifacts": {
+    "java.json": "cd351030d7bc06d46fdc216d864845975f391367ef152be0efa21713b43cd53f",
+    "kotlin.json": "83558868914ae7f3819a9c86dd72f300463121e43f9408f8811e6857d83feec2",
+    "methods.json": "860085c6922d16579e6469b52b9bacde65be95f85adc3f5da9b0c050350158c6",
+    "probe-ordinary-0.1.0.jar": "ad00ebb6540b2a8fe30c816edbdf0e1f88ad117db0d2c0a792da13b01230ce43",
+    "probe-ordinary-0.1.0.pom": "a18cbf06438b531d117c6dc4bc7afb7993cf94da2bb3d823cc72c189b112420c"
+  },
+  "builds": 2,
+  "java": {
+    "caller": "82237bd094816bffb7fd11e5986cecd53dd50640d67b606ea141e69e0e46c227",
+    "runs": [
+      {
+        "first": "copies",
+        "suites": {
+          "copies": [
+            42,
+            10
+          ],
+          "dictionaries": [
+            33,
+            21
+          ],
+          "views": [
+            41,
+            16
+          ],
+          "warm": [
+            769,
+            0
+          ]
+        },
+        "wrongSdkRejected": true
+      },
+      {
+        "first": "views",
+        "suites": {
+          "copies": [
+            42,
+            10
+          ],
+          "dictionaries": [
+            33,
+            21
+          ],
+          "views": [
+            41,
+            16
+          ],
+          "warm": [
+            769,
+            0
+          ]
+        },
+        "wrongSdkRejected": true
+      }
+    ]
+  },
+  "kotlin": {
+    "caller": "d46db24ea83cc750facafd7edcae4ee25054d82f26b3edc6310966dd800a4d2b",
+    "runs": [
+      {
+        "first": "copies",
+        "suites": {
+          "copies": [
+            41,
+            9
+          ],
+          "dictionaries": [
+            42,
+            30
+          ],
+          "views": [
+            41,
+            16
+          ],
+          "warm": [
+            769,
+            0
+          ]
+        },
+        "wrongSdkRejected": true
+      },
+      {
+        "first": "views",
+        "suites": {
+          "copies": [
+            41,
+            9
+          ],
+          "dictionaries": [
+            42,
+            30
+          ],
+          "views": [
+            41,
+            16
+          ],
+          "warm": [
+            769,
+            0
+          ]
+        },
+        "wrongSdkRejected": true
+      }
+    ]
+  },
+  "route": "ordinary",
+  "sdk": "9e94f6589c3811828b27c136618bf19f8afa3fdd136bdef946836fffcb580679",
+  "stdlib": "65d12d85a3b865c160db9147851712a64b10dadd68b22eea22a95bf8a8670dca",
+  "tools": {
+    "glibc": "0163913bfc2bb45691ca1ead16186b53279df4749e9cb8374abe0c06a9da6dd0",
+    "jdk": "dd613fddd601307c70f53f67f5b23fc1b867a963a2603d63bf9970c51eff5eaf",
+    "kotlin": "cb2b7b0b82ad5b6ddc2e8c6c41c73e837a2b42e2abf64af64dda1b6173609790",
+    "maven": "93d3c0523dda6c86c6620d9e692e7df39d0e2e4e4cd860061a8c0d274c2ad185"
+  }
+}

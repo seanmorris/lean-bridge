@@ -1,0 +1,265 @@
+{
+  "bindingIrSemanticSha256": "77939dc299a2d41750702a41deacb0167b7229c9398c6fd028176eaabc996478",
+  "component": {
+    "id": "onboarding-small@1.0.0",
+    "name": "onboarding-small",
+    "version": "1.0.0"
+  },
+  "componentArtifactManifestSha256": "40337ac1da8ace1c5f3f0698fb5d5129c3873c61a0da9c18a5cd7562f14c5d34",
+  "files": [
+    {
+      "bytes": 321,
+      "mediaType": "text/markdown",
+      "path": "README.md",
+      "role": "documentation",
+      "sha256": "14389557a4986f89152100407d63309becd807e8b1749ea02ae9d37f1f7a52e0"
+    },
+    {
+      "bytes": 24671,
+      "mediaType": "application/wasm",
+      "path": "artifacts/onboarding-small-c4efbff59d9d3398.so.wasm",
+      "role": "component",
+      "sha256": "a5f6c5b7bdaf617594330ac967c3e528b01689b7819fa64c6c845590c230be1e"
+    },
+    {
+      "bytes": 30330,
+      "mediaType": "application/json",
+      "path": "binding/binding-ir.json",
+      "role": "binding-ir",
+      "sha256": "623ef183827324e117f804c0ae4277b3e3255e38fa9ddaf378c42580e70ad54a"
+    },
+    {
+      "bytes": 7523,
+      "mediaType": "application/json",
+      "path": "binding/private-abi.json",
+      "role": "private-abi",
+      "sha256": "2abd2d671db41ca508c1755d4b8f413c95d57d51626ba8468721ebb6b78ff22d"
+    },
+    {
+      "bytes": 15028,
+      "mediaType": "text/x-lean",
+      "path": "generated/LeanBridgeGenerated.lean",
+      "role": "generated-source",
+      "sha256": "dc286454bbd4886d8a827e832dcc69344811630047be2ace4dc8021306319769"
+    },
+    {
+      "bytes": 1500,
+      "mediaType": "application/json",
+      "path": "lake/lake-dependency-snapshot.json",
+      "role": "source",
+      "sha256": "13e84fc30a864f8f7e6343e6ed7f186c099a6eb50edbf906c9008603d98d2577"
+    },
+    {
+      "bytes": 14,
+      "mediaType": "text/plain",
+      "path": "lake/root/.gitignore",
+      "role": "source",
+      "sha256": "9bfd58b121babcd0c1259f37da2d23a43461515ee0668f1cb7c1d4db1f095421"
+    },
+    {
+      "bytes": 1093,
+      "mediaType": "text/plain",
+      "path": "lake/root/LICENSE",
+      "role": "source",
+      "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+    },
+    {
+      "bytes": 2186,
+      "mediaType": "text/x-lean",
+      "path": "lake/root/OnboardingSmall.lean",
+      "role": "source",
+      "sha256": "e005f1462f76fbfe1ed82e25bdca505e76da1b31405431c235233a56b1102e86"
+    },
+    {
+      "bytes": 26774,
+      "mediaType": "application/json",
+      "path": "lake/root/api.binding-ir.json",
+      "role": "source",
+      "sha256": "ea419ee2bef4330df997f7fa44490cfae4f16108cbc022bb5bfeb0648f8dafd4"
+    },
+    {
+      "bytes": 83,
+      "mediaType": "application/toml",
+      "path": "lake/root/lakefile.toml",
+      "role": "source",
+      "sha256": "9e1cbd2a7a690c0d0e5e04da187b9908a877d5d9d42f4d73a12bdc530350cd4b"
+    },
+    {
+      "bytes": 67,
+      "mediaType": "application/json",
+      "path": "lake/root/lean-bridge.exports.json",
+      "role": "source",
+      "sha256": "b374ba17032a2d841fe00a61a882b0b592bbfabe43ad3ff0da18bfb3c468e386"
+    },
+    {
+      "bytes": 25,
+      "mediaType": "text/plain",
+      "path": "lake/root/lean-toolchain",
+      "role": "source",
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+    },
+    {
+      "bytes": 21,
+      "mediaType": "application/json",
+      "path": "lake/root/package.json",
+      "role": "source",
+      "sha256": "da95e2337da313ce561e519365e3d7279532abcfe0bb1d59946269d4a5e92187"
+    },
+    {
+      "bytes": 13490,
+      "mediaType": "application/json",
+      "path": "locks/compiler-adapters.json",
+      "role": "plan",
+      "sha256": "b35fcd7989e603b271e1ac82e3c83d938025490a4b5640dd22ac2ba1748fe130"
+    },
+    {
+      "bytes": 2496,
+      "mediaType": "application/json",
+      "path": "locks/component-build-plan.json",
+      "role": "plan",
+      "sha256": "672199724f5c55d567abe6b9813598b0084b061209fa18afe4a09cb7058aadee"
+    },
+    {
+      "bytes": 2690,
+      "mediaType": "application/json",
+      "path": "locks/component-compilation-plan.json",
+      "role": "plan",
+      "sha256": "a162660ffd40c07493da2b9cb15e5d404a883905cb22ef89235e1f3b4c9b4630"
+    },
+    {
+      "bytes": 4325,
+      "mediaType": "application/json",
+      "path": "locks/lean-target-c-manifest.json",
+      "role": "plan",
+      "sha256": "f3d4c799b02b8dced94e2aa861bac43ee9e6af384dc65321e5260447a6112832"
+    },
+    {
+      "bytes": 1773,
+      "mediaType": "application/json",
+      "path": "locks/side-module-link-manifest.json",
+      "role": "plan",
+      "sha256": "9925d30f1b7a0d806acc4030bb59d5c9522955c2fe427164a41703d475a267d9"
+    },
+    {
+      "bytes": 179,
+      "mediaType": "application/json",
+      "path": "metadata/assurance.json",
+      "role": "assurance",
+      "sha256": "1fde81c625fac116b406773d5b8e448083f23b99e698cddf840a47b3b407c2ec"
+    },
+    {
+      "bytes": 5360,
+      "mediaType": "application/json",
+      "path": "metadata/component-artifact-manifest.json",
+      "role": "build-evidence",
+      "sha256": "40337ac1da8ace1c5f3f0698fb5d5129c3873c61a0da9c18a5cd7562f14c5d34"
+    },
+    {
+      "bytes": 73857,
+      "mediaType": "application/json",
+      "path": "metadata/lake-entry-exports.json",
+      "role": "build-evidence",
+      "sha256": "b164e815e6dd99ba602dcb95ec88cc00363a9add224caf41b613cb6a296c06a0"
+    },
+    {
+      "bytes": 839,
+      "mediaType": "application/json",
+      "path": "metadata/provenance.json",
+      "role": "provenance",
+      "sha256": "288ddb7ca647b892d8d561cf1bdf5903f55dc5f87da1235e1aa133745e1a0923"
+    },
+    {
+      "bytes": 391,
+      "mediaType": "application/json",
+      "path": "metadata/runtime-requirement.json",
+      "role": "runtime-requirement",
+      "sha256": "790f104805612e36f6391fdeae46779177c3d0a1906366309ae229914a117094"
+    },
+    {
+      "bytes": 866,
+      "mediaType": "application/json",
+      "path": "metadata/sbom.json",
+      "role": "build-evidence",
+      "sha256": "6cbe1bec21f2c47a1539238666161bf3e005b45d25427c1c6bb04530acd15303"
+    },
+    {
+      "bytes": 3051,
+      "mediaType": "application/json",
+      "path": "metadata/side-module-audit.json",
+      "role": "build-evidence",
+      "sha256": "0e83017b18df0d11d9fe006aef80f6531a815ef97fcc9ab754762885b5cb94d1"
+    },
+    {
+      "bytes": 1093,
+      "mediaType": "text/plain",
+      "path": "source/LICENSE",
+      "role": "source",
+      "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+    },
+    {
+      "bytes": 2186,
+      "mediaType": "text/x-lean",
+      "path": "source/OnboardingSmall.lean",
+      "role": "source",
+      "sha256": "e005f1462f76fbfe1ed82e25bdca505e76da1b31405431c235233a56b1102e86"
+    },
+    {
+      "bytes": 26774,
+      "mediaType": "application/json",
+      "path": "source/api.binding-ir.json",
+      "role": "source",
+      "sha256": "ea419ee2bef4330df997f7fa44490cfae4f16108cbc022bb5bfeb0648f8dafd4"
+    },
+    {
+      "bytes": 83,
+      "mediaType": "application/toml",
+      "path": "source/lakefile.toml",
+      "role": "source",
+      "sha256": "9e1cbd2a7a690c0d0e5e04da187b9908a877d5d9d42f4d73a12bdc530350cd4b"
+    },
+    {
+      "bytes": 67,
+      "mediaType": "application/json",
+      "path": "source/lean-bridge.exports.json",
+      "role": "source",
+      "sha256": "b374ba17032a2d841fe00a61a882b0b592bbfabe43ad3ff0da18bfb3c468e386"
+    },
+    {
+      "bytes": 25,
+      "mediaType": "text/plain",
+      "path": "source/lean-toolchain",
+      "role": "source",
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+    },
+    {
+      "bytes": 21,
+      "mediaType": "application/json",
+      "path": "source/package.json",
+      "role": "source",
+      "sha256": "da95e2337da313ce561e519365e3d7279532abcfe0bb1d59946269d4a5e92187"
+    }
+  ],
+  "identitySha256": "90c9afc7285710bb6e62382b2aa4735f7588f2c866e1e79de0e9a2eb7e654050",
+  "kind": "lean-bridge-component-release-bundle",
+  "policies": {
+    "backendNeutral": true,
+    "compileOnce": true,
+    "runtimeBinaryIncluded": false,
+    "sourceReadOnly": true,
+    "targetPackagesIncluded": false
+  },
+  "runtime": {
+    "abiVersion": 1,
+    "artifactIncluded": false,
+    "kind": "content-addressed-peer",
+    "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "patchSetSha256": "cde3b5c909c1da0cfedf80f8b7abe7b5202dada2dd1add0d1be46b3eb2297e7d",
+    "profile": "side-lazy",
+    "requiredImports": [
+      "memory",
+      "__indirect_function_table"
+    ],
+    "shared": true
+  },
+  "schemaVersion": 1
+}

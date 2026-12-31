@@ -1,0 +1,44 @@
+{
+  "files": {
+    "include/lean/config.h": {
+      "bytes": 251,
+      "sha256": "e1abf0687bccdf7496ec031aa6a958aff29c8e7141ff32b62e90934fbe929873"
+    },
+    "include/lean/lean.h": {
+      "bytes": 155135,
+      "sha256": "f996ee1ef856c03e969ecf9563c4012c565e322df61f3636d3e58bdb1ae18cd5"
+    },
+    "include/lean/lean_gmp.h": {
+      "bytes": 578,
+      "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+    },
+    "include/lean/lean_libuv.h": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "include/lean/mimalloc.h": {
+      "bytes": 47671,
+      "sha256": "ad053de727da9c2e33937f6793305e4027b1a414c9a5ada75c609ccfbd28f3e1"
+    },
+    "include/lean/version.h": {
+      "bytes": 400,
+      "sha256": "016ab4b9cd2c63eeda42c0568527cd2ddd3a9c05af0530187fde884dcfb7a4e2"
+    },
+    "include/lean_bridge_native_runtime.h": {
+      "bytes": 2627,
+      "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+    },
+    "lib/liblean_bridge_native.so": {
+      "bytes": 21888,
+      "sha256": "5dfd270198da86180675f17a78ee0adb340a55bcd97b974b678a5c065dfa6e52"
+    },
+    "lib/libleanshared.so": {
+      "bytes": 258441920,
+      "sha256": "56ded81cf7e8314eaa45126b793749b574a7dfe82f780b5412704a53faebce5e"
+    }
+  },
+  "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "pointerBits": 64,
+  "profile": "native-library-v1",
+  "schemaVersion": 1
+}

@@ -1,0 +1,1424 @@
+{
+  "nodes": [
+    {
+      "key": {
+        "unsupported": "Probe.Indexed"
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [],
+                "head": "Nat",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Checked",
+            "levels": 0
+          }
+        ],
+        "head": "Array",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [
+        "Probe.CheckedNat"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Checked.mk",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "item"
+        },
+        {
+          "ctor": "Probe.Checked.mk",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "count"
+        },
+        {
+          "ctor": "Probe.Checked.mk",
+          "edge": null,
+          "field": "positive"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Checked",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [],
+        "head": "Nat",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [
+        "Probe.Hidden"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Phantom.mk",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "count"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "unsupported": "Fin"
+              }
+            ],
+            "head": "Option",
+            "levels": 1
+          }
+        ],
+        "head": "Probe.Phantom",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "unsupported": "Fin"
+          }
+        ],
+        "head": "Option",
+        "levels": 1
+      }
+    },
+    {
+      "key": {
+        "unsupported": "Fin"
+      }
+    },
+    {
+      "aliases": [
+        "Probe.A",
+        "Probe.B"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Box.mk",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "item"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Box",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [
+        "Probe.Ambiguous"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Derived.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [],
+                "head": "Nat",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Box",
+            "levels": 0
+          },
+          "field": "toBox"
+        },
+        {
+          "ctor": "Probe.Derived.mk",
+          "edge": {
+            "args": [],
+            "head": "Bool",
+            "levels": 0
+          },
+          "field": "flag"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Derived",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [],
+        "head": "Bool",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [
+        "Probe.NatChild"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Child.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [],
+                "head": "Nat",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Parent",
+            "levels": 0
+          },
+          "field": "toParent"
+        },
+        {
+          "ctor": "Probe.Child.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [],
+                    "head": "Nat",
+                    "levels": 0
+                  }
+                ],
+                "head": "Probe.Child",
+                "levels": 0
+              }
+            ],
+            "head": "Option",
+            "levels": 1
+          },
+          "field": "next"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Child",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [],
+                "head": "Nat",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Child",
+            "levels": 0
+          }
+        ],
+        "head": "Option",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [
+        "Probe.NatParent"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Parent.mk",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "payload"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Parent",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [
+        "Probe.RightNat"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Right.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [],
+                    "head": "Nat",
+                    "levels": 0
+                  }
+                ],
+                "head": "Probe.Left",
+                "levels": 0
+              }
+            ],
+            "head": "Option",
+            "levels": 1
+          },
+          "field": "next"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Right",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [],
+                "head": "Nat",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Left",
+            "levels": 0
+          }
+        ],
+        "head": "Option",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [
+        "Probe.LeftNat"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Left.mk",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "value"
+        },
+        {
+          "ctor": "Probe.Left.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [],
+                    "head": "Nat",
+                    "levels": 0
+                  }
+                ],
+                "head": "Probe.Right",
+                "levels": 0
+              }
+            ],
+            "head": "Option",
+            "levels": 1
+          },
+          "field": "next"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Left",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [],
+                "head": "Nat",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Right",
+            "levels": 0
+          }
+        ],
+        "head": "Option",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Even.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [],
+                "head": "Probe.Odd",
+                "levels": 0
+              }
+            ],
+            "head": "Option",
+            "levels": 1
+          },
+          "field": "next"
+        }
+      ],
+      "key": {
+        "args": [],
+        "head": "Probe.Even",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Odd",
+            "levels": 0
+          }
+        ],
+        "head": "Option",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Odd.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [],
+                "head": "Probe.Even",
+                "levels": 0
+              }
+            ],
+            "head": "Option",
+            "levels": 1
+          },
+          "field": "next"
+        }
+      ],
+      "key": {
+        "args": [],
+        "head": "Probe.Odd",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Even",
+            "levels": 0
+          }
+        ],
+        "head": "Option",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [
+        "Probe.TreeTag"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Phantom.mk",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "count"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Phantom",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Tree.leaf",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "n"
+        },
+        {
+          "ctor": "Probe.Tree.children",
+          "edge": {
+            "args": [
+              {
+                "args": [],
+                "head": "Probe.Tree",
+                "levels": 0
+              }
+            ],
+            "head": "Array",
+            "levels": 1
+          },
+          "field": "xs"
+        }
+      ],
+      "key": {
+        "args": [],
+        "head": "Probe.Tree",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "Array",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [
+        "Probe.TreeBox"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Box.mk",
+          "edge": {
+            "args": [],
+            "head": "Probe.Tree",
+            "levels": 0
+          },
+          "field": "item"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Box",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Nested.Tree.leaf",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "n"
+        },
+        {
+          "ctor": "Probe.Nested.Tree.branch",
+          "edge": {
+            "args": [
+              {
+                "args": [],
+                "head": "Probe.Nested.Tree",
+                "levels": 0
+              }
+            ],
+            "head": "LeanBridge.Dictionary.Entries",
+            "levels": 0
+          },
+          "field": "children"
+        }
+      ],
+      "key": {
+        "args": [],
+        "head": "Probe.Nested.Tree",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "LeanBridge.Dictionary.Entries.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [],
+                    "head": "String",
+                    "levels": 0
+                  },
+                  {
+                    "args": [],
+                    "head": "Probe.Nested.Tree",
+                    "levels": 0
+                  }
+                ],
+                "head": "Prod",
+                "levels": 2
+              }
+            ],
+            "head": "Array",
+            "levels": 1
+          },
+          "field": "pairs"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Nested.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "LeanBridge.Dictionary.Entries",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [],
+                "head": "String",
+                "levels": 0
+              },
+              {
+                "args": [],
+                "head": "Probe.Nested.Tree",
+                "levels": 0
+              }
+            ],
+            "head": "Prod",
+            "levels": 2
+          }
+        ],
+        "head": "Array",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "String",
+            "levels": 0
+          },
+          {
+            "args": [],
+            "head": "Probe.Nested.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "Prod",
+        "levels": 2
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [],
+        "head": "String",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [
+        "Probe.TreeEntries"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "LeanBridge.Dictionary.Entries.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [],
+                    "head": "String",
+                    "levels": 0
+                  },
+                  {
+                    "args": [],
+                    "head": "Probe.Tree",
+                    "levels": 0
+                  }
+                ],
+                "head": "Prod",
+                "levels": 2
+              }
+            ],
+            "head": "Array",
+            "levels": 1
+          },
+          "field": "pairs"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "LeanBridge.Dictionary.Entries",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [],
+                "head": "String",
+                "levels": 0
+              },
+              {
+                "args": [],
+                "head": "Probe.Tree",
+                "levels": 0
+              }
+            ],
+            "head": "Prod",
+            "levels": 2
+          }
+        ],
+        "head": "Array",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "String",
+            "levels": 0
+          },
+          {
+            "args": [],
+            "head": "Probe.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "Prod",
+        "levels": 2
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Outline.tip",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "n"
+        },
+        {
+          "ctor": "Probe.Outline.node",
+          "edge": {
+            "args": [
+              {
+                "args": [],
+                "head": "Probe.Outline",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Children",
+            "levels": 0
+          },
+          "field": "children"
+        }
+      ],
+      "key": {
+        "args": [],
+        "head": "Probe.Outline",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Children.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [],
+                "head": "Probe.Outline",
+                "levels": 0
+              }
+            ],
+            "head": "Array",
+            "levels": 1
+          },
+          "field": "items"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Outline",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Children",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Outline",
+            "levels": 0
+          }
+        ],
+        "head": "Array",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [
+        "Probe.NatChain"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Chain.mk",
+          "edge": {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          },
+          "field": "item"
+        },
+        {
+          "ctor": "Probe.Chain.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [],
+                    "head": "Nat",
+                    "levels": 0
+                  }
+                ],
+                "head": "Probe.Chain",
+                "levels": 0
+              }
+            ],
+            "head": "Option",
+            "levels": 1
+          },
+          "field": "tail"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Chain",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [],
+                "head": "Nat",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Chain",
+            "levels": 0
+          }
+        ],
+        "head": "Option",
+        "levels": 1
+      }
+    },
+    {
+      "aliases": [
+        "Probe.TextChain"
+      ],
+      "builtin": false,
+      "fields": [
+        {
+          "ctor": "Probe.Chain.mk",
+          "edge": {
+            "args": [],
+            "head": "String",
+            "levels": 0
+          },
+          "field": "item"
+        },
+        {
+          "ctor": "Probe.Chain.mk",
+          "edge": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [],
+                    "head": "String",
+                    "levels": 0
+                  }
+                ],
+                "head": "Probe.Chain",
+                "levels": 0
+              }
+            ],
+            "head": "Option",
+            "levels": 1
+          },
+          "field": "tail"
+        }
+      ],
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "String",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Chain",
+        "levels": 0
+      }
+    },
+    {
+      "aliases": [],
+      "builtin": true,
+      "fields": [],
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [],
+                "head": "String",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Chain",
+            "levels": 0
+          }
+        ],
+        "head": "Option",
+        "levels": 1
+      }
+    }
+  ],
+  "roots": [
+    {
+      "alias": "Probe.NatChain",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Chain",
+        "levels": 0
+      },
+      "site": "Probe.natChain"
+    },
+    {
+      "alias": "Probe.TextChain",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "String",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Chain",
+        "levels": 0
+      },
+      "site": "Probe.textChain"
+    },
+    {
+      "alias": null,
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Chain",
+        "levels": 0
+      },
+      "site": "Probe.directChain"
+    },
+    {
+      "alias": null,
+      "key": {
+        "args": [],
+        "head": "Probe.Outline",
+        "levels": 0
+      },
+      "site": "Probe.outline"
+    },
+    {
+      "alias": null,
+      "key": {
+        "args": [],
+        "head": "Probe.Tree",
+        "levels": 0
+      },
+      "site": "Probe.tree"
+    },
+    {
+      "alias": "Probe.TreeEntries",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "LeanBridge.Dictionary.Entries",
+        "levels": 0
+      },
+      "site": "Probe.entries"
+    },
+    {
+      "alias": null,
+      "key": {
+        "args": [],
+        "head": "Probe.Nested.Tree",
+        "levels": 0
+      },
+      "site": "Probe.Nested.nested"
+    },
+    {
+      "alias": "Probe.TreeBox",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Box",
+        "levels": 0
+      },
+      "site": "Probe.box"
+    },
+    {
+      "alias": "Probe.TreeTag",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Probe.Tree",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Phantom",
+        "levels": 0
+      },
+      "site": "Probe.phantom"
+    },
+    {
+      "alias": null,
+      "key": {
+        "args": [],
+        "head": "Probe.Even",
+        "levels": 0
+      },
+      "site": "Probe.both"
+    },
+    {
+      "alias": "Probe.LeftNat",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Left",
+        "levels": 0
+      },
+      "site": "Probe.left"
+    },
+    {
+      "alias": "Probe.RightNat",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Right",
+        "levels": 0
+      },
+      "site": "Probe.right"
+    },
+    {
+      "alias": "Probe.NatChild",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Child",
+        "levels": 0
+      },
+      "site": "Probe.inherited"
+    },
+    {
+      "alias": "Probe.A",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Box",
+        "levels": 0
+      },
+      "site": "Probe.first"
+    },
+    {
+      "alias": "Probe.B",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Box",
+        "levels": 0
+      },
+      "site": "Probe.second"
+    },
+    {
+      "alias": "Probe.A",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Box",
+        "levels": 0
+      },
+      "site": "Probe.repeated"
+    },
+    {
+      "alias": "Probe.Ambiguous",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Derived",
+        "levels": 0
+      },
+      "site": "Probe.ambiguous"
+    },
+    {
+      "alias": null,
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Box",
+        "levels": 0
+      },
+      "site": "Probe.bare"
+    },
+    {
+      "alias": "Probe.Hidden",
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "unsupported": "Fin"
+              }
+            ],
+            "head": "Option",
+            "levels": 1
+          }
+        ],
+        "head": "Probe.Phantom",
+        "levels": 0
+      },
+      "site": "Probe.hidden"
+    },
+    {
+      "alias": "Probe.CheckedNat",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Checked",
+        "levels": 0
+      },
+      "site": "Probe.checked"
+    },
+    {
+      "alias": "Probe.CheckedNat",
+      "key": {
+        "args": [
+          {
+            "args": [],
+            "head": "Nat",
+            "levels": 0
+          }
+        ],
+        "head": "Probe.Checked",
+        "levels": 0
+      },
+      "site": "Probe.unchecked"
+    },
+    {
+      "alias": null,
+      "key": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [],
+                "head": "Nat",
+                "levels": 0
+              }
+            ],
+            "head": "Probe.Checked",
+            "levels": 0
+          }
+        ],
+        "head": "Array",
+        "levels": 1
+      },
+      "site": "Probe.nestedChecked"
+    },
+    {
+      "alias": null,
+      "key": {
+        "unsupported": "Probe.Indexed"
+      },
+      "site": "Probe.indexed"
+    }
+  ]
+}

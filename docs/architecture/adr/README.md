@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-The complete working ADR bodies are mirrored in Virtual Office. This index records the accepted design package and the decisions that must be revalidated by the proof of concept.
+These decisions define the architecture that the proof of concept tests. Each status indicates whether the project accepted or revised the original design.
 
 | ADR | Decision | Status |
 |---|---|---|

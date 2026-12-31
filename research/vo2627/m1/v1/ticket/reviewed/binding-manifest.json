@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "component": "owned-aggregates@1.0.0",
+  "bindingIrSha256": "6d39daa0556c039c0993109215d436ee9f2566415c5dcea554c7cd0e99af0a8c",
+  "generator": {
+    "id": "lean-wasm/javascript-owned",
+    "version": 1
+  },
+  "exports": [
+    "bundle",
+    "callbackRecord",
+    "callbackRecursive",
+    "echoAlias",
+    "echoArray",
+    "echoList",
+    "echoNested",
+    "echoOption",
+    "echoRecord",
+    "echoRecursive",
+    "echoResult",
+    "echoRow",
+    "echoTuple",
+    "echoVariant",
+    "label",
+    "makeRecord",
+    "makeRecursive",
+    "mixedTicket",
+    "moveArray",
+    "moveRecord",
+    "newTicket",
+    "payload",
+    "primary",
+    "retainTicket",
+    "serial",
+    "transferTicket",
+    "close",
+    "withRecovery",
+    "copyValue"
+  ],
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "README.md",
+    "binding-manifest.json",
+    "package.json",
+    "checked.mjs",
+    "checked.d.ts"
+  ],
+  "requiredInternalFiles": [
+    "internal/runtime.mjs"
+  ]
+}

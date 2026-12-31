@@ -1,0 +1,153 @@
+namespace Live
+open ClosedCopies LeanBridge.Dictionary
+
+-- The table stores these Lean values. A hash root keeps a scalar-sorted
+-- iteration index as well as the actual map for lookup and pass-back.
+inductive Value where
+  | checked (v : Probe.CheckedNat)
+  | tree (v : Probe.Tree)
+  | entries (v : Probe.TreeEntries)
+  | nested (v : Probe.Nested.Tree)
+  | entryTrees (v : Entries Probe.Tree)
+  | hashTrees (v : Std.HashMap String Probe.Tree) (rows : Probe.TreeEntries)
+  | nestedTrees (v : Probe.Nested.Tree)
+
+abbrev Root := Array Value
+
+def hashRoot (m : Std.HashMap String Probe.Tree) : Option Value := do
+  return .hashTrees m ⟨← (hashToPairs m).toOption⟩
+
+-- Count logical edges, visits and native snapshot allocation bytes before
+-- publishing a changed value. Root/element sizes are checked by C assertions.
+structure Budget where
+  visits : Nat := 262144
+  bytes : Nat := 16777216
+
+private def spend (b : Budget) (visits bytes : Nat) : Option Budget :=
+  if b.visits < visits || b.bytes < bytes then none
+  else some ⟨b.visits - visits, b.bytes - bytes⟩
+
+private def storage (n : Nat) := if n == 0 then 0 else 48 + n
+private def limbs (n : Nat) := storage (if n == 0 then 0 else (n.log2 / 32 + 1) * 4)
+
+private def treeCost : Nat → Budget → Probe.Tree → Option Budget
+  | 0, _, _ => none
+  | _ + 1, b, .leaf n => do
+    spend b 2 (limbs n)
+  | d + 1, b, .children xs => do
+    let mut left ← spend b 2 (storage (56 * xs.size))
+    for t in xs do left ← treeCost (d - 1) left t
+    return left
+
+private def nestedCost : Nat → Budget → Probe.Nested.Tree → Option Budget
+  | 0, _, _ => none
+  | _ + 1, b, .leaf n => spend b 2 (limbs n)
+  | d + 1, b, .branch children => do
+    guard (d ≥ 1)
+    let mut left ← spend b 3 (storage (120 * children.pairs.size))
+    for (k, t) in children.pairs do
+      left ← spend left 2 (storage k.utf8ByteSize)
+      left ← nestedCost (d - 3) left t
+    return left
+
+private def pairsCost (xs : Probe.TreeEntries) : Option Budget := do
+  let mut left ← spend {} 2 (48 + storage (104 * xs.pairs.size))
+  for (k, t) in xs.pairs do
+    left ← spend left 2 (storage k.utf8ByteSize)
+    left ← treeCost 125 left t
+  return left
+
+@[export live_fits]
+def fits (xs : Root) : UInt32 := Id.run do
+  let some x := carrierValue xs | return 0
+  let b := match x with
+    | .checked v => spend {} 3 (80 + limbs v.item + limbs v.count)
+    | .tree t => treeCost 128 { bytes := 16777216 - 56 } t
+    | .nested t | .nestedTrees t => nestedCost 128 { bytes := 16777216 - 72 } t
+    | .entries d | .entryTrees d | .hashTrees _ d => pairsCost d
+  return if b.isSome then 1 else 0
+
+private def getAt (v : Value) (i : Nat) : Option Value := do
+  match v with
+  | .tree (.children xs) => return .tree (← xs[i]?)
+  | .nested (.branch d) => return .nested (← d.pairs[i]?).2
+  | .nestedTrees (.branch d) => return .nestedTrees (← d.pairs[i]?).2
+  | .entries d | .entryTrees d | .hashTrees _ d => return .tree (← d.pairs[i]?).2
+  | _ => none
+
+@[export live_at]
+def atIndex (xs : Root) (index : UInt32) : Root :=
+  carrierResult (do getAt (← carrierValue xs) index.toNat)
+
+@[export live_size]
+def size (xs : Root) : UInt32 := Id.run do
+  let some x := carrierValue xs | return 0
+  return match x with
+    | .tree (.children ts) => ts.size.toUInt32
+    | .nested (.branch d) | .nestedTrees (.branch d) => d.pairs.size.toUInt32
+    | .entries d | .entryTrees d | .hashTrees _ d => d.pairs.size.toUInt32
+    | _ => 0
+
+@[export live_kind]
+def kind (xs : Root) : UInt32 := Id.run do
+  let some x := carrierValue xs | return 0
+  return match x with
+    | .checked _ => 1
+    | .tree (.leaf _) | .nested (.leaf _) | .nestedTrees (.leaf _) => 2
+    | .tree (.children _) => 3
+    | .nested (.branch _) | .nestedTrees (.branch _) => 4
+    | _ => 5
+
+private def find (d : Entries α) (key : String) : Option α :=
+  (d.pairs.find? fun p => p.1 == key).map Prod.snd
+
+@[export live_get]
+def get (xs : Root) (key : String) : Root := carrierResult (do
+  match ← carrierValue xs with
+  | .entryTrees d => return .tree (← find d key)
+  | .hashTrees m _ => return .tree (← m[key]?)
+  | .nestedTrees (.branch d) => return .nestedTrees (← find d key)
+  | _ => none)
+
+@[export live_set]
+def set (xs : Root) (index : UInt32) (ys : Root) : Root := carrierResult (do
+  let i := index.toNat
+  match ← carrierValue xs, ← carrierValue ys with
+  | .tree (.children ts), .tree t =>
+    guard (i < ts.size)
+    return .tree (.children (ts.setIfInBounds i t))
+  | .entries d, .tree t =>
+    let p ← d.pairs[i]?
+    return .entries ⟨d.pairs.setIfInBounds i (p.1, t)⟩
+  | .nested (.branch d), .nested t =>
+    let p ← d.pairs[i]?
+    return .nested (.branch ⟨d.pairs.setIfInBounds i (p.1, t)⟩)
+  | _, _ => none)
+
+private def add (d : Entries α) (key : String) (v : α) : Option (Entries α) :=
+  (ofPairs (d.pairs.push (key, v))).toOption
+
+private def dropKey (d : Entries α) (key : String) : Option (Entries α) := do
+  guard (find d key).isSome
+  (ofPairs (d.pairs.filter fun p => p.1 != key)).toOption
+
+@[export live_insert]
+def insert (xs : Root) (key : String) (ys : Root) : Root := carrierResult (do
+  match ← carrierValue xs, ← carrierValue ys with
+  | .entryTrees d, .tree t => return .entryTrees (← add d key t)
+  | .hashTrees m _, .tree t =>
+    guard (!m.contains key)
+    hashRoot (m.insert key t)
+  | .nestedTrees (.branch d), .nestedTrees t =>
+    return .nestedTrees (.branch (← add d key t))
+  | _, _ => none)
+
+@[export live_remove]
+def remove (xs : Root) (key : String) : Root := carrierResult (do
+  match ← carrierValue xs with
+  | .entryTrees d => return .entryTrees (← dropKey d key)
+  | .hashTrees m _ =>
+    guard (m.contains key)
+    hashRoot (m.erase key)
+  | .nestedTrees (.branch d) => return .nestedTrees (.branch (← dropKey d key))
+  | _ => none)

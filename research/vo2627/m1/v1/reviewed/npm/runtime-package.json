@@ -1,0 +1,41 @@
+{
+  "description": "Shared Lean WebAssembly runtime for generated Lean Bridge packages.",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "browser": "./index.mjs",
+      "default": "./index.mjs",
+      "import": "./index.mjs"
+    }
+  },
+  "files": [
+    "index.mjs",
+    "internal",
+    "LICENSE",
+    "notices",
+    "runtime-identity.json"
+  ],
+  "leanBridge": {
+    "abiVersion": 1,
+    "artifactIncluded": false,
+    "componentScalarAbi": 2,
+    "kind": "content-addressed-peer",
+    "leanCommit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "patchSetSha256": "cde3b5c909c1da0cfedf80f8b7abe7b5202dada2dd1add0d1be46b3eb2297e7d",
+    "profile": "side-lazy",
+    "requiredImports": [
+      "memory",
+      "__indirect_function_table"
+    ],
+    "runtimeIdentity": "882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e",
+    "shared": true,
+    "sharedRuntime": true
+  },
+  "license": "MIT",
+  "name": "@lean-bridge/runtime",
+  "sideEffects": true,
+  "type": "module",
+  "version": "0.0.0-abi2.882c7e124af460389d9fb23211df78d4967692cfa8ab245239110c04fb6d6a5e"
+}

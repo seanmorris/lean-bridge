@@ -39,6 +39,7 @@ function addHttpDigest(code, id)
 		+ code.replace(marker, marker + "!globalThis.crypto?.subtle ? sha256Bytes(bytes) : ");
 }
 
+const adapterFiles = ["lean-yaml/views/api.mjs", "lean-yaml/views/read-cache.mjs", "shared/view-scope.mjs"];
 const feed = work + "/release/packages/npm";
 const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: feed + "/package-set-receipt.json" });
 assert.equal(receipt.component.name, views ? "yamlviews" : "yaml");
@@ -55,15 +56,19 @@ execFileSync("npm", [
 // The installed package has to run the page's example before anything is bundled.
 if(views)
 {
-	for(const file of ["api.mjs", "read-cache.mjs", "installed.mjs"])
-		await copyFile("demos/lean-yaml/views/" + file, work + "/" + file);
+	for(const file of [...adapterFiles, "lean-yaml/views/installed.mjs"])
+	{
+		const dest = work + "/demos/" + file;
+		await mkdir(resolve(dest, ".."), { recursive: true });
+		await copyFile("demos/" + file, dest);
+	}
 }
 else await copyFile("demos/" + target + "/example.mjs", work + "/example.mjs");
-execFileSync(process.execPath, [views ? "installed.mjs" : "example.mjs"], { cwd: work, stdio: "inherit" });
+execFileSync(process.execPath, [views ? "demos/lean-yaml/views/installed.mjs" : "example.mjs"], { cwd: work, stdio: "inherit" });
 
 const dist = work + "/dist";
 const entry = views
-	? 'import api from "@lean-bridge/yaml-views"; import { yamlViews } from "./api.mjs"; export const views = yamlViews(api);'
+	? 'import api from "@lean-bridge/yaml-views"; import { yamlViews } from "./demos/lean-yaml/views/api.mjs"; export const views = yamlViews(api);'
 	: "export * from '" + name + "';";
 await writeFile(work + "/entry.mjs", entry);
 await build({
@@ -105,8 +110,8 @@ const sources = (await readdir(source, { recursive: true, withFileTypes: true })
 // A Lake build inside the staged tree would add its outputs to the record. Stage a fresh tree instead.
 assert.ok(sources.every(file => !file.slice(source.length).includes("/.lake/")), "Bundle from a freshly staged source tree");
 for(const file of sources) digests[target + "/" + file.slice(source.length + 1)] = sha256(await readFile(file));
-if(views) for(const file of ["api.mjs", "read-cache.mjs"])
-	digests[target + "/" + file] = sha256(await readFile(work + "/" + file));
+if(views) for(const file of adapterFiles)
+	digests[target + "/" + file.split("/").at(-1)] = sha256(await readFile(work + "/demos/" + file));
 const served = [out + target + ".mjs", out + target + ".wasm"];
 for(const file of [...served, ...shared.map(file => "shared/" + file)])
 	digests[file] = sha256(await readFile(dist + "/" + file));

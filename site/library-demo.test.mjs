@@ -224,7 +224,8 @@ test('the YAML View companion shares upstream sources and runtime with the typed
 		if(file.startsWith(slug + '/L4YAML/') || file === slug + '/Yaml.lean')
 			assert.equal(views.digests[prefix + file.slice(slug.length + 1)], expected, file);
 	}
-	for(const file of ['YamlViews.lean', 'lean-bridge.exports.json', 'api.mjs'])
+	assert.equal(sha256(await read('demos/shared/view-scope.mjs')), views.digests[prefix + 'view-scope.mjs']);
+	for(const file of ['YamlViews.lean', 'lean-bridge.exports.json', 'api.mjs', 'read-cache.mjs'])
 		assert.equal(sha256(await read(demo + file)), views.digests[prefix + file], file);
 	for(const file of ['lean-yaml-views.mjs', 'lean-yaml-views.wasm'])
 		assert.equal(sha256(await read(bundle + file)), views.digests[slug + '/views/' + file], file);

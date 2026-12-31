@@ -1,0 +1,350 @@
+{
+  "dispatch": "copied-nominal-frame-v1",
+  "exports": [
+    {
+      "bindingId": "lean:OnboardingSmall.again",
+      "parameters": [
+        {
+          "id": "lean:OnboardingSmall.NatBoxAgain",
+          "kind": "named"
+        }
+      ],
+      "result": {
+        "id": "lean:OnboardingSmall.NatBoxAgain",
+        "kind": "named"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_184ef8697d43e0b271f02d16"
+    },
+    {
+      "bindingId": "lean:OnboardingSmall.bump",
+      "parameters": [
+        {
+          "id": "lean:OnboardingSmall.NatBox",
+          "kind": "named"
+        }
+      ],
+      "result": {
+        "id": "lean:OnboardingSmall.NatBox",
+        "kind": "named"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_714d047ae78ea7c78af64004"
+    },
+    {
+      "bindingId": "lean:OnboardingSmall.firstBoxes",
+      "parameters": [
+        {
+          "kind": "primitive",
+          "name": "nat"
+        }
+      ],
+      "result": {
+        "arguments": [
+          {
+            "id": "lean:OnboardingSmall.Boxes",
+            "kind": "named"
+          }
+        ],
+        "constructor": "option",
+        "kind": "apply"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_254964f45c4f3f2093fe4d76"
+    },
+    {
+      "bindingId": "lean:OnboardingSmall.orZero",
+      "parameters": [
+        {
+          "id": "lean:OnboardingSmall.MaybeBox",
+          "kind": "named"
+        }
+      ],
+      "result": {
+        "kind": "primitive",
+        "name": "nat"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_2505ed1a51e5b7a592c6a6c2"
+    },
+    {
+      "bindingId": "lean:OnboardingSmall.relabel",
+      "parameters": [
+        {
+          "id": "lean:OnboardingSmall.MarkerTag",
+          "kind": "named"
+        }
+      ],
+      "result": {
+        "id": "lean:OnboardingSmall.MarkerTag",
+        "kind": "named"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_5198303bb52ba80d5a1ee912"
+    },
+    {
+      "bindingId": "lean:OnboardingSmall.retag",
+      "parameters": [
+        {
+          "id": "lean:OnboardingSmall.TaggedNat",
+          "kind": "named"
+        }
+      ],
+      "result": {
+        "id": "lean:OnboardingSmall.TaggedNat",
+        "kind": "named"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_92599a7a88cd50fe3b0f8b7b"
+    },
+    {
+      "bindingId": "lean:OnboardingSmall.shout",
+      "parameters": [
+        {
+          "id": "lean:OnboardingSmall.TextBox",
+          "kind": "named"
+        }
+      ],
+      "result": {
+        "id": "lean:OnboardingSmall.TextBox",
+        "kind": "named"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_cc82978823f38f34fb923a81"
+    },
+    {
+      "bindingId": "lean:OnboardingSmall.swapNamed",
+      "parameters": [
+        {
+          "id": "lean:OnboardingSmall.WordPair",
+          "kind": "named"
+        }
+      ],
+      "result": {
+        "id": "lean:OnboardingSmall.WordPair",
+        "kind": "named"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_7ae2ef85f5d18bc0c35d983d"
+    },
+    {
+      "bindingId": "lean:OnboardingSmall.total",
+      "parameters": [
+        {
+          "id": "lean:OnboardingSmall.Boxes",
+          "kind": "named"
+        }
+      ],
+      "result": {
+        "kind": "primitive",
+        "name": "nat"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_bea95b09be05a64da5abec87"
+    },
+    {
+      "bindingId": "lean:OnboardingSmall.unpair",
+      "parameters": [
+        {
+          "id": "lean:OnboardingSmall.BoxPair",
+          "kind": "named"
+        }
+      ],
+      "result": {
+        "kind": "primitive",
+        "name": "nat"
+      },
+      "resultMode": "value",
+      "symbol": "lean_bridge_54cf8eb8650bc42c3df164d6"
+    }
+  ],
+  "types": [
+    {
+      "fields": [
+        {
+          "name": "first",
+          "type": {
+            "id": "lean:OnboardingSmall.NatBox",
+            "kind": "named"
+          }
+        },
+        {
+          "name": "second",
+          "type": {
+            "id": "lean:OnboardingSmall.TextBox",
+            "kind": "named"
+          }
+        }
+      ],
+      "id": "lean:OnboardingSmall.BoxPair",
+      "kind": "record"
+    },
+    {
+      "id": "lean:OnboardingSmall.Boxes",
+      "kind": "alias",
+      "target": {
+        "arguments": [
+          {
+            "id": "lean:OnboardingSmall.NatBox",
+            "kind": "named"
+          }
+        ],
+        "constructor": "list",
+        "kind": "apply"
+      }
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        }
+      ],
+      "id": "lean:OnboardingSmall.Marker",
+      "kind": "record"
+    },
+    {
+      "fields": [
+        {
+          "name": "label",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "id": "lean:OnboardingSmall.MarkerTag",
+      "kind": "record"
+    },
+    {
+      "fields": [
+        {
+          "name": "value",
+          "type": {
+            "arguments": [
+              {
+                "kind": "primitive",
+                "name": "nat"
+              }
+            ],
+            "constructor": "option",
+            "kind": "apply"
+          }
+        },
+        {
+          "name": "count",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        }
+      ],
+      "id": "lean:OnboardingSmall.MaybeBox",
+      "kind": "record"
+    },
+    {
+      "fields": [
+        {
+          "name": "value",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        {
+          "name": "count",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        }
+      ],
+      "id": "lean:OnboardingSmall.NatBox",
+      "kind": "record"
+    },
+    {
+      "fields": [
+        {
+          "name": "value",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        },
+        {
+          "name": "count",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        }
+      ],
+      "id": "lean:OnboardingSmall.NatBoxAgain",
+      "kind": "record"
+    },
+    {
+      "fields": [
+        {
+          "name": "tag",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "payload",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        }
+      ],
+      "id": "lean:OnboardingSmall.TaggedNat",
+      "kind": "record"
+    },
+    {
+      "fields": [
+        {
+          "name": "value",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "count",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        }
+      ],
+      "id": "lean:OnboardingSmall.TextBox",
+      "kind": "record"
+    },
+    {
+      "fields": [
+        {
+          "name": "first",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        },
+        {
+          "name": "second",
+          "type": {
+            "kind": "primitive",
+            "name": "nat"
+          }
+        }
+      ],
+      "id": "lean:OnboardingSmall.WordPair",
+      "kind": "record"
+    }
+  ],
+  "version": 7
+}

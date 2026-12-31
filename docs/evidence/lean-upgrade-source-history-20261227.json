@@ -1,6 +1,6 @@
 {
   "baseline": "662cc932296d7f7f05267a7512428088f7be2256",
-  "release": "e6107fb8f03c6b956eb90232025835473096232b",
+  "release": "26538a129257f06397c76a22786f54d8be88627b",
   "schemaVersion": 1,
   "updates": [
     {
@@ -140,6 +140,18 @@
       ],
       "path": ".github/workflows/quality.yml",
       "previousSha256": "663d1b5e2c42fefd82dd69e66b636e965f9fc0ac93ff0c635948610ad65229a9"
+    },
+    {
+      "currentSha256": "833c5ccc26cfe6e63533a210efc4f3b003570ba632775da5ce56bf9124d6597c",
+      "edits": [
+        {
+          "current": "[![Performance](https://img.shields.io/github/actions/workflow/status/seanmorris/lean-bridge/performance.yml?branch=master&event=push&label=performance)](https://github.com/seanmorris/lean-bridge/actions/workflows/performance.yml?query=branch%3Amaster+event%3Apush)\n[![Lean](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fseanmorris%2Flean-bridge%2Fmaster%2Fbridge.config.json&query=%24.toolchains.lean.version&label=Lean&color=blue)](lean-toolchain)\n",
+          "previous": "",
+          "start": 804
+        }
+      ],
+      "path": "README.md",
+      "previousSha256": "db108793a08373d168383f749f2b800e350610f28cca463ffacb0fbf040cf5d1"
     },
     {
       "currentSha256": "bab6840511b321ac5a32516a1ed5794c27a74680b28c49e33872d84bf4631067",
@@ -3532,6 +3544,28 @@
       "previousSha256": "3b8dd9c775b236f0dbe37763b8e1d14545cd6273d969873ab325ca8979332e36"
     },
     {
+      "currentSha256": "d5b2ed9dba92d990a92d5fdeaf4c18f557c5162af52c6763b5fa4fba89337f89",
+      "edits": [
+        {
+          "current": "The [concept guides](../docs/concepts/index.md) connect the demos to their\nLean definitions, proofs and installed packages. They share the documentation\nnavigation under `/docs/concepts/` at both root and nested site paths.\n",
+          "previous": "Status: implemented under VO1193, within the [React documentation-site plan](../docs/architecture/react-documentation-site-plan.md), phase 1185. The site uses the shared documentation shell and `/docs/concepts/` routes. Root and nested artifacts include the guides; public deployment remains a separate task.\n",
+          "start": 36
+        },
+        {
+          "current": "## Site updates\n",
+          "previous": "## Remaining publication work\n",
+          "start": 4082
+        },
+        {
+          "current": "For deployment checks and rollback instructions, see [Publish the documentation and demos](../docs/contributing/github-pages.md).\n",
+          "previous": "VO1194 owns the combined release acceptance, rollback artifact, and exact Pages cutover handoff. VO1145 owns deployment after explicit authorization. Contributor instructions for site deployment stay under [Contributing](../docs/contributing/github-pages.md), separate from publishing library packages.\n",
+          "start": 4099
+        }
+      ],
+      "path": "demos/CONTENT_PLAN.md",
+      "previousSha256": "6578fb998a6804b0e5af3860019c149697a05e22f7242db9eb0000dcf29289a7"
+    },
+    {
       "currentSha256": "f4179bd828ba28fe36b62b44848bce70bb5cf896a90f60ef70e4157443491568",
       "edits": [
         {
@@ -4904,6 +4938,18 @@
       "previousSha256": "f386925841ff315ac54d23c4915bfe37c0ac07d654382ed9f10396a9b39f4bc5"
     },
     {
+      "currentSha256": "6d7e0eb70e47f88fc9092ae1595cf52ee4529d993fb52e7fe7c7a14584b1e531",
+      "edits": [
+        {
+          "current": "## Editor hints\n\nAfter [installing the example packages](#reproduce-the-checks), open the\nconsumer project in your editor. In Python, select the interpreter that\nhas the wheel installed and add `import lean_policy`. Type `lean_policy.ev`\nto request a completion for `evaluate`. The wheel's `__init__.pyi` file\ngives the argument types `p: Model` and `action: int`. The docstring also\nexplains why a role ID must be below the role count while an action ID\ncan be new.\n\nIn TypeScript, enter `ev` between the braces of\n`import { } from \"@lean-bridge/policy\"`. The completion for `evaluate`\nincludes its Lean description. For repeated queries, hover over\n`prepare` to see the disposal instructions. The [editor check](../../integrations/guarantees/README.md#read-constraints-from-a-package)\nruns against the installed npm declarations.\n\n",
+          "previous": "",
+          "start": 2023
+        }
+      ],
+      "path": "demos/lean-policy/README.md",
+      "previousSha256": "b7b4c38f2fe8d2e7b3d780d5183208805dda86a8d07e4b830dd272588a1b39a0"
+    },
+    {
       "currentSha256": "e196fb7d51968f5bef9b47fcf732c774f92c0bc03d4073eb6addcf8b27e6fb7c",
       "edits": [
         {
@@ -6274,7 +6320,7 @@
       "previousSha256": "4413a7876819659663464196b9bbfc1e25a13ec5901b7efc7f49830c2f18896c"
     },
     {
-      "currentSha256": "1d86f12a3fe96b34f94c9e91ccd1cb38a1ca1f22fb7dec8fa15eff653f6c31d2",
+      "currentSha256": "5300fe99777d9a5db06ca0bf8ca19dad8dd1bd850896a2ccd9342f8bf0144d5f",
       "edits": [
         {
           "current": "This demo runs [L4YAML 0.7.0](https://github.com/nasa-jpl/L4YAML/tree/d5cf364dd623863b4c4ccae06bb6753e2c12df72), a YAML parser written in Lean, on documents typed into the page. Lean Bridge maintains this independent experiment without upstream endorsement.\n",
@@ -6282,69 +6328,74 @@
           "start": 28
         },
         {
-          "current": "## Plain values and live Views\n\nThe demo's `runtime.mjs` adds `parsePlain(input)`. It returns `{ ok: documents }` or\n`{ error: message }`. Each document is a null-prototype object, an array, or a scalar.\nIntegers are `bigint`. The usual JavaScript floating-point values preserve negative\nzero, infinities and NaN. Scalar keys keep their exact spelling, including\n`__proto__`. Check keys with `Object.hasOwn`. For duplicate or collection keys,\nuse `parse` and inspect the ordered pairs.\n\nThe optional owned package keeps a stream in Lean. The Live View tab loads it on\ndemand in the worker. It passes a replacement document back to Lean, snapshots\nboth versions and disposes their owners before posting the display text.\n\n```js\nimport bindings from \"@lean-bridge/yaml-views\";\nimport { yamlViews } from \"./views/api.mjs\";\n\nconst views = yamlViews(bindings);\nconst result = views.parse(\"tasks: [lint, test]\\n\");\ntry {\n  const tasks = result.unwrap().at(0).get(\"tasks\");\n  const edited = tasks.withIndex(0, tasks.at(1));\n  try {\n    console.log(tasks.at(0).snapshot());  // { kind: \"str\", s: \"lint\" }\n    console.log(edited.at(0).snapshot()); // { kind: \"str\", s: \"test\" }\n  } finally {\n    edited.dispose();\n  }\n} finally {\n  result.dispose();\n}\n```\n\n`unwrap()` throws on a parse error. It borrows the sequence of documents.\n`at`, `keyAt`, `get` and `entries` borrow children from the same owner. An absent\nentry yields `undefined`. Use `retain()` to keep an independent owner. Dispose\neach retained or edited root. `withKey` and `withIndex` require a live replacement\nfrom the same instance. Invalid edits leave the original unchanged.\n\nFor an independent build, stage the companion with\n`node demos/lean-yaml/views/stage.mjs L4YAML_CHECKOUT WORK/source`. Build\nthat project for npm into `WORK/release`, then run\n`node demos/lean-yaml/bundle.mjs WORK --views`. The bundler verifies the\nreceipt, installs the archives offline without lifecycle scripts, runs the\ninstalled checks and compares the shared runtime bytes before writing assets.\n\nTo measure composition, install both component archives and their matching\nruntime into one empty Node project. Copy `views/api.mjs`, `views/read-cache.mjs` and\n`views/benchmark.mjs` beside its package manifest and run\n`node --expose-gc benchmark.mjs`. It alternates order after eight warmups and\nrecords 31 samples per operation. The heap delta includes retained JS state and\nmeasurement storage. It cannot establish a leak or bound Lean allocations.\n\n### Measuring lookups\n\nThe [View adapters](views/README.md#repeated-reads) reuse live children,\nmetadata and small scalar snapshots. To time the first lookup on a parsed\nmapping separately from repeated reads, copy `views/lookup-benchmark.mjs`\nand `views/installed.mjs` into the same project and run both commands.\n\n```sh\nnode installed.mjs\nnode lookup-benchmark.mjs\n```\n\nThe shared JavaScript runtime defers export enumeration until it needs to\nregister a new function. This happens when building the runtime. No Node\nimport hook is needed. Use the [paired loader test](../../integrations/emscripten/README.md#paired-benchmark)\nto measure the loader with the same YAML adapters and Wasm on both sides.\nAn older runtime archive has a different identity. Install both YAML\npackages with the matching runtime from the same build.\n\n",
+          "current": "## Plain values and live Views\n\nThe demo's `runtime.mjs` adds `parsePlain(input)`. It returns `{ ok: documents }` or\n`{ error: message }`. Each document is a null-prototype object, an array, or a scalar.\nIntegers are `bigint`. The usual JavaScript floating-point values preserve negative\nzero, infinities and NaN. Scalar keys keep their exact spelling, including\n`__proto__`. Check keys with `Object.hasOwn`. For duplicate or collection keys,\nuse `parse` and inspect the ordered pairs.\n\nThe optional owned package keeps a stream in Lean. The Live View tab loads it on\ndemand in the worker. It passes a replacement document back to Lean, snapshots\nboth versions and disposes their owners before posting the display text.\n\n```js\nimport bindings from \"@lean-bridge/yaml-views\";\nimport { yamlViews } from \"./views/api.mjs\";\n\nconst views = yamlViews(bindings);\nconst result = views.parse(\"tasks: [lint, test]\\n\");\ntry {\n  const tasks = result.unwrap().at(0).get(\"tasks\");\n  const edited = tasks.withIndex(0, tasks.at(1));\n  try {\n    console.log(tasks.at(0).snapshot());  // { kind: \"str\", s: \"lint\" }\n    console.log(edited.at(0).snapshot()); // { kind: \"str\", s: \"test\" }\n  } finally {\n    edited.dispose();\n  }\n} finally {\n  result.dispose();\n}\n```\n\n`unwrap()` throws on a parse error. It borrows the sequence of documents.\n`at`, `keyAt`, `get` and `entries` borrow children from the same owner. An absent\nentry yields `undefined`. Use `retain()` to keep an independent owner. Dispose\neach retained or edited root. `withKey` and `withIndex` require a live replacement\nfrom the same instance. Invalid edits leave the original unchanged.\n\nFor an independent build, stage the companion with\n`node demos/lean-yaml/views/stage.mjs L4YAML_CHECKOUT WORK/source`. Build\nthat project for npm into `WORK/release`, then run\n`node demos/lean-yaml/bundle.mjs WORK --views`. The bundler verifies the\nreceipt, installs the archives offline without lifecycle scripts, runs the\ninstalled checks and compares the shared runtime bytes before writing assets.\n\nTo measure composition, install both component archives and their matching\nruntime into one empty Node project. Follow the [adapter setup](views/README.md#install-the-adapters)\nand run `node --expose-gc demos/lean-yaml/views/benchmark.mjs` there. It alternates order after eight warmups and\nrecords 31 samples per operation. The heap delta includes retained JS state and\nmeasurement storage. It cannot establish a leak or bound Lean allocations.\n\n### Measuring lookups\n\nThe [View adapters](views/README.md#repeated-reads) reuse live children,\nmetadata and small scalar snapshots. To time the first lookup on a parsed\nmapping separately from repeated reads, run these checks in the same consumer directory.\n\n```sh\nnode demos/lean-yaml/views/installed.mjs\nnode demos/lean-yaml/views/lookup-benchmark.mjs\n```\n\nThe shared JavaScript runtime defers export enumeration until it needs to\nregister a new function. This happens when building the runtime. No Node\nimport hook is needed. Use the [paired loader test](../../integrations/emscripten/README.md#paired-benchmark)\nto measure the loader with the same YAML adapters and Wasm on both sides.\nAn older runtime archive has a different identity. Install both YAML\npackages with the matching runtime from the same build.\n\n",
           "previous": "",
           "start": 1147
         },
         {
           "current": "The limits come from measurements on L4YAML 0.6.0 with Node 22.23.5, Chromium 151, Firefox 153 and WebKit 26.5. The build numbers, timings and overflow thresholds below refer to that earlier release. The 0.7.0 package keeps the same limits.\n",
           "previous": "The limits were set from measurements of the package's second build, in Node 22.23.5, Chromium 151, Firefox 153, and WebKit 26.5. The package published here is the third build. It has the same wrapper and the same limits, runs on a shared runtime rebuilt with one more Lean patch, and calls `pow` where the second build multiplied. Numbers below say which build they are from:\n",
-          "start": 4982
+          "start": 4964
         },
         {
           "current": "- The bounded stream reader uses `TokenParser` and calls the upstream `Schema.scalarType` resolver directly. The [guide pilot](../../integrations/l4yaml/README.md) uses the indexed single-document parser.\n- The two [mapping key fixes](../../integrations/l4yaml/README.md#carried-dumper-fixes) are the original diffs from pull requests 750 and 753.\n- [Browser staging](../../integrations/l4yaml/stage-source.mjs) selects 21 upstream modules, converts public imports to ordinary imports, expands `lemma` to `theorem` and omits documentation attributes and unused JSON codecs. The shared runtime supplies C’s `pow` for upstream’s `Float.pow`.\n",
           "previous": "- **The older parser.** 0.6.0 has two parsers. Its newer indexed one, which `parseYamlSafe` calls, rejects a block scalar that is followed by another key (\"invalid implicit key\") and accepts a tab as indentation. This package calls the older `TokenParser`, which reads those documents and rejects the tab.\n- **Two carried dumper fixes.** [dump-keys.patch](../../integrations/l4yaml/dump-keys.patch), sent upstream as pull requests 750 and 753.\n- **Browser adaptations**, applied by [stage.mjs](stage.mjs) to the 18 modules the wrapper imports: `lemma` is written out as `theorem`, and `yaml_spec` annotations and the JSON codecs for dump settings are removed, because the shared Wasm runtime has no Lean compiler. `Schema.parseFloat?` calls `Float.pow` as upstream wrote it, and the shared runtime supplies C's `pow`.\n",
-          "start": 7648
+          "start": 7630
         },
         {
           "current": "- **Proved equal.** `Loop.run_eq` and `Loop.value_eq` prove equality with upstream’s scanner loop and value scan. `scanAll_eq` and `parseText_eq` extend that result to `Scanner.scan` and `TokenParser.parseYaml`. Lean 4.37.1 checked the proofs against both native and browser sources. They depend only on `propext`, `Classical.choice` and `Quot.sound`.\n",
           "previous": "- **Proved equal.** `Loop.run_eq` states that `Loop.run s fuel = L4YAML.Scanner.scanLoop s fuel` for every state and step budget, and `Loop.value_eq` that `Loop.value s = scanValue s`. `scanAll_eq` and `parseText_eq` carry that to `Scanner.scan` and to `parseYaml`, which the read-back check uses. The proofs are in the wrapper, so every build of the package checks them. Lean 4.32.2 accepts them against unmodified L4YAML 0.6.0 and against the staged sources, and they depend only on `propext`, `Classical.choice`, and `Quot.sound`.\n",
-          "start": 9158
+          "start": 9140
         },
         {
           "current": "- **Historical timings on 0.6.0** (Lean's interpreter, scanner only)\n",
           "previous": "- **Measured natively** (Lean's interpreter, scanner only):\n",
-          "start": 9890
+          "start": 9872
         },
         {
           "current": "## Historical 32-bit string issue\n",
           "previous": "## A Lean runtime defect, patched in the shared runtime\n",
-          "start": 11971
+          "start": 11953
         },
         {
           "current": "- The shared runtime now uses Lean 4.37.1, which includes the fix. The earlier runtime used [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).\n- The 0.6.0 wrapper used `(tag.drop 2).toString` as a workaround for a trailing NUL when expanding `!!` tags. With Lean 4.37.1 the wrapper delegates tag handling to the upstream resolver.\n\nThe demo and guide share [scanner proof updates](../../integrations/l4yaml/scanner-proofs.mjs) for Lean 4.37.1. These change how the proofs reason about strings, not how the scanner reads YAML.\n",
           "previous": "- The shared runtime this package loads is built with Lean Bridge's patch for the defect, [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).\n- The package does not rely on the patch. The wrapper expands a `!!` tag with `(tag.drop 2).toString`. On the second build's runtime, which had no patch, upstream's idiom, `String.ofList (tag.toList.drop 2)`, returned `tag:yaml.org,2002:int` with a NUL character appended, so `!!int 3` came back as a string, and a later call ended with a memory fault. Upstream's idiom has not been tried in this package on the patched runtime.\n- L4YAML 0.6.0 uses that idiom in `Output/Json.lean`, `Output/Events.lean`, and in `Output/Dump.lean` under the `preserve` scalar preference. This package holds neither `Json` nor `Events` and uses the default preference, so it does not reach those lines. `a: -1` returns `a: \"-1\"` with no fault.\n",
-          "start": 12357
+          "start": 12339
         },
         {
           "current": "- **Scalar fidelity.** The guard compares raw content after the first parse. It cannot detect a change in type or an incorrect first parse. The [known block scalar limitations](../../integrations/l4yaml/README.md#round-trip-guard) apply here too.\n",
           "previous": "- **`normalize` can change types.** The 0.6.0 dumper chooses quotes from the text alone: `true`, `false`, `null`, and `~` come back quoted, and a quoted number comes back unquoted. The read-back check compares text, not types. `parse` is not affected.\n",
-          "start": 12955
+          "start": 12937
         },
         {
           "current": "node demos/lean-yaml/browser-parity.mjs\n",
           "previous": "",
-          "start": 13766
+          "start": 13748
         },
         {
           "current": "[expected.json](expected.json) captures the [native wrapper results](Expect.lean) from Lean 4.37.1 and L4YAML 0.7.0 with the two writer fixes and no browser transformations. The 24 inputs include 11 demo samples, ten [guide inputs](scenario.mjs) and three documents of tags and scalar types. The test compares all three functions, 72 results in all. Chromium 151, Firefox 153 and WebKit 26.5 each matched all 72.\n",
           "previous": "[expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) from L4YAML 0.6.0 sources without the browser changes, with the same two writer fixes. The 24 documents include this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.\n",
-          "start": 13811
+          "start": 13793
+        },
+        {
+          "current": "With its first limits (65,536 bytes, 64 levels, and 20,000 values), the wrapper's reading was compared with upstream's `parseYaml` on 44 documents: 31 gave the same values, 7 the same error, 4 were refused only by those limits, and 1 error was worded differently (an anchor on an alias). For the last one, nine levels of nested aliases, upstream gave no result within 90 seconds, so there was nothing to compare.\n",
+          "previous": "Before the limits were added, the wrapper's reading was compared with upstream's `parseYaml` on 44 documents: 31 gave the same values, 7 the same error, 4 were refused only by the limits, and 1 error was worded differently (an anchor on an alias).\n",
+          "start": 14798
         },
         {
           "current": "git -C \"$work/upstream\" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git d5cf364dd623863b4c4ccae06bb6753e2c12df72\n",
           "previous": "git -C \"$work/upstream\" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git 122064d0c853be8d6c2f4cd255c6fcd67acc4ae8\n",
-          "start": 15170
+          "start": 15317
         },
         {
           "current": "For an independent native comparison, stage a second project and pass one YAML file per argument to the reference program. It prints one JSON object per document stream.\n\n```sh\nnode demos/lean-yaml/stage.mjs \"$work/upstream\" \"$work/native\" --native\nlake -d \"$work/native\" build Yaml\nreference=\"$PWD/demos/lean-yaml/Expect.lean\"\nprintf 'n: 6.02e23\\n' > \"$work/input.yaml\"\n(cd \"$work/native\" && lake env lean --run \"$reference\" \"$work/input.yaml\")\n```\n\n",
           "previous": "",
-          "start": 15449
+          "start": 15596
         },
         {
           "current": "The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/LICENSE) with source and binary distributions.\n",
           "previous": "The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/LICENSE) with source and binary distributions.\n",
-          "start": 16822
+          "start": 16969
         }
       ],
       "path": "demos/lean-yaml/README.md",
@@ -6523,7 +6574,7 @@
       "previousSha256": "d46b3a274159a97c84ca1ba4fdebb082a4fdfe479191f32fa4baa752c7bf41ee"
     },
     {
-      "currentSha256": "0c8baf2f15a75ac5713ee30b94390d7ea629178b39d9216a6501897722e9e451",
+      "currentSha256": "9d166ddd56d85a163686a137518677ddb264ae1557ac98e5d844a836f66b0bf1",
       "edits": [
         {
           "current": " * Use: node demos/lean-yaml/bundle.mjs WORK [--views]\n",
@@ -6546,24 +6597,29 @@
           "start": 975
         },
         {
+          "current": "const adapterFiles = [\"lean-yaml/views/api.mjs\", \"lean-yaml/views/read-cache.mjs\", \"shared/view-scope.mjs\"];\n",
+          "previous": "",
+          "start": 1815
+        },
+        {
           "current": "assert.equal(receipt.component.name, views ? \"yamlviews\" : \"yaml\");\n",
           "previous": "assert.equal(receipt.component.name, \"yaml\");\n",
-          "start": 1978
+          "start": 2087
         },
         {
-          "current": "if(views)\n{\n\tfor(const file of [\"api.mjs\", \"read-cache.mjs\", \"installed.mjs\"])\n\t\tawait copyFile(\"demos/lean-yaml/views/\" + file, work + \"/\" + file);\n}\nelse await copyFile(\"demos/\" + target + \"/example.mjs\", work + \"/example.mjs\");\nexecFileSync(process.execPath, [views ? \"installed.mjs\" : \"example.mjs\"], { cwd: work, stdio: \"inherit\" });\n",
+          "current": "if(views)\n{\n\tfor(const file of [...adapterFiles, \"lean-yaml/views/installed.mjs\"])\n\t{\n\t\tconst dest = work + \"/demos/\" + file;\n\t\tawait mkdir(resolve(dest, \"..\"), { recursive: true });\n\t\tawait copyFile(\"demos/\" + file, dest);\n\t}\n}\nelse await copyFile(\"demos/\" + target + \"/example.mjs\", work + \"/example.mjs\");\nexecFileSync(process.execPath, [views ? \"demos/lean-yaml/views/installed.mjs\" : \"example.mjs\"], { cwd: work, stdio: \"inherit\" });\n",
           "previous": "await copyFile(\"demos/\" + target + \"/example.mjs\", work + \"/example.mjs\");\nexecFileSync(process.execPath, [\"example.mjs\"], { cwd: work, stdio: \"inherit\" });\n",
-          "start": 2610
+          "start": 2719
         },
         {
-          "current": "const entry = views\n\t? 'import api from \"@lean-bridge/yaml-views\"; import { yamlViews } from \"./api.mjs\"; export const views = yamlViews(api);'\n\t: \"export * from '\" + name + \"';\";\nawait writeFile(work + \"/entry.mjs\", entry);\n",
+          "current": "const entry = views\n\t? 'import api from \"@lean-bridge/yaml-views\"; import { yamlViews } from \"./demos/lean-yaml/views/api.mjs\"; export const views = yamlViews(api);'\n\t: \"export * from '\" + name + \"';\";\nawait writeFile(work + \"/entry.mjs\", entry);\n",
           "previous": "await writeFile(work + \"/entry.mjs\", \"export * from '\" + name + \"';\");\n",
-          "start": 2979
+          "start": 3188
         },
         {
-          "current": "if(views) for(const file of [\"api.mjs\", \"read-cache.mjs\"])\n\tdigests[target + \"/\" + file] = sha256(await readFile(work + \"/\" + file));\n",
+          "current": "if(views) for(const file of adapterFiles)\n\tdigests[target + \"/\" + file.split(\"/\").at(-1)] = sha256(await readFile(work + \"/demos/\" + file));\n",
           "previous": "",
-          "start": 5019
+          "start": 5250
         }
       ],
       "path": "demos/lean-yaml/bundle.mjs",
@@ -6809,6 +6865,42 @@
       "previousSha256": "c58019fdce7800031aea1718ed837d728487a089309a4d92b783d5b232b14e6c"
     },
     {
+      "currentSha256": "5849c6da7b81e780b29d591129811be1e079a6dd79e90f28b0b769dc92af99ac",
+      "edits": [
+        {
+          "current": "The [roadmap](roadmap.md) shows what you can use today, where to find [editor support](roadmap.md#editor-support), and which features are experimental.\n",
+          "previous": "The [roadmap](roadmap.md) covers current work, the next release review, and longer-term research.\n",
+          "start": 4029
+        }
+      ],
+      "path": "docs/README.md",
+      "previousSha256": "af05882b18b8797cf1ef18f87d153eefd3d9cb296885a248fe3498c28931b9de"
+    },
+    {
+      "currentSha256": "2929b6bdf3fa2725f1bb0393461a90fa552e5ca2483ce608ce3affe019471fdb",
+      "edits": [
+        {
+          "current": "- [Portable type identity for recursive generics](cross-language-authoring.md#portable-type-identity)\n- [Experimental packages for dictionaries and Views](cross-language-authoring.md#experimental-packages)\n",
+          "previous": "",
+          "start": 929
+        }
+      ],
+      "path": "docs/architecture/README.md",
+      "previousSha256": "863ee8e7196c496a0b92497d6811390084c28fd735a23216faab8ee74d170302"
+    },
+    {
+      "currentSha256": "ace95571f9a00802eacedf322a3aeb816524c528e0a1845d33d161fd28991b74",
+      "edits": [
+        {
+          "current": "These decisions define the architecture that the proof of concept tests. Each status indicates whether the project accepted or revised the original design.\n",
+          "previous": "The complete working ADR bodies are mirrored in Virtual Office. This index records the accepted design package and the decisions that must be revalidated by the proof of concept.\n",
+          "start": 33
+        }
+      ],
+      "path": "docs/architecture/adr/README.md",
+      "previousSha256": "6dc4ccf1ae9c7435d76e33863cc1f6be7abd01be23bc9f5f372654a28f0509e9"
+    },
+    {
       "currentSha256": "30fe1afac184d6d5d8d2da66f807948725624093fa3226267594a592e8db9679",
       "edits": [
         {
@@ -6819,6 +6911,75 @@
       ],
       "path": "docs/architecture/approval.md",
       "previousSha256": "b639f07665a2552d60d976eac1217ba17ec9ffde5e1c94106b2b282b267e373f"
+    },
+    {
+      "currentSha256": "d55ace7197fac6f5c57e14a5ab108f949d78aafb21efb50a99f834d20be272b1",
+      "edits": [
+        {
+          "current": "## Experimental support for recursive generic applications\n\nThe Linux experiment uses a separate v5 document to record\n[concrete type applications](cross-language-authoring.md#portable-type-identity).\nExisting copied v3 and owned v4 documents retain their validators\nand canonical bytes.\n\nThe experimental compiler records each concrete Lean application separately\nfrom its public names. It records the declaration, resolved arguments,\nparent selections, and constructor obligations, including arguments absent\nfrom the stored fields. The reviewed build compares this evidence with a\nfresh elaboration. Changing a phantom argument changes the type identity\neven when the layout is unchanged.\n\nDictionary and live View operations use separate versioned descriptors\ntied to the selected use and the installed package receipt. On both routes,\nthe installer rejected a substituted package and a mismatched selection.\nChanging the transport layout requires explicit ABI negotiation.\n\nThe [browser companion experiment](../concepts/ownership.md#borrow-a-child-view)\nuses the owned v4 declarations already embedded in the Ticket and YAML\nWasm packages. It verifies the parameter and result types, ownership\nmodes, and borrow anchors for five Ticket operations and nine YAML\noperations. The browser receipt binds these selections to the exact Wasm\ncomponent, shared runtime, and generated files. The Linux v5 experiment\nuses a separate set of seven selections. Neither receipt authorizes the\nother set of operations.\n\nThe [native installation experiment](cross-language-authoring.md#experimental-packages)\nuses a separate public spelling for the Rust operation `Probe.box`.\nRust reserves `box`, so the reviewed spelling generates `echo_box`.\nThe C and C++ callers retain their original spelling. The installer\nchecks the host's source plan, the concrete types, and the component\nidentities before compiling the caller.\n\n",
+          "previous": "",
+          "start": 1732
+        }
+      ],
+      "path": "docs/architecture/binding-ir.md",
+      "previousSha256": "05694ee257a2d4683c4265ade806429d58b0f4e8491f523f9a44b9f1665f0a6c"
+    },
+    {
+      "currentSha256": "e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf",
+      "edits": [
+        {
+          "current": "A type can work as a function argument but fail inside a record or a callback.\nThe [type inventory](../type-surface.v1.json) tracks 48 source forms across\n17 consumer profiles. It separates packages built from ordinary Lean exports\nfrom those built with a reviewed interface.\n",
+          "previous": "Virtual Office plan 1208 owns the full type and authoring implementation. The completion contract covers all 48 source forms, all 17 existing consumer profiles, both ordinary-source and reviewed-IR paths, and each applicable argument, result, field, and callback position in [the type inventory](../type-surface.v1.json).\n",
+          "start": 37
+        },
+        {
+          "current": "For each applicable position, check analysis, generation, compilation,\npackaging and execution from an installed archive. For proof-only values,\ncheck that the compiler erases the proof and preserves any runtime constraint.\n",
+          "previous": "Stages can finish independently. Plan 1208 stays open until every required cell passes analysis, generation, compilation, packaging, and installed execution. Proof-only cells require explicit erasure checks. New exclusions do not count as completing the approved work.\n",
+          "start": 314
+        },
+        {
+          "current": "| Stage | What to verify |\n| --- | --- |\n| Inventory | Distinguish a type the compiler recognizes from one an installed client can use. |\n| Author configuration | Apply the same export choices across npm and native builds. Reject unsupported choices. |\n| Dependencies | Pin external dependencies, hash local files and reject changes before building. |\n| Compilation | Compile unrelated Lean projects once per compatible toolchain and ABI. |\n| Scalar values | Preserve integer widths, arbitrary precision, text, bytes, characters and floating-point behavior. |\n| Structured values | Preserve arrays, lists, tuples, records, aliases, variants, recursive copies, and both branches of `Option` and `Except`. |\n| Generic and checked values | Resolve concrete type arguments, instances, refinements, defaults and nulls. Check runtime constraints after proof erasure. |\n| Identity and callbacks | Test ownership, mutation, reentry, disposal and identity across components. |\n| Effects and asynchronous work | Verify the order of effects, error delivery, cancellation, iteration and cleanup. |\n| Packages | Install the exact archives identified by each receipt. Check both local and signed formats. |\n| Documentation | Run examples against the packages they describe. Check latency and throughput on the target platforms. |\n",
+          "previous": "| Stage | Virtual Office tasks | Acceptance |\n| --- | --- | --- |\n| Inventory and evidence | 1213, 1214; reuse 1215 | Classify every profile, shape, position, and Binding IR facet. Separate inspected, generated, compiled, packaged, and installed evidence. |\n| Shared author configuration | 1238 | Share source selection and author decisions across npm and native builds, reject unimplemented choices, and preserve installed behavior. |\n| Locked dependencies and elaboration | 1239, 1107, 1108 | Resolve pinned external and hashed local dependencies in isolated staging. Bind source, compiler, dependency, and interface identities; reject drift. |\n| Generic compilation and corpus | 1216, 1217 | Compile unrelated ordinary projects once per compatible ABI/toolchain profile. Generate every target's adapters without Alpha-specific assumptions. |\n| Exact scalars | 1218 | Preserve integer widths and arbitrary precision, text and bytes, Char, platform-sized integers, and floating-point behavior in every applicable position. |\n| Structured values | 1219 | Preserve arrays, lists, tuples, records, aliases, variants, recursive copied values, nested Option, and Except branches. |\n| Specialization and checked values | 1220 | Resolve finite generics, implicit and instance arguments, refinements, defaults, nulls, and proof erasure without dropping runtime constraints. |\n| Identity and callbacks | 1221; reuse 1237 | Cover resources, host objects, mutation, ownership, callbacks, closures, disposal, reentry, and cross-component identity. |\n| Effects and async | 1222, then 1223 | Preserve declared errors and effect order; generate asynchronous delivery, cancellation, iteration, and cleanup. |\n| Packages and verification | 1240, 1224 | Produce native ecosystem packages and generic local receipts, verify exact installed archives, and retain signed-receipt compatibility. |\n| Documentation and acceptance | 1227, 1225, 1226 | Execute documentation examples, pass the complete matrix and latency/throughput thresholds, and reconcile every remaining gap. |\n",
+          "start": 550
+        },
+        {
+          "current": "Each result applies to the packages named in its record. Repeat the checks\nwith the exact archives selected for a release.\n",
+          "previous": "These results come from the packages named in each record. Task 1224 checks\nthe complete matrix against the exact archives selected for a release.\n",
+          "start": 2845
+        },
+        {
+          "current": "Installed examples cover arrays, lists, products, `Option`, `Except`, copied\nrecords, aliases and variants across all seventeen consumer profiles. The\n",
+          "previous": "Task 1219 has installed arrays, Lists, products, Option, Except, copied records,\naliases, and variants across all seventeen consumer profiles. The\n",
+          "start": 2969
+        },
+        {
+          "current": "For records containing resources, check [ownership and cleanup](../concepts/ownership.md) separately.\n",
+          "previous": "Aggregates with explicit resource ownership remain part of the same task.\n",
+          "start": 4365
+        },
+        {
+          "current": "The [structured type checks](../evidence/structured-types-20260921.md)\ndistinguish compiler and transport tests from calls through installed packages.\nFor example, validation rejects a cycle of aliases even if the cycle passes\nthrough a container. The package still needs a test that constructs and\nreads a valid value through the generated API.\n\n## Portable type identity\n\nAn experimental Linux build verifies recursive applications, selected\ndictionaries, and live Views on both authoring routes. When preparing\na release with the current compiler, continue to\n[name generic structure applications with an alias](../lean/existing-package.md#name-instantiations-of-generic-structures).\nThe [Ticket and YAML examples](../concepts/ownership.md#borrow-a-child-view)\nsupply their own View adapters.\n\n### Why a name or a layout can be insufficient\n\nSuppose `NatChain` names `Chain Nat` and its tail has type\n`Option (Chain Nat)`. The tail refers to the same concrete application\nwithout spelling `NatChain`. The current extractor can reject that tail.\nThe design gives the compiler a way to recognize the earlier application\nwhile preserving the author's public name.\n\nA phantom argument poses the opposite problem. In the research example,\n`Phantom Tree` stores only a count. Changing `Tree` to another type leaves\nthe bytes unchanged, but changes the application the author reviewed.\nA `Box Tree` stores a tree, so a copy must visit that field.\n\nIn a Lean 4.37.1 experiment, the native and component extractors each\naccepted 9 of 23 signatures. Of those 9, 6 passed review against fresh\ncompiler output. The reviewer rejected `Box Tree`, `Entries Tree`, and\n`Phantom Tree` on reaching the recursive `Tree` argument in each type.\nA later graph checker handled 18 of the 23 declarations. A separate\ninstalled corpus exercises 26 declarations on both authoring routes.\n\n### What the experimental compiler verifies\n\n1. **Type identity.** The compiler identifies an application by the\n   declaration and its origin, resolved universes, and ordered arguments.\n   It verifies supported value arguments and authorized instances before\n   following the fields. A repeated application links back to its original\n   entry. `Chain String` and `Chain Nat` have different keys.\n2. **Finite recursion.** The checker tracks stored fields, parent records,\n   and type arguments separately. It checks every reachable constructor\n   and propagates constraints around a cycle until they stabilize. Missing\n   targets, hidden refinements, ambiguous parents, and recursion that can\n   generate unboundedly many applications all fail verification. Host\n   values must still be finite.\n3. **Public names.** When two aliases name the same application, the\n   compiler preserves both. An unnamed application gets a stable default\n   name that the author can override after verification. The compiler checks\n   for collisions after each target language applies its spelling rules.\n   An extra import cannot silently change a published name.\n4. **Reviewed interfaces.** Both build paths recompute the graph from Lean.\n   The reviewer compares selected names, arguments, erased proofs, and\n   checked constructors at each use. A disagreement stops the build and\n   identifies the first field or argument path that differs.\n\n### What a caller could request\n\n| Choice | Required check |\n| --- | --- |\n| Dictionary operations | For `Std.HashMap String α`, the checker verifies the exact equality and hash instances. For `Entries α`, it verifies the authorized declaration, constructor, and `Array (String × α)` field at the selected path and direction. The package compares Unicode scalar sequences without normalization and rejects duplicate keys before insertion and on output. |\n| Copy representation | The package preserves public records and wrapper fields. A more compact encoding needs a checked conversion in both directions, explicit agreement on layout and limits, and the same error and cleanup behavior. |\n| Live access | Callers receive copies by default. For a View, the package checks the runtime, component, worker, owner, slot, generation, and type on every operation, including cache hits. An edit applies the selected Lean constructor before returning a new root. |\n\nA record with one array field grants no dictionary operations on its own.\nA plain array of pairs may repeat a key. YAML callers can still inspect\nthe original tagged values, complex keys, and document boundaries if a\nconversion to a plain dictionary fails.\n\n### Compatibility and evidence\n\nThe installer verifies the descriptor and receipt for the requested\ncapabilities. They bind the reviewed types, public names, representation,\nand runtime. In the Linux tests, the same copy client ran before and after\nthe companion installation. The installer rejected substituted packages\nbefore any altered code ran.\n\nDepth counts each level the representation traverses. At the limit of 128,\ninstalled Node and C callers accepted 63 successive single-child array\nbranches, 42 with a record around each array, or 31 with a wrapped array\nof pairs. Those examples end in a natural-number leaf. An earlier\nJavaScript codec test ended with an empty variant and reached 64, 42\nand 32 branches respectively. Only the JavaScript codec ran a separate\ntest at a depth of 1,024 levels. Raising the production limit requires separate\nchecks of generated code, host stacks, output growth, recovery, and cleanup.\n\n### Experimental packages\n\nOn Linux x86-64, the experimental packages support copied trees, selected\ndictionary operations, and live [View objects](../concepts/ownership.md#view-objects).\nInstalled examples exercised all three features across 17 profiles using\nboth ordinary exports and reviewed interfaces. These results cover the\nexamples below. Applications still need to check memory use, recovery\nand performance with their own data.\n\n| Client | What the experiment checked |\n| --- | --- |\n| Node.js and TypeScript | The original copy calls still work when the View library loads first. Strict TypeScript catches invalid uses before execution. |\n| [Browser, React and workers](../concepts/ownership.md#browser-view-sessions) | Chromium, Firefox and WebKit ran the installed package. Remounting a component discards late replies. A new worker uses a new session. |\n| [C, C++ and Rust](../concepts/ownership.md#native-view-lifetimes) | Copies and Views share a single Lean runtime in either library load order. |\n| [Python](../concepts/ownership.md#python-view-sessions) | In CPython 3.11 and 3.12, a retained child outlives its parent. An exception during a visit releases the temporary borrow. |\n| [Ruby](../concepts/ownership.md#ruby-view-sessions) and [Perl](../concepts/ownership.md#perl-view-sessions) | The Ruby gem keeps the libraries loaded through shutdown. The Perl adapter releases the borrow even when the callback calls `exit`. |\n| [.NET, Java and Kotlin](../concepts/ownership.md#managed-view-sessions) | After an exception in a callback, the client can read the View again or close it. |\n| [Native PHP and PHP-Wasm](../concepts/ownership.md#php-view-sessions) | The native FFI client holds a temporary owner during callbacks. In PHP-Wasm, load the extensions before a visit and replace the instance after a fatal error. |\n| [WIT/WASI](../concepts/ownership.md#wasmtime-sessions) | The Wasmtime host creates a fresh store for each call. A trap leaves the next store usable. This experiment uses local native Lean imports. |\n",
+          "previous": "Copied Lists now cover all seventeen\nconsumer profiles. Aliases, arbitrary and recursive variants, and compound\ncallables remain open.\n\nThe [structured-type implementation record](../evidence/structured-types-20260921.md)\ntracks the remaining compiler, transport, ownership, and installed-package work.\nShared validation now rejects alias-only cycles, including cycles inside\ncontainers. A staged codec preserves alias identities and tagged variants in\nbounded copied descriptors. These transport tests do not advance installed\ncoverage; compiler adapters and per-profile package checks must follow.\n",
+          "start": 8996
+        },
+        {
+          "current": "The scalar and native adapters share a function that converts compiler metadata to Binding IR. Source declarations retain Lean names. The Perl adapter validates namespaces and applies snake case. Native representations stay in the native adapter model. Callback type identities describe their semantic signatures, without including native boxing or C layout.\n",
+          "previous": "Task 1216's first adapter slice uses one compiler-metadata lowering function for scalar and native Binding IR. Source declarations retain Lean names; the Perl projection applies its own namespace validation and snake-case names. Native representations stay in the native adapter model. Callback type identities describe their semantic signatures, without including native boxing or C layout.\n",
+          "start": 19657
+        },
+        {
+          "current": "The offline snapshotter reads the package list in `lake-manifest.json`, including inherited entries. It verifies cached Git files against full pinned commits and hashes local package files, native sources, and data. Snapshot identities survive relocation. Capture leaves projects and locks unchanged; writing uses the captured bytes in a new staging directory outside the input projects.\n",
+          "previous": "Task 1239 now has an offline input snapshotter for the flat package list in `lake-manifest.json`, including inherited entries. It verifies cached Git files against full pinned commits and hashes local package files, native sources, and data. Snapshot identities survive relocation. Capture leaves projects and locks unchanged; writing uses the captured bytes in a new staging directory outside the input projects.\n",
+          "start": 24914
+        },
+        {
+          "current": "Record the commands, archive hashes, coverage, failures and known limitations in the [evidence index](../evidence/README.md). Follow the [production release procedure](../contributing/production-release.md) before publishing a package.\n",
+          "previous": "Record commands, artifact hashes, covered cells, failures, and remaining work on the owning VO tasks. Completed milestones may be committed locally. Pushes, registry uploads, and deployment require separate approval. Existing platform profiles and release approval requirements remain unchanged.\n",
+          "start": 34574
+        }
+      ],
+      "path": "docs/architecture/cross-language-authoring.md",
+      "previousSha256": "7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe"
     },
     {
       "currentSha256": "1c241629b50e1b2d897d51869669b54ceeb9e55c65fd56b204cbb799f2bd8fd1",
@@ -6848,6 +7009,48 @@
       "previousSha256": "c86839af22a6008d8548e9b7e7b6667aaf17b307e090458f516ead58edc71a5f"
     },
     {
+      "currentSha256": "d9155eeebbca931c799666c730d0a33c7558c1849445c87a3457152da26be717",
+      "edits": [
+        {
+          "current": "The [twelve-demo audit](../evidence/demo-portfolio-audit-20260908.md)\nestablished the requirements for the original React site. On 9 September 2026,\nthe [site acceptance checks](../evidence/react-site-acceptance-20260909.md)\ncovered 68 documentation routes and 83 React routes in total. Chromium,\nFirefox and WebKit tested both the site root and a nested deployment path.\nFor the current build, see [Develop the documentation site](../../site/README.md).\n",
+          "previous": "Status: implementation and combined acceptance are complete as of 9 September 2026. VO phase 1185 extends portfolio plan 1123. Tasks 1186, 1187, and 1189 delivered the foundation, shell, and Myers pilot; the remaining ports are committed as `3e764d2`. VO1193 added four generated reference pages and ten concept guides, bringing the site to 68 documentation routes and 83 React routes overall. Clean candidate `2249a33` passed VO1194's root and deployment-path checks in Chromium, Firefox, and WebKit. Its exact archive and a separately tested fallback are retained for the [Pages handoff](../evidence/react-site-acceptance-20260909.md). VO1145 owns the first public deployment and requires separate authority.\n\nAudit prerequisite: commit `949b5005f85fee13a270e80361c85014925c19a6`, recorded in the [twelve-demo audit](../evidence/demo-portfolio-audit-20260908.md). VO tasks 1143 and 1144 are complete. Publication task 1145 remains open.\n",
+          "start": 45
+        },
+        {
+          "current": "Use React with Vite and React Router's [static prerendering](https://reactrouter.com/how-to/pre-rendering), with repository-owned Markdown/MDX for documentation. Set `ssr: false` and enumerate every documentation and demo path from the page registry; `prerender: true` alone does not expand dynamic slugs. Emit real HTML for every public route, retain the generated client-navigation data files, and include a meaningful 404 page. GitHub Pages needs no application server. Verify and pin the compatible React, router, Vite, and MDX versions before adopting the configuration.\n",
+          "previous": "Use React with Vite and React Router's [static prerendering](https://reactrouter.com/how-to/pre-rendering), with repository-owned Markdown/MDX for documentation. Set `ssr: false` and enumerate every documentation and demo path from the page registry; `prerender: true` alone does not expand dynamic slugs. Emit real HTML for every public route, retain the generated client-navigation data files, and include a meaningful 404 page. GitHub Pages needs no application server. Verify and pin the compatible React, router, Vite, and MDX versions in task 1186 before adopting the configuration.\n",
+          "start": 5874
+        },
+        {
+          "current": "## Delivery sequence\n",
+          "previous": "## Delivery sequence in VO\n",
+          "start": 16337
+        },
+        {
+          "current": "| Deliverable | Acceptance criteria |\n| --- | --- |\n| Static prototype | Verify routes and raw assets at a nested base path. Measure initial loading, rendering and memory use. |\n| Navigation and search | Keep the guides readable without JavaScript and the navigation usable on mobile. |\n| Myers pilot | Preserve Unicode, line breaks, history, checker behavior and benchmark results. |\n| Remaining demos | Keep earlier URLs working and test interaction and cleanup in each demo. |\n| Author and consumer guides | Build packages from the documented source. Run installed examples and check TypeScript and React cleanup. |\n| Release guides | Exercise the local and sandbox workflows, including rejection cases. |\n| Reference and concepts | Generate the reference from the contracts and connect it to the [concept guides](../../demos/CONTENT_PLAN.md). |\n| Deployment | Verify the site at both base paths and keep a tested fallback for rollback. |\n",
+          "previous": "| Task | Deliverable | Dependency and exit check |\n| --- | --- | --- |\n| 1186 | Route, asset, package, and performance inventory; static React prototype | Start here. Pin compatible dependencies, verify nested-base prerender and raw assets, and record load/render/memory budgets. |\n| 1187 | Shared shell, audience hubs, documentation navigation, and search | After 1186. HTML is readable without JavaScript; mobile navigation and the single-shell layout pass. |\n| 1189 | Myers React pilot and shared proof/receipt/benchmark components | After 1187. Preserve Unicode, raw newlines, history, checker flows, and benchmark behavior; pass lifecycle and old/new parity checks. |\n| 1188 | Remaining eleven React demos | Complete. Sweep-and-prune, Dinic, and the final nine ports retain legacy aliases and pass interaction and lifecycle checks. |\n| 1190 | Lean author tutorials and executable source examples | After 1186; publish into the shell when ready. The exact documented source produces and verifies its package. |\n| 1191 | Downstream tutorials and clean installed React fixture | After 1190. No repository-private imports; exact archives execute, TypeScript checks pass, and Strict Mode cleanup works. |\n| 1192 | Package-release and Pages-publication guides | After 1190. Local/sandbox flows and rejection cases pass; production operations remain explicitly gated. |\n| 1193 | Generated reference, status, search content, and concept guides | Complete. Contract-generated references, connected concepts, installed examples, source ownership, and root/nested three-browser acceptance are recorded in the reference evidence. |\n| 1194 | Full acceptance evidence and Pages cutover handoff | Complete. Clean root/deployment-path candidates, installed packages, and a retained fallback passed acceptance; exact identities are handed to publication task 1145. |\n\nTask 1143's gallery/navigation requirements were fulfilled through 1187, 1188, and 1193 and reconciled as complete during the acceptance handoff. The earlier [concept-page plan](../../demos/CONTENT_PLAN.md) supplies content for `/docs/concepts/`, not a second competing site implementation.\n",
+          "start": 16359
+        },
+        {
+          "current": "5. Repeated Strict Mode mounting, route switching, cancellation, and failed initialization leave no stale updates or live prepared handles. Memory and render costs stay within the budgets measured with the static prototype. Prose pages download no Wasm before the visitor explicitly starts an example.\n",
+          "previous": "5. Repeated Strict Mode mounting, route switching, cancellation, and failed initialization leave no stale updates or live prepared handles. Memory and render costs stay within the measured budgets from 1186. Prose pages download no Wasm before the visitor explicitly starts an example.\n",
+          "start": 18390
+        },
+        {
+          "current": "8. Preserve the previous verified static artifact, record the cutover and rollback commands, and verify the deployed routes only after deployment is authorized.\n",
+          "previous": "8. Preserve the previous verified static artifact, record the cutover and rollback commands, and verify the deployed routes only after deployment is authorized. A completed React build alone does not close publication task 1145.\n",
+          "start": 19209
+        },
+        {
+          "current": "The [installed examples](../evidence/reference-documentation-20260909.md)\nconnect the author and consumer guides to the generated references. They\ninclude Node.js and browser calls with 4096-bit natural numbers.\n",
+          "previous": "Tasks 1190 through 1192 delivered author, consumer, and publisher guides. VO1193 connects those guides to generated CLI/API/type/algorithm references, shared-runtime composition, ownership, Dijkstra and flood-fill walkthroughs, and adoption guidance. The concept backlog is now an [implemented content map](../../demos/CONTENT_PLAN.md). Exact prepared archives pass installed Node and browser examples; source ownership and expected results are recorded in the evidence. VO1195's large-Nat runtime defect was fixed in commit `425ce9d`; the new installed-package checks include 4096-bit values. VO1194 must complete the combined release checks, including the isolated Docker checkout-ownership finding, and retain a rollback artifact before handing a clean candidate to VO1145.\n",
+          "start": 19760
+        }
+      ],
+      "path": "docs/architecture/react-documentation-site-plan.md",
+      "previousSha256": "5a1b79ae55ea86604af25444d95bc53627c28fc15152f6e5b5218820066dc1a0"
+    },
+    {
       "currentSha256": "8c8ac564e9ae60f31024e40c48dba8fca94cd796af7855c44f94aa105da104bb",
       "edits": [
         {
@@ -6860,7 +7063,7 @@
       "previousSha256": "bcb809b58a3e4d2ff8e583ce6107b7aeccbf472b188ee39770e0797488b79d89"
     },
     {
-      "currentSha256": "9f5a525f82d7dcb2a6e6666e10f678d614398c795119cdd26d8693485ce91c82",
+      "currentSha256": "f0307d8b2c00decf529c9dffcec3724dc84e9677d5b951f298cd7c3a93dbfff4",
       "edits": [
         {
           "current": "The browser runs [L4YAML’s parser](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/L4YAML/Parser/IndexedComposition.lean#L128) compiled to WebAssembly. On success, L4YAML writes the parsed value back out as YAML. Choose **Aliases** to see how one list can appear twice in the output.\n",
@@ -6871,10 +7074,37 @@
           "current": "The [scanner proof](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/L4YAML/Proofs/Scanner/IndexedScalar.lean#L2493) covers the first case. When the scanner starts at a valid unquoted value and returns nonempty text, that text cannot contain [a space immediately followed by `#`](https://github.com/nasa-jpl/L4YAML/blob/d5cf364dd623863b4c4ccae06bb6753e2c12df72/L4YAML/Spec/CharPredicates.lean#L1350). Quoted values follow a different rule.\n",
           "previous": "The [scanner proof](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Proofs/Scanner/IndexedScalar.lean#L2331) covers the first case. When the scanner starts at a valid unquoted value and returns nonempty text, that text cannot contain [a space immediately followed by `#`](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Spec/CharPredicates.lean#L1343). Quoted values follow a different rule.\n",
           "start": 8008
+        },
+        {
+          "current": "To try your own input, open the separate [YAML demo](../../demos/lean-yaml/).\nIts L4YAML 0.7.0 wrapper limits input size and token count. Use **Live View** to\nedit a value and compare it with the original. The [ownership guide](ownership.md#borrow-a-child-view)\nexplains when to keep a child alive and when to copy it.\n\n",
+          "previous": "",
+          "start": 9124
         }
       ],
       "path": "docs/concepts/adoption.md",
       "previousSha256": "175901ecec40e57eba5eff3668df1321ff5a0bf484a829a780bd1b8e1227d909"
+    },
+    {
+      "currentSha256": "d0011ee8c8aca9424e608cbddb2eadb0b50e2f62341c0ff451748191dd8a2619",
+      "edits": [
+        {
+          "current": "A number, string, or copied byte array returned by Lean belongs to your\napplication. Those values need no Lean-specific cleanup. You can use\na copied result even after the runtime that produced it has stopped.\n",
+          "previous": "Most ordinary-package calls return a number, string, boolean, or copied byte array. Those values need no Lean-specific cleanup. APIs that return a cache, bucket, or prepared solver also return a resource that must be released.\n",
+          "start": 25
+        },
+        {
+          "current": "A prepared solver works differently. It keeps the graph in Lean so that\nyou can ask for several routes without sending the graph again. When the\nlast query finishes, release the solver. You can still use the paths you\ncopied out of it. The [solver example](#release-a-prepared-solver) puts\nthat cleanup in a `finally` block so it runs even if a query throws.\n",
+          "previous": "Use the release's public API to decide who owns a result. Do not add a runtime lifecycle to an API that does not expose one.\n",
+          "start": 236
+        },
+        {
+          "current": "## View objects\n\nA **View** is a handle to a value that stays in Lean. Imagine an editor\nshowing the tasks in a YAML file. When you select a task, the editor can\nread its name without copying the rest of the document.\n\nThe parse result owns the document. A **borrowed View** of the selected\ntask depends on that owner. If the editor opens another file and closes\nthe first result, the next read through the borrowed View fails.\n\nBefore closing the document, decide what the next operation needs. A\ndetails panel that will call Lean again can retain the task as an\n**owned View**. A list of recently opened tasks only needs a copy of\neach name. A **snapshot** gives the application that copy without\nkeeping the document or its session open.\n\n| Operation | Result | Typical use |\n| --- | --- | --- |\n| Read a child or look up a key | A borrowed View | You can finish the read before the owner closes. |\n| Retain a child | A new owned View | You need the child after the original owner closes. |\n| Take a snapshot | A detached value in your language | You need to store the data or send it to a worker. |\n| Edit a supported field or element | A new owned View | You want the original and updated values to coexist. |\n\nRetaining a child makes it independent of the original owner, but it\nstill belongs to the same session or runtime. Close the retained owner\nafter the last call that uses it. If the session itself must close first,\ntake a snapshot while the child is still valid.\n\nThe Ticket and YAML demos provide their own adapters. The tree examples\nuse local test packages. You won't find them on a public registry.\nStart with the [Linux build instructions](../../research/vo2627/m8/native/README.md#replay)\nand follow the installation link for your language. The check commands\nverify saved results. To run the examples yourself, build from a full\ncheckout or install the matching local archives. If the instructions\nrefer to an SDK, use the directory containing the installed headers and\nlibraries from the same build as the client. The ordinary and reviewed\nbuilds use the same package names. Run each in a separate process.\n\nSome clients let you **visit** a View by passing a callback. The client\nkeeps the value alive for the duration of the callback. This temporary\nhold is called a **pin**. A retained View lets you keep using the value\nafter the callback returns.\n\n- [JavaScript and TypeScript](#borrow-a-child-view) and [workers](#keep-a-view-in-its-worker)\n- [Browser pages, React, and dedicated workers](#browser-view-sessions)\n- [C, C++, and Rust](#native-view-lifetimes)\n- [Python](#python-view-sessions), [Ruby](#ruby-view-sessions), and [Perl](#perl-view-sessions)\n- [.NET, Java, and Kotlin](#managed-view-sessions)\n- [Native PHP and PHP-Wasm](#php-view-sessions)\n- [WIT/WASI through Wasmtime](#wasmtime-sessions)\n\n## Borrow a child View\n\nThe experimental [Ticket](../../demos/ticket-views/README.md) and\n[YAML](../../demos/lean-yaml/views/README.md) adapters let JavaScript and\nTypeScript callers read part of a Lean value while its owner is live.\n\n| Application task | Value to keep | Cleanup |\n| --- | --- | --- |\n| Several reads in one scope | The borrowed child | Dispose the scope after the last read. |\n| A live child after the scope closes | A new owner from `child.retain()` | Dispose the new owner when finished. |\n| Data to store or send to another worker | A detached copy from `child.snapshot()` | The copy needs no cleanup. |\n\nIn the [conditional Ticket lookup](../../demos/ticket-views/README.md#read-a-label-by-serial-number),\neach read calls Lean. Repeated calls to `scope.primary()` return the same\nchild. Closing the scope releases its lease and leaves the caller's Bundle\nusable. Closing the last shared Bundle owner or consuming it expires\nthe child. Retain the child before that happens if you need it later.\n\nThe [YAML example](../../demos/lean-yaml/README.md#plain-values-and-live-views)\nparses `tasks: [lint, test]`. The parse result owns the stream. Looking up\n`tasks` borrows the sequence, and `tasks.at(1)` borrows the value `test`.\nThe call `tasks.withIndex(0, tasks.at(1))` returns a new owner for the\nsequence `[test, test]`. You can still read `lint` at index zero in the\noriginal sequence. This lets an editor preview the change before saving.\n\nThe replacement must come from the same runtime instance. Dispose the\nedited sequence and the original parse result separately, including when\na later read throws. A failed edit leaves the original readable.\n\n### Individual reads and full scans\n\nFor a single task name, follow the path to that field and take its\nsnapshot. For a search across every task, take one snapshot of the\nsequence and search it locally. Each individual read may cross the\nlanguage boundary. A full scan can spend more time on those calls than\nit would take to copy the collection once.\n\nIn the [Node.js measurements on Linux x86-64](../../research/vo2627/m8/access.md)\nfrom 30 December 2026, the ordinary JavaScript package loaded the copy\nlibrary first. With a 128-leaf tree already open, reading one child took\n0.22 ms, compared with 0.83 ms to take a snapshot and read that leaf.\nFor the full tree, reading the children separately took 14.03 ms.\nTaking one snapshot and reading every leaf locally took 0.41 ms.\n\nThese medians exclude the cost of opening the tree. If your application\nparses a document for each request, include that step in your own test.\nThe [YAML benchmark](../../demos/lean-yaml/README.md#plain-values-and-live-views)\nincludes parsing and disposal. It compares one field, a full scan, and\na snapshot of the sequence.\n\n## Native View lifetimes\n\nIn the [native packages](../../research/vo2627/m8/native/README.md#using-an-installed-client),\nreading a child borrows it from the root. Retain the child before\nclosing the root if you still need to call Lean with it.\n\nIn C, include `<probe.h>` and `<views.h>` from the installed package.\nSuppose `runtime` is open and `child` is a borrowed tree View. This\nexample checks whether the child is a leaf. It closes the handle even\nif the snapshot fails.\n\n```c\nprobe_tree_t copy = {0};\nint status = vo_snapshot_tree(runtime, child, &copy);\nint closed = vo_close(runtime, &child);\nif (status == VO_OK) {\n    is_leaf = copy.kind == PROBE_TREE_T_KIND_LEAF;\n    probe_tree_t_clear(&copy);\n}\n```\n\nHere `is_leaf` is the caller's result variable. Use it only when\n`status` is `VO_OK`. A read through an expired handle returns `VO_STALE`.\nCheck `closed` separately for a cleanup error. Closing the handle releases\nthe borrow. Clearing the snapshot frees the storage for the copied tree.\n\n- In C++, move the View to transfer responsibility for cleanup. The wrapper\n  prevents copying a live handle. The destructor releases the handle on\n  normal scope exit and during exception unwinding. The wrapper throws\n  if you use an expired borrow.\n- In Rust, a borrowed child keeps the root borrowed until the child is dropped.\n  The compiler rejects a caller that drops the root first. A retained\n  child can outlive the root within the same session.\n\n## Python View sessions\n\nThe [local Python wheels](../../research/vo2627/m8/python/README.md#replay)\nexpose `Session` in `lean_probe.views`. Install the runtime and client\nwheels in the same environment. The client looks for the runtime beside\nits own package and verifies it before opening either library.\n\nOpen a session and use its Views on the main thread of the main\ninterpreter. A session owns all its live\nhandles. Even a retained child expires when the session closes.\n\n```python\nfrom lean_probe import TreeChildren, TreeLeaf\nfrom lean_probe.views import Session\n\nwith Session() as session:\n    with session.tree(TreeChildren((TreeLeaf(17),))) as root:\n        with root.child(0) as child:\n            kept = child.retain()\n    with kept:\n        result = kept.snapshot()\n\nassert result == TreeLeaf(17)\n```\n\nThe inner `with` blocks close the borrowed child and the root before\n`kept.snapshot()` runs. The retained handle makes that read possible.\nThe final assertion runs outside the session because `result` is an\nordinary Python value. If you only need that value, `child.snapshot()`\ninside the innermost block avoids creating a second owner.\n\nUse `with` or `close()` for predictable cleanup. If another thread drops\nthe last reference, the package queues the release for the main thread.\nThe next session operation drains that queue. You can also call\n`lean_probe.views.collect()` on the main thread. A callback exception\nreaches the caller after the visit releases its hold on the value.\n\nThe client rejects calls in a subinterpreter or a forked child. To send\nthe value to another process, take a snapshot and start a fresh interpreter.\n\n## Ruby View sessions\n\nIn the [local Ruby gem](../../research/vo2627/m8/ruby/README.md#installed-archive-replay),\n`VoGraph::Views` manages a session. Pass the path to the installed SDK\nas the first argument to this script.\n\n```ruby\nrequire \"vo_graph\"\n\npackage = VoGraph::Package.new(ARGV.fetch(0), order: [:copies, :views])\nviews = VoGraph::Views.new(package)\nbegin\n  tree = { kind: :children, xs: [{ kind: :leaf, n: 17 }] }\n  root = views.root(VoGraph::Views::TREE, tree)\n  child = views.child(root, 0)\n  kept = views.retain(child)\n  root.close\n  result = views.snapshot(kept, :tree)\n  kept.close\nensure\n  views.destroy\nend\nraise \"unexpected leaf\" unless result == { kind: :leaf, n: 17 }\n```\n\nKeep the libraries loaded until the process exits. A collected View\nqueues a release for the owning thread. Call `close` explicitly when other code depends on its timing.\n\n## Perl View sessions\n\nThe [local Perl archive](../../research/vo2627/m8/perl/README.md#build-and-install)\nuses `Math::BigInt` for Lean natural numbers. Run the example with the\nsame Perl interpreter that built the XS extension. A build for a\nthreaded Perl can fail to load in a Perl without threads.\n\nKeep a reference to the root while reading a borrowed child. Dropping\nthe last reference can close the root before you read the child.\n\n```perl\nuse strict;\nuse warnings;\nuse LeanBridge::Probe;\n\nmy $session = LeanBridge::Probe::Session->new;\nmy $leaf = LeanBridge::Probe::Tree::Leaf->new(n => Math::BigInt->new(17));\nmy $tree = LeanBridge::Probe::Tree::Children->new(xs => [$leaf]);\nmy $root = $session->tree($tree);\nmy $kept = $root->child(0)->retain;\n$root->close;\nmy $result = $kept->snapshot;\n$kept->close;\n$session->close;\ndie \"unexpected leaf\" unless $result->n == 17;\n```\n\nUse the interpreter that opened the session. A forked child or a cloned\nPerl interpreter cannot reuse the session. Take a snapshot before moving\nthe data elsewhere.\n\n## Managed View sessions\n\nThese examples use the Linux packages. Keep the session\nand its Views on the thread that opened the package. To send a result\nto another thread, take a snapshot first.\n\n### C# with a local NuGet package\n\nInstall the [local VoGraph package](../../research/vo2627/m8/dotnet/README.md#using-the-package)\nand pass the matching SDK directory as the first argument to this .NET 8\nconsole program. The comparison runs after the View and session close.\n\n```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Numerics;\nusing VoGraph;\n\nvar package = new Package(args[0]);\nvar tree = new Dictionary<string, object?> {\n    [\"kind\"] = \"leaf\", [\"n\"] = new BigInteger(17)\n};\nobject? copy;\nusing (var views = new Views(package))\nusing (var root = views.Root(Views.Tree, tree)) {\n    copy = views.Snapshot(root, \"tree\");\n}\nConsole.WriteLine(Values.Same(copy, tree)); // True\n```\n\nThe program runs on one thread. An `await` can resume on another thread.\nIn a thread pool application, send operations to a dedicated thread that\nowns the package and disposes its Views before the program returns. The\n.NET 8 test found that the process exit handler ran on a different thread.\n\n### Java with an installed JAR\n\nInstall the [Java and Kotlin JARs](../../research/vo2627/m8/jvm/README.md#replay)\nwith JDK 22. Start the JVM with `--enable-native-access=ALL-UNNAMED` and\n`-Dvo.sdk=/path/to/package`, using the matching SDK directory.\n\nFor a tree with at least one child, this method copies only the first\nchild. The return value survives the end of the session.\n\n```java\nimport org.leanbridge.probe.*;\n\nclass Example {\n    static Tree firstChild(Tree tree) {\n        try (var session = Views.open();\n             var root = session.tree(tree);\n             var child = root.child(0)) {\n            return child.snapshot();\n        }\n    }\n}\n```\n\n### Kotlin with an installed JAR\n\nUse the [same JVM options](#java-with-an-installed-jar) with the Kotlin JAR.\nKotlin uses its own tree classes. This function retains a child, closes\nthe root, and then reads the child through its new owner.\n\n```kotlin\nimport org.leanbridge.probe.Live\nimport org.leanbridge.probe.kotlin.Tree\n\nfun firstChild(tree: Tree): Tree = Live.open().use { session ->\n    val saved = session.tree(tree).use { root ->\n        root.child(0).use { child -> child.retain() }\n    }\n    saved.use { it.snapshot() }\n}\n```\n\nIf a visit callback throws, all three packages wait for native cleanup\nbefore passing the exception back to the caller. The caller can then\nread the View again or close it.\n\n## PHP View sessions\n\nFollow the [native PHP setup](../../research/vo2627/m8/php/README.md#replay)\nto install the libraries and load the matching `Vo.php` client. Set\n`$directory` to the installed package directory. The snapshot is a PHP\narray. It survives both the owner and the session.\n\n```php\n$views = new \\Vo\\Views(new \\Vo\\Package($directory));\ntry {\n    $root = $views->root(\\Vo\\Views::TREE, [\n        'kind' => 'children',\n        'xs' => [['kind' => 'leaf', 'n' => 17]],\n    ]);\n    $child = $views->child($root, 0);\n    $snapshot = $views->snapshot($child, 'tree');\n    $child->close();\n    $root->close();\n} finally {\n    $views->destroy();\n}\necho $snapshot['n']; // 17\n```\n\nIn native PHP, call `$views->visit($root, $callback)` while the root\nis open. The FFI client holds a temporary owner for the visit.\nIn the [PHP CLI tests](../../research/vo2627/m8/php/README.md#failure-and-cleanup),\npassing the callback directly to `vo_visit` let PHP exit or exhaust\nmemory before native cleanup ran. The value stayed pinned and the\nshutdown handler could not destroy the session. The tests ended with\nthe process, so they don't establish whether a server can reuse that\nsession. Keep the native libraries loaded for the whole process.\n\nAfter a fork, keep using the session only in the parent. On the\ntested Linux PHP 8.2 CLI, the child could neither read an inherited\nView nor open another session. The parent could still read and\nrelease its Views. The PHP 8.5 CLI used here lacked `pcntl_fork`.\n\n### Memory after a native PHP session\n\nAfter the last owner closes, PHP may still hold memory used to prepare\nthe inputs. In the [Linux CLI comparison](../../research/vo2627/m8/php-recovery/README.md#where-the-bytes-went)\nfrom 30 December 2026, each session on PHP 8.2.36 and 8.5.10 read a\nchild of a 128-leaf tree, copied the tree, and released its handles. Between the 32nd and\n512th sessions in one process, the PHP heap grew by 66,408 bytes.\nA control process took the same measurements without opening more\nsessions. Its heap grew by 1,128 bytes.\n\nThe extra 65,280 bytes came from the way the FFI caller built input\narrays. The same growth occurred without calling Lean. A local variant\nthat used the struct names from the installed headers showed no excess\nabove the control. When investigating memory growth, track the\ncaller's allocations separately from the number of live Lean handles.\n\n### PHP-Wasm limits and recovery\n\nThe [PHP-Wasm package](../../research/vo2627/m8/php-wasm/README.md#replay)\nprovides `php8.4-vo_copies.so` and `php8.4-vo_views.so`. Load both before\nstarting a visit. Loading an extension inside the callback stopped the\nWasm instance in the test. If you use `PhpWeb` in a browser, open the\npage in a secure context such as HTTPS. On this 32-bit\nbuild, pass natural numbers above 2,147,483,647 as decimal strings. Use\n`JSON_BIGINT_AS_STRING` when reading large JSON integers.\n\nIn the [PHP-Wasm 0.1.0 tests on Node.js](../../research/vo2627/m8/php-wasm-costs/README.md)\non 30 December 2026, PHP's memory manager was disabled. `memory_get_usage()` returned zero even with live trees, and\n`memory_limit` did not stop allocations above the configured limit.\nMeasure memory from the host if you need to track this build's footprint.\n\nClose sessions before refreshing a request. A refresh can remove the PHP\nvariables that refer to a session while the Wasm instance still holds\nits allocations. In the [Chromium test](../../research/vo2627/m8/php-wasm-browser/README.md#a-fresh-request-and-failure-recovery),\na refresh after runaway recursion failed to restore the instance. If a\nfatal error prevents cleanup, discard the instance and open a new session\nin a fresh one.\n\n## Wasmtime sessions\n\nIn the [C host for WIT/WASI](../../research/vo2627/m8/wit/README.md#replay),\nopen a session on the thread that will use it. The session owns the\ncompiled component and the Lean Views.\nEach call gets a separate Wasmtime store. The resource passed to that\ncall is valid only in its store.\n\nTo use a child in a later call, retain it in the session before closing\nthe root. Here `s` is the open session and `child` is the borrowed View.\n\n```c\nvo_view kept = {0};\nint status = wit_retain_view(s, child, &kept);\n```\n\nIf `status` is `VO_OK`, closing the root leaves `kept` usable. On failure,\ncheck that the original owner is still open before retrying.\nClose the retained owner with `wit_close_view(s, &kept)` and the session\nwith `wit_dispose(&s)`. A detached snapshot stays readable after disposal.\nClear it with its generated helper.\n\nDuring a visit, finish the callback before making another call or closing\nthe session. A call inside the callback returns `VO_BUSY`.\n\nIf a call traps, discard its store. The next call can use a fresh store\nin the same session.\n\n## Browser View sessions\n\nIn the [local browser package](../../research/vo2627/m8/browser/README.md#replay),\n`open()` starts a private Wasm instance for both copies and live Views.\nThis example keeps the tree in Lean while it reads the first child.\nThe snapshot stays usable after the session closes.\n\n```js\nimport { open } from \"@vo/browser-probe\";\n\nconst { views } = await open();\nlet result;\ntry {\n    const root = await views.tree({\n        kind: \"children\",\n        xs: [{ kind: \"leaf\", n: 17n }]\n    });\n    const child = await root.child(0);\n    result = await child.snapshot();\n    await child.close();\n    await root.close();\n} finally {\n    await views.close();\n}\nconsole.log(result.n); // 17n\n```\n\nCall `await child.retain()` before closing the root if you still need a\nlive child in the same session. A retained View still belongs to that\nWasm instance. To send the result to a worker, use `postMessage(result)`.\nThe browser refuses to clone the live handle. In React, close the old\nsession during effect cleanup and ignore any late result from it.\n\nUse plain data for dictionary inputs. The browser adapter checks\nproperty descriptors and rejects getters without invoking them.\nA JavaScript Proxy can run its own traps during that check.\n\n## Keep a View in its worker\n\nIn the generated browser experiment, a dedicated worker owns the live\nTicket or YAML resource. Send a snapshot to the page when you need plain\ndata. Keep a borrowed child only while its owner is open. Call `retain()`\nto give it an independent lifetime within the same worker.\n\nIf a request is already canceled, the client rejects it before sending a\nmessage, even for a cached read. Canceling a pending request or reaching\na timeout retires the connection and fails all outstanding requests.\nFor example, if a preview and a search share one worker, canceling the\npreview after dispatch can also interrupt the search. To retry, start a\nnew worker and open a new root from the original input or a saved copy.\nThe new worker rejects handles from the old connection.\n\nIn React, create the owner inside the effect. On cleanup, abort pending\nwork, dispose the owner, and close the connection. In the Ticket and YAML\ntests, the effect ran three times. Cleanup aborted the middle request\nbefore the worker replied, so only the first and last results reached\nthe page.\n\n",
+          "previous": "",
+          "start": 1298
+        }
+      ],
+      "path": "docs/concepts/ownership.md",
+      "previousSha256": "54f2fb7801f6ea1d3909cf5dc7a206599ff0a96d9ce110f4557fa57eafe53e00"
     },
     {
       "currentSha256": "83c14cd47b06ccb5bb127f26f1e97ee8b744d774b04fd0a0b923e7734b0fdcd7",
@@ -7190,29 +7420,56 @@
       "previousSha256": "9a4e1462a114b6e20abddc497976b5dc00471d6aed58dd4d63abe1309634866b"
     },
     {
-      "currentSha256": "ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7",
+      "currentSha256": "ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f",
       "edits": [
+        {
+          "current": "Use the [candidate archive checklist](../evidence/candidate-226b7fe8/README.md) before\n",
+          "previous": "Use the [#1224 gap ledger](../evidence/candidate-226b7fe8/README.md) before\n",
+          "start": 31150
+        },
         {
           "current": "For changes to the Emscripten 6.0.6 dynamic loader, run\n`bash integrations/emscripten/probe.sh` after bootstrapping the SDK. It\nchecks stock and staged symbol resolution with two real side modules,\nincluding pthread catchup. The [loader checks](../../integrations/emscripten/README.md)\nalso cover the paired installed benchmark, source digests and how to\nreproduce the linked JavaScript. Rebuild the shared runtime, JavaScript\ntask SDK and dependent gallery bundles together. Use the matching runtime\narchive for each installed test.\n\n",
           "previous": "",
-          "start": 84671
+          "start": 84682
         },
         {
           "current": "This five-test gate requires Lean 4.37.1, wasm-tools 1.245.1, the pinned Wasmtime\n",
           "previous": "This five-test gate requires Lean 4.32.2, wasm-tools 1.245.1, the pinned Wasmtime\n",
-          "start": 162960
+          "start": 162971
         }
       ],
       "path": "docs/contributing/testing.md",
       "previousSha256": "d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a"
     },
     {
-      "currentSha256": "0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2",
+      "currentSha256": "388d8482db32853f976f2e71ab07d603e46e061fdc8454e2abbdd98ef8339560",
+      "edits": [
+        {
+          "current": "With the [policy package](../demos/lean-policy/README.md) installed, type `ev` between the braces in `import { } from \"@lean-bridge/policy\"`. IntelliSense suggests `evaluate` and shows the same description you see when you hover over the function.\n\n",
+          "previous": "",
+          "start": 25354
+        },
+        {
+          "current": "The experimental Ticket and YAML adapters let you\n[borrow a child View](concepts/ownership.md#borrow-a-child-view). For\nexample, you might need a Ticket's label only if its serial number matches\na search. Read the serial number first and ask Lean for the label only\non a match. The [Ticket lookup](../demos/ticket-views/README.md#read-a-label-by-serial-number)\nreleases the borrow on both paths.\n\nIf a later callback needs to call Lean with that child, use `retain()`\nbefore closing the scope and dispose the retained owner after the callback.\nIf the callback only needs the fields, `snapshot()` gives it a plain\nobject that stays usable after the runtime closes. For a full scan,\n[compare a collection snapshot with individual reads](concepts/ownership.md#individual-reads-and-full-scans).\n\nIn the [dictionary prototype](architecture/cross-language-authoring.md#what-a-caller-could-request),\nan author can select dictionary operations for a specific argument or\nresult. A regular array of pairs keeps its order and duplicate keys.\nA dictionary needs one value per key, so a duplicate causes the call to\nfail. The [YAML edit example](concepts/ownership.md#borrow-a-child-view)\nshows how to preview a change while keeping the original sequence open.\n\nIn a browser, keep live Views in their [original worker](concepts/ownership.md#keep-a-view-in-its-worker).\nThe experimental Ticket and YAML clients expose asynchronous methods.\nSend a snapshot to the page when it needs to display the result.\n\n",
+          "previous": "",
+          "start": 35907
+        }
+      ],
+      "path": "docs/javascript-typescript.md",
+      "previousSha256": "17f4cfcca11af6b2e5daf759e27fb663f714d763687e0ca527ad399cb6db05e8"
+    },
+    {
+      "currentSha256": "532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a",
       "edits": [
         {
           "current": "Keep the library's source and proof history. Work on a branch, inspect `lean-toolchain`, and use the compiler selected by the project to run its existing build and tests. The current bridge builders require Lean 4.37.1; a library pinned to another version needs a checked migration before packaging.\n",
           "previous": "Keep the library's source and proof history. Work on a branch, inspect `lean-toolchain`, and use the compiler selected by the project to run its existing build and tests. The current bridge builders require Lean 4.32.2; a library pinned to another version needs a checked migration before packaging.\n",
           "start": 668
+        },
+        {
+          "current": "A name on the outer record can still leave an unnamed application inside\nit. For example, if `NatChain` names `Chain Nat`, a tail of type\n`Option (Chain Nat)` refers back to the application without the alias.\nThe current extractor can reject that tail. An experimental implementation\nof the [recursive type design](../architecture/cross-language-authoring.md#portable-type-identity)\nrecognizes repeated applications and keeps their public aliases. Continue\nto provide explicit names when building packages with the released tools.\n\n",
+          "previous": "",
+          "start": 34549
         }
       ],
       "path": "docs/lean/existing-package.md",
@@ -7628,17 +7885,174 @@
       "previousSha256": "664c39e0e55ad0ba45deea4711a81558311a73874d43b80d1443ea4401010cac"
     },
     {
-      "currentSha256": "f9b5f8ea2808406b08f87d0a4ab503d17a9700651f27e31c328716b7a22e419a",
+      "currentSha256": "0d20cb6288f5568e68ee772d6bfcef746a869c4ff28dad6f91efc36b4186db63",
       "edits": [
         {
-          "current": "### Lean compiler upgrade\n\nWe’re testing Lean 4.37.1 with the browser, threaded, PHP-Wasm, and native runtimes. The [browser runtime and all 21 gallery proof checks passed](https://github.com/seanmorris/lean-bridge/actions/runs/52120374219/job/161163608878). We rebuilt the gallery packages, and [both L4YAML packages passed their build and installation checks](https://github.com/seanmorris/lean-bridge/actions/runs/52139932503). We still need to compare independent builds and verify the remaining installed packages in their host languages. Existing release receipts still identify the compiler that produced them.\n\n",
-          "previous": "",
-          "start": 1444
+          "current": "`Char` works in npm parameter and result positions. Native and PHP-Wasm packages also support copied `Array Char`, nested arrays, and record fields. Both ordinary-source and compiler-checked reviewed contracts have [installed checks](../evidence/char-native-20260918.md). Java and Kotlin use integer code points rather than UTF-16 `char`; .NET uses `System.Text.Rune`. Each consumer page lists its host mapping. [Platform integers](../evidence/platform-words-20260918.md) work across all profiles. [C](../evidence/c-callables-20260918.md), [Perl](../evidence/perl-callables-20260918.md), [Python](../evidence/python-callables-20260918.md), [Ruby](../evidence/ruby-callables-20260919.md) and [Rust](../evidence/rust-callables-20260919.md) also have installed callable coverage for all nineteen primitives. Check the [type conversions in your language guide](../consume.md#choose-your-language) before using a primitive in a callback.\n",
+          "previous": "`Char` works in npm parameter and result positions. Native and PHP-Wasm packages also support copied `Array Char`, nested arrays, and record fields. Both ordinary-source and compiler-checked reviewed contracts have [installed checks](../evidence/char-native-20260918.md). Java and Kotlin use integer code points rather than UTF-16 `char`; .NET uses `System.Text.Rune`. Each consumer page lists its host mapping. [Platform integers](../evidence/platform-words-20260918.md) work across all profiles. [C](../evidence/c-callables-20260918.md), [Perl](../evidence/perl-callables-20260918.md), [Python](../evidence/python-callables-20260918.md), [Ruby](../evidence/ruby-callables-20260919.md) and [Rust](../evidence/rust-callables-20260919.md) also have installed callable coverage for all nineteen primitives. Other uncovered callable positions remain in VO1218.\n",
+          "start": 67122
+        }
+      ],
+      "path": "docs/reference/types.md",
+      "previousSha256": "0671c91dcf3394dac66f222f9a22bc4872afb937b91e1b0709c652a5c96cbbda"
+    },
+    {
+      "currentSha256": "9310f8f1dae321e9bc245a85a6d4507bc8eda96236f26acd1c297ed8d33b9732",
+      "edits": [
+        {
+          "current": "Lean Bridge lets you call the same Lean function from applications written in different languages. For example, a library author can ship a refund calculation as an npm package for a storefront and a Python wheel for a billing service. Each team installs the package with its usual tools and can call the function without installing Lean.\n",
+          "previous": "Lean Bridge turns a Lean library into packages you can install with familiar tools. The next release review covers the generated APIs, build reproducibility, runtime costs, and cleanup after interrupted calls.\n",
+          "start": 11
         },
         {
-          "current": "The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing prebuilt Docker images for nine toolchains. Before we ship a digest, the checks must compare two clean Docker builds with two clean Nix builds, install the resulting packages, and exercise all 17 consumer configurations across the matrix. No release pins an image yet.\n",
+          "current": "If you have a package from a publisher, [choose your language](consume.md#choose-your-language) for installation instructions and a first call. Many examples use local archives. The name in a guide may belong to a sample package that the author never published to a public registry. Use the archive and version your publisher supplied.\n",
+          "previous": "Library authors can [adapt a Lean library](lean/existing-package.md) and [build packages for other languages](publishing.md). Application developers can [install a prepared release](consume/receive-package.md) without installing Lean.\n",
+          "start": 371
+        },
+        {
+          "current": "If you maintain a Lean library, [select the functions to export](lean/existing-package.md) and [build packages for your users](publishing.md). The generated API describes the arguments in the caller's language. The package also checks rules that the language's type system cannot express.\n",
+          "previous": "The [interactive demos](../demos/) use generated npm packages. The [adoption guide](concepts/adoption.md) shows three ways to use them:\n",
+          "start": 708
+        },
+        {
+          "current": "### Browser demos\n",
+          "previous": "- Replace a calculation. Split a coupon and try a partial return in the [checkout](../demos/lean-discount/), or inspect an install order in the [dependency editor](../demos/lean-topological-sort/).\n- Keep your current implementation. The [checkout comparison](../demos/lean-discount/differential/README.md) installs the Lean reference only during development and saves a small replay when the results disagree.\n- Check another solver’s answer. The [gate assignment demo](../demos/lean-matching/) checks a proposed assignment and a certificate that no larger assignment exists.\n",
+          "start": 998
+        },
+        {
+          "current": "A $10 coupon split across three $10 items leaves a cent after rounding. In the [checkout demo](../demos/lean-discount/), the first item gets $3.34 off. Returning it refunds the $6.66 the customer paid. You can [compare your own calculation with Lean's](../demos/lean-discount/differential/README.md) during testing.\n",
+          "previous": "The project has tested the release archives in clean applications across 17 language and runtime configurations. The [cross-language test plan](architecture/cross-language-authoring.md) lists the checks for each family of Lean types.\n",
+          "start": 1017
+        },
+        {
+          "current": "The [YAML editor](../demos/lean-yaml/) compares your edits with the original document. It uses L4YAML 0.7.0 to read the rewritten text back and check that the values and structure survived the rewrite. Formatting can change even when that check succeeds.\n",
+          "previous": "## In progress\n\n### Library pilots\n\nThe checkout examples use `@lean-bridge/discount` in JavaScript, `lean-bridge/discount` in PHP, and `lean-bridge-discount` in Python. We tested local archives, not public registry listings.\n\nThe [L4YAML pilot](../integrations/l4yaml/README.md) compared an installed Python wheel with the upstream indexed parser on 12 inputs. All results matched, including five errors. The local npm package, `@lean-bridge/l4yaml`, matched those same results.\n\nFive of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.\n\n[Try the parser in your browser](concepts/adoption.md#try-l4yaml) to see how a missing bracket, an alias, or a second document changes the result. The demo uses fixed examples because the separate resource-limited API still needs review.\n\nTesting more YAML inputs exposed two problems in the shared Wasm runtime. Converting a string to a list could add an extra character, and packages using `Float.pow` could fail to load. With both fixes, the installed npm package matched native Lean on 24 documents across three operations. Before changing Lean versions, repeat those checks without the [temporary string patch](architecture/patches.md).\n\nIn the [role editor](../demos/lean-policy/), a denial on a parent role overrides a direct grant. The [installed npm and Python packages](../demos/lean-policy/README.md) agreed on 18 policies, including cycles, conflicting rules, and invalid role IDs. The host still authenticates the user and enforces the decision.\n\n### Editor support\n\nThe [TypeScript prototype](../integrations/guarantees/README.md) adds theorem links, assumptions, and runtime checks to three checkout functions. It checks the installed files before generating a local declaration snapshot. Regenerate it after changing dependencies.\n\nThe [gallery](../demos/) now uses [Lean parameter names](lean/existing-package.md#name-the-arguments-in-an-npm-package) or the names in a reviewed API. For example, Dijkstra’s `prepare(offsets, targets, weights)` names all three inputs. In a comparison of 70 exported functions across 21 demos, 66 signatures gained new parameter names. Every function kept the same number of arguments.\n\nThe role policy pilot passed 18 checks with a freshly installed npm package.\n\nTypeScript now shows [parameter constraints and source locations](javascript-typescript.md#read-the-constraints-in-your-editor) in the editor. The [interval example](concepts/dependent-types.md#the-constructor-keeps-both-endpoints) shows why a proof about the input check differs from a proof about the calculation. Authors can [select theorems for each](lean/existing-package.md#connect-a-theorem-to-an-export). You can now [inspect an npm function offline](concepts/auditable-claims.md#inspect-an-installed-function).\n\nThe [offline inspector](reference/cli.md#inspect-an-npm-function) now checks the binding and runtime identities listed in a package-set receipt. We tested both identities against eight npm installations. This check compares files without running the package or authenticating the publisher.\n\nNew npm builds can [identify a rejected field](javascript-typescript.md#find-the-rejected-field), even inside nested arrays. The interval example reports the row, column, and endpoint without including the customer’s values.\n\nYou can [check inputs before calling a function](javascript-typescript.md#check-inputs-before-calling-a-function). We’ve tested intervals, balanced journal entries, and budget splits in installed npm packages. You can also [check a resource before transferring it](javascript-typescript.md#check-a-resource-before-transferring-it). The package checks ownership again when you use the resource.\n\nThe npm packages [check callback replies](javascript-typescript.md#what-if-the-function-takes-a-callback) without running a callback in advance. We’ve tested numbers, records, and borrowed resources.\n",
+          "start": 1334
+        },
+        {
+          "current": "In the [role editor](../demos/lean-policy/), an editor has permission to publish until a parent role imposes a freeze. The inherited denial overrides the direct grant. Your application authenticates the user and enforces the decision.\n",
+          "previous": "In Node.js, we [installed four examples](../integrations/guarantees/consumers/README.md) twice: once with the author’s export settings and once with a reviewed interface. Both versions rejected copied tokens, caught invalid callback replies, and accepted valid calls afterward.\n",
+          "start": 1590
+        },
+        {
+          "current": "A JavaScript scheduler assigns flights to gates in the [airport demo](../demos/lean-matching/). Lean checks the assignment and a certificate that no other assignment could accommodate more flights. Double-book a gate and the checker rejects the proposed change, leaving the last valid assignment on the board.\n",
+          "previous": "All eight installations passed strict TypeScript checks with NodeNext and Bundler. We also checked hover text and parameter names for 70 functions across 21 gallery packages.\n",
+          "start": 1826
+        },
+        {
+          "current": "### Type conversions\n",
+          "previous": "The [installed-package benchmark](../integrations/guarantees/consumers/benchmark/README.md)\ncompares an ordinary call with checking an input before the call. In\nthe interval example, the bridge requested five temporary buffers for\nan ordinary call, ten for a separate check and call, and five when\nreusing a checked copy. Each path calculated the width once.\n\nThe [npm audit](../integrations/guarantees/consumers/README.md#audit-rejected-npm-calls)\nshows where each check runs. TypeScript flags a `number` where the\ninterval needs a `bigint`. The package checks the order of the endpoints\nwhen the program runs.\n\nChromium, Firefox, and WebKit each ran the eight installed examples. We checked that a rejected input leaves the component usable and that borrowed values expire when you dispose of their owner.\n\nIn [React](javascript-typescript.md#load-from-an-effect), cleanup released tickets and prevented outdated results from replacing newer ones. [Browser workers](javascript-typescript.md#send-inputs-and-return-results) accepted copied data and rejected tokens and tickets from the page.\n\nThe [native PHP example](php.md#read-a-function-signature-in-your-editor) shows how to find the Lean rule behind a named argument. Both weak and strict callers rejected the wrong PHP type and a negative input where Lean requires a natural number.\n\nThe [PHP audit](../integrations/guarantees/consumers/README.md#audit-rejected-php-calls)\ncompares native PHP and PHP-Wasm on eight packages. It checks that\nchanging the loading mode or installing through Composer doesn't change\nwhich inputs the package rejects.\n\nYou can also [check an interval before calculating its width](php.md#check-an-interval-before-calculating-its-width). The native FFI and PHP-Wasm examples identify the exact field in a nested list and accept the next valid input. The 32-bit example uses `BigInteger` to calculate a width of 4,294,967,296.\n\nThe [PHP callback example](php.md#check-a-callback-before-passing-it-to-lean) shows when a callback runs in native PHP and PHP-Wasm. You can check the fallback without calling your function. If the function later returns an invalid value, PHP tells you the reply failed.\n\nFor [PHP resource handles](php.md#consuming-inputs), editor hints identify the argument that keeps a borrowed result alive. The native and PHP-Wasm examples show when an alias stops working and how to keep a ticket with `retain()`.\n\nThe [native Alpha extension](php.md#native-php-ownership-and-errors) rejects numeric strings even when a caller disables strict typing. Tests cover constructors, callback inputs, and returned functions. PHP-Wasm has a separate set of checks.\n",
+          "start": 2137
+        },
+        {
+          "current": "A missing value can have different meanings at a call site. Omitting an argument with a default lets the function use that default. To pass Lean's `Option.none` explicitly, JavaScript callers use `{ tag: \"none\" }` and Python callers use `None`. For [nested options in Python](consume/python.md#options-results-and-products), `Some(None)` means that the outer option is present and the inner one is empty.\n",
+          "previous": "The [Java](consume/java.md#check-an-interval-before-calculating-its-width)\nand [Kotlin](consume/kotlin.md#check-an-interval-before-calculating-its-width)\nexamples show how to check an interval before using it. Attach the matching\nMaven sources to see which theorems apply to construction and which apply\nto the calculation. The [Java and Kotlin audit](../integrations/guarantees/consumers/README.md#audit-java-and-kotlin-calls)\ncompares errors the compiler catches with errors reported at runtime.\n",
+          "start": 2159
+        },
+        {
+          "current": "You can [check an input before calling a function](concepts/auditable-claims.md#try-both-calls). For example, a form can save a checked interval from 3 to 10. If the user later changes the first endpoint to 12, the package rejects the edited interval. The saved copy still has width 7. For npm packages, you can [inspect the function offline](concepts/auditable-claims.md#inspect-an-installed-function) to read the Lean statements behind its checks.\n",
+          "previous": "The ticket examples in [Java](consume/java.md#borrowed-results-and-whole-owners)\nand [Kotlin](consume/kotlin.md#borrowed-results-and-whole-owners) show how\nto read ownership rules in your editor. You can see which argument keeps a\nresult alive and when you need an independent handle.\n",
+          "start": 2565
+        },
+        {
+          "current": "## Editor support\n",
+          "previous": "The [Java](consume/java.md#which-value-did-lean-reject) and\n[Kotlin](consume/kotlin.md#which-value-did-lean-reject) callback examples\nshow how to tell a bad fallback from a bad reply and how to correct an\nargument without closing the function Lean returned.\n",
+          "start": 3016
+        },
+        {
+          "current": "In TypeScript, IntelliSense uses the declarations in a Lean Bridge package to autocomplete function names. The language guides explain which inputs a function accepts and how long its results stay valid.\n",
+          "previous": "The Timers examples show how the same task appears as a\n[Java future](consume/java.md#await-tasks-and-consume-streams) and a\n[Kotlin suspend function](consume/kotlin.md#await-tasks-and-consume-streams).\nBoth use the same JAR, and the editor shows the argument names and constraints.\n",
+          "start": 3035
+        },
+        {
+          "current": "Python and C# also support autocomplete. With the [policy wheel](../demos/lean-policy/README.md) installed, Python tools that read type stubs can complete `lean_policy.ev` to `evaluate` and show the parameters `p: Model` and `action: int`. In C#, the assembly supplies method signatures. If a signature appears without its description, check for the matching XML file beside the assembly.\n",
+          "previous": "In Workshop, [Java](consume/java.md#bind-an-application-owned-class) and\n[Kotlin](consume/kotlin.md#bind-an-application-owned-class) pass a meter\nto Lean. The editor explains which values fit the meter’s range and why\nclosing the binding leaves the meter usable.\n",
+          "start": 3240
+        },
+        {
+          "current": "| Language | API documentation and examples |\n| --- | --- |\n| JavaScript and TypeScript | [Signature help for `mirror`](javascript-typescript.md#read-the-constraints-in-your-editor) explains why `mirror(8n, 8n)` fails even though both arguments are `bigint`. With eight positions, the last valid index is 7. |\n| Python | Check [the installed stub or `help(width)`](consume/python.md#read-the-interval-theorems-offline) before using a keyword argument. In the Intervals example the ordinary wheel uses `value`, while the reviewed wheel uses `interval`. Both accept it by position. |\n| Rust | The [Transfer example](consume/rust.md#check-a-transfer-before-committing-to-it) uses `checked::retain_ticket(&ticket)` to check the ticket while you still own it. Calling `retain_ticket(&mut ticket)` hands it to Lean. |\n| C | The comment above `capacity_reserve` in [`capacity.h`](consume/c.md#reserve-seats-with-fixed-width-integers) names the theorem that limits a booking to the seats available. A request for ten seats in an eight-seat van reserves eight. |\n| C++ | A [borrowed result](consume/cpp.md#borrowed-results) uses `Value<T>`. The wrapper checks the owner when you call `get()`, even when the result is an empty collection. |\n| C# | The [XML documentation for `Api.Width`](consume/dotnet.md#check-an-interval-before-using-it) describes the interval rules. Equal endpoints give a width of zero. A lower endpoint greater than the upper one is invalid. |\n| Java | Attach the matching Maven source JAR to read [the Javadoc for a borrowed result](consume/java.md#borrowed-results-and-whole-owners). It names the argument that must stay alive while you use the result. |\n| Kotlin | The [KDoc in the source JAR](consume/kotlin.md#await-tasks-and-consume-streams) explains why `Api.immediate` requires a nonnegative argument. The `suspend` signature tells you to call it from a coroutine. |\n| Ruby | In an editor that reads RBS, look up [`LeanBridge::Intervals.width`](consume/ruby.md#read-a-ruby-signature). The gem also ships the signature in `sig/lean_bridge/intervals.rbs`. |\n| Perl | The [installed POD](consume/perl.md#check-a-ticket-before-handing-it-off) identifies calls that take ownership. After `retain_ticket` takes the original ticket, every variable that refers to it sees it as closed. |\n| PHP | [PHPDoc for `add`](php.md#read-a-function-signature-in-your-editor) gives the names `$left` and `$right` for named calls. Both arguments must be nonnegative. |\n| WIT/WASI | The [WIT interface](consume/wit-wasi.md#inspect-an-interval-before-calling-lean) lists the fields `lo` and `hi`. Lean checks that `lo` is less than or equal to `hi` when you call the function. |\n",
+          "previous": "The [Rust interval example](consume/rust.md#check-an-interval-before-calculating-its-width)\nshows how to find a reversed pair of endpoints in a table. Rust keeps\nthe original values from changing while you use the checked input.\nThe [Rust audit](../integrations/guarantees/consumers/README.md#audit-rust-rejection-sites)\nshows which mistakes the compiler catches and which ones Lean checks\nwhen the program runs.\n",
+          "start": 3630
+        },
+        {
+          "current": "## In progress\n",
+          "previous": "The [ticket example](consume/rust.md#check-a-transfer-before-committing-to-it)\nshows when Rust can check a transfer without giving up a ticket. A\n[borrowed result](consume/rust.md#borrowed-results) still expires when\nyou close its last owner.\n",
+          "start": 6308
+        },
+        {
+          "current": "### Recursive generics, dictionaries, and Views\n",
+          "previous": "The [Rust callback example](consume/rust.md#find-a-rejected-callback-value)\nshows how to tell whether Lean rejected a fallback before a callback\nran or rejected the value the callback returned.\n",
+          "start": 6324
+        },
+        {
+          "current": "These features are experimental. Existing packages keep their current APIs.\n",
+          "previous": "Rust’s [task guide](consume/rust.md#where-to-handle-an-error) distinguishes\na task that never started from one that finished and returned an error\nas its result. The same distinction appears in the generated Rustdoc.\n",
+          "start": 6373
+        },
+        {
+          "current": "**Recursive types.** Suppose you publish a chain of numbers as `NatChain`. Each link has a tail of type `Option (Chain Nat)`. The prototype recognizes that the tail refers to the same type you already named. A chain of strings still gets a distinct type. The [author guide](lean/existing-package.md#name-instantiations-of-generic-structures) covers naming concrete types with the current compiler.\n",
+          "previous": "The [Rust object example](consume/rust.md#let-lean-call-your-rust-objects)\nshows why names matter when two arguments have the same type. One meter\nreceives the call, and the returned dial keeps the other meter alive.\n",
+          "start": 6450
+        },
+        {
+          "current": "**Dictionaries.** A configuration file might contain two entries for the same key. An array of pairs can preserve both entries in their original order. If the author selects dictionary access for that argument, the package rejects the duplicate instead of silently choosing one value.\n",
+          "previous": "The [Rust record example](consume/rust.md#pass-a-record-containing-your-rust-objects)\nshows which fields keep the original object alive and which return a copy.\nYou can read that distinction in the help for each getter.\n",
+          "start": 6849
+        },
+        {
+          "current": "**View objects.** A [View](concepts/ownership.md#view-objects) lets you read one branch while the rest of the tree stays in Lean. A YAML editor could read just the selected task to show its details. To search every task, it may be faster to [take one snapshot](concepts/ownership.md#individual-reads-and-full-scans) and search the copy locally.\n",
+          "previous": "For [recursive Rust values](consume/rust.md#recursive-values), the help\nshows the argument names and explains which inputs you can reuse.\n\nThe [C seat reservation example](consume/c.md#reserve-seats-with-fixed-width-integers)\nshows where to find the Lean theorem in an installed header and how to\ncall the function with ordinary C integers.\n\nThe [C group booking example](consume/c.md#check-group-sizes-before-booking)\nshows how to check a group size now, use it later, and locate an empty\ngroup in a table.\n\nThe [C interval example](consume/c.md#check-an-interval-before-calculating-its-width)\nshows how to check the endpoints, keep a copy for later, and release it.\nThe header lists the theorems about building an interval separately from\nthe theorem about its width.\n\nThe [C ownership example](consume/c.md#transferred-inputs) shows how to\ncheck a record before giving it to Lean. The header tells you whether\nthe function takes ownership or borrows the value.\n\nThe [C callback example](consume/c.md#find-out-why-a-callback-failed) shows\nhow to tell a bad fallback from a bad reply and locate a rejected value\ninside a list.\n\nFor [recursive C values](consume/c.md#recursive-copied-values), the\nheader explains which inputs the function borrows and when to clear\nthe tree it returns.\n\nThe [C task and stream examples](consume/c.md#wait-for-a-task-or-pull-a-stream)\nshow how to wait for one result or request one item at a time. The\ninstalled header explains when to close the handle and where to check\nfor callback errors.\n\nThe [C object examples](consume/c.md#supply-c-objects-to-lean) show\nhow Lean reads an application's meter. The header identifies which\nhandles you keep and how to call a function that Lean returns.\n\nThe [C++ interval example](consume/cpp.md#check-an-interval-before-using-it)\nshows how to keep a checked copy of a value, move it to another owner,\nand find the field that Lean rejected.\nThe [native header audit](../integrations/guarantees/consumers/README.md#audit-the-native-headers)\nchecks which mistakes the C, C++, and WIT clients can catch before\nthey run. For example, the C++ compiler rejects copies of a move-only\ninput. The running program checks whether its owner is still alive.\n\nThe [C++ seat reservation examples](consume/cpp.md#use-fixed-width-integers)\nuse ordinary 32-bit integers. One takes any group size. The other\nidentifies the row and column of a group with no members.\n\nThe C++ guide shows how to [check a ticket before giving it up](consume/cpp.md#transferred-inputs)\nand [see when a borrowed ticket expires](consume/cpp.md#borrowed-results).\nThe check leaves the ticket with its owner and doesn't call application code.\n\nThe [C++ callback example](consume/cpp.md#find-out-why-a-callback-failed)\nshows how to tell a bad fallback from a bad reply and locate an invalid\nargument in a list passed to a function that Lean returned.\n\nThe [C++ chain example](consume/cpp.md#recursive-copied-values)\nshows how to read a nested result and what happens if a link is missing.\n\nThe C++ examples show how to [stop a loop early](consume/cpp.md#iterate-without-a-dispatcher),\n[tell a stream item from a failed request](consume/cpp.md#await-a-task-or-pull-a-stream),\nand [pass a lambda to a task](consume/cpp.md#pass-a-callback-to-a-lean-task).\nThe generated header tells you how many times the task may call your\nlambda when the author sets a limit.\n\nThe [C++ meter example](consume/cpp.md#pass-application-objects-to-lean)\nshows which objects you can keep when a binding closes. A\n[record](consume/cpp.md#keep-c-objects-in-a-lean-record) keeps its\nmeters alive. A function that calls back into Lean needs an open binding.\nYou can also [pass a meter to a task](consume/cpp.md#await-work-on-an-application-object)\nand release your own pointer before the task finishes.\n\nThe [C# interval example](consume/dotnet.md#check-an-interval-before-using-it)\nshows how to find a reversed pair of endpoints in a table. You can fix the\ntable without changing a calculation you saved earlier.\nThe [C# rejection audit](../integrations/guarantees/consumers/README.md#audit-rejected-calls-in-c)\ndistinguishes mistakes the compiler catches, such as passing a number\ninstead of an interval, from rules Lean checks when the code runs.\nThe [seat reservation examples](consume/dotnet.md#reserve-seats) show when\nan ordinary C# integer is enough and when Lean checks an extra rule.\n\nThe C# guide shows how to [check a transfer](consume/dotnet.md#consuming-inputs)\nbefore giving up a ticket. A [borrowed ticket](consume/dotnet.md#results-borrowed-from-an-input)\nexpires with its owner. An independent copy stays usable.\n\nThe [C# callback example](consume/dotnet.md#find-out-why-a-callback-failed)\nshows how to tell whether Lean rejected a fallback before a callback ran\nor a reply after it ran.\n\nThe [C# tree example](consume/dotnet.md#find-a-cycle-in-a-tree) shows which\nchild points back to a parent and how to keep a copy after fixing the loop.\nThe [nested record example](consume/dotnet.md#check-a-rule-inside-a-nested-record)\nshows why two functions can apply different checks to the same C# record.\n\nCompare a [C# cursor](consume/dotnet.md#pull-items-synchronously) with an\n[asynchronous stream](consume/dotnet.md#await-tasks-and-pull-streams).\nThe tooltips explain when each opens and how to stop reading early.\n\nThe [C# class examples](consume/dotnet.md#let-lean-call-your-c-class) show\nwhat happens to your objects when you close a binding. You can also\n[read the interval proof statements offline](consume/dotnet.md#read-the-proof-statements-offline)\nfrom the NuGet archive.\n\nThe [Python interval example](consume/python.md#check-an-interval-before-using-it)\nshows how to find a reversed interval in a list of rows. It also shows how to\nsave a checked copy so an edit to the original list won't change the answer.\nThe [array examples](consume/python.md#arrays-and-records) explain how the\ngenerated annotations handle mixed rows and deeply nested inputs.\nThe [Python rejection audit](../integrations/guarantees/consumers/README.md#audit-the-python-stubs)\nshows why a type check alone isn't enough. Python treats `True` as an\ninteger, but the package rejects it as an interval endpoint.\n\nThe [Python ticket examples](consume/python.md#check-before-transferring-a-ticket)\nshow how to check a transfer without giving up the ticket. Compare a borrowed\nview with a copy that stays usable after the original owner closes.\n\nThe [Python callback examples](consume/python.md#find-out-why-a-callback-failed)\nshow how to tell a bad fallback from a bad reply and how to reuse a Lean\nfunction after it rejects an argument.\n\nThe Python guide also shows how to [find a cycle](consume/python.md#find-a-cycle-in-a-tree)\nand [locate an invalid field](consume/python.md#check-a-rule-inside-a-nested-record)\nseveral levels inside a record.\n\nPython’s installed help explains when a [task starts](consume/python.md#await-a-lean-task),\nwhere [callbacks run](consume/python.md#pass-a-callback-to-a-lean-task), and\nhow to close a [stream](consume/python.md#read-a-lean-stream) or\n[iterator](consume/python.md#pull-from-a-synchronous-lean-iterator) if you stop early.\n\nThe [Python meter example](consume/python.md#bind-a-python-object-that-lean-calls)\nshows which methods your class needs, how long a returned Lean function\ncan call them, and what happens to pending work when you leave the binding.\n\nThe [Ruby interval example](consume/ruby.md#check-an-interval-before-using-it)\nshows how to save a checked copy and locate a rejected field. Compare the\n[RBS signatures](consume/ruby.md#read-a-ruby-signature) in the ordinary and\nreviewed gems: parameter names can change without changing call order.\nThe [seat index example](consume/ruby.md#check-a-seat-index) shows how to\nread a rejection when another argument sets the limit.\n\nCompare [transferring a ticket](consume/ruby.md#check-before-transferring-a-ticket)\nwith [borrowing one](consume/ruby.md#can-i-transfer-a-borrowed-ticket).\nBoth gems let you check the inputs while you still own the ticket.\nThe [Ruby audit](../integrations/guarantees/consumers/README.md#audit-ruby-signatures-and-errors)\ncompares the signatures with the installed methods and tests which\ncopies still work after a transfer.\n\nThe [Ruby callback example](consume/ruby.md#find-out-why-a-callback-failed)\nshows how to tell whether Lean rejected a recovery value, a callback's\nreply, or an argument passed to a function that Lean returned.\nThe [tree](consume/ruby.md#find-a-cycle-in-a-tree) and\n[nested record](consume/ruby.md#check-a-rule-inside-a-nested-record)\nexamples show how Ruby reports a cycle or a field that breaks a Lean rule.\n\nThe [Ruby callback signatures](consume/ruby.md#read-a-callback-signature)\nshow when you can pass a block and how long Lean can use it.\nThe [cursor and task examples](consume/ruby.md#read-a-cursor-or-task-signature)\nshow how to tell whether to read one item at a time or wait for one result.\nThe [Ruby host examples](consume/ruby.md#supply-a-ruby-object-to-lean)\nshow how Lean uses your own classes. You can also\n[read a theorem in an installed gem](consume/ruby.md#read-a-theorem-without-calling-lean)\nwithout loading the native extension.\n\nThe [Perl audit](../integrations/guarantees/consumers/README.md#audit-rejected-perl-calls)\nchecks what happens when a caller passes the wrong type, a value that\nbreaks a Lean rule, or a ticket it no longer owns. We ran the same examples\non threaded and unthreaded builds of Perl 5.36.3 and 5.38.2.\n\nFor packages built in Docker or Nix, the [Perl installer](consume/perl.md)\ncompiles only the adapter that connects Perl to the compiled Lean library.\nWe’re checking those installations on the same four Perl configurations,\nseparately from packages that include a precompiled adapter.\n\nThe [Perl interval example](consume/perl.md#check-an-interval-before-using-it)\nshows how to find a rejected endpoint in a nested array and reuse checked\ninputs after editing the original data.\nThe [seat index example](consume/perl.md#check-a-seat-index) shows how to\nidentify the argument that sets a limit.\nIn the [group booking example](consume/perl.md#save-a-group-size-before-adding-a-guide),\nrun the same calculation twice to see why the checked copy keeps the\noriginal number of visitors.\n\nThe [Perl ticket example](consume/perl.md#check-a-ticket-before-handing-it-off)\nshows when a transfer closes the original ticket and how to check the\ninputs without giving up ownership.\nCompare [borrowing a ticket](consume/perl.md#can-i-transfer-a-borrowed-ticket)\nwith keeping an independent handle.\n\nThe [Perl callback example](consume/perl.md#find-out-why-a-callback-failed)\nshows how to distinguish a bad recovery value from a rejected reply and\nlocate a rejected argument inside an array.\nThe [nested envelope example](consume/perl.md#check-a-rule-inside-a-nested-record)\ntraces a failed check through several records and shows what a checked\ncopy preserves.\nThe [Perl tree example](consume/perl.md#check-a-tree-before-saving-it)\nshows why a repeated branch is fine, but a circular reference isn't.\n\nThe [Perl worker example](consume/perl.md#keep-a-worker-inside-its-host-binding)\nshows how a callback updates a Perl object and when the host binding\nneeds to stay open.\nThe [Perl cursor example](consume/perl.md#tell-an-empty-item-from-the-end-of-a-stream)\ndistinguishes a single `undef` from the end of a stream.\nThe [Perl task example](consume/perl.md#tell-a-failed-task-from-an-error-it-returns)\nshows how to handle a failure to start separately from an error returned\nas data.\n\nThe [WIT interval example](consume/wit-wasi.md#inspect-an-interval-before-calling-lean)\nshows where the component describes the record fields and where Lean\nchecks the relationship between them. You can now\n[save a checked interval](consume/wit-wasi.md#save-a-checked-interval-for-later)\nand measure it more than once. A rejected input identifies the field\nto correct, even inside a list of lists.\n\nThe [seat example](consume/wit-wasi.md#find-the-limit-on-a-number)\nshows how to tell whether a limit is fixed or comes from another\nargument. The [group example](../integrations/guarantees/consumers/README.md#check-bounds-and-group-sizes-in-wit)\nchecks what happens when two functions apply different rules to\nthe same number.\n\nThe [two-package client](consume/wit-wasi.md#use-a-result-in-a-second-package)\npasses a row's width from Intervals to Bounds. Both packages share one\nLean runtime, but each checks its own inputs.\n\nThe [ticket examples](consume/wit-wasi.md#check-a-ticket-before-handing-it-over)\nshow how to check ownership before a call. You can borrow a ticket\nor hand it over. Only the second operation consumes its owner.\n\nThe [WIT callback example](consume/wit-wasi.md#tell-a-bad-fallback-from-a-bad-reply)\nshows how to test a fallback without running your application code.\nWhen a call fails, you can tell whether Lean rejected the fallback,\nthe callback's reply, or an argument to a returned function.\n\n### Trying and checking installed packages\n\nThe [offline trial](../integrations/adoption/README.md) puts three examples in one Node.js project. Use the discount package for checkout, compare it with your own calculation in tests, or check an airport assignment from a separate solver.\n\nYou can [read the proofs](../integrations/adoption/README.md#read-a-guarantee) alongside the code that runs in each package. The trial checks that the package receipt and the proof record identify the same implementation.\n\nWe ran four [installed examples](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) on 17 language and runtime profiles. For each profile, we tested packages built from the Lean project’s exports and packages built with a reviewed interface. All 136 results matched their archives, receipts, and generated interfaces.\n\nSome clients share the same files. Java and Kotlin, for example, installed the same Maven packages. You can [review their results separately](../integrations/guarantees/consumers/README.md#collect-the-results-of-an-installed-run). We also tested copies of all 96 package sets. The checks caught every missing receipt, outdated interface identifier, and single-byte change to an archive.\n\nThe [source check](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) caught four Maven packages whose export settings named PHP. We rebuilt them with the Maven settings and ran the Java and Kotlin examples again. All eight checks passed.\n\nThe [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. For the [December 23 review](../integrations/guarantees/consumers/reviews/8317eb3/README.md), we built all 96 package sets twice from one revision. Each pair produced identical files. All 136 client results matched those builds.\n\nRechecking the borrowing and transfer examples exposed a difference between building and using an npm package. Changing the Node patch version changed the runtime identity. CI now pins Node for those publication checks, and the examples report which tools differ. Consumers can still use the installed packages without matching the builder’s Node patch version.\n\nYou can [replay the review](../integrations/guarantees/consumers/reviews/8317eb3/README.md#replay-the-records) with Node.js. For example, the replay checks that the browser worker used the same components as the Node.js client and rejected the same invalid intervals.\n\nThe Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.\n\nYou can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.\n",
+          "start": 7135
+        },
+        {
+          "current": "The [Ticket and YAML examples](concepts/ownership.md#borrow-a-child-view) let you try both approaches in JavaScript and TypeScript. We're checking how much memory each approach uses and which handles remain usable after a failed call or a worker restart.\n",
+          "previous": "### Type conversions\n",
+          "start": 7481
+        },
+        {
+          "current": "### YAML editing\n",
+          "previous": "The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.\n",
+          "start": 7737
+        },
+        {
+          "current": "A line break at the end of a YAML text block can be part of the value. In one case, the reader correctly returned a string containing a single newline. After the writer saved the document, the same reader returned an empty string. We're testing a fix across single documents and streams before changing the version in the [YAML editor](../demos/lean-yaml/).\n",
+          "previous": "Each [language guide](consume.md) now links its conversion table to an interval example. You can [compare a direct call with a separate input check](concepts/auditable-claims.md#try-both-calls) and [look up the argument names](lean/existing-package.md#migrate-named-arguments) before changing packages.\n",
+          "start": 7755
+        },
+        {
+          "current": "A first build needs Lean and the compilers for your target package. For example, a C package needs a C compiler as well as Lean. We're testing prebuilt Docker images so authors can download the compiler environment once and reuse it across projects. Today, the [automatic build setting](lean/setup.md#select-the-build-backend) uses Docker when its daemon is running and native Nix otherwise. You can also require a specific backend.\n",
+          "previous": "By default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n",
+          "start": 8150
+        },
+        {
+          "current": "### Package compatibility with Lean 4.37.1\n",
           "previous": "The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait.\n",
-          "start": 29406
+          "start": 8584
+        },
+        {
+          "current": "The repository builds with Lean 4.37.1. We're still checking browser, threaded, PHP-Wasm, and native packages built with this version. If you use a prepared release, its build record identifies the compiler that produced it. If you rebuild from source with the host toolchain, check the [local Lean version](lean/setup.md#check-lean-locally) first.\n",
+          "previous": "All 21 gallery packages [built in Nix and installed offline together](https://github.com/seanmorris/lean-bridge/actions/runs/51618466268/job/159548055070). Each example ran against its installed `@lean-bridge` package. The build packs both archives inside the engine, so all 21 packages share one runtime.\n\nThe host still supplies the browser runtime. The [gallery build](../demos/packages.md#rebuild) checks that the installed loader and Wasm match the files prepared for the current Lean version and patches.\n",
+          "start": 8628
+        },
+        {
+          "current": "When two packages [share a runtime](concepts/shared-runtime.md), canceling work in one should leave the other usable. We're testing what happens when a callback fails or a reader stops after the first item in a stream. The [benchmark guide](concepts/benchmarks.md) separates the cost of starting a runtime from the cost of repeated calls.\n",
+          "previous": "For contributors, we’re measuring which build steps take the most time and whether running two Python versions together shortens a [CI run](contributing/testing.md#measure-individual-commands). We’ll compare the installed package results and memory use before changing the default.\n\nWe’re measuring startup separately from repeated calls, including calls that copy large integers, pass nested records, or invoke callbacks. The [benchmark guide](concepts/benchmarks.md) explains how to read the timings.\n\nWhen two packages [share a runtime](concepts/shared-runtime.md), canceling a task in one package should leave the other usable. We’re checking that both packages release the resources they own, even when a callback fails or an application stops reading a stream early.\n\n## Next: release review\n",
+          "start": 9007
+        },
+        {
+          "current": "## Next release review\n",
+          "previous": "Before publishing Lean Bridge, reviewers will compare independent builds, verify the exact archives used in the installation tests, and check the documentation against those results. Each supported type must work everywhere the guide advertises it, including in callback arguments and return values.\n",
+          "start": 9347
+        },
+        {
+          "current": "Before releasing Lean Bridge, we'll check that independent builds produce the same packages and that the examples run against the exact archives users receive. See [current platform support](consumers.md) before choosing a package for your application.\n",
+          "previous": "The [production release procedure](contributing/production-release.md) lists the approvals the project still needs. Library authors can already [publish their own packages](publishing.md).\n",
+          "start": 9371
+        },
+        {
+          "current": "Suppose a developer expects identical items to receive identical discounts. In the [checkout example](../demos/lean-discount/), splitting $10 across three items gives one item an extra cent. We're exploring whether an application could flag a case like this during normal use. It would save the example locally and ask before sharing it. A separate Lean proof would establish whether the example disproves the proposed rule.\n",
+          "previous": "**Counterexamples from ordinary use.** An application could check a conjecture against inputs it already processes. A failed check would save a candidate counterexample locally. Sharing it would require consent, and an independent Lean proof would establish whether the example disproves the conjecture.\n",
+          "start": 9638
         }
       ],
       "path": "docs/roadmap.md",
@@ -7657,7 +8071,7 @@
       "previousSha256": "55d432b1e7a71a84c4aa04de483e1d3fed3102affc9b2aa0bbfef9493c5ab682"
     },
     {
-      "currentSha256": "ae5561b552fd12424f2f72aa5d95bdc7cfd8072bfdeab70f625eb272708030d4",
+      "currentSha256": "469774c4992e5f914dd2e8d708f761b8daca6d908628338f5df00e3704e6ff69",
       "edits": [
         {
           "current": "          \"sha256\": \"bbe2f1ba7eeda19b0a0abd46058d46fc3257a1fd90e5378a9d6c2409561d5315\"\n",
@@ -10460,6 +10874,11 @@
           "start": 990101
         },
         {
+          "current": "          \"sha256\": \"d55ace7197fac6f5c57e14a5ab108f949d78aafb21efb50a99f834d20be272b1\"\n",
+          "previous": "          \"sha256\": \"05694ee257a2d4683c4265ade806429d58b0f4e8491f523f9a44b9f1665f0a6c\"\n",
+          "start": 990262
+        },
+        {
           "current": "          \"sha256\": \"1b84a272015e86f8bf706738dec246d3f7f55e71b5dfd3427bb7c965cf9da860\"\n",
           "previous": "          \"sha256\": \"a15f408ccf657bbc187321dbbbeee94b5579374bdc791de8a626342a45703a1b\"\n",
           "start": 998224
@@ -10645,7 +11064,7 @@
           "start": 1072393
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1072910
         },
@@ -10685,7 +11104,7 @@
           "start": 1079787
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1080499
         },
@@ -10720,7 +11139,7 @@
           "start": 1086385
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1087100
         },
@@ -10750,7 +11169,7 @@
           "start": 1093487
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1094208
         },
@@ -10785,7 +11204,7 @@
           "start": 1100987
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1101702
         },
@@ -10815,7 +11234,7 @@
           "start": 1108037
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1108758
         },
@@ -10845,7 +11264,7 @@
           "start": 1115647
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1116359
         },
@@ -10875,7 +11294,7 @@
           "start": 1123369
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1126640
         },
@@ -10925,7 +11344,12 @@
           "start": 1138100
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1138275
+        },
+        {
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1138973
         },
@@ -11060,7 +11484,7 @@
           "start": 1167660
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1167818
         },
@@ -11115,7 +11539,7 @@
           "start": 1177774
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1177932
         },
@@ -11185,12 +11609,17 @@
           "start": 1189535
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1189710
+        },
+        {
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1189868
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1192432
         },
@@ -11310,12 +11739,17 @@
           "start": 1222096
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1222271
+        },
+        {
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1222429
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1224975
         },
@@ -11430,12 +11864,17 @@
           "start": 1252375
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1252550
+        },
+        {
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1252708
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1255254
         },
@@ -11550,12 +11989,17 @@
           "start": 1285526
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1285701
+        },
+        {
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1285859
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1288221
         },
@@ -11700,6 +12144,11 @@
           "start": 1325327
         },
         {
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1325502
+        },
+        {
           "current": "          \"sha256\": \"3fe16137be69e8b91f915e1b2469c52d4e84acc0964147d40d8eeb63e90f459c\"\n",
           "previous": "          \"sha256\": \"631de6a6ee0d185779da193d6cfaaa8d439a09b3c8003577d94af7fe37be387b\"\n",
           "start": 1325652
@@ -11710,12 +12159,12 @@
           "start": 1325804
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1325962
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1329631
         },
@@ -11800,17 +12249,22 @@
           "start": 1351897
         },
         {
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1352072
+        },
+        {
           "current": "          \"sha256\": \"cebcd64f224aa71201aa06fc017fa89c9f5843691fa195350e76e228e2b56db2\"\n",
           "previous": "          \"sha256\": \"7959a015300d75ad2866808fb7d79dbfb02581d3f42f66dfd6f9cd3d2c248478\"\n",
           "start": 1352224
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1352382
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1355479
         },
@@ -11870,6 +12324,11 @@
           "start": 1374275
         },
         {
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1374450
+        },
+        {
           "current": "          \"sha256\": \"cebcd64f224aa71201aa06fc017fa89c9f5843691fa195350e76e228e2b56db2\"\n",
           "previous": "          \"sha256\": \"7959a015300d75ad2866808fb7d79dbfb02581d3f42f66dfd6f9cd3d2c248478\"\n",
           "start": 1374602
@@ -11885,12 +12344,12 @@
           "start": 1374904
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1375062
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1378159
         },
@@ -11940,6 +12399,11 @@
           "start": 1393942
         },
         {
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1394117
+        },
+        {
           "current": "          \"sha256\": \"cebcd64f224aa71201aa06fc017fa89c9f5843691fa195350e76e228e2b56db2\"\n",
           "previous": "          \"sha256\": \"7959a015300d75ad2866808fb7d79dbfb02581d3f42f66dfd6f9cd3d2c248478\"\n",
           "start": 1394269
@@ -11955,12 +12419,12 @@
           "start": 1394571
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1394729
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1397851
         },
@@ -12040,17 +12504,22 @@
           "start": 1417330
         },
         {
+          "current": "          \"sha256\": \"e96614721655ddc33c27efc782120751604edbd4aee8d96b210904c2efce70bf\"\n",
+          "previous": "          \"sha256\": \"7716554fbe1f7e248cd84a2da054ce2595347fa1c8b962acc22d956d7bcf3ebe\"\n",
+          "start": 1417505
+        },
+        {
           "current": "          \"sha256\": \"ac79b3eb31922d5dae19e0a4aa240b741a5aaacf3210d54ee169c397a82ae2ba\"\n",
           "previous": "          \"sha256\": \"23b9f93ba109ae93e6b141a330779d8e81b187d6ef5180f28cd89ab16f02f406\"\n",
           "start": 1417659
         },
         {
-          "current": "          \"sha256\": \"ce90741188647e84ec9f716cb58c44c50b1052f39c0773a01532f088ec7fb8b7\"\n",
+          "current": "          \"sha256\": \"ae0621ba7a4caf3e853f3ad56ee3828b97205b2438184f2fc09493441dffd18f\"\n",
           "previous": "          \"sha256\": \"d730bf01e67de670a3a81a58b857ae131f60813bd4b4659901de842f51d3468a\"\n",
           "start": 1417817
         },
         {
-          "current": "          \"sha256\": \"0144ee283c5dce249016d656b9227deac06d0b8cd0903c3ecce11ed8790df6f2\"\n",
+          "current": "          \"sha256\": \"532a7747187673db91645926bec6db834a148f04f3da4990b64ec34ba309127a\"\n",
           "previous": "          \"sha256\": \"cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10\"\n",
           "start": 1418336
         },
@@ -13308,6 +13777,40 @@
       "previousSha256": "530ac31818c6adc1ceced2747df22bb78328a450fefd3a3a982e0149eed4c5c2"
     },
     {
+      "currentSha256": "eb5159cb970f6f1c44938b83e6e77dad0fedc6a47b602c82503036a01ba308fd",
+      "edits": [
+        {
+          "current": "The [guide screenshots](../../docs/javascript-typescript.md#read-the-constraints-in-your-editor) use Monaco 0.52.2 and the installed declarations. The separate policy example covers generated record links and cleanup. After [installing the policy archives](../../demos/lean-policy/README.md), run `node integrations/guarantees/check-native-help.mjs /path/to/consumer` from the repository root. The script checks that TypeScript suggests `evaluate` after `ev` in the import and that the suggestion matches the hover text. It also checks signature help and the instructions for releasing the result of `prepare`.\n",
+          "previous": "The [guide screenshots](../../docs/javascript-typescript.md#read-the-constraints-in-your-editor) use Monaco 0.52.2 and the installed declarations. The separate policy example covers generated record links and cleanup. After [installing the policy archives](../../demos/lean-policy/README.md), run `node integrations/guarantees/check-native-help.mjs /path/to/consumer` from the repository root. The script reads TypeScript’s quick info and signature help without an overlay.\n",
+          "start": 684
+        }
+      ],
+      "path": "integrations/guarantees/README.md",
+      "previousSha256": "df301ad7145f592642fefee53e899af3088ea383b2640994e210907e6ba4eb13"
+    },
+    {
+      "currentSha256": "c0744f6ddbcc1827cc204d5dc5329188f5122f284ed027cb8355441b112deb9e",
+      "edits": [
+        {
+          "current": "\t// Request completion after the first two letters of the named import.\n\tconst cursor = code.indexOf(\"evaluate\") + \"ev\".length;\n\tconst suggestions = service.getCompletionsAtPosition(file, cursor, {});\n\tassert.ok(suggestions?.entries.some(item => item.name === \"evaluate\" && item.kind === \"function\"));\n\tconst entry = service.getCompletionEntryDetails(file, cursor, \"evaluate\", {}, undefined, {}, undefined);\n",
+          "previous": "",
+          "start": 1327
+        },
+        {
+          "current": "\tassert.equal(show(entry?.documentation), doc);\n",
+          "previous": "",
+          "start": 1858
+        },
+        {
+          "current": "\tconsole.log(\"TypeScript\", ts.version, \"resolved installed policy autocomplete, hover, source, type links, lifetime, and signature help\");\n",
+          "previous": "\tconsole.log(\"TypeScript\", ts.version, \"resolved installed policy hover, source, type links, lifetime, and signature help\");\n",
+          "start": 3128
+        }
+      ],
+      "path": "integrations/guarantees/check-native-help.mjs",
+      "previousSha256": "e892a4c52feba36d709e0088ce523bbaf83122c2ec7760a83c0817bce81afe71"
+    },
+    {
       "currentSha256": "ea5b01cc77fbdd6b7c6e6c57aaf02a2b1166e54187b625b0fca94c982dbab3a7",
       "edits": [
         {
@@ -14486,7 +14989,7 @@
       "previousSha256": "effe7dd95d9a0a1cc3b06c12605b88baa4b517a8cea26ab50dc9069341e210e4"
     },
     {
-      "currentSha256": "6891cfb4d0019617aff49f20e7141af24e13ef4e89b2d8ee8e84d858c5c49416",
+      "currentSha256": "f25456469f3e198c503c09be499b9fdbdee94cfdf57912d94643a7c4735043c7",
       "edits": [
         {
           "current": "import { siteOrigin } from '../site/deployment.mjs';\n",
@@ -14519,24 +15022,24 @@
           "start": 4879
         },
         {
-          "current": "\tawait check(notice, digests[slug + '/LICENSE']);\n\tif(views)\n\t{\n\t\tawait check(join(root, 'demos/lean-yaml/Yaml.lean'), digests[slug + '/Yaml.lean']);\n\t\tfor(const file of ['YamlViews.lean', 'api.mjs', 'read-cache.mjs', 'lean-bridge.exports.json'])\n\t\t\tawait check(join(root, 'demos/lean-yaml/views', file), digests[slug + '/' + file]);\n\t}\n",
+          "current": "\tawait check(notice, digests[slug + '/LICENSE']);\n\tif(views)\n\t{\n\t\tawait check(join(root, 'demos/shared/view-scope.mjs'), digests[slug + '/view-scope.mjs']);\n\t\tawait check(join(root, 'demos/lean-yaml/Yaml.lean'), digests[slug + '/Yaml.lean']);\n\t\tfor(const file of ['YamlViews.lean', 'api.mjs', 'read-cache.mjs', 'lean-bridge.exports.json'])\n\t\t\tawait check(join(root, 'demos/lean-yaml/views', file), digests[slug + '/' + file]);\n\t}\n",
           "previous": "\tawait check(notice, digests['lean-yaml/LICENSE']);\n",
           "start": 5308
         },
         {
           "current": "\t\tconst file = target + '/' + slug + '.' + ext;\n",
           "previous": "\t\tconst file = target + '/lean-yaml.' + ext;\n",
-          "start": 5754
+          "start": 5847
         },
         {
           "current": "\t\tbase, revision, pages, navigation, demos, themeScript, analyticsScript\n",
           "previous": "\t\tbase, revision, pages, navigation, demos, themeScript\n",
-          "start": 18004
+          "start": 18097
         },
         {
           "current": "\tawait copyYamlDemo(false);\n\tawait copyYamlDemo(true);\n",
           "previous": "\tawait copyYamlDemo();\n",
-          "start": 19426
+          "start": 19519
         }
       ],
       "path": "site-smgen/build.mjs",
@@ -14761,6 +15264,23 @@
       "previousSha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
     },
     {
+      "currentSha256": "f2fe69ad4a0d60d467e55433eb64119d96611597607da61e8dcd53c57eb8fa9d",
+      "edits": [
+        {
+          "current": "  \"roadmap\": \"Explore current features, find editor support for your language, and see what’s coming for recursive types, dictionaries, and Views.\",\n",
+          "previous": "  \"roadmap\": \"See which Lean libraries you can try, how the TypeScript hover prototype works, and what remains before release.\",\n",
+          "start": 148
+        },
+        {
+          "current": "  \"contributing-cross-language\": \"Review cross-language acceptance tests and the design for recursive generic types, dictionary operations and live Views.\",\n",
+          "previous": "  \"contributing-cross-language\": \"Review the stages and acceptance criteria for supporting Lean exports across target languages.\",\n",
+          "start": 7710
+        }
+      ],
+      "path": "site-smgen/descriptions.json",
+      "previousSha256": "cbe54ce1aea2d455fc0ccdd878fcbc16d345447d6645690d0789d9bfeec82705"
+    },
+    {
       "currentSha256": "dea63273ab661cbd2f474f1e747e3041d5fffb9e516d3d0cbe5357d2495637fc",
       "edits": [
         {
@@ -14795,6 +15315,18 @@
       ],
       "path": "site-smgen/templates/page.smgen.php",
       "previousSha256": "21497f4f8c24225cc331271b21f62c4dbd149ed931d87b2a97eddd3041cbe160"
+    },
+    {
+      "currentSha256": "37558d92d7702104b8a6a78651b1f80a6709dd155cab2c5547482cc07b6a72b4",
+      "edits": [
+        {
+          "current": "The [roadmap](../docs/roadmap.md) explains what readers can use today, what they can try experimentally, and what may change. Link to language guides for examples and keep build logs and test counts in the evidence records. Describe the feature or constraint directly. Readers should never need an internal task number, a developer’s name, or a chat transcript to understand a guide.\n\nKeep the details a reader needs to make a choice. For example, a guide that recommends retaining a child View should explain which owner can close, which session must remain open, and when a snapshot would be simpler. In a worked example, include enough setup to run it and the result the reader can check. Link to a longer procedure when the setup would interrupt the explanation.\n\n",
+          "previous": "",
+          "start": 4381
+        }
+      ],
+      "path": "site/README.md",
+      "previousSha256": "3281ece83bd5bf602246e57320cd3fea936c7343fe1f033827e63524211e41b9"
     },
     {
       "currentSha256": "db092d1c7c5350ddf146909bc883fddca1ea1766298004c8ad3925f4dda2d946",
@@ -14909,7 +15441,7 @@
       "previousSha256": "3ba6b35f16486b89e80c9e161824a630ef84a83dabd6e3211dcf184fd217c494"
     },
     {
-      "currentSha256": "270871b859c1c128be9895c42ff7662020e41897949ee98d4f9e7a8908b00094",
+      "currentSha256": "5e42a63ec27a9fbfcbbacee109996ba284c1e14617a955efa38c03e5d3438baa",
       "edits": [
         {
           "current": "\t// Both browser packages must use the same dumper and anchor lookup implementation.\n\tconst pilot = JSON.parse(await read('site-smgen/constraints/bundle/lean-yaml-pilot/runtime/package-info.json'));\n\tfor(const name of ['Output/Dump', 'Parser/AnchorIndex'])\n\t{\n\t\tconst path = '/L4YAML/' + name + '.lean';\n\t\tassert.match(record.digests[slug + path], /^[0-9a-f]{64}$/u);\n\t\tassert.equal(record.digests[slug + path], pilot.digests['lean-yaml-pilot' + path]);\n\t}\n\tfor(const [path, file] of [['demos/' + slug, '../../integrations/l4yaml/'], ['integrations/l4yaml', './']])\n\t\tassert.ok(String(await read(path + '/stage.mjs')).includes('from \"' + file + 'stage-source.mjs\"'));\n",
@@ -14927,13 +15459,37 @@
           "start": 9706
         },
         {
-          "current": "\ntest('the YAML View companion shares upstream sources and runtime with the typed package', async () => {\n\tconst prefix = slug + '-views/';\n\tconst demo = 'demos/' + slug + '/views/';\n\tconst bundle = 'site-smgen/constraints/bundle/' + slug + '/views/';\n\tconst views = JSON.parse(await read(demo + 'package-info.json'));\n\tassert.equal(views.name, '@lean-bridge/yaml-views');\n\tassert.deepEqual(views, JSON.parse(await read(bundle + 'package-info.json')));\n\tassert.match(views.receipt, /^[0-9a-f]{64}$/u);\n\tfor(const [file, expected] of Object.entries(record.digests))\n\t{\n\t\tif(file.startsWith('shared/')) assert.equal(views.digests[file], expected, file);\n\t\tif(file.startsWith(slug + '/L4YAML/') || file === slug + '/Yaml.lean')\n\t\t\tassert.equal(views.digests[prefix + file.slice(slug.length + 1)], expected, file);\n\t}\n\tfor(const file of ['YamlViews.lean', 'lean-bridge.exports.json', 'api.mjs'])\n\t\tassert.equal(sha256(await read(demo + file)), views.digests[prefix + file], file);\n\tfor(const file of ['lean-yaml-views.mjs', 'lean-yaml-views.wasm'])\n\t\tassert.equal(sha256(await read(bundle + file)), views.digests[slug + '/views/' + file], file);\n});\n",
+          "current": "\ntest('the YAML View companion shares upstream sources and runtime with the typed package', async () => {\n\tconst prefix = slug + '-views/';\n\tconst demo = 'demos/' + slug + '/views/';\n\tconst bundle = 'site-smgen/constraints/bundle/' + slug + '/views/';\n\tconst views = JSON.parse(await read(demo + 'package-info.json'));\n\tassert.equal(views.name, '@lean-bridge/yaml-views');\n\tassert.deepEqual(views, JSON.parse(await read(bundle + 'package-info.json')));\n\tassert.match(views.receipt, /^[0-9a-f]{64}$/u);\n\tfor(const [file, expected] of Object.entries(record.digests))\n\t{\n\t\tif(file.startsWith('shared/')) assert.equal(views.digests[file], expected, file);\n\t\tif(file.startsWith(slug + '/L4YAML/') || file === slug + '/Yaml.lean')\n\t\t\tassert.equal(views.digests[prefix + file.slice(slug.length + 1)], expected, file);\n\t}\n\tassert.equal(sha256(await read('demos/shared/view-scope.mjs')), views.digests[prefix + 'view-scope.mjs']);\n\tfor(const file of ['YamlViews.lean', 'lean-bridge.exports.json', 'api.mjs', 'read-cache.mjs'])\n\t\tassert.equal(sha256(await read(demo + file)), views.digests[prefix + file], file);\n\tfor(const file of ['lean-yaml-views.mjs', 'lean-yaml-views.wasm'])\n\t\tassert.equal(sha256(await read(bundle + file)), views.digests[slug + '/views/' + file], file);\n});\n",
           "previous": "",
           "start": 11904
         }
       ],
       "path": "site/library-demo.test.mjs",
       "previousSha256": "ab7fa9866b4052f718d9f7f10da4f1d167d15c65d8343fb271f2d1d7e0d84501"
+    },
+    {
+      "currentSha256": "e6896aa555312b3f35ec426e28db3daeabdc854545301563c2cb91379cfb07c0",
+      "edits": [
+        {
+          "current": "`Char` works in npm parameter and result positions. Native and PHP-Wasm packages also support copied `Array Char`, nested arrays, and record fields. Both ordinary-source and compiler-checked reviewed contracts have [installed checks](../evidence/char-native-20260918.md). Java and Kotlin use integer code points rather than UTF-16 `char`; .NET uses `System.Text.Rune`. Each consumer page lists its host mapping. [Platform integers](../evidence/platform-words-20260918.md) work across all profiles. [C](../evidence/c-callables-20260918.md), [Perl](../evidence/perl-callables-20260918.md), [Python](../evidence/python-callables-20260918.md), [Ruby](../evidence/ruby-callables-20260919.md) and [Rust](../evidence/rust-callables-20260919.md) also have installed callable coverage for all nineteen primitives. Check the [type conversions in your language guide](../consume.md#choose-your-language) before using a primitive in a callback.\n",
+          "previous": "`Char` works in npm parameter and result positions. Native and PHP-Wasm packages also support copied `Array Char`, nested arrays, and record fields. Both ordinary-source and compiler-checked reviewed contracts have [installed checks](../evidence/char-native-20260918.md). Java and Kotlin use integer code points rather than UTF-16 `char`; .NET uses `System.Text.Rune`. Each consumer page lists its host mapping. [Platform integers](../evidence/platform-words-20260918.md) work across all profiles. [C](../evidence/c-callables-20260918.md), [Perl](../evidence/perl-callables-20260918.md), [Python](../evidence/python-callables-20260918.md), [Ruby](../evidence/ruby-callables-20260919.md) and [Rust](../evidence/rust-callables-20260919.md) also have installed callable coverage for all nineteen primitives. Other uncovered callable positions remain in VO1218.\n",
+          "start": 2566
+        }
+      ],
+      "path": "site/reference/types.md",
+      "previousSha256": "fa1d2bed349061c4d8f8a9d5a20dddb71620f3488add3e377f5ae975c13c127d"
+    },
+    {
+      "currentSha256": "7593912c6912b24a847ae40fcfbe0b94587c6492f205b543a43fc36c1ce32789",
+      "edits": [
+        {
+          "current": "\t\t\t, ownership: ['Ownership', 'Cleanup', 'Dispose', 'View', 'Views', 'View objects', 'Child View', 'Live Views']\n",
+          "previous": "\t\t\t, ownership: ['Ownership', 'Cleanup', 'Dispose']\n",
+          "start": 11131
+        }
+      ],
+      "path": "site/registry.mjs",
+      "previousSha256": "7c78c8ab33b5e8360b5818122a12e86704c0a00ac1a00c5561659ce3eda8f39b"
     },
     {
       "currentSha256": "137426acd46febddbaf16abf6fd41cfce2ebb3ad402ca8e9d1210bff7675cf97",
@@ -23233,6 +23789,23 @@
       ],
       "path": "tests/recursive-checked-records.test.mjs",
       "previousSha256": "432b87a8bdaf53a17faa5d84740844eda29262e0f43ccaf1674c56138fe02e10"
+    },
+    {
+      "currentSha256": "33956f53278278a1c62649ce706ef38de433f639af9494fce44f86926c2abe32",
+      "edits": [
+        {
+          "current": "/**\n * Extract the browser and solver examples from their sections of the ownership guide.\n *\n * @param markdown - Source of the ownership guide.\n */\nfunction ownershipExamples(markdown)\n{\n\tconst section = heading => {\n\t\tconst matches = markdown.split(/^## /mu).filter(part => part.startsWith(heading + '\\n'));\n\t\tassert.equal(matches.length, 1, heading);\n\t\tconst examples = blocks(matches[0], 'js');\n\t\tassert.equal(examples.length, 1, heading);\n\t\treturn examples[0];\n\t};\n\tconst browser = section('Browser View sessions');\n\tconst solver = section('Release a prepared solver');\n\tassert.deepEqual(blocks(markdown, 'js').sort(), [browser, solver].sort());\n\treturn { browser, solver };\n}\n\n// The installed browser suite runs this module in each engine with a real Wasm package.\ntest('the browser View example imports the installed package and parses as a module', async () => {\n\tconst { browser } = ownershipExamples(await text('docs/concepts/ownership.md'));\n\tassert.match(browser, /^import \\{ open \\} from [\"']@vo\\/browser-probe[\"'];/u);\n\tconst result = spawnSync(process.execPath, ['--input-type=module', '--check'], {\n\t\tcwd: root, input: browser, encoding: 'utf8', timeout: 30000\n\t});\n\tassert.ifError(result.error);\n\tassert.equal(result.status, 0, result.stderr);\n});\n\n",
+          "previous": "",
+          "start": 8381
+        },
+        {
+          "current": "\t\tif(name !== 'ownership') assert.equal(examples.length, 1);\n\t\tconst example = name === 'ownership' ? ownershipExamples(markdown).solver : examples[0];\n\t\tconst source = example.replace(/'\\.\\/(demos\\/[a-z-]+\\/runtime\\.mjs)'/gu,\n",
+          "previous": "\t\tassert.equal(examples.length, 1);\n\t\tconst source = examples[0].replace(/'\\.\\/(demos\\/[a-z-]+\\/runtime\\.mjs)'/gu,\n",
+          "start": 9985
+        }
+      ],
+      "path": "tests/reference-documentation.test.mjs",
+      "previousSha256": "a84234e0e724e16d178c1e1c0895d8bc0adcc8f1ed75951ce4129e8a01639f7a"
     },
     {
       "currentSha256": "cce0c2dba57b19fab0a4249bc98ef5f0f4625e9e88f1b853e31bb2e2b6079ecb",

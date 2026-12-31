@@ -1,0 +1,42 @@
+{
+  "route": "ordinary",
+  "approvals": {
+    "ticket": "0e70f187641a297e397653cdca715d48f65f89e6e7164a89db3d9e75aad1d5c4",
+    "yaml": "7a3180dd2e9a4c8dc0e678af9cb730d94fdefc8ce28a7026ac1794e4a6b5816e"
+  },
+  "denied": [
+    "ticket/base-as-companion",
+    "ticket/unknown-schema",
+    "ticket/direction",
+    "ticket/anchor",
+    "ticket/type",
+    "ticket/missing-op",
+    "ticket/client.d.mts",
+    "ticket/client.mjs",
+    "ticket/index.d.mts",
+    "ticket/index.mjs",
+    "ticket/package.json",
+    "ticket/receipt.json",
+    "ticket/request.json",
+    "ticket/worker.mjs",
+    "yaml/base-as-companion",
+    "yaml/unknown-schema",
+    "yaml/direction",
+    "yaml/anchor",
+    "yaml/type",
+    "yaml/missing-op",
+    "yaml/client.d.mts",
+    "yaml/client.mjs",
+    "yaml/index.d.mts",
+    "yaml/index.mjs",
+    "yaml/package.json",
+    "yaml/receipt.json",
+    "yaml/request.json",
+    "yaml/worker.mjs",
+    "@vo/browser-runtime/extra",
+    "@lean-bridge/runtime/extra",
+    "@vo/ticket-browser/extra",
+    "@vo/yaml-browser/extra",
+    "foreign-route"
+  ]
+}

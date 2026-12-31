@@ -1,0 +1,4682 @@
+[
+  {
+    "canonical": [
+      "ok",
+      "{\"services\": {\"web\": {\"image\": \"nginx:1.27\", \"ports\": [\"8080:80\"], \"environment\": {\"DEBUG\": \"false\", \"WORKERS\": \"4\"}, \"depends_on\": [\"db\"]}, \"db\": {\"image\": \"postgres:17\"}}, \"volumes\": {\"data\": {}}}"
+    ],
+    "input": "services:\n  web:\n    image: \"nginx:1.27\"\n    ports:\n      - \"8080:80\"\n    environment:\n      DEBUG: \"false\"\n      WORKERS: 4\n    depends_on: [db]\n  db:\n    image: postgres:17\nvolumes:\n  data: {}\n",
+    "normalize": [
+      "ok",
+      "services:\n  web:\n    image: nginx:1.27\n    ports:\n      - 8080:80\n    environment:\n      DEBUG: \"false\"\n      WORKERS: 4\n    depends_on: [db]\n  db:\n    image: postgres:17\nvolumes:\n  data: {}"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "services",
+              {
+                "map": [
+                  [
+                    "web",
+                    {
+                      "map": [
+                        [
+                          "image",
+                          "nginx:1.27"
+                        ],
+                        [
+                          "ports",
+                          [
+                            "8080:80"
+                          ]
+                        ],
+                        [
+                          "environment",
+                          {
+                            "map": [
+                              [
+                                "DEBUG",
+                                "false"
+                              ],
+                              [
+                                "WORKERS",
+                                {
+                                  "int": "4"
+                                }
+                              ]
+                            ]
+                          }
+                        ],
+                        [
+                          "depends_on",
+                          [
+                            "db"
+                          ]
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    "db",
+                    {
+                      "map": [
+                        [
+                          "image",
+                          "postgres:17"
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "volumes",
+              {
+                "map": [
+                  [
+                    "data",
+                    {
+                      "map": []
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"name\": \"CI\", \"on\": {\"push\": {\"branches\": [\"main\"]}}, \"jobs\": {\"test\": {\"runs-on\": \"ubuntu-24.04\", \"steps\": [{\"uses\": \"actions/checkout@v6\"}, {\"name\": \"Run\", \"run\": \"set -euo pipefail\\nnpm test\\n\"}, {\"name\": \"Note\", \"run\": \"folded text continues here\\n\"}]}}}"
+    ],
+    "input": "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v6\n      - name: Run\n        run: |\n          set -euo pipefail\n          npm test\n      - name: Note\n        run: >\n          folded text\n          continues here\n",
+    "normalize": [
+      "ok",
+      "name: CI\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-24.04\n    steps:\n      -\n        uses: actions/checkout@v6\n      -\n        name: Run\n        run: |\n          set -euo pipefail\n          npm test\n\n      -\n        name: Note\n        run: >\n          folded text continues here\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "name",
+              "CI"
+            ],
+            [
+              "on",
+              {
+                "map": [
+                  [
+                    "push",
+                    {
+                      "map": [
+                        [
+                          "branches",
+                          [
+                            "main"
+                          ]
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "jobs",
+              {
+                "map": [
+                  [
+                    "test",
+                    {
+                      "map": [
+                        [
+                          "runs-on",
+                          "ubuntu-24.04"
+                        ],
+                        [
+                          "steps",
+                          [
+                            {
+                              "map": [
+                                [
+                                  "uses",
+                                  "actions/checkout@v6"
+                                ]
+                              ]
+                            },
+                            {
+                              "map": [
+                                [
+                                  "name",
+                                  "Run"
+                                ],
+                                [
+                                  "run",
+                                  "set -euo pipefail\nnpm test\n"
+                                ]
+                              ]
+                            },
+                            {
+                              "map": [
+                                [
+                                  "name",
+                                  "Note"
+                                ],
+                                [
+                                  "run",
+                                  "folded text continues here\n"
+                                ]
+                              ]
+                            }
+                          ]
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"apiVersion\": \"v1\", \"kind\": \"ConfigMap\", \"metadata\": {\"name\": \"app\"}, \"data\": {\"app.conf\": \"listen 80;\\nserver_name example.test;\\n\", \"mode\": \"production\"}}"
+    ],
+    "input": "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app\ndata:\n  app.conf: |\n    listen 80;\n    server_name example.test;\n  mode: production\n",
+    "normalize": [
+      "ok",
+      "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: app\ndata:\n  app.conf: |\n    listen 80;\n    server_name example.test;\n\n  mode: production"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "apiVersion",
+              "v1"
+            ],
+            [
+              "kind",
+              "ConfigMap"
+            ],
+            [
+              "metadata",
+              {
+                "map": [
+                  [
+                    "name",
+                    "app"
+                  ]
+                ]
+              }
+            ],
+            [
+              "data",
+              {
+                "map": [
+                  [
+                    "app.conf",
+                    "listen 80;\nserver_name example.test;\n"
+                  ],
+                  [
+                    "mode",
+                    "production"
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"count\": \"42\", \"ratio\": \"3.14\", \"hex\": \"0x1F\", \"enabled\": \"true\", \"nothing\": \"null\", \"empty\": \"~\", \"country\": \"NO\", \"port\": \"8080\", \"version\": \"1.10\", \"limit\": \".inf\"}"
+    ],
+    "input": "count: 42\nratio: 3.14\nhex: 0x1F\nenabled: true\nnothing: null\nempty: ~\ncountry: NO\nport: \"8080\"\nversion: 1.10\nlimit: .inf\n",
+    "normalize": [
+      "ok",
+      "count: 42\nratio: 3.14\nhex: 0x1F\nenabled: \"true\"\nnothing: \"null\"\nempty: \"~\"\ncountry: \"NO\"\nport: \"8080\"\nversion: 1.10\nlimit: .inf"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "count",
+              {
+                "int": "42"
+              }
+            ],
+            [
+              "ratio",
+              {
+                "float": "4614253070214989087"
+              }
+            ],
+            [
+              "hex",
+              {
+                "int": "31"
+              }
+            ],
+            [
+              "enabled",
+              true
+            ],
+            [
+              "nothing",
+              null
+            ],
+            [
+              "empty",
+              null
+            ],
+            [
+              "country",
+              "NO"
+            ],
+            [
+              "port",
+              "8080"
+            ],
+            [
+              "version",
+              {
+                "float": "4607632778762754458"
+              }
+            ],
+            [
+              "limit",
+              {
+                "float": "inf"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"defaults\": {\"retries\": \"3\", \"timeout\": \"30\"}, \"staging\": {\"retries\": \"3\", \"timeout\": \"30\"}, \"production\": {\"retries\": \"5\", \"timeout\": \"30\"}}"
+    ],
+    "input": "defaults: &defaults\n  retries: 3\n  timeout: 30\nstaging: *defaults\nproduction:\n  retries: 5\n  timeout: 30\n",
+    "normalize": [
+      "ok",
+      "defaults:\n  retries: 3\n  timeout: 30\nstaging:\n  retries: 3\n  timeout: 30\nproduction:\n  retries: 5\n  timeout: 30"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "defaults",
+              {
+                "map": [
+                  [
+                    "retries",
+                    {
+                      "int": "3"
+                    }
+                  ],
+                  [
+                    "timeout",
+                    {
+                      "int": "30"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "staging",
+              {
+                "map": [
+                  [
+                    "retries",
+                    {
+                      "int": "3"
+                    }
+                  ],
+                  [
+                    "timeout",
+                    {
+                      "int": "30"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              "production",
+              {
+                "map": [
+                  [
+                    "retries",
+                    {
+                      "int": "5"
+                    }
+                  ],
+                  [
+                    "timeout",
+                    {
+                      "int": "30"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "---\n{\"name\": \"first\"}\n---\n{\"name\": \"second\"}\n"
+    ],
+    "input": "---\nname: first\n---\nname: second\n",
+    "normalize": [
+      "ok",
+      "---\nname: first\n---\nname: second\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "name",
+              "first"
+            ]
+          ]
+        },
+        {
+          "map": [
+            [
+              "name",
+              "second"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"name\": \"bridge\", \"tags\": [\"lean\", \"yaml\"], \"stars\": \"12\", \"archived\": \"false\", \"license\": \"null\"}"
+    ],
+    "input": "{\"name\": \"bridge\", \"tags\": [\"lean\", \"yaml\"], \"stars\": 12, \"archived\": false, \"license\": null}\n",
+    "normalize": [
+      "ok",
+      "{name: bridge, tags: [lean, yaml], stars: 12, archived: \"false\", license: \"null\"}"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "name",
+              "bridge"
+            ],
+            [
+              "tags",
+              [
+                "lean",
+                "yaml"
+              ]
+            ],
+            [
+              "stars",
+              {
+                "int": "12"
+              }
+            ],
+            [
+              "archived",
+              false
+            ],
+            [
+              "license",
+              null
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ],
+    "input": "tasks: [lint, test\n",
+    "normalize": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ],
+    "parse": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "tab character in indentation at line 1, column 0"
+    ],
+    "input": "tasks:\n\t- lint\n",
+    "normalize": [
+      "error",
+      "tab character in indentation at line 1, column 0"
+    ],
+    "parse": [
+      "error",
+      "tab character in indentation at line 1, column 0"
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ],
+    "input": "base: &base [a, b]\ncopy: *missing\n",
+    "normalize": [
+      "error",
+      "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ],
+    "parse": [
+      "error",
+      "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "the stream holds 490329064 values once aliases are copied; this package builds at most 2048"
+    ],
+    "input": "a0: &a0 [x, x, x, x, x, x, x, x, x]\na1: &a1 [*a0, *a0, *a0, *a0, *a0, *a0, *a0, *a0, *a0]\na2: &a2 [*a1, *a1, *a1, *a1, *a1, *a1, *a1, *a1, *a1]\na3: &a3 [*a2, *a2, *a2, *a2, *a2, *a2, *a2, *a2, *a2]\na4: &a4 [*a3, *a3, *a3, *a3, *a3, *a3, *a3, *a3, *a3]\na5: &a5 [*a4, *a4, *a4, *a4, *a4, *a4, *a4, *a4, *a4]\na6: &a6 [*a5, *a5, *a5, *a5, *a5, *a5, *a5, *a5, *a5]\na7: &a7 [*a6, *a6, *a6, *a6, *a6, *a6, *a6, *a6, *a6]\na8: &a8 [*a7, *a7, *a7, *a7, *a7, *a7, *a7, *a7, *a7]\n",
+    "normalize": [
+      "error",
+      "the stream holds 490329064 values once aliases are copied; this package builds at most 2048"
+    ],
+    "parse": [
+      "error",
+      "the stream holds 490329064 values once aliases are copied; this package builds at most 2048"
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"tasks\": [\"lint\", \"test\"]}"
+    ],
+    "input": "tasks: [lint, test]\n",
+    "normalize": [
+      "ok",
+      "tasks: [lint, test]"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "tasks",
+              [
+                "lint",
+                "test"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"tasks\": [\"lint\", \"test\"]}"
+    ],
+    "input": "tasks:\n  - lint\n  - test\n",
+    "normalize": [
+      "ok",
+      "tasks:\n  - lint\n  - test"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "tasks",
+              [
+                "lint",
+                "test"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ],
+    "input": "tasks: [lint, test\n",
+    "normalize": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ],
+    "parse": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"base\": [\"a\", \"b\"], \"copy\": [\"a\", \"b\"]}"
+    ],
+    "input": "base: &base [a, b]\ncopy: *base\n",
+    "normalize": [
+      "ok",
+      "base: [a, b]\ncopy: [a, b]"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "base",
+              [
+                "a",
+                "b"
+              ]
+            ],
+            [
+              "copy",
+              [
+                "a",
+                "b"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ],
+    "input": "base: &base [a, b]\ncopy: *missing\n",
+    "normalize": [
+      "error",
+      "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ],
+    "parse": [
+      "error",
+      "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"label\": \"ship\"}"
+    ],
+    "input": "label: ship # today\n",
+    "normalize": [
+      "ok",
+      "label: ship"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "label",
+              "ship"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"label\": \"ship # today\"}"
+    ],
+    "input": "label: \"ship # today\"\n",
+    "normalize": [
+      "ok",
+      "label: \"ship # today\""
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "label",
+              "ship # today"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"one\""
+    ],
+    "input": "---\none\n",
+    "normalize": [
+      "ok",
+      "one"
+    ],
+    "parse": [
+      "ok",
+      [
+        "one"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "---\n\"one\"\n---\n\"two\"\n"
+    ],
+    "input": "---\none\n---\ntwo\n",
+    "normalize": [
+      "ok",
+      "---\none\n---\ntwo\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "one",
+        "two"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      ""
+    ],
+    "input": "",
+    "normalize": [
+      "ok",
+      ""
+    ],
+    "parse": [
+      "ok",
+      []
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"a\": \"123\", \"b\": \"7\", \"c\": \"thing\", \"d\": \"3\", \"e\": \"1\", \"f\": \"true\", \"g\": \"\"}"
+    ],
+    "input": "a: !!str 123\nb: !!int \"7\"\nc: !custom thing\nd: !!int 3\ne: !!float 1\nf: !!bool \"true\"\ng: !!null \"\"\n",
+    "normalize": [
+      "ok",
+      "a: !!str 123\nb: !!int 7\nc: !custom thing\nd: 3\ne: !!float 1\nf: !!bool \"true\"\ng: !!null \"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "a",
+              "123"
+            ],
+            [
+              "b",
+              {
+                "int": "7"
+              }
+            ],
+            [
+              "c",
+              "thing"
+            ],
+            [
+              "d",
+              {
+                "int": "3"
+              }
+            ],
+            [
+              "e",
+              {
+                "float": "4607182418800017408"
+              }
+            ],
+            [
+              "f",
+              true
+            ],
+            [
+              "g",
+              null
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"3\""
+    ],
+    "input": "!!int 3\n",
+    "normalize": [
+      "ok",
+      "3"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "int": "3"
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"a\": \"1\", \"b\": \"1\", \"c\": \"true\", \"d\": \"true\", \"e\": \"~\", \"f\": \"2\", \"g\": \"3\", \"h\": \"1.5\", \"i\": \"NO\", \"1\": \"key\", \"j\": \"6.02e23\", \"k\": \"1e-7\", \"l\": \"0x1F\", \"m\": \"0o14\", \"n\": \"-.inf\", \"o\": \".nan\"}"
+    ],
+    "input": "a: 1\nb: \"1\"\nc: true\nd: 'true'\ne: ~\nf: !!str 2\ng: !!int \"3\"\nh: 1.5\ni: NO\n1: key\nj: 6.02e23\nk: 1e-7\nl: 0x1F\nm: 0o14\nn: -.inf\no: .nan\n",
+    "normalize": [
+      "ok",
+      "a: 1\nb: \"1\"\nc: \"true\"\nd: \"true\"\ne: \"~\"\nf: !!str 2\ng: !!int 3\nh: 1.5\ni: \"NO\"\n1: key\nj: 6.02e23\nk: 1e-7\nl: 0x1F\nm: 0o14\nn: -.inf\no: .nan"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "a",
+              {
+                "int": "1"
+              }
+            ],
+            [
+              "b",
+              "1"
+            ],
+            [
+              "c",
+              true
+            ],
+            [
+              "d",
+              "true"
+            ],
+            [
+              "e",
+              null
+            ],
+            [
+              "f",
+              "2"
+            ],
+            [
+              "g",
+              {
+                "int": "3"
+              }
+            ],
+            [
+              "h",
+              {
+                "float": "4609434218613702656"
+              }
+            ],
+            [
+              "i",
+              "NO"
+            ],
+            [
+              "1",
+              "key"
+            ],
+            [
+              "j",
+              {
+                "float": "4962930089146241889"
+              }
+            ],
+            [
+              "k",
+              {
+                "float": "4502148214488346440"
+              }
+            ],
+            [
+              "l",
+              {
+                "int": "31"
+              }
+            ],
+            [
+              "m",
+              {
+                "int": "12"
+              }
+            ],
+            [
+              "n",
+              {
+                "float": "-inf"
+              }
+            ],
+            [
+              "o",
+              {
+                "float": "nan"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{[\"a\", \"b\"]: \"pair\"}"
+    ],
+    "input": "? - a\n  - b\n: pair\n",
+    "normalize": [
+      "ok",
+      "[a, b]: pair"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              [
+                "a",
+                "b"
+              ],
+              "pair"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{[\"a\", \"b\"]: \"pair\"}"
+    ],
+    "input": "? [a, b]\n: pair\n",
+    "normalize": [
+      "ok",
+      "[a, b]: pair"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              [
+                "a",
+                "b"
+              ],
+              "pair"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"line1\\nline2\\n\": \"v\"}"
+    ],
+    "input": "? |\n  line1\n  line2\n: v\n",
+    "normalize": [
+      "ok",
+      "\"line1\\nline2\\n\": v"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "line1\nline2\n",
+              "v"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"one two\\n\": \"v\"}"
+    ],
+    "input": "? >\n  one\n  two\n: v\n",
+    "normalize": [
+      "ok",
+      "\"one two\\n\": v"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "one two\n",
+              "v"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"a\\nb\": \"v\"}"
+    ],
+    "input": "\"a\\nb\": v\n",
+    "normalize": [
+      "ok",
+      "\"a\\nb\": v"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "a\nb",
+              "v"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "[{[\"a\", \"b\"]: \"pair\"}]"
+    ],
+    "input": "- ? - a\n    - b\n  : pair\n",
+    "normalize": [
+      "ok",
+      "-\n  [a, b]: pair"
+    ],
+    "parse": [
+      "ok",
+      [
+        [
+          {
+            "map": [
+              [
+                [
+                  "a",
+                  "b"
+                ],
+                "pair"
+              ]
+            ]
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{[\"a\"]: [\"x\", \"y\"]}"
+    ],
+    "input": "? - a\n: - x\n  - y\n",
+    "normalize": [
+      "ok",
+      "[a]:\n  - x\n  - y"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              [
+                "a"
+              ],
+              [
+                "x",
+                "y"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      ""
+    ],
+    "input": "",
+    "normalize": [
+      "ok",
+      ""
+    ],
+    "parse": [
+      "ok",
+      []
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"hello\""
+    ],
+    "input": "hello\n",
+    "normalize": [
+      "ok",
+      "hello"
+    ],
+    "parse": [
+      "ok",
+      [
+        "hello"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"build\": {\"tasks\": [\"lint\", \"test\"], \"jobs\": \"2\"}}"
+    ],
+    "input": "build:\n  tasks:\n    - lint\n    - test\n  jobs: 2\n",
+    "normalize": [
+      "ok",
+      "build:\n  tasks:\n    - lint\n    - test\n  jobs: 2"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "build",
+              {
+                "map": [
+                  [
+                    "tasks",
+                    [
+                      "lint",
+                      "test"
+                    ]
+                  ],
+                  [
+                    "jobs",
+                    {
+                      "int": "2"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"greeting\": \"Bonjour, 世界\"}"
+    ],
+    "input": "greeting: \"Bonjour, 世界\"\n",
+    "normalize": [
+      "ok",
+      "greeting: \"Bonjour, 世界\""
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "greeting",
+              "Bonjour, 世界"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"roles\": [\"read\", \"write\"]}"
+    ],
+    "input": "# input\nroles: [read, write]\n",
+    "normalize": [
+      "ok",
+      "roles: [read, write]"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "roles",
+              [
+                "read",
+                "write"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"note\": \"one\\ntwo\\n\"}"
+    ],
+    "input": "note: |\n  one\n  two\n",
+    "normalize": [
+      "ok",
+      "note: |\n  one\n  two\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "note",
+              "one\ntwo\n"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"base\": [\"a\", \"b\"], \"copy\": [\"a\", \"b\"]}"
+    ],
+    "input": "base: &base [a, b]\ncopy: *base\n",
+    "normalize": [
+      "ok",
+      "base: [a, b]\ncopy: [a, b]"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "base",
+              [
+                "a",
+                "b"
+              ]
+            ],
+            [
+              "copy",
+              [
+                "a",
+                "b"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ],
+    "input": "tasks: [lint, test\n",
+    "normalize": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ],
+    "parse": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "under-indented continuation line in double-quoted scalar at line 1"
+    ],
+    "input": "name: \"unfinished\n",
+    "normalize": [
+      "error",
+      "under-indented continuation line in double-quoted scalar at line 1"
+    ],
+    "parse": [
+      "error",
+      "under-indented continuation line in double-quoted scalar at line 1"
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "unknown escape '\\q' at line 0"
+    ],
+    "input": "name: \"\\q\"\n",
+    "normalize": [
+      "error",
+      "unknown escape '\\q' at line 0"
+    ],
+    "parse": [
+      "error",
+      "unknown escape '\\q' at line 0"
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "---\n\"one\"\n---\n\"two\"\n"
+    ],
+    "input": "---\none\n---\ntwo\n",
+    "normalize": [
+      "ok",
+      "---\none\n---\ntwo\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "one",
+        "two"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "undefined alias '*missing' at line 0, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ],
+    "input": "copy: *missing\n",
+    "normalize": [
+      "error",
+      "undefined alias '*missing' at line 0, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ],
+    "parse": [
+      "error",
+      "undefined alias '*missing' at line 0, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"tasks\": [\"lint\", \"test\"]}"
+    ],
+    "input": "tasks: [lint, test]\n",
+    "normalize": [
+      "ok",
+      "tasks: [lint, test]"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "tasks",
+              [
+                "lint",
+                "test"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"tasks\": [\"lint\", \"test\"]}"
+    ],
+    "input": "tasks:\n  - lint\n  - test\n",
+    "normalize": [
+      "ok",
+      "tasks:\n  - lint\n  - test"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "tasks",
+              [
+                "lint",
+                "test"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ],
+    "input": "tasks: [lint, test\n",
+    "normalize": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ],
+    "parse": [
+      "error",
+      "under-indented continuation line in L4YAML.ScalarStyle.plain scalar at line 1"
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"base\": [\"a\", \"b\"], \"copy\": [\"a\", \"b\"]}"
+    ],
+    "input": "base: &base [a, b]\ncopy: *base\n",
+    "normalize": [
+      "ok",
+      "base: [a, b]\ncopy: [a, b]"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "base",
+              [
+                "a",
+                "b"
+              ]
+            ],
+            [
+              "copy",
+              [
+                "a",
+                "b"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "error",
+      "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ],
+    "input": "base: &base [a, b]\ncopy: *missing\n",
+    "normalize": [
+      "error",
+      "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ],
+    "parse": [
+      "error",
+      "undefined alias '*missing' at line 1, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"label\": \"ship\"}"
+    ],
+    "input": "label: ship # today\n",
+    "normalize": [
+      "ok",
+      "label: ship"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "label",
+              "ship"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"label\": \"ship # today\"}"
+    ],
+    "input": "label: \"ship # today\"\n",
+    "normalize": [
+      "ok",
+      "label: \"ship # today\""
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "label",
+              "ship # today"
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"one\""
+    ],
+    "input": "---\none\n",
+    "normalize": [
+      "ok",
+      "one"
+    ],
+    "parse": [
+      "ok",
+      [
+        "one"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "---\n\"one\"\n---\n\"two\"\n"
+    ],
+    "input": "---\none\n---\ntwo\n",
+    "normalize": [
+      "ok",
+      "---\none\n---\ntwo\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "one",
+        "two"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      ""
+    ],
+    "input": "",
+    "normalize": [
+      "ok",
+      ""
+    ],
+    "parse": [
+      "ok",
+      []
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|\n\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|2\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|2\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|2\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|2\n\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\""
+    ],
+    "input": "|\n  text\n",
+    "normalize": [
+      "ok",
+      "|\n  text\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\""
+    ],
+    "input": "|\n  text\n\n",
+    "normalize": [
+      "ok",
+      "|\n  text\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\""
+    ],
+    "input": "|\n  text\n\n\n",
+    "normalize": [
+      "ok",
+      "|\n  text\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |\n\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2\n\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |\n  text\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: |\n  text\n\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |\n  text\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: |\n  text\n\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |\n  text\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: |\n  text\n\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|-\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|-\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|-\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|-\n\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|2-\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|2-\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|2-\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|2-\n\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\""
+    ],
+    "input": "|-\n  text\n",
+    "normalize": [
+      "ok",
+      "text"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\""
+    ],
+    "input": "|-\n  text\n\n",
+    "normalize": [
+      "ok",
+      "text"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\""
+    ],
+    "input": "|-\n  text\n\n\n",
+    "normalize": [
+      "ok",
+      "text"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |-\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |-\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |-\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |-\n\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2-\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2-\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2-\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2-\n\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\", \"after\": \"7\"}"
+    ],
+    "input": "v: |-\n  text\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: text\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\", \"after\": \"7\"}"
+    ],
+    "input": "v: |-\n  text\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: text\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\", \"after\": \"7\"}"
+    ],
+    "input": "v: |-\n  text\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: text\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|+\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\""
+    ],
+    "input": "|+\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\\n\""
+    ],
+    "input": "|+\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\\n\\n\""
+    ],
+    "input": "|+\n\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": "|2+\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\""
+    ],
+    "input": "|2+\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\\n\""
+    ],
+    "input": "|2+\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\\n\\n\""
+    ],
+    "input": "|2+\n\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\""
+    ],
+    "input": "|+\n  text\n",
+    "normalize": [
+      "ok",
+      "|\n  text\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\\n\""
+    ],
+    "input": "|+\n  text\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\\n\\n\""
+    ],
+    "input": "|+\n  text\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |+\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |+\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |+\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |+\n\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2+\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2+\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2+\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |2+\n\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |+\n  text\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: |\n  text\n\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |+\n  text\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: |+\n  text\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">\n\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">2\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">2\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">2\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">2\n\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\""
+    ],
+    "input": ">\n  text\n",
+    "normalize": [
+      "ok",
+      ">\n  text\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\""
+    ],
+    "input": ">\n  text\n\n",
+    "normalize": [
+      "ok",
+      ">\n  text\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\""
+    ],
+    "input": ">\n  text\n\n\n",
+    "normalize": [
+      "ok",
+      ">\n  text\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >\n\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2\n\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >\n  text\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: >\n  text\n\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >\n  text\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: >\n  text\n\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >\n  text\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: >\n  text\n\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">-\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">-\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">-\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">-\n\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">2-\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">2-\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">2-\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">2-\n\n\n\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\""
+    ],
+    "input": ">-\n  text\n",
+    "normalize": [
+      "ok",
+      "text"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\""
+    ],
+    "input": ">-\n  text\n\n",
+    "normalize": [
+      "ok",
+      "text"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\""
+    ],
+    "input": ">-\n  text\n\n\n",
+    "normalize": [
+      "ok",
+      "text"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >-\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >-\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >-\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >-\n\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2-\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2-\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2-\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2-\n\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\", \"after\": \"7\"}"
+    ],
+    "input": "v: >-\n  text\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: text\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\", \"after\": \"7\"}"
+    ],
+    "input": "v: >-\n  text\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: text\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\", \"after\": \"7\"}"
+    ],
+    "input": "v: >-\n  text\n\n\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: text\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">+\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\""
+    ],
+    "input": ">+\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\\n\""
+    ],
+    "input": ">+\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\\n\\n\""
+    ],
+    "input": ">+\n\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\""
+    ],
+    "input": ">2+\n",
+    "normalize": [
+      "ok",
+      "\"\""
+    ],
+    "parse": [
+      "ok",
+      [
+        ""
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\""
+    ],
+    "input": ">2+\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\\n\""
+    ],
+    "input": ">2+\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"\\n\\n\\n\""
+    ],
+    "input": ">2+\n\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "\n\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\""
+    ],
+    "input": ">+\n  text\n",
+    "normalize": [
+      "ok",
+      ">\n  text\n"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\\n\""
+    ],
+    "input": ">+\n  text\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "\"text\\n\\n\\n\""
+    ],
+    "input": ">+\n  text\n\n\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        "text\n\n\n"
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >+\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >+\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >+\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >+\n\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2+\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: \"\"\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              ""
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2+\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2+\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"\\n\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >2+\n\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "\n\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >+\n  text\nafter: 7\n",
+    "normalize": [
+      "ok",
+      "v: >\n  text\n\nafter: 7"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >+\n  text\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  {
+    "canonical": [
+      "ok",
+      "{\"v\": \"text\\n\\n\\n\", \"after\": \"7\"}"
+    ],
+    "input": "v: >+\n  text\n\n\nafter: 7\n",
+    "normalize": [
+      "error",
+      "written text reads back with different content"
+    ],
+    "parse": [
+      "ok",
+      [
+        {
+          "map": [
+            [
+              "v",
+              "text\n\n\n"
+            ],
+            [
+              "after",
+              {
+                "int": "7"
+              }
+            ]
+          ]
+        }
+      ]
+    ]
+  }
+]

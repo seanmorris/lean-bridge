@@ -1,0 +1,907 @@
+{
+  "route": "reviewed",
+  "wordBits": 32,
+  "identities": {
+    "PROBE_ID": "17383869e68db1b141a15d6522eafc58e46d633f26d2aa5fc24d63e3c0e8b7e3",
+    "VO_COMPONENT": "70dc7e643802185747bebb98b7104cff94ed6d2100e838ab8bbe2c57473ed278"
+  },
+  "widerIdentities": {
+    "PROBE_ID": "fb1daf7f652a63e50151a9aadddf21560ff49e0fa468346f8e8689b9e7aff79b",
+    "VO_COMPONENT": "4c188587d581466a5b86b9792603fa01dea3a7a2567aee7f970c5ca36e180fa8"
+  },
+  "package": {
+    "include/probe-graph-types.h": "9c72b9d444a022441e2bf0789a2d7c265ede0b2567db3a0cb47e5a79bc10d896",
+    "include/probe-graph.h": "947e081c03d5e7cc129a61815777345dd70b756da9babc69983e052010c8090a",
+    "include/probe.h": "0c422a1de67a714655fbb76fb463d7a163ce5705abbd3e5ea4e99f0a43f870b8",
+    "include/views.h": "1fd95c57d5e63e8c25e0d8b801c4c21b200b8c6b9299c9a7b33c54b2ede1c992",
+    "lib/liblean_bridge_php_wasm_copied_bfabeb0c83b6bbdcdff5.so": "22c4c80a49b24149c762ee4c5736862bf2a676ac5387d3534eb1cd4738b5d650",
+    "lib/libvo_graph.so": "169daebf9396de55c72cb34a87f815831a98cff947a323d8b1fe0b9e97cf41dc",
+    "lib/php8.4-vo_copies.so": "c0c6ebd7fb732f64ac54ddcd962941d5e1da0e9a7f7d7ad4dd0694587d0a50f5",
+    "lib/php8.4-vo_views.so": "c465556af42117bb9d059d447822f8ba9db7edc7ebbdfcdb7beb01a2802c8b6a"
+  },
+  "sources": {
+    "client/Vo.php": "31dc47d8650e5918683798f2489dd4c2d791ce156c1e56dc1a17d94958597ec3",
+    "callers/integers.php": "4a8ccbe547b2010cf4d818bfee526d449e6e38e2f3fe835aea3d970610f2dda2",
+    "callers/layout.php": "2753c38249e711c3f4e96f807b7bdb159cd5e9a1d4e5bbb4cc8b21e7c1cc3e2b",
+    "callers/loading.php": "cb364a6c23eb03f5a313a2053ce213c522330cf762875c5e7c25527d8704d822",
+    "callers/alone.php": "4fcfec9e5eda2baf3e337424d06a3fb4ee1c57db199092fee21f4d853ad0167c",
+    "callers/faults.php": "52b88278609f7d9bf4ae375af19fe84c9a4ad00339141566468f13169839c479",
+    "callers/after.php": "018e75e3602176f30d76c03709dacc2ae62ad829f00a53324e83001c49c7f732",
+    "callers/facts.php": "668b27da9b1ec89132281a2a6f1bd9e08500e916b62606f4978d322dc8540ecf",
+    "suites.mjs": "773ff94b83f37e9ef226f218cb828b93d3633f9fa5dfb9b8d218b24eeb02ee2a",
+    "vowasm.c": "0cd4b482e7bea72c670c280ca0b723fc3085efc7db8391a824cd43f77da6f062",
+    "generate.mjs": "14053b870599dec6616366e4fe7aa50db52b6e199b9eddb4cfbaf2128c6eb5ec",
+    "lower32.mjs": "ab6c04c820c5977e962a5a376436b86f15fdc36b5fb80ee9da2627148c82463f",
+    "build.sh": "7bc171242381e46dab429d513117f478b09f754912998ca61cc982a223833f6a"
+  },
+  "derived": {
+    "Check.php": {
+      "differences": 2,
+      "sha256": "6a8005685660fa8ad754f7f05bea87f602e941f5e6180c4c116db9441999fdb8"
+    },
+    "copies.php": {
+      "differences": 9,
+      "sha256": "e90d39a5061d4b45ef26307c5481c4e58da464280b83e2fbed3fb80abe7f3815"
+    },
+    "dictionaries.php": {
+      "differences": 3,
+      "sha256": "4792bda10926f99c303a927bcbbfa3c22b7910463cb6475e4430125ad6ea5870"
+    },
+    "views.php": {
+      "differences": 2,
+      "sha256": "9479536c1651ccfc7035ee85d206ccb15c567393db80137d01ddd49dc9913847"
+    }
+  },
+  "php": {
+    "before": {
+      "php": "8.4.1",
+      "intSize": 4,
+      "intMax": 2147483647,
+      "threadSafe": false,
+      "sapi": "embed",
+      "ffi": false,
+      "gmp": false,
+      "bcmath": true,
+      "mbstring": false,
+      "fibers": true,
+      "dl": true,
+      "enableDl": "1",
+      "stderrConstant": false,
+      "blocks": 2,
+      "viewsLoaded": true,
+      "viewsBlocks": 1,
+      "freed2000Levels": true,
+      "memoryLimitNow": "8M",
+      "allocatedPastLimit": 33554432
+    },
+    "afterRefresh": {
+      "php": "8.4.1",
+      "intSize": 4,
+      "intMax": 2147483647,
+      "threadSafe": false,
+      "sapi": "embed",
+      "ffi": false,
+      "gmp": false,
+      "bcmath": true,
+      "mbstring": false,
+      "fibers": true,
+      "dl": true,
+      "enableDl": "1",
+      "stderrConstant": false,
+      "copiesPresent": true,
+      "blocks": 2,
+      "viewsPresent": false,
+      "viewsLoadedAgain": true,
+      "viewsBlocks": 1
+    }
+  },
+  "suites": {
+    "copies": {
+      "host": "php-wasm",
+      "suite": "copies",
+      "intSize": 4,
+      "checks": 624,
+      "rejected": 90,
+      "refusedBy": {
+        "php": 73,
+        "native": 17
+      },
+      "operations": 26,
+      "depth": {
+        "tree": 63,
+        "box": 63,
+        "entries": 62,
+        "outline": 42,
+        "nested": 31,
+        "nat_chain": 63,
+        "text_chain": 63,
+        "both": 63,
+        "inherited": 63
+      },
+      "allocations": 3,
+      "live": 0,
+      "typedCallerWithInt": {
+        "strict": "refused",
+        "weak": "coerced"
+      },
+      "runs": [
+        "startup strict",
+        "startup weak",
+        "lazy strict",
+        "lazy weak"
+      ]
+    },
+    "dictionaries": {
+      "host": "php-wasm",
+      "suite": "dictionaries",
+      "intSize": 4,
+      "checks": 180,
+      "rejected": 29,
+      "refusedBy": {
+        "php": 13,
+        "native": 16
+      },
+      "keys": 22,
+      "keysPhpMadeInt": 5,
+      "live": 0,
+      "typedCallerWithInt": {
+        "strict": "refused",
+        "weak": "coerced"
+      },
+      "runs": [
+        "startup strict",
+        "startup weak",
+        "lazy strict",
+        "lazy weak"
+      ]
+    },
+    "integers": {
+      "host": "php-wasm",
+      "suite": "integers",
+      "intSize": 4,
+      "checks": 319,
+      "rejected": 11,
+      "refusedBy": {
+        "php": 11,
+        "native": 0
+      },
+      "numbers": 63,
+      "live": 0,
+      "runs": [
+        "startup strict",
+        "startup weak",
+        "lazy strict",
+        "lazy weak"
+      ]
+    },
+    "views": {
+      "host": "php-wasm",
+      "suite": "views",
+      "intSize": 4,
+      "checks": 1025,
+      "rejected": 232,
+      "refusedBy": {
+        "php": 24,
+        "native": 208
+      },
+      "sites": 7,
+      "destroyWithLiveOwner": 0,
+      "owners": 0,
+      "live": 0,
+      "typedCallerWithInt": {
+        "strict": "refused",
+        "weak": "coerced"
+      },
+      "runs": [
+        "startup strict",
+        "startup weak",
+        "lazy strict",
+        "lazy weak"
+      ]
+    },
+    "layout": {
+      "host": "php-wasm",
+      "suite": "layout",
+      "intSize": 4,
+      "checks": 254,
+      "rejected": 7,
+      "refusedBy": {
+        "php": 7,
+        "native": 0
+      },
+      "types": 53,
+      "fields": 198,
+      "functions": 63,
+      "sizes": {
+        "probe_scalar_nat_t": 16,
+        "probe_checked_nat_t": 40,
+        "probe_tree_t": 28,
+        "probe_nested_tree_t": 36,
+        "probe_tree_entries_t": 24
+      },
+      "runs": [
+        "startup",
+        "lazy"
+      ]
+    }
+  },
+  "alone": [
+    {
+      "mode": "startup",
+      "host": "php-wasm",
+      "suite": "alone",
+      "intSize": 4,
+      "checks": 3,
+      "rejected": 0,
+      "refusedBy": {
+        "php": 0,
+        "native": 0
+      },
+      "present": "copies",
+      "arrived": "startup"
+    },
+    {
+      "mode": "lazy",
+      "host": "php-wasm",
+      "suite": "alone",
+      "intSize": 4,
+      "checks": 3,
+      "rejected": 0,
+      "refusedBy": {
+        "php": 0,
+        "native": 0
+      },
+      "present": "copies",
+      "arrived": "dl"
+    },
+    {
+      "mode": "startup",
+      "host": "php-wasm",
+      "suite": "alone",
+      "intSize": 4,
+      "checks": 4,
+      "rejected": 0,
+      "refusedBy": {
+        "php": 0,
+        "native": 0
+      },
+      "present": "views",
+      "arrived": "startup"
+    },
+    {
+      "mode": "lazy",
+      "host": "php-wasm",
+      "suite": "alone",
+      "intSize": 4,
+      "checks": 4,
+      "rejected": 0,
+      "refusedBy": {
+        "php": 0,
+        "native": 0
+      },
+      "present": "views",
+      "arrived": "dl"
+    }
+  ],
+  "loading": [
+    {
+      "startup": [
+        "copies",
+        "views"
+      ],
+      "lazy": [],
+      "order": [
+        "copies",
+        "views"
+      ],
+      "requested": [
+        "php8.4-vo_copies.so",
+        "php8.4-vo_views.so"
+      ],
+      "host": "php-wasm",
+      "suite": "loading",
+      "intSize": 4,
+      "checks": 29,
+      "rejected": 2,
+      "refusedBy": {
+        "php": 0,
+        "native": 2
+      },
+      "refusedContext": [
+        1,
+        1
+      ],
+      "live": 0
+    },
+    {
+      "startup": [
+        "views",
+        "copies"
+      ],
+      "lazy": [],
+      "order": [
+        "views",
+        "copies"
+      ],
+      "requested": [
+        "php8.4-vo_views.so",
+        "php8.4-vo_copies.so"
+      ],
+      "host": "php-wasm",
+      "suite": "loading",
+      "intSize": 4,
+      "checks": 29,
+      "rejected": 2,
+      "refusedBy": {
+        "php": 0,
+        "native": 2
+      },
+      "refusedContext": [
+        1,
+        1
+      ],
+      "live": 0
+    },
+    {
+      "startup": [],
+      "lazy": [
+        "copies",
+        "views"
+      ],
+      "order": [
+        "copies",
+        "views"
+      ],
+      "requested": [
+        "php8.4-vo_copies.so",
+        "php8.4-vo_views.so"
+      ],
+      "host": "php-wasm",
+      "suite": "loading",
+      "intSize": 4,
+      "checks": 29,
+      "rejected": 2,
+      "refusedBy": {
+        "php": 0,
+        "native": 2
+      },
+      "refusedContext": [
+        1,
+        1
+      ],
+      "live": 0
+    },
+    {
+      "startup": [],
+      "lazy": [
+        "copies",
+        "views"
+      ],
+      "order": [
+        "views",
+        "copies"
+      ],
+      "requested": [
+        "php8.4-vo_views.so",
+        "php8.4-vo_copies.so"
+      ],
+      "host": "php-wasm",
+      "suite": "loading",
+      "intSize": 4,
+      "checks": 29,
+      "rejected": 2,
+      "refusedBy": {
+        "php": 0,
+        "native": 2
+      },
+      "refusedContext": [
+        1,
+        1
+      ],
+      "live": 0
+    },
+    {
+      "startup": [
+        "copies"
+      ],
+      "lazy": [
+        "views"
+      ],
+      "order": [
+        "copies",
+        "views"
+      ],
+      "requested": [
+        "php8.4-vo_copies.so",
+        "php8.4-vo_views.so"
+      ],
+      "host": "php-wasm",
+      "suite": "loading",
+      "intSize": 4,
+      "checks": 29,
+      "rejected": 2,
+      "refusedBy": {
+        "php": 0,
+        "native": 2
+      },
+      "refusedContext": [
+        1,
+        1
+      ],
+      "live": 0
+    },
+    {
+      "startup": [
+        "copies"
+      ],
+      "lazy": [
+        "views"
+      ],
+      "order": [
+        "views",
+        "copies"
+      ],
+      "requested": [
+        "php8.4-vo_copies.so",
+        "php8.4-vo_views.so"
+      ],
+      "host": "php-wasm",
+      "suite": "loading",
+      "intSize": 4,
+      "checks": 29,
+      "rejected": 2,
+      "refusedBy": {
+        "php": 0,
+        "native": 2
+      },
+      "refusedContext": [
+        1,
+        1
+      ],
+      "live": 0
+    },
+    {
+      "startup": [
+        "views"
+      ],
+      "lazy": [
+        "copies"
+      ],
+      "order": [
+        "copies",
+        "views"
+      ],
+      "requested": [
+        "php8.4-vo_views.so",
+        "php8.4-vo_copies.so"
+      ],
+      "host": "php-wasm",
+      "suite": "loading",
+      "intSize": 4,
+      "checks": 29,
+      "rejected": 2,
+      "refusedBy": {
+        "php": 0,
+        "native": 2
+      },
+      "refusedContext": [
+        1,
+        1
+      ],
+      "live": 0
+    },
+    {
+      "startup": [
+        "views"
+      ],
+      "lazy": [
+        "copies"
+      ],
+      "order": [
+        "views",
+        "copies"
+      ],
+      "requested": [
+        "php8.4-vo_views.so",
+        "php8.4-vo_copies.so"
+      ],
+      "host": "php-wasm",
+      "suite": "loading",
+      "intSize": 4,
+      "checks": 29,
+      "rejected": 2,
+      "refusedBy": {
+        "php": 0,
+        "native": 2
+      },
+      "refusedContext": [
+        1,
+        1
+      ],
+      "live": 0
+    }
+  ],
+  "faults": [
+    {
+      "scenario": "return",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "finished": true
+        }
+      ],
+      "exit": 0,
+      "crash": null,
+      "announced": null,
+      "nextRun": {
+        "viewsPresent": true,
+        "destructorRan": false,
+        "contextKept": true,
+        "owners": 1,
+        "slots": 2,
+        "destroy": 0,
+        "worksAfter": true,
+        "newContextDestroy": 0
+      },
+      "afterRefresh": {
+        "viewsPresent": true,
+        "destructorRan": true,
+        "destructor": {
+          "owners": 0,
+          "destroy": 0
+        },
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "return",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "finished": true
+        }
+      ],
+      "exit": 0,
+      "crash": null,
+      "announced": null,
+      "afterRefresh": {
+        "viewsPresent": true,
+        "destructorRan": true,
+        "destructor": {
+          "owners": 0,
+          "destroy": 0
+        },
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "closed",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "destroy": 0
+        },
+        {
+          "finished": true
+        }
+      ],
+      "exit": 0,
+      "crash": null,
+      "announced": null,
+      "nextRun": {
+        "viewsPresent": true,
+        "destructorRan": false,
+        "contextKept": false,
+        "worksAfter": true,
+        "newContextDestroy": 0
+      },
+      "afterRefresh": {
+        "viewsPresent": true,
+        "destructorRan": true,
+        "destructor": {
+          "owners": 0,
+          "destroy": 0
+        },
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "throw-in-block",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "inside": true,
+          "destroyWhileVisiting": 7
+        },
+        {
+          "caught": "thrown inside a visit",
+          "readableAfter": true
+        },
+        {
+          "finished": true
+        }
+      ],
+      "exit": 0,
+      "crash": null,
+      "announced": null,
+      "nextRun": {
+        "viewsPresent": true,
+        "destructorRan": false,
+        "contextKept": true,
+        "owners": 1,
+        "slots": 2,
+        "destroy": 0,
+        "worksAfter": true,
+        "newContextDestroy": 0
+      },
+      "afterRefresh": {
+        "viewsPresent": true,
+        "destructorRan": true,
+        "destructor": {
+          "owners": 0,
+          "destroy": 0
+        },
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "uncaught-in-block",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "inside": true,
+          "destroyWhileVisiting": 7
+        }
+      ],
+      "exit": 2,
+      "crash": null,
+      "announced": "Uncaught DomainException",
+      "nextRun": {
+        "viewsPresent": true,
+        "destructorRan": false,
+        "contextKept": true,
+        "owners": 1,
+        "slots": 2,
+        "destroy": 0,
+        "worksAfter": true,
+        "newContextDestroy": 0
+      },
+      "afterRefresh": {
+        "viewsPresent": true,
+        "destructorRan": true,
+        "destructor": {
+          "owners": 0,
+          "destroy": 0
+        },
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "exit-in-block",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "inside": true,
+          "destroyWhileVisiting": 7
+        }
+      ],
+      "exit": 0,
+      "crash": null,
+      "announced": null,
+      "nextRun": null,
+      "afterRefresh": {
+        "viewsPresent": true,
+        "destructorRan": true,
+        "destructor": {
+          "owners": 0,
+          "destroy": 0
+        },
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "exit-in-block-unguarded",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "inside": true,
+          "destroyWhileVisiting": 7
+        }
+      ],
+      "exit": 0,
+      "crash": null,
+      "announced": null,
+      "nextRun": null,
+      "afterRefresh": {
+        "viewsPresent": true,
+        "destructorRan": true,
+        "destructor": {
+          "owners": 0,
+          "destroy": 0
+        },
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "exit-in-block",
+      "views": "dl",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "inside": true,
+          "destroyWhileVisiting": 7
+        }
+      ],
+      "exit": 0,
+      "crash": null,
+      "announced": null,
+      "nextRun": null,
+      "afterRefresh": {
+        "viewsPresent": false,
+        "loadedAgain": true,
+        "destructorRan": true,
+        "destructor": {
+          "owners": 0,
+          "destroy": 0
+        },
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "fatal-in-block",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "inside": true,
+          "destroyWhileVisiting": 7
+        }
+      ],
+      "exit": 1,
+      "crash": null,
+      "announced": "Cannot redeclare function vo_declared_twice",
+      "nextRun": {
+        "viewsPresent": true,
+        "destructorRan": false,
+        "contextKept": true,
+        "owners": 1,
+        "slots": 2,
+        "destroy": 0,
+        "worksAfter": true,
+        "newContextDestroy": 0
+      },
+      "afterRefresh": {
+        "viewsPresent": true,
+        "destructorRan": false,
+        "contextKept": false,
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "fatal-in-block-unguarded",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "inside": true,
+          "destroyWhileVisiting": 7
+        }
+      ],
+      "exit": 1,
+      "crash": null,
+      "announced": "Cannot redeclare function vo_declared_twice",
+      "nextRun": {
+        "viewsPresent": true,
+        "destructorRan": false,
+        "contextKept": true,
+        "owners": 1,
+        "slots": 2,
+        "destroy": 7,
+        "worksAfter": true,
+        "newContextDestroy": 0
+      },
+      "afterRefresh": {
+        "viewsPresent": true,
+        "destructorRan": false,
+        "contextKept": true,
+        "owners": 1,
+        "slots": 2,
+        "destroy": 7,
+        "worksAfter": true,
+        "newContextDestroy": 0
+      }
+    },
+    {
+      "scenario": "load-in-block",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "inside": true,
+          "destroyWhileVisiting": 7
+        }
+      ],
+      "exit": null,
+      "crash": "RuntimeError: unreachable",
+      "announced": null,
+      "nextRun": {
+        "lost": true
+      },
+      "afterRefresh": {
+        "lost": true
+      }
+    },
+    {
+      "scenario": "recursion-in-block",
+      "views": "startup",
+      "opened": {
+        "owners": 1,
+        "slots": 2
+      },
+      "said": [
+        {
+          "inside": true,
+          "destroyWhileVisiting": 7
+        }
+      ],
+      "exit": null,
+      "crash": "ExitStatus: Program terminated with exit(1)",
+      "announced": null,
+      "nextRun": {
+        "crash": "ExitStatus: Program terminated with exit(1)"
+      },
+      "afterRefresh": {
+        "crash": "ExitStatus: Program terminated with exit(1)"
+      }
+    }
+  ]
+}

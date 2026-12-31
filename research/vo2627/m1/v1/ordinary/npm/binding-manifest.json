@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "component": "onboarding-small@1.0.0",
+  "bindingIrSha256": "ad16ae961baec21188c17bd0d08cc9658579221dcba04f5e688549d3e6a7363e",
+  "generator": {
+    "id": "lean-wasm/javascript",
+    "version": 1
+  },
+  "exports": [
+    "again",
+    "bump",
+    "firstBoxes",
+    "orZero",
+    "relabel",
+    "retag",
+    "shout",
+    "swapNamed",
+    "total",
+    "unpair"
+  ],
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "internal/validators.mjs",
+    "README.md",
+    "binding-manifest.json",
+    "package.json"
+  ],
+  "requiredInternalFiles": [
+    "internal/runtime.mjs"
+  ]
+}

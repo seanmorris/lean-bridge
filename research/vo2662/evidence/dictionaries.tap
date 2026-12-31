@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: compiler companion contracts preserve the original IR and exclude unselected pair arrays
+ok 1 - compiler companion contracts preserve the original IR and exclude unselected pair arrays
+  ---
+  duration_ms: 9.488476
+  type: 'test'
+  ...
+# Subtest: recursive payloads use a finite graph and unsupported nested wrappers cannot gain Views
+ok 2 - recursive payloads use a finite graph and unsupported nested wrappers cannot gain Views
+  ---
+  duration_ms: 0.513088
+  type: 'test'
+  ...
+# Subtest: v4 keeps its own authority and cannot borrow a v3 approval
+ok 3 - v4 keeps its own authority and cannot borrow a v3 approval
+  ---
+  duration_ms: 6.653193
+  type: 'test'
+  ...
+# Subtest: review cannot grant a capability or change the canonical transport
+ok 4 - review cannot grant a capability or change the canonical transport
+  ---
+  duration_ms: 2.203727
+  type: 'test'
+  ...
+# Subtest: legacy copies keep working and explicit selections require the measured identity and all capabilities
+ok 5 - legacy copies keep working and explicit selections require the measured identity and all capabilities
+  ---
+  duration_ms: 0.667412
+  type: 'test'
+  ...
+# Subtest: host keys round-trip in Lean scalar order without normalization or inherited properties
+ok 6 - host keys round-trip in Lean scalar order without normalization or inherited properties
+  ---
+  duration_ms: 1.687217
+  type: 'test'
+  ...
+# Subtest: host conversion rejects malformed dictionaries before invoking user code
+ok 7 - host conversion rejects malformed dictionaries before invoking user code
+  ---
+  duration_ms: 0.726819
+  type: 'test'
+  ...
+# Subtest: ordinary and reviewed projections agree on canonical keys and large integers
+ok 8 - ordinary and reviewed projections agree on canonical keys and large integers
+  ---
+  duration_ms: 684.056611
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10991.921312

@@ -1,0 +1,146 @@
+#pragma once
+#include "probe-graph.hpp"
+extern "C" {
+#include "probe.h"
+#include "views.h"
+const void *copy_runtime_identity(void);
+const void *view_runtime_identity(void);
+}
+#include <thread>
+#include <unistd.h>
+namespace lean_bridge::probe {
+@SIZES@
+static_assert(sizeof(vo_view) == 32 && alignof(vo_view) == 8);
+struct Error : std::runtime_error {
+  int status;
+  explicit Error(int code): std::runtime_error("View operation refused"), status(code) {}
+};
+inline void check(int code) { if (code) throw Error(code); }
+
+namespace detail {
+struct State final {
+  vo_runtime* raw = nullptr;
+  const std::thread::id thread = std::this_thread::get_id();
+  const pid_t pid = getpid();
+  bool current() const noexcept { return pid == getpid() && thread == std::this_thread::get_id(); }
+  vo_runtime* context() const {
+    if (!current() || !raw) throw Error(VO_STALE);
+    return raw;
+  }
+  State() {
+    if (copy_runtime_identity() != view_runtime_identity()) throw Error(VO_INVALID);
+    check(probe_open(PROBE_ABI, PROBE_ID));
+    check(vo_open(VO_ABI, VO_COMPONENT, &raw));
+  }
+  State(const State&) = delete;
+  State& operator=(const State&) = delete;
+  ~State() { if (current()) vo_destroy(&raw); }
+};
+}
+
+class Session;
+class View final {
+  friend class Session;
+  std::shared_ptr<detail::State> state;
+  vo_view token{};
+  unsigned site;
+  View(const std::shared_ptr<detail::State>& s, vo_view v, unsigned kind) noexcept
+    : state(s), token(v), site(kind) {}
+  vo_runtime* context() const {
+    if (!state || !token.runtime) throw Error(VO_STALE);
+    return state->context();
+  }
+  unsigned child_site() const {
+    return (site == VO_ENTRIES || site == VO_ENTRY_TREES || site == VO_HASH_TREES) ? unsigned(VO_TREE) : site;
+  }
+  void release() noexcept {
+    if (state && state->current() && state->raw && token.runtime) vo_close(state->raw, &token);
+    token = {};
+  }
+  template<class F> View publish(unsigned kind, F fn) const {
+    vo_view out{};
+    check(fn(context(), &out));
+    return View(state, out, kind);
+  }
+  template<class F> View keyed(const std::string& k, unsigned kind, F fn) const {
+    detail::GraphBudget b;
+    detail::graph_check52(k, 0, true, b);
+    detail::GraphView52 key(k);
+    return publish(kind, [&](auto* r, auto* out) { return fn(r, &key.value, out); });
+  }
+public:
+  View(const View&) = delete;
+  View& operator=(const View&) = delete;
+  View(View&& other) noexcept : state(std::move(other.state)), token(std::exchange(other.token, {})), site(other.site) {}
+  View& operator=(View&& other) noexcept {
+    if (this != &other) {
+      release();
+      state = std::move(other.state);
+      token = std::exchange(other.token, {});
+      site = other.site;
+    }
+    return *this;
+  }
+  ~View() { release(); }
+  void close() {
+    if (token.runtime) check(vo_close(context(), &token));
+  }
+  View retain() const {
+    return publish(site, [&](auto* r, auto* o) { return vo_retain(r, token, o); });
+  }
+  View pass_back() const {
+    return publish(site, [&](auto* r, auto* o) { return vo_pass(r, site, token, o); });
+  }
+  View child(uint32_t i) const {
+    return publish(child_site(), [&](auto* r, auto* o) { return vo_child(r, token, i, o); });
+  }
+  View lookup(const std::string& key) const {
+    return keyed(key, child_site(), [&](auto* r, auto* k, auto* o) { return vo_lookup(r, token, k, o); });
+  }
+  View insert(const std::string& key, const View& next) const {
+    return keyed(key, site, [&](auto* r, auto* k, auto* o) { return vo_insert(r, token, k, next.token, o); });
+  }
+  View remove(const std::string& key) const {
+    return keyed(key, site, [&](auto* r, auto* k, auto* o) { return vo_remove(r, token, k, o); });
+  }
+  View replace_fields(const CheckedNat& v) const {
+    detail::GraphBudget b;
+    detail::graph_check36(v, 0, true, b);
+    detail::GraphView36 input(v);
+    return publish(site, [&](auto* r, auto* o) { return vo_replace_fields(r, token, &input.value, o); });
+  }
+  View replace_element(uint32_t i, const View& v) const {
+    return publish(site, [&](auto* r, auto* o) { return vo_replace_element(r, token, i, v.token, o); });
+  }
+  View replace_variant(const View& v) const {
+    return publish(site, [&](auto* r, auto* o) { return vo_replace_variant(r, token, v.token, o); });
+  }
+  View transfer() {
+    return publish(site, [&](auto* r, auto* o) { return vo_transfer(r, &token, o); });
+  }
+  View take() {
+    return publish(site, [&](auto* r, auto* o) { return vo_take(r, &token, o); });
+  }
+@SNAPSHOTS@
+};
+class Session final {
+  std::shared_ptr<detail::State> state = std::make_shared<detail::State>();
+  vo_runtime* context() const { return state->context(); }
+public:
+  Session() = default;
+  Session(const Session&) = delete;
+  Session& operator=(const Session&) = delete;
+  ~Session() { if (state->current()) vo_destroy(&state->raw); }
+  void close() {
+    if (!state->current()) throw Error(VO_STALE);
+    check(vo_destroy(&state->raw));
+  }
+  size_t owners() const { return vo_owners(context()); }
+  size_t live() const { return vo_live(context()); }
+  size_t arenas() const { context(); return probe_live(); }
+  void fail_after(size_t n) const { vo_fail_after(context(), n); }
+  void copy_fail_after(size_t n) const { context(); probe_fail_after(n); }
+@ROOTS@
+@COPIES@
+};
+}

@@ -1,0 +1,1344 @@
+{
+  "route": "reviewed",
+  "batch": "second",
+  "node": "v22.24.0",
+  "receipts": {
+    "projected": {
+      "physical": {
+        "mode": "projected",
+        "version": 1,
+        "frame": {
+          "bytes": 16777216,
+          "carrier": 8,
+          "depth": 128,
+          "endian": "little",
+          "nodes": 262144,
+          "platform": "linux-x64",
+          "transport": "vo-closed-copy-v1",
+          "version": 1,
+          "wordBits": 64
+        },
+        "component": "c7650e5d04820b54eaa1cedd35b379c4a4985d7b34f583cb419d5aeed64f0d77",
+        "layout": "a19c135d1b2211c1e612c6a6fe703ee7adbeb676e20ced468c855b120770a3cc",
+        "signature": "9dff764ed5195ebee057230990b155c4407dd1ea7faa7e63df718bb7e9ebd5a3",
+        "table": "7c8cb75626a0a866fab865400893e087496793a0c00c23c25a8340f66e14f586",
+        "sites": {
+          "24": {
+            "id": "lean:Closed.T0ae97b0d616a621a3edb25bfe9d2e0729d25ee45c0d75b5d96048093480b8f15",
+            "field": "pairs",
+            "child": 16,
+            "constructor": "LeanBridge.Dictionary.Entries.mk",
+            "type": "0ae97b0d616a621a3edb25bfe9d2e0729d25ee45c0d75b5d96048093480b8f15"
+          },
+          "33": {
+            "id": "lean:Closed.Tec91617d002feba83d1745785e1ebe721c9e4f64e8cee05b9c9b4957557bacf1",
+            "field": "items",
+            "child": 8,
+            "constructor": "Probe.Children.mk",
+            "type": "ec91617d002feba83d1745785e1ebe721c9e4f64e8cee05b9c9b4957557bacf1"
+          },
+          "34": {
+            "id": "lean:Probe.A",
+            "field": "item",
+            "child": 51,
+            "constructor": "Probe.Box.mk",
+            "type": "4dc3962555ee4c6fe41840e29a6b59c77a5e7e65e58a5dfb69ced4062b67fa60"
+          },
+          "37": {
+            "id": "lean:Probe.Even",
+            "field": "next",
+            "child": 4,
+            "constructor": "Probe.Even.mk",
+            "type": "958ec76221170df785d744a4ded076a4fa3f455c18f2c1e8fc3fd7358740652a"
+          },
+          "43": {
+            "id": "lean:Probe.Odd",
+            "field": "next",
+            "child": 7,
+            "constructor": "Probe.Odd.mk",
+            "type": "acfe218a5636ffdabe83950bdb5a3649f8177c0440ca7428a67522cc8f5c535e"
+          },
+          "49": {
+            "id": "lean:Probe.TreeEntries",
+            "field": "pairs",
+            "child": 22,
+            "constructor": "LeanBridge.Dictionary.Entries.mk",
+            "type": "dd0301fd7b431a3caeb72fc0615e381e7de69cdcf6d0ecff501ca49b5b0f3568"
+          }
+        },
+        "inventory": {
+          "package.json": "915f2f2581f0828913eef32324835c4e153724b535db3f79bb753e1820552fec",
+          "index.mjs": "f72d1d01f022ec9cb35ac1f3b2f36f71bd677521b4526cc32cb8ae75a110a37e",
+          "index.d.ts": "3d6335a96b16dcc561eed503a0dc7254fac43e85e704b64e36d0fd210ac4e6a0",
+          "internal/runner": "53de07d4398e6eb89961028fdfd3d7bd7b7b3d9373cfbfbd2c6c19e2ba50d6be",
+          "internal/validators.mjs": "b56d7f07158e318c8cc109f6470f33fd6513c9f31102f076c5813763661ca2e4",
+          "internal/table.json": "7c8cb75626a0a866fab865400893e087496793a0c00c23c25a8340f66e14f586",
+          "internal/runtime.mjs": "07a2fd756e00ca7d035224bbab300005e1247127a6adbeb6ee2f75b682e3d005",
+          "internal/meter.mjs": "b01476bcd983cf0ae91844382622e42c1b90f314a75835047447e48a5fc38b8c"
+        }
+      },
+      "digest": "37c5ce710d10f1d166c14916858835d3279a0d89fe68220f80867fb5e34d3e0c",
+      "check": {
+        "host": "js",
+        "checks": 821,
+        "rejected": 89
+      },
+      "runtimeBytes": 5626
+    },
+    "preserved": {
+      "physical": {
+        "mode": "preserved",
+        "version": 1,
+        "frame": {
+          "bytes": 16777216,
+          "carrier": 8,
+          "depth": 128,
+          "endian": "little",
+          "nodes": 262144,
+          "platform": "linux-x64",
+          "transport": "vo-closed-copy-v1",
+          "version": 1,
+          "wordBits": 64
+        },
+        "component": "c7650e5d04820b54eaa1cedd35b379c4a4985d7b34f583cb419d5aeed64f0d77",
+        "layout": "a19c135d1b2211c1e612c6a6fe703ee7adbeb676e20ced468c855b120770a3cc",
+        "signature": "9dff764ed5195ebee057230990b155c4407dd1ea7faa7e63df718bb7e9ebd5a3",
+        "table": "7c8cb75626a0a866fab865400893e087496793a0c00c23c25a8340f66e14f586",
+        "sites": {},
+        "inventory": {
+          "package.json": "915f2f2581f0828913eef32324835c4e153724b535db3f79bb753e1820552fec",
+          "index.mjs": "f72d1d01f022ec9cb35ac1f3b2f36f71bd677521b4526cc32cb8ae75a110a37e",
+          "index.d.ts": "3d6335a96b16dcc561eed503a0dc7254fac43e85e704b64e36d0fd210ac4e6a0",
+          "internal/runner": "53de07d4398e6eb89961028fdfd3d7bd7b7b3d9373cfbfbd2c6c19e2ba50d6be",
+          "internal/validators.mjs": "b56d7f07158e318c8cc109f6470f33fd6513c9f31102f076c5813763661ca2e4",
+          "internal/table.json": "7c8cb75626a0a866fab865400893e087496793a0c00c23c25a8340f66e14f586",
+          "internal/runtime.mjs": "b092e5991f187128d565fce2cad5e40647a118580d60ed890f9e35f62dee06d2",
+          "internal/meter.mjs": "0c6bcce6b5e2c3a2bc9396992a7bdb01fb9aab9b172504e817c0a8b28bd1becc"
+        }
+      },
+      "digest": "eca6b8485a9abf49c5a8dd1a5ea1cdeed94ae605b74b08209428451bb52f25b2",
+      "check": {
+        "host": "js",
+        "checks": 821,
+        "rejected": 89
+      },
+      "runtimeBytes": 5260
+    }
+  },
+  "timings": {
+    "projected": {
+      "planNs": [
+        7849226,
+        4855357,
+        5170530,
+        7014667,
+        6272730,
+        6448829,
+        5631086,
+        5096204,
+        8664037,
+        5667731,
+        6151159
+      ],
+      "compileNs": [
+        735115,
+        412742,
+        517577,
+        391125,
+        573064,
+        478896,
+        339647,
+        368290,
+        485131,
+        408839,
+        456658
+      ]
+    },
+    "preserved": {
+      "planNs": [
+        5199061,
+        7371450,
+        6405459,
+        8003318,
+        5624152,
+        6403625,
+        7576434,
+        5702092,
+        7956103,
+        7368412,
+        7542323
+      ],
+      "compileNs": [
+        497356,
+        477758,
+        407646,
+        546248,
+        374242,
+        380710,
+        406079,
+        641560,
+        567965,
+        719759,
+        513948
+      ]
+    }
+  },
+  "refused": [
+    "projected/version",
+    "projected/transport",
+    "projected/frame",
+    "projected/layout",
+    "projected/component",
+    "projected/depth",
+    "projected/code",
+    "projected/projection",
+    "preserved/version",
+    "preserved/transport",
+    "preserved/frame",
+    "preserved/layout",
+    "preserved/component",
+    "preserved/depth",
+    "preserved/code",
+    "preserved/projection"
+  ],
+  "cases": [
+    {
+      "label": "direct array",
+      "name": "tree",
+      "stats": {
+        "projected": {
+          "inputBytes": 1616,
+          "outputBytes": 1544,
+          "inputHash": "425744fae8516f9b8f5ffa611838ed03e910bd7648858f62200a49c50d8aabaf",
+          "outputHash": "d2476a7bd404cb94150f044cd91a1fab5c9cdd46030ac1047d34a5c421daa77e",
+          "inputVisits": 258,
+          "outputVisits": 258,
+          "inputBuffers": 390,
+          "outputContainers": 130,
+          "outputFieldArrays": 258
+        },
+        "preserved": {
+          "inputBytes": 1616,
+          "outputBytes": 1544,
+          "inputHash": "425744fae8516f9b8f5ffa611838ed03e910bd7648858f62200a49c50d8aabaf",
+          "outputHash": "d2476a7bd404cb94150f044cd91a1fab5c9cdd46030ac1047d34a5c421daa77e",
+          "inputVisits": 258,
+          "outputVisits": 258,
+          "inputBuffers": 390,
+          "outputContainers": 130,
+          "outputFieldArrays": 258
+        }
+      },
+      "samples": {
+        "preserved": [
+          {
+            "wallNs": 12356050,
+            "encodeNs": 1276409,
+            "decodeNs": 916198
+          },
+          {
+            "wallNs": 14478587,
+            "encodeNs": 928227,
+            "decodeNs": 3031680
+          },
+          {
+            "wallNs": 14643970,
+            "encodeNs": 546084,
+            "decodeNs": 575265
+          },
+          {
+            "wallNs": 10768820,
+            "encodeNs": 664803,
+            "decodeNs": 527279
+          },
+          {
+            "wallNs": 14020168,
+            "encodeNs": 723600,
+            "decodeNs": 580284
+          },
+          {
+            "wallNs": 17469015,
+            "encodeNs": 811670,
+            "decodeNs": 730398
+          },
+          {
+            "wallNs": 18804775,
+            "encodeNs": 549747,
+            "decodeNs": 534089
+          },
+          {
+            "wallNs": 10768893,
+            "encodeNs": 861843,
+            "decodeNs": 650620
+          },
+          {
+            "wallNs": 9219977,
+            "encodeNs": 681236,
+            "decodeNs": 537300
+          },
+          {
+            "wallNs": 11893580,
+            "encodeNs": 651693,
+            "decodeNs": 505535
+          }
+        ],
+        "projected": [
+          {
+            "wallNs": 10996669,
+            "encodeNs": 1891022,
+            "decodeNs": 1118669
+          },
+          {
+            "wallNs": 12097640,
+            "encodeNs": 2918637,
+            "decodeNs": 751740
+          },
+          {
+            "wallNs": 26672501,
+            "encodeNs": 774973,
+            "decodeNs": 2998269
+          },
+          {
+            "wallNs": 12370123,
+            "encodeNs": 1217226,
+            "decodeNs": 715474
+          },
+          {
+            "wallNs": 13100261,
+            "encodeNs": 1689213,
+            "decodeNs": 521027
+          },
+          {
+            "wallNs": 22447405,
+            "encodeNs": 548908,
+            "decodeNs": 1529766
+          },
+          {
+            "wallNs": 11616130,
+            "encodeNs": 3309020,
+            "decodeNs": 533534
+          },
+          {
+            "wallNs": 14030089,
+            "encodeNs": 2859066,
+            "decodeNs": 3110208
+          },
+          {
+            "wallNs": 10131461,
+            "encodeNs": 673082,
+            "decodeNs": 520687
+          },
+          {
+            "wallNs": 7307892,
+            "encodeNs": 492157,
+            "decodeNs": 237544
+          }
+        ]
+      }
+    },
+    {
+      "label": "wrapped array",
+      "name": "outline",
+      "stats": {
+        "projected": {
+          "inputBytes": 1616,
+          "outputBytes": 1544,
+          "inputHash": "0007f91dfcaaaf99f705c0af0f70d0b1c75c30c5d2add96a4d29ec4783db379e",
+          "outputHash": "d2476a7bd404cb94150f044cd91a1fab5c9cdd46030ac1047d34a5c421daa77e",
+          "inputVisits": 259,
+          "outputVisits": 259,
+          "inputBuffers": 390,
+          "outputContainers": 131,
+          "outputFieldArrays": 258
+        },
+        "preserved": {
+          "inputBytes": 1616,
+          "outputBytes": 1544,
+          "inputHash": "0007f91dfcaaaf99f705c0af0f70d0b1c75c30c5d2add96a4d29ec4783db379e",
+          "outputHash": "d2476a7bd404cb94150f044cd91a1fab5c9cdd46030ac1047d34a5c421daa77e",
+          "inputVisits": 259,
+          "outputVisits": 259,
+          "inputBuffers": 390,
+          "outputContainers": 131,
+          "outputFieldArrays": 260
+        }
+      },
+      "samples": {
+        "preserved": [
+          {
+            "wallNs": 8468232,
+            "encodeNs": 241412,
+            "decodeNs": 279521
+          },
+          {
+            "wallNs": 12066669,
+            "encodeNs": 433197,
+            "decodeNs": 270361
+          },
+          {
+            "wallNs": 8556363,
+            "encodeNs": 153872,
+            "decodeNs": 235314
+          },
+          {
+            "wallNs": 5850159,
+            "encodeNs": 158113,
+            "decodeNs": 1038447
+          },
+          {
+            "wallNs": 7357975,
+            "encodeNs": 290694,
+            "decodeNs": 228425
+          },
+          {
+            "wallNs": 6270377,
+            "encodeNs": 206661,
+            "decodeNs": 323225
+          },
+          {
+            "wallNs": 6792192,
+            "encodeNs": 173075,
+            "decodeNs": 384811
+          },
+          {
+            "wallNs": 9774471,
+            "encodeNs": 171865,
+            "decodeNs": 228601
+          },
+          {
+            "wallNs": 7294418,
+            "encodeNs": 4211164,
+            "decodeNs": 380173
+          },
+          {
+            "wallNs": 13000761,
+            "encodeNs": 295905,
+            "decodeNs": 3146459
+          }
+        ],
+        "projected": [
+          {
+            "wallNs": 18044174,
+            "encodeNs": 287392,
+            "decodeNs": 626586
+          },
+          {
+            "wallNs": 32650015,
+            "encodeNs": 360301,
+            "decodeNs": 2950130
+          },
+          {
+            "wallNs": 7249464,
+            "encodeNs": 493635,
+            "decodeNs": 355475
+          },
+          {
+            "wallNs": 11457316,
+            "encodeNs": 246255,
+            "decodeNs": 238491
+          },
+          {
+            "wallNs": 6965791,
+            "encodeNs": 308458,
+            "decodeNs": 258583
+          },
+          {
+            "wallNs": 6411708,
+            "encodeNs": 261037,
+            "decodeNs": 401658
+          },
+          {
+            "wallNs": 8353098,
+            "encodeNs": 218404,
+            "decodeNs": 466718
+          },
+          {
+            "wallNs": 10247073,
+            "encodeNs": 166734,
+            "decodeNs": 277177
+          },
+          {
+            "wallNs": 9774423,
+            "encodeNs": 160076,
+            "decodeNs": 301148
+          },
+          {
+            "wallNs": 12772426,
+            "encodeNs": 223046,
+            "decodeNs": 212634
+          }
+        ]
+      }
+    },
+    {
+      "label": "wrapped pairs",
+      "name": "entries",
+      "stats": {
+        "projected": {
+          "inputBytes": 2188,
+          "outputBytes": 2116,
+          "inputHash": "f07f343a0d440a48e4910f4f48123aec98c89b9bcce4bf5e37fcaa36bedf480a",
+          "outputHash": "5e97c2f9d289121c463b41f794c510becb77a5d2db77a5f7813757e1ff198ef6",
+          "inputVisits": 514,
+          "outputVisits": 514,
+          "inputBuffers": 645,
+          "outputContainers": 258,
+          "outputFieldArrays": 256
+        },
+        "preserved": {
+          "inputBytes": 2188,
+          "outputBytes": 2116,
+          "inputHash": "f07f343a0d440a48e4910f4f48123aec98c89b9bcce4bf5e37fcaa36bedf480a",
+          "outputHash": "5e97c2f9d289121c463b41f794c510becb77a5d2db77a5f7813757e1ff198ef6",
+          "inputVisits": 514,
+          "outputVisits": 514,
+          "inputBuffers": 645,
+          "outputContainers": 258,
+          "outputFieldArrays": 258
+        }
+      },
+      "samples": {
+        "preserved": [
+          {
+            "wallNs": 9004237,
+            "encodeNs": 774114,
+            "decodeNs": 474391
+          },
+          {
+            "wallNs": 9910918,
+            "encodeNs": 519489,
+            "decodeNs": 422301
+          },
+          {
+            "wallNs": 14074162,
+            "encodeNs": 1034154,
+            "decodeNs": 1000390
+          },
+          {
+            "wallNs": 11270146,
+            "encodeNs": 985020,
+            "decodeNs": 1257628
+          },
+          {
+            "wallNs": 18352693,
+            "encodeNs": 773118,
+            "decodeNs": 803712
+          },
+          {
+            "wallNs": 9196794,
+            "encodeNs": 655437,
+            "decodeNs": 877207
+          },
+          {
+            "wallNs": 16301974,
+            "encodeNs": 537958,
+            "decodeNs": 919238
+          },
+          {
+            "wallNs": 11550248,
+            "encodeNs": 509877,
+            "decodeNs": 847568
+          },
+          {
+            "wallNs": 8025214,
+            "encodeNs": 250391,
+            "decodeNs": 959926
+          },
+          {
+            "wallNs": 8502173,
+            "encodeNs": 368250,
+            "decodeNs": 337501
+          }
+        ],
+        "projected": [
+          {
+            "wallNs": 9736675,
+            "encodeNs": 1086478,
+            "decodeNs": 892356
+          },
+          {
+            "wallNs": 9131176,
+            "encodeNs": 860461,
+            "decodeNs": 428285
+          },
+          {
+            "wallNs": 7832570,
+            "encodeNs": 498906,
+            "decodeNs": 1067862
+          },
+          {
+            "wallNs": 10364939,
+            "encodeNs": 800766,
+            "decodeNs": 1109339
+          },
+          {
+            "wallNs": 11759295,
+            "encodeNs": 826384,
+            "decodeNs": 1381072
+          },
+          {
+            "wallNs": 14157431,
+            "encodeNs": 914207,
+            "decodeNs": 3845763
+          },
+          {
+            "wallNs": 18873103,
+            "encodeNs": 1312067,
+            "decodeNs": 826356
+          },
+          {
+            "wallNs": 9886964,
+            "encodeNs": 1185797,
+            "decodeNs": 645832
+          },
+          {
+            "wallNs": 11163366,
+            "encodeNs": 620398,
+            "decodeNs": 638742
+          },
+          {
+            "wallNs": 10525889,
+            "encodeNs": 212477,
+            "decodeNs": 948624
+          }
+        ]
+      }
+    },
+    {
+      "label": "nested pairs",
+      "name": "nested",
+      "stats": {
+        "projected": {
+          "inputBytes": 444,
+          "outputBytes": 372,
+          "inputHash": "a7e12c8be2aefcc7f6ce46fb61584d2d6f6c66a941122c6efa176b0b97d061be",
+          "outputHash": "39b60a58cd604aca74f80dc361b0be2f73594ba2508fbd533efd7d3e1eb6038f",
+          "inputVisits": 152,
+          "outputVisits": 152,
+          "inputBuffers": 127,
+          "outputContainers": 121,
+          "outputFieldArrays": 62
+        },
+        "preserved": {
+          "inputBytes": 444,
+          "outputBytes": 372,
+          "inputHash": "a7e12c8be2aefcc7f6ce46fb61584d2d6f6c66a941122c6efa176b0b97d061be",
+          "outputHash": "39b60a58cd604aca74f80dc361b0be2f73594ba2508fbd533efd7d3e1eb6038f",
+          "inputVisits": 152,
+          "outputVisits": 152,
+          "inputBuffers": 127,
+          "outputContainers": 121,
+          "outputFieldArrays": 122
+        }
+      },
+      "samples": {
+        "preserved": [
+          {
+            "wallNs": 8882717,
+            "encodeNs": 143614,
+            "decodeNs": 208873
+          },
+          {
+            "wallNs": 6236478,
+            "encodeNs": 136423,
+            "decodeNs": 156766
+          },
+          {
+            "wallNs": 12602503,
+            "encodeNs": 96510,
+            "decodeNs": 162998
+          },
+          {
+            "wallNs": 6289586,
+            "encodeNs": 125638,
+            "decodeNs": 3129509
+          },
+          {
+            "wallNs": 12254948,
+            "encodeNs": 152304,
+            "decodeNs": 128117
+          },
+          {
+            "wallNs": 6563529,
+            "encodeNs": 126510,
+            "decodeNs": 148364
+          },
+          {
+            "wallNs": 8816287,
+            "encodeNs": 107505,
+            "decodeNs": 134405
+          },
+          {
+            "wallNs": 7832275,
+            "encodeNs": 1727766,
+            "decodeNs": 2355819
+          },
+          {
+            "wallNs": 11041335,
+            "encodeNs": 185361,
+            "decodeNs": 199586
+          },
+          {
+            "wallNs": 9169823,
+            "encodeNs": 89943,
+            "decodeNs": 176760
+          }
+        ],
+        "projected": [
+          {
+            "wallNs": 6653409,
+            "encodeNs": 137545,
+            "decodeNs": 328181
+          },
+          {
+            "wallNs": 6740771,
+            "encodeNs": 127145,
+            "decodeNs": 149662
+          },
+          {
+            "wallNs": 10820950,
+            "encodeNs": 81013,
+            "decodeNs": 3924409
+          },
+          {
+            "wallNs": 11538358,
+            "encodeNs": 145795,
+            "decodeNs": 130386
+          },
+          {
+            "wallNs": 10685064,
+            "encodeNs": 182643,
+            "decodeNs": 135872
+          },
+          {
+            "wallNs": 8426545,
+            "encodeNs": 145379,
+            "decodeNs": 138268
+          },
+          {
+            "wallNs": 6383874,
+            "encodeNs": 125532,
+            "decodeNs": 137362
+          },
+          {
+            "wallNs": 7613231,
+            "encodeNs": 1956907,
+            "decodeNs": 205080
+          },
+          {
+            "wallNs": 6958486,
+            "encodeNs": 80313,
+            "decodeNs": 108951
+          },
+          {
+            "wallNs": 19142234,
+            "encodeNs": 107450,
+            "decodeNs": 105074
+          }
+        ]
+      }
+    },
+    {
+      "label": "direct recursion",
+      "name": "tree",
+      "stats": {
+        "projected": {
+          "inputBytes": 404,
+          "outputBytes": 332,
+          "inputHash": "47a3c2da0226b8e304c79f3fee10b387ab0a55dc24e13dc177e5ea544814723e",
+          "outputHash": "edfee64063d196c046e4d9e812d79662998e5de3dbc617fcade897016bb9a7b6",
+          "inputVisits": 82,
+          "outputVisits": 82,
+          "inputBuffers": 87,
+          "outputContainers": 81,
+          "outputFieldArrays": 82
+        },
+        "preserved": {
+          "inputBytes": 404,
+          "outputBytes": 332,
+          "inputHash": "47a3c2da0226b8e304c79f3fee10b387ab0a55dc24e13dc177e5ea544814723e",
+          "outputHash": "edfee64063d196c046e4d9e812d79662998e5de3dbc617fcade897016bb9a7b6",
+          "inputVisits": 82,
+          "outputVisits": 82,
+          "inputBuffers": 87,
+          "outputContainers": 81,
+          "outputFieldArrays": 82
+        }
+      },
+      "samples": {
+        "preserved": [
+          {
+            "wallNs": 5668510,
+            "encodeNs": 107768,
+            "decodeNs": 157992
+          },
+          {
+            "wallNs": 7345000,
+            "encodeNs": 108269,
+            "decodeNs": 167172
+          },
+          {
+            "wallNs": 7255292,
+            "encodeNs": 84278,
+            "decodeNs": 120806
+          },
+          {
+            "wallNs": 9967656,
+            "encodeNs": 98858,
+            "decodeNs": 81405
+          },
+          {
+            "wallNs": 5632893,
+            "encodeNs": 104590,
+            "decodeNs": 104951
+          },
+          {
+            "wallNs": 6110106,
+            "encodeNs": 177594,
+            "decodeNs": 280911
+          },
+          {
+            "wallNs": 6391737,
+            "encodeNs": 121438,
+            "decodeNs": 266218
+          },
+          {
+            "wallNs": 7712369,
+            "encodeNs": 151221,
+            "decodeNs": 110344
+          },
+          {
+            "wallNs": 9085850,
+            "encodeNs": 138130,
+            "decodeNs": 101201
+          },
+          {
+            "wallNs": 5911483,
+            "encodeNs": 112509,
+            "decodeNs": 83777
+          }
+        ],
+        "projected": [
+          {
+            "wallNs": 7185236,
+            "encodeNs": 133373,
+            "decodeNs": 77555
+          },
+          {
+            "wallNs": 6854579,
+            "encodeNs": 84706,
+            "decodeNs": 196752
+          },
+          {
+            "wallNs": 8474470,
+            "encodeNs": 122185,
+            "decodeNs": 116096
+          },
+          {
+            "wallNs": 7229854,
+            "encodeNs": 128817,
+            "decodeNs": 70998
+          },
+          {
+            "wallNs": 6545297,
+            "encodeNs": 179518,
+            "decodeNs": 85517
+          },
+          {
+            "wallNs": 8778585,
+            "encodeNs": 97564,
+            "decodeNs": 108794
+          },
+          {
+            "wallNs": 9767112,
+            "encodeNs": 124456,
+            "decodeNs": 118365
+          },
+          {
+            "wallNs": 8753298,
+            "encodeNs": 149406,
+            "decodeNs": 111004
+          },
+          {
+            "wallNs": 7444676,
+            "encodeNs": 102105,
+            "decodeNs": 117730
+          },
+          {
+            "wallNs": 6212739,
+            "encodeNs": 105144,
+            "decodeNs": 104153
+          }
+        ]
+      }
+    },
+    {
+      "label": "wrapped recursion",
+      "name": "outline",
+      "stats": {
+        "projected": {
+          "inputBytes": 404,
+          "outputBytes": 332,
+          "inputHash": "55a32848e186e2ad2e26b896b6cb42f2dcacdd5d00d00d981e5ffb36f8c35ea6",
+          "outputHash": "edfee64063d196c046e4d9e812d79662998e5de3dbc617fcade897016bb9a7b6",
+          "inputVisits": 122,
+          "outputVisits": 122,
+          "inputBuffers": 87,
+          "outputContainers": 121,
+          "outputFieldArrays": 82
+        },
+        "preserved": {
+          "inputBytes": 404,
+          "outputBytes": 332,
+          "inputHash": "55a32848e186e2ad2e26b896b6cb42f2dcacdd5d00d00d981e5ffb36f8c35ea6",
+          "outputHash": "edfee64063d196c046e4d9e812d79662998e5de3dbc617fcade897016bb9a7b6",
+          "inputVisits": 122,
+          "outputVisits": 122,
+          "inputBuffers": 87,
+          "outputContainers": 121,
+          "outputFieldArrays": 162
+        }
+      },
+      "samples": {
+        "preserved": [
+          {
+            "wallNs": 6295230,
+            "encodeNs": 147149,
+            "decodeNs": 100776
+          },
+          {
+            "wallNs": 6855960,
+            "encodeNs": 107251,
+            "decodeNs": 94912
+          },
+          {
+            "wallNs": 5715883,
+            "encodeNs": 164093,
+            "decodeNs": 114378
+          },
+          {
+            "wallNs": 5590973,
+            "encodeNs": 87914,
+            "decodeNs": 159087
+          },
+          {
+            "wallNs": 6033817,
+            "encodeNs": 118267,
+            "decodeNs": 136461
+          },
+          {
+            "wallNs": 5580895,
+            "encodeNs": 122871,
+            "decodeNs": 145180
+          },
+          {
+            "wallNs": 7301530,
+            "encodeNs": 145970,
+            "decodeNs": 110542
+          },
+          {
+            "wallNs": 6837374,
+            "encodeNs": 238068,
+            "decodeNs": 97871
+          },
+          {
+            "wallNs": 8299604,
+            "encodeNs": 127416,
+            "decodeNs": 134258
+          },
+          {
+            "wallNs": 10164258,
+            "encodeNs": 221087,
+            "decodeNs": 101811
+          }
+        ],
+        "projected": [
+          {
+            "wallNs": 6099612,
+            "encodeNs": 99245,
+            "decodeNs": 99632
+          },
+          {
+            "wallNs": 5949600,
+            "encodeNs": 186785,
+            "decodeNs": 175188
+          },
+          {
+            "wallNs": 11471947,
+            "encodeNs": 174912,
+            "decodeNs": 198432
+          },
+          {
+            "wallNs": 6437583,
+            "encodeNs": 91564,
+            "decodeNs": 97235
+          },
+          {
+            "wallNs": 7128706,
+            "encodeNs": 184299,
+            "decodeNs": 129210
+          },
+          {
+            "wallNs": 8990210,
+            "encodeNs": 72396,
+            "decodeNs": 150419
+          },
+          {
+            "wallNs": 6058704,
+            "encodeNs": 94699,
+            "decodeNs": 97029
+          },
+          {
+            "wallNs": 5748773,
+            "encodeNs": 85054,
+            "decodeNs": 96918
+          },
+          {
+            "wallNs": 6374526,
+            "encodeNs": 107617,
+            "decodeNs": 134326
+          },
+          {
+            "wallNs": 8154002,
+            "encodeNs": 102115,
+            "decodeNs": 117614
+          }
+        ]
+      }
+    },
+    {
+      "label": "repeated A",
+      "name": "repeated",
+      "stats": {
+        "projected": {
+          "inputBytes": 344,
+          "outputBytes": 272,
+          "inputHash": "e785879a710ffacdeb6be8d2724acb7d7eb6c46056f3acb4dea76ba5687ae5b3",
+          "outputHash": "4085571645e2b3db1e49fbdd08568135772081c19786e074ed6bf2dbb9ea9268",
+          "inputVisits": 4,
+          "outputVisits": 5,
+          "inputBuffers": 8,
+          "outputContainers": 3,
+          "outputFieldArrays": 0
+        },
+        "preserved": {
+          "inputBytes": 344,
+          "outputBytes": 272,
+          "inputHash": "e785879a710ffacdeb6be8d2724acb7d7eb6c46056f3acb4dea76ba5687ae5b3",
+          "outputHash": "4085571645e2b3db1e49fbdd08568135772081c19786e074ed6bf2dbb9ea9268",
+          "inputVisits": 4,
+          "outputVisits": 5,
+          "inputBuffers": 8,
+          "outputContainers": 3,
+          "outputFieldArrays": 4
+        }
+      },
+      "samples": {
+        "preserved": [
+          {
+            "wallNs": 6175511,
+            "encodeNs": 185348,
+            "decodeNs": 32740
+          },
+          {
+            "wallNs": 7301900,
+            "encodeNs": 73852,
+            "decodeNs": 33191
+          },
+          {
+            "wallNs": 5395631,
+            "encodeNs": 100390,
+            "decodeNs": 68594
+          },
+          {
+            "wallNs": 6678411,
+            "encodeNs": 92264,
+            "decodeNs": 36204
+          },
+          {
+            "wallNs": 5285728,
+            "encodeNs": 93562,
+            "decodeNs": 55202
+          },
+          {
+            "wallNs": 7334582,
+            "encodeNs": 71880,
+            "decodeNs": 44177
+          },
+          {
+            "wallNs": 10339522,
+            "encodeNs": 136519,
+            "decodeNs": 37613
+          },
+          {
+            "wallNs": 6734500,
+            "encodeNs": 108148,
+            "decodeNs": 40242
+          },
+          {
+            "wallNs": 5187164,
+            "encodeNs": 83829,
+            "decodeNs": 64576
+          },
+          {
+            "wallNs": 6132884,
+            "encodeNs": 68193,
+            "decodeNs": 36253
+          }
+        ],
+        "projected": [
+          {
+            "wallNs": 6224266,
+            "encodeNs": 157655,
+            "decodeNs": 28572
+          },
+          {
+            "wallNs": 7214285,
+            "encodeNs": 119308,
+            "decodeNs": 29803
+          },
+          {
+            "wallNs": 5395978,
+            "encodeNs": 109248,
+            "decodeNs": 45803
+          },
+          {
+            "wallNs": 7647603,
+            "encodeNs": 87978,
+            "decodeNs": 33185
+          },
+          {
+            "wallNs": 6998273,
+            "encodeNs": 164232,
+            "decodeNs": 40002
+          },
+          {
+            "wallNs": 7687583,
+            "encodeNs": 113674,
+            "decodeNs": 37796
+          },
+          {
+            "wallNs": 8664308,
+            "encodeNs": 135579,
+            "decodeNs": 69527
+          },
+          {
+            "wallNs": 8570757,
+            "encodeNs": 102343,
+            "decodeNs": 48396
+          },
+          {
+            "wallNs": 5267138,
+            "encodeNs": 97080,
+            "decodeNs": 39721
+          },
+          {
+            "wallNs": 7825659,
+            "encodeNs": 104555,
+            "decodeNs": 31685
+          }
+        ]
+      }
+    },
+    {
+      "label": "mutual Even and Odd",
+      "name": "both",
+      "stats": {
+        "projected": {
+          "inputBytes": 312,
+          "outputBytes": 240,
+          "inputHash": "1923b474777856ba2bf6c77793724dda4c2efb1deae867564ce5dd0fdd1303b0",
+          "outputHash": "95b1e09f81359393b7b72b959ccee90a4473ca98449c14513b118fcaa4616dc6",
+          "inputVisits": 120,
+          "outputVisits": 120,
+          "inputBuffers": 64,
+          "outputContainers": 120,
+          "outputFieldArrays": 118
+        },
+        "preserved": {
+          "inputBytes": 312,
+          "outputBytes": 240,
+          "inputHash": "1923b474777856ba2bf6c77793724dda4c2efb1deae867564ce5dd0fdd1303b0",
+          "outputHash": "95b1e09f81359393b7b72b959ccee90a4473ca98449c14513b118fcaa4616dc6",
+          "inputVisits": 120,
+          "outputVisits": 120,
+          "inputBuffers": 64,
+          "outputContainers": 120,
+          "outputFieldArrays": 238
+        }
+      },
+      "samples": {
+        "preserved": [
+          {
+            "wallNs": 5268448,
+            "encodeNs": 79828,
+            "decodeNs": 244834
+          },
+          {
+            "wallNs": 5728875,
+            "encodeNs": 630068,
+            "decodeNs": 127153
+          },
+          {
+            "wallNs": 6063386,
+            "encodeNs": 125380,
+            "decodeNs": 121879
+          },
+          {
+            "wallNs": 6362516,
+            "encodeNs": 78787,
+            "decodeNs": 97580
+          },
+          {
+            "wallNs": 9287391,
+            "encodeNs": 200598,
+            "decodeNs": 125350
+          },
+          {
+            "wallNs": 8273685,
+            "encodeNs": 151353,
+            "decodeNs": 96309
+          },
+          {
+            "wallNs": 8768210,
+            "encodeNs": 134577,
+            "decodeNs": 75031
+          },
+          {
+            "wallNs": 6768583,
+            "encodeNs": 155594,
+            "decodeNs": 94712
+          },
+          {
+            "wallNs": 6610496,
+            "encodeNs": 88431,
+            "decodeNs": 78119
+          },
+          {
+            "wallNs": 6119975,
+            "encodeNs": 92307,
+            "decodeNs": 81837
+          }
+        ],
+        "projected": [
+          {
+            "wallNs": 6928051,
+            "encodeNs": 147767,
+            "decodeNs": 148391
+          },
+          {
+            "wallNs": 6137402,
+            "encodeNs": 107014,
+            "decodeNs": 75727
+          },
+          {
+            "wallNs": 6548738,
+            "encodeNs": 148616,
+            "decodeNs": 84996
+          },
+          {
+            "wallNs": 7032345,
+            "encodeNs": 68118,
+            "decodeNs": 72431
+          },
+          {
+            "wallNs": 10528930,
+            "encodeNs": 129843,
+            "decodeNs": 96913
+          },
+          {
+            "wallNs": 6635459,
+            "encodeNs": 141450,
+            "decodeNs": 77117
+          },
+          {
+            "wallNs": 10147855,
+            "encodeNs": 124615,
+            "decodeNs": 80485
+          },
+          {
+            "wallNs": 5719394,
+            "encodeNs": 110579,
+            "decodeNs": 71614
+          },
+          {
+            "wallNs": 7057336,
+            "encodeNs": 118246,
+            "decodeNs": 86664
+          },
+          {
+            "wallNs": 9252985,
+            "encodeNs": 103540,
+            "decodeNs": 78796
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "name": "tree",
+      "failure": [
+        "RangeError",
+        "Component recursive value depth exceeded"
+      ]
+    },
+    {
+      "name": "outline",
+      "failure": [
+        "RangeError",
+        "Component recursive value depth exceeded"
+      ]
+    },
+    {
+      "name": "nested",
+      "failure": [
+        "RangeError",
+        "Component recursive value depth exceeded"
+      ]
+    },
+    {
+      "name": "both",
+      "failure": [
+        "RangeError",
+        "Component recursive value depth exceeded"
+      ]
+    },
+    {
+      "name": "both",
+      "failure": [
+        "TypeError",
+        "Cyclic copied value"
+      ]
+    },
+    {
+      "name": "checked",
+      "failure": [
+        "TypeError",
+        "Lean rejected lean:Probe.checked"
+      ]
+    },
+    {
+      "name": "outline",
+      "failure": [
+        "TypeError",
+        "outline.arg0.children does not match the declared copied fields"
+      ]
+    },
+    {
+      "name": "entries",
+      "failure": [
+        "TypeError",
+        "entries.arg0.pairs.0.1.n must be non-negative bigint"
+      ]
+    },
+    {
+      "name": "entries",
+      "failure": [
+        "TypeError",
+        "Invalid copied frame"
+      ]
+    }
+  ],
+  "directPairs": "5e97c2f9d289121c463b41f794c510becb77a5d2db77a5f7813757e1ff198ef6"
+}

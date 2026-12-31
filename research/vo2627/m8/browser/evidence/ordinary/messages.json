@@ -1,0 +1,557 @@
+[
+  {
+    "engine": "chromium",
+    "route": "ordinary",
+    "ready": 28.40000057220459,
+    "open": 171.5,
+    "close": 3.200000762939453,
+    "rows": [
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "ping": 3.3999996185302734,
+          "child": 10.899999618530273
+        },
+        "requests": {
+          "ping": 32,
+          "child": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "child": 9.300000190734863,
+          "ping": 7
+        },
+        "requests": {
+          "child": 32,
+          "ping": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "ping": 1.1999998092651367,
+          "child": 8.5
+        },
+        "requests": {
+          "ping": 32,
+          "child": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "child": 16.300000190734863,
+          "ping": 1.1000003814697266
+        },
+        "requests": {
+          "child": 32,
+          "ping": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "ping": 7.09999942779541,
+          "child": 7.600000381469727
+        },
+        "requests": {
+          "ping": 32,
+          "child": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "child": 9.799999237060547,
+          "ping": 4.200000762939453
+        },
+        "requests": {
+          "child": 32,
+          "ping": 32
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "serial": 54.60000038146973,
+          "loop": 23,
+          "reduce": 2.6999998092651367,
+          "snapshot": 4.59999942779541
+        },
+        "requests": {
+          "serial": 256,
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "loop": 12.5,
+          "reduce": 0.8000001907348633,
+          "snapshot": 1.5,
+          "serial": 25.100000381469727
+        },
+        "requests": {
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2,
+          "serial": 256
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "reduce": 1.3000001907348633,
+          "snapshot": 4.600000381469727,
+          "serial": 93.5,
+          "loop": 35.69999980926514
+        },
+        "requests": {
+          "reduce": 2,
+          "snapshot": 2,
+          "serial": 256,
+          "loop": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "snapshot": 11.5,
+          "serial": 70.79999923706055,
+          "loop": 21.300000190734863,
+          "reduce": 7.199999809265137
+        },
+        "requests": {
+          "snapshot": 2,
+          "serial": 256,
+          "loop": 2,
+          "reduce": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "serial": 85.5,
+          "loop": 25.800000190734863,
+          "reduce": 1.8000001907348633,
+          "snapshot": 1
+        },
+        "requests": {
+          "serial": 256,
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "loop": 11.800000190734863,
+          "reduce": 4.300000190734863,
+          "snapshot": 1.1999998092651367,
+          "serial": 17.59999942779541
+        },
+        "requests": {
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2,
+          "serial": 256
+        }
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 3806,
+      "passes": 0,
+      "allocations": 0
+    },
+    "requests": 2225
+  },
+  {
+    "engine": "firefox",
+    "route": "ordinary",
+    "ready": 72,
+    "open": 433,
+    "close": 3,
+    "rows": [
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "ping": 5,
+          "child": 34
+        },
+        "requests": {
+          "ping": 32,
+          "child": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "child": 36,
+          "ping": 8
+        },
+        "requests": {
+          "child": 32,
+          "ping": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "ping": 8,
+          "child": 29
+        },
+        "requests": {
+          "ping": 32,
+          "child": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "child": 33,
+          "ping": 8
+        },
+        "requests": {
+          "child": 32,
+          "ping": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "ping": 9,
+          "child": 26
+        },
+        "requests": {
+          "ping": 32,
+          "child": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "child": 23,
+          "ping": 6
+        },
+        "requests": {
+          "child": 32,
+          "ping": 32
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "serial": 191,
+          "loop": 63,
+          "reduce": 6,
+          "snapshot": 6
+        },
+        "requests": {
+          "serial": 256,
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "loop": 61,
+          "reduce": 6,
+          "snapshot": 8,
+          "serial": 139
+        },
+        "requests": {
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2,
+          "serial": 256
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "reduce": 1,
+          "snapshot": 6,
+          "serial": 178,
+          "loop": 69
+        },
+        "requests": {
+          "reduce": 2,
+          "snapshot": 2,
+          "serial": 256,
+          "loop": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "snapshot": 4,
+          "serial": 167,
+          "loop": 94,
+          "reduce": 5
+        },
+        "requests": {
+          "snapshot": 2,
+          "serial": 256,
+          "loop": 2,
+          "reduce": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "serial": 145,
+          "loop": 106,
+          "reduce": 5,
+          "snapshot": 6
+        },
+        "requests": {
+          "serial": 256,
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "loop": 122,
+          "reduce": 5,
+          "snapshot": 13,
+          "serial": 301
+        },
+        "requests": {
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2,
+          "serial": 256
+        }
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 3806,
+      "passes": 0,
+      "allocations": 0
+    },
+    "requests": 2225
+  },
+  {
+    "engine": "webkit",
+    "route": "ordinary",
+    "ready": 40,
+    "open": 238,
+    "close": 1,
+    "rows": [
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "ping": 4,
+          "child": 18
+        },
+        "requests": {
+          "ping": 32,
+          "child": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "child": 19,
+          "ping": 7
+        },
+        "requests": {
+          "child": 32,
+          "ping": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "ping": 6,
+          "child": 48
+        },
+        "requests": {
+          "ping": 32,
+          "child": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "child": 18,
+          "ping": 8
+        },
+        "requests": {
+          "child": 32,
+          "ping": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "ping": 9,
+          "child": 13
+        },
+        "requests": {
+          "ping": 32,
+          "child": 32
+        }
+      },
+      {
+        "name": "one",
+        "count": 32,
+        "ms": {
+          "child": 16,
+          "ping": 2
+        },
+        "requests": {
+          "child": 32,
+          "ping": 32
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "serial": 78,
+          "loop": 17,
+          "reduce": 5,
+          "snapshot": 5
+        },
+        "requests": {
+          "serial": 256,
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "loop": 19,
+          "reduce": 6,
+          "snapshot": 6,
+          "serial": 94
+        },
+        "requests": {
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2,
+          "serial": 256
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "reduce": 6,
+          "snapshot": 2,
+          "serial": 67,
+          "loop": 6
+        },
+        "requests": {
+          "reduce": 2,
+          "snapshot": 2,
+          "serial": 256,
+          "loop": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "snapshot": 2,
+          "serial": 70,
+          "loop": 11,
+          "reduce": 1
+        },
+        "requests": {
+          "snapshot": 2,
+          "serial": 256,
+          "loop": 2,
+          "reduce": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "serial": 42,
+          "loop": 19,
+          "reduce": 5,
+          "snapshot": 6
+        },
+        "requests": {
+          "serial": 256,
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2
+        }
+      },
+      {
+        "name": "all",
+        "count": 2,
+        "ms": {
+          "loop": 32,
+          "reduce": 5,
+          "snapshot": 5,
+          "serial": 45
+        },
+        "requests": {
+          "loop": 2,
+          "reduce": 2,
+          "snapshot": 2,
+          "serial": 256
+        }
+      }
+    ],
+    "final": {
+      "owners": 0,
+      "live": 0,
+      "snapshots": 3806,
+      "passes": 0,
+      "allocations": 0
+    },
+    "requests": 2225
+  }
+]

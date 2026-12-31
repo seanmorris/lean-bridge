@@ -13,6 +13,41 @@ The version 3 artifacts are:
 
 The JavaScript, PHP, Python, C, and Rust generators consume this fixture. The PHP generator compiles one public Composer package and a shared typed transport contract before selecting a native Zend or PHP-Wasm adapter. The Python generator emits a normal package, typed value and resource classes, stubs, a private transport protocol, documentation, and a hash-bound manifest. The C generator emits a public C11 header, implementation, internal per-declaration runtime interface, documentation, and a hash-bound manifest. The Rust generator emits a safe crate, a hidden typed runtime trait, documentation, capability-gap metadata, and a hash-bound manifest. Their tests demonstrate that target syntax, transport, and lifecycle conventions can change without creating another semantic contract.
 
+## Experimental support for recursive generic applications
+
+The Linux experiment uses a separate v5 document to record
+[concrete type applications](cross-language-authoring.md#portable-type-identity).
+Existing copied v3 and owned v4 documents retain their validators
+and canonical bytes.
+
+The experimental compiler records each concrete Lean application separately
+from its public names. It records the declaration, resolved arguments,
+parent selections, and constructor obligations, including arguments absent
+from the stored fields. The reviewed build compares this evidence with a
+fresh elaboration. Changing a phantom argument changes the type identity
+even when the layout is unchanged.
+
+Dictionary and live View operations use separate versioned descriptors
+tied to the selected use and the installed package receipt. On both routes,
+the installer rejected a substituted package and a mismatched selection.
+Changing the transport layout requires explicit ABI negotiation.
+
+The [browser companion experiment](../concepts/ownership.md#borrow-a-child-view)
+uses the owned v4 declarations already embedded in the Ticket and YAML
+Wasm packages. It verifies the parameter and result types, ownership
+modes, and borrow anchors for five Ticket operations and nine YAML
+operations. The browser receipt binds these selections to the exact Wasm
+component, shared runtime, and generated files. The Linux v5 experiment
+uses a separate set of seven selections. Neither receipt authorizes the
+other set of operations.
+
+The [native installation experiment](cross-language-authoring.md#experimental-packages)
+uses a separate public spelling for the Rust operation `Probe.box`.
+Rust reserves `box`, so the reviewed spelling generates `echo_box`.
+The C and C++ callers retain their original spelling. The installer
+checks the host's source plan, the concrete types, and the component
+identities before compiling the caller.
+
 ## What the IR records
 
 | Concern | Version 3 representation | Required backend behavior |

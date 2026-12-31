@@ -1,0 +1,154 @@
+{
+  "refusals": [
+    "route",
+    "wrong archive",
+    "wrong engine",
+    "wit/component/decoded.wit",
+    "wit/component/model.json",
+    "wit/component/probe.wasm",
+    "wit/component/probe.wat",
+    "wit/component/probe.wit",
+    "wit/component/route.json",
+    "wit/include/probe_wasmtime.h",
+    "wit/include/redirect.h",
+    "wit/lib/libprobe_wit.so",
+    "engine/include/wasmtime.h",
+    "engine/lib/libwasmtime.so"
+  ],
+  "release": "a4c009adf5ab989f51b25ded8043d2a252ff7e963f605ee86ff4b4ceca9aad8d",
+  "route": "ordinary",
+  "runs": [
+    {
+      "needed": [
+        "copies",
+        "views"
+      ],
+      "results": {
+        "arena": {
+          "checks": 104,
+          "discarded": 5,
+          "posts": 4,
+          "rejected": 13,
+          "shutdownOwners": 1,
+          "stores": 5,
+          "suite": "arena",
+          "traps": 1
+        },
+        "copies": {
+          "checks": 701,
+          "consumed": 0,
+          "discarded": 178,
+          "imports": 0,
+          "native": 0,
+          "owners": 0,
+          "posts": 172,
+          "rejected": 80,
+          "resources": 0,
+          "rollbacks": 0,
+          "slots": 0,
+          "stores": 178,
+          "suite": "copies",
+          "traps": 6
+        },
+        "dictionaries": {
+          "checks": 203,
+          "consumed": 0,
+          "discarded": 27,
+          "imports": 0,
+          "native": 0,
+          "owners": 0,
+          "posts": 19,
+          "rejected": 13,
+          "resources": 0,
+          "rollbacks": 0,
+          "slots": 0,
+          "stores": 27,
+          "suite": "dictionaries",
+          "traps": 8
+        },
+        "views": {
+          "checks": 2897,
+          "consumed": 409,
+          "discarded": 1582,
+          "imports": 1582,
+          "native": 0,
+          "owners": 0,
+          "posts": 1285,
+          "rejected": 333,
+          "resources": 420,
+          "rollbacks": 1,
+          "slots": 0,
+          "stores": 1582,
+          "suite": "views",
+          "traps": 297
+        }
+      }
+    },
+    {
+      "needed": [
+        "views",
+        "copies"
+      ],
+      "results": {
+        "arena": {
+          "checks": 104,
+          "discarded": 5,
+          "posts": 4,
+          "rejected": 13,
+          "shutdownOwners": 1,
+          "stores": 5,
+          "suite": "arena",
+          "traps": 1
+        },
+        "copies": {
+          "checks": 701,
+          "consumed": 0,
+          "discarded": 178,
+          "imports": 0,
+          "native": 0,
+          "owners": 0,
+          "posts": 172,
+          "rejected": 80,
+          "resources": 0,
+          "rollbacks": 0,
+          "slots": 0,
+          "stores": 178,
+          "suite": "copies",
+          "traps": 6
+        },
+        "dictionaries": {
+          "checks": 203,
+          "consumed": 0,
+          "discarded": 27,
+          "imports": 0,
+          "native": 0,
+          "owners": 0,
+          "posts": 19,
+          "rejected": 13,
+          "resources": 0,
+          "rollbacks": 0,
+          "slots": 0,
+          "stores": 27,
+          "suite": "dictionaries",
+          "traps": 8
+        },
+        "views": {
+          "checks": 2897,
+          "consumed": 409,
+          "discarded": 1582,
+          "imports": 1582,
+          "native": 0,
+          "owners": 0,
+          "posts": 1285,
+          "rejected": 333,
+          "resources": 420,
+          "rollbacks": 1,
+          "slots": 0,
+          "stores": 1582,
+          "suite": "views",
+          "traps": 297
+        }
+      }
+    }
+  ]
+}

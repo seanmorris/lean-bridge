@@ -87,6 +87,11 @@ In YAML, even a list can serve as a key. The [L4YAML pilot](../../integrations/l
 
 Before returning the output, the wrapper parses it again. It reports an error if the output fails to parse or if a value’s text, the order of entries, or the structure changes. The check ignores tags, anchors, and formatting, so it can’t tell whether another YAML reader will assign the same types. The demo uses fixed examples because this parser lacks the resource limits of the upstream safe API.
 
+To try your own input, open the separate [YAML demo](../../demos/lean-yaml/).
+Its L4YAML 0.7.0 wrapper limits input size and token count. Use **Live View** to
+edit a value and compare it with the original. The [ownership guide](ownership.md#borrow-a-child-view)
+explains when to keep a child alive and when to copy it.
+
 ## Define acceptance before replacing the call
 
 Record the target runtime and package version, input limits, expected error behavior, performance requirements, and memory observations. Compare results with the current implementation or an independent reference. Test the adapter's units and ID mapping separately.

@@ -1,0 +1,45 @@
+{
+  "dict": [
+    "ok 1 - compiler companion contracts preserve the original IR and exclude unselected pair arrays",
+    "ok 2 - recursive payloads use a finite graph and unsupported nested wrappers cannot gain Views",
+    "ok 3 - v4 keeps its own authority and cannot borrow a v3 approval",
+    "ok 4 - review cannot grant a capability or change the canonical transport",
+    "ok 5 - legacy copies keep working and explicit selections require the measured identity and all capabilities",
+    "ok 6 - host keys round-trip in Lean scalar order without normalization or inherited properties",
+    "ok 7 - host conversion rejects malformed dictionaries before invoking user code",
+    "ok 8 - ordinary and reviewed projections agree on canonical keys and large integers"
+  ],
+  "installed": [
+    "ok 1 - native types accept an alias-named instantiation with closed provenance and refuse malformed origins",
+    "ok 10 - independently reviewed C and C++ packages install every alias-named generic record from source-free archives",
+    "ok 11 - an independently reviewed npm package keeps every alias-named record for Node and strict TypeScript",
+    "ok 2 - provenance arguments carry their definitions, dangling references and conflicting origins are refused",
+    "ok 3 - component metadata refuses a refined provenance argument instead of lowering its bound away",
+    "ok 4 - installed npm packages carry alias-named generic records with their instantiation provenance",
+    "ok 5 - relocated source-free native packages construct and project alias-named generic records",
+    "ok 6 - recursive checked-record review keeps one finite proof-free graph",
+    "ok 7 - recursive checked-record controls refuse missing definitions, proof drift and repeated backedge choices",
+    "ok 8 - malformed, misplaced, cyclic and refined instantiations are refused at their path before compilation",
+    "ok 9 - a review that drops or changes an instantiation differs from the compiler at the exact extension path"
+  ],
+  "legacy": [
+    "Checking ordinary",
+    "Installed scoped Ticket checks passed",
+    "Installed YAML View checks passed",
+    "Installed YAML worker checks passed",
+    "Checking reviewed",
+    "Installed scoped Ticket checks passed",
+    "Installed YAML View checks passed",
+    "Installed YAML worker checks passed"
+  ],
+  "strictCompatibility": [
+    "--strict",
+    "--noEmit",
+    "--skipLibCheck",
+    "false",
+    "--target",
+    "es2022",
+    "--module",
+    "nodenext"
+  ]
+}

@@ -1,0 +1,668 @@
+[
+  {
+    "engine": "chromium",
+    "version": "151.0.7922.34",
+    "matched": 185,
+    "selection": {
+      "copied": 7.40000057220459,
+      "opened": 5.399999618530273,
+      "rows": [
+        [
+          {
+            "name": "copy",
+            "read": 3.4000015258789062,
+            "total": 4,
+            "elapsed": 4
+          },
+          {
+            "name": "view",
+            "read": 1.4000024795532227,
+            "total": 1.8000011444091797,
+            "elapsed": 2
+          },
+          {
+            "name": "snapshot",
+            "read": 476.1999979019165,
+            "total": 478.19999980926514,
+            "elapsed": 478.19999980926514
+          }
+        ],
+        [
+          {
+            "name": "view",
+            "read": 0.4999990463256836,
+            "total": 0.7999992370605469,
+            "elapsed": 1.1000003814697266
+          },
+          {
+            "name": "snapshot",
+            "read": 277.20000171661377,
+            "total": 284.3999996185303,
+            "elapsed": 284.69999980926514
+          },
+          {
+            "name": "copy",
+            "read": 0.5,
+            "total": 0.5,
+            "elapsed": 0.5
+          }
+        ],
+        [
+          {
+            "name": "snapshot",
+            "read": 190.99999713897705,
+            "total": 192.19999980926514,
+            "elapsed": 192.19999980926514
+          },
+          {
+            "name": "copy",
+            "read": 0.10000038146972656,
+            "total": 0.10000038146972656,
+            "elapsed": 0.20000076293945312
+          },
+          {
+            "name": "view",
+            "read": 0.6999998092651367,
+            "total": 0.6999998092651367,
+            "elapsed": 0.6999998092651367
+          }
+        ],
+        [
+          {
+            "name": "copy",
+            "read": 0.09999942779541016,
+            "total": 0.19999980926513672,
+            "elapsed": 0.19999980926513672
+          },
+          {
+            "name": "view",
+            "read": 0.5,
+            "total": 0.6000003814697266,
+            "elapsed": 0.6000003814697266
+          },
+          {
+            "name": "snapshot",
+            "read": 171.69999980926514,
+            "total": 172.0999994277954,
+            "elapsed": 172.19999980926514
+          }
+        ],
+        [
+          {
+            "name": "view",
+            "read": 0.39999961853027344,
+            "total": 0.39999961853027344,
+            "elapsed": 0.5
+          },
+          {
+            "name": "snapshot",
+            "read": 183.60000038146973,
+            "total": 185.0999994277954,
+            "elapsed": 185.0999994277954
+          },
+          {
+            "name": "copy",
+            "read": 0.19999980926513672,
+            "total": 0.5,
+            "elapsed": 0.6000003814697266
+          }
+        ],
+        [
+          {
+            "name": "snapshot",
+            "read": 174.29999828338623,
+            "total": 175.0999994277954,
+            "elapsed": 175.19999980926514
+          },
+          {
+            "name": "copy",
+            "read": 0.19999980926513672,
+            "total": 0.5,
+            "elapsed": 0.5
+          },
+          {
+            "name": "view",
+            "read": 0.40000057220458984,
+            "total": 0.5,
+            "elapsed": 0.5999994277954102
+          }
+        ],
+        [
+          {
+            "name": "copy",
+            "read": 0.19999980926513672,
+            "total": 0.40000057220458984,
+            "elapsed": 0.5
+          },
+          {
+            "name": "view",
+            "read": 0.8000001907348633,
+            "total": 0.8000001907348633,
+            "elapsed": 0.8000001907348633
+          },
+          {
+            "name": "snapshot",
+            "read": 213.4000015258789,
+            "total": 214.4000005722046,
+            "elapsed": 214.4000005722046
+          }
+        ],
+        [
+          {
+            "name": "view",
+            "read": 0.40000057220458984,
+            "total": 0.5,
+            "elapsed": 0.5
+          },
+          {
+            "name": "snapshot",
+            "read": 168.60000228881836,
+            "total": 169.39999961853027,
+            "elapsed": 169.39999961853027
+          },
+          {
+            "name": "copy",
+            "read": 0.10000038146972656,
+            "total": 0.20000076293945312,
+            "elapsed": 0.3000001907348633
+          }
+        ],
+        [
+          {
+            "name": "snapshot",
+            "read": 164.60000038146973,
+            "total": 164.89999961853027,
+            "elapsed": 164.89999961853027
+          },
+          {
+            "name": "copy",
+            "read": 0.2999992370605469,
+            "total": 0.6000003814697266,
+            "elapsed": 0.6999998092651367
+          },
+          {
+            "name": "view",
+            "read": 0.40000057220458984,
+            "total": 0.7000007629394531,
+            "elapsed": 0.7000007629394531
+          }
+        ]
+      ],
+      "builds": [
+        {
+          "copy": 9.5,
+          "view": 5.5
+        },
+        {
+          "view": 9.5,
+          "copy": 12.699999809265137
+        },
+        {
+          "copy": 13.90000057220459,
+          "view": 15.899999618530273
+        },
+        {
+          "view": 10.40000057220459,
+          "copy": 29.5
+        },
+        {
+          "copy": 15.899999618530273,
+          "view": 23.100000381469727
+        },
+        {
+          "view": 9.699999809265137,
+          "copy": 27.800000190734863
+        }
+      ],
+      "stale": true,
+      "cancel": true,
+      "interrupted": true,
+      "retired": true,
+      "value": "\n"
+    }
+  },
+  {
+    "engine": "firefox",
+    "version": "153.0",
+    "matched": 185,
+    "selection": {
+      "copied": 11,
+      "opened": 9,
+      "rows": [
+        [
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "view",
+            "read": 1,
+            "total": 2,
+            "elapsed": 2
+          },
+          {
+            "name": "snapshot",
+            "read": 274,
+            "total": 276,
+            "elapsed": 276
+          }
+        ],
+        [
+          {
+            "name": "view",
+            "read": 0,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "snapshot",
+            "read": 274,
+            "total": 275,
+            "elapsed": 275
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          }
+        ],
+        [
+          {
+            "name": "snapshot",
+            "read": 247,
+            "total": 247,
+            "elapsed": 247
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          }
+        ],
+        [
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "view",
+            "read": 1,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "snapshot",
+            "read": 270,
+            "total": 270,
+            "elapsed": 270
+          }
+        ],
+        [
+          {
+            "name": "view",
+            "read": 1,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "snapshot",
+            "read": 314,
+            "total": 316,
+            "elapsed": 316
+          },
+          {
+            "name": "copy",
+            "read": 1,
+            "total": 1,
+            "elapsed": 1
+          }
+        ],
+        [
+          {
+            "name": "snapshot",
+            "read": 305,
+            "total": 305,
+            "elapsed": 305
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          },
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          }
+        ],
+        [
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          },
+          {
+            "name": "snapshot",
+            "read": 273,
+            "total": 277,
+            "elapsed": 277
+          }
+        ],
+        [
+          {
+            "name": "view",
+            "read": 0,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "snapshot",
+            "read": 248,
+            "total": 249,
+            "elapsed": 250
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          }
+        ],
+        [
+          {
+            "name": "snapshot",
+            "read": 271,
+            "total": 274,
+            "elapsed": 275
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          },
+          {
+            "name": "view",
+            "read": 1,
+            "total": 2,
+            "elapsed": 2
+          }
+        ]
+      ],
+      "builds": [
+        {
+          "copy": 48,
+          "view": 32
+        },
+        {
+          "view": 29,
+          "copy": 45
+        },
+        {
+          "copy": 46,
+          "view": 32
+        },
+        {
+          "view": 33,
+          "copy": 49
+        },
+        {
+          "copy": 46,
+          "view": 32
+        },
+        {
+          "view": 29,
+          "copy": 44
+        }
+      ],
+      "stale": true,
+      "cancel": true,
+      "interrupted": true,
+      "retired": true,
+      "value": "\n"
+    }
+  },
+  {
+    "engine": "webkit",
+    "version": "26.5",
+    "matched": 185,
+    "selection": {
+      "copied": 3,
+      "opened": 3,
+      "rows": [
+        [
+          {
+            "name": "copy",
+            "read": 1,
+            "total": 2,
+            "elapsed": 2
+          },
+          {
+            "name": "view",
+            "read": 1,
+            "total": 2,
+            "elapsed": 2
+          },
+          {
+            "name": "snapshot",
+            "read": 284,
+            "total": 286,
+            "elapsed": 286
+          }
+        ],
+        [
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 1
+          },
+          {
+            "name": "snapshot",
+            "read": 251,
+            "total": 253,
+            "elapsed": 253
+          },
+          {
+            "name": "copy",
+            "read": 1,
+            "total": 1,
+            "elapsed": 1
+          }
+        ],
+        [
+          {
+            "name": "snapshot",
+            "read": 205,
+            "total": 209,
+            "elapsed": 209
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          },
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          }
+        ],
+        [
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          },
+          {
+            "name": "snapshot",
+            "read": 254,
+            "total": 256,
+            "elapsed": 256
+          }
+        ],
+        [
+          {
+            "name": "view",
+            "read": 0,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "snapshot",
+            "read": 275,
+            "total": 278,
+            "elapsed": 278
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          }
+        ],
+        [
+          {
+            "name": "snapshot",
+            "read": 263,
+            "total": 265,
+            "elapsed": 267
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          },
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          }
+        ],
+        [
+          {
+            "name": "copy",
+            "read": 1,
+            "total": 1,
+            "elapsed": 1
+          },
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          },
+          {
+            "name": "snapshot",
+            "read": 266,
+            "total": 268,
+            "elapsed": 268
+          }
+        ],
+        [
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          },
+          {
+            "name": "snapshot",
+            "read": 229,
+            "total": 232,
+            "elapsed": 232
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 0,
+            "elapsed": 1
+          }
+        ],
+        [
+          {
+            "name": "snapshot",
+            "read": 234,
+            "total": 236,
+            "elapsed": 236
+          },
+          {
+            "name": "copy",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          },
+          {
+            "name": "view",
+            "read": 0,
+            "total": 0,
+            "elapsed": 0
+          }
+        ]
+      ],
+      "builds": [
+        {
+          "copy": 24,
+          "view": 14
+        },
+        {
+          "view": 27,
+          "copy": 24
+        },
+        {
+          "copy": 42,
+          "view": 13
+        },
+        {
+          "view": 25,
+          "copy": 49
+        },
+        {
+          "copy": 37,
+          "view": 44
+        },
+        {
+          "view": 23,
+          "copy": 39
+        }
+      ],
+      "stale": true,
+      "cancel": true,
+      "interrupted": true,
+      "retired": true,
+      "value": "\n"
+    }
+  }
+]

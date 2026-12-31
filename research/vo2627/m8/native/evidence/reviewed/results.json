@@ -1,0 +1,159 @@
+{
+  "compileRejections": {
+    "cpp copy owner": "deleted",
+    "cpp copy session": "deleted",
+    "cpp wrong alias": "cannot convert",
+    "rust expired borrow": "E0505",
+    "rust expired session": "E0505",
+    "rust foreign thread": "E0277",
+    "rust second move": "E0382",
+    "rust second take": "E0382",
+    "rust second transfer": "E0382",
+    "rust wrong alias": "E0308"
+  },
+  "installation": {
+    "refused": [
+      "foreign route",
+      "wrong package",
+      "wrong runtime",
+      "include/probe-graph-types.h",
+      "include/probe-graph.h",
+      "include/probe-graph.hpp",
+      "include/probe-values.hpp",
+      "include/probe.h",
+      "include/probe.hpp",
+      "include/views.h",
+      "lib/libvo_copies.so",
+      "lib/libvo_graph.so",
+      "lib/libvo_views.so",
+      "metadata/api.binding-ir.v5.json",
+      "metadata/c.json",
+      "metadata/component.json",
+      "metadata/cpp.json",
+      "metadata/dictionary.json",
+      "metadata/layout.json",
+      "metadata/plan.json",
+      "metadata/request.json",
+      "metadata/rust.json",
+      "metadata/sizes.txt",
+      "rust/Cargo.lock",
+      "rust/Cargo.toml",
+      "rust/src/graph.rs",
+      "rust/src/lib.rs",
+      "link",
+      "hard link"
+    ],
+    "route": "reviewed",
+    "runtime": "56ded81cf7e8314eaa45126b793749b574a7dfe82f780b5412704a53faebce5e",
+    "sdk": "4489d7ac5d7f1c3413ea8bf4979b1ba50c08a3333faa2424624cd60b56d368e4",
+    "verifiedFiles": 343
+  },
+  "runs": [
+    {
+      "needed": [
+        "copies",
+        "views"
+      ],
+      "results": {
+        "copies": {
+          "checks": 696,
+          "host": "c",
+          "live": 0,
+          "rejected": 80
+        },
+        "cpp": {
+          "checks": 79,
+          "host": "cpp",
+          "rejected": 23
+        },
+        "dictionaries": {
+          "checks": 197,
+          "host": "c",
+          "live": 0,
+          "rejected": 13
+        },
+        "rust": {
+          "checks": 76,
+          "host": "rust",
+          "rejected": 16
+        },
+        "together": {
+          "checks": 22,
+          "forkRejected": true,
+          "graph": 1,
+          "host": "c",
+          "lean": 1
+        },
+        "views": {
+          "checks": 2896,
+          "host": "c",
+          "rejected": 332
+        }
+      }
+    },
+    {
+      "needed": [
+        "views",
+        "copies"
+      ],
+      "results": {
+        "copies": {
+          "checks": 696,
+          "host": "c",
+          "live": 0,
+          "rejected": 80
+        },
+        "cpp": {
+          "checks": 79,
+          "host": "cpp",
+          "rejected": 23
+        },
+        "dictionaries": {
+          "checks": 197,
+          "host": "c",
+          "live": 0,
+          "rejected": 13
+        },
+        "rust": {
+          "checks": 76,
+          "host": "rust",
+          "rejected": 16
+        },
+        "together": {
+          "checks": 21,
+          "forkRejected": true,
+          "graph": 1,
+          "host": "c",
+          "lean": 1
+        },
+        "views": {
+          "checks": 2896,
+          "host": "c",
+          "rejected": 332
+        }
+      }
+    }
+  ],
+  "tools": {
+    "cargo": {
+      "sha256": "51de284e8bb0d03dcee595a0fb1cb3a952fe9e7e4b953a8b1467b7f71725b561",
+      "version": "cargo 1.90.0 (840b83a10 2025-07-30)"
+    },
+    "cc": {
+      "sha256": "75e997ec62297a6484f491bae28ab0ccb489daba23e398fd10fe68e9e6f0def8",
+      "version": "cc (Debian 12.2.0-14+deb12u1) 12.2.0"
+    },
+    "g++": {
+      "sha256": "dd91977c184e327710578363ad93ebb175c3a457b6236b874fd3911b7c055c65",
+      "version": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0"
+    },
+    "ld": {
+      "sha256": "f6d71a1bcd45764550a42dfaa179bc43b63ee879ec6f875bfd39fca013515da7",
+      "version": "GNU ld (GNU Binutils for Debian) 2.40"
+    },
+    "rustc": {
+      "sha256": "e6abf55ab1859e7c990be77fd593f51661ea99fb2fde626ae9f4108aaa34e7fa",
+      "version": "rustc 1.90.0 (1159e78c4 2025-09-14)"
+    }
+  }
+}

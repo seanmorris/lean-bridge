@@ -1,0 +1,9 @@
+# Ruby and Perl first measurements
+
+The [table](times.md) records the first complete run from VO #2651, reported in board message #8847. The initial experiment takes one anonymous memory reading after warmup and another 1,000 rounds later. The table labels the warmup sample at 100 rounds. The separate extended run takes further readings. The two series should stay separate.
+
+The [Ruby caller](timing.rb) and [Perl caller](timing.pl) follow the [Python](../python/timing.py) workload. Leaves are numbered 1 through 128. Each round checks 64 for the single read and 8,256 for the scan. All 108 timing processes ended with 1,572 snapshots and no remaining owners or slots. Borrowing from a held root won every single read. In a full scan one snapshot won all 36 Ruby comparisons and 62 of 72 Perl comparisons. Copying won the other ten.
+
+A further 36 processes captured 11 memory samples, six failure cases with recovery and two passes over a wide tree. The Ruby and Perl storage ceilings admitted different widths. The raw records include interpreter-only controls. Anonymous memory increased by 0 to 228 KiB over the measured interval. A single interval cannot establish the long-term trend.
+
+Run `bash run.sh check` to verify all observations, regenerate the tables in memory and check the installed client and distribution hashes. The raw records and runner in this directory preserve the single-interval format. Run `bash run.sh measure` from the combined ZIP to repeat it. This builds the gem and both XS link orders against the installed SDKs, under the [Ruby](../ruby/README.md) and [Perl](../perl/README.md) toolchains. Set `RUBIES` to the space-separated executables for Ruby 3.3.12 and 3.1.2 in order, and `PERL_ROOT` to the four pinned Perl installations. Set `WORK` to a new directory to keep fresh results.

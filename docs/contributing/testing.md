@@ -602,7 +602,7 @@ native PHP requires its own job and archives.
 
 ### Identify which candidate archive tests still need evidence
 
-Use the [#1224 gap ledger](../evidence/candidate-226b7fe8/README.md) before
+Use the [candidate archive checklist](../evidence/candidate-226b7fe8/README.md) before
 dispatching a producer. It joins the pinned type inventory to verified
 receipts and distinguishes missing candidate evidence from failed tests.
 One ZIP can contain evidence for more than the family in its workflow name.

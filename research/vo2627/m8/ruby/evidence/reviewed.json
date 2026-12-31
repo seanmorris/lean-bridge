@@ -1,0 +1,335 @@
+{
+  "route": "reviewed",
+  "identities": {
+    "PROBE_ID": "fb1daf7f652a63e50151a9aadddf21560ff49e0fa468346f8e8689b9e7aff79b",
+    "VO_COMPONENT": "4c188587d581466a5b86b9792603fa01dea3a7a2567aee7f970c5ca36e180fa8"
+  },
+  "package": {
+    "include/probe-graph-types.h": "9c72b9d444a022441e2bf0789a2d7c265ede0b2567db3a0cb47e5a79bc10d896",
+    "include/probe-graph.h": "947e081c03d5e7cc129a61815777345dd70b756da9babc69983e052010c8090a",
+    "include/probe.h": "f9204e92dc46694f2f4d5561462115810c4cc3a83e455c48b9fcb29d6c2bb596",
+    "include/views.h": "0b2cfd509340690c1fdc8f613c0e04b549cd9eddcbfde87395bb849aeb2b2fbc",
+    "metadata/sizes.txt": "195f0a91b289c0ed115621187da56cbadab703de97e6aab3a8078a4ace774f77",
+    "lib/libleanshared.so": "56ded81cf7e8314eaa45126b793749b574a7dfe82f780b5412704a53faebce5e",
+    "lib/libvo_copies.so": "98f83dc59724196a3d69314c5f398ed3e9b2444996547614ce8f0e9ef5ff3276",
+    "lib/libvo_graph.so": "9811c663b127ab4b406a3a3a31acbbf7119a455f9dbb893ec0c3a5e9d6c3626d",
+    "lib/libvo_views.so": "e2a29d1f62bdb4419c2b40c27d0b2f519e5c79d7c618f1bdc079541d093c0f85"
+  },
+  "gem": {
+    "loadedFrom": "gems/vo_graph-0.1.0/lib/vo_graph.rb",
+    "sources": {
+      "lib/vo_graph.rb": "8e5afb22bca8c4d4cad1b91c230f4572e0fa2be02191324617e82156eef4d0dd",
+      "vo_graph.gemspec": "155e497b9b6cf5045b72eabf0d5e6497d3d077953b275544e80f040805f4c63b"
+    }
+  },
+  "suites": {
+    "layout": {
+      "host": "ruby-fiddle",
+      "suite": "layout",
+      "checks": 369,
+      "rejected": 0,
+      "refusedBy": {
+        "ruby": 0,
+        "native": 0
+      },
+      "types": 53,
+      "fields": 198,
+      "operations": 31,
+      "kinds": {
+        "array": 4,
+        "nat": 1,
+        "option": 11,
+        "pair": 9,
+        "record": 24,
+        "string": 1,
+        "variant": 3
+      },
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "copies": {
+      "host": "ruby-fiddle",
+      "suite": "copies",
+      "checks": 633,
+      "rejected": 92,
+      "refusedBy": {
+        "ruby": 70,
+        "native": 22
+      },
+      "operations": 26,
+      "depth": {
+        "tree": 63,
+        "box": 63,
+        "entries": 62,
+        "outline": 42,
+        "nested": 31,
+        "nat_chain": 63,
+        "text_chain": 63,
+        "both": 63,
+        "inherited": 63
+      },
+      "allocations": 3,
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "dictionaries": {
+      "host": "ruby-fiddle",
+      "suite": "dictionaries",
+      "checks": 173,
+      "rejected": 32,
+      "refusedBy": {
+        "ruby": 14,
+        "native": 18
+      },
+      "keys": 22,
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "views": {
+      "host": "ruby-fiddle",
+      "suite": "views",
+      "checks": 1091,
+      "rejected": 247,
+      "refusedBy": {
+        "ruby": 36,
+        "native": 211
+      },
+      "sites": 7,
+      "destroyWithLiveOwner": 0,
+      "owners": 0,
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "gc": {
+      "host": "ruby-fiddle",
+      "suite": "gc",
+      "checks": 25,
+      "rejected": 1,
+      "refusedBy": {
+        "ruby": 0,
+        "native": 1
+      },
+      "compaction": true,
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    },
+    "isolation": {
+      "host": "ruby-fiddle",
+      "suite": "isolation",
+      "checks": 32,
+      "rejected": 12,
+      "refusedBy": {
+        "ruby": 3,
+        "native": 9
+      },
+      "otherRouteViews": "status 5",
+      "live": 0,
+      "orders": [
+        "copies,views",
+        "views,copies"
+      ]
+    }
+  },
+  "faults": {
+    "return": {
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "exit": {
+      "exit": 7,
+      "signal": null,
+      "error": null,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "uncaught": {
+      "exit": 1,
+      "signal": null,
+      "error": "RuntimeError",
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "stack": {
+      "exit": 1,
+      "signal": null,
+      "error": "SystemStackError",
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "abort": {
+      "exit": 1,
+      "signal": null,
+      "error": null,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "exit-bang": {
+      "exit": 11,
+      "signal": null,
+      "error": null,
+      "shutdown": false
+    },
+    "raise-in-block": {
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "raised": "ArgumentError",
+      "readableAfter": true,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "error-in-block": {
+      "exit": 1,
+      "signal": null,
+      "error": "NameError",
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "exit-in-block": {
+      "exit": 9,
+      "signal": null,
+      "error": null,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "throw-in-block": {
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "value": "thrown",
+      "readableAfter": true,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "break-in-block": {
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "value": "broken out",
+      "readableAfter": true,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "return-in-block": {
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "raised": "LocalJumpError",
+      "readableAfter": true,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "stack-in-block": {
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "raised": "SystemStackError",
+      "readableAfter": true,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "timeout-in-block": {
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "raised": "Timeout::Error",
+      "readableAfter": true,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "signal-in-block": {
+      "exit": null,
+      "signal": 15,
+      "error": null,
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 0
+    },
+    "exit-bang-in-block": {
+      "exit": 12,
+      "signal": null,
+      "error": null,
+      "shutdown": false
+    },
+    "unguarded-raise": {
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "raised": "ArgumentError",
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 7
+    },
+    "unguarded-break": {
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "value": "broken out",
+      "shutdown": true,
+      "ownersHeld": 1,
+      "slotsHeld": 2,
+      "usable": true,
+      "destroy": 7
+    }
+  }
+}

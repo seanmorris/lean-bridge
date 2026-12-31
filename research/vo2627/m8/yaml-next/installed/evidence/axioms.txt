@@ -1,0 +1,15 @@
+'L4YAML.Dump.endLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L4YAML.Dump.pushBlockScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L4YAML.Dump.dump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L4YAML.Dump.dump.dumpValueInto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L4YAML.Dump.dump.dumpBlockListInto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L4YAML.Dump.dump.dumpBlockPairsInto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L4YAML.Dump.dumpDocuments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L4YAML.Proofs.DumpRoundTrip.dump_literal_honored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ L4YAML.Proofs.DumpRoundTrip.dump_literal_honored._native.native_decide.ax_1_1✝]
+'L4YAML.Proofs.DumpRoundTrip.dump_folded_honored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ L4YAML.Proofs.DumpRoundTrip.dump_folded_honored._native.native_decide.ax_1_1✝]
