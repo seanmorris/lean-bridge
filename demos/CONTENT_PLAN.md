@@ -1,6 +1,8 @@
 # Verified algorithms content plan
 
-Status: implemented under VO1193, within the [React documentation-site plan](../docs/architecture/react-documentation-site-plan.md), phase 1185. The site uses the shared documentation shell and `/docs/concepts/` routes. Root and nested artifacts include the guides; public deployment remains a separate task.
+The [concept guides](../docs/concepts/index.md) connect the demos to their
+Lean definitions, proofs and installed packages. They share the documentation
+navigation under `/docs/concepts/` at both root and nested site paths.
 
 ## Delivered concept pages
 
@@ -39,8 +41,8 @@ The site audit checks links and anchors, route aliases, reading widths, scrollab
 
 The [reference-documentation evidence](../docs/evidence/reference-documentation-20260909.md) records source owners, prerequisites, tested revisions, expected results, commands, and artifact identities.
 
-## Remaining publication work
+## Site updates
 
-VO1194 owns the combined release acceptance, rollback artifact, and exact Pages cutover handoff. VO1145 owns deployment after explicit authorization. Contributor instructions for site deployment stay under [Contributing](../docs/contributing/github-pages.md), separate from publishing library packages.
+For deployment checks and rollback instructions, see [Publish the documentation and demos](../docs/contributing/github-pages.md).
 
 Further algorithm walkthroughs can follow the Dijkstra and flood-fill pattern when a concrete reader question warrants one. Application case studies need measured application workloads and outcomes; the current solver benchmarks do not establish a financial return or a general application speedup.

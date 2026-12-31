@@ -727,17 +727,14 @@ Keep the scope open while reading, call `retain()` for independent use,
 or take a `snapshot()` for plain data. Existing generated packages keep their usual APIs.
 
 For a full scan, [compare a single collection snapshot with individual reads](concepts/ownership.md#when-to-copy-a-collection).
-In the [Linux package experiment](roadmap.md#implementation-milestones),
+In the [dictionary prototype](architecture/cross-language-authoring.md#what-a-caller-could-request),
 an author can select dictionary operations for a specific argument or
 result. A regular array of pairs keeps its order and duplicate keys.
 The experimental View package checks each edit and returns a new owner.
 
-The [generated browser experiment](roadmap.md#generated-browser-companions)
-uses separate companions for the installed Ticket and YAML Wasm packages.
-It checks each operation against the component's type and lifetime records.
-The worker client exposes asynchronous methods and keeps resources in
-their [original worker](concepts/ownership.md#keep-a-view-in-its-worker).
-Both ordinary and reviewed inputs passed the three-engine tests.
+In a browser, keep live Views in their [original worker](concepts/ownership.md#keep-a-view-in-its-worker).
+The experimental Ticket and YAML clients expose asynchronous methods.
+Send a snapshot to the page when it needs to display the result.
 
 When a generated record exposes a **leased function field**, use `retain()`
 if you need the function after closing the original handle. For example, in

@@ -89,8 +89,8 @@ Opening the session once took an additional 17–21 ms.
 
 In that experiment, passing a live child back to Lean required no snapshot.
 An edit returned a new owner. A rejected edit left the original usable.
-The [roadmap](../roadmap.md#implementation-milestones) tracks which
-packages have passed these checks.
+See the [experimental packages](../architecture/cross-language-authoring.md#experimental-packages)
+for the environments in which the examples ran.
 
 ## Native View lifetimes
 
@@ -108,13 +108,9 @@ the root is still open. The retained child has its own owner.
   The compiler rejects a caller that drops the root first. A retained
   child can outlive the root within the same session.
 
-The installed clients tested these lifetimes with both authoring routes.
-See the [native installation results](../roadmap.md#native-installation-checks)
-for the scope of the experiment.
-
 ## Python View sessions
 
-The [experimental Python wheels](../roadmap.md#installed-python-wheels)
+The experimental Python wheels
 expose `Session` in `lean_probe.views`. Open a session and use its Views
 on the main thread of the main interpreter. A session owns all its live
 handles. Even a retained child expires when the session closes.
@@ -144,7 +140,7 @@ the value to another process, take a snapshot and start a fresh interpreter.
 
 ## Ruby View sessions
 
-In the [experimental Ruby gem](../roadmap.md#installed-ruby-and-perl-packages),
+In the experimental Ruby gem,
 `VoGraph::Views` manages a session. Pass the path to the installed SDK
 as the first argument to this script.
 
@@ -173,7 +169,7 @@ thread. Call `close` explicitly when other code depends on its timing.
 
 ## Perl View sessions
 
-The [experimental Perl archive](../roadmap.md#installed-ruby-and-perl-packages)
+The experimental Perl archive
 uses `Math::BigInt` for Lean natural numbers. Keep a reference to the root
 while reading a borrowed child. Dropping the last reference can close the
 root before you read the child.
@@ -265,8 +261,7 @@ read the View again or close it.
 
 ## PHP View sessions
 
-In the [installed PHP experiments](../roadmap.md#installed-php-clients),
-load the matching `Vo.php` client first. Pass the installed package
+For the experimental PHP package, load the matching `Vo.php` client first. Pass the installed package
 directory as `$directory`. The snapshot here is a PHP array. It survives
 both the owner and the session.
 
@@ -305,7 +300,8 @@ variant used the struct names from the installed headers and showed
 no excess in all 24 comparisons. These results cover repeated
 128-leaf trees in one CLI process at a time.
 
-In PHP-Wasm, load both extensions before starting a visit. On this
+In PHP-Wasm, load both extensions before starting a visit. If you use
+`PhpWeb` in a browser, open the page in a secure context such as HTTPS. On this
 32-bit build, pass natural numbers above 2,147,483,647 as decimal
 strings. Use `JSON_BIGINT_AS_STRING` when reading large JSON integers.
 Close sessions before refreshing the request. Retire the instance after
@@ -325,13 +321,12 @@ Clear it with its generated helper. During a visit, finish the callback
 before making another call or closing the session. Reentry returns
 `VO_BUSY`.
 
-The [installation checks](../roadmap.md#wit-and-wasmtime) cover resource
-transfer, expired children, and cleanup after failed calls.
+If a call traps, discard its store. The next call can use a fresh store
+in the same session.
 
 ## Browser View sessions
 
-In the [installed browser experiment](../roadmap.md#installed-browser-package),
-`open()` starts a private Wasm instance for both copies and live Views.
+In the experimental browser package, `open()` starts a private Wasm instance for both copies and live Views.
 This example keeps the tree in Lean while it reads the first child.
 The snapshot stays usable after the session closes.
 
