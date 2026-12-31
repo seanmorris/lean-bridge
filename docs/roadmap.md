@@ -6,12 +6,15 @@ Lean Bridge packages Lean functions for use in other languages. You can install 
 
 [Choose your language](consume.md#choose-your-language) to install a prepared package and call its functions. If you maintain a Lean library, you can [select the functions to export](lean/existing-package.md) and [build packages for your users](publishing.md).
 
-### Try a feature
+### Browser demos
 
-- **Checkout.** [Split a discount](../demos/lean-discount/) and try a partial refund. You can also [compare the Lean result with your own calculation](../demos/lean-discount/differential/README.md) during testing.
-- **YAML.** [Paste a document](../demos/lean-yaml/), edit a value, and compare the result with the original. The demo uses L4YAML 0.7.0 and checks that it can read the rewritten document back.
-- **Role policies.** [Change a permission](../demos/lean-policy/) to see how a denial on a parent role overrides a direct grant. Your application still authenticates the user and enforces the decision.
-- **Scheduling.** [Check an airport gate assignment](../demos/lean-matching/) and its certificate that no larger assignment exists.
+A $10 coupon split across three $10 items leaves a cent after rounding. In the [checkout demo](../demos/lean-discount/), the first item gets $3.34 off. Returning it refunds the $6.66 the customer paid. You can [compare your own calculation with Lean’s](../demos/lean-discount/differential/README.md) during testing.
+
+The [YAML editor](../demos/lean-yaml/) compares your edits with the original document. It uses L4YAML 0.7.0 to read the rewritten text back and check that the values and structure survived the rewrite.
+
+In the [role editor](../demos/lean-policy/), an editor has permission to publish until a parent role imposes a freeze. The inherited denial overrides the direct grant. Your application authenticates the user and enforces the decision.
+
+A JavaScript scheduler assigns flights to gates in the [airport demo](../demos/lean-matching/). Lean checks the assignment and a certificate that no other assignment could accommodate more flights.
 
 ### Type conversions
 
@@ -23,7 +26,7 @@ You can [check an input before calling a function](concepts/auditable-claims.md#
 
 Two integers can have the right type and still form an invalid interval if the endpoints are reversed. The generated documentation describes rules like this one. The package checks the values when you call the function.
 
-| Language | Where to look and what to check |
+| Language | API documentation and examples |
 | --- | --- |
 | JavaScript and TypeScript | [Hover over a parameter](javascript-typescript.md#read-the-constraints-in-your-editor) to see its constraint and Lean source. |
 | Python | Use [type stubs or `help()`](consume/python.md#check-an-interval-before-using-it) to see how to save a checked interval. |
@@ -40,7 +43,7 @@ Two integers can have the right type and still form an invalid interval if the e
 
 ## In progress
 
-### Recursive generics, dictionaries and Views
+### Recursive generics, dictionaries, and Views
 
 These features are experimental. Existing packages keep their current APIs.
 
@@ -58,9 +61,9 @@ We’re testing a YAML reader that preserves blank lines in more blocks of text.
 
 The first build can spend much of its time compiling tools. We’re testing prebuilt Docker images to shorten that wait. For now, you can [build with Docker or use Nix on x86-64 Linux](lean/setup.md#select-the-build-backend).
 
-### Lean compiler upgrade
+### Package compatibility with Lean 4.37.1
 
-We’re testing Lean 4.37.1 with browser, threaded, PHP-Wasm, and native packages. Existing releases still use the compiler version listed in their build records.
+The repository builds with Lean 4.37.1. We’re still checking browser, threaded, PHP-Wasm, and native packages built with this version. Each release’s build record identifies the compiler that produced it.
 
 ### Performance and cleanup
 

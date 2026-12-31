@@ -3,6 +3,8 @@
 [![Core CI](https://img.shields.io/github/actions/workflow/status/seanmorris/lean-bridge/quality.yml?branch=master&event=push&label=Core%20CI)](https://github.com/seanmorris/lean-bridge/actions/workflows/quality.yml?query=branch%3Amaster+event%3Apush)
 [![Consumer matrix](https://img.shields.io/github/actions/workflow/status/seanmorris/lean-bridge/consumer-matrix.yml?branch=master&event=push&label=consumers)](https://github.com/seanmorris/lean-bridge/actions/workflows/consumer-matrix.yml?query=branch%3Amaster+event%3Apush)
 [![GitHub Pages](https://img.shields.io/github/actions/workflow/status/seanmorris/lean-bridge/demos-pages.yml?branch=master&event=push&label=Pages)](https://github.com/seanmorris/lean-bridge/actions/workflows/demos-pages.yml?query=branch%3Amaster+event%3Apush)
+[![Performance](https://img.shields.io/github/actions/workflow/status/seanmorris/lean-bridge/performance.yml?branch=master&event=push&label=performance)](https://github.com/seanmorris/lean-bridge/actions/workflows/performance.yml?query=branch%3Amaster+event%3Apush)
+[![Lean](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fseanmorris%2Flean-bridge%2Fmaster%2Fbridge.config.json&query=%24.toolchains.lean.version&label=Lean&color=blue)](lean-toolchain)
 [![License](https://img.shields.io/github/license/seanmorris/lean-bridge)](LICENSE)
 
 [Documentation](https://seanmorris.github.io/lean-bridge/docs/) · [Interactive algorithm demos](https://seanmorris.github.io/lean-bridge/)

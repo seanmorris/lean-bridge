@@ -182,7 +182,7 @@ node demos/lean-yaml/browser-limits.mjs chromium
 
 It types seven documents at the limits into the page, twelve times each, then three just past them, and prints the times the page reports.
 
-Before the limits were added, the wrapper's reading was compared with upstream's `parseYaml` on 44 documents: 31 gave the same values, 7 the same error, 4 were refused only by the limits, and 1 error was worded differently (an anchor on an alias).
+With its first limits (65,536 bytes, 64 levels, and 20,000 values), the wrapper's reading was compared with upstream's `parseYaml` on 44 documents: 31 gave the same values, 7 the same error, 4 were refused only by those limits, and 1 error was worded differently (an anchor on an alias). For the last one, nine levels of nested aliases, upstream gave no result within 90 seconds, so there was nothing to compare.
 
 ## Build
 
