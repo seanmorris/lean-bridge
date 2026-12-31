@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { qualify, browserEngines, engineOutputs, expectedClients, scenarios, stages } from "../../scripts/lib/engine-acceptance.mjs";
 import { prepareEngineProject } from "../../scripts/lib/engine-consumers.mjs";
 import { approvedQualification, importPins } from "../../scripts/lib/engine-promotion.mjs";
+import { createDiagnostic, describeFailure, failedCommandLog } from "../../scripts/lib/engine-failure.mjs";
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -17,6 +18,7 @@ import test from "node:test";
 import { readExportConfiguration } from "../../src/analyze/export-configuration.mjs";
 import { runDockerComponentEngine } from "../../src/build/canonical-build.mjs";
 import { imageEngines, engineDefinitionFiles, engineDefinitionSha256, engineImagePinsPath, selectEngineImage } from "../../src/build/engine-images.mjs";
+import { processBuildRunner } from "../../src/build/process-runner.mjs";
 
 const read = path => readFile(path, "utf8");
 
@@ -382,4 +384,179 @@ test("the Docker transport runs a matching pinned image offline and otherwise bu
 	{
 		await rm(root, { recursive: true, force: true });
 	}
+});
+
+test("native engines isolate Cargo state on both clean builds and resolve the MSBuild user",async ()=>{
+	const flake=await read("flake.nix");
+	const wrapper=flake.slice(flake.indexOf("mkNativeEngine ="),flake.indexOf("nativeEngineFamilies ="));
+	assert.ok(wrapper.includes('work_home=$(mktemp -d "'));
+	assert.ok(wrapper.includes("trap 'rm -rf -- \"$work_home\"' EXIT"));
+	assert.ok(!wrapper.includes("exec env"));
+	assert.ok(flake.includes('cp \'${cargoOfflineConfig}\' "$work_home/cargo-home/config.toml"'));
+	const images=await read("nix/engine-images.nix");
+	assert.ok(images.includes('[ "native-build-engine-managed" "native-build-engine-full" ]'));
+	assert.ok(images.includes("'root:x:0:0:root:/root:/bin/sh' > etc/passwd"));
+	assert.ok(images.includes("'root:x:0:' > etc/group"));
+});
+
+test("a failed installed client reports its exit status and its own bounded, sanitized output", async t => {
+	const work = await mkdtemp(join(tmpdir(), "engine-failure-"));
+	t.after(() => rm(work, { recursive: true, force: true }));
+	const home = "/private/runner-home";
+	const diagnostic = createDiagnostic([[work, "<work>"], [home, "<home>"]], 600);
+	// What Cargo prints when an offline build cannot resolve a registry crate,
+	// after enough earlier output to overflow the limit, with terminal colors.
+	const script = [
+		'process.stdout.write("Compiling\\n");'
+		, 'process.stderr.write("x".repeat(9000) + "\\n");'
+		, 'process.stderr.write("\\u001b[1m\\u001b[31merror\\u001b[0m: no matching package named `num-bigint` found\\r\\n");'
+		, `process.stderr.write("required by ${work}/rust/vendor and ${home}/.cargo\\n");`
+		, "process.exit(101);"
+	].join("");
+	// Run it from a file, so the arguments in the report name paths only.
+	await writeFile(join(work, "fail.mjs"), script);
+	const thrown = await processBuildRunner.capture({
+		command: process.execPath
+		, args: [join(work, "fail.mjs"), join(work, "argument")]
+		, cwd: work
+		, env: { PATH: process.env.PATH, LEAN_BRIDGE_PRIVATE_SETTING: "never-print-this" }
+	}).then(() => null, error => error);
+	assert.equal(thrown?.code, "build-command-failed");
+	// The runner's message alone names no cause, which is all the report used to keep.
+	assert.doesNotMatch(thrown.message, /num-bigint/u);
+	for(const error of [thrown, new Error("Installed client failed", { cause: thrown })])
+	{
+		const failure = describeFailure(error, diagnostic);
+		assert.equal(failure.process.exitCode, 101);
+		assert.equal(failure.process.signal, null);
+		assert.equal(failure.process.stdout, "Compiling\n");
+		assert.match(failure.process.stderr, /error: no matching package named `num-bigint` found\nrequired by <work>\/rust\/vendor and <home>\/\.cargo\n$/u);
+		assert.equal(failure.process.args, "<work>/fail.mjs <work>/argument");
+		assert.ok(failure.process.stderr.length <= 600);
+		// The runner kept all 9,000 characters. The filter cut them here, and the report has to say so.
+		assert.deepEqual([failure.process.stdoutTruncated, failure.process.stderrTruncated], [false, true]);
+		const text = JSON.stringify(failure);
+		for(const hidden of [work, home, "never-print-this", "LEAN_BRIDGE_PRIVATE_SETTING", "\\u001b", "\\r"])
+			assert.ok(!text.includes(hidden), hidden);
+		const log = failedCommandLog("rust", failure);
+		assert.match(log, /^rust: .* ended with exit status 101\n--- stderr \(earlier output dropped\)\n/u);
+		assert.match(log, /\n--- stdout\nCompiling\n$/u);
+		assert.match(log, /no matching package named `num-bigint` found/u);
+	}
+	// An error that names no command adds nothing and prints no command block.
+	const plain = describeFailure(new Error("differs"), diagnostic);
+	assert.deepEqual(plain, { message: "differs", output: "", stderr: "" });
+	assert.equal(failedCommandLog("rust", plain), null);
+	const killed = describeFailure({ message: "stopped", details: { command: "cargo", args: ["build"], exitCode: null, signal: "SIGKILL", stderr: "", stdout: "", stderrTruncated: true } }, diagnostic);
+	assert.match(failedCommandLog("rust", killed), /ended with signal SIGKILL\n--- stderr \(earlier output dropped\)\n\(empty\)/u);
+	// Output is cut in two places: by the runner, and by this filter at its own
+	// limit. Either cut is reported, for each stream on its own.
+	const whole = createDiagnostic([]);
+	const run = { command: "cargo", args: ["build"], exitCode: 1, signal: null };
+	const describe = (stdout, stderr, cut = {}) => describeFailure({ message: "failed", details: { ...run, stdout, stderr, ...cut } }, whole);
+	const flags = failure => [failure.process.stdoutTruncated, failure.process.stderrTruncated];
+	const long = describe("o".repeat(3100), "e".repeat(3100));
+	assert.deepEqual([long.process.stdout.length, long.process.stderr.length, ...flags(long)], [3000, 3000, true, true]);
+	assert.match(failedCommandLog("rust", long), /\n--- stderr \(earlier output dropped\)\ne{3000}\n--- stdout \(earlier output dropped\)\no{3000}$/u);
+	const full = describe("o".repeat(3000), "e".repeat(3000));
+	assert.deepEqual(flags(full), [false, false]);
+	assert.match(failedCommandLog("rust", full), /\n--- stderr\ne{3000}\n--- stdout\no{3000}$/u);
+	const oneStream = describe("o".repeat(3001), "e");
+	assert.deepEqual(flags(oneStream), [true, false]);
+	assert.deepEqual(flags(describe("short", "short", { stderrTruncated: true })), [false, true]);
+	// Control codes the filter removes are not lost output.
+	const colored = describe("", "\u001b[31m".repeat(40) + "e".repeat(2990));
+	assert.deepEqual([colored.process.stderr.length, ...flags(colored)], [2990, false, false]);
+	// A filter with no limit of its own leaves the runner's flag as the only source.
+	const unfiltered = describeFailure({ message: "failed", details: { command: "cargo", args: [], exitCode: 1, stdout: "o".repeat(9000), stderr: "", stdoutTruncated: false } }, String);
+	assert.deepEqual(flags(unfiltered), [false, false]);
+	// The hosted check must use this description for every failed row.
+	const check = await read("scripts/check-engine-image.mjs");
+	assert.ok(check.includes("const failure={...describeFailure(error,diagnostic)"));
+	assert.ok(check.includes("const command=failedCommandLog(scenario,failure);"));
+});
+
+// The step that gives an installed Rust client its compiler and its crates. It throws unless
+// the workflow runs it for exactly the rows that install a Cargo package, in both stages,
+// before the installed clients, with the compiler and the Cargo home passed on to them.
+const rustClientStep = workflow => {
+	const name = "      - name: Install the pinned Rust and fetch the locked crates for the installed client\n";
+	const start = workflow.indexOf(name);
+	assert.ok(start > 0, "the Rust step exists");
+	assert.equal(workflow.indexOf(name, start + 1), -1, "the Rust step appears once");
+	const end = workflow.indexOf("\n      - ", start + name.length);
+	const step = workflow.slice(start, end + 1);
+	// Read the rows from the matrix, so a new Cargo row cannot arrive without the step.
+	const rows = [...imageEngines].filter(engine => scenarios(engine).some(([, targets]) => targets.includes("cargo")));
+	assert.ok(rows.length > 0);
+	assert.ok(step.includes("        if: " + rows.map(engine => `matrix.engine == '${engine}'`).join(" || ") + "\n"), "the step runs for exactly the Cargo rows");
+	const lines = [
+		"          set -euo pipefail\n"
+		, "          bash scripts/bootstrap-rust-ci.sh\n"
+		, '          export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo" LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc" CARGO_HOME="$RUNNER_TEMP/engine-rust-registry"\n'
+		, "          node scripts/warm-rust-task-deps.mjs\n"
+		, '          printf \'%s\\n\' "LEAN_BRIDGE_CARGO=$LEAN_BRIDGE_CARGO" "LEAN_BRIDGE_RUSTC=$LEAN_BRIDGE_RUSTC" "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"\n'
+	];
+	// In this order: the compiler exists before the fetch uses it, and the fetch fills the
+	// home the later steps are told about.
+	let from = 0;
+	for(const line of lines)
+	{
+		const at = step.indexOf(line, from);
+		assert.ok(at >= from, line.trim());
+		from = at + line.length;
+	}
+	assert.ok(workflow.indexOf("    steps: &qualification\n") < start, "the first stage runs the step");
+	assert.ok(end < workflow.indexOf("        run: node scripts/check-engine-image.mjs\n"), "the step runs before the installed clients");
+	assert.ok(end < workflow.indexOf("    steps: *qualification\n"), "the second stage runs the same steps");
+	return step;
+};
+
+test("the Cargo rows install the pinned Rust and fetch the locked crates before the installed client", async () => {
+	const workflow = await read(".github/workflows/engine-images.yml");
+	const step = rustClientStep(workflow);
+	const check = "      - name: Run installed clients and compare both clean builds on each transport\n        run: node scripts/check-engine-image.mjs\n";
+	assert.ok(workflow.includes(step + check));
+	// Each of these changes would bring back an installed client without its compiler or crates.
+	const changes = [
+		workflow.replace(step, "")
+		, workflow.replace(step + check, check + step)
+		, workflow.replace(" || matrix.engine == 'native-build-engine-full'\n        run: |\n          set -euo pipefail\n          # The installed Rust", "\n        run: |\n          set -euo pipefail\n          # The installed Rust")
+		, workflow.replace("          bash scripts/bootstrap-rust-ci.sh\n", "")
+		, workflow.replace("          node scripts/warm-rust-task-deps.mjs\n", "")
+		, workflow.replace(' CARGO_HOME="$RUNNER_TEMP/engine-rust-registry"', "")
+		, workflow.replace(' "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"', ' >> "$GITHUB_ENV"')
+		, workflow.replace("          node scripts/warm-rust-task-deps.mjs\n", "").replace(check, "          node scripts/warm-rust-task-deps.mjs\n" + check)
+	];
+	for(const [index, changed] of changes.entries())
+	{
+		assert.notEqual(changed, workflow, `change ${index} applies`);
+		assert.throws(() => rustClientStep(changed), assert.AssertionError, `change ${index} is refused`);
+	}
+
+	// What the step relies on in the files it runs.
+	const bootstrap = await read("scripts/bootstrap-rust-ci.sh");
+	assert.ok(bootstrap.includes("LEAN_BRIDGE_RUST_VERSION=1.90.0\n"));
+	assert.ok(bootstrap.includes('LEAN_BRIDGE_RUST_PREFIX="${LEAN_BRIDGE_RUST_PREFIX:-$(pwd)/.toolchains/rust-1.90.0}"\n'));
+	assert.match(bootstrap, /\ntest "\$\(sha256sum "\$LEAN_BRIDGE_RUST_DOWNLOAD\/rust\.tar\.xz" \| cut -d ' ' -f 1\)" = [0-9a-f]{64}\n/u);
+	const warm = await read("scripts/warm-rust-task-deps.mjs");
+	assert.ok(warm.includes('(process.env.LEAN_BRIDGE_CARGO ?? "cargo", ["fetch", "--locked"]'));
+	assert.ok(warm.includes('new URL("../src/backends/rust/task-component.lock", import.meta.url)'));
+	const client = await read("tests/helpers/native-shop-clients.mjs");
+	assert.ok(client.includes('command: process.env.LEAN_BRIDGE_CARGO ?? "cargo", args: ["build", "--offline"]'));
+	assert.ok(client.includes('RUSTC: process.env.LEAN_BRIDGE_RUSTC ?? "rustc"'));
+
+	// The generated crate demands two exact versions. The fetch asks for the same two, and
+	// the lock it fetches names every crate the generated crate's own lock names.
+	const generated = await read("src/backends/rust/copied-values.mjs");
+	for(const [crate, version] of [["num-bigint", "0.4.6"], ["sha2", "0.10.9"]])
+	{
+		assert.ok(generated.includes(`${crate} = "=${version}"\\n`), crate);
+		assert.ok(warm.includes(`${crate}="=${version}"\\n`), crate);
+	}
+	const names = lock => new Set([...lock.matchAll(/^name = "([^"]+)"$/gmu)].map(match => match[1]));
+	const fetched = names(await read("src/backends/rust/task-component.lock"));
+	const needed = [...names(await read("src/backends/rust/dependencies.lock"))].filter(name => name !== "lean_bridge_generated");
+	assert.equal(needed.length, 14);
+	for(const name of needed) assert.ok(fetched.has(name), name);
 });

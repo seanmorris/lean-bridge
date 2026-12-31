@@ -1212,6 +1212,9 @@ const readComponentEngineOutput = async ({ executionRoot, request }) => {
 		report?.schemaVersion !== 1
     || report.kind !== "lean-bridge-engine-execution-report"
     || report.requestSha256 !== request.sha256
+    || report.engineIdentitySha256 !== request.document.engine.identitySha256
+    || report.inputClosureSha256 !== request.document.component.inputClosureSha256
+    || report.bundleIdentitySha256 !== manifest.identitySha256
     || report.component !== request.document.component.id
     || report.bundleManifestSha256 !== manifestSha256
     || report.sourceReadOnly !== true
@@ -1339,6 +1342,7 @@ const buildPlainComponentProject = async ({
 			, cache
 			, engineIdentitySha256: request.document.engine.identitySha256
 			, executionRequestSha256: request.sha256
+			, executionReportSha256: sha256(canonicalJson(checked.report))
 			, componentPlanSha256: checked.report.componentPlanSha256
 			, compilationPlanSha256: checked.report.compilationPlanSha256
 			, sourceReadOnly: true

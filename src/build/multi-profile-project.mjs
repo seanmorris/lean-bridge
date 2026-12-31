@@ -24,6 +24,7 @@ import { readVerifiedPhpWasmCopiedComponent } from "./php-wasm-copied-artifacts.
 import { readVerifiedOwnedJavaScriptWasmComponent } from "./javascript-wasm-owned-artifacts.mjs";
 import { usesOwnedJavaScript } from "./javascript-wasm-owned-project.mjs";
 import { readVerifiedPackageSetReceipt } from "../release/package-set-receipt.mjs";
+import { ownedReleaseReport } from "../release/owned-javascript-release-evidence.mjs";
 import { writeCombinedPackageSet } from "../release/package-set-assembly.mjs";
 
 const fail = message => { throw new CanonicalBuildError("multi-profile-mismatch", message); };
@@ -34,6 +35,21 @@ const absent = async path => {
 	catch(error)
 	{ if(error.code === "ENOENT") return; throw error; }
 	throw new CanonicalBuildError("output-exists", `Build output already exists: ${path}`);
+};
+
+/**
+ * Bind the copied Wasm report to the verified build before archiving it.
+ * The member provenance keeps the actual transport outside the release tree.
+ *
+ * @param wasm - Isolated build result containing the verified identities.
+ * @param report - Original execution report written by that engine.
+ */
+export const combinedWasmReport = (wasm, report) => {
+	const backend = wasm.backend === "docker" ? "docker-nix" : wasm.backend === "nix" ? "native-nix" : null;
+	if(!backend || report?.backend !== backend
+		|| sha256(canonicalJson(report)) !== wasm.executionReportSha256)
+		fail("Wasm execution report differs from the isolated build");
+	return ownedReleaseReport(report);
 };
 
 /**
@@ -233,6 +249,9 @@ export const buildMultiProfileProject = async ({
 		}
 		else if(npmSelected)
 		{
+			const reportPath = join(wasmRoot, "engine-execution-report.json");
+			const archived = combinedWasmReport(wasm, await json(reportPath));
+			await writeFile(reportPath, canonicalJson(archived));
 			const wasmPlan = await json(join(bundleRoot, "locks/component-build-plan.json"));
 			wasmIr = await json(join(bundleRoot, "binding/binding-ir.json"));
 			const wasmElaboration = await json(join(bundleRoot, "metadata/lake-entry-exports.json"));
