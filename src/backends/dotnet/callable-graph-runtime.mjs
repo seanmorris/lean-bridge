@@ -6,7 +6,7 @@
 /**
  * Render the callback frame and thread-bound closure lifetime.
  *
- * @param recovery - Record which checked callback produced a reply.
+ * @param {boolean} recovery - Record which checked callback produced a reply.
  */
 export const state = recovery => `
 internal static class ProcessGuard
@@ -108,7 +108,7 @@ internal readonly struct ActiveCall : global::System.IDisposable
 /**
  * Emit public closure ownership and the optional callback recovery carrier.
  *
- * @param recovery - Include the host-direction selected-Subtype wrapper.
+ * @param {boolean} recovery - Include the host-direction selected-Subtype wrapper.
  */
 export const publicClosure = (recovery = false) => `
 ${recovery ? `public sealed record WithRecovery<TDelegate, TResult>(TDelegate Function, TResult Recovery)

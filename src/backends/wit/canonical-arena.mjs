@@ -4,8 +4,8 @@
 /**
  * Emit the producer's realloc and per-writer release operations.
  *
- * @param heap - Aligned start of heap storage after all writer rows.
- * @param pages - Initial linear-memory size in Wasm pages.
+ * @param {number} heap - Aligned start of heap storage after all writer rows.
+ * @param {number} pages - Initial linear-memory size in Wasm pages.
  */
 export const canonicalArena=(heap,pages)=>`(core module $mem
     (memory (export "m") ${pages} 4096)

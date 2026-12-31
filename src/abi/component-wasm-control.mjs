@@ -1,13 +1,19 @@
 /** @file Check the dynamic module interface before running its initialization code. */
 
+/**
+ * Compare ordered lists of module imports or exports.
+ *
+ * @param {string[]|string[][]} left - Observed names.
+ * @param {string[]|string[][]} right - Required names.
+ */
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
 /**
  * Require one imported heap/table and only the compiler-bound control export.
  *
- * @param bytes - Compiled side module bytes.
- * @param controlSymbol - Sole component entry point authenticated by its IR.
- * @param hostCallbacks - Require the two callback metadata globals when present.
+ * @param {ArrayBuffer|Uint8Array<ArrayBuffer>} bytes - Compiled side module bytes.
+ * @param {string} controlSymbol - Sole component entry point authenticated by its IR.
+ * @param {boolean} hostCallbacks - Require the two callback metadata globals when present.
  */
 export const validateJavaScriptWasmControl = async (bytes, controlSymbol, hostCallbacks = true) => {
 	if(typeof hostCallbacks !== "boolean") throw new TypeError("JavaScript callback capability must be explicit");

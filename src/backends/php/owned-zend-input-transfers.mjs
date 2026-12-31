@@ -20,7 +20,7 @@ struct lgo_input_group {
  * All original leases stay live until the non-failing handoff hook marks the set.
  * The ordinary call cleanup releases both snapshots and reserved references.
  *
- * @param model - Compiler-authenticated Zend ownership model.
+ * @param {{ layout: { model: { component: { id: string } } } }} model - Compiler-authenticated Zend ownership model.
  */
 export const ownedZendInputTransferSource = model => `
 static int lgo_input_reserve(lgo_walk *walk, lgo_handle *handle, lean_object *value) {

@@ -9,7 +9,7 @@
  * Input slots are registered in PHP scratch before this code allocates them.
  * GMP retains its documented fatal out-of-memory policy.
  *
- * @param prefix - Validated component identifier from the public C generator.
+ * @param {string} prefix - Validated component identifier from the public C generator.
  */
 export const ownedPhpIntegerSupport = prefix => `#include "${prefix}.h"
 #include <stdlib.h>

@@ -7,7 +7,7 @@
 /**
  * Track only identities visited in the current consuming argument's scope.
  *
- * @param prefix - Validated public ownership C prefix.
+ * @param {string} prefix - Validated public ownership C prefix.
  */
 export const ownedPerlTransfers = prefix => `
 typedef struct lpo_input_entry lpo_input_entry;

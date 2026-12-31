@@ -2,6 +2,11 @@
 import {readFile} from "node:fs/promises";
 
 export const wasmLeasePrefix="lb_js_task_lease_v1_";
+/**
+ * Read the native lease support source.
+ *
+ * @param {string} name - Local native support file.
+ */
 const native=name => readFile(new URL("../backends/native/task-resource-ledger."+name,import.meta.url),"utf8");
 
 /** Components get a header; only the shared runtime contains the table. */

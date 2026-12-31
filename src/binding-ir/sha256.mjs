@@ -23,13 +23,19 @@ const roundConstants = new Uint32Array([
 	, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
 ]);
 
+/**
+ * Rotate a word during SHA-256 compression.
+ *
+ * @param {number} value - Current 32-bit word.
+ * @param {number} count - Number of bits to rotate.
+ */
 const rotateRight = (value, count) =>
 	(value >>> count) | (value << (32 - count));
 
 /**
  * Computes the lowercase SHA-256 digest of UTF-8 text without relying on a host-specific crypto API.
  *
- * @param text - Unicode text encoded as UTF-8 before hashing.
+ * @param {string} text - Unicode text encoded as UTF-8 before hashing.
  */
 export const sha256Text = text => {
 	const source = new TextEncoder().encode(text);

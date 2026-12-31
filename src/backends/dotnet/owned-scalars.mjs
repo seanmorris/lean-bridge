@@ -7,7 +7,7 @@
 /**
  * Emit bounded input snapshots and independent managed output values.
  *
- * @param node - Checked native scalar node and raw C# layout.
+ * @param {{ name: string, raw: string }} node - Checked native scalar node and raw C# layout.
  */
 export const ownedDotnetScalar = node => {
 	const { name, raw } = node;

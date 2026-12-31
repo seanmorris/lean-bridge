@@ -48,28 +48,49 @@ ${owned ? "" : 'import * as validate from "./internal/validators.mjs";\n'}\
 import { runtime } from "./internal/runtime.mjs";
 
 function snapshot(args) {
-  let nodes = ${componentRecursiveLimits.valueNodes}, bytes = ${scalarCopyLimit};
-  function copy(value, depth) {
-    if (--nodes < 0 || depth > ${componentRecursiveLimits.valueDepth}) throw new RangeError("Checked input exceeds copy limits");
+  let nodes = ${componentRecursiveLimits.valueNodes} - args.length, bytes = ${scalarCopyLimit};
+  // This pass protects the token's private copy. The runtime separately enforces
+  // the installed ABI's value limits and all type-specific constraints.
+  const path = new Set(), stack = [];
+  function capture(value, depth) {
+    if (nodes < 0 || depth > 1024) throw new RangeError("Checked input exceeds copy limits");
     if (value === null || typeof value !== "object") return value;
 ${owned ? "    if (runtime.isIdentity(value)) return value;\n" : ""}\
     if (value instanceof Uint8Array) {
       if ((bytes -= value.byteLength) < 0) throw new RangeError("Checked input exceeds copy limits");
       return new Uint8Array(value);
     }
+    if (path.has(value)) throw new RangeError("Cyclic checked input");
     const array = Array.isArray(value);
     const prototype = Object.getPrototypeOf(value);
     if (!array && prototype !== Object.prototype && prototype !== null) throw new TypeError("Expected plain input data");
+    if (array && Object.getOwnPropertyDescriptor(value, "length").value > nodes) throw new RangeError("Checked input exceeds copy limits");
+    const keys = Reflect.ownKeys(value);
+    nodes -= keys.length - Number(array);
+    if (nodes < 0) throw new RangeError("Checked input exceeds copy limits");
     const output = array ? [] : Object.create(null);
-    for (const key of Reflect.ownKeys(value)) {
-      const field = Object.getOwnPropertyDescriptor(value, key);
-      if (!field || !Object.hasOwn(field, "value")) throw new TypeError("Expected data fields, not accessors");
-      if (array && key === "length") { output.length = field.value; continue; }
-      Object.defineProperty(output, key, { value: copy(field.value, depth + 1), enumerable: field.enumerable });
-    }
+    path.add(value);
+    stack.push({ value, output, array, keys, next: 0 });
     return output;
   }
-  return args.map(value => copy(value, 0));
+  return args.map(input => {
+    const root = capture(input, 0);
+    while (stack.length) {
+      const frame = stack[stack.length - 1];
+      if (frame.next === frame.keys.length) {
+        path.delete(frame.value);
+        stack.pop();
+        continue;
+      }
+      const key = frame.keys[frame.next++];
+      const field = Object.getOwnPropertyDescriptor(frame.value, key);
+      if (!field || !Object.hasOwn(field, "value")) throw new TypeError("Expected data fields, not accessors");
+      if (frame.array && key === "length") { frame.output.length = field.value; continue; }
+      const value = capture(field.value, stack.length);
+      Object.defineProperty(frame.output, key, { value, enumerable: field.enumerable });
+    }
+    return root;
+  });
 }
 
 function checked(id, invoke, prepare) {

@@ -8,7 +8,7 @@
  * The C++ TLS destructor precedes glibc's pthread-key allocator cleanup.
  * Java Cleaners must not close another native thread's ownership session.
  *
- * @param prefix - Checked public C package identifier.
+ * @param {string} prefix - Checked public C package identifier.
  */
 export const ownedJvmThreadExit = prefix => {
 	if(!/^[a-z][a-z0-9_]*$/u.test(prefix) || prefix.includes("__")) throw new TypeError("Invalid owned JVM prefix");

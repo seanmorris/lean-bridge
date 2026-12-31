@@ -8,10 +8,10 @@
  * Keep the cursor stack proportional to depth. Shared acyclic children remain
  * legal; array references and object identities detect path-local cycles.
  *
- * @param namespace - Validated generated component namespace.
- * @param options - Explicit ownership comparison capability.
- * @param options.anchoredResults - Compare identities through their native API.
- * @param options.hostRecords - Charge the enclosing input records in the common call budget.
+ * @param {string} namespace - Validated generated component namespace.
+ * @param {object} [options] - Explicit ownership comparison capability.
+ * @param {boolean} [options.anchoredResults] - Compare identities through their native API.
+ * @param {boolean} [options.hostRecords] - Charge the enclosing input records in the common call budget.
  */
 export const ownedPhpValueWalk = (namespace, { anchoredResults = false, hostRecords = false } = {}) => String.raw`
 final class Values

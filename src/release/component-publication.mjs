@@ -102,8 +102,8 @@ const evidenceFor = async root => {
  * Match a clean build to the verified compiler and the actual invocation.
  * Older manifests name one specific transport and remain restricted to it.
  *
- * @param build One reproducibility report entry.
- * @param manifest Verified owned release manifest.
+ * @param {{engineIdentitySha256: string, backend: string, builder?: {mode: string, transport: string}}} build One reproducibility report entry.
+ * @param {{engineIdentitySha256: string, backend: string}} manifest Verified owned release manifest.
  */
 export const matchesOwnedEngine = (build, manifest) => {
 	if(build.engineIdentitySha256 !== manifest.engineIdentitySha256) return false;

@@ -92,7 +92,7 @@ export function allowedDemoPath(localPath, gallery = [])
 	if(parts.length === 2 && parts[0] === 'lean-rendezvous' && parts[1] === 'images.bin') return true;
 	if(parts.length === 2 && parts[0] === 'lean-backoff' && parts[1] === 'worker.mjs') return true;
 	// The YAML demo's page: its worker, the deadline it keeps, the values view, and the sample documents.
-	if(parts.length === 2 && parts[0] === 'lean-yaml' && ['worker.mjs', 'engine.mjs', 'view.mjs', 'samples.mjs'].includes(parts[1])) return true;
+	if(parts.length === 2 && parts[0] === 'lean-yaml' && ['worker.mjs', 'engine.mjs', 'view.mjs', 'plain.mjs', 'samples.mjs'].includes(parts[1])) return true;
 	if(demos.some(d => d.slug === parts[0] && d.runtimeKind === 'package')
 		&& ['example.mjs','runtime/package-info.json'].includes(parts.slice(1).join('/'))) return true;
 	if(parts.length === 2)

@@ -3,7 +3,11 @@ import { text, typed } from "./oracle-results.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { canonical, limits, normalize, parse } from "./runtime.mjs";
+import { canonical, limits, normalize, parse, parsePlain } from "./runtime.mjs";
+import { displayPlain, plainDocuments } from "./plain.mjs";
+import { yamlViews } from "./views/api.mjs";
+import { connectYamlViews } from "./views/async.mjs";
+import { serveYamlViews } from "./views/worker-service.mjs";
 import { samples } from "./samples.mjs";
 import { scenarios } from "./scenario.mjs";
 import { countValues, errorLine, inline, outline } from "./view.mjs";
@@ -235,4 +239,215 @@ test("an error's line is offered only when the text has that line", () => {
 	assert.equal(errorLine("tab character in indentation at line 1, column 0", "tasks:\n\t- lint\n"), 1);
 	assert.equal(errorLine("input has more than 4096 tokens", "a: 1\n"), null);
 	assert.equal(errorLine("invalid implicit key at line 9", "a: 1\n"), null);
+});
+
+test("plain documents keep scalar keys, integers, special floats and document boundaries", () => {
+	const input = "---\n__proto__: {constructor: 9007199254740993}\ntrue: [null, .nan, .inf, -.inf, -0.0]\n01: false\n---\n[one, two]\n";
+	const { ok: documents } = parsePlain(input);
+	assert.equal(documents.length, 2);
+	const [map, array] = documents;
+	assert.equal(Object.getPrototypeOf(map), null);
+	assert.equal(Object.getPrototypeOf(map.__proto__), null);
+	assert.equal(map.__proto__.constructor, 9007199254740993n);
+	assert.deepEqual(map.true, [null, NaN, Infinity, -Infinity, -0]);
+	assert.equal(map["01"], false);
+	assert.deepEqual(array, ["one", "two"]);
+	assert.match(displayPlain(documents), /9007199254740993n/u);
+	assert.match(displayPlain(documents), /NaN, Infinity, -Infinity, -0/u);
+	assert.deepEqual(parsePlain("bad: ["), parse("bad: ["));
+});
+
+test("plain conversion refuses collisions and collection keys without losing the typed result", () => {
+	for(const [input, message] of [["a: 1\na: 2\n", /Duplicate/u], ["? [a, b]\n: value\n", /complex/u]])
+	{
+		const typedResult = parse(input);
+		assert.equal(typedResult.ok[0].kind, "map");
+		assert.match(parsePlain(input).error, message);
+		assert.deepEqual(parse(input), typedResult);
+	}
+	const { ok: [keys] } = parsePlain("é: 1\ne\u0301: 2\nhasOwnProperty: 3\n");
+	assert.equal(keys.é, 1n);
+	assert.equal(keys["e\u0301"], 2n);
+	assert.equal(keys.hasOwnProperty, 3n);
+});
+
+test("plain projection uses an explicit work stack and recovers at its depth boundary", () => {
+	const nest = value => ({ kind: "seq", items: [value] });
+	let value = { kind: "int", n: 3n };
+	for(let i = 0; i < 1024; i++) value = nest(value);
+	let result = plainDocuments({ ok: [value] }).ok[0];
+	for(let i = 0; i < 1024; i++) result = result[0];
+	assert.equal(result, 3n);
+	assert.match(plainDocuments({ ok: [nest(value)] }).error, /limit/u);
+	assert.deepEqual(parsePlain("42"), { ok: [42n] });
+});
+
+test("YAML Views recover from allocation failures and finish cleanup after a release error", () => {
+	const released = [];
+	const resource = id => ({
+		disposed: false
+		, /** Simulate a release failure after recording the cleanup attempt. */
+		dispose() {
+			released.push(id);
+			if(id === 1) throw new Error("release failed");
+		}
+	});
+	let next = 0;
+	const views = yamlViews({
+		openStream: () => ({ ok: resource(next++) })
+		, child: (_, i) => {
+			if(i === 1n) throw new Error("allocation failed");
+			return { tag: "some", value: resource(next++) };
+		}
+		, snapshot: () => ({ kind: "null" })
+	});
+	const first = views.parse("");
+	const item = first.unwrap().at(0);
+	assert.throws(() => first.unwrap().at(1), /allocation failed/u);
+	const second = views.parse("");
+	assert.deepEqual(item.snapshot(), { kind: "null" });
+	first.unwrap().at(2);
+	assert.throws(() => first.dispose(), /release failed/u);
+	assert.deepEqual(released, [0, 1, 3]);
+	assert.throws(() => item.snapshot(), ReferenceError);
+	assert.equal(first.dispose(), false);
+	assert.deepEqual(second.unwrap().snapshot(), { kind: "null" });
+	assert.equal(second.dispose(), true);
+	assert.deepEqual(released, [0, 1, 3, 2]);
+});
+
+test("borrowed YAML reads reuse live leases, bound misses and retry failures", () => {
+	let lookups = 0, releases = 0;
+	const resource = () => ({ disposed: false, dispose: () => releases++ });
+	const value = resource();
+	const views = yamlViews({
+		openStream: () => ({ ok: resource() })
+		, lookup: (_, key) => {
+			if(++lookups === 1) throw new Error("allocation failed");
+			return { ok: key === "x" ? { tag: "some", value } : { tag: "none" } };
+		}
+	});
+	const owner = views.parse("");
+	const doc = owner.unwrap();
+	const { get } = doc;
+	assert.throws(() => get("x"), /allocation failed/u);
+	const hit = get("x");
+	assert.equal(get("x"), hit);
+	assert.equal(lookups, 2);
+	for(const key of ["a", "a", "b", "a"]) assert.equal(get(key), undefined);
+	assert.equal(lookups, 5);
+	value.disposed = true;
+	assert.throws(() => get("x"), ReferenceError);
+	owner.dispose();
+	assert.equal(releases, 2);
+	assert.throws(() => get("a"), ReferenceError);
+});
+
+test("worker borrows share one ID and cached reads need no messages", async () => {
+	const resource = () => ({ disposed: false, dispose: () => true });
+	const dispatch = serveYamlViews({
+		kind: () => "finite"
+		, size: () => 0n
+		, snapshot: () => ({ kind: "float", f: { kind: "finite", f: -0 } })
+		, openStream: () => ({ ok: resource() })
+		, lookup: (_, key) => ({ ok: key === "x" ? { tag: "some", value: resource() } : { tag: "none" } })
+		, close: () => true
+	});
+	const responses = [], listeners = new Map();
+	const connection = connectYamlViews({
+		on: (name, fn) => listeners.set(name, fn)
+		, terminate: () => true
+		, postMessage: request => {
+			const value = dispatch(request);
+			responses.push(value);
+			queueMicrotask(() => listeners.get("message")({ id: request.id, value }));
+		}
+	});
+	try
+	{
+		const owner = await connection.parse("");
+		const [first, second] = await Promise.all([owner.get("x"), owner.get("x")]);
+		assert.equal(first, second);
+		assert.equal(await owner.get("x"), first);
+		assert.equal(await owner.get("y"), undefined);
+		assert.equal(await owner.get("y"), undefined);
+		assert.deepEqual(responses, [1, 2, 2, undefined]);
+		for(let i = 0; i < 3; ++i)
+		{
+			assert.equal(await first.kind(), "finite");
+			assert.equal(await first.size(), 0);
+			const copy = await first.snapshot();
+			assert.equal(copy.f.f, -0);
+			copy.f.f = 5;
+		}
+		for(const op of ["kind", "size", "snapshot"])
+			await assert.rejects(first[op]({ signal: AbortSignal.abort() }), { name: "AbortError" });
+		assert.equal(responses.length, 7);
+		await owner.dispose();
+		for(const op of ["kind", "size", "snapshot"])
+			await assert.rejects(first[op](), ReferenceError);
+		await assert.rejects(owner.get("x"), ReferenceError);
+	}
+	finally
+	{ await connection.close(); }
+});
+
+test("View metadata retries failures and checks the handle even on a hit", () => {
+	const resource = { disposed: false, dispose: () => true };
+	let sizes = 0, kinds = 0;
+	const root = yamlViews({
+		openStream: () => ({ ok: resource })
+		, size: () => {
+			if(++sizes === 1) throw new Error("allocation failed");
+			return 0n;
+		}
+		, kind: () => { ++kinds; return "null"; }
+	}).parse("");
+	const view = root.unwrap();
+	assert.throws(() => view.size, /allocation failed/u);
+	assert.deepEqual([view.size, view.kind, view.size, view.kind], [0, "null", 0, "null"]);
+	assert.deepEqual([sizes, kinds], [2, 1]);
+	resource.disposed = true;
+	assert.throws(() => view.size, ReferenceError);
+	assert.throws(() => view.kind, ReferenceError);
+	root.dispose();
+});
+
+test("View snapshot caching is bounded and keeps mutable copies detached", () => {
+	for(const [sample, cached] of [
+		[{ kind: "null" }, true]
+		, [{ kind: "bool", b: false }, true]
+		, [{ kind: "float", f: { kind: "finite", f: -0 } }, true]
+		, [{ kind: "float", f: { kind: "inf", positive: false } }, true]
+		, [{ kind: "float", f: { kind: "nan" } }, true]
+		, [{ kind: "int", n: -(1n << 63n) }, true]
+		, [{ kind: "int", n: (1n << 63n) - 1n }, true]
+		, [{ kind: "int", n: -(1n << 63n) - 1n }, false]
+		, [{ kind: "int", n: 1n << 63n }, false]
+		, [{ kind: "str", s: "🌍".repeat(64) }, true]
+		, [{ kind: "str", s: "🌍".repeat(64) + "x" }, false]
+		, [{ kind: "seq", items: [] }, false]
+		, [{ kind: "map", pairs: [] }, false]
+	]) {
+		let calls = 0;
+		const owner = yamlViews({
+			openStream: () => ({ ok: { disposed: false, dispose: () => true } })
+			, snapshot: () => {
+				if(++calls === 1) throw new Error("snapshot failed");
+				return structuredClone(sample);
+			}
+		}).parse("");
+		const view = owner.unwrap();
+		assert.throws(() => view.snapshot(), /snapshot failed/u);
+		for(let i = 0; i < 3; ++i)
+		{
+			const copy = view.snapshot();
+			assert.deepEqual(copy, sample);
+			if(copy.f) copy.f.kind = "changed";
+			copy.kind = "changed";
+		}
+		assert.equal(calls, cached ? 2 : 4);
+		owner.dispose();
+		assert.throws(() => view.snapshot(), ReferenceError);
+	}
 });

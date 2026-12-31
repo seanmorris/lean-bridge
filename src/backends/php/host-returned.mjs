@@ -2,7 +2,7 @@
 /**
  * Emit a factory and its callable without exposing a native ticket to PHP callers.
  *
- * @param o - Verified factory, synchronous entry indices and PHP carrier spellings.
+ * @param {{name: string, cls: string, args: string[], flat: string[], signature: string, inputs: string, arg: string, reply: string, hint: string, i: number, n: number, declaration: string}} o - Verified factory, synchronous entry indices and PHP carrier spellings.
  */
 export const phpReturnedMethod = o => {
 	const {name,cls,args,flat,signature,inputs,arg,reply,hint,i,n,declaration}=o;

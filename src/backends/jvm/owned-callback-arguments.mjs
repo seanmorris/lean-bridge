@@ -9,8 +9,9 @@
  * generated overload records which callback positions carry a native closure
  * instead of a host callback interface.
  *
- * @param c - Checked C callback catalog and argument classification.
- * @param fn - Export or returned-closure invocation.
+ * @template {{parameters: (string|number)[], nativeCallbacks?: number[]}} Invocation
+ * @param {{callbacks: {id: number|string, anchor?: number}[], hostArgument?: (call: Invocation, index: number) => boolean}} c - Checked C callback catalog and argument classification.
+ * @param {Invocation} fn - Export or returned-closure invocation.
  */
 export const ownedJvmCallbackArguments = (c, fn) => {
 	const positions = fn.parameters.flatMap((id, index) =>

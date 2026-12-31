@@ -7,7 +7,7 @@
 /**
  * Emit private conversion support inside the generated Native module.
  *
- * @param limits - Authenticated native conversion limits.
+ * @param {{ depth: number, visits: number, bytes: number }} limits - Authenticated native conversion limits.
  * @param transfers - Whether calls collect explicitly transferred leases.
  * @param anchors - Whether results carry original-owner lifetime anchors.
  */

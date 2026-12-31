@@ -1339,6 +1339,15 @@ npm run test:type-corpus:node
 
 Node needs version 22 or newer, npm, the repository's TypeScript compiler, Git, and 3 GiB of free scratch space. The default prepared runtime is `build/lean-link-spike/lazy`; `LEAN_BRIDGE_LAKE_RUNTIME_ROOT` selects another runtime directory. `LEAN_BRIDGE_LAKE_ENGINE` selects the pinned external component engine used in CI. The Lean oracle still needs the local pinned compiler.
 
+For changes to the Emscripten 6.0.6 dynamic loader, run
+`bash integrations/emscripten/probe.sh` after bootstrapping the SDK. It
+checks stock and staged symbol resolution with two real side modules,
+including pthread catchup. The [loader checks](../../integrations/emscripten/README.md)
+also cover the paired installed benchmark, source digests and how to
+reproduce the linked JavaScript. Rebuild the shared runtime, JavaScript
+task SDK and dependent gallery bundles together. Use the matching runtime
+archive for each installed test.
+
 Browser JavaScript, React and dedicated Web Workers consume the same prepared npm releases. Install Playwright's engines and OS libraries, then run the browser profiles or all five npm profiles together:
 
 ```sh

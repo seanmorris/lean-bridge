@@ -10,9 +10,9 @@
  * batches supply the typed native walker; no allocation or host call occurs
  * between consuming those batches and marking every original owner moved.
  *
- * @param p - Component-private C identifier prefix.
- * @param context - Component-private native ownership context.
- * @param component - Checked component identity.
+ * @param {string} p - Component-private C identifier prefix.
+ * @param {string} context - Component-private native ownership context.
+ * @param {string} component - Checked component identity.
  */
 export const ownedWasmInputTransferSource = (p, context, component) => `
 typedef struct { const uint32_t *owners; uint32_t count; } ${p}_input_group;

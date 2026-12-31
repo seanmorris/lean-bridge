@@ -45,7 +45,7 @@ Consuming calls move the original whole owner at the Lean boundary. Shares and e
 /**
  * Explain callback-local owners without claiming receiver or export anchors.
  *
- * @param model - Checked callback-result model and its optional capabilities.
+ * @param {{anchoredResults?: boolean}} model - Checked callback-result model and its optional capabilities.
  */
 export const ownedPhpWasmCallbackResultReadme = model => ownedPhpWasmBorrowReadme.replace(
 	"Receiver-anchored and callback-result-anchored lifetimes are not implemented by this profile."
@@ -60,7 +60,7 @@ Generated callback resources and whole callback Values expose copyArg(index, pay
 /**
  * Describe only the ownership capabilities present in this receiver package.
  *
- * @param model - Checked Zend receiver model and enabled transport features.
+ * @param {{functions: {transfers?: number[]}[], hostCallbacks?: boolean, callbackResultAnchors?: boolean, anchoredResults?: boolean}} model - Checked Zend receiver model and enabled transport features.
  */
 export const ownedPhpWasmReceiverReadme = model => {
 	const transfers = model.functions.some(fn => fn.transfers?.length);

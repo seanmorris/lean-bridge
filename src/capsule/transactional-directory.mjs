@@ -14,7 +14,7 @@ import { basename, dirname, join } from "node:path";
  * validation, and always calls `dispose` from `finally`. A published tree is
  * never removed by `dispose`.
  *
- * @param destination - Repository-relative or absolute final directory.
+ * @param {string} destination - Repository-relative or absolute final directory.
  */
 export const createTransactionalDirectory = async destination => {
 	assert.ok(typeof destination === "string" && destination.length > 0

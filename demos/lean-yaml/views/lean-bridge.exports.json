@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "modules": ["YamlViews"],
+  "resources": ["YamlViews.Root"],
+  "ownedAggregates": {
+    "ownership": "lease", "disposal": "required",
+    "fallback": "queued-finalizer", "cycles": "reject"
+  },
+  "exports": [
+    "YamlViews.snapshot", "YamlViews.openStream", "YamlViews.kind", "YamlViews.size",
+    "YamlViews.child", "YamlViews.keyAt", "YamlViews.lookup",
+    "YamlViews.withKey", "YamlViews.withIndex"
+  ],
+  "targets": { "npm": { "name": "@lean-bridge/yaml-views", "version": "0.1.0" } }
+}

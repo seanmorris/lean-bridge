@@ -209,3 +209,23 @@ test('a library demo without a proof audit has no benchmark or theorem list to b
 	await assert.rejects(access(new URL('demos/' + slug + '/benchmark-workload.mjs', root)), { code: 'ENOENT' });
 	assert.ok(!/\b(?:names|work):/u.test(route));
 });
+
+test('the YAML View companion shares upstream sources and runtime with the typed package', async () => {
+	const prefix = slug + '-views/';
+	const demo = 'demos/' + slug + '/views/';
+	const bundle = 'site-smgen/constraints/bundle/' + slug + '/views/';
+	const views = JSON.parse(await read(demo + 'package-info.json'));
+	assert.equal(views.name, '@lean-bridge/yaml-views');
+	assert.deepEqual(views, JSON.parse(await read(bundle + 'package-info.json')));
+	assert.match(views.receipt, /^[0-9a-f]{64}$/u);
+	for(const [file, expected] of Object.entries(record.digests))
+	{
+		if(file.startsWith('shared/')) assert.equal(views.digests[file], expected, file);
+		if(file.startsWith(slug + '/L4YAML/') || file === slug + '/Yaml.lean')
+			assert.equal(views.digests[prefix + file.slice(slug.length + 1)], expected, file);
+	}
+	for(const file of ['YamlViews.lean', 'lean-bridge.exports.json', 'api.mjs'])
+		assert.equal(sha256(await read(demo + file)), views.digests[prefix + file], file);
+	for(const file of ['lean-yaml-views.mjs', 'lean-yaml-views.wasm'])
+		assert.equal(sha256(await read(bundle + file)), views.digests[slug + '/views/' + file], file);
+});

@@ -3,14 +3,14 @@
 /**
  * Name the class after its ordinary operation.
  *
- * @param fn - PHP function descriptor.
+ * @param {{publicName: string, checkedName?: string}} fn - PHP function descriptor.
  */
 export const inputName = fn => fn.checkedName ?? fn.publicName[0].toUpperCase() + fn.publicName.slice(1) + "Input";
 
 /**
  * Add structured rejection details to a package's existing exception.
  *
- * @param source - PHP value declarations.
+ * @param {string} source - PHP value declarations.
  */
 export const withIssue = source => source.replace("extends \\RuntimeException {}", String.raw`extends \RuntimeException
 {
@@ -27,7 +27,7 @@ export const withIssue = source => source.replace("extends \\RuntimeException {}
  * Keep original values in a private snapshot. A normalizing constructor
  * must never receive its own output in place of the caller's input.
  *
- * @param options - Names, signature, types, and native probe expression.
+ * @param {{fn: {publicName: string, checkedName?: string, parameterNames: string[]}, parent: string, params: string, args: string, docs: string, probe: string, result: {docType: string, publicType: string}, defaults?: string[]}} options - Names, signature, types, and native probe expression.
  */
 export const checkedClass = options => {
 	const { fn, parent, params, args, docs, probe, result, defaults = [] } = options;

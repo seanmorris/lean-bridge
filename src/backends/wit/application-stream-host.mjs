@@ -4,7 +4,7 @@
  * Pull only after a guest read. A canonical owner is held in its stable slot
  * until the Wasm adapter takes exactly that item or step error.
  *
- * @param m - Reconciled source protocol, typed native handles and guest resource slots.
+ * @param {{p: string, n: string, label: string, capacity: number, a: number, z: number, from: string, to: string, input: string, output: string, err: number|null, fault: string|null, faultKind: string|null}} m - Reconciled source protocol, typed native handles and guest resource slots.
  */
 export const objectStreamHost=m=>{
 	const {p,n,label,capacity,a,z,err,from,to,input,output,fault,faultKind}=m,f="lwit_stream_"+n,j=p+n;

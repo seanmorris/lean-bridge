@@ -8,7 +8,7 @@
  * Render helpers scoped to one finite schema. Native backing storage remains the
  * caller's responsibility; no untrusted index is interpreted as a pointer.
  *
- * @param model - Validated WIT graph projection.
+ * @param {{tables: {tableField: string}[]}} model - Validated WIT graph projection.
  */
 export const witGraphRuntime = model => `
 #define LB_GRAPH_TABLES ${Math.max(model.tables.length, 1)}

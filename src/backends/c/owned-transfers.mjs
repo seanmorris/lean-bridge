@@ -8,7 +8,7 @@
 /**
  * Emit a bounded, allocation-free transfer plan for generated C calls.
  *
- * @param values - Checked public C layout with transferred-input capability.
+ * @param {{ prefix: string, native: { model: { component: { id: string } } }, anchoredResults?: boolean }} values - Checked public C layout with transferred-input capability.
  */
 export const ownedCInputTransfers = values => {
 	const p = values.prefix;

@@ -1,7 +1,7 @@
 /**
  * Bundle the installed YAML package for the site, on the shared runtime the guides publish.
  *
- * Use: node demos/lean-yaml/bundle.mjs WORK
+ * Use: node demos/lean-yaml/bundle.mjs WORK [--views]
  * WORK holds the staged `source/` tree and the npm handoff in `release/packages/npm/`.
  *
  * @file
@@ -14,12 +14,13 @@ import { resolve } from "node:path";
 import { build } from "vite";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 
-assert.ok(process.argv[2], "Use: node demos/lean-yaml/bundle.mjs WORK");
+assert.ok(process.argv[2], "Use: node demos/lean-yaml/bundle.mjs WORK [--views]");
 const work = resolve(process.argv[2]);
-const target = "lean-yaml";
-const name = "@lean-bridge/yaml";
+const views = process.argv[3] === "--views";
+const target = views ? "lean-yaml-views" : "lean-yaml";
+const name = views ? "@lean-bridge/yaml-views" : "@lean-bridge/yaml";
 const guide = "site-smgen/constraints/bundle/";
-const out = target + "/runtime/";
+const out = views ? "lean-yaml/views/" : target + "/runtime/";
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 
 /**
@@ -40,7 +41,7 @@ function addHttpDigest(code, id)
 
 const feed = work + "/release/packages/npm";
 const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: feed + "/package-set-receipt.json" });
-assert.equal(receipt.component.name, "yaml");
+assert.equal(receipt.component.name, views ? "yamlviews" : "yaml");
 const archives = receipt.packages.map(pkg => {
 	assert.ok([name, "@lean-bridge/runtime"].includes(pkg.name) && pkg.artifacts.length === 1, "Unexpected package: " + pkg.name);
 	return feed + "/" + pkg.artifacts[0].path;
@@ -52,11 +53,19 @@ execFileSync("npm", [
 	, "--no-fund", ...archives
 ], { cwd: work });
 // The installed package has to run the page's example before anything is bundled.
-await copyFile("demos/" + target + "/example.mjs", work + "/example.mjs");
-execFileSync(process.execPath, ["example.mjs"], { cwd: work, stdio: "inherit" });
+if(views)
+{
+	for(const file of ["api.mjs", "read-cache.mjs", "installed.mjs"])
+		await copyFile("demos/lean-yaml/views/" + file, work + "/" + file);
+}
+else await copyFile("demos/" + target + "/example.mjs", work + "/example.mjs");
+execFileSync(process.execPath, [views ? "installed.mjs" : "example.mjs"], { cwd: work, stdio: "inherit" });
 
 const dist = work + "/dist";
-await writeFile(work + "/entry.mjs", "export * from '" + name + "';");
+const entry = views
+	? 'import api from "@lean-bridge/yaml-views"; import { yamlViews } from "./api.mjs"; export const views = yamlViews(api);'
+	: "export * from '" + name + "';";
+await writeFile(work + "/entry.mjs", entry);
 await build({
 	configFile: false
 	, logLevel: "error"
@@ -96,6 +105,8 @@ const sources = (await readdir(source, { recursive: true, withFileTypes: true })
 // A Lake build inside the staged tree would add its outputs to the record. Stage a fresh tree instead.
 assert.ok(sources.every(file => !file.slice(source.length).includes("/.lake/")), "Bundle from a freshly staged source tree");
 for(const file of sources) digests[target + "/" + file.slice(source.length + 1)] = sha256(await readFile(file));
+if(views) for(const file of ["api.mjs", "read-cache.mjs"])
+	digests[target + "/" + file] = sha256(await readFile(work + "/" + file));
 const served = [out + target + ".mjs", out + target + ".wasm"];
 for(const file of [...served, ...shared.map(file => "shared/" + file)])
 	digests[file] = sha256(await readFile(dist + "/" + file));

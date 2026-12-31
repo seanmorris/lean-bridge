@@ -1,16 +1,17 @@
 /** @file An editor for any YAML text. Only L4YAML decides what parses, and the package states its own limits. */
 import { createEngine } from "./engine.mjs";
+import { plainDocuments, displayPlain } from "./plain.mjs";
 import { samples } from "./samples.mjs";
 import { countValues, errorLine, renderDocuments } from "./view.mjs";
 
 /** Longest the page lets one call run before it ends the worker. */
 const deadline = 3000;
-const views = [["values", "Values"], ["written", "Written back"], ["canonical", "Canonical"]];
+const views = [["values", "Values"], ["plain", "JavaScript"], ["live", "Live View"], ["written", "Written back"], ["canonical", "Canonical"]];
 const bytes = text => new TextEncoder().encode(text).length;
 const plural = (count, word) => count.toLocaleString("en-US") + " " + word + (count === 1 ? "" : "s");
 
 /**
- * Mount the editor, the sample list, and the three result views.
+ * Mount the editor, the sample list, and the result views.
  *
  * @param root Workbench element.
  * @param busy Release the page after the first result is shown.
@@ -108,7 +109,7 @@ export async function mount(root, busy, signal)
 		view.replaceChildren();
 		lineButton.hidden = true;
 		if(!latest) return;
-		// A refused document has one answer, not three.
+		// Show a single diagnostic for refused documents.
 		find(".yaml-views").hidden = latest.kind !== "ok";
 		bench.dataset.kind = latest.kind;
 		headline.textContent = latest.headline;
@@ -130,11 +131,51 @@ export async function mount(root, busy, signal)
 			view.append(renderDocuments(document, result.parse.ok));
 			return;
 		}
-		const answer = selected === "written" ? result.normalize : result.canonical;
+		if(selected === "live")
+		{
+			liveEditor();
+			return;
+		}
+		const answer = selected === "plain" ? plainDocuments(result.parse)
+			: selected === "written" ? result.normalize : result.canonical;
 		const text = document.createElement("pre");
 		text.dataset.kind = Object.hasOwn(answer, "ok") ? "ok" : "error";
-		text.textContent = Object.hasOwn(answer, "ok") ? answer.ok : answer.error;
+		text.textContent = Object.hasOwn(answer, "error") ? answer.error
+			: selected === "plain" ? displayPlain(answer.ok) : answer.ok;
 		view.append(text);
+	}
+
+	/** Preview an immutable edit inside the worker, with no live handles on the page. */
+	function liveEditor()
+	{
+		const label = document.createElement("label");
+		label.textContent = "Replace the first document with ";
+		const edit = document.createElement("input");
+		edit.value = "tasks: [build, test]";
+		label.append(edit);
+		const button = document.createElement("button");
+		button.type = "button";
+		button.textContent = "Preview edit in Lean";
+		const output = document.createElement("pre");
+		output.setAttribute("aria-live", "polite");
+		view.append(label, button, output);
+		const update = async () => {
+			const source = input.value;
+			button.disabled = true;
+			output.textContent = "Reading the first document in Lean…";
+			const reply = await engine.run({ source, replacement: edit.value });
+			if(signal?.aborted || !view.contains(output) || input.value !== source) return;
+			button.disabled = false;
+			if(reply.type !== "result") output.textContent = reply.message ?? "Preview stopped";
+			else if(reply.result.error) output.textContent = reply.result.error;
+			else
+			{
+				const { before, after } = reply.result;
+				output.textContent = "Original after editing\n" + before + "\n\nNew document\n" + after;
+			}
+		};
+		button.addEventListener("click", update);
+		void update();
 	}
 
 	/** Send the current text to the package and show what comes back. */

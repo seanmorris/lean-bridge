@@ -82,25 +82,36 @@ async function copyPlayground()
 	await cp(join(bundle, info), join(dest, info));
 	for(const file of ['playground.css', 'playground.mjs', 'mount.mjs']) await cp(join(source, file), join(dest, file));
 }
-/** Publish the YAML demo's own package beside the guide's. Both are linked against the guide's shared runtime. */
-async function copyYamlDemo()
+/**
+ * Check the installed package and reuse the guide's shared runtime.
+ *
+ * @param views Select the optional owned companion.
+ */
+async function copyYamlDemo(views)
 {
 	const bundle = join(project, 'constraints/bundle');
-	const target = 'lean-yaml/runtime';
+	const slug = views ? 'lean-yaml-views' : 'lean-yaml';
+	const target = views ? 'lean-yaml/views' : 'lean-yaml/runtime';
 	const info = await readFile(join(bundle, target, 'package-info.json'));
 	const { digests, name } = JSON.parse(info);
-	if(name !== '@lean-bridge/yaml') throw Error('Unexpected YAML demo package');
+	if(name !== (views ? '@lean-bridge/yaml-views' : '@lean-bridge/yaml')) throw Error('Unexpected YAML demo package');
 	const check = async (file, digest) => {
 		if(createHash('sha256').update(await readFile(file)).digest('hex') !== digest)
 			throw Error('YAML demo package is out of date: ' + file);
 	};
 	await mkdir(join(assets, 'constraints', target), { recursive: true });
 	const notice = join(bundle, target, 'LICENSE.txt');
-	await check(notice, digests['lean-yaml/LICENSE']);
+	await check(notice, digests[slug + '/LICENSE']);
+	if(views)
+	{
+		await check(join(root, 'demos/lean-yaml/Yaml.lean'), digests[slug + '/Yaml.lean']);
+		for(const file of ['YamlViews.lean', 'api.mjs', 'read-cache.mjs', 'lean-bridge.exports.json'])
+			await check(join(root, 'demos/lean-yaml/views', file), digests[slug + '/' + file]);
+	}
 	await cp(notice, join(assets, 'constraints', target, 'LICENSE.txt'));
 	for(const ext of ['mjs', 'wasm'])
 	{
-		const file = target + '/lean-yaml.' + ext;
+		const file = target + '/' + slug + '.' + ext;
 		await check(join(bundle, file), digests[file]);
 		await cp(join(bundle, file), join(assets, 'constraints', file));
 		const shared = Object.keys(digests).filter(key => /^shared\/gallery-[\w-]+\.(wasm|mjs)$/.test(key) && key.endsWith('.' + ext));
@@ -388,7 +399,8 @@ try
 		await cp(join(project, file), join(assets, file));
 	await copyPlayground();
 	await copyYamlLab();
-	await copyYamlDemo();
+	await copyYamlDemo(false);
+	await copyYamlDemo(true);
 	// The home hero's bridge: its script, the model, and the two pictures shown where WebGL is missing.
 	await cp(join(project, 'hero.mjs'), join(assets, 'hero.mjs'));
 	await cp(join(project, 'hero-model.mjs'), join(assets, 'hero-model.mjs'));

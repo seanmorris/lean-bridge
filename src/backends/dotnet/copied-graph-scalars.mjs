@@ -7,7 +7,7 @@
 /**
  * Emit input/output bodies without introducing host coercions or native tags.
  *
- * @param node - Native graph leaf and its public C# type.
+ * @param {{ ref: { name: string }, raw: string }} node - Native graph leaf and its public C# type.
  */
 export const dotnetGraphScalar = node => {
 	const name = node.ref.name, raw = node.raw;

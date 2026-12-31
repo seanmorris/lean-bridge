@@ -7,7 +7,7 @@
 /**
  * Emit the private transaction runtime for a checked descriptor.
  *
- * @param limits - Immutable model limits, not host-controlled overrides.
+ * @param {{ depth: number, visits: number, bytes: number }} limits - Immutable model limits, not host-controlled overrides.
  * @param wordBits - Lean and host pointer width, either 32 or 64.
  * @param transferredInputs - Include owner-specific input conversion state.
  * @param anchoredResults - Preserve the exact generation of a borrowed-result owner.
