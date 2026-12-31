@@ -1,4 +1,4 @@
-# What the Ruby and Perl callers cost
+# Costs of the Ruby and Perl callers
 
 **VO #2651 · 30 December 2026 · Linux x86-64**
 
@@ -19,7 +19,7 @@ The machine is shared and the processes ran at low priority on two CPUs, so read
 
 [`timing.rb`](timing.rb) and [`timing.pl`](timing.pl) follow `../python/timing.py` case for case. The tree has 128 leaves numbered 1 to 128.
 
-| Case | What it does | Answer |
+| Case | Operation | Answer |
 | --- | --- | ---: |
 | `one_copy` | copies the tree and reads leaf 64 of the copy | 64 |
 | `one_fresh` | roots the tree, reads child 64, closes both | 64 |

@@ -1,4 +1,4 @@
-# What the PHP caller costs in PHP-Wasm on Node
+# Costs of the PHP caller in PHP-Wasm on Node
 
 **VO #2651 · 30 December 2026 · Node 22.24.0, php-wasm 0.1.0 with PHP 8.4.1, Linux x86-64**
 
@@ -23,7 +23,7 @@ The machine is shared and the processes ran at low priority on two CPUs, so read
 
 [`callers/timing.php`](callers/timing.php) follows `../python/timing.py` case for case, through [`../php-wasm/client/Vo.php`](../php-wasm/client/Vo.php). The tree has 128 leaves numbered 1 to 128.
 
-| Case | What it does | Answer |
+| Case | Operation | Answer |
 | --- | --- | ---: |
 | `one_copy` | copies the tree and reads leaf 64 of the copy | 64 |
 | `one_fresh` | roots the tree, reads child 64, closes both | 64 |
@@ -34,7 +34,7 @@ The machine is shared and the processes ran at low priority on two CPUs, so read
 
 A process is one Node process with one PHP-Wasm instance. It runs twelve rounds of the six cases and scores the last nine. The order of the cases rotates by one each round and starts at the process's index. After each case the caller requires the answer, one owner, one slot, and no live copy allocation. At the end it requires no owner, and every process reported 1,572 snapshots, as the CPython, Ruby, and Perl processes did. Nine processes ran for each route and each way of loading, and the two ways of loading took turns process by process. Times come from `hrtime(true)` inside PHP, which is a float of nanoseconds on 32-bit PHP.
 
-| Cost | What it covers |
+| Cost | Interval measured |
 | --- | --- |
 | Start PHP-Wasm | from before the import of `PhpNode.mjs` until `php.binary` resolves |
 | Load client and copies | `require` of the client, reading the four headers, and `new Copies`. Under `dl()` this includes `dl()` of the copies extension. |
@@ -79,16 +79,16 @@ The widest tree, 65,535 leaves, took 2.6 seconds to copy and add up, 1.6 to 1.7 
 
 Four parties can report memory here, and they disagree by design:
 
-| Who | What was read | What it showed |
+| Read by | Reading | Result |
 | --- | --- | --- |
 | PHP | `memory_get_usage()`, `memory_get_usage(true)`, `memory_get_peak_usage(true)` | 0 at all 222 readings |
 | The package and the extension | owners, slots, live copy allocations, blocks handed to PHP | exact, and back to zero after the close |
 | The allocator inside the Wasm memory | `sbrk(0)` and `mallinfo()` of the PHP module | exact, and the same to the byte in every process of the same kind |
 | Node | `process.memoryUsage()` after a collection | varies from process to process |
 
-**Why PHP answers zero.** This PHP runs with `USE_ZEND_ALLOC=0` in its environment, which [`callers/lifecycle.php`](callers/lifecycle.php) records. PHP's own memory manager is off, so nothing counts and nothing enforces `memory_limit`: the control held 160 MiB of strings under a limit of `128M`. PHP's cycle collector still reports through `gc_status()`.
+**PHP's zero readings.** This PHP runs with `USE_ZEND_ALLOC=0` in its environment, which [`callers/lifecycle.php`](callers/lifecycle.php) records. PHP's own memory manager is off, so nothing counts and nothing enforces `memory_limit`: the control held 160 MiB of strings under a limit of `128M`. PHP's cycle collector still reports through `gc_status()`.
 
-**How the host reads the allocator.** php-wasm hands out no access to the exports of its module. [`host.mjs`](host.mjs) wraps `WebAssembly.instantiate` before it imports php-wasm and keeps the exports of the first instance, which is PHP. `sbrk(0)` is the end of the heap. `mallinfo()` gives the bytes the allocator has handed out and the bytes it holds back. In every process the two add up to the heap, and the verifier requires that.
+**The host's view of the allocator.** php-wasm hands out no access to the exports of its module. [`host.mjs`](host.mjs) wraps `WebAssembly.instantiate` before it imports php-wasm and keeps the exports of the first instance, which is PHP. `sbrk(0)` is the end of the heap. `mallinfo()` gives the bytes the allocator has handed out and the bytes it holds back. In every process the two add up to the heap, and the verifier requires that.
 
 ### Inside the Wasm memory
 
@@ -169,7 +169,7 @@ The six cases were timed nine times before the failures and nine times after. Th
 
 ## Files
 
-| File | What it is |
+| File | Contents |
 | --- | --- |
 | [`callers/timing.php`](callers/timing.php) | the six cases and the session costs, one process |
 | [`callers/lifecycle.php`](callers/lifecycle.php) | rounds, failures, the widest tree, close, and a second session, one phase in each run |

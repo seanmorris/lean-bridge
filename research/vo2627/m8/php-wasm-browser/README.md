@@ -14,7 +14,7 @@ The [page harness](page.mjs) races the result of `php.run` against a window erro
 
 To reproduce this harness check, use `TOOLS_ROOT=/path/to/tools node event-order.mjs` with Playwright and its Chromium browser. The result covers the test harness only.
 
-## What ran
+## Checks and refusals
 
 | Caller | Runs for each route | Checks | Refusals |
 | --- | --- | ---: | ---: |
@@ -30,7 +30,7 @@ To reproduce this harness check, use `TOOLS_ROOT=/path/to/tools node event-order
 
 Each run is a new browser context, a new page, and a new PHP-Wasm instance: 45 for each route, and one more page over plain `http`. The four callers in the first rows ran with only the extension they need registered, and the harness requires one report from all four runs. The records are [ordinary](evidence/ordinary.json) and [reviewed](evidence/reviewed.json). [`verify.mjs`](verify.mjs) requires each to equal `../php-wasm/evidence/ROUTE.json` byte for byte, and `../php-wasm/verify.mjs` checks that record value by value.
 
-## How it runs
+## The browser harness
 
 [`run.mjs`](run.mjs) starts Playwright's headless Chromium and opens a page at `https://vo-m8.test/`. That origin exists only inside the browser. Every request to it is answered from disk by request interception: the `php-wasm` package, the package's four modules, and the headers, client, and callers that PHP finds under `/vo`. No server runs and no port is opened.
 
@@ -52,7 +52,7 @@ A page retains its PHP-Wasm instance and package memory until the page closes. T
 - **A refresh** keeps the extension named in `php.ini` and the C state of both extensions. The PHP functions of an extension that `dl()` loaded are gone until `dl()` runs again. Memory the package allocated is still allocated.
 - **A script that ends with a View open:** in the next run the context is still there, with one owner. After a refresh, the client's destructor had destroyed it with status 0.
 
-| The visit block | What PHP-Wasm did | The context afterwards |
+| The visit block | PHP-Wasm's response | The context afterwards |
 | --- | --- | --- |
 | throws, and the caller catches | went on | intact, destroyed with status 0 |
 | throws, and nobody catches | printed `Uncaught DomainException`, `run` returned 2, went on | intact, destroyed with status 0 |
@@ -64,7 +64,7 @@ A page retains its PHP-Wasm instance and package memory until the page closes. T
 
 A new context worked in every case that left PHP running.
 
-## What only the browser shows
+## Browser-only results
 
 - **A secure context is required.** `PhpWeb` takes a lock from `navigator.locks` for every run. The same page over plain `http` is no secure context: the instance starts, and the first `run` fails with `TypeError: Cannot read properties of undefined (reading 'request')`. The page of every other case had an `https` origin.
 - **Cross-origin isolation is not required.** The page had `crossOriginIsolated` false.

@@ -14,7 +14,7 @@ This is a research build. No product code changed, and the wasm32 package exists
 Six results shape how a program can use the package here:
 
 - [A number past 2,147,483,647 is text](#integers-on-32-bits). PHP turns a larger integer literal into a float, and the client refuses every float.
-- [The size line moved](#what-differs-from-64-bits). The largest text the package copies is 8,388,568 bytes, 32 more than on 64 bits. The depth and width lines did not move.
+- [The size line moved](#differences-from-64-bits). The largest text the package copies is 8,388,568 bytes, 32 more than on 64 bits. The depth and width lines did not move.
 - [`dl()` inside a visit block loses the instance](#loading). Load both extensions before a visit starts.
 - [A fatal error is a jump](#abrupt-ends). The extension stops it at the callback's edge. Without that the context can never be destroyed.
 - [The package outlives a PHP request](#one-instance-many-requests). A refresh keeps its memory, so the client destroys a context that PHP forgets.
@@ -61,7 +61,7 @@ Two builds of each route gave the same archives and the same [release record](ev
 
 [`client/Vo.php`](client/Vo.php) does the rest in PHP. It has the classes and methods of the FFI client in `../php/ffi/Vo.php`. It parses the installed types header, computes each struct layout by the C rules for wasm32, and writes and reads values as bytes. [`callers/layout.php`](callers/layout.php) compares that with the compiler: each extension reports `sizeof`, `_Alignof`, and `offsetof` for all 53 types as it was built. All 198 offsets agree, and all 63 declared functions are reachable with the declared number of arguments.
 
-## What ran
+## Checks and refusals
 
 | Caller | Checks | Refusals | Refused in PHP | Refused by the package |
 | --- | ---: | ---: | ---: | ---: |
@@ -76,7 +76,7 @@ The first four ran four times each: at startup and through `dl()`, as written an
 
 The first three callers are the FFI suites themselves. [`suites.mjs`](suites.mjs) derives them from `../php/ffi` through a table of 16 differences, and stops if an entry no longer matches its file. The verifier compares each report with the FFI evidence in `../php/evidence/ffi`: the host name, integer width and layer attributed to two busy refusals differ. All totals agree.
 
-## What differs from 64 bits
+## Differences from 64 bits
 
 The 16 differences, by cause:
 
@@ -128,7 +128,7 @@ So a View context that PHP forgets would stay in the instance. The client's `Vie
 
 [`callers/faults.php`](callers/faults.php) ran each case in a new instance. [`callers/after.php`](callers/after.php) then asked the package what it held, in the next run and again after a refresh. While a block runs, `vo_destroy` answers 7.
 
-| The visit block | What PHP-Wasm did | The context afterwards |
+| The visit block | PHP-Wasm's response | The context afterwards |
 | --- | --- | --- |
 | throws, and the caller catches | went on | intact, destroyed with status 0 |
 | throws, and nobody catches | printed `Uncaught DomainException`, `run` returned 2, went on | intact, destroyed with status 0 |

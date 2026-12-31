@@ -23,7 +23,7 @@ No binary is committed. The local build staged these files in `/app/build/vo2679
 
 The review chose its own parameter names (`root`, `index`, `key`, `replacement`, `input`) and descriptions. The package's declarations carry them.
 
-## What was checked
+## Checks on the reviewed package
 
 - **Same sources.** The 26 Lean project files match the [digests](sources.sha256) that `demos/lean-yaml/views/package-info.json` records for the ordinary fixture.
 - **Same selection.** The contract exports the nine declarations, the one resource, and the aggregate policy of the ordinary export configuration.
@@ -33,7 +33,7 @@ The review chose its own parameter names (`root`, `index`, `key`, `replacement`,
 - **A real refusal.** Given a contract in which `lookup` cannot fail, the build [stopped](evidence/refused.json) with `reviewed-ir-source-mismatch` at the result type and left no release.
 - **Installed.** After an offline install with the shared runtime, the repository's `installed.mjs` and `async-installed.mjs` [passed](evidence/installed.json) in Node.
 
-## How the two routes differ
+## Differences between the two routes
 
 The two packages hold the same compiled code under different identities.
 

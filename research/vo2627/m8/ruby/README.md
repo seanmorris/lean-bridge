@@ -11,7 +11,7 @@ A pure-Ruby gem calls the verified M8 SDK of each authoring route through Fiddle
 
 Two results need a decision outside this directory. [Fiddle cannot pass a View token the way the C interface declares it](#the-binding), so the gem depends on the x86-64 calling convention. And [one process can hold one route](#isolation): the second route's libraries bind to the first route's module and are refused.
 
-## What ran
+## Checks and refusals
 
 | Caller | Checks | Refusals | Refused in Ruby | Refused by the package |
 | --- | ---: | ---: | ---: | ---: |
@@ -33,7 +33,7 @@ The package files in each record are the ones the [native control](../native/REA
 
 The View functions take a 32-byte token by value. Fiddle 1.1.2 has no struct argument type and answers `TypeError` to one. On x86-64 System V a struct of that size is passed on the stack, so the gem fills the six argument registers and passes the token as four stack words. [`views.rb`](test/views.rb) changes one bit in each of the four words in turn: the package refused all 80 calls with a changed token and went on accepting the true one. The gem raises `NotImplementedError` on any other architecture or system. Entry points that take a pointer to the token, or a compiled shim in the gem, would remove this dependence.
 
-## What Ruby does to the values
+## Value conversions in Ruby
 
 **Exact integers.** Ruby's `Integer` has no upper limit, so a natural number is an `Integer` on both sides, up to 2^1280 here. Nothing else passes for one: `1.0`, `Rational(7, 1)`, `"7"`, `true`, `nil`, and an object with `to_int` are each a `TypeError`. `Float#to_int` would drop a fraction without a word, so the client never calls it.
 
@@ -80,7 +80,7 @@ The checks also run with `GC.compact`, with automatic compaction, and with `GC.s
 
 [`isolation.rb`](test/isolation.rb) records what the package answers when another user reaches it.
 
-| Who calls | Copies | Opening a View context | An open View |
+| Caller | Copies | Opening a View context | An open View |
 | --- | --- | --- | --- |
 | Another thread | status 5 | status 5 | refused in Ruby |
 | A forked child | status 5 | status 5 | refused in Ruby |

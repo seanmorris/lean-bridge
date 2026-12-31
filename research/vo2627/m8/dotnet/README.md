@@ -52,7 +52,7 @@ Values cross as plain objects. A natural number is a `BigInteger`, text is a `st
 
 Make every call from the thread that first opened the package, and dispose every `View` and the `Views` context on that thread before the program returns.
 
-## What ran
+## Checks and refusals
 
 | Caller | Checks | Refusals | Refused in .NET | Refused by the package |
 | --- | ---: | ---: | ---: | ---: |
@@ -77,7 +77,7 @@ The View functions take a 32-byte token by value. P/Invoke passes a blittable st
 
 The values are dynamic object graphs. A typed surface generated from the Binding IR, with a class per record, was not built.
 
-## What .NET does to the values
+## Value conversions in .NET
 
 **Exact integers.** A natural number comes back as a `BigInteger`, up to 2^1280 here. The eight integer types from `sbyte` to `ulong` are accepted going in. Nothing else passes for a number: `1.0`, `1.0f`, `7m`, `"7"`, `'7'`, `true`, `null`, an enum value, an `nint`, and a struct with an implicit conversion to `int` are each refused in .NET.
 
@@ -95,7 +95,7 @@ The values are dynamic object graphs. A typed surface generated from the Binding
 
 The package gives itself to the first thread that opens it and answers status 5 to every other thread. [`IsolationSuite`](caller/IsolationSuite.cs) shows where that meets .NET:
 
-| Who calls | Copies | Opening a View context | An open View |
+| Caller | Copies | Opening a View context | An open View |
 | --- | --- | --- | --- |
 | A new `Thread` | status 5 | status 5 | refused in .NET |
 | `Task.Run` | status 5 | status 5 | refused in .NET |

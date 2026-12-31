@@ -16,7 +16,7 @@ The [32-bit PHP-Wasm study](../php-wasm/README.md) has its own client, extension
 | PHP native, Zend extension, reviewed | 2 of 26 operations pass | 2 of 5 operations pass | 2 of 7 sites pass |
 | PHP-Wasm, startup and lazy | pass | pass | pass with both extensions loaded before visits |
 
-## What ran through FFI
+## The FFI client
 
 [`ffi/Vo.php`](ffi/Vo.php) is the client. It reads the four installed C headers, loads `libvo_copies.so` and `libvo_views.so` by absolute path, and converts values by the field names of the C types. It has no generated code and needs no extension besides FFI.
 
@@ -33,7 +33,7 @@ The counts include repeated checks and the recovery check after each refusal. Ev
 
 The records are [ordinary](evidence/ffi/ordinary.json) and [reviewed](evidence/ffi/reviewed.json). They name no PHP version and were byte-identical across the two PHP versions and across both builds of each route.
 
-## What PHP does to the values
+## Value conversions in PHP
 
 **Exact integers.** The client takes a natural number as a non-negative int or as a canonical decimal string, and returns an int up to `PHP_INT_MAX` and a decimal string above it. The conversion is plain PHP and uses neither GMP nor BCMath. A float, a negative number, a padded string such as `"01"`, and `"1e3"` are refused in PHP. 2^521 − 1 round-trips.
 
@@ -101,7 +101,7 @@ The fifth row is the one that matters for exact integers. PHP turns a weak calle
 
 PHP converts nothing inside an array, so a float leaf or an int key is a `TypeError` in both modes. An extension function refuses an extra argument with `ArgumentCountError`. A PHP function ignores it.
 
-### What an extension can clean up
+### Cleanup by the extension
 
 [`zend/faults.php`](zend/faults.php) ends a process in ten ways, nine of them the FFI caller's, and never destroys the context itself. The extension writes its own report when the module shuts down, after the last PHP code has run. In all ten scenarios that report shows one context opened, the same context destroyed by its free handler, none left busy, and nothing live in the package. PHP calls the free handler of every object when a request ends, after a fatal error too.
 
@@ -123,7 +123,7 @@ PHP calls `dlclose` on every extension when the process shuts down. For an exten
 
 [`zend/unload.php`](zend/unload.php) holds scripts that end normally. The harness ran each 300 times per route, one run of each in turn, and counted the runs a signal ended.
 
-| How the package was loaded | Script | ordinary | reviewed |
+| Package loading | Script | ordinary | reviewed |
 | --- | --- | ---: | ---: |
 | Extension, ordinary link | calls nothing | 22 | 37 |
 | Extension, ordinary link | opens a session and destroys it with status 0 | 19 | 27 |
