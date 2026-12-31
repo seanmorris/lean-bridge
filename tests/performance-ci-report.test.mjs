@@ -334,7 +334,7 @@ test("every direct workflow release asset uses one checksummed API failover", as
   assert.doesNotMatch(workflows, /github\.com\/.+\/releases\/download\//u);
   assert.equal(workflows.split(
     "bash scripts/download-pinned-release-asset.sh kotlin-compiler"
-  ).length - 1, 41);
+  ).length - 1, 42);
   assert.equal(workflows.split(
     "bash scripts/download-pinned-release-asset.sh wasmtime-c-api"
   ).length - 1, 30);

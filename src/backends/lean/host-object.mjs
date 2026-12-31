@@ -90,6 +90,7 @@ const emitTarget = (ir, target, resources,options) => {
 	const lines = [
 		`/- Generated from Binding IR SHA-256 ${hashBindingIr(ir)}. -/`
 		, ...((options.threadedJavaScript && target==="javascript" || options.phpWasmTaskObjects && target==="php")?["prelude","import Init.System.Promise","import Init.Data.SInt.Basic"]:[])
+		, ...(options.threadedJavaScript && target==="javascript" ? ["import Init.Data.Float.Float32"] : [])
 		, "set_option autoImplicit false"
 		, `namespace ${namespace}`
 		, ""

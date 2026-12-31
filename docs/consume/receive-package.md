@@ -14,27 +14,23 @@ Obtain the prepared release for your language and platform from its publisher. A
 | Earlier native Perl handoff without a package-set receipt | Runtime and component CPAN archives, native release inventory, and authenticated checksums | Follow the [Perl installation](perl.md). Its native receipt is not a universal signed transaction receipt. |
 | Local Alpha package | The language-specific archive from a trusted distributor, with its identity and tested platform | Follow that language's installation recipe. A local archive alone has no signed release identity. |
 
-Get the expected signer-policy hash from reviewed configuration or a separate trusted channel. A policy file and a hash delivered beside an untrusted archive cannot establish the signer's identity.
+For a signed release, ask the publisher's release team for the **signer-policy SHA-256** through a separate trusted channel, such as your organization's reviewed release configuration. A policy file and a hash delivered beside an untrusted archive cannot establish the signer's identity.
 
 ### Install the verifier CLI
 
-If your installed CLI lists verification options in `lean-bridge verify --help`, continue below. Otherwise, obtain a prepared CLI archive and its reviewed SHA-256 from the maintainer's trusted release channel. The CLI candidate is currently supplied as an archive, not a public npm release.
+If you already trust your installed Lean Bridge CLI and it supports `lean-bridge verify`, skip this step. Otherwise, obtain the prepared CLI archive and get its **CLI archive SHA-256** independently from the Lean Bridge maintainers or your tools administrator. This hash identifies the verifier itself. It differs from the publisher's signer-policy hash. The CLI candidate is currently supplied as an archive, not a public npm release.
 
-Set the archive's absolute path and compare its checksum with the reviewed value before installing it:
+In a trusted terminal, set `LEAN_BRIDGE_CLI_SHA256` to that reviewed value. Set the archive's absolute path below. These commands copy the archive into a private directory and stop before installation if the checksum differs:
 
 ```sh
 export LEAN_BRIDGE_CLI_ARCHIVE=/absolute/path/to/lean-bridge-0.1.0-rc.1.tgz
-sha256sum "$LEAN_BRIDGE_CLI_ARCHIVE"
-```
-
-After that comparison succeeds, install the CLI in a separate tools directory:
-
-```sh
-export LEAN_BRIDGE_VERIFY_TOOLS=$(mktemp -d)
-npm install --prefix "$LEAN_BRIDGE_VERIFY_TOOLS" --offline --ignore-scripts \
-  --no-audit --no-fund "$LEAN_BRIDGE_CLI_ARCHIVE"
-export PATH="$LEAN_BRIDGE_VERIFY_TOOLS/node_modules/.bin:$PATH"
-lean-bridge verify --help
+LEAN_BRIDGE_VERIFY_TOOLS=$(mktemp -d "${TMPDIR:-/tmp}/lean-bridge-tools.XXXXXXXX") && (
+  set -eu
+  cd "$LEAN_BRIDGE_VERIFY_TOOLS"
+  cp "$LEAN_BRIDGE_CLI_ARCHIVE" cli.tgz
+  printf '%s  cli.tgz\n' "$LEAN_BRIDGE_CLI_SHA256" | sha256sum --check -
+  npm install --prefix . --offline --ignore-scripts --no-audit --no-fund ./cli.tgz
+) && export PATH="$LEAN_BRIDGE_VERIFY_TOOLS/node_modules/.bin:$PATH"
 ```
 
 Verification needs Node 22 and the downloaded files. A runtime-free CLI archive is sufficient; do not install Lean, Git, Nix, Docker, or a shared runtime for this command. The command does not read a Lean project or its configuration, install packages, or contact a registry. Ordinary registry consumers can use their package manager without this separate archive-verification workflow.
@@ -61,23 +57,25 @@ After verification, follow your [language guide](../consume.md#choose-your-langu
 
 ### Authenticate a signed archive
 
-Keep `release-receipt.json` and its matching `release-receipt.sha256` sidecar together. The handoff also supplies `publication-signer-policy.json`. Run the installed CLI before installing, extracting, or loading the archive:
+Keep `release-receipt.json`, its matching `release-receipt.sha256` sidecar, and `publication-signer-policy.json` together. Set `LEAN_BRIDGE_POLICY_SHA256` to the independently reviewed signer-policy hash. Do not take it from the download's `.sha256` file or the receipt.
+
+From that directory, use the installed CLI before installing, extracting, or loading the package. Set `LEAN_BRIDGE_ARCHIVE` to the downloaded filename, `LEAN_BRIDGE_SUBJECT` to the signed archive path, and `LEAN_BRIDGE_COORDINATE` to the package name and version you expect. For example, a subject of `release/packages/npm/alpha.tgz` may correspond to the local file `./alpha.tgz` and coordinate `@lean-bridge/alpha@1.2.3`.
 
 ```sh
 lean-bridge verify \
-  --archive ./downloaded-package \
-  --receipt ./release-receipt.json \
-  --policy ./publication-signer-policy.json \
-  --policy-sha256 <trusted-policy-sha256> \
-  --subject <signed-subject-path> \
-  --coordinate <expected-coordinate>
+  --archive "${LEAN_BRIDGE_ARCHIVE:?Set LEAN_BRIDGE_ARCHIVE}" \
+  --receipt release-receipt.json \
+  --policy publication-signer-policy.json \
+  --policy-sha256 "${LEAN_BRIDGE_POLICY_SHA256:?Set LEAN_BRIDGE_POLICY_SHA256 from a trusted source}" \
+  --subject "${LEAN_BRIDGE_SUBJECT:?Set LEAN_BRIDGE_SUBJECT}" \
+  --coordinate "${LEAN_BRIDGE_COORDINATE:?Set LEAN_BRIDGE_COORDINATE}"
 ```
 
-Replace the angle-bracket placeholders with the reviewed handoff values. Use the actual archive filename instead of `downloaded-package`. The verifier checks both Ed25519-signed decisions, the policy identity, coordinate, filename, byte length, and SHA-256. Repeat this check for each archive you install, including a separately packaged runtime.
+The verifier checks both Ed25519-signed decisions, the policy identity, coordinate, filename, byte length, and SHA-256. Repeat this check for each archive you install, including a separately packaged runtime.
 
 Use `--json` for a machine-readable result: successful signed verification reports `result.verificationType: "signed-archive"` and `result.authenticated: true`. Supplying any signed-verification option requires the complete signed option set. Failed authentication never falls back to an unsigned check.
 
-For an offline handoff without the installed CLI, the copied `verify-release-archive.mjs` remains supported. Use a script from a trusted release channel and replace `lean-bridge verify` with `node ./verify-release-archive.mjs`, retaining all six file and identity arguments above.
+The installed CLI works offline. Do not run `verify-release-archive.mjs` from the download or execute commands copied from a receipt. Older receipts may name that script. Use the command above for those releases, too.
 
 An archive hash failure requires the matching archive and receipt from the author. Do not edit a receipt, rename another version, or recalculate a policy hash to make verification pass.
 
@@ -95,12 +93,7 @@ lean-bridge verify \
 
 The CLI prints `verified: true`, the component identity, and the runtime version after checking both archive hashes. With `--json`, the result reports `verificationType: "local-npm"` and `authenticated: false`. This unsigned receipt checks consistency; it does not authenticate a release signer. Use `--artifacts /path/to/archives` if both archives are stored outside the receipt's directory.
 
-The copied verifier remains an offline fallback when no CLI is installed. Use a script from an author or release channel you trust:
-
-```sh
-node "$LEAN_BRIDGE_RELEASE/verify-component-package-receipt.mjs" \
-  --receipt "$LEAN_BRIDGE_RELEASE/component-package-receipt.json"
-```
+Use the same independently installed CLI offline. The local receipt does not authenticate the copy of `verify-component-package-receipt.mjs` beside it.
 
 Select the exact archive names from that receipt:
 

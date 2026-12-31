@@ -19,7 +19,7 @@ import { buildOwnedJavaScriptNpmPackages } from "../release/owned-javascript-npm
 import { readVerifiedJavaScriptWasmCompilerInputs } from "../release/javascript-wasm-compiler-inputs.mjs";
 import { readVerifiedPackageSetReceipt } from "../release/package-set-receipt.mjs";
 import { writeCombinedPackageSet } from "../release/package-set-assembly.mjs";
-import { ownedJavaScriptReleaseEvidence } from "../release/owned-javascript-release-evidence.mjs";
+import { lockedOwnedBackend, ownedJavaScriptReleaseEvidence } from "../release/owned-javascript-release-evidence.mjs";
 import { readVerifiedSourceNotices } from "../release/source-notices.mjs";
 import { resolveComponentRuntimeRoot } from "../release/component-runtime-root.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
@@ -112,7 +112,9 @@ export const buildOwnedJavaScriptProject = async options => {
 			|| report.receipt.profiles.length !== 1 || report.receipt.profiles[0].id !== profile
 			|| report.receipt.profiles[0].bindingIrSha256 !== built.model.bindingIrSha256)
 			throw new CanonicalBuildError("invalid-engine-output", "The npm package set does not identify the compiled component");
-		const manifest = { schemaVersion: 1, profile, backend: compiler.backend
+		const manifest = { schemaVersion: 1
+			, profile
+			, backend: isolated ? lockedOwnedBackend : compiler.backend
 			, engineIdentitySha256: engineIdentity.identitySha256
 			, component: built.model.component
 			, bindingIrSha256: built.model.bindingIrSha256
@@ -141,7 +143,7 @@ export const buildOwnedJavaScriptProject = async options => {
 		}
 		await writeCombinedPackageSet({ root: staging, roots: ["packages/npm"], component: manifest.component, source: { treeSha256: manifest.source.treeSha256 }, signal });
 		signal?.throwIfAborted(); await absent(output); await rename(staging, output);
-		return { ...manifest, output, targets: ["npm"] };
+		return { ...manifest, backend: compiler.backend, output, targets: ["npm"] };
 	}
 	catch(error)
 	{

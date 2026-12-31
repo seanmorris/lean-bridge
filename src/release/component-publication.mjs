@@ -15,6 +15,7 @@ import { collectReleaseInventory, hashReleaseInventory } from "./reproducibility
 import { publicRepositoryIdentity } from "./source-identity.mjs";
 import { isSourceLicense, isSourceNotice } from "./source-notices.mjs";
 import { componentLicense } from "../analyze/package-license.mjs";
+import { lockedOwnedBackend } from "./owned-javascript-release-evidence.mjs";
 import { readVerifiedOwnedJavaScriptRelease } from "./owned-javascript-publication.mjs";
 
 const kind = "lean-bridge-component-publish-plan";
@@ -97,10 +98,25 @@ const evidenceFor = async root => {
 	return { authorization, attestation, receipt, receiptPath, createdAt: report.createdAt };
 };
 
+/**
+ * Match a clean build to the verified compiler and the actual invocation.
+ * Older manifests name one specific transport and remain restricted to it.
+ *
+ * @param build One reproducibility report entry.
+ * @param manifest Verified owned release manifest.
+ */
+export const matchesOwnedEngine = (build, manifest) => {
+	if(build.engineIdentitySha256 !== manifest.engineIdentitySha256) return false;
+	if(manifest.backend !== lockedOwnedBackend) return build.backend === manifest.backend;
+	if(build.builder?.mode !== "isolated") return false;
+	return (build.backend === "native-nix" && build.builder.transport === "nix")
+		|| (build.backend === "docker-nix" && build.builder.transport === "docker");
+};
+
 const ownedEvidenceFor = async (root, inventory) => {
 	const release = await readVerifiedOwnedJavaScriptRelease({ root: join(root, "release"), inventory });
 	const report = JSON.parse(await readFile(join(root, "evidence/reproducibility.json"), "utf8"));
-	if(report.builds.some(build => build.engineIdentitySha256 !== release.manifest.engineIdentitySha256 || build.backend !== release.manifest.backend))
+	if(report.builds.some(build => !matchesOwnedEngine(build, release.manifest)))
 		fail("Owned build evidence differs from its compiler engine");
 	return { receiptPath: `release/${release.receiptPath}`, receipt: release.receipt, checked: release.checked };
 };

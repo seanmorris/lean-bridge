@@ -1197,7 +1197,7 @@ Once the index or Packagist tag is public, keep the published bytes unchanged. A
 ### Publish the PHP-Wasm profile
 
 
-PHP-Wasm produces an npm package separately from the universal `npm` target. With the PHP sources and Emscripten environment prepared as in its [consumer and package guide](../php.md#php-wasm), build and pack one profile:
+PHP-Wasm produces an npm package separately from the universal `npm` target. Follow the [pinned PHP and Emscripten setup](../contributing/author-toolchain.md#php-wasm) in a fresh checkout, including `bash scripts/bootstrap-php-wasm-ci.sh`. Then build and pack one profile.
 
 ```sh
 node scripts/build-php-wasm-package.mjs \
@@ -1209,7 +1209,7 @@ npm pack ./build/publish-php-wasm --ignore-scripts \
   --pack-destination build/publish-php-wasm-archives
 ```
 
-Use new output directories. The manifest's `graphLock.profile` selects lazy or startup loading. Both fixture profiles currently use `php-wasm-lean-alpha@0.0.0`; they cannot be uploaded as different bytes under that same coordinate. Select one profile, or regenerate distinct reviewed package identities before packaging. Contributors can check both profiles with the [PHP release regression checks](../contributing/testing.md#consumer-acceptance).
+Use new output directories. Check `metadata/release/release-manifest.json` for `graphLock.profile` (`side-lazy` or `side-startup`) and verify the files against `metadata/release/sha256.txt`. These files form an unsigned inventory. Authenticate the archive separately. Both fixture profiles currently use `php-wasm-lean-alpha@0.0.0`; they cannot be uploaded as different bytes under that same coordinate. Select one profile, or regenerate distinct reviewed package identities before packaging. Contributors can check both profiles with the [PHP release regression checks](../contributing/testing.md#consumer-acceptance).
 
 Freeze the resulting `.tgz`, record its profile and hash, then use the sandbox upload and download checks above. The ordinary `--target php-wasm` command builds the copied startup profile. This Alpha recipe uses separate manifests, and the universal `npm` target identifies `@lean-bridge/alpha`, not this package.
 

@@ -1,0 +1,128 @@
+# Inert template. Installing this as a workflow and protecting engine-release require separate approval.
+name: Publish qualified engine images
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Successful master Engine images workflow_dispatch run ID
+        required: true
+        type: string
+      approved:
+        description: Reviewed SHA-256 of qualification.json
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+env:
+  APPROVED: ${{ inputs.approved }}
+  RUN: ${{ inputs.run }}
+jobs:
+  validate:
+    if: github.repository == 'seanmorris/lean-bridge' && github.ref == 'refs/heads/master' && github.ref_protected
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.check.outputs.matrix }}
+    steps:
+      - &checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+      - name: Check the originating run before downloading anything
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ $APPROVED =~ ^[a-f0-9]{64}$ && $RUN =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" | jq -e '
+            .status=="completed" and .conclusion=="success" and .event=="workflow_dispatch" and
+            .path==".github/workflows/engine-images.yml" and .head_branch=="master" and
+            .head_repository.full_name==env.GITHUB_REPOSITORY and .head_sha==env.GITHUB_SHA'
+      - &download
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+          name: engine-qualification-${{ github.sha }}
+          path: build/approved
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Check all observations, including the mixed control
+        id: check
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --input-type=module <<'JS' >> "$GITHUB_OUTPUT"
+          import assert from "node:assert/strict";
+          import {approvedQualification} from "./scripts/lib/engine-promotion.mjs";
+          import {engineDefinitionSha256,imageEngines} from "./src/build/engine-images.mjs";
+          const q=await approvedQualification("build/approved/qualification.json",process.env.APPROVED,process.env.GITHUB_SHA,await engineDefinitionSha256("."));
+          assert.equal(q.identity.run,process.env.RUN);
+          console.log("matrix="+JSON.stringify(imageEngines));
+          JS
+
+  release:
+    needs: validate
+    environment: engine-release
+    permissions:
+      actions: read
+      contents: read
+      packages: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        engine: ${{ fromJSON(needs.validate.outputs.matrix) }}
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - *checkout
+      - *download
+      - uses: cachix/install-nix-action@v31
+        with:
+          install_url: https://releases.nixos.org/nix/nix-2.24.11/install
+      - name: Recreate the exact approved stream and manifest without registry credentials
+        run: |
+          set -euo pipefail
+          echo "$APPROVED  build/approved/qualification.json" | sha256sum -c -
+          jq -e '.reports[] | select(.engine==env.ENGINE)' build/approved/qualification.json > "$RUNNER_TEMP/report.json"
+          test "$(nix build --no-link --print-out-paths ".#$ENGINE")" = "$(jq -r .enginePath "$RUNNER_TEMP/report.json")"
+          image=$(nix build --no-link --print-out-paths ".#$ENGINE-image")
+          skopeo=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#skopeo.out)
+          "$image" | gzip -1 > "$RUNNER_TEMP/image.tar.gz"
+          test "$(gunzip -c "$RUNNER_TEMP/image.tar.gz" | sha256sum | cut -c1-64)" = "$(jq -r .streamSha256 "$RUNNER_TEMP/report.json")"
+          printf '%s\n' '{"default":[{"type":"reject"}],"transports":{"docker-archive":{"":[{"type":"insecureAcceptAnything"}]},"dir":{"":[{"type":"insecureAcceptAnything"}]}}}' > "$RUNNER_TEMP/policy.json"
+          "$skopeo/bin/skopeo" copy --policy "$RUNNER_TEMP/policy.json" --format v2s2 --dest-compress --dest-compress-format gzip \
+            "docker-archive:$RUNNER_TEMP/image.tar.gz" "dir:$RUNNER_TEMP/image"
+          test "sha256:$(sha256sum "$RUNNER_TEMP/image/manifest.json" | cut -c1-64)" = "$(jq -r .digest "$RUNNER_TEMP/report.json")"
+          echo "SKOPEO=$skopeo/bin/skopeo" >> "$GITHUB_ENV"
+      - name: Publish, then read back by digest without credentials
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=ghcr.io/seanmorris/lean-bridge-engine
+          digest=$(jq -r .digest "$RUNNER_TEMP/report.json")
+          tag=$(jq -r .tag "$RUNNER_TEMP/report.json")
+          auth="$RUNNER_TEMP/auth.json"
+          trap 'rm -f "$auth"' EXIT
+          printf '%s' "$REGISTRY_TOKEN" | "$SKOPEO" login --authfile "$auth" --username "$GITHUB_ACTOR" --password-stdin ghcr.io
+          "$SKOPEO" copy --policy "$RUNNER_TEMP/policy.json" --authfile "$auth" --preserve-digests --digestfile "$RUNNER_TEMP/pushed.digest" \
+            "dir:$RUNNER_TEMP/image" "docker://$repo:$tag"
+          test "$(cat "$RUNNER_TEMP/pushed.digest")" = "$digest"
+          readback="sha256:$("$SKOPEO" inspect --no-creds --raw "docker://$repo@$digest" | sha256sum | cut -c1-64)"
+          test "$readback" = "$digest"
+          jq -n --arg ref "$repo@$digest" --arg readback "$readback" \
+            '{schemaVersion:1,engine:env.ENGINE,approved:env.APPROVED,published:true,reference:$ref,readback:$readback}' > "$ENGINE.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: published-${{ matrix.engine }}
+          path: ${{ matrix.engine }}.json
+          if-no-files-found: error

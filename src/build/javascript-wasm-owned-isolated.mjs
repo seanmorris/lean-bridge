@@ -7,6 +7,7 @@ import { cp, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, sep } from "node:path";
 import { canonicalJson } from "../capsule/node.mjs";
+import { ownedReleaseReport } from "../release/owned-javascript-release-evidence.mjs";
 import { detectBuildBackend, packIsolatedNpm, runDockerComponentEngine, runNativeComponentEngine } from "./canonical-build.mjs";
 import { writeEngineExecutionRequest } from "./engine-execution-request.mjs";
 import { writeLakeEntryInputs } from "./lake-entry-intent.mjs";
@@ -67,7 +68,7 @@ export const prepareIsolatedOwnedJavaScriptCompiler = async ({ project, engineRo
 			await cp(checked.root, componentRoot, { recursive: true, force: false, errorOnExist: true });
 			if((await readVerifiedOwnedJavaScriptWasmComponent(componentRoot)).identity !== checked.identity) throw new Error("Owned component changed during output handoff");
 			await writeFile(join(dirname(componentRoot), "engine-execution-request.json"), canonicalJson(request.document), { flag: "wx", signal });
-			await writeFile(join(dirname(componentRoot), "engine-execution-report.json"), canonicalJson(checked.report), { flag: "wx", signal });
+			await writeFile(join(dirname(componentRoot), "engine-execution-report.json"), canonicalJson(ownedReleaseReport(checked.report)), { flag: "wx", signal });
 			const packages = await packIsolatedNpm({
 				componentRoot, runtimeRoot, outputRoot: packageRoot, engineRoot, selection
 				, runner, signal, cache, environment

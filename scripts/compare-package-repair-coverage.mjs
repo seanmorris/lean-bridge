@@ -408,8 +408,15 @@ if(check)
 	if(processIndex)
 	{
 		const {reconcileProcessGroups,retainedProcessGroups,requireCompleteProcessAudit}=await import("./lib/stock-process-reconciliation.mjs");
-		const index=reconcileProcessGroups(current,await retainedProcessGroups(),review||options[2]==="--ids");
-		if(review||options[2]==="--require-complete")requireCompleteProcessAudit(index,summary.installable);
+		const index=reconcileProcessGroups(current,await retainedProcessGroups(),review||options[2]==="--ids"||options[2]==="--require-complete");
+		if(review||options[2]==="--require-complete")
+		{
+			requireCompleteProcessAudit(index,summary.installable);
+			const {checkInstalledReference}=await import("./lib/installed-reference.mjs");
+			await checkInstalledReference(inventory,index);
+			if(!review)
+				for(const field of ["cases","other","originalCases","remaining"])delete index[field];
+		}
 		if(review)
 		{
 			const {readTypeSurfaceContract,typeSurfaceCells}=await import("../src/adoption/type-surface.mjs");

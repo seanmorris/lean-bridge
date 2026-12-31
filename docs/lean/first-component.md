@@ -147,7 +147,7 @@ lean-bridge verify \
   --receipt build/lean-bridge-dry-run/release/packages/npm/component-package-receipt.json
 ```
 
-The CLI checks the local receipt and both archive hashes without reading the source project or running build tools. Keep the receipt, component archive, and runtime archive together. The copied standalone verifier remains an [offline fallback](../consume/receive-package.md#verify-the-local-npm-receipt). The [publishing pipeline](../../src/release/README.md#publication-and-receipts) describes the separate release authorization flow.
+The CLI checks the local receipt and both archive hashes without reading the source project or running build tools. Keep the receipt, component archive, and runtime archive together. Recipients can [verify the local receipt offline](../consume/receive-package.md#verify-the-local-npm-receipt) with their installed CLI. The [publishing pipeline](../../src/release/README.md#publication-and-receipts) describes the separate release authorization flow.
 
 ## Call the installed package
 

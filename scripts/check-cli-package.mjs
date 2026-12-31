@@ -13,6 +13,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { createNpmCliRegistryClient } from "../src/release/npm-registry-adapter.mjs";
 import { verifyPublishManifest } from "../src/release/publish-manifest.mjs";
+import { recoverAuthorInput, verifyAuthorInput } from "./lib/author-input-audit.mjs";
 import { cliInputFlags, verifyCliCandidate } from "./lib/verify-cli-candidate.mjs";
 
 const execute = promisify(execFile);
@@ -126,6 +127,7 @@ try
 	const version = (await run("Check the installed CLI version", executable, ["--version"], author)).stdout.trim();
 	const cli = (name, args) => run(name, executable, [...args, "--json", "--progress", "json"], project);
 	await run("Initialize independent author source", "git", ["init", "--quiet"], project);
+	if(!registry) await recoverAuthorInput(project, cli);
 	await run("Stage the tutorial inputs", "git", ["add", "."], project);
 	await run("Commit the exact source candidate", "git", ["-c", "user.name=CLI package acceptance", "-c", "user.email=cli-acceptance@example.invalid", "commit", "--quiet", "-m", "Add standalone author fixture"], project);
 	await run("Set a credential-bearing test remote", "git", ["remote", "add", "origin", "https://author:FAKE_REMOTE_SECRET@example.invalid/component.git?token=FAKE_QUERY_SECRET"], project);
@@ -187,11 +189,12 @@ try
 	assert.equal(resultCall.stderr, "", "Installed component emitted diagnostics");
 	const calls = JSON.parse(resultCall.stdout);
 	assert.deepEqual(calls, { add: "123", empty: true, nonempty: false });
+	const authorInput = registry ? null : await verifyAuthorInput(consumer, run);
 	await writeFile(join(output, "acceptance.json"), `${JSON.stringify({
 		schemaVersion: 1
 		, kind: "lean-bridge-installed-cli-acceptance"
 		, status: "passed"
-		, archiveSha256, version, backend, calls
+		, archiveSha256, version, backend, calls, authorInput
 		, candidateReproduced: candidate !== null
 		, checkoutInstalled: false
 		, runtimeOverride: false

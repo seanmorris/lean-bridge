@@ -10,8 +10,8 @@ import {runFiveBrowserEngines} from "../scripts/lib/candidate-five-browser.mjs";
 
 test("only the injected owner fault may trap once in a verified threaded probe",()=>{
 	const url="http://127.0.0.1:1234/installed/probe/";
-	const hash="85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3";
-	const location={url: url+"task.wasm",line: 0,column: 0x236f79};
+	const hash="5dcb7e6909778e075c6ccda5dec7c26ed43e11d76c8baa06199bd4ed090625c8";
+	const location={url: url+"task.wasm",line: 0,column: 0x2314dd};
 	const trap={kind: "RuntimeError",message: "unreachable",page: url,location};
 	checkMemberTrap([trap],url,[hash]);
 	for(const hashes of [[],[""],[hash,"0".repeat(64)]])
@@ -107,7 +107,7 @@ test("Firefox's legacy WASM compiler warning requires the actual runtime respons
 });
 test("Firefox's pthread warning requires both the threaded runtime and its exact served instantiation site",()=>{
 	const [warning]=nominalSubtypeEntryBrowserWarnings.firefox;
-	const runtime={status: 200,sha256: "85e4a698a88a64f0f6cc7b336aa6e421cbef7235cdd568146468c8b6dcbc96b3"};
+	const runtime={status: 200,sha256: "5dcb7e6909778e075c6ccda5dec7c26ed43e11d76c8baa06199bd4ed090625c8"};
 	const url="http://127.0.0.1:4111/assets/task-Dnis0NNP.js";
 	const task={url,status: 200,taskLine: "\t\tif (ENVIRONMENT_IS_PTHREAD) return receiveInstance(new WebAssembly.Instance(wasmModule, getWasmImports()), wasmModule);"};
 	const text=warning.slice(0,-1)+' {file: "'+url+'" line: 286}]';
