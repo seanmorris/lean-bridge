@@ -24,7 +24,7 @@ You can [check an input before calling a function](concepts/auditable-claims.md#
 
 ## Editor support
 
-Two integers can have the right type and still form an invalid interval if the endpoints are reversed. The generated documentation describes rules like this one. The package checks the values when you call the function.
+Your editor can use the documentation in a Lean Bridge package to show which inputs a function accepts and how long its results stay valid.
 
 | Language | API documentation and examples |
 | --- | --- |
@@ -33,7 +33,7 @@ Two integers can have the right type and still form an invalid interval if the e
 | Rust | [Rustdoc](consume/rust.md#check-a-transfer-before-committing-to-it) explains how to check a transfer while you still own the ticket. |
 | C | Find the theorem behind a seat reservation in the [installed header](consume/c.md#reserve-seats-with-fixed-width-integers). |
 | C++ | The [generated header](consume/cpp.md#borrowed-results) explains when a borrowed ticket expires. |
-| C# | Read the [XML documentation](consume/dotnet.md#check-an-interval-before-using-it) for the rules on interval endpoints. |
+| C# | The [XML documentation for the Intervals package](consume/dotnet.md#check-an-interval-before-using-it) specifies that the lower endpoint must be less than or equal to the upper endpoint. |
 | Java | [Attach the Maven sources](consume/java.md#borrowed-results-and-whole-owners) to see which argument keeps a result alive. |
 | Kotlin | [KDoc in the source JAR](consume/kotlin.md#await-tasks-and-consume-streams) describes suspending functions and streams. |
 | Ruby | Check argument names and order in the gem’s [RBS signatures](consume/ruby.md#read-a-ruby-signature). |
