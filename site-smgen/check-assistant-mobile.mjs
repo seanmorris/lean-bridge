@@ -20,7 +20,7 @@ export async function checkMobileAssistant(browser, base)
 		await context.addInitScript(() => {
 			Object.defineProperty(globalThis.navigator, 'gpu', {
 				configurable: true
-				, get() { throw Error('Phone documentation answers must not access WebGPU'); }
+				, get: () => { throw Error('Phone documentation answers must not access WebGPU'); }
 			});
 			if(globalThis.top === globalThis)
 			{
@@ -59,8 +59,7 @@ export async function checkMobileAssistant(browser, base)
 			, { width: 430, height: 400, top: 100 }
 			, { width: 430, height: 260, top: 0, fontSize: 20 }
 			, { width: 430, height: 932, top: 0 }
-		])
-		{
+		]){
 			await page.setViewportSize({ width: layout.width, height: 932 });
 			await page.evaluate(layout => {
 				globalThis.document.documentElement.style.fontSize = layout.fontSize ? layout.fontSize + 'px' : '';
@@ -71,7 +70,8 @@ export async function checkMobileAssistant(browser, base)
 			assert(box && box.x >= 0 && box.x + box.width <= layout.width + 1, JSON.stringify(box));
 			assert(box.y >= layout.top && box.y + box.height <= layout.top + layout.height + 1, JSON.stringify(box));
 			const fit = await frame.locator('body').evaluate(() => ({
-				width: globalThis.document.documentElement.scrollWidth, viewport: globalThis.innerWidth
+				width: globalThis.document.documentElement.scrollWidth
+				, viewport: globalThis.innerWidth
 				, composerBottom: globalThis.document.querySelector('.composer').getBoundingClientRect().bottom
 				, height: globalThis.innerHeight
 				, inputSize: globalThis.getComputedStyle(globalThis.document.querySelector('#question')).fontSize
