@@ -194,11 +194,16 @@ home page, a demo, or a legacy page. The build reads the same Markdown as
 search after the renderer assigns final heading IDs. Configure
 the prompt and model in `.smgen-assistant.yaml`.
 
-On compatible WebGPU devices, open the assistant in the lower right to load
-the documentation. The first question downloads the model (about 880 MB)
-from the model host. Questions and answers stay in the browser. Search and
-ordinary links work without WebGPU. The browser checks simulate the adapter
-and validate the citations without downloading a model.
+Open the assistant in the lower right to load the documentation. iPhone and
+iPad browsers answer with matching excerpts and source links without WebGPU
+or a model download. Their panel follows the visible viewport when the
+keyboard opens. On other compatible WebGPU devices, the first question
+downloads the model (about 880 MB) from the model host.
+
+Questions and answers stay in the browser. Search and ordinary links work
+without WebGPU. Browser checks validate canonical citation URLs and exercise
+phone answers, keyboard-sized viewports, and reopening the panel without
+downloading a model. Real iPhone Safari verification remains a release check.
 
 ## Discovery and updates
 
@@ -216,6 +221,7 @@ source edit. `rss.xml` lists the 20 most recently changed guides, one item per
 guide. Use a full checkout for complete dates. Shallow history can omit older
 guides from RSS; a checkout boundary is not a publication date.
 
-SMGen is pinned to a [GitHub revision](https://github.com/seanmorris/smgen/commit/04af8b116317724863af544c023818eb8b67d135)
-in this directory's package manifest and lockfile. Update both together
-when changing the generator.
+SMGen is pinned to the [0.3.1 release candidate](https://github.com/seanmorris/smgen/commit/9f0d0acd80bc84c962ab8a4d6bc261893c178b6f),
+and the assistant to the [0.2.2 release candidate](https://github.com/seanmorris/smgen-assistant/commit/46f897018f4765c1cec70e1f1c3c52c73e667fb0).
+These exact commits make the rollout reviewable before npm publication. Update
+the package manifest and lockfile together when changing either dependency.

@@ -372,16 +372,19 @@ try
 	// Every gallery card shows its demo; a demo without a captured thumbnail cannot be published.
 	for(const { slug } of demos)
 		await cp(join(project, 'thumbnails', slug + '.jpg'), join(assets, 'thumbnails', slug + '.jpg'));
-	await cp(join(project, 'navigation.mjs'), join(assets, 'navigation.mjs'));
 	await cp(join(project, 'gallery-filter.mjs'), join(assets, 'gallery-filter.mjs'));
+	// Keep both entrypoints within the initial script budget. The search reader
+	// is built separately with the guide registry and loaded only on demand.
 	await build({
 		configFile: false, publicDir: false
 		, build: {
-			outDir: assets, emptyOutDir: false, modulePreload: false
-			, rollupOptions: {
-				input: join(project, 'links.mjs')
-				, output: { entryFileNames: 'links.mjs' }
+			outDir: assets, emptyOutDir: false
+			, lib: {
+				entry: { links: join(project, 'links.mjs'), navigation: join(project, 'navigation.mjs') }
+				, formats: ['es']
+				, fileName: (_, name) => name + '.mjs'
 			}
+			, rollupOptions: { external: ['./search.mjs'], output: { minify: true } }
 		}
 	});
 	for(const file of ['dijkstra-tooltip.png', 'dijkstra-tooltip-light.png'])
