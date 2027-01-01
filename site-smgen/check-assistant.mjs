@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { docPages, prerenderPaths } from '../site/registry.mjs';
+import { checkMobileAssistant } from './check-assistant-mobile.mjs';
 
 /**
  * Test the exact published corpus and simulate a compatible adapter for the UI.
@@ -20,7 +21,7 @@ export async function checkAssistant(browser, base, root, identity)
 	{
 		const html = await readFile(root + path + 'index.html', 'utf8');
 		assert.equal(html.split('src="' + siteBase + '__smgen-assistant/loader.js"').length - 1, 1, path);
-		if(current.has(path)) pages.set(siteBase + path.slice(1) + 'index.html', html);
+		if(current.has(path)) pages.set(siteBase + path.slice(1), html);
 	}
 	const corpus = JSON.parse(await readFile(root + '/__smgen-assistant/corpus.json', 'utf8'));
 	assert.deepEqual(new Set(corpus.sources.map(s => s.url)), new Set(pages.keys()));
@@ -93,5 +94,6 @@ export async function checkAssistant(browser, base, root, identity)
 		assert.deepEqual(colors, [ink, bg, ink, bg], theme + ' assistant contrast');
 	}
 	await page.close();
+	await checkMobileAssistant(browser, base);
 	console.log('Assistant:', pages.size, 'guides,', corpus.chunks.length, 'passages; model not started');
 }
